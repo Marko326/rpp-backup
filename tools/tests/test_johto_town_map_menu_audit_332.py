@@ -41,7 +41,7 @@ class TownMapMenuAudit332Test(unittest.TestCase):
     def test_known_good_last_heal_policy(self):
         result = audit(self.root)
         self.assertEqual(result["status"], "PASS_STATIC_ONLY", result)
-        self.assertEqual(len(result["checks"]), 19)
+        self.assertEqual(len(result["checks"]), 20)
         self.assertFalse(result["rom_built"])
         self.assertFalse(result["runtime_verified"])
 
@@ -132,6 +132,12 @@ class TownMapMenuAudit332Test(unittest.TestCase):
     def test_fly_register_11th_row_deleted_is_caught(self):
         self.mutate("engine/johto_pilot_fly_map.asm", "\tdb JOHTO_BLACKTHORN_CITY_LOCAL_ID, EVENT_JOHTO_FLY_BLACKTHORN", "\t; disabled\n\t; db JOHTO_BLACKTHORN_CITY_LOCAL_ID, EVENT_JOHTO_FLY_BLACKTHORN")
         self.assert_fails("fly_11_registered_candidates")
+
+    def test_fly_gold_vertical_order_regression_is_caught(self):
+        self.mutate("engine/johto_pilot_fly_map.asm",
+                    "\tdb JOHTO_CIANWOOD_CITY_LOCAL_ID, EVENT_JOHTO_FLY_CIANWOOD",
+                    "\tdb JOHTO_MAHOGANY_TOWN_LOCAL_ID, EVENT_JOHTO_FLY_CIANWOOD")
+        self.assert_fails("fly_johto_gold_vertical_order")
 
     def test_lake_special_row_identity_corruption_is_caught(self):
         self.mutate("engine/johto_pilot_fly_map.asm", "	db JOHTO_LAKE_OF_RAGE_LOCAL_ID, EVENT_JOHTO_FLY_LAKE_OF_RAGE", "	db JOHTO_MAHOGANY_TOWN_LOCAL_ID, EVENT_JOHTO_FLY_LAKE_OF_RAGE")

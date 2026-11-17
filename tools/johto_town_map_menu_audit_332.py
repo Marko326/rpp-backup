@@ -128,7 +128,7 @@ def audit(root: Path) -> dict:
             r"ld a, \[wJohtoLastHealMagic\]\s+cp JOHTO_LAST_HEAL_MAGIC\s+jp nz, \.render",
             r"ld a, \[wJohtoLastHealLocalID\]\s+cp JOHTO_CHERRYGROVE_POKECENTER_1F_LOCAL_ID\s+jp z, \.startCherrygrove",
             r"cp JOHTO_AZALEA_POKECENTER_1F_LOCAL_ID\s+jp z, \.startAzalea\s+cp JOHTO_VIOLET_POKECENTER_1F_LOCAL_ID\s+jp z, \.startViolet\s+cp JOHTO_GOLDENROD_POKECENTER_1F_LOCAL_ID\s+jp z, \.startGoldenrod\s+cp JOHTO_ECRUTEAK_POKECENTER_1F_LOCAL_ID\s+jp z, \.startEcruteak\s+cp JOHTO_OLIVINE_POKECENTER_1F_LOCAL_ID\s+jp z, \.startOlivine\s+cp JOHTO_CIANWOOD_POKECENTER_1F_LOCAL_ID\s+jp z, \.startCianwood\s+cp JOHTO_MAHOGANY_POKECENTER_1F_LOCAL_ID\s+jp z, \.startMahogany\s+cp JOHTO_BLACKTHORN_POKECENTER_1F_LOCAL_ID\s+jp z, \.startBlackthorn\s+jp \.render",
-            r"ld a, 4\s+jr \.startSelect\s+\.startEcruteak\s+ld a, 5\s+jp \.startSelect\s+\.startOlivine\s+ld a, 6\s+jp \.startSelect\s+\.startCianwood\s+ld a, 8\s+jp \.startSelect\s+\.startMahogany\s+ld a, 7\s+jp \.startSelect\s+\.startBlackthorn\s+ld a, 10\s+jp \.startSelect\s+\.startViolet\s+ld a, 2\s+jr \.startSelect\s+\.startAzalea\s+ld a, 3\s+jr \.startSelect",
+            r"ld a, 4\s+jr \.startSelect\s+\.startEcruteak\s+ld a, 5\s+jp \.startSelect\s+\.startOlivine\s+ld a, 6\s+jp \.startSelect\s+\.startCianwood\s+ld a, 7\s+jp \.startSelect\s+\.startMahogany\s+ld a, 8\s+jp \.startSelect\s+\.startBlackthorn\s+ld a, 10\s+jp \.startSelect\s+\.startViolet\s+ld a, 2\s+jr \.startSelect\s+\.startAzalea\s+ld a, 3\s+jr \.startSelect",
             r"\.startCherrygrove\s+ld a, 1",
             r"\.startSelect\s+ld b, a\s+ld a, \[wWhichTownMapLocation\]\s+push af",
             r"ld a, \[wFlyLocationsAxis\]\s+push af",
@@ -150,7 +150,7 @@ def audit(root: Path) -> dict:
             r"ld a, \[wFlyLocationsAxis\]\s+cp 2",
             r"ld a, 10\s+jr \.nextStore", r"call \.findForward",
             r"\.previous\s+ld a, \[wFlyLocationsAxis\]\s+cp 2",
-            r"ld a, 7\s+jr \.previousStore", r"call \.findBackward"),
+            r"ld a, 8\s+jr \.previousStore", r"call \.findBackward"),
             "UP/DOWN leave special axis via Blackthorn City/Mahogany Town side; both scan visited destinations")
         accept = _block(fly, ".accept", ".findForward")
         cancel = accept[accept.index(".cancel"):]
@@ -189,6 +189,14 @@ def audit(root: Path) -> dict:
             names[9:10] == ["JOHTO_LAKE_OF_RAGE_LOCAL_ID"] and
             "ASSERT .end - JohtoPilotFlyDestinations == JOHTO_FLY_TOWN_COUNT * 9" in fly,
             "11 distinct physical stable IDs in the 9-byte destination table")
+        verify("fly_johto_gold_vertical_order", names == [
+            "JOHTO_NEW_BARK_LOCAL_ID", "JOHTO_CHERRYGROVE_LOCAL_ID",
+            "JOHTO_VIOLET_CITY_LOCAL_ID", "JOHTO_AZALEA_TOWN_LOCAL_ID",
+            "JOHTO_GOLDENROD_CITY_LOCAL_ID", "JOHTO_ECRUTEAK_CITY_LOCAL_ID",
+            "JOHTO_OLIVINE_CITY_LOCAL_ID", "JOHTO_CIANWOOD_CITY_LOCAL_ID",
+            "JOHTO_MAHOGANY_TOWN_LOCAL_ID", "JOHTO_LAKE_OF_RAGE_LOCAL_ID",
+            "JOHTO_BLACKTHORN_CITY_LOCAL_ID"],
+            "Gold's 11 currently implemented flypoints in UP/DOWN order; Silver Cave remains unopened")
 
         # 3. Document Kanto's current Nest behavior without pretending Johto
         # distribution data exists; retain the existing Kanto Fly special axis.

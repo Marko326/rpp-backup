@@ -65,8 +65,9 @@ JohtoUnionCaveB1FRuntimeObjects::
     db 19, 7, 2, JOHTO_REGISTERED_WARP_SELECTOR ; ordinal 2: 1F east stair
     db 33, 3, 3, JOHTO_REGISTERED_WARP_SELECTOR ; ordinal 3: 1F west stair
     db 31, 17, 0, JOHTO_REGISTERED_WARP_SELECTOR ; ordinal 4: B2F stair
-    db 0 ; item/Strength/trainer events deferred
-    db 0
+    db 0 ; item and trainer events deferred
+    db 1 ; Gold Union Cave B1F has one Strength boulder at (7,10)
+    object SPRITE_BOULDER, 7, 10, STAY, BOULDER_MOVEMENT_BYTE_2, $1
 
 JohtoUnionCaveB2FRuntimeBlocks::
     INCBIN "maps/johto_pilot/UnionCaveB2F.runtime.blk"

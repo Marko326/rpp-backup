@@ -71,6 +71,13 @@ class SurfPreflight(unittest.TestCase):
                     '\tjp .checkIfNextTileIsPassable')
         self.assert_has_error('disembark must restore')
 
+    def test_missing_kanto_c_register_reload_is_rejected(self):
+        self.change('home/overworld.asm',
+                    '\tld a,[wTileInFrontOfPlayer] ; tile in front of player\n'
+                    '\tld c,a ; farcall clobbers C; restore the real Kanto shore tile',
+                    '\tld a,[wTileInFrontOfPlayer] ; tile in front of player')
+        self.assert_has_error('disembark must restore')
+
     def test_reversed_water_carry_is_rejected(self):
         self.change('home/overworld.asm',
                     '\tjr nc, .johtoSurfNotWater\n\tjp z, .noCollision',

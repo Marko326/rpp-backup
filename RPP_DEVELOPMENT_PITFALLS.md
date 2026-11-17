@@ -1,3 +1,20 @@
+# REF-371｜联合洞穴怪力与合并收口的注意事项
+
+- 联合洞穴 B1F Gold 原版有且只有一块怪力石头 `(7,10)`；复用 `BOULDER_MOVEMENT_BYTE_2` 和现有 `push_boulder.asm`／`field_moves.asm`，维持原 5 个 Warp 序号。不要把暂缓的道具、训练师、遇敌混进本轮。
+- REF-370 工具提交撤销后，工具与本石头共处工作区；用户要求一次合并，不应把已在 `93f5bb93` 中的 Surf/Fly 功能误算为本笔新增。
+- 碎岩普通编号 `$FB` 只是待决备选；不自动覆盖 DIVE、挪动已使用的招式或接入野外动画。
+
+---
+
+# CLEAN REF-370｜Surf/Fly 防回归注意事项
+
+- `CollisionCheckOnWater` 内 `callab JohtoOverworldSurfDecision` 会影响 BC/标志寄存器，返回关东旧岸边判断之前必须从 `wTileInFrontOfPlayer` 恢复 `C`；不能通过改双子岛 `.blk` 或全关东 `.tilecoll` 掩盖。
+- Fly 特殊点浏览顺序不等于地理序号；关东独立锚点索引须与浏览表一起检查，且不得改动已有解锁事件位。
+- 城都 Fly 标题窗口单行只有 11 格；`Lake of Rage` 长 12，需用 `Lake of_Rage` 两行控制编码。普通 Town Map 的同名项是独立表，不可假定 Fly 会自动同步。
+- `REF-370@` 版号变更会让多个冻结为 `REF-369@` 的历史专项审计失败；后续需要逐步升级历史门禁，而不是删除检查或冒充全仓 PASS。
+
+---
+
 # CLEAN REF-369｜当前有效踩坑与验收保护
 
 - **不要以版本／注释替代真实行为验证**：静态检查应检查实际 Save、落洞、脚本、Warp 路由和目标地图首帧。REF-369C/D 将 Save 修复放错路径或使用图块重载没有解决花屏；最终需要保留隐藏精灵的合法 Picture ID，不能用零 ID 隐藏。

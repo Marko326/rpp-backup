@@ -74,7 +74,7 @@ def water_coordinates(source: str, start: str, end: str) -> set[tuple[int, int]]
 def shore_branch_valid(overworld: str, helper: str) -> bool:
     """ROM0 must retain both ABI flags and the real C register shore tile."""
     block = routine(overworld, 'CollisionCheckOnWater')
-    return bool(re.search(
+    johto = bool(re.search(
         r'callab JohtoOverworldSurfDecision\s+'
         r'jr nc, \.johtoSurfNotWater\s+'
         r'jp z, \.noCollision\s+'
@@ -84,6 +84,14 @@ def shore_branch_valid(overworld: str, helper: str) -> bool:
         r'ld a, \[wTileInFrontOfPlayer\]\s+'
         r'ld c, a\s+'
         r'jp \.checkIfNextTileIsPassable', block))
+    # Kanto uses the same passability scan, but the farcall has overwritten C.
+    # Keep the reload BEFORE testing the legacy $14/$32/$48 shore exceptions.
+    kanto = bool(re.search(
+        r'\.legacySurfTile\s+'
+        r'ld a,\s*\[wTileInFrontOfPlayer\]\s+'
+        r'ld c,\s*a\s+'
+        r'cp a,\s*\$14', block))
+    return johto and kanto
 
 
 def dispatcher_contract_ok(banked: str) -> bool:
