@@ -132,10 +132,10 @@ LoadJohtoPilotFlyTownMap::
     ld a, 6 ; existing Olivine Fly row, requires unlocked visit
     jp .startSelect
 .startCianwood
-    ld a, 8 ; existing Cianwood Fly row, requires unlocked visit
+    ld a, 7 ; Gold Cianwood Fly row, requires unlocked visit
     jp .startSelect
 .startMahogany
-    ld a, 7 ; existing Mahogany Fly row, requires unlocked visit
+    ld a, 8 ; Gold Mahogany Fly row, requires unlocked visit
     jp .startSelect
 .startBlackthorn
     ld a, 10 ; existing Blackthorn City Fly row, requires unlocked visit
@@ -212,7 +212,7 @@ LoadJohtoPilotFlyTownMap::
 	jr nz, .previousCity
 	ld a, 1
 	ld [wFlyLocationsAxis], a
-	ld a, 7 ; DOWN from Lake of Rage -> Mahogany Town side
+	ld a, 8 ; DOWN from Lake of Rage -> Mahogany Town side
 	jr .previousStore
 .previousCity
 	ld a, [wWhichTownMapLocation]
@@ -442,10 +442,10 @@ JohtoPilotFlyDestinations:
 	dw .nameEcruteak, .warpEcruteak
 	db JOHTO_OLIVINE_CITY_LOCAL_ID, EVENT_JOHTO_FLY_OLIVINE / 8, (1 << (EVENT_JOHTO_FLY_OLIVINE % 8)), 76, 44
 	dw .nameOlivine, .warpOlivine
-	db JOHTO_MAHOGANY_TOWN_LOCAL_ID, EVENT_JOHTO_FLY_MAHOGANY / 8, (1 << (EVENT_JOHTO_FLY_MAHOGANY % 8)), 60, 116
-	dw .nameMahogany, .warpMahogany
 	db JOHTO_CIANWOOD_CITY_LOCAL_ID, EVENT_JOHTO_FLY_CIANWOOD / 8, (1 << (EVENT_JOHTO_FLY_CIANWOOD % 8)), 116, 28
 	dw .nameCianwood, .warpCianwood
+	db JOHTO_MAHOGANY_TOWN_LOCAL_ID, EVENT_JOHTO_FLY_MAHOGANY / 8, (1 << (EVENT_JOHTO_FLY_MAHOGANY % 8)), 60, 116
+	dw .nameMahogany, .warpMahogany
 	db JOHTO_LAKE_OF_RAGE_LOCAL_ID, EVENT_JOHTO_FLY_LAKE_OF_RAGE / 8, (1 << (EVENT_JOHTO_FLY_LAKE_OF_RAGE % 8)), 44, 116
 	dw .nameLake, .warpLake
 	db JOHTO_BLACKTHORN_CITY_LOCAL_ID, EVENT_JOHTO_FLY_BLACKTHORN / 8, (1 << (EVENT_JOHTO_FLY_BLACKTHORN % 8)), 60, 140
@@ -479,7 +479,7 @@ ASSERT .end - JohtoPilotFlyDestinations == JOHTO_FLY_TOWN_COUNT * 9
 .nameCianwood: db "Cianwood_City@"
 .warpCianwood:
 	FLYWARP_DATA 15, 44, 23
-.nameLake: db "Lake of Rage@"
+.nameLake: db "Lake of_Rage@"
 .warpLake:
 	FLYWARP_DATA 20, 29, 21
 .nameBlackthorn: db "Blackthorn_City@"

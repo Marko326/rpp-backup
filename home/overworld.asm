@@ -2112,6 +2112,7 @@ CollisionCheckOnWater::
 	jp .checkIfNextTileIsPassable
 .legacySurfTile
 	ld a,[wTileInFrontOfPlayer] ; tile in front of player
+	ld c,a ; farcall clobbers C; restore the real Kanto shore tile
 	cp a,$14 ; water tile
 	jr z,.noCollision ; keep surfing if it's a water tile
 	cp a,$32 ; either the left tile of the S.S. Anne boarding platform or the tile on eastern coastlines (depending on the current tileset)

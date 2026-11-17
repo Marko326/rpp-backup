@@ -599,101 +599,109 @@ BuildSpecialFlyLocationsList::
 	ret
 
 BuildSpecialFlyLocationsListFromCityAnchor::
-; Switch from the Fly city axis to the special axis without losing the current
-; geographic position. Special selectors do not always equal their TownMapOrder
-; entry (Mt. Moon, Rock Tunnel, Safari, Seafoam, and Victory Road use aliases),
-; so every special row carries an explicit TownMapOrder anchor.
+; Match ROM-1.46: from a city, find the geographically nearest unlocked
+; special in the requested direction; once on the special axis, Left/Right
+; traverse the independent preferred-order list (not geography order).
 ;
-; in:  D = 0 for Left/previous, 1 for Right/next
-;      E = currently selected city map
-; out: DE = list boundary pointer for the existing moveSpecialLeft/Right loops
+; in:  D = 0 Left, 1 Right; E = current city map selector
+; out: DE = boundary pointer consumed by moveSpecialLeft/Right
 ;      carry set = Right, carry clear = Left
-;      wBuffer rebuilt as the special Fly list
+;      wBuffer = special Fly list (leading/end sentinels, locked=$fe)
+; Keep wBuffer + 25 for the direction: the 14-entry list ends at +15.
 	push de
 	call BuildSpecialFlyLocationsList
 	pop de
 	ld a, d
-	push af ; direction
-	ld c, e ; selected city selector
+	ld [wBuffer + 25], a
+	; Find the current city in the ordinary geographic TownMapOrder.
 	ld hl, TownMapOrderAnchorMapIDs
-	ld de, SpecialFlyLocationEntries
-	ld b, 0 ; number of special anchors before the selected city
-.findBoundary
+	ld b, 0
+.findCityAnchor
 	ld a, [hli]
 	cp $ff
 	jr z, .cityNotFound
-	cp c
-	jr z, .haveBoundary
-	; IMPORTANT: SpecialFlyLocationEntries is kept in TownMapOrder order. When this Town Map
-	; entry is the next special anchor, advance the special boundary by one row.
-	push bc
-	push af
+	cp e
+	jr z, .haveCityAnchor
+	inc b
+	jr .findCityAnchor
+.cityNotFound
+	ld b, 0 ; same safe Pallet fallback as the previous implementation
+.haveCityAnchor
+	; Scan ALL special entries, even though their display order is not sorted
+	; geographically.  Keep closest distance in C and best list pointer on
+	; stack; equal-distance ties keep the earliest ROM-1.46-style list entry.
+	ld de, 0
+	push de
+	ld hl, SpecialFlyAnchorIndices
+	ld de, wBuffer + 1
+	ld c, $ff
+.scanCandidate
 	ld a, [de]
 	cp $ff
-	jr z, .noMoreSpecialAnchors
-	inc de
-	ld a, [de]
-	ld b, a ; next special TownMapOrder anchor
-	dec de
-	pop af
-	cp b
-	pop bc
-	jr nz, .findBoundary
-	inc b
-	inc de
-	inc de
-	inc de
-	inc de ; next 4-byte special row
-	jr .findBoundary
-.noMoreSpecialAnchors
-	pop af
-	pop bc
-	jr .findBoundary
-.cityNotFound
-	; Defensive fallback. City-axis selectors should all exist in TownMapOrder; if
-	; a future entry does not, treat it as being before the first special anchor.
-	ld b, 0
-.haveBoundary
-	; Convert the special count to a pointer at the city/special boundary.
-	; Right's existing loop increments first, so it starts at wBuffer + count.
-	; Left's loop decrements first, so it starts one byte later.
-	ld hl, wBuffer
-	ld c, b
-.positionBoundary
-	ld a, c
+	jr z, .scanDone
+	cp $fe
+	jr z, .nextCandidate
+	ld a, [wBuffer + 25]
 	and a
-	jr z, .boundaryReady
+	jr z, .leftCandidate
+	ld a, [hl] ; Right: special - city, only nonnegative distances
+	sub b
+	jr c, .nextCandidate
+	jr .compareDistance
+.leftCandidate
+	ld a, b ; Left: city - special, only nonnegative distances
+	sub [hl]
+	jr c, .nextCandidate
+.compareDistance
+	cp c
+	jr nc, .nextCandidate
+	ld c, a
+	pop af ; discard previous best pointer
+	push de
+.nextCandidate
 	inc hl
-	dec c
-	jr .positionBoundary
-.boundaryReady
-	pop af ; direction
+	inc de
+	jr .scanCandidate
+.scanDone
+	pop de ; chosen special pointer, or zero if there is no candidate here
+	ld a, d
+	or e
+	jr z, .wrapDirection
+	ld a, [wBuffer + 25]
 	and a
-	jr nz, .returnRight
-	inc hl ; Left pre-decrements to the previous special entry
-	ld d, h
-	ld e, l
-	and a ; clear carry = Left
+	jr z, .selectedLeft
+	dec de ; caller's Right loop first increments HL
+	scf
 	ret
-.returnRight
-	ld d, h
-	ld e, l
-	scf ; carry = Right
+.selectedLeft
+	inc de ; caller's Left loop first decrements HL
+	and a
+	ret
+.wrapDirection
+	ld a, [wBuffer + 25]
+	and a
+	jr z, .wrapLeft
+	ld de, wBuffer ; Right starts at first unlocked entry
+	scf
+	ret
+.wrapLeft
+	ld de, wBuffer + 1 + (SpecialFlyLocationEntriesEnd - SpecialFlyLocationEntries) / 4
+	and a ; Left starts at last unlocked entry
 	ret
 
 SpecialFlyLocationEntries:
 	; selector, TownMapOrder anchor, flag-byte offset (0=flag2, 1=flag1), bit mask
-	; Order follows normal Town Map geography. The anchor column makes aliases
-	; explicit instead of assuming every Fly selector appears directly in the order.
+	; ROM-1.46 special-axis order, with RPP-only Mt. Moon Square retained.
+	; Anchor column is geographic map identity, NOT the list position.
 	db VIRIDIAN_FOREST,         VIRIDIAN_FOREST,          0, %00000100 ; flag2 bit 2
 	db DIGLETTS_CAVE_EXIT,      DIGLETTS_CAVE_EXIT,       0, %00001000 ; flag2 bit 3, Route 2 side
 	db MT_MOON_3,               MT_MOON_1,                1, %00000001 ; flag1 bit 0
 	db MT_MOON_SQUARE,          MT_MOON_SQUARE,           1, %00000010 ; flag1 bit 1
 	db UNKNOWN_DUNGEON_1,       UNKNOWN_DUNGEON_1,        1, %00100000 ; flag1 bit 5, Cerulean Cave
 	db BILLS_HOUSE,             BILLS_HOUSE,              1, %01000000 ; flag1 bit 6, Sea Cottage
-	db DIGLETTS_CAVE_ENTRANCE, DIGLETTS_CAVE_ENTRANCE,  0, %00010000 ; flag2 bit 4, Route 11 side
 	db ROCK_TUNNEL_1,           ROCK_TUNNEL_POKECENTER,   1, %00000100 ; flag1 bit 2
 	db POWER_PLANT,             POWER_PLANT,              1, %00001000 ; flag1 bit 3
+	db DIGLETTS_CAVE_ENTRANCE, DIGLETTS_CAVE_ENTRANCE,  0, %00010000 ; flag2 bit 4, Route 11 side
 	db CELADON_MART_ROOF,       CELADON_MART_ROOF,        0, %00100000 ; flag2 bit 5
 	db SAFARI_ZONE_ENTRANCE,    SAFARI_ZONE_EAST,         1, %10000000 ; flag1 bit 7
 	db SEAFOAM_ISLANDS_1,       SEAFOAM_ISLANDS_2,        1, %00010000 ; flag1 bit 4, east side
@@ -701,6 +709,14 @@ SpecialFlyLocationEntries:
 	db VICTORY_ROAD_1,          VICTORY_ROAD_3,           0, %00000001 ; flag2 bit 0
 SpecialFlyLocationEntriesEnd:
 	db $ff
+
+; Geographic TownMapOrder indices parallel to the preferred-order entries.
+; Keep aligned if entries change. City -> special selection uses these indices,
+; while special -> city still uses the original selector anchors above.
+SpecialFlyAnchorIndices:
+	db 4, 5, 8, 9, 11, 15, 22, 24, 20, 30, 41, 44, 45, 51
+SpecialFlyAnchorIndicesEnd:
+ASSERT SpecialFlyAnchorIndicesEnd - SpecialFlyAnchorIndices == (SpecialFlyLocationEntriesEnd - SpecialFlyLocationEntries) / 4
 
 
 MarkSpecialFlyLocationVisited::
