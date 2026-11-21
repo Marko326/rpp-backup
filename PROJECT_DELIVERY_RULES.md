@@ -1,3 +1,9 @@
+# CLEAN REF-373｜当前正式清理交付（以自动导出项目要求为准）
+
+实际用户工作区：`REF-373O.patch`（未提交），确认分支 `常规功能备份`，导出 HEAD `d6ddd32ecf2d44e8476ea7a6afaa55ee00678523`（REF-372）。正式目标 `REF-373@`。涉及 `tools/` 专项审计，因此模式 A 三补丁两日志，两笔提交；01 当前O→CLEAN 与03 HEAD→CLEAN互斥，02 仅隔离工具/文档。ROM编译、MAP和用户Git Commit/Push仍需用户执行。旧版审核失败和可视验收范围见 `docs/CLEAN_REF373_ROCK_SMASH_FINAL_ACCEPTANCE.md`。
+
+---
+
 # CLEAN REF-372｜当前正式提交准备（以自动导出项目要求为准）
 
 最新有效正式基线为导出记录的 REF-371@／`58d15635e269d0e5d51365894decc22935002aec`；目标游戏版本 `REF-372@`。累计未提交差异同时包括游戏功能与工具审计，遵照 `RPP_PROJECT_CONTEXT/03_PROJECT_REQUIREMENTS.txt` 的模式 A：**3份补丁、2份日志、分两笔提交**。该文件以下的历史版本规则不作为本轮提交指令。完整核验和验收边界见 `docs/CLEAN_REF372_TMHM_FINAL_ACCEPTANCE.md`。

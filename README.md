@@ -584,8 +584,8 @@ For a list of features, check out [**FEATURES.md**](FEATURES.md).
 ### Q: Are all Pokémon available?
 A: Yes, all 208 Pokémon that are included in the game are available without needing to trade with another person.
 
-### Q: How do you get Dive?
-A: Dive is not available because the functionality hasn't been added yet. It will be in v4.
+### Q: How do you get Rock Smash?
+A: A Move Tutor on Route 36 can teach Rock Smash to eligible Pokémon for ¥500. Face a cracked rock and press A to break it with a party Pokémon that knows Rock Smash. The old, unused Dive move slot has been repurposed, while TM08 remains Body Slam.
 
 ### Q: Where is the Move Deleter?
 A: The house between Fuchsia City's Gym and Pokémon Center.
