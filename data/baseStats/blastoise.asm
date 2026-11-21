@@ -12,7 +12,7 @@ dw BlastoisePicFront
 dw BlastoisePicBack
 ; move tutor compatibility flags
 	m_tutor 3
-	m_tutor 11
+	m_tutor 11,12
 ; learnset
 	tmlearn 1,5,6,8
 	tmlearn 9,10,11,12,13,14,15,16

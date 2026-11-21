@@ -81,8 +81,8 @@ ChargeEffect_:
 .notFly
 	call GetCurrentMoveID
 	ld [wChargeMoveNum], a
-	; DIVE is currently unused and intentionally has no dedicated
-	; invulnerability/charge-text path yet.
+	; Rock Smash replaced the unused Dive slot. Charge protection here still
+	; applies only to Fly and Dig, not to the ordinary Rock Smash effect.
 	cp DIG
 	jr nz, .notDigOrFly
 	set Invulnerable, [hl] ; mon is now invulnerable to typical attacks (fly/dig)

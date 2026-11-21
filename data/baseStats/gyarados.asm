@@ -12,7 +12,7 @@ dw GyaradosPicFront
 dw GyaradosPicBack
 ; move tutor compatibility flags
 	m_tutor 6
-	m_tutor 0
+	m_tutor 12
 ; learnset
 	tmlearn 6,8
 	tmlearn 9,10,11,12,13,14,15,16

@@ -163,6 +163,9 @@ StatSideEffectChanceTable:
 	db METEOR_MASH,  $33
 	db CRUNCH,       $33
 
+; 50% (128/256), matching Gold Rock Smash's Defense drop.
+	db ROCK_SMASH,  $80
+
 ; 30% (77/256 = 30.08%)
 	db IRON_TAIL,    $4d
 	db STEEL_WING,   $4d ; RPP custom balance: 30% user Defense +1

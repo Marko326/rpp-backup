@@ -759,8 +759,11 @@ SpritePaletteAssignments: ; Characters on the overworld
 
 	; 0x63: SPRITE_JOHTO_OFFICER (Gold PAL_NPC_RED equivalent; keep SPRITE_GUARD unchanged)
 	db PAL_OW_RED
+
+	; 0x64: SPRITE_SMASHABLE_ROCK (Gold SPRITE_ROCK, not Strength boulder)
+	db PAL_OW_ROCK
 SpritePaletteAssignmentsEnd::
-ASSERT SpritePaletteAssignmentsEnd - SpritePaletteAssignments == SPRITE_JOHTO_OFFICER
+ASSERT SpritePaletteAssignmentsEnd - SpritePaletteAssignments == SPRITE_SMASHABLE_ROCK
 
 
 AnimationTileset1Palettes:

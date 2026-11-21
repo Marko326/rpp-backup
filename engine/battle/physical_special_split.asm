@@ -358,7 +358,7 @@ _PhysicalSpecialSplit:: ;Determines if a move is Physical or Special
 	db PHYSICAL;Sacred Fire
 	db SPECIAL ;Aeroblast
 	db SPECIAL ;AncientPower
-	db PHYSICAL;Dive (Unused)
+	db PHYSICAL;Rock Smash
     db SPECIAL ;Luster Purge
     db SPECIAL ;Psystrike
     ; MOV-5.61.31: Iron Head is a physical Steel attack.

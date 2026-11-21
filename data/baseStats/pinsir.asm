@@ -12,7 +12,7 @@ dw PinsirPicFront
 dw PinsirPicBack
 ; move tutor compatibility flags
 	m_tutor 0
-	m_tutor 0
+	m_tutor 12
 ; learnset
 	tmlearn 3,5,6,8
 	tmlearn 9,10,15

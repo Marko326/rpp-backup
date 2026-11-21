@@ -100,7 +100,7 @@ ASSERT BANK(JohtoRoute40RuntimeHeader) == BANK(JohtoRoute40Blocks)
 ASSERT BANK(JohtoRoute41RuntimeHeader) == BANK(JohtoRoute41Blocks)
 ASSERT BANK(JohtoCianwoodRuntimeHeader) == BANK(JohtoCianwoodBlocks)
 
-; Gold readable signs only. All event/NPC/indoor content remains deferred.
+; Gold signs and smash rocks; other NPC/item/indoor content remains deferred.
 JohtoRoute40RuntimeObjects::
     db $35 ; Gold water border
     db 0
@@ -124,7 +124,13 @@ JohtoCianwoodRuntimeObjects::
     db 43, 24, 3
     db 47, 19, 4
     db 32, 8, 5
-    db 0
+    db 6 ; Gold Cianwood's six breakable rocks, on FLOOR; no Strength flags
+    object SPRITE_SMASHABLE_ROCK, 8, 16, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $6
+    object SPRITE_SMASHABLE_ROCK, 11, 15, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $6
+    object SPRITE_SMASHABLE_ROCK, 6, 24, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $6
+    object SPRITE_SMASHABLE_ROCK, 5, 29, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $6
+    object SPRITE_SMASHABLE_ROCK, 10, 27, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $6
+    object SPRITE_SMASHABLE_ROCK, 7, 17, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $6
 
 JohtoRoute40TextPointers:
     dw JohtoRoute40SignText
@@ -143,6 +149,7 @@ JohtoCianwoodTextPointers:
     dw JohtoCianwoodCenterSignText
     dw JohtoCianwoodPharmacySignText
     dw JohtoCianwoodStudioSignText
+    dw JohtoCianwoodSmashRockText373E ; defensive text pointer for all six rocks
 JohtoCianwoodSignText:
     text "CIANWOOD CITY"
     done
@@ -161,6 +168,11 @@ JohtoCianwoodPharmacySignText:
     db "@"
 JohtoCianwoodStudioSignText:
     text "PHOTO STUDIO"
+    done
+    db "@"
+JohtoCianwoodSmashRockText373E:
+    text "This rock looks"
+    line "breakable."
     done
     db "@"
 

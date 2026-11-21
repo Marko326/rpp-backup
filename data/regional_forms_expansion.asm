@@ -20,7 +20,7 @@ HisuiGrowlitheBaseStats::
 	dw HisuiGrowlithePicFront
 	dw HisuiGrowlithePicBack
 	m_tutor 0
-	m_tutor 0
+	m_tutor 12
 	m_tutor 0
 	m_tutor 0
 	db 5 ; stock growth rate
@@ -83,7 +83,7 @@ HisuiArcanineBaseStats::
 	dw HisuiArcaninePicFront
 	dw HisuiArcaninePicBack
 	m_tutor 0
-	m_tutor 0
+	m_tutor 12
 	m_tutor 0
 	m_tutor 0
 	db 5 ; stock growth rate
@@ -446,7 +446,7 @@ GalarSlowkingBaseStats::
 	dw GalarSlowkingPicFront
 	dw GalarSlowkingPicBack
 	m_tutor 8
-	m_tutor 11
+	m_tutor 11,12
 	m_tutor 0
 	m_tutor 0
 	db 0 ; stock growth rate
@@ -507,7 +507,7 @@ PaldeaBlazeTaurosBaseStats::
 	dw PaldeaBlazeTaurosPicFront
 	dw PaldeaBlazeTaurosPicBack
 	m_tutor 0
-	m_tutor 0
+	m_tutor 12
 	m_tutor 0
 	m_tutor 0
 	db 5 ; stock growth rate

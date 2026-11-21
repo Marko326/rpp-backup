@@ -13,7 +13,7 @@ dw MewPicFront
 dw MewPicBack
 ; move tutor compatibility flags
 	m_tutor 1,2,3,5,6,7,8
-	m_tutor 9,10,11
+	m_tutor 9,10,11,12
 ; learnset
 	tmlearn 1,2,3,4,5,6,7,8
 	tmlearn 9,10,11,12,13,14,15,16

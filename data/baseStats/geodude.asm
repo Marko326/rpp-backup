@@ -13,7 +13,7 @@ dw GeodudePicFront
 dw GeodudePicBack
 ; move tutor compatibility flags
 	m_tutor 0
-	m_tutor 9,10
+	m_tutor 9,10,12
 ; learnset
 	tmlearn 1,6,8
 	tmlearn 9,10

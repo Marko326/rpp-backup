@@ -10,7 +10,7 @@ MoveTutorMoves: ; A list of all moves taught by move tutors, their location as a
 	db THUNDERPUNCH ; Celadon Mansion 1F
 	db FIRE_PUNCH   ; Celadon Mansion 1F
 	db ICE_PUNCH    ; Celadon Mansion 1F
-	db 0 ; placeholder
+	db ROCK_SMASH   ; Tutor #12: Route 36, Gold TM08 eligibility
 	db 0 ; placeholder
 	db 0 ; placeholder
 	db 0 ; placeholder

@@ -1,8 +1,8 @@
 ; MOVE-5.62.187: Metronome child is a temporary full move identity, not a
 ; replacement of the actor's learned/Transform/Mimic slot. Both sides share
-; the exact same 9-bit rejection sampler (ordinary 1..DIVE-1 + EXT 1..40).
+; the exact same 9-bit rejection sampler (ordinary 1..ROCK_SMASH-1 + EXT 1..40).
 ; Uniform over 290 candidates before rejecting the original two exclusions:
-; METRONOME and STRUGGLE. Legacy Dive and later IDs stay excluded.
+; METRONOME and STRUGGLE. Legacy slot $FB and later IDs stay excluded by the existing sampler; Rock Smash is tutor-only.
 ; BattleRandomFar returns its byte in E; far calls overwrite A/B/C/HL.
 SECTION "Metronome Full Identity Selector", ROMX
 
@@ -15,17 +15,17 @@ MetronomePickFullIdentity_::
 	and 1 ; one more random bit gives a 0..511 uniform draw
 	jr nz, .highRange
 	ld a, d
-	cp DIVE - 1 ; indices 0..249 are ordinary move IDs 1..250
+	cp ROCK_SMASH - 1 ; indices 0..249 are ordinary move IDs 1..250
 	jr c, .ordinary
 	; lower 250..255 represent EXT ordinals 1..6
-	sub DIVE - 2
+	sub ROCK_SMASH - 2
 	jr .extended
 .highRange
 	ld a, d
 	; upper 256..289 represent EXT ordinals 7..40
-	cp NUM_EXTENDED_MOVES - (256 - (DIVE - 1))
+	cp NUM_EXTENDED_MOVES - (256 - (ROCK_SMASH - 1))
 	jr nc, .pickMoveLoop
-	add 256 - (DIVE - 1) + 1
+	add 256 - (ROCK_SMASH - 1) + 1
 .extended
 	ld [wExtendedActiveMoveOrdinal], a
 	jr .storeChild

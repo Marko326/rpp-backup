@@ -261,6 +261,11 @@ PlayExtendedOrbProjectile:
 	callba PlayGoldIcyWindAnimation
 	ret
 .notIcyWind
+	cp ROCK_SMASH
+	jr nz, .notRockSmash
+	callba PlayGoldRockSmashAnimation
+	ret
+.notRockSmash
 	cp EARTH_POWER
 	jr nz,.notEarthPower
 	; ANM-5.61.102: compact Ember + Rock Throw eruption renderer lives in bank $3D.
@@ -738,7 +743,7 @@ ExtendedMoveAnimationPointers:
 	dw SacredFireExtAnim            ; SACRED_FIRE
 	dw AeroblastExtAnim             ; AEROBLAST
 	dw AncientpowerExtAnim          ; ANCIENTPOWER
-	dw DiveExtAnim                  ; DIVE
+	dw RockSmashExtAnim             ; ROCK_SMASH
 	dw LusterPurgeExtAnim           ; LUSTER_PURGE
 	dw MindBlastExtAnim             ; MIND_BLAST
 	dw IronHeadExtAnim              ; IRON_HEAD
@@ -2208,16 +2213,14 @@ AncientpowerExtAnimEnd:
 		fail "extended move animation recipe exceeds wBuffer"
 	ENDC
 
-DiveExtAnim:
-	db DiveExtAnimEnd - DiveExtAnimData
-DiveExtAnimData:
-	db SE_WATER_DROPLETS_EVERYWHERE,$38
-	db SE_SLIDE_MON_DOWN,$48
-	db $06,$37,$1A
-	db SE_SLIDE_MON_UP,$FF
+RockSmashExtAnim:
+	db RockSmashExtAnimEnd - RockSmashExtAnimData
+RockSmashExtAnimData:
+	; C2 calls the original Gold Rock Smash emitter through RPP's shared rocks.
+	db EXT_ANIM_SHADOW_BALL_PROJECTILE
 	db $FF
-DiveExtAnimEnd:
-	IF DiveExtAnimEnd - DiveExtAnimData > 30
+RockSmashExtAnimEnd:
+	IF RockSmashExtAnimEnd - RockSmashExtAnimData > 30
 		fail "extended move animation recipe exceeds wBuffer"
 	ENDC
 

@@ -12,7 +12,7 @@ dw RhyhornPicFront
 dw RhyhornPicBack
 ; move tutor compatibility flags
 	m_tutor 0
-	m_tutor 0
+	m_tutor 12
 ; learnset
 	tmlearn 3,5,6,7,8
 	tmlearn 9,10,13,14,16 ; REF-372: align TM12 with US Red

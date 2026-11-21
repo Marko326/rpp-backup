@@ -13,7 +13,7 @@ dw LugiaPicFront
 dw LugiaPicBack
 ; move tutor compatibility flags
 	m_tutor 0
-	m_tutor 0
+	m_tutor 12
 ; include learnset directly
 	tmlearn 4,6,8
 	tmlearn 9,10,13,14,15,16

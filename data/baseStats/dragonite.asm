@@ -12,7 +12,7 @@ dw DragonitePicFront
 dw DragonitePicBack
 ; move tutor compatibility flags
 	m_tutor 6
-	m_tutor 9,10,11
+	m_tutor 9,10,11,12
 ; learnset
 	tmlearn 2,4,6,7,8
 	tmlearn 9,10,11,12,13,14,15,16

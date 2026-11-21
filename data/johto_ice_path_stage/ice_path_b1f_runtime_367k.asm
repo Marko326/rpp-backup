@@ -480,11 +480,25 @@ JohtoIcePathB1FBoulderFellText369G:
 ; shake steps. Unlike the Burned Tower scene this uses +/-2 pixel SCY.
 ; One Gold movement step here is held for two project display frames.
 ; Resting step_sleep 16 happens in the caller AFTER restoring hSCY.
+; Same Gold earthquake motion engine with two script-specific durations.
+; REF-373I video parity: Gold's 20-step earthquake 84 yields about 38
+; visible shake frames in the reference capture (the final map update
+; restores the base offset). RPP's direct SCY loop held 20 full steps =
+; 40 display frames. Hold 19 +/-2px steps, 2 display frames each, to
+; match the observed 38-frame shake; the Gold script count remains 20.
+; Ice Path B1F's separate 16-step entry is unchanged.
+JohtoRockSmashGoldQuake373F::
+    ld b, 19 ; video-aligned visible shake: 38 display frames
+    ld c, 2
+    jr JohtoIcePathGoldQuake369M.withTiming
+
 JohtoIcePathGoldQuake369M::
+    ld b, 16 ; Gold Ice Path earthquake 80 ($50), unchanged
+    ld c, 2
+.withTiming
     ld a, [hSCY]
     ld d, a
     ld e, 2
-    ld b, 16
 .shakeLoop
     ld a, e
     xor $fc ; alternate +2 and -2, never +/-1
@@ -493,14 +507,13 @@ JohtoIcePathGoldQuake369M::
     ld [hSCY], a
     push bc
     push de
-    ld c, 2
     call DelayFrames
     pop de
     pop bc
     dec b
     jr nz, .shakeLoop
     ld a, d
-    ld [hSCY], a ; restore before static wait and text
+    ld [hSCY], a ; restore before static wait and rock flicker
     ret
 
 ; Distinguish Gold PIT from cave FLOOR/ICE before the stock boulder action.

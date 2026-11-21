@@ -151,6 +151,7 @@ SPRITE_LEAF EQU SPRITE_GAMEBOY_KID_COPY ; unused duplicate slot for linked Green
 	const SPRITE_TOWN_MAP                  ; $62
 	const SPRITE_BENCH_GUY                 ; $63
 	const SPRITE_JOHTO_OFFICER             ; $64 ; Gold Officer mapped to male Guard sheet + red palette
+	const SPRITE_SMASHABLE_ROCK             ; $65 ; Gold SPRITE_ROCK, separate from Strength boulder
 	
 	
 ; Variable Sprite IDs Here
@@ -168,6 +169,7 @@ TRAINER EQU $40
 OW_POKEMON EQU $80
 
 BOULDER_MOVEMENT_BYTE_2 EQU $10
+SMASHABLE_ROCK_MOVEMENT_BYTE_2 EQU $11 ; Rock Smash sprite, never Strength
 
 ; sprite facing directions
 SPRITE_FACING_DOWN  EQU $00

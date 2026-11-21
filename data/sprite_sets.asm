@@ -192,6 +192,8 @@ SpriteSets:
 ; Shared Johto outdoor sprite set from the reference branch FLY-5.62.144.
 ; Slots 1-9 include the current New Bark ferry NPC and Route 29 stand-ins.
 ; The final two 4-tile sprites must remain last; do not shuffle Kanto sets.
+; The Gold four-tile smashable-rock sprite occupies the temporary former
+; Berry Tree slot, without changing the existing Strength boulder sprite.
 ; sprite set $0b
 	db SPRITE_SAILOR
 	db SPRITE_GAMBLER
@@ -203,7 +205,7 @@ SpriteSets:
 	db SPRITE_HIKER
 	db SPRITE_BLACK_HAIR_BOY_1
 	db SPRITE_BALL
-	db SPRITE_BERRY_TREE
+	db SPRITE_SMASHABLE_ROCK
 
 SpriteSheetPointerTable:
 	; SPRITE_RED
@@ -717,5 +719,10 @@ SpriteSheetPointerTable:
 	dw GuardSprite
 	db $c0 ; two-frame 12-tile human sprite
 	db BANK(GuardSprite)
+
+	; SPRITE_SMASHABLE_ROCK: separate 16x16 Gold overworld Rock, not Strength Boulder.
+	dw SmashableRockSprite373F
+	db $40 ; one-frame 4 tiles
+	db BANK(SmashableRockSprite373F)
 SpriteSheetPointerTableEnd::
-ASSERT SpriteSheetPointerTableEnd - SpriteSheetPointerTable == SPRITE_JOHTO_OFFICER * 4
+ASSERT SpriteSheetPointerTableEnd - SpriteSheetPointerTable == SPRITE_SMASHABLE_ROCK * 4

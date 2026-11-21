@@ -78,6 +78,7 @@ DamageFeedbackOverrides:
 	; Normal Bite already uses the same feedback in both directions.
 	db BITE, 5, 2
 	db SHADOW_BALL, 4, 1
+	db ROCK_SMASH,  4, 1 ; Same player target blink / enemy vertical recoil as Shadow Ball.
 	db VOLT_TACKLE, 0, 1 ; VTA-5.62.43: player stock; enemy vertical hit feedback.
 	db ENERGY_BALL, 4, 1 ; ANM-5.62.05: custom impact is followed by standard blink/vertical hit feedback.
 	db AURA_SPHERE, 4, 1 ; AUR-5.62.36: standard post-impact feedback

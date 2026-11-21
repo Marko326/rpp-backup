@@ -137,7 +137,16 @@ HandleBoulderInteraction::
 	call GetSpriteMovementByte2Pointer
 	ld a, [hl]
 	cp BOULDER_MOVEMENT_BYTE_2
+	jr z, .isStrengthBoulder
+	cp SMASHABLE_ROCK_MOVEMENT_BYTE_2
 	jr nz, .notBoulder
+	ld a, b
+	ld [wBoulderSpriteIndex], a ; Text2 reuses hSpriteIndexOrTextID
+	call RockSmashObjectInteraction373A
+	xor a
+	ld [wWhichTrade], a
+	ret
+.isStrengthBoulder
 
 	; From here on, own the complete text lifecycle just like CUT and SURF.
 	call Text2_EnterTheText
@@ -197,6 +206,189 @@ HandleBoulderInteraction::
 .notBoulder
 	ld a, 1
 	ld [wWhichTrade], a
+	ret
+
+; REF-373A: Gold-style smashable rock sprite, sharing existing A-button
+; interaction/text, party-move detection and object-state arrays.
+; Map reload legitimately respawns the rock, as in Gold. No save flags.
+RockSmashObjectInteraction373A:
+	call Text2_EnterTheText
+	ld d, ROCK_SMASH
+	call HasPartyMove
+	jr nz, .needMove
+	ld hl, WantToSmashRockText373A
+	call PrintTextAndYesNoChoice
+	jr nz, .close
+	; Gold closes the choice box before shaking the overworld.
+	call Text3_DrakesDeception
+	; REF-373O: dynamically prepare the two off-screen BG rows for this
+	; camera position, using the stock VBlank row redraw. The text/window
+	; lifecycle above is finished; never change BG tiles during Yes/No.
+	call RockSmashPrepareVerticalMargins373O
+	ld a, GSSFX_BURNED_TOWER_STRENGTH
+	call PlaySound ; start alongside the quake, not after a full sound wait
+	; Gold earthquake 84: match the recorded visible shake duration
+	; (38 frames) with two display frames per shake step. Gold's script
+	; step_sleep overlaps the shake, not an extra 20-frame pause.
+	callba JohtoRockSmashGoldQuake373F
+	; REF-373I video parity: Gold shows four more neutral frames between
+	; the final shake and the first rock flicker than REF-373H did.
+	ld c, 4
+	call DelayFrames
+	; Gold rock_smash 10: flicker the *rock object* for ten movement
+	; ticks (two display frames per tick) before removing it.
+	; The shared Strength boulder is not involved.
+	call RockSmashBlink373G
+	; Keep the source sprite's picture ID intact. Only invalidate its
+	; rendered frame and map coordinates, as proven by Ice Path PIT rocks.
+	ld a, [wBoulderSpriteIndex]
+	swap a
+	ld e, a
+	ld d, 0
+	ld hl, wSpriteStateData1 + 2
+	add hl, de
+	ld [hl], $ff
+	ld hl, wSpriteStateData2 + 4
+	add hl, de
+	ld [hl], $ff
+	inc hl
+	ld [hl], $ff
+	call UpdateSprites
+	ret ; the yes/no text was already closed before the effect
+.needMove
+	ld hl, RockNeedsSmashText373A
+	call PrintText
+	call ManualTextScroll
+.close
+	jp Text3_DrakesDeception
+
+; REF-373O: Rock Smash SCY scroll margin, derived from the LIVE map-view
+; VRAM pointer, not the static map-load addresses used by REF-373N.
+; At a stationary overworld camera hSCY is tile-aligned, and the BG map
+; is a 32x32 torus. SCY -2 exposes the row above the 20x18 view; SCY +2
+; exposes the row immediately below it. Duplicate the corresponding
+; visible edge row in those two *hidden* places. This is an edge-repeat,
+; not a palette-black mask or a redraw of the true adjacent world row.
+;
+; All writes happen through the existing RedrawRowOrColumn VBlank pipeline,
+; which keeps CGB tile IDs and palette attributes paired. The only staging
+; buffer is the standard 40-byte wRedrawRowOrColumnSrcTiles, after the
+; conversation has already closed and LoadCurrentMapView restored wTileMap.
+; No VRAM writes, BG pattern edits, window/wTileMapBackup2 writes, or LCD
+; register changes occur here. Next walking step redraws the real map rows.
+RockSmashPrepareVerticalMargins373O::
+    ; Do not touch any visible row if an unusual caller leaves the camera
+    ; midway through an 8-pixel tile. Ordinary rock interactions are idle.
+    ld a, [hSCY]
+    and $0f
+    ret nz
+    ; Stock DrawMapRow draws two consecutive tile rows and assumes an
+    ; even-row destination (it does not carry into the high VRAM byte).
+    ; The map-view pointer always advances by two tile rows; enforce it
+    ; here as well so this helper never violates that invariant.
+    ld a, [wMapViewVRAMPointer]
+    and $20
+    ret nz
+
+    ; Leave any previously scheduled map redraw intact. Never overwrite its
+    ; shared source buffer before VBlank has consumed it.
+.waitForPriorRow
+    ld a, [hRedrawRowOrColumnMode]
+    and a
+    jr z, .topRow
+    call DelayFrame
+    jr .waitForPriorRow
+
+.topRow
+    ld hl, wTileMap ; restored by CloseTextDisplay
+    call .duplicateEdgeRow
+    ld de, -2 * BG_MAP_WIDTH ; two rows ABOVE the view (row -1 is sampled)
+    call .scheduleGuardRow
+    call DelayFrame ; finish both ID and CGB attribute plane in VBlank
+
+.bottomRow
+    ld hl, wTileMap + (SCREEN_HEIGHT - 1) * SCREEN_WIDTH
+    call .duplicateEdgeRow
+    ld de, SCREEN_HEIGHT * BG_MAP_WIDTH ; two rows BELOW the view
+    call .scheduleGuardRow
+    jp DelayFrame
+
+.duplicateEdgeRow
+    ld de, wRedrawRowOrColumnSrcTiles
+    ld b, 2
+.repeatRow
+    push hl
+    ld c, SCREEN_WIDTH
+.copyTile
+    ld a, [hli]
+    ld [de], a
+    inc de
+    dec c
+    jr nz, .copyTile
+    pop hl
+    dec b
+    jr nz, .repeatRow
+    ret
+
+.scheduleGuardRow
+    ; Input: DE = signed BG tile offset from current view top-left;
+    ; source 2x20 tiles is already staged in the standard redraw buffer.
+    ld hl, wMapViewVRAMPointer
+    ld a, [hli]
+    ld h, [hl]
+    ld l, a
+    add hl, de
+    ld a, l
+    ld [hRedrawRowOrColumnDest], a
+    ld a, h
+    and $03
+    or HIGH(vBGMap0) ; wrap $9800-$9bff without accessing window BGMap1
+    ld [hRedrawRowOrColumnDest + 1], a
+    ld a, REDRAW_ROW
+    ld [hRedrawRowOrColumnMode], a
+    ret
+
+WantToSmashRockText373A:
+	text "Break this rock"
+	line "with Rock Smash?@@"
+RockNeedsSmashText373A:
+	text "A cracked rock."
+	line "Rock Smash may"
+	cont "break it.@@"
+; The rock's $C1x2 value is its rendered frame, not its picture ID.
+; Flicker for Gold's rock_smash 10 movement ticks, TWO display frames
+; each (the Gold overworld loop waits 2 frames between object updates).
+; Restore the original frame on visible ticks (never assume 0).
+; Final tick is hidden; the caller then puts the object off-map.
+RockSmashBlink373G:
+	ld a, [wBoulderSpriteIndex]
+	swap a
+	ld e, a
+	ld d, 0
+	ld hl, wSpriteStateData1 + 2
+	add hl, de
+	ld d, [hl] ; original render frame
+	ld b, 10
+.loop
+	push bc
+	push de
+	push hl
+	ld a, b
+	and 1
+	jr z, .visible
+	ld a, $ff
+	jr .write
+.visible
+	ld a, d
+.write
+	ld [hl], a
+	ld c, 2 ; each Gold rock_smash movement tick lasts 2 display frames
+	call DelayFrames
+	pop hl
+	pop de
+	pop bc
+	dec b
+	jr nz, .loop
 	ret
 
 TryHeadbutt:

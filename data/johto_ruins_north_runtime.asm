@@ -93,6 +93,13 @@ JohtoPilotRoute36Script::
     call EnableAutoTextBoxDrawing
     ret
 JohtoPilotRoute36TextPointers:
+    dw JohtoRoute36RockSmashTutorText373A
+JohtoRoute36RockSmashTutorText373A:
+    TX_ASM
+    ld a, 12 ; Rock Smash tutor, standard 500-money/compatibility path
+    ld [wWhichTrade], a
+    callba MoveTutorScript
+    jp TextScriptEnd
 JohtoPilotRoute36RuntimeObjects::
     db $05
     db 4 ; Ruins #3/#4 retain ordinals0/1; Park #1/#2 append 2/3.
@@ -100,5 +107,6 @@ JohtoPilotRoute36RuntimeObjects::
     db 13, 48, 1, JOHTO_REGISTERED_WARP_SELECTOR ; DOWN carpet -> North Gate top right
     db 8, 18, 2, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #1 -> Park east gate #3
     db 9, 18, 3, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #2 -> Park east gate #4
-    db 0 ; defer signs and original NPC/Sudowoodo events
-    db 0
+    db 0 ; defer signs and other story events
+    db 1 ; Gold Rock Smash giver at 44,9; tutor instead of replacing TM08
+    object SPRITE_FISHER, 44, 9, STAY, LEFT, $1

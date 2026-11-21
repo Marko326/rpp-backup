@@ -13,7 +13,7 @@ dw MoltresPicFront
 dw MoltresPicBack
 ; move tutor compatibility flags
 	m_tutor 0
-	m_tutor 0
+	m_tutor 12
 ; learnset
 	tmlearn 4,6
 	tmlearn 9,10,15

@@ -12,7 +12,7 @@ dw MankeyPicFront
 dw MankeyPicBack
 ; move tutor compatibility flags
 	m_tutor 5
-	m_tutor 9,10,11
+	m_tutor 9,10,11,12
 ; learnset
 	tmlearn 1,3,5,6,8
 	tmlearn 9,10,16

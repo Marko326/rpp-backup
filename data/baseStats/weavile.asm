@@ -14,7 +14,7 @@ dw WeavilePicFront
 dw WeavilePicBack
 ; move tutor compatibility flags
 	m_tutor 7,8
-	m_tutor 11
+	m_tutor 11,12
 ; learnset
 	tmlearn 3,5,6,8
 	tmlearn 9,10,13,14,15,16

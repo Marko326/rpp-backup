@@ -25,13 +25,20 @@ JohtoIcePathB3FScript368B::
     call EnableAutoTextBoxDrawing
     ret
 JohtoIcePathB3FTextPointers368B:
+    dw JohtoIcePathB3FSmashRockText373A
+JohtoIcePathB3FSmashRockText373A:
+    text "This rock looks"
+    line "breakable."
+    done
+    db "@"
 JohtoIcePathB3FObjects368B::
     db $19 ; Gold Ice Path B3F border block 25 (Gold source)
     db 2 ; Gold #1/#2: only Mahogany return active
     db 5, 3, 1, JOHTO_REGISTERED_WARP_SELECTOR ; #1 -> Mahogany B2F Gold #2
     db 5, 15, 1, JOHTO_REGISTERED_WARP_SELECTOR ; #2 -> Blackthorn B2F Gold #2
     db 0 ; no sign/item/event
-    db 0 ; no NPC, smash rock, or NeverMeltIce object yet
+    db 1 ; original Gold smash rock; NeverMeltIce remains deferred
+    object SPRITE_SMASHABLE_ROCK, 6, 6, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $1
 
 ; Gold role lookup 20 columns x 18 rows; B=Y, C=X, outside = WALL.
 JohtoIcePathB3FRoleAt368B::

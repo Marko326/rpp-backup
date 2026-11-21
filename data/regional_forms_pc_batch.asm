@@ -366,7 +366,7 @@ GalarSlowbroBaseStats::
 	dw GalarSlowbroPicFront
 	dw GalarSlowbroPicBack
 	m_tutor 0
-	m_tutor 0
+	m_tutor 12
 	m_tutor 0
 	m_tutor 0
 	db 0 ; growth rate provisional
@@ -521,7 +521,7 @@ GalarArticunoBaseStats::
 	dw GalarArticunoPicFront
 	dw GalarArticunoPicBack
 	m_tutor 0
-	m_tutor 0
+	m_tutor 12
 	m_tutor 0
 	m_tutor 0
 	db 0 ; growth rate provisional
@@ -574,7 +574,7 @@ GalarZapdosBaseStats::
 	dw GalarZapdosPicFront
 	dw GalarZapdosPicBack
 	m_tutor 0
-	m_tutor 0
+	m_tutor 12
 	m_tutor 0
 	m_tutor 0
 	db 0 ; growth rate provisional
@@ -624,7 +624,7 @@ GalarMoltresBaseStats::
 	dw GalarMoltresPicFront
 	dw GalarMoltresPicBack
 	m_tutor 0
-	m_tutor 0
+	m_tutor 12
 	m_tutor 0
 	m_tutor 0
 	db 0 ; growth rate provisional
@@ -675,7 +675,7 @@ HisuiSneaselBaseStats::
 	dw HisuiSneaselPicFront
 	dw HisuiSneaselPicBack
 	m_tutor 0
-	m_tutor 0
+	m_tutor 12
 	m_tutor 0
 	m_tutor 0
 	db 0 ; growth rate provisional
@@ -730,7 +730,7 @@ PaldeaTaurosCombatBaseStats::
 	dw PaldeaTaurosCombatPicFront
 	dw PaldeaTaurosCombatPicBack
 	m_tutor 0
-	m_tutor 0
+	m_tutor 12
 	m_tutor 0
 	m_tutor 0
 	db 0 ; growth rate provisional
@@ -781,7 +781,7 @@ PaldeaTaurosAquaBaseStats::
 	dw PaldeaTaurosAquaPicFront
 	dw PaldeaTaurosAquaPicBack
 	m_tutor 0
-	m_tutor 0
+	m_tutor 12
 	m_tutor 0
 	m_tutor 0
 	db 0 ; growth rate provisional

@@ -251,7 +251,7 @@ const_value = 1
 	const SACRED_FIRE  ; f8
 	const AEROBLAST    ; f9
 	const ANCIENTPOWER ; fa
-	const DIVE         ; fb (Unused) 
+	const ROCK_SMASH   ; fb (formerly unused Dive)
 	const LUSTER_PURGE ; fc
 	const MIND_BLAST   ; fd
 	; MOV-5.61.31: KEP Iron Head uses the final safe real-move ID before $FF sentinels.

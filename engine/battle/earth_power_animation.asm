@@ -721,3 +721,167 @@ EarthPowerRockYOffset28:
 	db 0,-2,-5,-8,-10,-13,-15,-17,-19,-21,-23,-24,-25,-26,-27,-27,-28
 EarthPowerRockYOffset40:
 	db 0,-3,-7,-11,-15,-18,-22,-25,-28,-30,-33,-35,-37,-38,-39,-39,-40
+
+; REF-373C: Gold Rock Smash composition and 38-frame timing. Reuse the existing
+; Rock Smash rock renderer, Pay Day's FrameBlock01 hit flash, and Gold spark SFX;
+; leave the Shadow Ball-style post-move damage feedback to its normal caller.
+PlayGoldRockSmashAnimation::
+	ld a, 1
+	ld [wWhichBattleAnimTileset], a
+	callba LoadAnimationTileset
+	ld hl, vSprites + EARTH_POWER_ROCK_BIG_TILE_BASE * 16
+	ld de, AnimationTileset1 + $0a * 16
+	ld b, BANK(AnimationTileset1)
+	ld c, 2
+	call CopyVideoData
+	ld hl, vSprites + (EARTH_POWER_ROCK_BIG_TILE_BASE + 2) * 16
+	ld de, AnimationTileset1 + $1a * 16
+	ld b, BANK(AnimationTileset1)
+	ld c, 2
+	call CopyVideoData
+	ld hl, vSprites + EARTH_POWER_ROCK_SMALL_TILE * 16
+	ld de, AnimationTileset1 + $4d * 16
+	ld b, BANK(AnimationTileset1)
+	ld c, 1
+	call CopyVideoData
+	; Gold begins with HIT_YFIX. Reuse the exact four Gen I FrameBlock01
+	; hit tiles drawn by Pay Day (9 OAM pieces); rock tiles $60..$64 stay intact.
+	ld hl, vSprites + ($31 + $2c) * 16
+	ld de, AnimationTileset1 + $2c * 16
+	ld b, BANK(AnimationTileset1)
+	ld c, 2
+	call CopyVideoData
+	ld hl, vSprites + ($31 + $3c) * 16
+	ld de, AnimationTileset1 + $3c * 16
+	ld b, BANK(AnimationTileset1)
+	ld c, 2
+	call CopyVideoData
+	ld a, 2
+	ld [rSVBK], a
+	ld a, ATK_PAL_GREY
+	ld [W2_SpritePaletteMap + $31 + $2c], a
+	ld [W2_SpritePaletteMap + $31 + $2d], a
+	ld [W2_SpritePaletteMap + $31 + $3c], a
+	ld [W2_SpritePaletteMap + $31 + $3d], a
+	ld a, ATK_PAL_BROWN
+	ld [W2_SpritePaletteMap + EARTH_POWER_ROCK_BIG_TILE_BASE], a
+	ld [W2_SpritePaletteMap + EARTH_POWER_ROCK_BIG_TILE_BASE + 1], a
+	ld [W2_SpritePaletteMap + EARTH_POWER_ROCK_BIG_TILE_BASE + 2], a
+	ld [W2_SpritePaletteMap + EARTH_POWER_ROCK_BIG_TILE_BASE + 3], a
+	ld [W2_SpritePaletteMap + EARTH_POWER_ROCK_SMALL_TILE], a
+	ld hl, GoldEarthPowerBrownPalette
+	ld de, W2_SprPaletteData + ATK_PAL_BROWN * 8
+	ld bc, 8
+	call CopyData
+	ld a, 1
+	ld [W2_ForceOBPUpdate], a
+	xor a
+	ld [rSVBK], a
+	; Gold's center 128,64 corresponds to these Gen I top-left anchors.
+	ld a, [H_WHOSETURN]
+	and a
+	ld a, 120
+	jr z, .xReady
+	ld a, 44
+.xReady
+	ld [wBaseCoordX], a
+	ld a, [H_WHOSETURN]
+	and a
+	ld a, 56
+	jr z, .yReady
+	ld a, 88
+.yReady
+	ld [wBaseCoordY], a
+	xor a
+	ld [wSubAnimCounter], a
+.frameLoop
+	; Gold groups its six SFX_SPARK script commands at the two rock spawns.
+	; RPP's PlaySound restarts an active SFX rather than layering copies.
+	; Play once at each spawn (frames 0 and 6); don't restart on every VBlank.
+	call .MaybePlaySpark
+	ld de, wOAMBuffer
+	ld a, [wSubAnimCounter]
+	cp 6
+	call c, .DrawOpeningHit
+	ld hl, .GoldRockParameters
+	ld b, 10
+.eachRock
+	ld a, [hli] ; original Rock Smash object parameter
+	ld c, [hl] ; frame at which this fragment starts
+	inc hl
+	push hl
+	push bc
+	ld b, a
+	ld a, [wSubAnimCounter]
+	sub c
+	jr c, .skipRock
+	cp EARTH_POWER_ROCK_FRAMES
+	jr nc, .skipRock
+	ld [wSubAnimCounter], a
+	ld a, b
+	call PlayGoldEarthPowerAnimation.DrawOneRock
+	; A fragment's local age plus its Gold spawn frame is global age.
+	pop bc
+	push bc
+	ld a, [wSubAnimCounter]
+	add c
+	ld [wSubAnimCounter], a
+.skipRock
+	pop bc
+	pop hl
+.nextRock
+	dec b
+	jr nz, .eachRock
+	call DelayFrame
+	call ClearSprites
+	ld hl, wSubAnimCounter
+	inc [hl]
+	ld a, [hl]
+	cp 38 ; Gold anim_wait 6 + anim_wait 32; no extra 27-frame tail.
+	jr c, .frameLoop
+	callba LoadAttackSpritePalettes
+	ret
+
+.MaybePlaySpark
+	ld a, [wSubAnimCounter]
+	and a ; start of Gold's first six-rock batch
+	jr z, .spark
+	cp 6 ; start of Gold's second four-rock batch
+	ret nz
+.spark
+	ld a, GSSFX_SPARK
+	jp PlaySound
+
+.DrawOpeningHit
+	; Gold's HIT_YFIX at (128,56) lasts 6 frames. Its enemy-side
+	; mirror is (52,96). Preserve the rock emitter's original anchor.
+	ld a, [wBaseCoordX]
+	push af
+	ld a, [wBaseCoordY]
+	push af
+	ld a, [H_WHOSETURN]
+	and a
+	ld a, 128
+	jr z, .hitXReady
+	ld a, 52
+.hitXReady
+	ld [wBaseCoordX], a
+	ld a, [H_WHOSETURN]
+	and a
+	ld a, 56
+	jr z, .hitYReady
+	ld a, 96
+.hitYReady
+	ld [wBaseCoordY], a
+	; DrawCenteredHit advances DE so rocks occupy subsequent OAM entries.
+	callba PlayPayDayCoinTossAnimation.DrawCenteredHit
+	pop af
+	ld [wBaseCoordY], a
+	pop af
+	ld [wBaseCoordX], a
+	ret
+
+.GoldRockParameters
+	; Ten exact Gold object parameters; last four start after anim_wait 6.
+	db $28,0, $5c,0, $10,0, $e8,0, $9c,0, $d0,0
+	db $1c,6, $50,6, $dc,6, $90,6

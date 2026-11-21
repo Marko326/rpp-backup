@@ -264,7 +264,7 @@ MoveDexDescriptionPointerTable::
 	movedex_desc_ptr MoveDexDescSacredFirePages ; SACRED_FIRE #248
 	movedex_desc_ptr MoveDexDescAeroblastPages ; AEROBLAST #249
 	movedex_desc_ptr MoveDexDescAncientPowerPages ; ANCIENTPOWER #250
-	movedex_desc_ptr MoveDexDescDivePages ; DIVE #251
+	movedex_desc_ptr MoveDexDescRockSmashPages ; ROCK_SMASH #251
 	movedex_desc_ptr MoveDexDescLusterPurgePages ; LUSTER_PURGE #252
 	movedex_desc_ptr MoveDexDescMindBlastPages ; MIND_BLAST #253
 	movedex_desc_ptr MoveDexDescIronHeadPages ; IRON_HEAD #254
@@ -1406,7 +1406,7 @@ MoveDexDescMetronome1:
 	next "then uses a random"
 	next "move.@"
 MoveDexDescMetronome2:
-	; MOVE-5.62.187: normal IDs still stop before Dive; EXT01..40 join the pool.
+	; MOVE-5.62.187: normal Metronome range still stops before the now-active Rock Smash slot; EXT01..40 join the pool.
 	db   "Won't call itself"
 	next "or Struggle. May"
 	next "call ext moves.@"
@@ -2938,13 +2938,16 @@ MoveDexDescAncientPower1:
 	db   "Unleashes ancient"
 	next "power at the foe.@"
 
-; #251 Dive (unused)
-MoveDexDescDivePages:
-	; 当前为普通 CHARGE_EFFECT；只有 Fly/Dig 会设置 Invulnerable，所以 Dive 蓄力期间并不无敌。
-	dw MoveDexDescDive1, MoveDexDescEffectDChargeOnly, 0
-MoveDexDescDive1:
-	db   "Dives beneath the"
-	next "surface to strike.@"
+; #251 Rock Smash: RPP strength 40, 50% Defense -1.
+MoveDexDescRockSmashPages:
+	dw MoveDexDescRockSmash1, MoveDexDescEffectDDefenseDown50, 0
+MoveDexDescRockSmash1:
+	db   "Smashes rocks with"
+	next "a mighty punch.@"
+MoveDexDescEffectDDefenseDown50:
+	db   "50", $d9, " chance to"
+	next "lower the foe's"
+	next "DEFENSE 1 stage.@"
 
 ; #252 Luster Purge
 MoveDexDescLusterPurgePages:
@@ -3165,7 +3168,7 @@ MoveDexDescEffectDAttackDown1:
 	next "by 1 stage.@"
 
 MoveDexDescEffectDChargeOnly:
-	; Dive 不会设置 Invulnerable；这里只描述实际两回合流程。
+	; Rock Smash replaces the unused Dive ID; it is now a one-turn physical move.
 	db   "Charges on turn 1."
 	next "Attacks on turn 2.@"
 

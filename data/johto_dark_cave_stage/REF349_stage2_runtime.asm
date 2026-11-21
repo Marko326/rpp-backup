@@ -23,14 +23,24 @@ JohtoDarkCaveScript::
     call EnableAutoTextBoxDrawing
     ret
 JohtoDarkCaveTextPointers:
+    dw JohtoDarkCaveSmashRockText373A
+JohtoDarkCaveSmashRockText373A:
+    text "This rock looks"
+    line "breakable."
+    done
+    db "@"
 JohtoDarkCaveObjects:
     db $09 ; original Gold cave border
     db 3   ; Gold indices: Route31=0, Blackthorn=1, Route46=2
     db 15, 3, 2, JOHTO_REGISTERED_WARP_SELECTOR
     db 1, 17, 1, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #2 CAVE STEP_IN to Blackthorn #2
     db 33, 35, 2, JOHTO_REGISTERED_WARP_SELECTOR ; Gold Route46 warp #3
-    db 0 ; no signs/NPCs/items until later
-    db 0
+    db 0 ; no signs/items until later
+    db 4 ; original Gold smash rocks (not Strength boulders)
+    object SPRITE_SMASHABLE_ROCK, 16, 14, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $1
+    object SPRITE_SMASHABLE_ROCK, 27,  6, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $1
+    object SPRITE_SMASHABLE_ROCK,  7, 14, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $1
+    object SPRITE_SMASHABLE_ROCK, 36, 31, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $1
 
 ; REF-365: Blackthorn side is the same cave FLOOR, not a B1F.
 JohtoDarkCaveBlackthornGoldRoles:: INCBIN "data/johto_dark_cave_stage/DarkCaveBlackthornEntrance.roles.bin"

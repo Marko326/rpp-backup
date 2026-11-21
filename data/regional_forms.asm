@@ -513,7 +513,7 @@ AlolanRattataBaseStats::
 	dw AlolanRattataPicBack
 	; move tutor compatibility flags
 	m_tutor 0
-	m_tutor 0
+	m_tutor 12
 	m_tutor 0
 	m_tutor 0
 	db 0 ; growth rate
@@ -585,7 +585,7 @@ AlolanRaticateBaseStats::
 	dw AlolanRaticatePicFront
 	dw AlolanRaticatePicBack
 	m_tutor 0
-	m_tutor 0
+	m_tutor 12
 	m_tutor 0
 	m_tutor 0
 	db 0
@@ -846,7 +846,7 @@ AlolanSandshrewBaseStats::
 	dw AlolanSandshrewPicBack
 	; move tutor compatibility flags
 	m_tutor 0
-	m_tutor 0
+	m_tutor 12
 	m_tutor 0
 	m_tutor 0
 	db 0 ; growth rate
@@ -914,7 +914,7 @@ AlolanSandslashBaseStats::
 	dw AlolanSandslashPicBack
 	; move tutor compatibility flags
 	m_tutor 0
-	m_tutor 0
+	m_tutor 12
 	m_tutor 0
 	m_tutor 0
 	db 0 ; growth rate
@@ -979,7 +979,7 @@ AlolanDiglettBaseStats::
 	dw AlolanDiglettPicBack
 	; move tutor compatibility flags
 	m_tutor 0
-	m_tutor 0
+	m_tutor 12
 	m_tutor 0
 	m_tutor 0
 	db 0 ; growth rate
@@ -1043,7 +1043,7 @@ AlolanDugtrioBaseStats::
 	dw AlolanDugtrioPicBack
 	; move tutor compatibility flags
 	m_tutor 0
-	m_tutor 0
+	m_tutor 12
 	m_tutor 0
 	m_tutor 0
 	db 0 ; growth rate
@@ -1110,7 +1110,7 @@ AlolanGeodudeBaseStats::
 	dw AlolanGeodudePicBack
 	; move tutor compatibility flags
 	m_tutor 0
-	m_tutor 9,10
+	m_tutor 9,10,12
 	m_tutor 0
 	m_tutor 0
 	db 3 ; growth rate
@@ -1179,7 +1179,7 @@ AlolanGravelerBaseStats::
 	dw AlolanGravelerPicBack
 	; move tutor compatibility flags
 	m_tutor 0
-	m_tutor 9,10
+	m_tutor 9,10,12
 	m_tutor 0
 	m_tutor 0
 	db 3 ; growth rate
@@ -1249,7 +1249,7 @@ AlolanGolemBaseStats::
 	dw AlolanGolemPicBack
 	; move tutor compatibility flags
 	m_tutor 0
-	m_tutor 9,10
+	m_tutor 9,10,12
 	m_tutor 0
 	m_tutor 0
 	db 3 ; growth rate
@@ -1456,7 +1456,7 @@ AlolanMarowakBaseStats::
 	dw AlolanMarowakPicBack
 	; move tutor compatibility flags
 	m_tutor 8
-	m_tutor 9,10
+	m_tutor 9,10,12
 	m_tutor 0
 	m_tutor 0
 	db 0 ; growth rate

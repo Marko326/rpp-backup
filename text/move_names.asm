@@ -253,7 +253,7 @@ MoveNames::
 	db "Sacred Fire@"
 	db "Aeroblast@"
 	db "AncientPower@"
-	db "Dive@"
+	db "Rock Smash@"
 	db "Luster Purge@"
 	db "Mind Blast@"
 	; MOV-5.61.31: KEP Iron Head.

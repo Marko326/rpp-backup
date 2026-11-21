@@ -13,7 +13,7 @@ dw MagcargoPicFront
 dw MagcargoPicBack
 ; move tutor compatibility flags
 	m_tutor 5
-	m_tutor 0
+	m_tutor 12
 ; learnset
 	tmlearn 6,8
 	tmlearn 9,10,15

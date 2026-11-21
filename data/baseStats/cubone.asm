@@ -12,7 +12,7 @@ dw CubonePicFront
 dw CubonePicBack
 ; move tutor compatibility flags
 	m_tutor 0
-	m_tutor 9,10
+	m_tutor 9,10,12
 ; learnset
 	tmlearn 1,3,5,6,8
 	tmlearn 9,10,11,12,13,14,16 ; REF-372: align TM12 with US Red
