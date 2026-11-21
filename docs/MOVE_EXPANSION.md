@@ -1,3 +1,5 @@
+> **当前 TM/HM 与一、二代招式规划：** 新增 [REF-371 决策入口](REF371_MOVE_TMHM_PLANNING.md)；[251 招式/208 宝可梦兼容清单](REF371_GEN12_MOVE_CATALOG.md)、[四项目 TM/HM 对照](REF371_TMHM_FOUR_PROJECTS_REFERENCE.md)。这只是静态分析，无机器槽位或地图技能变更。
+
 ## ANIM-5.62.198 — Power Gem 专属动画（正式收口）
 
 - **实现**：`PlayPolishedCrystalPowerGemAnimation` 接入 POWER_GEM 专属动画；参考 Polished Crystal 的 8 颗对象依次出生、上升、悬停、按 8／7／6／4／1／3／5／2 顺序斜飞。全部复用 Red++ 的 Rock Throw／Earth Power 四图块石头与棕色调色板，不导入 PC 宝石素材；音效复用 `Sfx_Metronome`／`GSSFX_SHINE`，不复制声音轨道。

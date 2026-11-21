@@ -1,0 +1,349 @@
+{
+  "current_version": "REF-372@",
+  "changed_slots": {
+    "TM01": 1,
+    "TM11": 11,
+    "TM12": 12,
+    "TM50": 50,
+    "HM05": 55
+  },
+  "forms": {
+    "AlolanRattataBaseStats": {
+      "source": "data/regional_forms.asm",
+      "species": "RATTATA",
+      "slots": [
+        11,
+        12,
+        50
+      ]
+    },
+    "AlolanRaticateBaseStats": {
+      "source": "data/regional_forms.asm",
+      "species": "RATICATE",
+      "slots": [
+        11,
+        12,
+        50
+      ]
+    },
+    "AlolanVulpixBaseStats": {
+      "source": "data/regional_forms.asm",
+      "species": "VULPIX",
+      "slots": [
+        50
+      ]
+    },
+    "AlolanNinetalesBaseStats": {
+      "source": "data/regional_forms.asm",
+      "species": "NINETALES",
+      "slots": [
+        50
+      ]
+    },
+    "AlolanRaichuBaseStats": {
+      "source": "data/regional_forms.asm",
+      "species": "RAICHU",
+      "slots": [
+        1,
+        50,
+        55
+      ]
+    },
+    "AlolanSandshrewBaseStats": {
+      "source": "data/regional_forms.asm",
+      "species": "SANDSHREW",
+      "slots": [
+        1,
+        50
+      ]
+    },
+    "AlolanSandslashBaseStats": {
+      "source": "data/regional_forms.asm",
+      "species": "SANDSLASH",
+      "slots": [
+        1,
+        50
+      ]
+    },
+    "AlolanDiglettBaseStats": {
+      "source": "data/regional_forms.asm",
+      "species": "DIGLETT",
+      "slots": [
+        50
+      ]
+    },
+    "AlolanDugtrioBaseStats": {
+      "source": "data/regional_forms.asm",
+      "species": "DUGTRIO",
+      "slots": [
+        50
+      ]
+    },
+    "AlolanGeodudeBaseStats": {
+      "source": "data/regional_forms.asm",
+      "species": "GEODUDE",
+      "slots": [
+        1,
+        50
+      ]
+    },
+    "AlolanGravelerBaseStats": {
+      "source": "data/regional_forms.asm",
+      "species": "GRAVELER",
+      "slots": [
+        1,
+        50
+      ]
+    },
+    "AlolanGolemBaseStats": {
+      "source": "data/regional_forms.asm",
+      "species": "GOLEM",
+      "slots": [
+        1,
+        50
+      ]
+    },
+    "AlolanGrimerBaseStats": {
+      "source": "data/regional_forms.asm",
+      "species": "GRIMER",
+      "slots": [
+        1,
+        50
+      ]
+    },
+    "AlolanMukBaseStats": {
+      "source": "data/regional_forms.asm",
+      "species": "MUK",
+      "slots": [
+        1,
+        50
+      ]
+    },
+    "AlolanMarowakBaseStats": {
+      "source": "data/regional_forms.asm",
+      "species": "MAROWAK",
+      "slots": [
+        1,
+        11,
+        12,
+        50
+      ]
+    },
+    "HisuiGrowlitheBaseStats": {
+      "source": "data/regional_forms_expansion.asm",
+      "species": "GROWLITHE",
+      "slots": [
+        50
+      ]
+    },
+    "HisuiArcanineBaseStats": {
+      "source": "data/regional_forms_expansion.asm",
+      "species": "ARCANINE",
+      "slots": [
+        50
+      ]
+    },
+    "HisuiVoltorbBaseStats": {
+      "source": "data/regional_forms_expansion.asm",
+      "species": "VOLTORB",
+      "slots": [
+        50
+      ]
+    },
+    "HisuiElectrodeBaseStats": {
+      "source": "data/regional_forms_expansion.asm",
+      "species": "ELECTRODE",
+      "slots": [
+        50
+      ]
+    },
+    "GalarZigzagoonBaseStats": {
+      "source": "data/regional_forms_expansion.asm",
+      "species": "ZIGZAGOON",
+      "slots": [
+        50
+      ]
+    },
+    "GalarLinooneBaseStats": {
+      "source": "data/regional_forms_expansion.asm",
+      "species": "LINOONE",
+      "slots": [
+        50
+      ]
+    },
+    "GalarWeezingBaseStats": {
+      "source": "data/regional_forms_expansion.asm",
+      "species": "WEEZING",
+      "slots": [
+        50
+      ]
+    },
+    "GalarSlowkingBaseStats": {
+      "source": "data/regional_forms_expansion.asm",
+      "species": "SLOWKING",
+      "slots": [
+        1,
+        11,
+        12,
+        50,
+        55
+      ]
+    },
+    "PaldeaBlazeTaurosBaseStats": {
+      "source": "data/regional_forms_expansion.asm",
+      "species": "TAUROS",
+      "slots": [
+        1,
+        50
+      ]
+    },
+    "AlolaMeowthBaseStats": {
+      "source": "data/regional_forms_pc_batch.asm",
+      "species": "MEOWTH",
+      "slots": [
+        11,
+        12,
+        50
+      ]
+    },
+    "AlolaPersianBaseStats": {
+      "source": "data/regional_forms_pc_batch.asm",
+      "species": "PERSIAN",
+      "slots": [
+        11,
+        12,
+        50
+      ]
+    },
+    "AlolaExeggutorBaseStats": {
+      "source": "data/regional_forms_pc_batch.asm",
+      "species": "EXEGGUTOR",
+      "slots": [
+        50
+      ]
+    },
+    "GalarMeowthBaseStats": {
+      "source": "data/regional_forms_pc_batch.asm",
+      "species": "MEOWTH",
+      "slots": [
+        11,
+        12,
+        50
+      ]
+    },
+    "GalarPonytaBaseStats": {
+      "source": "data/regional_forms_pc_batch.asm",
+      "species": "PONYTA",
+      "slots": [
+        50
+      ]
+    },
+    "GalarRapidashBaseStats": {
+      "source": "data/regional_forms_pc_batch.asm",
+      "species": "RAPIDASH",
+      "slots": [
+        50
+      ]
+    },
+    "GalarSlowpokeBaseStats": {
+      "source": "data/regional_forms_pc_batch.asm",
+      "species": "SLOWPOKE",
+      "slots": [
+        1,
+        11,
+        12,
+        50,
+        55
+      ]
+    },
+    "GalarSlowbroBaseStats": {
+      "source": "data/regional_forms_pc_batch.asm",
+      "species": "SLOWBRO",
+      "slots": [
+        1,
+        11,
+        12,
+        50,
+        55
+      ]
+    },
+    "GalarFarfetchdBaseStats": {
+      "source": "data/regional_forms_pc_batch.asm",
+      "species": "FARFETCHD",
+      "slots": [
+        50
+      ]
+    },
+    "GalarMrmimeBaseStats": {
+      "source": "data/regional_forms_pc_batch.asm",
+      "species": "MR_MIME",
+      "slots": [
+        1,
+        50
+      ]
+    },
+    "GalarArticunoBaseStats": {
+      "source": "data/regional_forms_pc_batch.asm",
+      "species": "ARTICUNO",
+      "slots": [
+        11,
+        50
+      ]
+    },
+    "GalarZapdosBaseStats": {
+      "source": "data/regional_forms_pc_batch.asm",
+      "species": "ZAPDOS",
+      "slots": [
+        50
+      ]
+    },
+    "GalarMoltresBaseStats": {
+      "source": "data/regional_forms_pc_batch.asm",
+      "species": "MOLTRES",
+      "slots": [
+        50
+      ]
+    },
+    "HisuiSneaselBaseStats": {
+      "source": "data/regional_forms_pc_batch.asm",
+      "species": "SNEASEL",
+      "slots": [
+        1,
+        50
+      ]
+    },
+    "PaldeaTaurosCombatBaseStats": {
+      "source": "data/regional_forms_pc_batch.asm",
+      "species": "TAUROS",
+      "slots": [
+        1,
+        50
+      ]
+    },
+    "PaldeaTaurosAquaBaseStats": {
+      "source": "data/regional_forms_pc_batch.asm",
+      "species": "TAUROS",
+      "slots": [
+        1,
+        50
+      ]
+    },
+    "GalarPersianPerrserkerBaseStats": {
+      "source": "data/regional_forms_pc_batch.asm",
+      "species": "PERSIAN",
+      "slots": [
+        11,
+        12,
+        50
+      ]
+    },
+    "HisuiWeavileSneaslerBaseStats": {
+      "source": "data/regional_forms_pc_batch.asm",
+      "species": "WEAVILE",
+      "slots": [
+        1,
+        50
+      ]
+    }
+  }
+}
