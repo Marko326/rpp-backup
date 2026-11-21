@@ -21,5 +21,5 @@ dw FarfetchdPicBack
 	tmlearn 31,32
 	tmlearn 33,34,39,40
 	tmlearn 41,44
-	tmlearn 51,52
+	tmlearn 50,51,52
 db BANK(FarfetchdPicFront)

@@ -27,10 +27,10 @@ HisuiGrowlitheBaseStats::
 	tmlearn 6,8
 	tmlearn 9,10,16
 	tmlearn 18,22,23
-	tmlearn 28,32,33
-	tmlearn 34,37,38,39,40
+	tmlearn 28,32
+	tmlearn 33,34,37,38,39,40
 	tmlearn 41,44
-	tmlearn 54
+	tmlearn 50,54
 	db BANK(HisuiGrowlithePicFront)
 
 HisuiGrowlitheLevelMoves::
@@ -93,7 +93,7 @@ HisuiArcanineBaseStats::
 	tmlearn 28,32
 	tmlearn 33,34,37,38,39,40
 	tmlearn 41,44
-	tmlearn 54
+	tmlearn 50,54
 	db BANK(HisuiArcaninePicFront)
 
 HisuiArcanineLevelMoves::
@@ -273,12 +273,12 @@ GalarZigzagoonBaseStats::
 	m_tutor 0
 	db 0 ; stock growth rate
 	tmlearn 2,3,5,6,8
-	tmlearn 9,10,11,12,13,14,16
+	tmlearn 9,10,13,14,16
 	tmlearn 17,18,19,20,24
 	tmlearn 25,28,30,31,32
 	tmlearn 34,39,40
 	tmlearn 44,45
-	tmlearn 51,53,54
+	tmlearn 50,51,53,54
 	db BANK(GalarZigzagoonPicFront)
 
 GalarZigzagoonLevelMoves::
@@ -333,12 +333,12 @@ GalarLinooneBaseStats::
 	m_tutor 0
 	db 0 ; stock growth rate
 	tmlearn 2,3,5,6,8
-	tmlearn 9,10,11,12,13,14,15,16
+	tmlearn 9,10,13,14,15,16
 	tmlearn 17,18,19,20,24
 	tmlearn 25,28,30,31,32
 	tmlearn 34,39,40
 	tmlearn 44,45
-	tmlearn 51,53,54
+	tmlearn 50,51,53,54
 	db BANK(GalarLinoonePicFront)
 
 GalarLinooneLevelMoves::
@@ -512,12 +512,12 @@ PaldeaBlazeTaurosBaseStats::
 	m_tutor 0
 	db 5 ; stock growth rate
 	tmlearn 1,5,6,7,8
-	tmlearn 9,10,11,13,14,15,16
+	tmlearn 9,10,13,14,15,16
 	tmlearn 22,24
 	tmlearn 25,26,27,30,31,32
 	tmlearn 34,36,40
 	tmlearn 44,45
-	tmlearn 53,54
+	tmlearn 50,53,54
 	db BANK(PaldeaBlazeTaurosPicFront)
 
 PaldeaBlazeTaurosLevelMoves::

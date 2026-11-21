@@ -15,10 +15,10 @@ dw ClefablePicBack
 	m_tutor 9,10,11
 ; learnset
 	tmlearn 1,5,6,8
-	tmlearn 9,10,11,13,14,15,16
+	tmlearn 9,10,11,12,13,14,15,16 ; REF-372: align TM12 with US Red
 	tmlearn 17,18,19,22,24
 	tmlearn 25,29,30,31,32
 	tmlearn 33,34,37,38,40
 	tmlearn 42,43,44,45,46
-	tmlearn 49,50,54
+	tmlearn 49,50,54,55
 db BANK(ClefablePicFront)

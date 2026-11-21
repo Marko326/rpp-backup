@@ -20,5 +20,5 @@ dw SnorlaxPicBack
 	tmlearn 25,26,27,29,30,31,32
 	tmlearn 33,34,36,37,38,40
 	tmlearn 44,46,48
-	tmlearn 53,54
+	tmlearn 50,53,54
 db BANK(SnorlaxPicFront)

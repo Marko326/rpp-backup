@@ -16,10 +16,10 @@ dw LanturnPicBack
 	m_tutor 0
 ; learnset
 	tmlearn 6,8
-	tmlearn 9,10,11,12,13,14,15
+	tmlearn 9,10,12,13,14,15
 	tmlearn 24
 	tmlearn 25,30,31,32
 	tmlearn 33,34
 	tmlearn 44,45,46
-	tmlearn 49,50,53,54,55
+	tmlearn 49,53,54,55
 db BANK(LanturnPicFront)

@@ -433,7 +433,7 @@ HMMoveArray:
 	db FLY
 	db SURF
 	db STRENGTH
-	db DIVE
+	db FLASH
 	db -1
 
 DisplayDepositWithdrawMenu:

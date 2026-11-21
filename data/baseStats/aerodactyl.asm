@@ -20,5 +20,5 @@ dw AerodactylPicBack
 	tmlearn 26,27,32
 	tmlearn 34,35,36,37,38,39,40
 	tmlearn 41,44,48
-	tmlearn 52,54
+	tmlearn 50,52,54
 db BANK(AerodactylPicFront)

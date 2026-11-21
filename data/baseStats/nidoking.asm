@@ -20,5 +20,5 @@ dw NidokingPicBack
 	tmlearn 25,26,27,28,30,31,32
 	tmlearn 33,34,36,37,38,40
 	tmlearn 44,48
-	tmlearn 51,53,54
+	tmlearn 50,51,53,54
 db BANK(NidokingPicFront)

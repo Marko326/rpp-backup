@@ -12,7 +12,7 @@ CeladonMansion1Object:
 	db $9, $4, $5 ; CeladonMansion1Text5
 
 IF DEF(BATTLE_TEST_BUILD)
-	db $5 ; four original NPCs + one test-only NPC
+	db $6 ; four original NPCs + battle tester + TM/HM test prep
 ELSE
 	db $4 ; original four NPCs
 ENDC
@@ -22,5 +22,6 @@ ENDC
 	object SPRITE_BRUNETTE_GIRL, $2, $6, STAY, LEFT, $4 ; person
 IF DEF(BATTLE_TEST_BUILD)
 	; User-finalized position at ($00,$0A); TEST ROM only, text pointer 6.
-	object SPRITE_POKEY, $0, $0A, STAY, LEFT, $6 ; RUN-009 TEST
+	object SPRITE_POKEY, $0, $0A, STAY, LEFT, $6 ; RUN-009 battle test
+	object SPRITE_HIKER, $2, $0A, STAY, LEFT, $7 ; REF-372 field test prep
 ENDC

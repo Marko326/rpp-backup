@@ -21,5 +21,5 @@ dw BellossomPicBack
 	tmlearn 32
 	tmlearn 39
 	tmlearn 44
-	tmlearn 49,50,51
+	tmlearn 49,50,51,55
 db BANK(BellossomPicFront)

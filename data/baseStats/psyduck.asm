@@ -20,5 +20,5 @@ dw PsyduckPicBack
 	tmlearn 28,29,31,32
 	tmlearn 34,39,40
 	tmlearn 41,44,46
-	tmlearn 50,53,54,55
+	tmlearn 50,53,54
 db BANK(PsyduckPicFront)

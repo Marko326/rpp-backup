@@ -20,5 +20,5 @@ dw EeveePicBack
 	tmlearn 28,31,32
 	tmlearn 33,34,39,40
 	tmlearn 44
-	tmlearn 0
+	tmlearn 50
 db BANK(EeveePicFront)

@@ -20,5 +20,5 @@ dw FearowPicBack
 	tmlearn 31,32
 	tmlearn 34,39
 	tmlearn 41,44
-	tmlearn 52
+	tmlearn 50,52
 db BANK(FearowPicFront)

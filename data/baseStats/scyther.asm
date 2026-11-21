@@ -20,5 +20,5 @@ dw ScytherPicBack
 	tmlearn 31,32
 	tmlearn 34,39,40
 	tmlearn 41,44
-	tmlearn 51,54
+	tmlearn 50,51,54
 db BANK(ScytherPicFront)

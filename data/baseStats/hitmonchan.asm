@@ -20,5 +20,5 @@ dw HitmonchanPicBack
 	tmlearn 26,27,31,32
 	tmlearn 34,36,39,40
 	tmlearn 44,48
-	tmlearn 54
+	tmlearn 50,54
 db BANK(HitmonchanPicFront)

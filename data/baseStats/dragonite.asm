@@ -20,5 +20,5 @@ dw DragonitePicBack
 	tmlearn 25,26,31,32
 	tmlearn 33,34,37,38,39,40
 	tmlearn 41,44,45,46
-	tmlearn 52,53,54,55
+	tmlearn 50,52,53,54
 db BANK(DragonitePicFront)

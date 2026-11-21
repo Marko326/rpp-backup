@@ -524,7 +524,7 @@ AlolanRattataBaseStats::
 	tmlearn 25,28,30,31,32
 	tmlearn 34,39,40
 	tmlearn 44
-	tmlearn 51,54
+	tmlearn 50,51,54
 	db BANK(AlolanRattataPicFront)
 
 ; Independent level-up learnset. FORM-5.20.06 temporarily changed Lv.4 to BITE
@@ -595,7 +595,7 @@ AlolanRaticateBaseStats::
 	tmlearn 25,28,30,31,32
 	tmlearn 34,39,40
 	tmlearn 44
-	tmlearn 51,54
+	tmlearn 50,51,54
 	db BANK(AlolanRaticatePicFront)
 
 ; Independent table; values intentionally mirror the project's current Raticate
@@ -658,7 +658,7 @@ AlolanVulpixBaseStats::
 	tmlearn 28,29,30,31,32
 	tmlearn 33,34,39
 	tmlearn 43,44,46
-	tmlearn 49,50,55
+	tmlearn 49,50
 	db BANK(AlolanVulpixPicFront)
 
 AlolanVulpixLevelMoves::
@@ -722,7 +722,7 @@ AlolanNinetalesBaseStats::
 	tmlearn 27,28,29,30,31,32
 	tmlearn 33,34,39
 	tmlearn 43,44,46
-	tmlearn 49,50,55
+	tmlearn 49,50
 	db BANK(AlolanNinetalesPicFront)
 
 AlolanNinetalesLevelMoves::
@@ -786,7 +786,7 @@ AlolanRaichuBaseStats::
 	db 0 ; growth rate
 	; TM/HM compatibility
 	tmlearn 1,2,3,4,5,6,7,8
-	tmlearn 9,10,11,12,13,14,15,16
+	tmlearn 9,10,13,14,15,16
 	tmlearn 17,18,19,20,21,22,23,24
 	tmlearn 25,26,28,29,30,31,32
 	tmlearn 33,34,35,36,37,38,39,40
@@ -1326,7 +1326,7 @@ AlolanGrimerBaseStats::
 	db 0 ; growth rate
 	; TM/HM compatibility
 	tmlearn 1,6,8
-	tmlearn 9,10,12,16
+	tmlearn 9,10,16
 	tmlearn 21,24
 	tmlearn 25,28,31,32
 	tmlearn 34,35,36,37,38
@@ -1394,7 +1394,7 @@ AlolanMukBaseStats::
 	db 0 ; growth rate
 	; TM/HM compatibility
 	tmlearn 1,6,8
-	tmlearn 9,10,12,15,16
+	tmlearn 9,10,15,16
 	tmlearn 21,24
 	tmlearn 25,28,31,32
 	tmlearn 34,35,36,37,38
@@ -1462,7 +1462,7 @@ AlolanMarowakBaseStats::
 	db 0 ; growth rate
 	; TM/HM compatibility
 	tmlearn 1,3,6,8
-	tmlearn 9,10,13,14,15
+	tmlearn 9,10,11,12,13,14,15
 	tmlearn 17,18,19
 	tmlearn 26,27,28,31,32
 	tmlearn 34,35,36,37,38,40

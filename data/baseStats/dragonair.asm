@@ -20,5 +20,5 @@ dw DragonairPicBack
 	tmlearn 25,31,32
 	tmlearn 33,34,37,38,39,40
 	tmlearn 44,45,46
-	tmlearn 53,55
+	tmlearn 50,53
 db BANK(DragonairPicFront)

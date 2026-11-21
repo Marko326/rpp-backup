@@ -21,5 +21,5 @@ dw DiglettPicBack
 	tmlearn 26,27,28,31,32
 	tmlearn 34,36
 	tmlearn 41,44,48
-	tmlearn 51
+	tmlearn 50,51
 db BANK(DiglettPicFront)

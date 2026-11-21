@@ -20,5 +20,5 @@ dw ZubatPicBack
 	tmlearn 30,31,32
 	tmlearn 33,34,39
 	tmlearn 41,42,43,44
-	tmlearn 52
+	tmlearn 50,52
 db BANK(ZubatPicFront)

@@ -21,5 +21,5 @@ dw ZapdosPicBack
 	tmlearn 25,31,32
 	tmlearn 33,34,39
 	tmlearn 41,44,45
-	tmlearn 49,50,52
+	tmlearn 49,50,52,55
 db BANK(ZapdosPicFront)

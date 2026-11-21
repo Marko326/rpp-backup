@@ -20,5 +20,5 @@ dw MagnemitePicBack
 	tmlearn 25,31,32
 	tmlearn 33,34,39
 	tmlearn 44,45
-	tmlearn 50
+	tmlearn 50,55
 db BANK(MagnemitePicFront)

@@ -21,5 +21,5 @@ dw MagmortarPicBack
 	tmlearn 29,30,31,32
 	tmlearn 34,36,37,38,40
 	tmlearn 44,46
-	tmlearn 54
+	tmlearn 50,54
 db BANK(MagmortarPicFront)

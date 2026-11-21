@@ -16,10 +16,10 @@ dw GlaceonPicBack
 	m_tutor 0
 ; learnset
 	tmlearn 5,6,8
-	tmlearn 9,10,11,13,14,15,16
+	tmlearn 9,10,13,14,15,16
 	tmlearn 0
 	tmlearn 28,30,31,32
 	tmlearn 33,34,39,40
 	tmlearn 44
-	tmlearn 54
+	tmlearn 50,54
 db BANK(GlaceonPicFront)

@@ -20,5 +20,5 @@ dw HoohPicBack
 	tmlearn 31,32
 	tmlearn 33,34,37,38,39
 	tmlearn 41,44
-	tmlearn 50,52
+	tmlearn 52,55
 db BANK(HoohPicFront)

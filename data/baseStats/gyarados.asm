@@ -20,5 +20,5 @@ dw GyaradosPicBack
 	tmlearn 25,26,27,31,32
 	tmlearn 33,34,37,38,40
 	tmlearn 41,43,44
-	tmlearn 53,54,55
+	tmlearn 50,53,54
 db BANK(GyaradosPicFront)

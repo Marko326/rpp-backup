@@ -17,7 +17,7 @@ dw ButterfreePicBack
 	tmlearn 6
 	tmlearn 9,10,15
 	tmlearn 21,22
-	tmlearn 29,39,31,32
+	tmlearn 29,31,32
 	tmlearn 33,34,39
 	tmlearn 41,42,43,44,46
 	tmlearn 50

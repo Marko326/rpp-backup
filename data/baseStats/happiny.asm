@@ -15,11 +15,11 @@ dw HappinyPicBack
 	m_tutor 0
 	m_tutor 9,10,11
 ; learnset
-	tmlearn 1,5,6,8
-	tmlearn 9,10,11,13,14,16
+	tmlearn 5,6,8
+	tmlearn 9,10,13,14,16
 	tmlearn 17,18,19,22,24
 	tmlearn 25,29,30,31,32
 	tmlearn 33,34,36,37,38,40
 	tmlearn 42,44,45,46,48
-	tmlearn 49,50,54
+	tmlearn 49,54
 db BANK(HappinyPicFront)

@@ -14,11 +14,11 @@ dw PoliwagPicBack
 	m_tutor 0
 	m_tutor 0
 ; learnset
-	tmlearn 1,5,6,8
+	tmlearn 5,6,8
 	tmlearn 9,10,11,12,13,14
 	tmlearn 17,18,19
 	tmlearn 26,27,28,29,30,31,32
 	tmlearn 34,40
 	tmlearn 44,46
-	tmlearn 53,54,55
+	tmlearn 50,53,54
 db BANK(PoliwagPicFront)

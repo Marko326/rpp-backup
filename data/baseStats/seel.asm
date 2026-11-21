@@ -20,5 +20,5 @@ dw SeelPicBack
 	tmlearn 31,32
 	tmlearn 33,34,40
 	tmlearn 44
-	tmlearn 53,55
+	tmlearn 50,53
 db BANK(SeelPicFront)

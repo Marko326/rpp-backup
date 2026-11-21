@@ -17,7 +17,7 @@ _ReceivedTM36Text::
 
 _TM36ExplanationText::
 	text "TM01 is"
-	line "DynamicPunch!"
+	line "Mega Punch!"
 
 	para "It's powerful, so"
 	line "use it wisely."

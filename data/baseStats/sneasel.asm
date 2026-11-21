@@ -16,7 +16,7 @@ dw SneaselPicBack
 	m_tutor 7,8
 	m_tutor 11
 ; learnset
-	tmlearn 1,3,5,6,8
+	tmlearn 3,5,6,8
 	tmlearn 9,10,13,14,16
 	tmlearn 20
 	tmlearn 28,30,31,32

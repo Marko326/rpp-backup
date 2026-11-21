@@ -64,11 +64,11 @@ ENDC
 PrizeMenuTMsEntries:
 	db TM_13
 	db TM_24
-	db TM_37
+	db TM_50
 	db "@"
 
 PrizeMenuTMsCost:
 	coins 3300
 	coins 3300
-	coins 3300
+	coins 7700
 	db "@"

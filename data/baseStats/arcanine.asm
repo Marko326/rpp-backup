@@ -21,5 +21,5 @@ dw ArcaninePicBack
 	tmlearn 28,32
 	tmlearn 33,34,37,38,39,40
 	tmlearn 41,44
-	tmlearn 54
+	tmlearn 50,54
 db BANK(ArcaninePicFront)

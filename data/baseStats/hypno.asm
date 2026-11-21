@@ -20,5 +20,5 @@ dw HypnoPicBack
 	tmlearn 28,29,30,31,32
 	tmlearn 33,34,40
 	tmlearn 42,43,44,45,46
-	tmlearn 49,50,54
+	tmlearn 49,50,54,55
 db BANK(HypnoPicFront)

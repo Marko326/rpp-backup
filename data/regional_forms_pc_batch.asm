@@ -216,7 +216,7 @@ GalarPonytaBaseStats::
 	tmlearn 31,32
 	tmlearn 33,34,37,38,39,40
 	tmlearn 44
-	tmlearn 54
+	tmlearn 50,54
 	db BANK(GalarPonytaPicFront)
 
 GalarPonytaLevelMoves::
@@ -270,7 +270,7 @@ GalarRapidashBaseStats::
 	tmlearn 31,32
 	tmlearn 33,34,37,38,39,40
 	tmlearn 44
-	tmlearn 54
+	tmlearn 50,54
 	db BANK(GalarRapidashPicFront)
 
 GalarRapidashLevelMoves::
@@ -427,7 +427,7 @@ GalarFarfetchdBaseStats::
 	tmlearn 31,32
 	tmlearn 33,34,39,40
 	tmlearn 41,44
-	tmlearn 51,52
+	tmlearn 50,51,52
 	db BANK(GalarFarfetchdPicFront)
 
 GalarFarfetchdLevelMoves::
@@ -528,10 +528,10 @@ GalarArticunoBaseStats::
 	tmlearn 4,6
 	tmlearn 9,10,11,13,14,15
 	tmlearn 0
-	tmlearn 31,32,33,34
-	tmlearn 39
+	tmlearn 31,32
+	tmlearn 33,34,39
 	tmlearn 41,44,46
-	tmlearn 52
+	tmlearn 50,52
 	db BANK(GalarArticunoPicFront)
 
 GalarArticunoLevelMoves::
@@ -685,7 +685,7 @@ HisuiSneaselBaseStats::
 	tmlearn 28,30,31,32
 	tmlearn 34,39,40
 	tmlearn 41,43,44,46
-	tmlearn 51,53,54
+	tmlearn 50,51,53,54
 	db BANK(HisuiSneaselPicFront)
 
 HisuiSneaselLevelMoves::
@@ -735,12 +735,12 @@ PaldeaTaurosCombatBaseStats::
 	m_tutor 0
 	db 0 ; growth rate provisional
 	tmlearn 1,5,6,7,8
-	tmlearn 9,10,11,13,14,15,16
+	tmlearn 9,10,13,14,15,16
 	tmlearn 22,24
 	tmlearn 25,26,27,30,31,32
 	tmlearn 34,36,40
 	tmlearn 44,45
-	tmlearn 53,54
+	tmlearn 50,53,54
 	db BANK(PaldeaTaurosCombatPicFront)
 
 PaldeaTaurosCombatLevelMoves::
@@ -786,12 +786,12 @@ PaldeaTaurosAquaBaseStats::
 	m_tutor 0
 	db 0 ; growth rate provisional
 	tmlearn 1,5,6,7,8
-	tmlearn 9,10,11,13,14,15,16
+	tmlearn 9,10,13,14,15,16
 	tmlearn 22,24
 	tmlearn 25,26,27,30,31,32
 	tmlearn 34,36,40
 	tmlearn 44,45
-	tmlearn 53,54
+	tmlearn 50,53,54
 	db BANK(PaldeaTaurosAquaPicFront)
 
 PaldeaTaurosAquaLevelMoves::
@@ -892,7 +892,7 @@ HisuiWeavileSneaslerBaseStats::
 	tmlearn 28,30,31,32
 	tmlearn 34,39,40
 	tmlearn 41,43,44,46
-	tmlearn 51,53,54
+	tmlearn 50,51,53,54
 	db BANK(HisuiWeavileSneaslerPicFront)
 
 HisuiWeavileSneaslerLevelMoves::

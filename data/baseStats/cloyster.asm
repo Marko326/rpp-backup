@@ -20,5 +20,5 @@ dw CloysterPicBack
 	tmlearn 30,31,32
 	tmlearn 33,39
 	tmlearn 44,47
-	tmlearn 53,55
+	tmlearn 50,53
 db BANK(CloysterPicFront)

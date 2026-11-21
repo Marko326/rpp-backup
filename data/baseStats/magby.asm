@@ -15,7 +15,7 @@ dw MagbyPicBack
 	m_tutor 0
 	m_tutor 9,10
 ; learnset
-	tmlearn 1,5,6,8
+	tmlearn 5,6,8
 	tmlearn 9,10,16
 	tmlearn 17,18,19
 	tmlearn 29,30,31,32

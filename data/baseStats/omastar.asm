@@ -20,5 +20,5 @@ dw OmastarPicBack
 	tmlearn 26,27,31,32
 	tmlearn 33,34,35,36
 	tmlearn 44,48
-	tmlearn 53,54,55
+	tmlearn 50,53,54
 db BANK(OmastarPicFront)

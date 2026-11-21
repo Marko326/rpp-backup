@@ -1,4 +1,4 @@
-	db DYNAMICPUNCH ; Safari Zone
+	db MEGA_PUNCH   ; Safari Zone ; REF-372 US Red TM01 restoration
 	db DRAGON_CLAW  ; Rocket Hideout, Celadon Dept
 	db SWORDS_DANCE ; Silph Co
 	db STEEL_WING   ; Route 4
@@ -8,8 +8,8 @@
 	db BODY_SLAM    ; SS Anne
 	db TAKE_DOWN    ; Silph Co, Celadon Dept
 	db DOUBLE_EDGE  ; Rocket Hideout
-	db WATER_PULSE  ; Misty Prize
-	db MUDDY_WATER  ; Mt Moon
+	db BUBBLEBEAM  ; Misty Prize ; REF-372 US Red TM11 restored
+	db WATER_GUN    ; Mt Moon ; REF-372: US Red TM12 restoration
 	db ICE_BEAM     ; Celadon Dept Roof
 	db BLIZZARD     ; Pokemon Mansion
 	db HYPER_BEAM   ; Beach House
@@ -47,9 +47,9 @@
 	db EXPLOSION    ; Victory Road
 	db ROCK_SLIDE   ; Celadon Dept Roof
 	db DAZZLINGLEAM ; Celadon Dept Roof
-	db FLASH        ; Route 2
+	db SUBSTITUTE   ; TM50 ; REF-372 US Red restoration
 	db CUT          ; SS Anne
 	db FLY          ; Route 16
 	db SURF         ; Safari Zone Secret House
 	db STRENGTH     ; Fuchsia City
-	db DIVE         ; Not available until v3, Sorry
+	db FLASH        ; HM05 ; Route 2 Aide

@@ -20,5 +20,5 @@ dw GengarPicBack
 	tmlearn 25,29,30,31,32
 	tmlearn 40
 	tmlearn 42,43,44,46,47
-	tmlearn 49,54
+	tmlearn 49,50,54
 db BANK(GengarPicFront)

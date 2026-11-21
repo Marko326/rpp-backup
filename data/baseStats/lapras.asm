@@ -20,5 +20,5 @@ dw LaprasPicBack
 	tmlearn 25,29,31,32
 	tmlearn 33,34,35,40
 	tmlearn 44,46
-	tmlearn 53,54,55
+	tmlearn 50,53,54
 db BANK(LaprasPicFront)

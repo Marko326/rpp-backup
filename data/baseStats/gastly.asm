@@ -20,5 +20,5 @@ dw GastlyPicBack
 	tmlearn 25,29,30,31,32
 	tmlearn 0
 	tmlearn 42,43,44,46,47
-	tmlearn 49
+	tmlearn 49,50
 db BANK(GastlyPicFront)

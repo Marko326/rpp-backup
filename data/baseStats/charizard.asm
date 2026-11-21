@@ -20,5 +20,5 @@ dw CharizardPicBack
 	tmlearn 26,27,28,31,32
 	tmlearn 33,34,37,38,39,40
 	tmlearn 41,44
-	tmlearn 51,52,54
+	tmlearn 50,51,52,54
 db BANK(CharizardPicFront)

@@ -20,5 +20,5 @@ dw ElectabuzzPicBack
 	tmlearn 25,29,30,31,32
 	tmlearn 33,34,39,40
 	tmlearn 44,45,46
-	tmlearn 50,54
+	tmlearn 50,54,55
 db BANK(ElectabuzzPicFront)

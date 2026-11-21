@@ -16,7 +16,7 @@ dw SlowkingPicBack
 	m_tutor 8
 	m_tutor 11
 ; learnset
-	tmlearn 1,5,6,8
+	tmlearn 5,6,8
 	tmlearn 9,10,11,12,13,14,15,16
 	tmlearn 17,18,19
 	tmlearn 26,27,28,29,30,31,32

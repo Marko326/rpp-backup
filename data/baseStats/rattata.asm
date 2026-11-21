@@ -21,5 +21,5 @@ dw RattataPicBack
 	tmlearn 25,28,30,31,32
 	tmlearn 34,39,40
 	tmlearn 44
-	tmlearn 51,54
+	tmlearn 50,51,54
 db BANK(RattataPicFront)

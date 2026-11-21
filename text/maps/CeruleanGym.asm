@@ -21,7 +21,7 @@ _CeruleanGymText_5c7be::
 
 _CeruleanGymText_5c7c3::
 	text "TM11 teaches"
-	line "Water Pulse!"
+	line "BubbleBeam!"
 
 	para "Use it on an"
 	line "aquatic #mon!"

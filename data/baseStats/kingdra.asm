@@ -21,5 +21,5 @@ dw KingdraPicBack
 	tmlearn 31,32
 	tmlearn 34,35,39,40
 	tmlearn 44
-	tmlearn 53,55
+	tmlearn 50,53
 db BANK(KingdraPicFront)

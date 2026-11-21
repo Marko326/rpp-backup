@@ -16,7 +16,7 @@ dw LinoonePicBack
 	m_tutor 0
 ; learnset
 	tmlearn 2,3,5,6,8
-	tmlearn 9,10,11,12,13,14,15,16
+	tmlearn 9,10,13,14,15,16
 	tmlearn 17,18,19,20,24
 	tmlearn 25,28,30,31,32
 	tmlearn 34,39,40

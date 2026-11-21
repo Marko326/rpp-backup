@@ -20,5 +20,5 @@ dw LickitungPicBack
 	tmlearn 25,26,27,30,31,32
 	tmlearn 34,35,36,37,38,40
 	tmlearn 42,44,48
-	tmlearn 51,53,54
+	tmlearn 50,51,53,54
 db BANK(LickitungPicFront)

@@ -20,5 +20,5 @@ dw PoliwrathPicBack
 	tmlearn 26,27,28,29,30,31,32
 	tmlearn 34,40
 	tmlearn 44,46
-	tmlearn 53,54,55
+	tmlearn 50,53,54
 db BANK(PoliwrathPicFront)

@@ -20,5 +20,5 @@ dw KrabbyPicBack
 	tmlearn 28,31,32
 	tmlearn 34,36
 	tmlearn 44
-	tmlearn 51,53,55
+	tmlearn 50,51,53
 db BANK(KrabbyPicFront)

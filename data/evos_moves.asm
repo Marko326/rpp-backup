@@ -551,7 +551,7 @@ Mon016_EvosMoves:
 	level_move 5,MUD_SLAP ; Sand Attack → similar move
 	level_move 9,GUST
 	level_move 13,QUICK_ATTACK
-	level_move 17,RAGE ; Whirlwind → RBY TM Move
+	level_move 17,WHIRLWIND
 	level_move 21,TWISTER
 	level_move 25,SWIFT ; Feather Dance → TM Move
 	level_move 29,AGILITY
@@ -574,7 +574,7 @@ Mon017_EvosMoves:
 	level_move 5,MUD_SLAP ; Sand Attack → similar move
 	level_move 9,GUST
 	level_move 13,QUICK_ATTACK
-	level_move 17,RAGE ; Whirlwind → RBY TM move
+	level_move 17,WHIRLWIND
 	level_move 22,TWISTER
 	level_move 27,SWIFT ; Feather Dance → TM Move
 	level_move 32,AGILITY
@@ -596,7 +596,7 @@ Mon018_EvosMoves:
 	level_move 5,MUD_SLAP ; Sand Attack → similar move
 	level_move 9,GUST
 	level_move 13,QUICK_ATTACK
-	level_move 17,RAGE ; Whirlwind → RBY TM move
+	level_move 17,WHIRLWIND
 	level_move 22,TWISTER
 	level_move 27,SWIFT ; Feather Dance → TM move
 	level_move 32,AGILITY
@@ -666,6 +666,7 @@ Mon021_EvosMoves:
 	level_move 11,FURY_ATTACK
 	level_move 15,AERIAL_ACE
 	level_move 18,SONICBOOM ; Mirror Move → Event Move
+	level_move 21,WHIRLWIND ; REF-372: Gen I TM04 / later verified source
 	level_move 22,FEINT_ATTACK ; Assurance → Egg Move
 	level_move 25,AGILITY
 	level_move 29,STEEL_WING ; Focus Energy → TM Move
@@ -686,6 +687,7 @@ Mon022_EvosMoves:
 	level_move 11,FURY_ATTACK
 	level_move 15,AERIAL_ACE
 	level_move 18,SONICBOOM ; Mirror Move → Event Move
+	level_move 25,WHIRLWIND ; REF-372: Gen I TM04 / later verified source
 	level_move 27,AGILITY
 	level_move 32,STEEL_WING ; Focus Energy → TM Move
 	level_move 36,REST ; Roost → Other healing move
@@ -1157,6 +1159,7 @@ Mon041_EvosMoves:
 	level_move 11,BITE
 	level_move 13,WING_ATTACK
 	level_move 17,CONFUSE_RAY
+	level_move 18,WHIRLWIND ; REF-372: Gen I TM04 / later verified source
 	level_move 19,AIR_CUTTER
 	level_move 23,SWIFT
 	level_move 25,POISON_FANG
@@ -1182,6 +1185,7 @@ Mon042_EvosMoves:
 	level_move 11,BITE
 	level_move 13,WING_ATTACK
 	level_move 17,CONFUSE_RAY
+	level_move 18,WHIRLWIND ; REF-372: Gen I TM04 / later verified source
 	level_move 19,AIR_CUTTER
 	level_move 24,SWIFT
 	level_move 27,POISON_FANG
@@ -1348,6 +1352,7 @@ Mon049_EvosMoves:
 	level_move 25,SIGNAL_BEAM
 	level_move 29,SLEEP_POWDER
 	level_move 31,GUST
+	level_move 31,WHIRLWIND ; REF-372: Gen I TM04 / later verified source
 	level_move 37,LEECH_LIFE
 	level_move 41,ZEN_HEADBUTT
 	level_move 47,POISON_FANG
@@ -1441,6 +1446,7 @@ Mon053_EvosMoves:
 	level_move 17,SCREECH
 	level_move 22,FEINT_ATTACK
 	level_move 25,HONE_CLAWS ; Taunt → TM move
+	level_move 30,PAY_DAY ; REF-372: MEOWTH forward inheritance; Gold Persian learns Pay Day
 	level_move 32,POWER_GEM
 	level_move 37,SLASH
 	level_move 44,LICK ; Nasty Plot → new move
@@ -1540,6 +1546,7 @@ Mon057_EvosMoves:
 	level_move 19,MEGA_PUNCH ; Swagger → RBY TM Move
 	level_move 22,CROSS_CHOP
 	level_move 26,STORM_THROW ; Assurance → new move
+	level_move 28,RAGE ; REF-372: Gold Primeape Lv28 Rage; evolve from Mankey at Lv28
 	level_move 30,FEINT_ATTACK ; Punishment → new move
 	level_move 35,THRASH
 	level_move 39,DYNAMICPUNCH ; Close Combat → TM Move
@@ -1566,6 +1573,7 @@ Mon058_EvosMoves:
 	level_move 19,DOUBLE_KICK ; Reversal → egg move
 	level_move 21,FIRE_FANG
 	level_move 23,TAKE_DOWN
+	level_move 27,DRAGON_RAGE ; REF-372: Red TM23 original learner
 	level_move 28,FIRE_SPIN ; Flame Burst → egg move
 	level_move 30,AGILITY
 	level_move 32,THRASH ; Retaliate → egg move
@@ -1594,6 +1602,7 @@ Mon059_EvosMoves:
 	level_move 19,DOUBLE_KICK ; Reversal → egg move
 	level_move 21,FIRE_FANG
 	level_move 23,TAKE_DOWN
+	level_move 27,DRAGON_RAGE ; REF-372: Red TM23 original learner; Growlithe inherits forward
 	level_move 28,FIRE_SPIN ; Flame Burst → egg move
 	level_move 30,AGILITY
 	level_move 32,THRASH ; Retaliate → egg move
@@ -2177,6 +2186,7 @@ Mon083_EvosMoves:
 	level_move 19,SLASH
 	level_move 21,AIR_CUTTER
 	level_move 25,SWORDS_DANCE
+	level_move 27,WHIRLWIND ; REF-372: Gen I TM04 / later verified source
 	level_move 31,AGILITY
 	level_move 33,NIGHT_SLASH
 	level_move 37,ACROBATICS
@@ -2201,6 +2211,7 @@ Mon084_EvosMoves:
 	level_move 15,FEINT_ATTACK ; Pursuit → new move
 	level_move 19,AERIAL_ACE ; Pluck → TM move
 	level_move 22,DOUBLE_KICK ; Double Hit → new move
+	level_move 25,WHIRLWIND ; REF-372: Gen I TM04 / later verified source
 	level_move 26,AGILITY
 	level_move 29,DOUBLE_TEAM ; Uproar → TM move
 	level_move 33,TRI_ATTACK ; Accupressure → Crystal move
@@ -2226,6 +2237,7 @@ Mon085_EvosMoves:
 	level_move 15,FEINT_ATTACK ; Pursuit → new move
 	level_move 19,AERIAL_ACE ; Pluck → TM move
 	level_move 22,DOUBLE_KICK ; Double Hit → new move
+	level_move 25,WHIRLWIND ; REF-372: Gen I TM04 / later verified source
 	level_move 26,AGILITY
 	level_move 29,DOUBLE_TEAM ; Uproar → TM move
 	level_move 34,TRI_ATTACK ; Accupressure → Crystal move
@@ -2674,6 +2686,7 @@ Mon103_EvosMoves:
 	level_move 1,STOMP ; evolution move
 	level_move 11,LEECH_SEED
 	level_move 17,LOW_KICK ; Psyshock → HGSS tutor move
+	level_move 17,SELFDESTRUCT ; REF-372: Exeggcute Lv17 Selfdestruct forward inheritance; Red TM36 learner
 	level_move 19,STUN_SPORE
 	level_move 21,POISONPOWDER
 	level_move 23,SLEEP_POWDER
@@ -3322,6 +3335,7 @@ Mon130_EvosMoves:
 	level_move 24,TWISTER
 	level_move 27,ICE_FANG
 	level_move 30,AQUA_TAIL
+	level_move 30,BIDE ; REF-372: MAGIKARP forward evolution inheritance
 	level_move 33,FOCUS_ENERGY ; Scary Face → new move
 	level_move 36,DRAGON_RAGE
 	level_move 39,CRUNCH
@@ -3601,6 +3615,7 @@ Mon142_EvosMoves:
 	level_move 25,ANCIENTPOWER
 	level_move 33,CRUNCH
 	level_move 41,TAKE_DOWN
+	level_move 41,WHIRLWIND ; REF-372: Gen I TM04 / later verified source
 	level_move 49,AERIAL_ACE ; Sky Drop → TM move
 	level_move 57,IRON_HEAD ; MOV-5.61.31: restore intended Iron Head
 	level_move 65,HYPER_BEAM
@@ -3648,6 +3663,7 @@ Mon144_EvosMoves:
 	level_move 43,ICE_BEAM
 	level_move 50,AIR_SLASH ; Reflect → new move
 	level_move 57,HAZE ; Hail → new move
+	level_move 60,WHIRLWIND ; REF-372: Gen I TM04 / later verified source
 	level_move 64,REFLECT ; Tailwind → Reflect
 	level_move 71,BLIZZARD
 	level_move 78,SHEER_COLD
@@ -3672,6 +3688,7 @@ Mon145_EvosMoves:
 	level_move 43,THUNDERBOLT ; Agility → TM move
 	level_move 50,DRILL_PECK ; Discharge → Drill Peck
 	level_move 57,DISCHARGE ; Rain Dance → Discharge
+	level_move 60,WHIRLWIND ; REF-372: Gen I TM04 / later verified source
 	level_move 64,LIGHT_SCREEN
 	level_move 71,THUNDER ; Drill Peck → Thunder
 	level_move 78,SKY_ATTACK ; Thunder → RBY TM move
@@ -3696,6 +3713,7 @@ Mon146_EvosMoves:
 	level_move 43,FLAMETHROWER ; Safeguard → Flamethrower
 	level_move 50,AIR_SLASH
 	level_move 57,AMNESIA ; Sunny Day → new move
+	level_move 60,WHIRLWIND ; REF-372: Gen I TM04 / later verified source
 	level_move 64,FIRE_BLAST ; Heat Wave → TM move
 	level_move 71,SOLARBEAM
 	level_move 78,SKY_ATTACK
@@ -3817,11 +3835,17 @@ Mon151_EvosMoves:
 	level_move 1,TRANSFORM
 	level_move 10,MEGA_PUNCH
 	level_move 20,METRONOME
+	level_move 25,DRAGON_RAGE ; REF-372: Red TM23 original learner
 	level_move 30,PSYCHIC_M
 	level_move 40,BARRIER
+	level_move 41,EGG_BOMB ; REF-372: Red TM37 Egg Bomb historical Mew access via level-up
+	level_move 45,SOFTBOILED ; REF-372: Red TM41 Softboiled historical Mew access via level-up
 	level_move 50,ANCIENTPOWER
+	level_move 55,WHIRLWIND ; REF-372: Gen I TM04 / later verified source
 	level_move 60,AMNESIA
+	level_move 65,SKY_ATTACK ; REF-372: Mew Red TM43 historical access; local level-up adaptation
 	level_move 70,MIST ; Me First → Mewtwo move
+	level_move 75,TRI_ATTACK ; REF-372: Mew Red TM49 historical access; local level-up adaptation
 	level_move 80,DAZZLINGLEAM ; Baton Pass → TM move
 	level_move 90,AURA_SPHERE
 	level_move 90,DARK_PULSE ; Nasty Plot → TM move
@@ -3834,7 +3858,6 @@ Mon152_EvosMoves:
 	db 0
 ;Learnset
 	packed_learnset_start
-	level_move 1,WATER_GUN ; Missingno move (rumor reference)
 	level_move 1,SKY_ATTACK ; Missingno move (rumor reference)
 	level_move 1,WHIRLWIND
 	level_move 9,GUST
@@ -3916,6 +3939,7 @@ Mon155_EvosMoves:
 	level_move 15,WING_ATTACK
 	level_move 21,NIGHT_SHADE
 	level_move 25,STEEL_WING ; Assurance → TM move
+	level_move 30,WHIRLWIND ; REF-372: Gen I TM04 / later verified source
 	level_move 31,HEX ; Taunt → new move
 	level_move 35,FEINT_ATTACK
 	level_move 41,HEALINGLIGHT ; Mean Look → new move
@@ -3939,6 +3963,7 @@ Mon156_EvosMoves:
 	level_move 15,WING_ATTACK
 	level_move 21,NIGHT_SHADE
 	level_move 25,STEEL_WING ; Assurance → TM move
+	level_move 30,WHIRLWIND ; REF-372: Gen I TM04 / later verified source
 	level_move 31,HEX ; Taunt → new move
 	level_move 35,FEINT_ATTACK
 	level_move 41,HEALINGLIGHT ; Mean Look → new move
@@ -4156,6 +4181,7 @@ Mon165_EvosMoves:
 	level_move 11,BITE
 	level_move 13,WING_ATTACK
 	level_move 17,CONFUSE_RAY
+	level_move 18,WHIRLWIND ; REF-372: Gen I TM04 / later verified source
 	level_move 19,AIR_CUTTER
 	level_move 22,X_SCISSOR ; evolution move
 	level_move 24,SWIFT
@@ -4284,6 +4310,7 @@ Mon171_EvosMoves:
 	packed_learnset_start
 	level_move 1,TACKLE
 	level_move 1,CONVERSION
+	level_move 1,TELEPORT ; REF-372: inherit Porygon level-1 Teleport on forward evolution
 	level_move 1,DEFENSE_CURL
 	level_move 7,PSYBEAM
 	level_move 12,AGILITY
@@ -4307,6 +4334,7 @@ Mon172_EvosMoves:
 	packed_learnset_start
 	level_move 1,TACKLE
 	level_move 1,CONVERSION
+	level_move 1,TELEPORT ; REF-372: inherit Porygon level-1 Teleport on forward evolution
 	level_move 1,AMNESIA ; Nasty Plot → similar move ; evolution move
 	level_move 7,PSYBEAM
 	level_move 12,AGILITY
@@ -4620,6 +4648,7 @@ Mon184_EvosMoves:
 	level_move 20,AIR_CUTTER ; Feint → Air Cutter
 	level_move 23,SWIFT
 	level_move 28,SWORDS_DANCE ; Spikes → TM move
+	level_move 30,WHIRLWIND ; REF-372: Gen I TM04 / later verified source
 	level_move 31,AGILITY
 	level_move 34,STEEL_WING
 	level_move 39,SLASH
@@ -4697,6 +4726,7 @@ Mon187_EvosMoves:
 	level_move 15,DIZZY_PUNCH ; Bide → egg move
 	level_move 19,DOUBLE_KICK ; Rollout → new move
 	level_move 24,BODY_SLAM
+	level_move 26,BIDE ; REF-372: Gold 1.01 lv26
 	level_move 29,ZEN_HEADBUTT
 	level_move 35,SEISMIC_TOSS ; Captivate → egg move
 	level_move 41,FOCUS_ENERGY ; Gyro Ball → new move
@@ -5130,6 +5160,7 @@ Mon207_EvosMoves:
 	level_move 19,PAY_DAY ; Covet → RBY TM move
 	level_move 24,FURY_SWIPES
 	level_move 27,SUPER_FANG ; Bestow → tutor move
+	level_move 29,BIDE ; REF-372: ZIGZAGOON forward evolution inheritance
 	level_move 32,SLASH
 	level_move 35,DOUBLE_EDGE
 	level_move 40,REST

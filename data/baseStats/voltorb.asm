@@ -21,5 +21,5 @@ dw VoltorbPicBack
 	tmlearn 25,31,32
 	tmlearn 33,34,39,40
 	tmlearn 44,45,47
-	tmlearn 50
+	tmlearn 50,55
 db BANK(VoltorbPicFront)

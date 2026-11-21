@@ -20,5 +20,5 @@ dw OnixPicBack
 	tmlearn 26,27,28,31,32
 	tmlearn 34,35,36,40
 	tmlearn 44,47,48
-	tmlearn 54
+	tmlearn 50,54
 db BANK(OnixPicFront)
