@@ -11,7 +11,9 @@ quake = (ROOT / "data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm").read_
 version = (ROOT / "data/game_version.asm").read_text()
 loader = (ROOT / "color/refreshmaps.asm").read_text()
 
-assert 'db "REF-373@"' in version
+# REF-373 remains a supported baseline; REF-374A-E are subsequent development
+# build, not a change to Rock Smash's 373O VBlank guard.
+assert any(f'db "{name}"' in version for name in ('REF-373@', 'REF-374A@', 'REF-374B@', 'REF-374C@', 'REF-374D@', 'REF-374E@', 'REF-374F@', 'REF-374G@', 'REF-374H@', 'REF-374I@', 'REF-374J@', 'REF-374L@', 'REF-374M@', 'REF-374N@', 'REF-374O@', 'REF-374P@', 'REF-374U@', 'REF-374V@'))
 assert "RockSmashPrepareVerticalMargins373O::" in field
 assert field.index("call Text3_DrakesDeception", field.index("RockSmashObjectInteraction373A:")) < field.index("call RockSmashPrepareVerticalMargins373O") < field.index("callba JohtoRockSmashGoldQuake373F")
 assert field.count("call RockSmashPrepareVerticalMargins373O") == 1

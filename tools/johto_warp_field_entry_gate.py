@@ -223,12 +223,29 @@ def bike_entry(bike: str, cave_id: str) -> bool:
     part = bike.split('IsBikeRidingAllowed::', 1)[1].split('INCLUDE "data/bike_riding_tilesets.asm"', 1)[0]
     pre = part.split('\n.legacyBike\n', 1)[0]
     branch = re.search(r'\bcp\s+' + re.escape(cave_id) + r'\s+jp z, (\.\w+)', pre)
+    if cave_id in ('JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID', 'JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID'):
+        if branch is None or branch[1] != '.mountMortarDeepBike374O':
+            return False
+        helper = part.split('\n.mountMortarDeepBike374O\n', 1)[1] if '\n.mountMortarDeepBike374O\n' in part else ''
+        return ('callab JohtoMtMortarDeepBikeFloor374O' in helper and
+                'cp 1' in helper and 'jr z, .allowed' in helper and 'ret' in helper)
+    if cave_id == 'JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID':
+        if branch is None or branch[1] != '.mountMortarInsideBike374N':
+            return False
+        helper = part.split('\n.mountMortarInsideBike374N\n', 1)[1] if '\n.mountMortarInsideBike374N\n' in part else ''
+        return ('callab JohtoMtMortarInsideBikeFloor374N' in helper and
+                'cp 1' in helper and 'jr z, .allowed' in helper and 'ret' in helper)
+    if cave_id == 'JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID':
+        if branch is None or branch[1] != '.mountMortarBike374L':
+            return False
+        helper = part.split('\n.mountMortarBike374L\n', 1)[1] if '\n.mountMortarBike374L\n' in part else ''
+        return ('callab JohtoMtMortarOutsideBikeFloor374L' in helper and
+                'cp 1' in helper and 'jr z, .allowed' in helper and 'ret' in helper)
     if branch is None or branch[1] != '.darkCaveBike':
         return False
     helper = part.split('\n.darkCaveBike\n', 1)[1] if '\n.darkCaveBike\n' in part else ''
     return ('callab JohtoDarkCaveBikeFloorAllowed349' in helper and
-            'cp 1' in helper and 'jr z, .allowed' in helper and
-            'ret' in helper)
+            'cp 1' in helper and 'jr z, .allowed' in helper and 'ret' in helper)
 
 
 def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> dict:
@@ -263,6 +280,17 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> dict:
         if row.get('new_route_review'):
             new_routes.add('MAP_REGION_JOHTO,' + row['from'] + ',' + str(row['ordinal']) +
                            ',MAP_REGION_JOHTO,' + row['to'])
+    # New R2 reviewed groups have an independent semantic gate and MUST be
+    # listed explicitly (never automatically accept any additional routes).
+    approved_groups = contract.get('approved_route_groups', [])
+    for group in approved_groups:
+        audit_path = root / group['audit_test_file']
+        test_ok = audit_path.is_file() and (
+            'def ' + group['audit_test_function'] + '(' in audit_path.read_text())
+        ck('approved_route_group_'+group['name']+'_has_audit', test_ok)
+        for route in group['rows']:
+            new_routes.add('MAP_REGION_JOHTO,' + route['from'] + ',' +
+                           str(route['ordinal']) + ',MAP_REGION_JOHTO,' + route['to'])
     ck('registered_routes_unique', len(current) == len(set(current)))
     ck('new_or_changed_route_requires_review', set(current) == frozen_routes | new_routes,
        f'new={sorted(set(current) - frozen_routes - new_routes)[:4]}, removed={sorted((frozen_routes | new_routes)-set(current))[:4]}')
@@ -336,7 +364,10 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> dict:
         ck('bike_public_entry_'+name, bike_entry(bike, name))
     ck('no_unspecified_eligible_cave', set(contract['bike_eligible_cave_ids']) == {
         'JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID',
-        'JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID'})
+        'JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID',
+        'JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID',
+        'JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID',
+        'JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID', 'JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID'})
     errors = [c['check'] + (': ' + c['detail'] if c['detail'] else '') for c in checks if c['status'] == 'FAIL']
     return {'status': 'PASS_SOURCE_ONLY' if not errors else 'FAIL', 'passed': len(checks)-len(errors),
             'failed': len(errors), 'errors': errors, 'checks': checks}

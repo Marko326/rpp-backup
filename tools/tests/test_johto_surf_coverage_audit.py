@@ -32,7 +32,13 @@ class CoverageTests(unittest.TestCase):
             (42, 'CianwoodPokecenter1F'), (77, 'MahoganyPokecenter1F'),
             (85, 'BlackthornPokecenter1F'), (114, 'UnionCaveB1F'),
             (115, 'UnionCaveB2F'), (184, 'SlowpokeWellB1F'), (185, 'SlowpokeWellB2F'),
-            (177, 'BurnedTower1F'), (178, 'BurnedTowerB1F'), (190, 'DarkCaveVioletEntrance')])
+            (177, 'BurnedTower1F'), (178, 'BurnedTowerB1F'),             (190, 'DarkCaveVioletEntrance'),
+            (99, 'DarkCaveBlackthornEntrance'),
+            (70, 'IcePath1F'), (95, 'IcePathB1F'),
+            (96, 'IcePathB2FMahoganySide'), (98, 'IcePathB3F'),
+            (97, 'IcePathB2FBlackthornSide'),
+            (91, 'MountMortar1FOutside'), (92, 'MountMortar1FInside'),
+            (93, 'MountMortar2FInside'), (94, 'MountMortarB1F')])
         self.assertIn('UnionCave1F', [r['map'] for r in rows])
 
     def test_mutated_active_count_is_rejected(self):
@@ -47,8 +53,8 @@ class CoverageTests(unittest.TestCase):
                 shutil.copyfile(ROOT / f, dst / f)
             p = dst / 'constants/region_map_constants.asm'
             src = p.read_text()
-            self.assertIn('NUM_JOHTO_ACTIVE_MAPS EQU 64', src)
-            p.write_text(src.replace('NUM_JOHTO_ACTIVE_MAPS EQU 64',
+            self.assertIn('NUM_JOHTO_ACTIVE_MAPS EQU 74', src)
+            p.write_text(src.replace('NUM_JOHTO_ACTIVE_MAPS EQU 74',
                                      'NUM_JOHTO_ACTIVE_MAPS EQU 10'))
             with self.assertRaisesRegex(ValueError, 'count'):
                 read_active_maps(dst)
@@ -120,9 +126,21 @@ class CoverageTests(unittest.TestCase):
             'UnionCaveB2F': (168, 'REGISTERED'),
             'SlowpokeWellB1F': (32, 'REGISTERED'),
             'SlowpokeWellB2F': (100, 'REGISTERED'),
-            'BurnedTower1F': (11, 'REGISTERED'),
-            'BurnedTowerB1F': (1, 'REGISTERED'),
+            # Gold TOWER PIT bytes are not Surf water.  The old frozen
+            # inventory incorrectly classified Burned Tower pits as WATER.
+            'BurnedTower1F': (0, 'NO_WATER'),
+            'BurnedTowerB1F': (0, 'NO_WATER'),
             'DarkCaveVioletEntrance': (64, 'REGISTERED'),
+            'DarkCaveBlackthornEntrance': (120, 'REGISTERED'),
+            'IcePath1F': (0, 'NO_WATER'),
+            'IcePathB1F': (0, 'NO_WATER'),
+            'IcePathB2FMahoganySide': (0, 'NO_WATER'),
+            'IcePathB3F': (0, 'NO_WATER'),
+            'IcePathB2FBlackthornSide': (0, 'NO_WATER'),
+            'MountMortar1FOutside': (268, 'REGISTERED'),
+            'MountMortar1FInside': (0, 'NO_WATER'),
+            'MountMortar2FInside': (172, 'REGISTERED'),
+            'MountMortarB1F': (412, 'REGISTERED'),
         })
 
     @unittest.skipIf(GOLD is None, 'Gold reference not supplied')
@@ -140,48 +158,60 @@ class CoverageTests(unittest.TestCase):
 
     @unittest.skipIf(GOLD is None, 'Gold reference not supplied')
     def test_source_block_corruption_fails(self):
-        # Avoid editing any original project files. Only map data is copied;
-        # independently of the Surf code, source Gold identity is enforced.
+        # Overlay the complete current project read-only, then replace only
+        # the one Gold source block being corrupted. The old 64-map fixture
+        # accidentally left out subsequently activated Surf runtime assets.
         with TemporaryDirectory() as temp:
             root = Path(temp)
-            paths = ('data/johto_pilot_source_resources.asm',
-                     'data/johto_pilot_runtime_assets.asm',
-                     'constants/region_map_constants.asm',
-                     'constants/johto_fixed_map_ids.asm',
-                     'tools/johto_surf_contracts.json',
-                     'home/overworld.asm',
-                     'engine/overworld/field_moves.asm',
-                     'engine/items/items.asm',
-                     'engine/johto_violet_field_skills.asm',
-                     'maps/johto_pilot/UnionCave1F.runtime.blk',
-                     'maps/johto_pilot/UnionCaveB1F.runtime.blk',
-                     'maps/johto_pilot/UnionCaveB2F.runtime.blk',
-                     'maps/johto_pilot/SlowpokeWellB1F.runtime.blk',
-                     'gfx/blocksets/johto_union_cave.bst',
-                     'gfx/tilesets/johto_union_cave.tilecoll',
-                     'maps/johto_pilot/NewBarkTown.runtime.blk',
-                     'maps/johto_pilot/CherrygroveCity.runtime.blk',
-                     'maps/johto_pilot/VioletCity.runtime.blk',
-                     'maps/johto_pilot/Route30.runtime.blk',
-                     'maps/johto_pilot/Route31.runtime.blk',
-                     'maps/johto_pilot/Route32.runtime.blk',
-                     'maps/johto_pilot/RuinsOfAlphOutside.runtime.blk',
-                     'gfx/blocksets/johto.bst', 'gfx/tilesets/johto.tilecoll')
-            paths += tuple(x['source_asset'] for x in read_active_maps(ROOT))
-            paths += ('engine/johto_south_geometry.asm', 'data/johto_blackthorn_runtime_326.asm',)
-            paths += tuple(f'maps/johto_pilot/{name}.gold.blk' for name in ('AzaleaTown','IlexForestAzaleaGate','IlexForest','Route34IlexForestGate','Route34','GoldenrodCity'))
-            paths += tuple(f'maps/johto_pilot/{name}.runtime.blk' for name in ('AzaleaTown','IlexForestAzaleaGate','IlexForest','Route34IlexForestGate','Route34','GoldenrodCity'))
-            paths += tuple(f'maps/johto_pilot/{name}.roles.bin' for name in ('AzaleaTown','IlexForestAzaleaGate','IlexForest','Route34IlexForestGate','Route34','GoldenrodCity'))
-            for f in paths:
-                dst = root / f
-                dst.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(ROOT / f, dst)
+            for path in ROOT.iterdir():
+                if path.name != 'maps':
+                    (root / path.name).symlink_to(path, target_is_directory=path.is_dir())
+                    continue
+                dst_maps = root / 'maps'
+                dst_maps.mkdir()
+                for subdir in path.iterdir():
+                    if subdir.name != 'johto_pilot':
+                        (dst_maps / subdir.name).symlink_to(subdir, target_is_directory=subdir.is_dir())
+                        continue
+                    dst_pilot = dst_maps / 'johto_pilot'
+                    dst_pilot.mkdir()
+                    for asset in subdir.iterdir():
+                        dst = dst_pilot / asset.name
+                        if asset.name == 'CherrygroveCity.gold.blk':
+                            shutil.copyfile(asset, dst)
+                        else:
+                            dst.symlink_to(asset, target_is_directory=asset.is_dir())
             p = root / 'maps/johto_pilot/CherrygroveCity.gold.blk'
-            a = bytearray(p.read_bytes())
-            a[0] ^= 1
+            assert p.exists() and not p.is_symlink()
+            a = bytearray(p.read_bytes()); a[0] ^= 1
             p.write_bytes(a)
             with self.assertRaisesRegex(ValueError, 'differs from original Gold'):
                 audit(root, GOLD, set())
+
+    def test_mount_mortar_source_label_is_resolved_in_data_folder(self):
+        rows = read_active_maps(ROOT)
+        entry = next(r for r in rows if r['map'] == 'MountMortar1FInside')
+        self.assertEqual(entry['source_asset'],
+                         'data/johto_mount_mortar_stage/MountMortar1FInside.gold.blk')
+        self.assertEqual(entry['slot'], 71)
+
+    def test_invalid_non_asset_path_is_rejected(self):
+        with TemporaryDirectory() as temp:
+            root=Path(temp)
+            for f in ('data/johto_pilot_source_resources.asm',
+                      'data/johto_pilot_runtime_assets.asm',
+                      'constants/region_map_constants.asm',
+                      'constants/johto_fixed_map_ids.asm'):
+                dst=root/f
+                dst.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(ROOT/f,dst)
+            p=root/'data/johto_pilot_source_resources.asm'
+            src=p.read_text()
+            before='INCBIN "data/johto_mount_mortar_stage/MountMortar1FInside.gold.blk"'
+            self.assertIn(before,src)
+            p.write_text(src.replace(before,'INCBIN "misc/unchecked/Inner.blk"'))
+            with self.assertRaisesRegex(ValueError,'unresolved stable ID or source'):
+                read_active_maps(root)
 
 
 if __name__ == '__main__':

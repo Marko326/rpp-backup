@@ -1,0 +1,61 @@
+"""REF-374R: no duplicate gate sign; allow a popup on physical cave map change."""
+from pathlib import Path
+import sys
+import pytest
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/'tools'))
+from johto_mortar_west_route_sign_374r_audit import verify
+
+
+def test_source_and_gold_west_route():
+    assert len(verify(ROOT)) >= 20
+
+
+@pytest.mark.parametrize('path,old,new', [
+    ('engine/overworld/map_name_sign.asm',
+     'ld b, MAP_NAME_SIGN_MORTAR_OUTSIDE',
+     'ld b, MAP_NAME_SIGN_MORTAR_INSIDE'),
+    ('engine/overworld/map_name_sign.asm',
+     'ld b, MAP_NAME_SIGN_MORTAR_INSIDE',
+     'ld b, MAP_NAME_SIGN_MORTAR_OUTSIDE'),
+    ('engine/overworld/map_name_sign.asm',
+     'cp JOHTO_RUNTIME_MAP_HANDLE\n\tjr nz, .legacyIdentityKey',
+     'cp ROUTE_1\n\tjr nz, .legacyIdentityKey'),
+    ('engine/overworld/map_name_sign.asm',
+     'cp MAP_REGION_JOHTO\n\tjr nz, .legacyIdentityKey',
+     'cp MAP_REGION_KANTO\n\tjr nz, .legacyIdentityKey'),
+    ('data/johto_mount_mortar_stage/REF374N_1f_inside_runtime.asm',
+     'db 47, 11, 4, JOHTO_REGISTERED_WARP_SELECTOR',
+     'db 48, 11, 4, JOHTO_REGISTERED_WARP_SELECTOR'),
+    ('data/game_version.asm','REF-374Z@','REF-374Q@'),
+])
+def test_mutation_caught(path,old,new):
+    source=(ROOT/path).read_text()
+    assert old in source
+    with pytest.raises(AssertionError):
+        verify(ROOT,{path:source.replace(old,new,1).encode()})
+
+
+def test_real_gold_role_corruption_caught():
+    path='data/johto_mount_mortar_stage/MountMortar1FInside.gold_roles.bin'
+    blob=bytearray((ROOT/path).read_bytes())
+    assert blob[46*40+11]==0
+    blob[46*40+11]=1
+    with pytest.raises(AssertionError):verify(ROOT,{path:bytes(blob)})
+
+
+def test_all_74_map_sign_policies_registered():
+    # A new active cave map must be present in the existing fail-closed
+    # landmark contract, not only in the new local Mt Mortar audit.
+    import json
+    from johto_map_name_sign_audit import audit
+    result=audit(ROOT)
+    assert result['status']=='PASS_STATIC_ONLY', result['errors']
+    contract=json.loads((ROOT/'tools/johto_map_name_sign_contracts.json').read_text())
+    assert len(contract['active_maps'])==74
+    assert [row['id'] for row in contract['active_maps'][-4:]]==[
+        'JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID',
+        'JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID',
+        'JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID',
+        'JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID',
+    ]

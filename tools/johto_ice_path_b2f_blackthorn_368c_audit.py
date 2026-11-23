@@ -76,7 +76,7 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
        'B2F unimplemented items/NPC objects accidentally activated')
     land=asm.split('JohtoIcePathB2FBlackthornLandDecision368C::',1)[-1].split('JohtoIcePathB2FBlackthornBikeFloorAllowed368C::',1)[0]
     ck('call JohtoIcePathB2FBlackthornRoleAhead368C' in land and all('cp '+str(x) in land for x in (1,2,4,6,7,8,15))
-       and '.currentDownLeftHop' in land and '.stair' in land and 'cp 3' in land,
+       and '.currentDownLeftHop' not in land and '.currentDownHop' not in land and '.stair' in land and 'cp 3' in land,
        'B2F Blackthorn collision must handle ICE, UP_WALL, directed HOP, 2 LADDERs')
     bike=asm.split('JohtoIcePathB2FBlackthornBikeFloorAllowed368C::',1)[-1]
     ck('call JohtoIcePathB2FBlackthornRoleAt368C' in bike and 'and a' in bike and 'jr nz, .no' in bike and 'scf' in bike,

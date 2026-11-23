@@ -102,7 +102,7 @@ def audit(root: Path) -> dict:
               len(neutral_symbols) == len(neutral_expected),
               f'neutral IDs in ASM={neutral_symbols}; required={neutral_expected}')
 
-        dispatch = dict(re.findall(r'(?m)^\s*cp\s+(JOHTO_\w+_LOCAL_ID)\s*\n\s*j[pr] z,\s*(\.johto\w+)\s*$', resolve))
+        dispatch = dict(re.findall(r'(?m)^\s*cp\s+(JOHTO_\w+_LOCAL_ID)\s*\n\s*j[pr] z,\s*(\.johto\w+)[ \t]*(?:;[^\n]*)?$', resolve))
         named_expected = [m['id'] for m in maps if m.get('role') == 'named']
         check('all_named_dispatches', set(dispatch) == set(named_expected) and
               len(dispatch) == len(named_expected),

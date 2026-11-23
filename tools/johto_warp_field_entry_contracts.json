@@ -677,7 +677,11 @@
   ],
   "bike_eligible_cave_ids": [
     "JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID",
-    "JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID"
+    "JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID",
+    "JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID",
+    "JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID",
+    "JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID",
+    "JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID"
   ],
   "frozen_ref365c_route_rows": [
     "MAP_REGION_JOHTO,JOHTO_CHERRYGROVE_LOCAL_ID,0,MAP_REGION_JOHTO,JOHTO_GUIDE_GENTS_HOUSE_LOCAL_ID",
@@ -966,6 +970,179 @@
       "source_reference": "docs/REF367A_ICE_PATH_GOLD_SOURCE_CONTRACT.json:IcePathB2FBlackthornSide",
       "audit_test_file": "tools/tests/test_johto_ice_path_b2f_blackthorn_368c.py",
       "audit_test_function": "test_new_blackthorn_map_review"
+    },
+    {
+      "stable_id": 91,
+      "bike_policy": "FLOOR_ONLY_CAVE",
+      "surf_policy": "GOLD_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Three Gold Route42 cave CAVE->carpet mouths, all three return from cave DOWN carpets, no unported interior links; Route42 arrival stepping down one FLOOR, cave arrival stays still",
+      "source_reference": "data/johto_mount_mortar_stage/REF374K_mortar_gold_contract.json:map_ids:91",
+      "audit_test_file": "tools/tests/test_johto_mount_mortar_stage_374l.py",
+      "audit_test_function": "test_mount_mortar_new_map_review"
+    },
+    {
+      "stable_id": 92,
+      "bike_policy": "FLOOR_ONLY_CAVE",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Four Gold reciprocal Outside/Inside 1F paths, only two outside/down carpets and two inside ladders; B1F and 2F Gold links disabled; original 71 map slots unchanged",
+      "source_reference": "data/johto_mount_mortar_stage/REF374K_mortar_gold_contract.json:map_ids:92",
+      "audit_test_file": "tools/tests/test_johto_mount_mortar_inside_374n.py",
+      "audit_test_function": "test_new_map_registered_safely"
+    },
+    {
+      "stable_id": 93,
+      "bike_policy": "FLOOR_ONLY_CAVE",
+      "surf_policy": "GOLD_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "REF-374O Mount Mortar 2F: two reciprocal Gold exits, no auto-step on arrival; 2F carpet requires deliberate DOWN; all floors use existing Surf and no new Dig return point",
+      "source_reference": "data/johto_mount_mortar_stage/REF374O_deep_floors_contract.json:2F",
+      "audit_test_file": "tools/tests/test_johto_mount_mortar_deep_374o.py",
+      "audit_test_function": "test_activations_and_gold_warps"
+    },
+    {
+      "stable_id": 94,
+      "bike_policy": "FLOOR_ONLY_CAVE",
+      "surf_policy": "GOLD_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "REF-374O Mount Mortar B1F: two reciprocal Gold exits, no auto-step on arrival; 2F carpet requires deliberate DOWN; all floors use existing Surf and no new Dig return point",
+      "source_reference": "data/johto_mount_mortar_stage/REF374O_deep_floors_contract.json:B1F",
+      "audit_test_file": "tools/tests/test_johto_mount_mortar_deep_374o.py",
+      "audit_test_function": "test_activations_and_gold_warps"
+    }
+  ],
+  "approved_route_groups": [
+    {
+      "name": "REF374L_MOUNT_MORTAR_1F_OUTSIDE",
+      "audit_test_file": "tools/tests/test_johto_mount_mortar_stage_374l.py",
+      "audit_test_function": "test_route42_three_cave_mouths_and_returns",
+      "rows": [
+        {
+          "from": "JOHTO_ROUTE_42_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ROUTE_42_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ROUTE_42_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_ROUTE_42_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ROUTE_42_LOCAL_ID",
+          "ordinal": 4,
+          "to": "JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_ROUTE_42_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "REF374N_MOUNT_MORTAR_1F_INNER_FOUR_PAIRS",
+      "audit_test_file": "tools/tests/test_johto_mount_mortar_inside_374n.py",
+      "audit_test_function": "test_four_bidirectional_gold_warps",
+      "rows": [
+        {
+          "from": "JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID",
+          "ordinal": 4,
+          "to": "JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID",
+          "ordinal": 5,
+          "to": "JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID",
+          "ordinal": 7,
+          "to": "JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID",
+          "ordinal": 8,
+          "to": "JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "REF374O_MOUNT_MORTAR_DEEP_FLOORS_FOUR_RECIPROCAL_PAIRS",
+      "audit_test_file": "tools/tests/test_johto_mount_mortar_deep_374o.py",
+      "audit_test_function": "test_activations_and_gold_warps",
+      "rows": [
+        {
+          "from": "JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID",
+          "ordinal": 5,
+          "to": "JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID",
+          "ordinal": 6,
+          "to": "JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID",
+          "ordinal": 4,
+          "to": "JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID"
+        }
+      ]
     }
   ]
 }

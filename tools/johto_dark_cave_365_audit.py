@@ -150,7 +150,7 @@ def audit(root:Path,gold_root:Path|None=None)->dict:
   ck('all_three_legal_rope_destinations',all(x in cave for x in ('FLYWARP_DATA JOHTO_ROUTE_31_WIDTH, 6, 34','FLYWARP_DATA JOHTO_ROUTE_46_WIDTH, 6, 14','FLYWARP_DATA JOHTO_ROUTE_45_WIDTH, 6, 2')))
   ck('old_save_no_origin_denies_rope','jr z, .deny ; old save/invalid origin' in cave)
   ck('no_rock_smash_runtime_hook',not re.search(r'JohtoDarkCaveRockSmash|JohtoDarkCaveBreakableRock',cave))
-  ck('REF365_or_newer_version', re.search(r'REF-(?:365@|36[6-9][A-Z]?@|368A@)', load('data/game_version.asm')) is not None)
+  ck('REF365_or_newer_version', re.search(r'REF-(?:365@|36[6-9][A-Z]?@|368A@|374E@)', load('data/game_version.asm')) is not None)
   ck('main_65_slot_descriptors',all(x in load('data/johto_header_descriptors.asm') for x in ('dw JohtoDarkCaveBlackthornRuntimeHeader','NUM_JOHTO_ACTIVE_MAPS')))
  except (OSError,IndexError,ValueError,KeyError,AssertionError) as exc:
   errors.append(f'ERROR loading/parsing reference: {exc}')

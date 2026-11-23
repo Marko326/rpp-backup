@@ -407,6 +407,30 @@
       "role": "named",
       "name": "Ice Path",
       "town_map_name": "Ice Path"
+    },
+    {
+      "id": "JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID",
+      "role": "named",
+      "name": "Mt.Mortar",
+      "town_map_name": "Mt.Mortar"
+    },
+    {
+      "id": "JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID",
+      "role": "named",
+      "name": "Mt.Mortar",
+      "town_map_name": "Mt.Mortar"
+    },
+    {
+      "id": "JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID",
+      "role": "named",
+      "name": "Mt.Mortar",
+      "town_map_name": "Mt.Mortar"
+    },
+    {
+      "id": "JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID",
+      "role": "named",
+      "name": "Mt.Mortar",
+      "town_map_name": "Mt.Mortar"
     }
   ]
 }

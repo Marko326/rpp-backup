@@ -1,3 +1,11 @@
+# CLEAN REF-374｜当前正式清理交付说明
+
+项目最高优先级以 `RPP_PROJECT_CONTEXT/03_PROJECT_REQUIREMENTS.txt` 为准；当前由 REF-375M@ 收口为 REF-374@，分支 `常规功能备份`，最近正式 HEAD 以用户导出记录 `c05a4fc9714195983a3c0575c961081e80487ad2` 为基线。累计包含游戏运行代码和 tools 审计，执行模式 A（3 份 PATCH + 2 份 TXT、一 ZIP、两笔用户自主 Git Commit），禁止把两份正向补丁叠加。详见 `docs/CLEAN_REF374_MT_MORTAR_FINAL_ACCEPTANCE.md`。
+
+---
+
+## 历史正式清理记录（以下旧规则不作为本轮操作指令）
+
 # CLEAN REF-373｜当前正式清理交付（以自动导出项目要求为准）
 
 实际用户工作区：`REF-373O.patch`（未提交），确认分支 `常规功能备份`，导出 HEAD `d6ddd32ecf2d44e8476ea7a6afaa55ee00678523`（REF-372）。正式目标 `REF-373@`。涉及 `tools/` 专项审计，因此模式 A 三补丁两日志，两笔提交；01 当前O→CLEAN 与03 HEAD→CLEAN互斥，02 仅隔离工具/文档。ROM编译、MAP和用户Git Commit/Push仍需用户执行。旧版审核失败和可视验收范围见 `docs/CLEAN_REF373_ROCK_SMASH_FINAL_ACCEPTANCE.md`。

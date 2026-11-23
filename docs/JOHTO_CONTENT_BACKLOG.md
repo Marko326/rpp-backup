@@ -1,3 +1,5 @@
+> **REF-374K 物理洞穴开发范围更新**：用户明确后续继续洞穴/室内 R2（地图、碰撞、双向 Warp、必要的 Field Moves），**当前不补 NPC、道具、训练师、遇敌和剧情**。下一组选擂钵山而非先开漩涡列岛；`MountMortar1FOutside`（ID91）、`MountMortar1FInside`（ID92）的 Gold 资源与 15 个 Warp 已在 REF-374K 预备，但未活动，不可玩。后续依次接 1FOutside 的 Route42 三外口、1FInside、B1F/2F，跨层和瀑布未完成之前必须保持未开放。历史 M0/M1/M2/M3 表为施工背景，不代表 R3/R4 已成为用户最新开发目标。
+
 > **REF-364 黑暗洞穴状态纠偏（2026-11-09）**：本文件下方 57 活动地图等为早期阶段快照，不能用于推断 REF-364 现状。当前城都 64 张活动地图 / 164 条 Warp，Dark Cave **桔梗侧 ID190** 已开放 Route31/Route46 两对室外出口；**烟墨侧 ID99** 尚未活动。Gold 整座洞穴是同层两张地图，内部 ID190 `(17,1)` `CAVE` STEP_IN ↔ ID99 `(3,25)` `WARP_CARPET_DOWN` DOWN，连同 Route45 外口尚待实施；不是 B1F/B2F。按用户要求只做地形/Field Moves（含 Rock Smash、Dig/离洞绳），不做 NPC/遭遇/剧情等。以 [`JOHTO_DARK_CAVE_TOPOLOGY_AND_FIELD_MOVES_REF364.md`](JOHTO_DARK_CAVE_TOPOLOGY_AND_FIELD_MOVES_REF364.md) 的五 Warp / 三室外入口及验收标准为最新专项需求；旧表格只作历史背景。
 
 > **REF-349 版本修订（2026-11-06）**：当前游戏显示标签正式改为 `REF-349@`，64活动地图、164 Warp、Dark Cave R2功能不变。下文 `REF-348` 标签是旧开发候选历史说明；新构建与验收见 [`CLEAN REF-349`](CLEAN_REF349_DARK_CAVE_FINAL_ACCEPTANCE.md)。

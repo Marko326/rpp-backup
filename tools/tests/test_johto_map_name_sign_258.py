@@ -49,7 +49,8 @@ class MapNameSign258Tests(unittest.TestCase):
     def test_all_active_map_signs_and_save_names_pass(self):
         report = audit(self.root)
         self.assertEqual(report['status'], 'PASS_STATIC_ONLY', report['errors'])
-        self.assertEqual(len([c for c in report['checks'] if c['check'].startswith('town_name_')]), 68)
+        self.assertEqual(len([c for c in report['checks'] if c['check'].startswith('town_name_')]),
+                         len(json.loads((self.root / 'tools/johto_map_name_sign_contracts.json').read_text())['active_maps']))
 
     def test_missing_north_gate_reproduces_257_bug(self):
         self.mutate('engine/overworld/map_name_sign.asm',

@@ -41,8 +41,13 @@ def read_active_maps(root: Path) -> list[dict]:
     id_defs = {}
     for symbol, value in re.findall(r'^DEF\s+(JOHTO_\w+_LOCAL_ID)\s+EQU\s+(\$[\da-fA-F]+|\d+)\b', defs, re.M):
         id_defs[symbol] = int(value[1:], 16) if value.startswith('$') else int(value)
+    # Source labels are not tied to one asset folder or to an INCBIN on
+    # the label's own line.  REF-374L/N/O Mount Mortar keeps original Gold
+    # .blk files under data/johto_mount_mortar_stage/.  Still restrict
+    # allowed folders and the .blk extension: staging data must not become
+    # an active descriptor merely because a similarly named label exists.
     labels = dict(re.findall(
-        r'(?m)^(\w+)::\s*INCBIN\s+"(maps/(?:johto_pilot|johto_ice_path_stage)/[^"\n]+)"', src))
+        r'(?m)^(\w+)::\s*INCBIN\s+"((?:maps/(?:johto_pilot|johto_ice_path_stage)|data/johto_mount_mortar_stage)/[^"\n]+\.blk)"', src))
     section = src.split('JohtoPilotSourceRecords::', 1)[-1].split('JohtoPilotSourceRecordsEnd::', 1)[0]
     rows = re.findall(r'(?m)^\s*db\s+MAP_REGION_JOHTO\s*,\s*(JOHTO_\w+_LOCAL_ID)\s*,[^\n]*\n\s*dw\s+(\w+)', section)
     if len(rows) != count:
@@ -255,6 +260,49 @@ def audit(root: Path, gold_root: Path, skips: set[str]) -> dict:
         role_water={(y,x) for y in range(90) for x in range(20) if grid[y*20+x]==2}
         if len(gold_water)==16 and gold_water==role_water:
             registered.add('Route45')
+    # REF-374V: active Dark Cave and Mount Mortar are registered through
+    # the Gold-role runtime dispatch, not the older table-only Surf manifest.
+    # Verify BOTH entry routes (A-button/manual start and ongoing movement),
+    # the map-specific Gold role reader and the actual WATER bytes. A map
+    # name alone, or a role grid without a dispatcher, must never count.
+    cave_source = (root/'engine/johto_dark_cave_stage2.asm').read_text()
+    item_source = (root/'engine/items/items.asm').read_text()
+    for name, symbol, path, helper, count, size in (
+        ('DarkCaveVioletEntrance', 'JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID',
+         'data/johto_dark_cave_stage/DarkCaveVioletEntrance.roles.bin', 'JohtoDarkCave', 64, 40*36),
+        ('DarkCaveBlackthornEntrance', 'JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID',
+         'data/johto_dark_cave_stage/DarkCaveBlackthornEntrance.roles.bin', 'JohtoDarkCave', 120, 30*36),
+        ('MountMortar1FOutside', 'JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID',
+         'data/johto_mount_mortar_stage/MountMortar1FOutside.gold_roles.bin', 'JohtoMtMortarOutside', 268, 40*36),
+        ('MountMortar2FInside', 'JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID',
+         'data/johto_mount_mortar_stage/MountMortar2FInside.gold_roles.bin', 'JohtoMtMortarDeep', 172, 40*36),
+        ('MountMortarB1F', 'JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID',
+         'data/johto_mount_mortar_stage/MountMortarB1F.gold_roles.bin', 'JohtoMtMortarDeep', 412, 40*36),
+    ):
+        if not any(r['map']==name for r in active):
+            continue
+        role_path=root/path
+        if not role_path.is_file():
+            continue
+        raw=role_path.read_bytes()
+        if len(raw)!=size or raw.count(2)!=count:
+            continue
+        if ((f'cp {symbol}' not in (cave_source if helper=='JohtoDarkCave' else surf_runtime))
+            or f'{helper}SurfDecision' not in surf_runtime
+            or f'{helper}WaterAhead' not in fld
+            or f'{helper}SurfDecision' not in item_source
+            or f'{helper}RoleAhead' not in (cave_source if helper=='JohtoDarkCave'
+                else (root/'data/johto_mount_mortar_stage'/
+                      ('REF374L_1f_outside_runtime.asm' if helper=='JohtoMtMortarOutside'
+                       else 'REF374O_deep_floors_runtime.asm')).read_text())):
+            continue
+        gold_cells=gold.cells(name)
+        width=max(c['x'] for c in gold_cells.values())+1
+        gold_water={(v['y'], v['x']) for v in gold_cells.values() if v['role']=='WATER'}
+        role_water={(y,x) for y in range(size//width) for x in range(width)
+                    if raw[y*width+x]==2}
+        if gold_water==role_water:
+            registered.add(name)
     known_maps = {r['map'] for r in active}
     if not skips <= known_maps:
         raise ValueError('skip map not active: ' + ', '.join(sorted(skips - known_maps)))

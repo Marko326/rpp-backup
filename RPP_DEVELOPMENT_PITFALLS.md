@@ -1,3 +1,255 @@
+## CLEAN REF-374｜擂钵山 R2 当前维护注意
+- REF-375A～M 均为未提交开发候选，正式整理后游戏标签为 `REF-374@`，最近提交基线以项目导出 `c05a4fc9...` 为准；旧记录中的 375F `call CloseTextDisplay` 属于错误中间状态，绝不能复活。
+- Party Field Move 成功返回必须共用 START 的 `jp CloseTextDisplay` 非返回约定，Waterfall 成功前白屏遮蔽需与 Surf、Strength 一致；不要将菜单状态恢复搬到 ROMX helper 中。
+- Gold 瀑布 `$40` 的缓冲式动态图案及 VBlank/VRAM 检查属于最终保留逻辑，不能再恢复 375I 静止图块或 375J 无扫描行保护的原地读取写回。
+- 擂钵山四层地标索引33要同步保存页和 Town Map 数据；真正 Route42 仍为索引32。静态审计有历史冻结版号/地图数和运行结构的旧断言，必须分清真实缺陷与过时里程碑，不为使旧审计变绿而倒退功能。
+- 用户仍计划进入暗洞自动 Flash，这是独立下一阶段，不因未开发而阻塞本轮已完成 R2 的清理。完整检查/验证边界见 `docs/CLEAN_REF374_MT_MORTAR_FINAL_ACCEPTANCE.md`。
+
+---
+
+## 以下为历史踩坑和开发记录（只供追溯）
+
+## REF-375K｜Gold 动态瀑布 VRAM 访问防护（源码候选，待 ROM/设备验收）
+- 用户截图 `72731.png` 反馈：375J 的瀑布区域大片退化为黑底稀疏点线，比 375H 的纹理跳变更严重。375J 禁止视为通过手机验收。
+- 已查源码高危点：Red++ VBlank hook 在地图/图块/精灵图形传输之后、无 `rLY/rSTAT/rVBK` 守卫就读取 16 字节 `$9400`，可能在 mode3 读入不可用数据；之后错误写回 `$40` 破坏瀑布图案。**暂属有依据的潜在根因，非设备确认的唯一根因**。
+- 375K 仅在早段 VBlank / LCD mode1 / VRAM Bank0 推进整个 Gold 19 槽动画；读取图块时 XOR 必须是本地 Gold `$40` 原素材的 `$66`，否则重试阶段 8，禁止把疑似错误的缓冲写回。普通水面 `$14`、Party/A 键攀瀑和地图碰撞不改；375I 的停动画修复不复活。
+- 还未构建 ROM、未测设备 VBlank 时序，安全守卫可能引起重载帧的动画跳帧；真实回归和调试 RAM dump 需求见 `docs/REF375K_MT_MORTAR_VRAM_VBLANK_GUARD_DEV.md`。
+
+## REF-375J：Gold 动画不等于静止图块，也不等于 VRAM 每 8 帧原地移一行
+
+直接用本地 Gold 1.01 的 `data/tileset_anims.asm` 核对：Dark Cave 使用 19 个 tileframe 槽，`$40` 在槽 8 读入、10/12/14 在缓冲区下移、16 完整写回、18 复位。375I 禁用水流是错误方向，375H 直接改 VRAM 的写法也不是原版缓冲算法。红版的 BANK2 WRAM 只能在 `rSVBK=2` 后写；因 WRAM1 栈可能在 `$DFFF`，切换银行后绝不能在恢复原银行前执行 CALL/RET/PUSH/POP。地图图块重载必须同步放弃未提交的缓冲帧；旧的 375I“静止防变化”测试属于过时测试而非验收标准。本轮保留 375H Party 退出；未编译 ROM 或实机检查。
+
+## REF-375G：`CloseTextDisplay` 是消耗 ROM Bank 的尾调用，不可在 ROMX helper 中 `call`
+
+375F 的 Party Waterfall 在 ROMX helper 中 `call CloseTextDisplay` 后继续 arm/ret，导致 ROM0 `CloseTextDisplayAfterWindowHide` 的 `pop af` 把这个 CALL 的返回地址而非 START `DisplayTextID` 压入的原 ROM Bank 弹出，再 `jp UpdateSprites`，产生栈错位和 Bank 错配。这是用户 375F 实机死机的直接源码级原因。任何 START 子菜单成功返回地图，要复用原 `.goBackToMap` 的 `jp CloseTextDisplay`，不能把这个非返回例程搬进 ROMX helper；Party 只在现成菜单文本环境显示反馈，成功在完整菜单退出后开始世界输入轮询。375G 在 Bank $04 的成功分支直接落入 `.goBackToMap`，并在 helper 中只设置 armed 状态（如 Surf 已在退出前设置动作状态）。旧 375D/E 检查器错误地把 375F 的危险 CALL 设为必须，现在用负向测试阻断；脚本检查不等于 ROM/手机结果。前轮记录中的 375F “ROMX 自行 CloseTextDisplay”是**已证实错误的历史候选，不再推荐**。
+
+## REF-375F：Party 与 A 键 Waterfall 的文本所有权不同
+
+A 键面对地形的 Field Move 必须用 `Text2_EnterTheText` 建立野外对话框；但 START→Party 已经建立窗口/字体状态。不要在 Party 成功/失败分支再次调用 `Text2_EnterTheText`，也不要在 Party 图形仍占用 VRAM 时启动会覆盖 `hJoyHeld` 的强制攀瀑状态。当前候选在 ROMX 做菜单文本反馈→复原图形→一次 `CloseTextDisplay`→启动攀瀑。375E 视频中 Vermilion 异常仍需要新版 ROM+RAM 轨迹验证；仅排除高风险代码差异不是根因闭环。
+
+## REF-375E：Waterfall 文本确认与 Party 双重关闭风险
+
+`375D.mp4` 中 A 键及 Party 成功文字都没有独立按键等待；在 Party 返回后实际发生了花屏与跳往 Vermilion City。源码明确可见两条成功路径 `PrintText` 后无 `ManualTextScroll`，且 Party 辅助例程已 `Text3_DrakesDeception` 关闭窗口，外层又 `.goBackToMap -> CloseTextDisplay` 完整关闭一次。本期只消除这两个确定的路径缺陷：A 键自行确认并关闭；Party 确认后**不提前关窗**，让原有恢复流程负责一次关闭。仍缺失设备 RAM 日志，不能声称解决了任意非法 Warp 的全部机制原因；若仍跳图，应记录 `wd732/wDestinationMap/wCurMap/wCurRegion/wCurLocalMapID/wWaterfallClimbing` 在 Party 关闭前后、OverworldLoop 开头的实际值，不要用屏幕截图倒推内存状态。`wWaterfallClimbing` 复用 `wWastedByteCD3A`，受脚本控制器写入影响，后续单独核验其生命周期。本次原版 Gold 角色数据和下流代码没有修改。
+
+## REF-375B@ 单项开发记录（2026-11-22）
+REF-375B@：Waterfall 不能只把 Gold WATERFALL=9 改为 WATER=2。应单独核对 Surf 状态、上行面向、招式与 Rising Badge、脚本输入抢占、到顶解除强制状态、碰撞与其他自动运动互不覆盖。静态数据检查不等于 ROM/手机行为证明，ROM0 剩余空间需链接后确认。
+
+## REF-374Z@｜擂钵山 1F 地点牌整体右移一格（开发候选）
+
+- [x] 仅 1F Outside/Inside 强制起笔列 x=2；`Mt.`、`O/I` 同列且全文安全落在窗口边框内，B1F/2F 等继续原算法居中。
+- [x] 修改源代码和版本号，保留 Dig／逃脱绳等其他行为；增加/更新固定列负向审计。说明见 `docs/REF374Z_MT_MORTAR_1F_SHIFT_ONE_COLUMN_DEV.md`。
+- [ ] ROM/MAP、BANK0 空间、真机字体显示及旧存档待用户验收；不自行 ROM 构建、Commit 或 Push。
+
+# REF-374Y｜共享山名不等于所有楼层都要左对齐
+
+- 用户截图两张 1F 区域名分别为 `Mt.Mortar Outside`（17 格、中心起列 1）和 `Mt.Mortar Inside`（16 格、中心起列 2）。只需把 **Inside 的起笔列变为 1**，即可使 `Mt.` 与 `O/I` 两个起点同时对齐。
+- 四层都可能共享 `.JohtoMtMortarName` 基名指针，**不能只按这个指针统一左对齐**，否则用户明确要求保持不变的 B1F/2F 也会被移位。要以 `wMapNameSignFloor` 的两个专用 1F 区域身份为限，其他楼层继续走共享居中公式，同时核对当前城都实体地图与地区句柄。
+- 20 格窗口正文只有 18 格。Outside 从列 1 开始占至 17，仍留 18 列空白；文字绘制必须保持同一 `PlaceString`、窗口边框及延迟状态恢复。静态审计与故障注入不替代 ROM/MAP、BANK0 和手机像素验收。
+
+# REF-374X｜小地点框单行区域名注意事项
+
+1. 擂钵山 1F Outside／Inside 属于两个物理地图、同一楼层。地点框用两个稳定的 `MAP_NAME_SIGN_SPECIAL` 身份区分；**不要误删特殊身份而只使用 1F 楼层号**，否则同层切换不会展示名称变化。
+2. 20×4 格提示框只容纳每行 18 个内部字符：`Mt.Mortar 1F Outside` 超宽，`Mt.Mortar Outside`（17）／`Mt.Mortar Inside`（16）能正常居中，且符合其他地点框的单行风格。不要为这两个区域复制专门的第二行 `PlaceString` 逻辑。
+3. 特殊名称表下标 11/12 必须保持不变，且对应两个独立文字指针；只改展示内容，不能改真实地图 ID、路线、Warp、Dig／逃脱绳等来源记录。
+4. 本轮只作源代码／结构审计。尚无 ROM/MAP/BANK0 空间证据和设备实测，不能把单行排版或出洞功能标注为最终通过。
+
+# REF-374W｜相同 Cave Tileset 不能代替准确 MapID；洞口来源必须保存并区分
+
+- `CanUseEscapeRope` 一旦先碰到 `JOHTO_DARK_CAVE` 图块分支就会进入 Dark Cave 专用资格检查，擂钵山和黑暗洞穴**用同一套 cave tileset** 并不意味着共用同一个出口／来源；必须先按真 Johto map ID 识别 374G 的已支持地图，再走其他地图的 tileset fallback。Dig 和 Rope 共用这条入口，不要只改 Rope 道具列表。
+- 逃脱目的地不能从“当前地图／上次治疗点／最近的任意 Warp”猜出来。只在 Route42 #3/#4/#5 → 1F Outside 成功入洞时保存三态原点，内部上下楼梯保留，四层统一校验。利用事件位时独立双标记、精确三态位编码以防旧 SAV 伪装已登记；保护其他事件位。
+- Game Boy 地点提示的 **20×4** 已有两行内区空间，不能把 19/20 列的 `Mt.Mortar 1F Inside/Outside` 强塞到一行；完整第一行 `Mt.Mortar 1F`，第二行 `Inside` 或 `Outside` 分别居中，兼顾地图身份与真正楼层：两张 1F 同层但不同区域，2F/B1F 才是真换层。
+- 避免 BANK0 压力：新规则放在 ROMX 现有逃脱处理和地名构造例程里，静态 ASM 审计不替代 RGBDS ROM 链接和设备测试。旧档未实际从 Route42 重新入洞时缺来源应拒绝使用，不能无条件解锁。
+
+---
+
+# REF-374V｜洞穴 Field Move 真实可用不等于视觉有水／有石头
+
+- Gold 场景 object 列表必须与 ROMX 运行 Header 的实际 sprite objects 对应；只引入石头图像、缺少 `TryPushingBoulder`／`CheckForCollisionWhenPushingBoulder` 动作或 START/A 两条徽章入口都不算完成怪力。MountMortar1FInside `(21,43)`、B1F `(9,10)` 两块是原版 Strength，而不是随意增加碎岩点。
+- `predef GetTileTwoStepsInFrontOfPlayer` 虽读取画面二格的 tile ID，但 D/E 只推进到**石头所在的第一格**；必须根据 `$ffdb` 方向再推进到石头目标格，再检查 Gold role。仅源格 FLOOR 不能作为合法推动依据；必须另验邻近精灵、不能推入水/墙/梯/跳崖/越界。
+- **关键 Bank ABI**：`callab` 的 `Bankswitch` 使用 `ld bc,.Return` 改写 BC/HL。B1F 的推石目的地跨 Bank 传参须 D=Y、E=X，目标 Bank 恢复 `ld b,d; ld c,e` 再读取 role，最后 E 返回；不得“同一个 B/C 在远调用前后都有效”。新审计必须同时检查这一传参链与故障注入，否则测试会误报 PASS 而手机出现推石空气墙。
+- Gold Fog/Plain Badge 的授权要同时核对 Johto Runtime Map Handle 和 Region，复用旧 Kanto Soul/Rainbow 仅作为旧存档兼容，不能随便更改其他场景或无招式直接使用。
+- 带 Gold WATER/WATERFALL 的资源并不代表 Surf 和 Waterfall 都已实现。需要证实 START/A入口、上水/回岸和 Gold WATER 逐格角色，才能在 Surf 库存列为 REGISTERED；WATERFALL(9) 有自己独立的移动机制。擂钵山现有 48 格瀑布仍不可穿越，不要把“已播放水纹动画”当成 Waterfall 已解锁。
+- 旧测试固定 REF-369/70 active maps、旧 Surf 清单不能用于证明 74 图当前构建失败或成功；新源码检查、RGBDS/MAP 和手机技能交互要分别验收。
+
+---
+
+# REF-374U｜同一 LADDER 图案不能使用不完整的方向来源白名单
+
+- REF-374T 视频实证：1FOutside `(17,28)` 是 Gold `UP_WALL`，南向目标 `(17,29)` 是合法 `LADDER`；旧 Outside helper 只允许 (33,12) 向下进梯子，因此会出现收到 DOWN 却不移动。另一处 `(7,12)`→`(7,13)` 同因遗漏。不能把源格为 `UP_WALL` 等同所有方向均禁行。
+- 四层共有十处 `LADDER=8`，只有 Outside 三处使用原有方向来源白名单。改成先由普通地形检查确认目标是 LADDER，再按**移动方向计算目标格**并比对三处真实 Warp 坐标。其余七处已有目标格式判断，无需重写。北向离开 `UP_WALL` 的限制仍独立生效。
+- 新楼梯必须同时审查全四方向、旁边 WALL、STEP_ON 匹配、DOWN 地毯和 CAVE 特例，不许仅靠正向楼梯视觉或 Gold Warp 登记宣称能通。新 374U 审计按源 ASM 分支执行 10 梯子逐方向，且故障注入必须证明缺一处必失败；静态仿真依然无法替代 ROM 手机实机。
+
+---
+
+# REF-374S｜长地图不得误复用短洞穴边界（`374R.mp4` 内嵌输入日志实证）
+
+- 按键日志是视频尾部 `GBPK-INPUT-LOG` 自定义段，不是屏幕显示的 D-pad；可离线读取事件时间，再与画面／Gold 角色地图进行定位。手机录像里的方向键与地形格必须结合源码看，不能把每次不移动都认定为合法 Gold 墙。
+- **新图登记 Header 的高宽、角色表长度还不够**：地图碰撞在 `JohtoPilotIsClosedOutdoorEdge` 预边界阶段可能先被拦截，再也到不了逐格 Gold 地形判断。MountMortar1FInside=20×27 区块、40×54 格，被路由到旧 Dark Cave 20×18 的 40×36 共用门禁，源 Y>=35 向下无条件被拒，造成录像中多处“透明墙”。
+- 修复必须按**真实当前地图 ID**分别应用 Y 边界 53 vs 35，而不是全山洞无条件扩高或绕过 Gold 碰撞；还要检查 Y=53 的底边仍关闭。向左／右的宽度上界是 40 格，保持不动。新地图必须检验**预边界守卫 + Gold 逐格角色碰撞 + 用户真实移动输入**三者的共同结果。
+- 同名 `Mt.Mortar 1F` 不等于传错楼层：1FOutside 与 1FInside 均属一层；需要拿真实 ID 和 Gold 物理楼层判别。B1F/2F 的地点牌另有不同 ID／后缀，不得因用户看到连续两张洞穴图就擅自把第二张改名 B1F。
+- 本版静态审计、负向注入与 Gold FLOOR 样本不能替代 RGBDS 链接、设备方向输入测试和其他地图完整可达性；不将 1F 以外未逐路径测试的区域宣称“永久无空气墙”。
+
+---
+
+# REF-374R 西侧洞穴“空气墙”与地点牌调试界限
+
+- 不能将 `Mt.Mortar 1F` 外侧→内侧的“没有弹出楼层名称”误判为地图未接入：原 `UpdateMapNameSign` 已检测地图 ID 变化，但由于地名指针和楼层均相同，主动跳过弹窗。仅当实际城都擂钵山两张 1F 地图发生物理切换时才重现 1F 提示，其他门房同名不重复的行为必须保留。
+- Gold 角色网格显示西侧 42 号路进入外侧，再到 `(11,21)` 的内洞是可达的；内侧 `(11,47)` 上方一格为 FLOOR。但仅凭角色表和现有静态检查**不能证明用户报告的所有空气墙已被找出或修好**。没有坐标和方向时切勿凭猜测扩大碰撞白名单或移动 Warp 落点。
+- 日后针对真实空气墙，必须同时采集地图 ID、玩家 X/Y、尝试移动方向、目标格 Gold 碰撞角色、碰撞适配器 E 返回值及是否处于 Warp 出洞保护状态，做可执行行为级回归；故障注入字符串校验不能代替运行时步进。
+
+---
+
+# REF-374Q｜用黑暗洞穴 REF-365C 的单格出洞动画处理擂钵山同类返程
+
+- **踩到 Warp 会传送 != 回来能走出洞口。** 源码 `JohtoPilotGateDoorWarpMatched` 的 `E=2` 只负责踩入传送。返程到上壁洞口的站位修正发生在 `JohtoPilotGateArrivalStep`，由 `PlayerStepOutFromDoor` 在无方向图块识别时通过 `D_DOWN` 模拟一步；不能用“登记了 Warp”推断这条动作存在。
+- 实测参考：REF-365C 黑暗洞穴的 `(17,1)` Gold CAVE 返回会向下走至 `(17,2)` FLOOR；DOWN 地毯绝不能执行该步，因为其下是 WALL。擂钵山三个 CAVE 为 `(17,5)/(11,21)/(29,21)`，对应安全地面分别是 `(17,6)/(11,22)/(29,22)`。单独判断这三处，不能所有梯子都迈步，也不能改写原版 warp 坐标。
+- `EnterMap` 原只在 `JOHTO_UNION_CAVE` 等图块集恢复 warp-standing 状态。擂钵山实际使用 `JOHTO_DARK_CAVE`，应在精确地图身份与 Warp 对象匹配下恢复标志；同时避免与进图后洞口自动向下迈步冲突。
+- 新洞穴必须完整审计：`CheckWarpsNoCollision` 入口触发、`WarpFound1` 源→目标、`ReconstructDestinationWarpPosition` 目标坐标、`JohtoPilotGateArrivalStep` 站位移动、`ExtraWarpCheck` 出口地毯碰撞、各方向地形碰撞。用真实旧场景做对照，不可只测 Warp 数目。
+- 关东旧地图编号可与城都稳定 ID91～94 重号。任何早于地区／运行地图身份检查的擂钵山专用分支均可能破坏关东正常门，必须先检查 `$FC` + 城都 Region。
+- 本次未编译／链接 ROM，静态通过不能保证实际按键与 VBlank 动画。用户手机确认之前 REF-374P 返程仍属失败，REF-374Q 仅为候选。
+
+---
+
+# REF-374P 擂钵山内层 Warp 实机失败（漏掉最后一步触发）
+
+- 只检验 `Warp` 对象、注册表、碰撞放行**不足以证明传送有效**。`home/overworld.asm::CheckWarpsNoCollision` 的真实优先级是：精准匹配对象 → `JohtoPilotGateDoorWarpMatched` 返回 `E=2` 直接传送；否则才尝试图块通用传送和 ExtraWarpCheck。`JOHTO_DARK_CAVE` 的 `JohtoDarkCaveWarpTileIDs` 刻意是 `$ff`，因此内部梯子返回 `E=0` 会完全失效。
+- 1FOutside/1FInside/2F/B1F 内部 CAVE/LADDER 必须 `E=2`，但原版 DOWN 出口地毯必须 `E=1` 并在向下碰撞时离开，绝不能全图开放通用 Warp Tile（会导致误传送）。新增专项必须审计**最终 STEP_ON 分派**及故障注入，而不是只比较 Warp 条目。
+- 本轮只静态验证；实际按键、进入后是否原路返回、ROM 链接和渲染必须单独验收。
+
+---
+
+# REF-374O｜深层地图必须同时审查 Gold 原版出入口形态与共享分派
+
+- 每新增活动地图需要同时补 stableID/active slot/Profile、Header/ROMX data、source descriptor、Town Map 四字节项与 BrowseIndex、音乐单字节项、地点牌和已注册 Warp 物件。B1F/2F 追加 slot72/73，**旧 72 张地图及既有路线保持编号不变**。
+- Gold 2F warp#1 为朝下离开的出口地毯 `(17,33)`，不能抵达时自动回送；2F warp#2 为梯子 `(3,5)`。B1F 两个梯子 `(3,3)/(19,29)` 踏入即传送。判断应使用目标格坐标，不能把全部同类 LADDER 图案开放。
+- Gold 2F 两个入口属于**不连通**的地形分区，连水都算入亦然，错误地强制两入口互通会误判原始布局。进入任一个入口都能通过同一入口安全离开，是正确的最低通行合同。
+- 2F Gold 有 62 条有效方向跳崖；保护跳跃两格落点，普通地形不能继承冰面续滑；不要修改用户决定保留的共用 `_HandleMidJump` / `Delay3`。
+- 同一组 Cave tileset 只能在对应稳定地图 ID 下交给擂钵山新的角色读取及 Surf 水岸；其他黑暗洞穴的 Flash/调色/水岸不要被旁路。运行时索引为 40×36 的单字节角色格，不可将 block 坐标与角色坐标混用。
+- 旧 374K/374N 新地图检查不得硬锁阶段前的 72 张、仅四组内部 Warp；应随着 Gold 冻结合同扩展，但仍保持旧场景的安全断言和负向注入。静态检查不等于真实 RGBDS 分支范围、ROM bank、设备实际画面验收。
+
+---
+
+# REF-374N｜擂钵山追加第 72 张活动地图的跨表／Warp 安全合同
+
+- 第 72 张活动地图不仅要更新 Header/Source/Profile/StableID，还必须追加 **Town Map 4 字节条目、Town Map BrowseIndex 1 字节和 GSC 音乐 1 字节**，否则数量预检会报 `284/288`、`71/72`。这一轮已补齐；未来每增一图同样核查。
+- Gold 的 1FOutside 原 Warp 9 条、1FInside 原 Warp 6 条，原版引用序号 1 基，工程路由使用 0 基。新地图只开放四对内部出口，未做 B1F/2F 的索引保留 `$ff,$ff` 的禁用 object 占位；不得直接压缩 Warp object 个数或重排已有 Route42 三入口。
+- `JohtoPilotGateDoorWarpMatched` 返回 E=1 表示站住不触发 Warp，这只适用于向下出口地毯；内侧梯子与外侧 Cave／Ladder 返回 E=0 才会踩入触发。**新增 Warp 必须审查真实门口碰撞与踩入时序**，单检查 Routes 表远远不够。
+- 原版 Gold 内侧有 HOP_DOWN/LEFT/RIGHT/DOWN_LEFT/DOWN_RIGHT 多类跳崖，不能把全部 HOP 当空气墙；但模拟输入执行中必须复用 `JohtoSouthHopLandingGuard` 限定两格，避免 1F 冰之通路曾发生的额外一步。不要为了山洞而调整用户已决定保留的共用 `Delay3`。
+- 新的洞穴角色读取要按 40×54 的 Gold quadrant 数组作边界检查；B1F/2F 梯子必须按**即将进入的目标格**识别（内侧有效 `(5,39)/(33,41)`，未开放 `(3,19)/(9,9)`），而不是错把当前玩家脚下格当目标。角色读取 `callab` 时不能假设 BC/HL 被保留。
+- 内侧无 Gold WATER/WATERFALL，虽然共享 Dark Cave 图块集，不得误从其地图 ID 派发 Surf 或外侧 `$14/$40` VBlank 动画。新地图 Profile=0 禁飞，Town Map/Landmark 继承擂钵山而不新建飞翔目的地。Dig/Rope 尚无经过用户验证的独立入口来源，不得猜测回程点。
+- 旧 374K/L/M 源码审计不能继续硬锁 71 图／只有三条外侧 Warp；应同时检查三个原外部入口稳定、四组内部 Warp 严格匹配和未开放层永不触发。四目标 ROM/MAP／手机仍未验证。
+
+---
+
+# REF-374M｜Map Name Sign 与洞穴水动画不是地图 Header 自动派生
+
+- 新的城都稳定 ID 仅接入地图 profile/header/warp 并不会自动显示正确的地点牌，`engine/overworld/map_name_sign.asm` 的城都 ID 分支有 `Johto@` 兜底；新增洞穴时必须显式登记 Gold landmark。多层地图的楼层由返回的 B 标志控制（1F=1、B1F=$81、B2F=$82），不是地图名的一部分。当前 71 张激活地图新增 ID91=`Mt.Mortar 1F`；Gold 黑暗洞穴两区处于同层，不得误加楼层。
+- 项目常规水纹通过 `GbcVBlankHook → UpdateMovingBgTiles` 运行（`home/vblank.asm` 注释掉的是旧调用点，现行调用在 `color/vblank.asm`）。`hTilesetType=INDOOR` 时会跳过。REF-349 为免其他 Cave 图案 `$14` 被改成水纹，把 `JOHTO_DARK_CAVE` 图块集设为 INDOOR；不能直接把全局头改回 CAVE。原 Gold Dark Cave/Mt Mortar `$14` 是水、`$40` 是瀑布；REF-374M 仅对新开放的 ID91 提供独立 VRAM 动画。
+- VBlank 的 `hMapLoadVRAMSafeFlag`、`wIsInBattle`、`H_AUTOBGTRANSFERENABLED`、region+stableID 守卫不可省略；$14 水面和 $40 瀑布在 VRAM bank0 中修改，名称窗口显示在 VRAM bank1，用户实机验收前不得推断绝对帧速或四目标容量。
+- Gold WATER 与 WATERFALL 是不同的 collision role；仅动画 `$40` 不表示允许攀瀑：保留既有 48 格禁通行，Waterfall Field Move 仍在未来阶段。其他洞穴静态不等于全项目水面停动，不得乱改共用动画引擎。
+
+---
+
+# REF-374L｜首次把 Mount Mortar Gold 外侧地图从 K 静态资源接成 R2 候选
+
+- 42 号道路 Gold 三洞口 CAVE 是普通碰撞表里的不可穿越格，必须在前进碰撞入口**精确限定上行来源** `(10,6)/(28,10)/(46,8)`，在踩到真实 Gold CAVE 格 `(10,5)/(28,9)/(46,7)` 时再触发 Warp。不能把所有 CAVE/WALL 放行；原 42 号路门房的 Warp ordinal0/1 不可被新洞口挤掉。
+- 洞内三出口 Gold role6 是可站立地毯，站在上面正常移动时不能凭附近任何障碍乱触发传送；只允许从 `(3,33)/(17,33)/(37,33)` 面向 DOWN 时走原版碰撞传送。
+- **跨 ROM Bank 不可使用普通 `jp` 跳到浮动 ROMX 中的 `JohtoMtMortarOutsideDownCarpet374L`**，必须在发起调用所在 Bank 先到本 Bank 的 gateway，再 `callab`；`Bankswitch` 会破坏 A/BC/HL，返回结果通过 E 或 flags，明确保存额外参数。
+- Gold `TILESET_DARK_CAVE` 仅能复用画面 blockset，不能套用两片 Dark Cave 的暗场或角色表。MountMortar1FOutside 有 268 个水面和 48 个 WATERFALL 格、6 个未开发内部 CAVE/LADDER 格，野外 Surf 只识别 WATER(2)；瀑布和内部出口暂时严格阻挡。
+- 首次启用新稳定 ID 必须同步更新 **71 地图 Profile/源/Slot/Bank/地图牌/音乐/导航和完整 Warp 审查清单**；旧 Fly 审计不能写死 70，需保留原 70 张的布尔合同并检查新增 cave 槽=非室外。K 原始资源 stage contract 不因 L 激活而改动其文件 SHA。
+- 实测前不能自称入口/回程、四目标 ROM/MAP 和 Bank 容量均正确；这里未经 RGBDS 链接或手机验收，没有让道具、NPC、野怪、漩涡/攀瀑或跳崖收尾机制顺带发生变化。
+
+---
+
+# REF-374K 擂钵山 Gold 地图预备阶段的安全提醒
+
+- `TILESET_DARK_CAVE` 通过 Gold `cave_metatiles.bin` 共享原版区块；RPP 已保存的 `johto_dark_cave_violet_gold.bst` 与其原始字节一致。但相同图片不等于相同运行碰撞，MountMortar1FOutside 包含 WATER 与 WATERFALL；未接 `JohtoOverworldSouthLandDecision`、Surf、边缘和 Tile/Warp 合约之前不能启用。
+- Route42 三个洞口的 Gold 目标序号分别是 MtMortar1FOutside 的 1/2/3；该地图返回 Route42 的 Gold 目标分别为 3/4/5。RPP 注册对象传送序号必须从 0 开始，且不得改变 Route42 现有门房的 ordinal0/1。不得只改 `db warp count` 而没有同时登记 Header、对象和地图返回路径。
+- 先接外侧 1F，再接内侧 1F，B1F/2F 与 Waterfall 障碍保持未激活。新开发继续 1～3 张地图一批、只做地形/楼层/场地技能；不是补剧情/道具的信号。已有 70 图和 `REF-374J@` 版本不在这次离线资源阶段调整，静态源文件 PASS 不等于设备可进入。
+
+---
+
+- **REF-374J（374I.mp4 的实机回归）：** 冰之通路 1F 多走一步不能靠“跳崖后启动滑冰”修复。执行器 `HandleLedges` 在初始方向动作中已推进第一格，模拟 Joypad 队列有两输入；第二个输入必须在 Gold 的 `takeoff + 2` 落点由 `JohtoSouthHopLandingGuard` 拒绝。原落点保护只登记 B2F 烟墨侧，没有 1F，于是 1F 可能额外移动至 `takeoff + 3` 才滑冰。修复时只给落点保护增加 1F 分支并引用**同一张** `JohtoIcePath1FGoldHops368D` 表，不改两格跳崖动画、不直接写坐标、不修改 Gold ICE 角色表。REF-374I 检查仅验收“最后会滑冰”的 hook 和 ICE 落点，没有检查 1F 的 landing guard 是不是实际联通。REF-374J 用独立检查、负向删除 1F 分支以及 Gold 10 方向落点模型补上；静态通过仍不等于手机验收。
+# REF-374I｜Gold 跳崖的“模拟两步”与 ICE 的“持续滑行”是不同状态机（2026-11-22）
+
+- 两个有 HOP 的冰之通路地图是 1F 与 B2F 烟墨侧，共 10 个 Gold 指定方向；两格落点与下一滑行格均为 ICE。用户实机观察两层表现不一致，静态列表不等于视频逐帧证明。
+- 不能在脚本强制移动期间撤掉 `wd730.7`／`wd736.6` 的保护：`JohtoIcePathArmAfterStep368F` 本来就必须在跳跃时拒绝滑行，否则二步跳崖会偷跑第三格、穿过边界或抢占模拟输入。
+- 正确时机是 `engine/overworld/player_animations.asm::_HandleMidJump` 检测 `wWalkCounter==0` 后，清除跳跃/脚本标志和终止输入队列，再通过 ROMX `JohtoIcePathArmAfterLedge374I` 读取最终 `wPlayerMovingDirection` 和落地 Gold ICE，重新装备已有 `wIcePathSlideHeading`，由正常撞墙/精灵碰撞决定停止。只在 1F、B2F 烟墨侧开启。禁止直接改 wXCoord/wYCoord 或锁死停止坐标。
+- `callab` 返回会覆盖 A；方向需 `push af` 保留，再在 `call JohtoIcePathPlayerOnIce368F` 检查 Z 后恢复 A。此路径不切换 WRAM bank，因此栈状态安全；不要在 WRAM bank 改换期间恢复栈。
+- 检查器必须同时检查 hook 的位置、动态角色 ICE、最终方向、两地图隔离、Gold 源格/两格落点/下一格、旧脚步与碰撞 disarm，并用故障注入检测误移 hook、删方向保护或改角色格。无四 ROM/MAP 或手机数据时不能声称正式验收。
+
+# REF-374H｜ROMX callab 会破坏 BC，不能用 C 传入洞来源（2026-11-22）
+
+- **真实设备证据：** 用户安装 REF-374G 后，至少在桐树林、呆呆兽之井尝试 Escape Rope 时仍被拒绝。Dig 与 Rope 共享 `CanUseEscapeRope`，不要把失败错误归因于道具类型；在用户设备确认前，新 H 只能称开发候选。
+- **根因：** `macros/asm_macros.asm::callab` 经 `rst $18` 调用 `home.asm::Bankswitch`，后者 `ld bc,.Return` 会改写 C。REF-374G 在 `JohtoPilotResolveRegisteredWarp` 中把来源稳定地图 ID 留在 C，传给远端 `JohtoEscapeRememberOutdoorSource374G` 使用，这是违反 farcall ABI 的。测试仅查 `callab` 存在、源/目标常量齐全，没实际沿着 caller→trampoline→callee 追踪寄存器生命期，所以误报 PASS。
+- **REF-374H 修复规则：** 先 `push hl;push bc;push de`，再 `ld d,c;ld e,[hl]`，远调用，最后 `pop de;pop bc;pop hl`；入口记录函数只从 D 读取来源，从 E 读取目的地。DE 是 Bankswitch 保留的入参；不提前更新 `wCurLocalMapID`。任何 future farcall 若要传 C，应换到 DE 或可靠内存并在审计里显式证明。
+- **保留安全措施：** 无合法入口的旧存档仍拒绝 Dig/Rope（需先正常重进洞），不能为了让道具可用而退回最近治疗中心；联合洞穴多入口和跨楼层入口保持，黑暗洞穴、冰之通路、关东既有分派不动。
+- **审计改进：** 新增 `johto_escape_374h_bank_abi_audit.py`（查实际 `callab`/`Bankswitch`）及 pytest 8 个 ABI 变异测试，重构旧 374G 静态审计必须核对保存 DE 的完整调用序列，且在统一验证入口优先执行，不能只看运行入口存在。源码/pytest 不等于真正 RGBDS/手机运行。
+
+---
+
+# REF-374G ESCAPE-01 多入口与存档事件位防坑（2026-11-22）
+
+- 城都所有活动地图的 `wCurMap=$FC`，`wLastMap` 不能识别具体来源。`JohtoPilotResolveRegisteredWarp` 仍拿到真实来源 `C`、目标 `[HL]` 与 `wWarpedFromWhichWarp`；必须在改写当前稳定 ID 之前保存入口。联合洞穴遗迹外部两个独立 Warp ordinal 3/4 不能合并为同一返回坐标。
+- 不能只把 `JOHTO_UNION_CAVE`、`JOHTO_ILEX_FOREST` 或塔的 tileset 加入 `EscapeRopeTilesets`；原 SPECIAL Warp 否则会把 Dig/离洞绳送到上次治疗中心。许可与 `TryLoadSpecialFlyWarpData` 的真实传送分派要**同时**改。错误保存位在传送时必须失败关闭。
+- 事件位使用 D84F bit6、D850 bit0、D851 bits1..7 的原空闲占位；两位签名+每群独立字段。**不能占用 D852–D855**（海双子岛／冰之通路／飞翔／急冻鸟已有所有权）。`EVENT_* / 8` 是从 `wEventFlags` 开始的相对偏移，千万不要多加 1。旧 SAV 没有入洞来源时拒绝使用。
+- 桐树林来自两处非室外门房，返回目标应该分别是桧皮镇、34号道路的普通地面，不是内部地毯；联合洞穴 Route32/33/遗迹两口、井/塔外门的返回点不能设在 Warp 格本身。`FLYWARP_DATA` 参数是地图块宽、**Y、X**。
+- 未经过 RGBDS 汇编、ROM/MAP 余量或手机测试前，只能标记源码候选；不擅自删除旧版历史门禁或改出洞动画。见 `docs/REF374G_EIGHT_MAP_ESCAPE_ROPE_DIG_DEV.md`。
+
+---
+
+## REF-374F｜Field Move 飞翔不能仅按城都 Region 一律放行
+
+- `JOHTO_RUNTIME_MAP_HANDLE=$FC` 为 70 张活动城都地图共享的句柄，`wCurRegion=Johto` 不能判断室外；旧 `.fly` 在徽章检查后直接 `jr z,.canFly`，所以洞穴、塔内、宝可梦中心和门房均可错误呼出 Fly 目的地。
+- `CheckIfInOutsideMap` 位于 ROMX Bank `$2A`，已经按 `wCurLocalMapID` 查 `JohtoPilotGetOutdoorFlag`：31 个室外 Profile=1，39 个非室外 Profile=0；地图 ID 不合法原路径 fail-closed。Gold 原生 `CheckOutdoorMap` 只接受 `ROUTE`/`TOWN`；`CAVE`/`DUNGEON`/`INDOOR` 不放行。
+- 本批仅从 `.fly` 删除城都整区直接放行，统一使用现有 `callab CheckIfInOutsideMap`。保留三个关东特殊地点、徽章、原有拒绝文字、飞翔选择目的地和 Teleport 独立分支。不加新的 ROM0 数据或帮助函数。
+- 过去 `johto_fly_visit_audit_280.py` 只查目的地解锁与落点，不核查 Fly **出发地** 的室内许可；旧验证入口因此未拦截此漏洞。新增 `johto_fly_environment_374f_audit.py` 在旧里程碑冻结断言之前运行：逐个冻结并比较 70 项 Profile、强制检查从徽章到公共门禁的唯一路径，以及 Kanto 特例、错误地区/地图拒绝。九种负向注入包含重添城都全放行、反向 Z、移除检查、绕徽章、改例外、改 Profile 和错误地图 ID。
+- 本审计为源码及有限条件模拟，尚未 ROM 汇编／链接，不能证明运行时 FarCall 标志、实际飞翔菜单或四目标 ROM/MAP；由用户手机验收黑暗洞穴及其他非室外地图，室外保留正常使用。
+
+## REF-374E｜Gold 暗洞必须只暗岩石 OBJ，且黄色 BG 需考虑 RPP 的 BGP 重映射
+
+- Gold `npc_sprites.pal` 的暗色 ROCK 是 (1,1,2)+(0,0,0)×3；不能把 `FadePalJohtoDark349` 的 OBP 也改成 `$FE`，否则主角重新不可见。仅在未照亮的两张城都 Dark Cave 地图、`wMapPalOffset=12` 时修改 `PAL_OW_ROCK` 一个调色槽。Flash 后由普通 palette reload 恢复。
+- Gold `bg_tiles.pal` 的暗色 Yellow 色 0 是 (30,30,11)，非黄背景近黑；RPP `BGP=$FE` 把源色 **2** 映射到可见色 0，其余色 1~3 是源色 3。因此须局部覆盖 WRAM2 的 BG 0~6 源色2，黄色写入 RGB555 `$2BDE`、其他写 `$0821`，且保留 slot7 字体／文本颜色和 `wMapPalOffset` 原值，不能简单全局提高洞口亮度。
+- Sprite 和 BG palette 都在 `SetPal_Overworld` 的 ROMX loader 更新，不触碰 BANK0；必须在操作 WRAM2 之前读取稳定地图标志且保护 `rSVBK`；关东岩山隧道 `$06`、其它山洞、闪光后状态均不得污染。原版截图与源码可解释问题，但新修改仍待手机测。
+- **WRAM bank 级堆栈硬约束：** 不能在 `rSVBK` 原 bank 下 `push af`，转到 bank2 后直接 `pop af`。读取原 bank 到 CPU C/D 寄存器，先在 `.done` 恢复 `rSVBK`，再 `pop bc/de`，最后 `ret`；两处 helper 均执行此顺序。
+- REF-374D 用户已确认 1F 禁骑、B1F 可骑、跳崖自动越过、楼梯不骑；不要再要求重复测试。
+
+## REF-374D｜城都骑车判定要查稳定地图 ID 与脚下 Gold 碰撞角色
+
+1. 同一栋建筑上下楼层可能 Gold 环境不同：烧焦塔 1F 是 `DUNGEON`，B1F 是 `CAVE`。不能为了让 B1F 骑车而把 `JOHTO_BURNED_TOWER_1F` 或整套场景图块加入全局 `BikeRidingTilesets`，也不能误用用于动画的 `INDOOR` 标志判断 Gold 许可。
+2. 骑车分派 `IsBikeRidingAllowed` 在 ROMX `$2A`，新增 B1F 稳定 ID 分支用 `callab` 调已有 B1F Gold `role0=FLOOR` 检查（当前地图+地区+ID 三层拒绝，Carry 返回），不占 BANK0；已骑车过图与新上车是两个不同条件。墙、跳崖、UP_WALL、楼梯必须在新上车时拒绝。
+3. 新 `johto_burned_tower_bike_374d_audit.py` 校验固定 20×18 角色表、Gold CAVE／DUNGEON 环境、分派与 Carry 行为、1F 排除，并对错放 1F、脚下角色绕过等执行负向故障注入。注册在统一检查入口最前部，免于被旧 REF-369 固定版号断言挡住。
+4. VIS-DARK 的截图没有同洞口同 Flash 状态对照，本轮不更改黑暗洞穴 BG/OBJ/RGB 或其他山洞色板。明确保留疑问，不能把无安全改色依据说成已经修好。
+
+## REF-374C 文档补充｜洞穴出口亮度要先区分 OBJ / BG / Flash / Warp，再谈改色
+
+1. 黑暗洞穴未照亮 `wMapPalOffset=12` 使用 `FadePalJohtoDark349=$FE,$E4,$E4`：BG 暗、人物和碎岩石 OBJ 亮。岩石看得见不是“暗场没生效”，直接调暗两个 OBP 会重新引入 REF-349 已修复的主角不可见问题。Kanto Rock Tunnel 独立 `wMapPalOffset=6`、`FadePal2=$FE/$FE/$FE`，不能全局改。
+2. 由于洞口是 BG 地图砖，正常会随 BG 变暗；但截图 `69696.png` 有明黄、`69695.png` 有灰褐出口样颜色。仅靠无坐标截图不能断言同一 Warp 出口颜色错误或完全符合 Gold。应先记录具体 Gold/RPP 地图坐标、Flash、时段与相机，再查 CGB BG 属性与淡入帧。Dark Cave 两区 5 Warp 的 `.blk` 与 Gold 对齐、对应 tileset tile `$16/$17/$26` 都在 BROWN 类，不要为了“让门亮”改整个 tileset 或走路碰撞。
+3. 目前暗 BG 特例只服务两片 Dark Cave，其他现役城都洞穴（联合洞穴、呆呆兽之井、冰之通路）和烧焦塔使用各自 Gold CAVE/NITE、TOWER/DAY、CAVE/DAY 调色；不能因外观也像洞就继承暗场例外。旧关东山洞出口也须保护原有调色分支。
+4. 本轮仅在项目文档登记前一轮确认的骑车、8 张地图安全出洞、Route41 四处漩涡和 Waterfall 保留事项；不能拿静态清查当功能上线，更不能把 Dig/绳旧治疗点返回当 Gold 入洞锚点。完整现场和分批编号见 `docs/REF374C_CAVE_EXIT_VISUAL_AND_FIELD_MOVES_BACKLOG.md`。
+
+## REF-374C — Gold 岩石对象只补实际启用范围，X/Y 和地图对象表要一起核对
+
+- 项目 `object` 宏的输入是 X,Y，内部编码为 Y+4、X+4；绝不能因为地图 Warp 记录采用 Y,X 就反向填写。新增 Route40 三块与 Burned Tower 1F 两块的坐标直接来自用户提供的 Gold ASM，并逐格确认落在 FLOOR；月见山广场按用户要求先保留。
+- 新增 `SMASHABLE_ROCK_MOVEMENT_BYTE_2` 对象必须走 `HandleBoulderInteraction` 的 Rock Smash 分支，不能误用 `BOULDER_MOVEMENT_BYTE_2` 怪力对象。各地图需要合法兜底文字 ID；既有 Route40 路牌和烧焦塔 14 个 Warp/PIT ordinal 必须保持不变。
+- Route40 `(11,7)` 同 Gold 隐藏 Hyper Potion 坐标重合，当前该背景事件尚未接入；将来添加须单独考虑对象和道具事件共存，不提前“修复”不存在的道具。月见山广场 `(7,7)` 不在本轮范围。
+- `tools/johto_smash_rock_additions_374c_audit.py` 已加入统一门禁，`tools/tests/test_johto_smash_rock_additions_374c.py` 注入对象丢失、类型或坐标误改、Warp 破坏、文本指针丢失、无边缘保护、地图角色格被墙化及错误版号；没有 RGBDS ROM 验收时，静态 PASS 不能冒充手机 PASS。
+
+## REF-374B — 原版 HOP 格可正常行走，不能误当成方向空气墙
+
+- 用户截图中的 B2F 烟墨侧 `(5,8)` 是原版 Gold `HOP_DOWN_LEFT`。原版允许指定 LEFT/DOWN 动作触发跳崖，但 Gold 的 HOP 格碰撞权限本身是 LAND；非跳崖方向仍要按目标通行格做正常行走判断。
+- 历史 REF-368C 额外把当前格的 `HOP_DOWN_LEFT` 向右、`HOP_DOWN` 向上封死，引入五条错误阻挡；历史审计甚至要求存在该分支。修复只取消源格 HOP 离开限制，保留源格 `UP_WALL` 北行限制及全部原版跳崖表。
+- 下次地图移植必须同时检查 **从当前特殊格离开** 与 **进入目标特殊格** 的权限，不能拿合法跳崖方向直接当作唯一可行方向。`tools/johto_ice_path_air_wall_374b_audit.py` 现列入统一入口，五图 Gold 资源 parity 与具体五处误阻挡有负向回归检查；手机实测仍必需。
+- REF-374A 震动边缘和 REF-369V 撤回的 B2F 石头预刷新均不属于此次错误根因，不应顺手改动。
+
+# REF-374A｜其他野外震动复用当前 BG 环形隐藏行（开发候选）
+
+- 先确认真实入口：烧焦塔和 ICE 玩家 PIT **共用** `JohtoBurnedTowerFallEntryAnim`；ICE B1F 四怪力石头进坑走 `JohtoIcePathB1FCheckStoneDrop369B`；电梯和战斗 Window 不走以上路径。不能以源码中存在 helper 当作入口已覆盖。
+- `RockSmashPrepareVerticalMargins373O` 仍依赖 hSCY 16px 对齐、偶数 BG 环形行、共享 VBlank 队列可消费和 wTileMap 可代表当前可见世界；在 Fade/Window/尚未完成地图加载时调用是错误的。玩家 PIT 只在 skyfall 结束、Strength 音效前调用；石头只在隐藏 + 60 帧 pause 后的 Strength 音效前调用。
+- 共享准备通常至少耗费两帧，可能让原有 quake 起始略迟；**不能因此私改 ±1/±2 的 Gold 幅度、16×2帧步进及地震尾静止时间**，若视频不匹配再审条件/调用时机。旧 B2F 已落石首帧问题仍保持，不重加失败的预刷新。参见 `docs/REF374A_FALL_SHAKE_LIVE_MARGIN_DEV.md`。
+
+---
+
 # CLEAN REF-373｜碎岩动态边缘与清理要点（当前）
 
 - Gold原版野外碎岩震动为±2像素，项目按用户视频修正为19×2帧，加4帧过渡，岩石交替显示10×2帧。此为视频对齐的引擎适配，勿重新使用早期一帧一拍与20帧静止等待的旧注释。

@@ -51,7 +51,68 @@ def main(argv: list[str] | None = None) -> int:
         # every relevant source/warp/collision test in the grouped pytest run.
         env['JOHTO_GOLD_SOURCE'] = str(args.gold_root.resolve())
     checks = [
+        ('REF-374Z Mt Mortar 1F Inside/Outside +1 column; other floors centered',
+         [sys.executable, 'tools/johto_mortar_fixed_column_374y_audit.py', '--root', '.']),
+        ('REF-374X Mt Mortar one-line full Inside/Outside names and generic centered fallback',
+         [sys.executable, 'tools/johto_mortar_single_line_374x_audit.py', '--root', '.']),
+        ('REF-374W Mt Mortar original Route42 Dig/Rope source and single-row region signs',
+         [sys.executable, 'tools/johto_mortar_escape_sign_374w_audit.py', '--root', '.']),
+        ('REF-374V Mount Mortar Strength boulders / Surf and badges',
+         [sys.executable, 'tools/johto_mortar_field_moves_374v_audit.py', '--root', '.']),
+        ('REF-374U Mt Mortar all ten Gold ladders four-direction source-execution gate',
+         [sys.executable, 'tools/johto_mortar_all_ladders_374u_audit.py', '--root', '.']),
+        ('REF-374T Gold cave perimeter dimensions and negative edge regression',
+         [sys.executable, 'tools/johto_cave_edge_profiles_374t_audit.py', '--root', '.']),
+        ('REF-374S Mt Mortar 1FInside 54-cell south boundary and video-log floor traces',
+         [sys.executable, 'tools/johto_mortar_south_boundary_374s_audit.py', '--root', '.']),
+        ('REF-374R Mt Mortar west-side entry reachability and physical-map-change sign',
+         [sys.executable, 'tools/johto_mortar_west_route_sign_374r_audit.py', '--root', '.']),
+        ('REF-374Q Mt Mortar Cave return step + exact carpets / Kanto separation',
+         [sys.executable, 'tools/johto_mortar_return_374q_audit.py', '--root', '.']),
+        ('REF-374P Mount Mortar Gold stair actual STEP_ON warp dispatch',
+         [sys.executable, 'tools/johto_mortar_warp_activation_374p_audit.py']),
+        ('REF-374O Mount Mortar B1F and 2F Gold deep-floor safety',
+         [sys.executable, 'tools/johto_mount_mortar_deep_374o_audit.py', '--root', '.']),
+        ('REF-374N Mount Mortar inner 1F four-way safety',
+         [sys.executable, 'tools/johto_mount_mortar_inside_374n_audit.py', '--root', '.']),
+        ('REF-374M Mt Mortar name + native Johto cave floors + scoped water and waterfall',
+         [sys.executable, 'tools/johto_mortar_name_water_374m_audit.py', '--root', '.']),
+        ('REF-374L Mount Mortar 1F Outside 3-way safe activation',
+         [sys.executable, 'tools/johto_mount_mortar_stage_374l_audit.py', '--root', '.'] +
+         (['--gold-root', str(args.gold_root.resolve())] if args.gold_root else [])),
+        ('REF-374K Mount Mortar Gold geometry / stage lifecycle',
+         [sys.executable, 'tools/johto_mount_mortar_stage_374k_audit.py', '--root', '.'] +
+         (['--gold-root', str(args.gold_root.resolve())] if args.gold_root else [])),
+        ('REF-374J Ice Path 1F two-cell ledge / no extra scripted walk',
+         [sys.executable, 'tools/johto_ice_path_ledge_overstep_374j_audit.py', '--root', '.']),
+        ('REF-374I Ice Path Gold ledge -> uninterrupted ICE glide',
+         [sys.executable, 'tools/johto_ice_path_ledge_slide_374i_audit.py', '--root', '.']),
+        ('REF-374H ESCAPE-01 ROMX Bankswitch entrance-ID ABI',
+         [sys.executable, 'tools/johto_escape_374h_bank_abi_audit.py', '--root', '.']),
+        ('REF-374G ESCAPE-01 eight-map safe Dig / Escape Rope',
+         [sys.executable, 'tools/johto_escape_374g_audit.py', '--root', '.']),
+        # The Fly permission check must run before historical migration gates
+        # that still freeze older development labels and map counts.
+        ('REF-374F Fly outdoor-only permission for 70 Johto maps',
+         [sys.executable, 'tools/johto_fly_environment_374f_audit.py', '--root', '.'] +
+         (['--gold-root', str(args.gold_root.resolve())] if args.gold_root else [])),
+        ('REF-374E Gold Dark Cave rock / yellow exit palette isolation',
+         [sys.executable, 'tools/johto_dark_cave_gold_dark_374e_audit.py', '--root', '.'] +
+         (['--gold-root', str(args.gold_root.resolve())] if args.gold_root else [])),
         ('ASM local-symbol preflight', [sys.executable, 'tools/asm_symbol_preflight.py']),
+        ('REF-374D Burned Tower B1F bike Gold FLOOR role gate',
+         [sys.executable, 'tools/johto_burned_tower_bike_374d_audit.py', '--root', '.', '--gold-root', str(args.gold_root.resolve())] if args.gold_root else
+         [sys.executable, 'tools/johto_burned_tower_bike_374d_audit.py', '--root', '.']),
+        # Current shake guards run before frozen milestone contracts that can
+        # stop the full gate on obsolete map-count / version expectations.
+        ('REF-373O Rock Smash live BG margin gate',
+         [sys.executable, 'tools/verify_ref373o_dynamic_shake_guard.py']),
+        ('REF-374C Route40 / Burned Tower Gold smash-rock activation gate',
+         [sys.executable, 'tools/johto_smash_rock_additions_374c_audit.py', '--root', '.']),
+        ('REF-374B five-floor Gold ledge / air-wall regression gate',
+         [sys.executable, 'tools/johto_ice_path_air_wall_374b_audit.py', '--root', '.']),
+        ('REF-374A Burned Tower / Ice Path fall-quake live BG margin gate',
+         [sys.executable, 'tools/johto_fall_shake_margin_374a_audit.py']),
         ('active table-length preflight', [sys.executable, 'tools/johto_table_assert_preflight.py', '--root', '.']),
         # Hard gate for newly enabled maps, source Warp object ordinals,
         # end-to-end arrival movement and field move public-entry dispatch.
