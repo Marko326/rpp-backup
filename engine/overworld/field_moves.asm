@@ -9,6 +9,8 @@ TryFieldMove:: ; predef
 	ret z
 	call TryCut
 	ret z
+	call TryWaterfall
+	ret z
 	call TryHeadbutt
 	ret
 
@@ -169,9 +171,8 @@ HandleBoulderInteraction::
 	call HasPartyMove
 	jr nz, .cannotUse
 
-	ld a, [wObtainedKantoBadges]
-	bit 3, a ; RAINBOW_BADGE
-	jr z, .cannotUse
+	callab JohtoStrengthBadgeAllowed374V
+	jr nc, .cannotUse
 
 	; The player can use Strength, so skip the warning and ask immediately.
 	ld hl, WantToUseStrengthTxt
@@ -262,8 +263,11 @@ RockSmashObjectInteraction373A:
 .close
 	jp Text3_DrakesDeception
 
-; REF-373O: Rock Smash SCY scroll margin, derived from the LIVE map-view
-; VRAM pointer, not the static map-load addresses used by REF-373N.
+; REF-373O / REF-374A: Overworld SCY scroll margin, derived from the LIVE
+; map-view VRAM pointer, not the static map-load addresses of REF-373N.
+; REF-374A also invokes it after Burned Tower / Ice Path player skyfall and
+; after Ice Path boulder pre-quake pause. Never invoke it during map fade,
+; an active Window/dialogue, or the B2F first-frame sprite-load sequence.
 ; At a stationary overworld camera hSCY is tile-aligned, and the BG map
 ; is a 32x32 torus. SCY -2 exposes the row above the 20x18 view; SCY +2
 ; exposes the row immediately below it. Duplicate the corresponding
@@ -273,7 +277,7 @@ RockSmashObjectInteraction373A:
 ; All writes happen through the existing RedrawRowOrColumn VBlank pipeline,
 ; which keeps CGB tile IDs and palette attributes paired. The only staging
 ; buffer is the standard 40-byte wRedrawRowOrColumnSrcTiles, after the
-; conversation has already closed and LoadCurrentMapView restored wTileMap.
+; conversation (if any) has closed and the map view occupies wTileMap.
 ; No VRAM writes, BG pattern edits, window/wTileMapBackup2 writes, or LCD
 ; register changes occur here. Next walking step redraws the real map rows.
 RockSmashPrepareVerticalMargins373O::
@@ -390,6 +394,103 @@ RockSmashBlink373G:
 	dec b
 	jr nz, .loop
 	ret
+
+
+; Gold Mount Mortar Waterfall: only the original WATERFALL role on 1F Outside
+; can start the climb. Both A-button and Party menu require a known move,
+; not a badge; Party remains Johto-only. This is the project rule.
+TryWaterfall::
+	callab JohtoMortarWaterfallTarget375B
+	ld a, e
+	and a
+	jr z, .no
+	ld d, WATERFALL
+	call HasPartyMove
+	jr nz, .cannotWaterfall
+	call Text2_EnterTheText
+	ld hl, WantToUseWaterfallTxt
+	call PrintTextAndYesNoChoice
+	jr nz, .no2
+	call GetPartyMonName2
+	ld hl, UsedWaterfallTxt
+	call PrintText
+	call ManualTextScroll ; a fresh A/B press acknowledges the used-move text
+	call Text3_DrakesDeception
+	ld a, GSSFX_BUBBLE_BEAM
+	call PlaySound
+	callab JohtoMortarWaterfallStart375B
+	xor a
+	ret
+.cannotWaterfall
+	call Text2_EnterTheText
+	ld hl, HugeWaterfallTxt
+	call PrintText
+	call ManualTextScroll
+	call Text3_DrakesDeception
+	jr .no
+.no2
+	call Text3_DrakesDeception
+.no
+	ld a, 1
+	and a
+	ret
+
+; REF-375F: START/Party already owns the text session. Re-running the A-key
+; Text2_EnterTheText / DisplayTextIDInit path over an open Party menu touches
+; map-facing sprites and the font/window owner a second time. Unlike A-key
+; waterfall, this entry must print inside the existing START text context.
+; The selected Pokemon is already known to have Waterfall; no badge gate.
+JohtoMortarWaterfallMenu375B::
+	callab JohtoMortarWaterfallTarget375B
+	ld a, e
+	and a
+	jr z, .notHere
+	call GetPartyMonName2
+	ld hl, UsedWaterfallTxt
+	call PrintText
+	call ManualTextScroll
+	; Only report permission. Do NOT arm the movement while Party graphics
+	; and the START text window still own the display.
+	scf
+	ret
+.notHere
+	ld hl, WaterfallCannotUseHereTxt
+	call PrintText
+	call ManualTextScroll
+	; Stay in Party like Surf/Fly failures. No overworld text close here.
+	and a
+	ret
+
+; REF-375G: ROMX is an ordinary returning Field Move helper, like Surf.
+; 375F incorrectly used CALL CloseTextDisplay here. That routine POPs the
+; saved text-session ROM bank and tail-jumps to UpdateSprites; CALL corrupts
+; the return stack / bank identity and prevents this helper from returning.
+; Leave graphics restoration and tail-close to START's original .goBackToMap.
+; Arming before the exit is safe: Overworld input is not polled until START
+; finishes, as with other successful Party Field Moves.
+; Carry=0: invalid tile, stay in Party. Carry=1: arm climb, close via START.
+JohtoMortarWaterfallPartyAction375F::
+	callab JohtoMortarWaterfallMenu375B
+	ret nc
+	ld a, GSSFX_BUBBLE_BEAM
+	call PlaySound
+	callab JohtoMortarWaterfallStart375B
+	scf
+	ret
+
+WantToUseWaterfallTxt:
+	text "Want to use"
+	line "Waterfall?@@"
+UsedWaterfallTxt:
+	TX_RAM wcd6d
+	text " used"
+	line "Waterfall!@@"
+HugeWaterfallTxt:
+	text "Wow, it's a huge"
+	line "waterfall.@@"
+WaterfallCannotUseHereTxt:
+	text "Can't use WATERFALL"
+	line "here!@@"
 
 TryHeadbutt:
 	call IsHeadbuttTile

@@ -283,30 +283,32 @@ JohtoSurfBadgeAllowed349::
     ld a, [wCurRegion]
     cp MAP_REGION_JOHTO
     jr nz, .legacy
-    ld a, [wCurLocalMapID]
-    cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID
-    jr z, .supported365
-    cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
+    ; REF-374V: Gold Fog Badge permits Surf in the live cave tilesets:
+    ; Union/Slowpoke and Dark Cave/Mount Mortar. Do not require a Kanto
+    ; Soul Badge on these caves. Other maps keep the existing legacy gate.
+    ld a, [wCurMapTileset]
+    cp JOHTO_UNION_CAVE
+    jr z, .johtoCave
+    cp JOHTO_DARK_CAVE
     jr nz, .legacy
-.supported365
+.johtoCave
     ld a, [wObtainedJohtoBadges]
     bit 3, a ; Fog Badge
     jr nz, .allowed
 .legacy
     ld a, [wObtainedKantoBadges]
-    bit 4, a ; Soul Badge
+    bit 4, a ; Soul Badge compatibility fallback
     jr nz, .allowed
-    and a ; carry clear
+    and a
     ret
 .allowed
     scf
     ret
 
-
 ; Field Flash eligibility shared by Johto and Kanto.
 ; Only unlit caves can use Flash. Region-specific badge rules are unchanged:
-; Johto Violet Dark Cave: Zephyr Badge or legacy Boulder fallback;
-; Kanto Rock Tunnel 1F/B1F: Boulder Badge only.
+; Johto Dark Cave + all four Gold Mt.Mortar maps: Zephyr Badge or legacy
+; Boulder fallback; Kanto Rock Tunnel 1F/B1F: original Boulder Badge only.
 ; Checking both the cave identity and its dark palette avoids consuming Flash
 ; on a normal map, in an already-lit cave, or on another palette effect.
 ; This is in ROMX because the Bank $04 START menu Flash caller is tight.
@@ -322,6 +324,14 @@ JohtoFlashEligibility349::
     cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID
     jr z, .supported365
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
     jr nz, .notDark
 .supported365
     ld a, [wMapPalOffset]
@@ -393,7 +403,7 @@ WaitForFlashAOnly349::
     ret
 
 ; Called by LoadMapData after the destination tile/palette upload. An unlit
-; Dark Cave exit holds offset 12 through the old scene's fade, then clears it.
+; Dark Cave or Mt.Mortar exit holds offset 12 through the old scene's fade, then clears it.
 ; With LCD-on safe loading, keep the target hidden (black) until player sprite
 ; graphics finish; OverworldLoop restores BGP/OBP from the final offset.
 ; LCD-off callers retain the original immediate palette restore.
@@ -412,7 +422,15 @@ JohtoDarkCavePreLCDPalette349::
     jr z, .apply
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
     jr z, .apply
-    ; Deferred exit clear: the new Route31 map is now in VRAM, LCD still off.
+    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jr z, .apply
+    cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    jr z, .apply
+    cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    jr z, .apply
+    cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
+    jr z, .apply
+    ; Deferred exit clear: the new outdoor map is now in VRAM, LCD still off.
     xor a
     ld [wMapPalOffset], a
 .apply
@@ -515,3 +533,27 @@ JohtoDarkCaveApplyEscape365::
     FLYWARP_DATA JOHTO_ROUTE_46_WIDTH, 6, 14
 .route45Data
     FLYWARP_DATA JOHTO_ROUTE_45_WIDTH, 6, 2
+
+
+; REF-374V: Johto Strength needs Gold Plain Badge (bit2); support old RPP
+; saves with Rainbow Badge as a compatibility fallback. Kanto remains Rainbow.
+; Carry is the farcall-safe yes/no result.
+JohtoStrengthBadgeAllowed374V::
+    ld a, [wCurMap]
+    cp JOHTO_RUNTIME_MAP_HANDLE
+    jr nz, .legacy
+    ld a, [wCurRegion]
+    cp MAP_REGION_JOHTO
+    jr nz, .legacy
+    ld a, [wObtainedJohtoBadges]
+    bit 2, a ; Plain Badge
+    jr nz, .allowed
+.legacy
+    ld a, [wObtainedKantoBadges]
+    bit 3, a ; Rainbow Badge
+    jr nz, .allowed
+    and a
+    ret
+.allowed
+    scf
+    ret

@@ -4,7 +4,7 @@
 ; dispatcher (the Route31/Violet outdoor seam is preview-only; the gate uses
 ; registered Warps). Runtime blocks and headers remain separate in bank $43.
 ; Format: region (1), stable ID (1), width (1), height (1), source .blk ptr (2), ROM bank (1).
-DEF JOHTO_PILOT_SOURCE_COUNT EQU 70
+DEF JOHTO_PILOT_SOURCE_COUNT EQU 74
 DEF JOHTO_PILOT_SOURCE_RECORD_BYTES EQU 7
 DEF JOHTO_PILOT_SOURCE_CONNECTION_COUNT EQU 52
 DEF JOHTO_PILOT_CONNECTION_BYTES EQU 5
@@ -104,6 +104,18 @@ JohtoIcePathB3FSourceGoldBlocks368B:: INCBIN "maps/johto_ice_path_stage/IcePathB
 ASSERT @ - JohtoIcePathB3FSourceGoldBlocks368B == 10 * 9
 JohtoIcePathB2FBlackthornSourceGoldBlocks368C:: INCBIN "maps/johto_ice_path_stage/IcePathB2FBlackthornSide.gold.blk"
 ASSERT @ - JohtoIcePathB2FBlackthornSourceGoldBlocks368C == 5 * 9
+JohtoMtMortarOutsideSourceGoldBlocks374L::
+    INCBIN "data/johto_mount_mortar_stage/MountMortar1FOutside.gold.blk"
+ASSERT @ - JohtoMtMortarOutsideSourceGoldBlocks374L == 20 * 18
+JohtoMtMortarInsideSourceGoldBlocks374N::
+    INCBIN "data/johto_mount_mortar_stage/MountMortar1FInside.gold.blk"
+ASSERT @ - JohtoMtMortarInsideSourceGoldBlocks374N == 20 * 27
+JohtoMtMortar2FSourceGoldBlocks374O::
+    INCBIN "data/johto_mount_mortar_stage/MountMortar2FInside.gold.blk"
+ASSERT @ - JohtoMtMortar2FSourceGoldBlocks374O == 20 * 18
+JohtoMtMortarB1FSourceGoldBlocks374O::
+    INCBIN "data/johto_mount_mortar_stage/MountMortarB1F.gold.blk"
+ASSERT @ - JohtoMtMortarB1FSourceGoldBlocks374O == 20 * 18
 JohtoPilotSourceRecords::
     db MAP_REGION_JOHTO, JOHTO_NEW_BARK_LOCAL_ID, 10, 9
     dw JohtoPilotNewBarkGoldBlocks
@@ -329,6 +341,21 @@ JohtoPilotSourceRecords::
     db MAP_REGION_JOHTO, JOHTO_ICE_PATH_B2F_BLACKTHORN_SIDE_LOCAL_ID, 5, 9
     dw JohtoIcePathB2FBlackthornSourceGoldBlocks368C
     db BANK(JohtoIcePathB2FBlackthornSourceGoldBlocks368C)
+    ; REF-374L active slot70 physical source (not connected by a seamless edge)
+    db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID, 20, 18
+    dw JohtoMtMortarOutsideSourceGoldBlocks374L
+    db BANK(JohtoMtMortarOutsideSourceGoldBlocks374L)
+    ; REF-374N append-only slot71: original Gold Mt Mortar inner 1F
+    db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID, 20, 27
+    dw JohtoMtMortarInsideSourceGoldBlocks374N
+    db BANK(JohtoMtMortarInsideSourceGoldBlocks374N)
+    ; REF-374O append-only slot72/73 Gold Mt Mortar 2F and B1F
+    db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID, 20, 18
+    dw JohtoMtMortar2FSourceGoldBlocks374O
+    db BANK(JohtoMtMortar2FSourceGoldBlocks374O)
+    db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID, 20, 18
+    dw JohtoMtMortarB1FSourceGoldBlocks374O
+    db BANK(JohtoMtMortarB1FSourceGoldBlocks374O)
 JohtoPilotSourceRecordsEnd::
 ASSERT JohtoPilotSourceRecordsEnd - JohtoPilotSourceRecords == JOHTO_PILOT_SOURCE_COUNT * JOHTO_PILOT_SOURCE_RECORD_BYTES
 

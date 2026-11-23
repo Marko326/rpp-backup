@@ -2323,13 +2323,13 @@ const_value = 0
 	;const EVENT_90D                                  ; inactive legacy 90D; no current event slot
 	;const EVENT_90E                                  ; inactive legacy 90E; no current event slot
 	;const EVENT_90F                                  ; inactive legacy 90F; no current event slot
-	const EVENT_910                                  ; current 420, (D84F, bit 0)
+	const EVENT_JOHTO_MORTAR_ESCAPE_MAGIC_A                                  ; current 420, (D84F, bit 0)
 	const EVENT_BEAT_VICTORY_ROAD_1_TRAINER_0        ; current 421, (D84F, bit 1)
 	const EVENT_BEAT_VICTORY_ROAD_1_TRAINER_1        ; current 422, (D84F, bit 2)
-	const EVENT_913                                  ; current 423, (D84F, bit 3)
-	const EVENT_914                                  ; current 424, (D84F, bit 4)
-	const EVENT_915                                  ; current 425, (D84F, bit 5)
-	const EVENT_916                                  ; current 426, (D84F, bit 6)
+	const EVENT_JOHTO_MORTAR_ESCAPE_WEST                                  ; current 423, (D84F, bit 3)
+	const EVENT_JOHTO_MORTAR_ESCAPE_CENTER                                  ; current 424, (D84F, bit 4)
+	const EVENT_JOHTO_MORTAR_ESCAPE_MAGIC_B                                  ; current 425, (D84F, bit 5)
+	const EVENT_JOHTO_ESCAPE_MAGIC_A                                  ; current 426, (D84F, bit 6)
 	const EVENT_VICTORY_ROAD_1_BOULDER_ON_SWITCH     ; current 427, (D84F, bit 7)
 	;const EVENT_918                                  ; inactive legacy 918; no current event slot
 	;const EVENT_919                                  ; inactive legacy 919; no current event slot
@@ -2483,7 +2483,7 @@ const_value = 0
 	;const EVENT_9AD                                  ; inactive legacy 9AD; no current event slot
 	;const EVENT_9AE                                  ; inactive legacy 9AE; no current event slot
 	;const EVENT_9AF                                  ; inactive legacy 9AF; no current event slot
-	const EVENT_9B0                                  ; current 428, (D850, bit 0)
+	const EVENT_JOHTO_ESCAPE_MAGIC_B                                  ; current 428, (D850, bit 0)
 	const EVENT_BEAT_ROCK_TUNNEL_2_TRAINER_0         ; current 429, (D850, bit 1)
 	const EVENT_BEAT_ROCK_TUNNEL_2_TRAINER_1         ; current 42A, (D850, bit 2)
 	const EVENT_BEAT_ROCK_TUNNEL_2_TRAINER_2         ; current 42B, (D850, bit 3)
@@ -2492,13 +2492,13 @@ const_value = 0
 	const EVENT_BEAT_ROCK_TUNNEL_2_TRAINER_5         ; current 42E, (D850, bit 6)
 	const EVENT_BEAT_ROCK_TUNNEL_2_TRAINER_6         ; current 42F, (D850, bit 7)
 	const EVENT_BEAT_ROCK_TUNNEL_2_TRAINER_7         ; current 430, (D851, bit 0)
-	const EVENT_9B9                                  ; current 431, (D851, bit 1)
-	const EVENT_9BA                                  ; current 432, (D851, bit 2)
-	const EVENT_9BB                                  ; current 433, (D851, bit 3)
-	const EVENT_9BC                                  ; current 434, (D851, bit 4)
-	const EVENT_9BD                                  ; current 435, (D851, bit 5)
-	const EVENT_9BE                                  ; current 436, (D851, bit 6)
-	const EVENT_9BF                                  ; current 437, (D851, bit 7)
+	const EVENT_JOHTO_ESCAPE_UNION_A                                  ; current 431, (D851, bit 1)
+	const EVENT_JOHTO_ESCAPE_UNION_B                                  ; current 432, (D851, bit 2)
+	const EVENT_JOHTO_ESCAPE_UNION_C                                  ; current 433, (D851, bit 3)
+	const EVENT_JOHTO_ESCAPE_ILEX_A                                  ; current 434, (D851, bit 4)
+	const EVENT_JOHTO_ESCAPE_ILEX_B                                  ; current 435, (D851, bit 5)
+	const EVENT_JOHTO_ESCAPE_WELL                                  ; current 436, (D851, bit 6)
+	const EVENT_JOHTO_ESCAPE_TOWER                                  ; current 437, (D851, bit 7)
 	const EVENT_SEAFOAM2_BOULDER1_DOWN_HOLE          ; current 438, (D852, bit 0)
 	const EVENT_SEAFOAM2_BOULDER2_DOWN_HOLE          ; current 439, (D852, bit 1)
 	const EVENT_JOHTO_ICE_PATH_PIT_1_FILLED             ; current 43A, (D852, bit 2)

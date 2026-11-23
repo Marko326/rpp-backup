@@ -83,6 +83,13 @@ W2_VBCOPYBGNUMROWS             EQU $d78d
 W2_TransformPlayerPalette      EQU $d78e ; 8 bytes
 W2_TransformEnemyPalette       EQU $d796 ; 8 bytes
 
+; REF-375J: Gold Dark Cave tile animation working buffer in free color WRAM2.
+; This is not saved WRAM1 and must be accessed with rSVBK=2 only.
+W2_MortarWaterfallAnimPhase     EQU $d7a0 ; 0..18, matching Gold tileframes
+W2_MortarWaterfallSavedSVBK     EQU $d7a1
+W2_MortarWaterfallTileBuffer    EQU $d7b0 ; 16 bytes, one 2bpp tile
+ASSERT W2_TransformEnemyPalette + 8 <= W2_MortarWaterfallAnimPhase
+
 ; In bank 1, the stack starts at $dfff. So, that's also the stack here when bank 2 is
 ; loaded. Don't use anything too close to there.
 
@@ -94,3 +101,4 @@ W2_DoorwayAttrMapBuffer EQU $d800
 W2_DoorwayTileMapBuffer EQU $da40
 ASSERT W2_DoorwayTileMapBuffer == W2_DoorwayAttrMapBuffer + $240
 ASSERT W2_DoorwayTileMapBuffer + $240 <= $df00
+ASSERT W2_MortarWaterfallTileBuffer + $10 <= W2_DoorwayAttrMapBuffer

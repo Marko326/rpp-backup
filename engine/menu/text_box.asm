@@ -693,7 +693,7 @@ DisplayFieldMoveMonMenu:
 FieldMoveNames:
 	db "Cut@"
 	db "Fly@"
-	db "Rock Smash@" ; reserve legacy field name slot; A-button on rock actually executes
+	db "Waterfall@" ; repurpose unused legacy display slot; Rock Smash remains A-button only
 	db "Surf@"
 	db "Strength@"
 	db "Flash@"
@@ -733,6 +733,14 @@ GetMonFieldMoves:
 	jr z, .done
 	ld b, a
 	inc de
+	; REF-375C: Waterfall is a Johto field move only. Other field moves
+	; remain visible in both regions when the selected Pokemon knows them.
+	cp WATERFALL
+	jr nz, .lookupFieldMove
+	ld a, [wCurRegion]
+	cp MAP_REGION_JOHTO
+	jr nz, .nextMove
+.lookupFieldMove
 	ld hl, FieldMoveDisplayData
 .fieldMoveLoop
 	ld a, [hli]
@@ -781,4 +789,5 @@ FieldMoveDisplayData:
 	db TELEPORT, $08, $0A
 	db SOFTBOILED, $09, $08
 	db HEADBUTT, $0A, $0A
+	db WATERFALL, $03, $09 ; Mount Mortar Gold WATERFALL role; nine-letter name
 	db $ff ; list terminator

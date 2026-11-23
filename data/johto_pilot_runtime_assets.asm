@@ -7,7 +7,7 @@ ASSERT JOHTO_PILOT == 28
 ; P5-002 activates five source-audited outdoor maps; other stable IDs remain gated.
 ASSERT JOHTO_NEW_BARK_LOCAL_ID == 0
 ASSERT JOHTO_ROUTE_29_LOCAL_ID == 1
-ASSERT NUM_JOHTO_ACTIVE_MAPS == 70
+ASSERT NUM_JOHTO_ACTIVE_MAPS == 74
 
 JohtoPilot_GFX:: INCBIN "gfx/tilesets/johto.2bpp"
 JohtoPilot_Block:: INCBIN "gfx/blocksets/johto.bst"
@@ -356,6 +356,22 @@ JohtoIcePathB2FBlackthornRuntimeDescriptor::
     db JOHTO_ICE_PATH_B2F_BLACKTHORN_SIDE_LOCAL_ID, JOHTO_ICE_PATH, 5, 9
     dw JohtoIcePathB2FBlackthornRuntimeBlocks368C
     db BANK(JohtoIcePathB2FBlackthornRuntimeBlocks368C)
+JohtoMtMortarOutsideRuntimeDescriptor374L::
+    db JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID, JOHTO_DARK_CAVE, 20, 18
+    dw JohtoMtMortarOutsideRuntimeBlocks374L
+    db BANK(JohtoMtMortarOutsideRuntimeBlocks374L)
+JohtoMtMortarInsideRuntimeDescriptor374N::
+    db JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID, JOHTO_DARK_CAVE, 20, 27
+    dw JohtoMtMortarInsideRuntimeBlocks374N
+    db BANK(JohtoMtMortarInsideRuntimeBlocks374N)
+JohtoMtMortar2FRuntimeDescriptor374O::
+    db JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID, JOHTO_DARK_CAVE, 20, 18
+    dw JohtoMtMortar2FRuntimeBlocks374O
+    db BANK(JohtoMtMortar2FRuntimeBlocks374O)
+JohtoMtMortarB1FRuntimeDescriptor374O::
+    db JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID, JOHTO_DARK_CAVE, 20, 18
+    dw JohtoMtMortarB1FRuntimeBlocks374O
+    db BANK(JohtoMtMortarB1FRuntimeBlocks374O)
 JohtoPilotRuntimeResourceDescriptorsEnd::
 ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_PILOT_RUNTIME_RECORD_SIZE
 

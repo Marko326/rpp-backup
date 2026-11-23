@@ -444,6 +444,10 @@ JohtoIcePathB1FCheckStoneDrop369B::
     ; Both save flags and sprite hiding happen before this feedback.
     ld c, 60
     call DelayFrames
+    ; REF-374A: this stone has disappeared and the Gold pre-quake pause
+    ; has completed. Reuse the live BG ring margin preparation before
+    ; moving SCY by +/-2; do not touch PIT flags or B2F sprite loading.
+    callab RockSmashPrepareVerticalMargins373O
     ld a, GSSFX_BURNED_TOWER_STRENGTH
     call PlaySound
     call JohtoIcePathGoldQuake369M

@@ -12,6 +12,14 @@ JohtoOverworldSouthLandDecision::
     ret z
     cp JOHTO_ROUTE_32_POKECENTER_1F_LOCAL_ID
     ret z
+    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jp z, .mountMortarOutside374L
+    cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    jp z, .mountMortarInside374N
+    cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    jp z, .mountMortarDeep374O
+    cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
+    jp z, .mountMortarDeep374O
     cp JOHTO_UNION_CAVE_1F_LOCAL_ID
     jp z, .unionCave
     cp JOHTO_UNION_CAVE_B1F_LOCAL_ID
@@ -184,16 +192,17 @@ JohtoOverworldSouthLandDecision::
     callab HandleLedges
     ld a, [wd736]
     bit 6, a
-    jr nz, .allowJump
+    jp nz, .allowJump
     callab JohtoBurnedTowerB1FLandDecision
     ret
 .icePath1F
     ; The Gold 1F ledges need HandleLedges before ordinary collision,
-    ; just like Blackthorn B2F. ICE remains walk-only (no auto-slide).
+    ; just like Blackthorn B2F. The 2-cell landing guard prevents a third
+    ; scripted walk; after landing, REF-374I hands off to ICE auto-slide.
     callab HandleLedges
     ld a, [wd736]
     bit 6, a
-    jr nz, .allowJump
+    jp nz, .allowJump
     callab JohtoIcePath1FLandDecision367F
     ret
 .icePathB1F
@@ -223,6 +232,24 @@ JohtoOverworldSouthLandDecision::
     jr nz, .allowJump
     callab JohtoDarkCaveLandDecision
     ret
+.mountMortarDeep374O
+    callab HandleLedges
+    ld a, [wd736]
+    bit 6, a
+    jr nz, .allowJump
+    callab JohtoMtMortarDeepLandDecision374O
+    ret
+.mountMortarInside374N
+    callab HandleLedges
+    ld a, [wd736]
+    bit 6, a
+    jr nz, .allowJump
+    callab JohtoMtMortarInsideLandDecision374N
+    ret
+.mountMortarOutside374L
+    callab JohtoMtMortarOutsideLandDecision374L
+    ret
+
 .unionCave
     ; Gold Cave UP_WALL is directional LAND, not a solid 16x16 cell.
     ; Handle the B1F HOP_RIGHT first, then make an exact coordinate decision.

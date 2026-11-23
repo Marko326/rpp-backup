@@ -22,6 +22,12 @@ JohtoBurnedTower1FScript::
     call EnableAutoTextBoxDrawing
     ret
 JohtoBurnedTower1FTextPointers:
+    dw JohtoBurnedTower1FSmashRockText374C ; defensive fallback text
+JohtoBurnedTower1FSmashRockText374C:
+    text "This rock looks"
+    line "breakable."
+    done
+    db "@"
 JohtoBurnedTower1FRuntimeObjects::
     db $00 ; Gold border
     db 14 ; Gold order: two DOWN carpets, eleven PITs, one lower ladder
@@ -40,7 +46,9 @@ JohtoBurnedTower1FRuntimeObjects::
     db 14, 15, 4, JOHTO_REGISTERED_WARP_SELECTOR ; ordinal12 Gold (15,14) PIT -> arrival4
     db 15, 7, 5, JOHTO_REGISTERED_WARP_SELECTOR ; ordinal13 Gold (7,15) ladder -> B1F ladder5
     db 0 ; no signs
-    db 0 ; no actors/plot
+    db 2 ; Gold breakable rocks only; trainers/items/story remain deferred
+    object SPRITE_SMASHABLE_ROCK, 4, 3, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $1
+    object SPRITE_SMASHABLE_ROCK, 16, 13, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $1
 
 ; Original Gold 16x16 role grid: FLOOR=0, LADDER=1, PIT=2, WALL=3, CARPET=4.
 ; REF-348 opens active PIT/LADDER cells; Gold walls remain blocked.

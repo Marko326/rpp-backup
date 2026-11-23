@@ -114,24 +114,15 @@ JohtoIcePathB2FBlackthornLandDecision368C::
     push hl
     call JohtoIcePathB2FBlackthornRoleAt368C
     pop hl
-    cp 6 ; Gold UP_WALL cannot exit north
-    jr z, .currentWall
-    cp 7 ; HOP_DOWN cannot reverse north
-    jr z, .currentDownHop
-    cp 8 ; HOP_DOWN_LEFT rejects north/right
-    jr z, .currentDownLeftHop
-    jr .target
-.currentWall
-.currentDownHop
+    ; Gold HOP_DOWN/HOP_DOWN_LEFT are LAND when the facing direction
+    ; is not a legal jump. HandleLedges has already handled the actual
+    ; LEFT/DOWN jumps. Do not forbid normal RIGHT/UP steps *from* a
+    ; HOP cell: (5,8)->(6,8) RIGHT and (6..9,8)->(6..9,7) UP
+    ; must remain walkable, not invisible walls.
+    cp 6 ; only UP_WALL is directionally restricted as a source
+    jr nz, .target
     ld a, [wPlayerDirection]
     cp PLAYER_DIR_UP
-    ret z
-    jr .target
-.currentDownLeftHop
-    ld a, [wPlayerDirection]
-    cp PLAYER_DIR_UP
-    ret z
-    cp PLAYER_DIR_RIGHT
     ret z
 .target
     call JohtoIcePathB2FBlackthornRoleAhead368C

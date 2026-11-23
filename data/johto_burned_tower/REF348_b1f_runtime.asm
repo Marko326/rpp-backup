@@ -164,6 +164,38 @@ JohtoBurnedTowerB1FLandDecision::
     ld e, a
     ret
 
+; REF-374D / BIKE-01: Gold marks B1F as CAVE, where only FLOOR_TILE
+; permits a new mount. Use the existing 20x18 Gold collision role grid;
+; special hop, UP_WALL, WALL and ladder positions are never mountable.
+; Carry=1 allowed, 0 denied. Banked bike caller uses Carry through callab.
+JohtoBurnedTowerB1FBikeFloorAllowed374D::
+    ld a, [wCurMap]
+    cp JOHTO_RUNTIME_MAP_HANDLE
+    jr nz, .deny
+    ld a, [wCurRegion]
+    cp MAP_REGION_JOHTO
+    jr nz, .deny
+    ld a, [wCurLocalMapID]
+    cp JOHTO_BURNED_TOWER_B1F_LOCAL_ID
+    jr nz, .deny
+    push bc
+    push hl
+    ld a, [wYCoord]
+    ld b, a
+    ld a, [wXCoord]
+    ld c, a
+    call JohtoBurnedTowerB1FGetRoleAtBC
+    pop hl
+    pop bc
+    and a ; zero only for Gold FLOOR role
+    jr z, .allowed
+.deny
+    and a ; ensure Carry=0 on reject
+    ret
+.allowed
+    scf
+    ret
+
 ; Boulder push collision wrapper: stock code still checks tile pairs and sprite
 ; overlap, but ambiguous visual IDs are first qualified by Gold spatial role.
 ; Only FLOOR cells may receive the boulder; HOP/UP_WALL/WALL/LADDER are blocked.
@@ -370,6 +402,11 @@ JohtoBurnedTowerFallEntryAnim::
     pop hl
     dec b
     jr nz, .skyfallLoop
+    ; REF-374A: the destination map has finished fading in and the
+    ; 16 skyfall offsets have finished. Prepare its LIVE off-screen BG rows
+    ; before the landing quake, never during the map-load/Window lifecycle.
+    ; Ice Path player PITs share this entry; ordinary ladders bypass it.
+    callab RockSmashPrepareVerticalMargins373O
     ld a, GSSFX_BURNED_TOWER_STRENGTH ; exact Gold SFX_STRENGTH, existing crysaudio data
     call PlaySound
     call JohtoBurnedTowerEarthquake16

@@ -5,8 +5,9 @@
 ; wIcePathSlideHeading is an alias for the previously unused $D67C byte,
 ; and ClearVariablesOnEnterMap resets it. Values are PLAYER_DIR_* or zero.
 ; Movement still uses the original land/sprite collision, step animation,
-; step counting and stair/warp checking. No forced movement on arrival,
-; during script simulation, ledge animation, Surf, or after a battle.
+; step counting and stair/warp checking. No forced movement on map arrival,
+; during script simulation or ledge animation, Surf, or after a battle.
+; REF-374I explicitly arms the heading AFTER a Gold hop lands on ICE.
 ;
 ; The read wrappers load the player coordinates *inside the target bank*: callab
 ; overwrites B with BANK() and HL with its target, so coordinates must not
@@ -14,6 +15,13 @@
 ; Bankswitch restores the old ROM bank in A; never test A after callab.
 
 JohtoIcePathArmAfterStep368F::
+    ld a, [wWaterfallClimbing]
+    cp JOHTO_MORTAR_WATERFALL_MOVING
+    jr nz, .checkIce
+    ld hl, wd730
+    set 7, [hl]
+    ret
+.checkIce
     ld a, [wd730]
     bit 7, a ; scripted movement or simulated input
     jr nz, .clear
@@ -40,6 +48,52 @@ JohtoIcePathArmAfterStep368F::
 .clear
     xor a
     ld [wIcePathSlideHeading], a
+    ret
+
+; REF-374I: Gold ledge -> ICE handoff for Ice Path 1F / B2F Blackthorn.
+; The two simulated hop steps must finish first. The completed-hop caller in
+; _HandleMidJump clears the jump/script flags and terminal Joypad queue before
+; invoking this ROMX helper. Landing ICE then behaves like any normal slide:
+; same direction, normal land/sprite collision, stop at blocked/non-ICE tile.
+; No change to the hop distance, its animation, or other maps' ledges.
+JohtoIcePathArmAfterLedge374I::
+    ld a, [wCurMap]
+    cp JOHTO_RUNTIME_MAP_HANDLE
+    ret nz
+    ld a, [wCurRegion]
+    cp MAP_REGION_JOHTO
+    ret nz
+    ld a, [wCurLocalMapID]
+    cp JOHTO_ICE_PATH_1F_LOCAL_ID
+    jr z, .iceLedgeMap
+    cp JOHTO_ICE_PATH_B2F_BLACKTHORN_SIDE_LOCAL_ID
+    ret nz
+.iceLedgeMap
+    ld a, [wWalkBikeSurfState]
+    cp 2 ; no Surf or surf-to-ice continuation
+    ret z
+    ld a, [wCurOpponent]
+    and a
+    ret nz
+    ld a, [wPlayerMovingDirection]
+    cp PLAYER_DIR_LEFT
+    jr z, .headingValid
+    cp PLAYER_DIR_DOWN
+    ret nz ; these two maps have only Gold LEFT / DOWN ice hops
+.headingValid
+    push af ; farcall's restored ROM bank overwrites A, not Z
+    call JohtoIcePathPlayerOnIce368F
+    jr nz, .notIce
+    pop af
+    ld [wIcePathSlideHeading], a
+    ret
+.notIce
+    pop af
+    ret
+
+JohtoOverworldInjectSpecialMovement375B::
+    call JohtoIcePathInjectSlideInput368F
+    callab JohtoMortarWaterfallInjectInput375B
     ret
 
 JohtoIcePathInjectSlideInput368F::

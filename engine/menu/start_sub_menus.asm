@@ -152,7 +152,7 @@ StartMenu_Pokemon:
 .outOfBattleMovePointers
 	dw .cut
 	dw .fly
-	dw .surf ; Unused
+	dw .waterfall ; repurposed unused field-move slot 3
 	dw .surf
 	dw .strength
 	dw .flash
@@ -170,13 +170,8 @@ StartMenu_Pokemon:
 	jr z, .canFly
 	cp CELADON_MART_ROOF
 	jr z, .canFly
-	ld a, [wCurMap]
-	cp JOHTO_RUNTIME_MAP_HANDLE
-	jr nz, .checkFlyOutdoor
-	ld a, [wCurRegion]
-	cp MAP_REGION_JOHTO
-	jr z, .canFly ; native pilot outdoor; destinations remain gated
-.checkFlyOutdoor
+	; REF-374F: CheckIfInOutsideMap resolves Johto's stable map ID and
+	; rejects caves, indoor floors and gates while preserving Kanto exceptions.
 	callab CheckIfInOutsideMap
 	jr z,.canFly
 .cannotFlyHere
@@ -204,8 +199,8 @@ StartMenu_Pokemon:
 	jp z,.loop
 	jp CloseTextDisplay
 .surf
-	; Keep Bank $04 small: shared ROMX gate checks Fog/Soul for the one
-	; active Gold Dark Cave and the original Soul badge elsewhere.
+	; Keep Bank $04 small: shared ROMX gate checks Gold Fog in active
+	; Johto cave tilesets; Soul remains as compatibility fallback.
 	callab JohtoSurfBadgeAllowed349
 	jp nc,.newBadgeRequired
 	callba IsSurfingAllowed
@@ -223,8 +218,9 @@ StartMenu_Pokemon:
 	call GBPalWhiteOutWithDelay3
 	jp .goBackToMap
 .strength
-	bit 3,a ; does the player have the Rainbow Badge?
-	jp z,.newBadgeRequired
+	; Gold Plain Badge in Johto; existing Rainbow saves still work.
+	callab JohtoStrengthBadgeAllowed374V
+	jp nc,.newBadgeRequired
 	predef PrintStrengthTxt
 	call GBPalWhiteOutWithDelay3
 	jp .goBackToMap
@@ -367,6 +363,17 @@ StartMenu_Pokemon:
 	and a
 	jp z,.loop
 	jp CloseTextDisplay
+.waterfall
+	; REF-375G: ROMX validates and arms like the other successful Field Moves.
+	; On success, hide the Party->map graphics reload just like Surf/Strength,
+	; then fall through to START's original non-returning tail-close.
+	; Never CALL CloseTextDisplay from a subroutine: it consumes START's
+	; saved ROM bank with POP AF and must be reached by JP.
+	callba JohtoMortarWaterfallPartyAction375F
+	jp nc,.loop
+	; REF-375H: match Party Surf/Strength before overworld VRAM reload.
+	; Hide partial tile/OBJ/palette restores until the existing shared tail.
+	call GBPalWhiteOutWithDelay3
 .goBackToMap
 	call RestoreScreenTilesAndReloadTilePatterns
     call ReloadMapData

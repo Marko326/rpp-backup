@@ -39,7 +39,26 @@ EnterMap::
 	; FIX-264: cave entry also lands ON a collision-only DOWN warp.
 	; Clear stale flags and rearm only the exact registered (17,3) cell.
 	cp JOHTO_UNION_CAVE
-	jr nz,.noJohtoCarpetArrival
+	jr z,.armJohtoCarpetArrival
+    ; REF-374Q: native Mount Mortar uses the shared Dark Cave tileset,
+    ; not UNION_CAVE.  Rebuild the exact registered warp-standing bit on
+    ; entry for its DOWN carpets, just as Union Cave does. Never carry the
+    ; source map's standing flag across a warp or arm a Kanto alias.
+    cp JOHTO_DARK_CAVE
+    jr nz,.noJohtoCarpetArrival
+    ld a,[wCurMap]
+    cp JOHTO_RUNTIME_MAP_HANDLE
+    jr nz,.noJohtoCarpetArrival
+    ld a,[wCurRegion]
+    cp MAP_REGION_JOHTO
+    jr nz,.noJohtoCarpetArrival
+    ld a,[wCurLocalMapID]
+    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jr z,.armJohtoCarpetArrival
+    cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    jr z,.armJohtoCarpetArrival
+    cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    jr nz,.noJohtoCarpetArrival
 .armJohtoCarpetArrival
 	ld hl,wd736
 	res 2,[hl]
@@ -96,7 +115,7 @@ OverworldLoopLessDelay::
 	call JoypadOverworld ; get joypad state (which is possibly simulated)
 	; REF-368F: resume an already-armed ICE slide only at a step boundary.
 	; Do not bypass the existing land/sprite/warp collision pipeline.
-	callab JohtoIcePathInjectSlideInput368F
+	callab JohtoOverworldInjectSpecialMovement375B
 	callba SafariZoneCheck
 	ld a,[wSafariZoneGameOver]
 	and a
@@ -423,12 +442,12 @@ OverworldLoopLessDelay::
 	ld a,[wIsInBattle]
 	and a
 	jp nz,CheckWarpsNoCollision
-	predef ApplyOutOfBattlePoisonDamage ; also increment daycare mon exp
+	callab JohtoMortarWaterfallPoisonTick375B ; skips scripted waterfall climb ticks
 	ld a,[wOutOfBattleBlackout]
 	and a
 	jp nz,HandleBlackOut ; if all pokemon fainted
 .newBattle
-	call NewBattle
+	callab JohtoMortarWaterfallStepOrNewBattle375B
 	ld hl,wd736
 	res 2,[hl] ; standing on warp flag
 	jp nc,CheckWarpsNoCollision ; check for warps if there was no battle
@@ -1599,6 +1618,7 @@ CollisionCheckOnLand::
 	call CheckTilePassable
 	jr nc,.noCollision
 .collision
+	callab JohtoMortarWaterfallStop375B
 	; REF-368F: a forced ICE step hit a sprite, wall or other land obstacle.
 	; Clear heading so the next user input can choose a fresh direction.
 	xor a
@@ -2133,6 +2153,7 @@ CollisionCheckOnWater::
 	jr z,.stopSurfing ; stop surfing if the tile is passable
 	jr .loop
 .collision
+	callab JohtoMortarWaterfallStop375B
 	; Match land collision behavior: use the active SFX channel state
 	; instead of the legacy sound-ID byte, which can retrigger while held.
 	ld hl, Channel5 + Channel1Flags - Channel1

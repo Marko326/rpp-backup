@@ -103,10 +103,13 @@ ASSERT BANK(JohtoCianwoodRuntimeHeader) == BANK(JohtoCianwoodBlocks)
 ; Gold signs and smash rocks; other NPC/item/indoor content remains deferred.
 JohtoRoute40RuntimeObjects::
     db $35 ; Gold water border
-    db 0
-    db 1
+    db 0 ; Route40 has no warp object
+    db 1 ; existing Gold sign
     db 8, 16, 1
-    db 0
+    db 3 ; REF-374C: Gold Route40 breakable rocks, no new trainers/items
+    object SPRITE_SMASHABLE_ROCK, 12, 8, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $2
+    object SPRITE_SMASHABLE_ROCK, 11, 7, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $2
+    object SPRITE_SMASHABLE_ROCK, 13, 6, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $2
 
 JohtoRoute41RuntimeObjects::
     db $35 ; Gold water border
@@ -134,9 +137,16 @@ JohtoCianwoodRuntimeObjects::
 
 JohtoRoute40TextPointers:
     dw JohtoRoute40SignText
+    dw JohtoRoute40SmashRockText374C ; fallback text, common A-button handler owns lifecycle
 JohtoRoute40SignText:
     text "ROUTE 40"
     para "CIANWOOD CITY"
+    done
+    db "@"
+
+JohtoRoute40SmashRockText374C:
+    text "This rock looks"
+    line "breakable."
     done
     db "@"
 

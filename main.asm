@@ -3450,9 +3450,20 @@ INCLUDE "data/johto_ice_path_stage/ice_path_b3f_runtime_368b.asm"
 SECTION "Johto Ice Path B2F Blackthorn Walk Pilot 368C", ROMX
 INCLUDE "data/johto_ice_path_stage/ice_path_b2f_blackthorn_runtime_368c.asm"
 INCLUDE "engine/johto_ice_path_escape_368d.asm"
+INCLUDE "engine/johto_escape_374g.asm"
+
+; REF-374L: first playable Mount Mortar 1F Outside; no unfinished interiors.
+SECTION "Johto Mount Mortar Outside 374L", ROMX
+INCLUDE "data/johto_mount_mortar_stage/REF374L_1f_outside_runtime.asm"
 
 ; REF-368F live automatic ICE movement state machine.  Floating ROMX only;
 ; use the existing five Gold role readers and ordinary overworld collision.
+SECTION "Johto Mount Mortar Inside 374N", ROMX
+INCLUDE "data/johto_mount_mortar_stage/REF374N_1f_inside_runtime.asm"
+
+SECTION "Johto Mt Mortar Deep Floors 374O", ROMX
+INCLUDE "data/johto_mount_mortar_stage/REF374O_deep_floors_runtime.asm"
+
 SECTION "Johto Ice Path Auto Slide 368F", ROMX
 INCLUDE "engine/johto_ice_path_slide_368f.asm"
 

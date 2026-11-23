@@ -1,0 +1,56 @@
+{
+  "2F": {
+    "gold_name": "MountMortar2FInside",
+    "size_blocks": [
+      20,
+      18
+    ],
+    "size_roles": [
+      40,
+      36
+    ],
+    "blocks_sha256": "d5f2e51639721756a14204a79543ed2712e34abb4883935fb179c4fd294b2f27",
+    "roles_sha256": "9fd2fe2d686f47bd377cd2eb0bfbb1ba2e1097cc83274a37ac81270a52f94989",
+    "warps_original_gold_1_based": [
+      {
+        "x": 17,
+        "y": 33,
+        "target": "MOUNT_MORTAR_1F_OUTSIDE",
+        "target_ordinal": 4
+      },
+      {
+        "x": 3,
+        "y": 5,
+        "target": "MOUNT_MORTAR_1F_INSIDE",
+        "target_ordinal": 6
+      }
+    ]
+  },
+  "B1F": {
+    "gold_name": "MountMortarB1F",
+    "size_blocks": [
+      20,
+      18
+    ],
+    "size_roles": [
+      40,
+      36
+    ],
+    "blocks_sha256": "1cfdfba32a688267e447fd74df7019dd2fce01e1913eaad8f8dd3d854f089b50",
+    "roles_sha256": "33c1162ec1693f45e56afa6e3516225e33f088038f00637ca881ecb8f6ebc33d",
+    "warps_original_gold_1_based": [
+      {
+        "x": 3,
+        "y": 3,
+        "target": "MOUNT_MORTAR_1F_INSIDE",
+        "target_ordinal": 5
+      },
+      {
+        "x": 19,
+        "y": 29,
+        "target": "MOUNT_MORTAR_1F_OUTSIDE",
+        "target_ordinal": 7
+      }
+    ]
+  }
+}

@@ -35,11 +35,21 @@ HandleLedges:
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    jr z, .mortarInside374N
+    cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    jr z, .mortar2F374O
     cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID
     jr z, .violetDark
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
     ret nz
     ld hl, JohtoDarkCaveBlackthornGoldHops
+    jp .ruinsCoordinateHopLookup
+.mortar2F374O
+    ld hl, JohtoMtMortar2FGoldHops374O
+    jp .ruinsCoordinateHopLookup
+.mortarInside374N
+    ld hl, JohtoMtMortarInsideGoldHops374N
     jp .ruinsCoordinateHopLookup
 .violetDark
     ld hl, JohtoDarkCaveGoldHops
@@ -314,10 +324,19 @@ JohtoSouthHopLandingGuard::
     jp z, .unionCaveB1F
     cp JOHTO_BURNED_TOWER_B1F_LOCAL_ID
     jp z, .burnedTowerB1F
+    cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    jp z, .mortarInsideGuard374N
+    cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    jp z, .mortar2FGuard374O
     cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID
     jp z, .darkCave
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
     jp z, .darkCaveBlackthorn
+    ; REF-374J: 1F uses the same 2-cell Gold jump as Blackthorn B2F.
+    ; Its first move starts in HandleLedges; block a second scripted move
+    ; once the exact Gold landing cell is reached (before ICE sliding).
+    cp JOHTO_ICE_PATH_1F_LOCAL_ID
+    jp z, .icePath1F368D
     cp JOHTO_ICE_PATH_B2F_BLACKTHORN_SIDE_LOCAL_ID
     jp z, .icePathBlackthorn368C
     cp JOHTO_ILEX_FOREST_LOCAL_ID
@@ -335,6 +354,15 @@ JohtoSouthHopLandingGuard::
     jp .scan
 .darkCaveBlackthorn
     ld hl, JohtoDarkCaveBlackthornGoldHops
+    jp .scan
+.mortar2FGuard374O
+    ld hl, JohtoMtMortar2FGoldHops374O
+    jp .scan
+.mortarInsideGuard374N
+    ld hl, JohtoMtMortarInsideGoldHops374N
+    jp .scan
+.icePath1F368D
+    ld hl, JohtoIcePath1FGoldHops368D
     jp .scan
 .icePathBlackthorn368C
     ld hl, JohtoIcePathBlackthornGoldHops368C
@@ -937,3 +965,130 @@ LedgeHoppingShadowEnd:
 LedgeHoppingShadowOAM:
 	db $FF,$10,$FF,$20
 	db $FF,$40,$FF,$60
+
+; REF-374N: Gold Mt Mortar 1FInside exact directed HOP takeoff cells.
+JohtoMtMortarInsideGoldHops374N:
+    db 32, 8, PLAYER_DIR_RIGHT
+    db 32, 9, PLAYER_DIR_RIGHT
+    db 28, 10, PLAYER_DIR_DOWN
+    db 29, 10, PLAYER_DIR_DOWN
+    db 30, 10, PLAYER_DIR_DOWN
+    db 31, 10, PLAYER_DIR_DOWN
+    db 32, 10, PLAYER_DIR_DOWN
+    db 32, 10, PLAYER_DIR_RIGHT
+    db 32, 12, PLAYER_DIR_RIGHT
+    db 32, 13, PLAYER_DIR_RIGHT
+    db 30, 14, PLAYER_DIR_DOWN
+    db 31, 14, PLAYER_DIR_DOWN
+    db 32, 14, PLAYER_DIR_DOWN
+    db 32, 14, PLAYER_DIR_RIGHT
+    db 15, 16, PLAYER_DIR_LEFT
+    db 15, 17, PLAYER_DIR_LEFT
+    db 15, 18, PLAYER_DIR_LEFT
+    db 15, 19, PLAYER_DIR_LEFT
+    db 15, 20, PLAYER_DIR_DOWN
+    db 15, 20, PLAYER_DIR_LEFT
+    db 16, 20, PLAYER_DIR_DOWN
+    db 17, 20, PLAYER_DIR_DOWN
+    db 12, 22, PLAYER_DIR_DOWN
+    db 13, 22, PLAYER_DIR_DOWN
+    db 14, 22, PLAYER_DIR_DOWN
+    db 15, 22, PLAYER_DIR_DOWN
+    db 16, 22, PLAYER_DIR_DOWN
+    db 17, 22, PLAYER_DIR_DOWN
+    db 31, 22, PLAYER_DIR_DOWN
+    db 31, 22, PLAYER_DIR_LEFT
+    db 32, 22, PLAYER_DIR_DOWN
+    db 33, 22, PLAYER_DIR_DOWN
+    db 34, 22, PLAYER_DIR_DOWN
+    db 35, 22, PLAYER_DIR_DOWN
+    db 17, 30, PLAYER_DIR_DOWN
+    db 18, 30, PLAYER_DIR_DOWN
+    db 19, 30, PLAYER_DIR_DOWN
+    db 30, 30, PLAYER_DIR_DOWN
+    db 31, 30, PLAYER_DIR_DOWN
+    db 32, 30, PLAYER_DIR_DOWN
+    db 32, 30, PLAYER_DIR_RIGHT
+    db 23, 32, PLAYER_DIR_LEFT
+    db 23, 33, PLAYER_DIR_LEFT
+    db 23, 34, PLAYER_DIR_DOWN
+    db 23, 34, PLAYER_DIR_LEFT
+    db 24, 34, PLAYER_DIR_DOWN
+    db 25, 34, PLAYER_DIR_DOWN
+    db 26, 34, PLAYER_DIR_DOWN
+    db 27, 34, PLAYER_DIR_DOWN
+    db 28, 34, PLAYER_DIR_DOWN
+    db 29, 34, PLAYER_DIR_DOWN
+    db 34, 34, PLAYER_DIR_DOWN
+    db 35, 34, PLAYER_DIR_DOWN
+    db 36, 34, PLAYER_DIR_DOWN
+    db 37, 34, PLAYER_DIR_DOWN
+    db 24, 44, PLAYER_DIR_DOWN
+    db 25, 44, PLAYER_DIR_DOWN
+    db $ff
+
+; REF-374O: Gold Mount Mortar 2F directed ledges, two-step landing guard.
+JohtoMtMortar2FGoldHops374O:
+    db 10, 4, PLAYER_DIR_DOWN
+    db 11, 4, PLAYER_DIR_DOWN
+    db 18, 4, PLAYER_DIR_DOWN
+    db 19, 4, PLAYER_DIR_DOWN
+    db 24, 4, PLAYER_DIR_DOWN
+    db 25, 4, PLAYER_DIR_DOWN
+    db 2, 6, PLAYER_DIR_DOWN
+    db 3, 6, PLAYER_DIR_DOWN
+    db 4, 6, PLAYER_DIR_DOWN
+    db 5, 6, PLAYER_DIR_DOWN
+    db 6, 6, PLAYER_DIR_DOWN
+    db 7, 6, PLAYER_DIR_DOWN
+    db 8, 6, PLAYER_DIR_DOWN
+    db 9, 6, PLAYER_DIR_DOWN
+    db 10, 6, PLAYER_DIR_DOWN
+    db 11, 6, PLAYER_DIR_DOWN
+    db 18, 6, PLAYER_DIR_DOWN
+    db 19, 6, PLAYER_DIR_DOWN
+    db 30, 8, PLAYER_DIR_RIGHT
+    db 30, 9, PLAYER_DIR_RIGHT
+    db 6, 10, PLAYER_DIR_DOWN
+    db 7, 10, PLAYER_DIR_DOWN
+    db 8, 10, PLAYER_DIR_DOWN
+    db 9, 10, PLAYER_DIR_DOWN
+    db 16, 12, PLAYER_DIR_DOWN
+    db 17, 12, PLAYER_DIR_DOWN
+    db 18, 12, PLAYER_DIR_DOWN
+    db 19, 12, PLAYER_DIR_DOWN
+    db 10, 14, PLAYER_DIR_RIGHT
+    db 36, 14, PLAYER_DIR_DOWN
+    db 37, 14, PLAYER_DIR_DOWN
+    db 10, 15, PLAYER_DIR_RIGHT
+    db 14, 16, PLAYER_DIR_DOWN
+    db 15, 16, PLAYER_DIR_DOWN
+    db 24, 16, PLAYER_DIR_DOWN
+    db 25, 16, PLAYER_DIR_DOWN
+    db 26, 16, PLAYER_DIR_DOWN
+    db 27, 16, PLAYER_DIR_DOWN
+    db 28, 16, PLAYER_DIR_DOWN
+    db 28, 16, PLAYER_DIR_RIGHT
+    db 14, 20, PLAYER_DIR_DOWN
+    db 15, 20, PLAYER_DIR_DOWN
+    db 16, 20, PLAYER_DIR_DOWN
+    db 17, 20, PLAYER_DIR_DOWN
+    db 18, 20, PLAYER_DIR_DOWN
+    db 19, 20, PLAYER_DIR_DOWN
+    db 24, 20, PLAYER_DIR_DOWN
+    db 25, 20, PLAYER_DIR_DOWN
+    db 30, 20, PLAYER_DIR_DOWN
+    db 31, 20, PLAYER_DIR_DOWN
+    db 5, 22, PLAYER_DIR_LEFT
+    db 5, 23, PLAYER_DIR_LEFT
+    db 5, 24, PLAYER_DIR_DOWN
+    db 5, 24, PLAYER_DIR_LEFT
+    db 6, 24, PLAYER_DIR_DOWN
+    db 7, 24, PLAYER_DIR_DOWN
+    db 18, 24, PLAYER_DIR_DOWN
+    db 19, 24, PLAYER_DIR_DOWN
+    db 24, 24, PLAYER_DIR_DOWN
+    db 25, 24, PLAYER_DIR_DOWN
+    db 30, 24, PLAYER_DIR_DOWN
+    db 31, 24, PLAYER_DIR_DOWN
+    db $ff

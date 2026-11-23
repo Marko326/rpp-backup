@@ -1,0 +1,169 @@
+{
+  "phase": "REF-374K_INACTIVE_GOLD_RESOURCE_STAGE",
+  "active": false,
+  "game_version": "REF-374J@",
+  "tile_set_gold": "TILESET_DARK_CAVE",
+  "tile_set_rpp_candidate": "JOHTO_DARK_CAVE",
+  "map_ids": {
+    "91": {
+      "name": "MountMortar1FOutside",
+      "size_blocks": [
+        20,
+        18
+      ],
+      "size_collision_cells": [
+        40,
+        36
+      ],
+      "gold_map_sha256": "6720581db24c9d5886cd39dcd1cb1ee632a65551574bbc24e45a177616d435ef",
+      "gold_roles_sha256": "f0a285dce772ad5fe098325210768580a558648abc9f7151b05654558530ff80",
+      "collision_roles": {
+        "CAVE": 3,
+        "FLOOR": 419,
+        "LADDER": 3,
+        "UP_WALL": 67,
+        "WALL": 629,
+        "WARP_CARPET_DOWN": 3,
+        "WATER": 268,
+        "WATERFALL": 48
+      },
+      "warps_gold_1_based_targets": [
+        {
+          "x": 3,
+          "y": 33,
+          "destination": "ROUTE_42",
+          "destination_gold_warp": 3,
+          "source_gold_role": "WARP_CARPET_DOWN"
+        },
+        {
+          "x": 17,
+          "y": 33,
+          "destination": "ROUTE_42",
+          "destination_gold_warp": 4,
+          "source_gold_role": "WARP_CARPET_DOWN"
+        },
+        {
+          "x": 37,
+          "y": 33,
+          "destination": "ROUTE_42",
+          "destination_gold_warp": 5,
+          "source_gold_role": "WARP_CARPET_DOWN"
+        },
+        {
+          "x": 17,
+          "y": 5,
+          "destination": "MOUNT_MORTAR_2F_INSIDE",
+          "destination_gold_warp": 1,
+          "source_gold_role": "CAVE"
+        },
+        {
+          "x": 11,
+          "y": 21,
+          "destination": "MOUNT_MORTAR_1F_INSIDE",
+          "destination_gold_warp": 1,
+          "source_gold_role": "CAVE"
+        },
+        {
+          "x": 29,
+          "y": 21,
+          "destination": "MOUNT_MORTAR_1F_INSIDE",
+          "destination_gold_warp": 2,
+          "source_gold_role": "CAVE"
+        },
+        {
+          "x": 17,
+          "y": 29,
+          "destination": "MOUNT_MORTAR_B1F",
+          "destination_gold_warp": 2,
+          "source_gold_role": "LADDER"
+        },
+        {
+          "x": 7,
+          "y": 13,
+          "destination": "MOUNT_MORTAR_1F_INSIDE",
+          "destination_gold_warp": 3,
+          "source_gold_role": "LADDER"
+        },
+        {
+          "x": 33,
+          "y": 13,
+          "destination": "MOUNT_MORTAR_1F_INSIDE",
+          "destination_gold_warp": 4,
+          "source_gold_role": "LADDER"
+        }
+      ]
+    },
+    "92": {
+      "name": "MountMortar1FInside",
+      "size_blocks": [
+        20,
+        27
+      ],
+      "size_collision_cells": [
+        40,
+        54
+      ],
+      "gold_map_sha256": "e70e70da44f612a08ba198d9f2c966a8fd8628a23de3c4ad534a672597cfa1bd",
+      "gold_roles_sha256": "64c9fa823ead85a7ab14d130363c85e4ba78596c6ba014f2ff541c47e9efc284",
+      "collision_roles": {
+        "FLOOR": 1327,
+        "HOP_DOWN": 34,
+        "HOP_DOWN_LEFT": 4,
+        "HOP_DOWN_RIGHT": 3,
+        "HOP_LEFT": 6,
+        "HOP_RIGHT": 4,
+        "LADDER": 4,
+        "UP_WALL": 118,
+        "WALL": 658,
+        "WARP_CARPET_DOWN": 2
+      },
+      "warps_gold_1_based_targets": [
+        {
+          "x": 11,
+          "y": 47,
+          "destination": "MOUNT_MORTAR_1F_OUTSIDE",
+          "destination_gold_warp": 5,
+          "source_gold_role": "WARP_CARPET_DOWN"
+        },
+        {
+          "x": 29,
+          "y": 47,
+          "destination": "MOUNT_MORTAR_1F_OUTSIDE",
+          "destination_gold_warp": 6,
+          "source_gold_role": "WARP_CARPET_DOWN"
+        },
+        {
+          "x": 5,
+          "y": 39,
+          "destination": "MOUNT_MORTAR_1F_OUTSIDE",
+          "destination_gold_warp": 8,
+          "source_gold_role": "LADDER"
+        },
+        {
+          "x": 33,
+          "y": 41,
+          "destination": "MOUNT_MORTAR_1F_OUTSIDE",
+          "destination_gold_warp": 9,
+          "source_gold_role": "LADDER"
+        },
+        {
+          "x": 3,
+          "y": 19,
+          "destination": "MOUNT_MORTAR_B1F",
+          "destination_gold_warp": 1,
+          "source_gold_role": "LADDER"
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "destination": "MOUNT_MORTAR_2F_INSIDE",
+          "destination_gold_warp": 2,
+          "source_gold_role": "LADDER"
+        }
+      ]
+    }
+  },
+  "notes": "原版原样资源，尚未新增活动地图或启用42号道路洞口；禁止把资产预备误报成可玩地图。",
+  "shared_gold_metatiles_sha256": "170c22e8ce99451de10475d4bd284d3c0a01a8d53eb220baacefc013144e0e34",
+  "shared_rpp_blockset_sha256": "170c22e8ce99451de10475d4bd284d3c0a01a8d53eb220baacefc013144e0e34"
+}

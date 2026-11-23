@@ -981,8 +981,9 @@ wBagPocketActive::
 ; can safely act as the transient "categorized player Bag list is open" flag.
 	ds 1
 
-wWastedByteCD3A:: ; cd3a
+wWastedByteCD3A:: ; cd3a; mutually exclusive transient scratch aliases
 wPokedexViewForm::
+wWaterfallClimbing:: ; $A1 armed / $A2 stepping; never active while the Pokedex is open
 ; Pokédex Info-only view form. Outside the Pokédex this byte remains the existing
 ; overworld scratch byte; full-screen Pokédex use and overworld movement do not overlap.
 	ds 1

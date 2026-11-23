@@ -156,6 +156,17 @@ JohtoHeaderDescriptors::
     db BANK(JohtoIcePathB3FRuntimeHeader368B)
     dw JohtoIcePathB2FBlackthornRuntimeHeader368C
     db BANK(JohtoIcePathB2FBlackthornRuntimeHeader368C)
+    ; REF-374L: stable ID91, append-only slot70
+    dw JohtoMtMortarOutsideRuntimeHeader374L
+    db BANK(JohtoMtMortarOutsideRuntimeHeader374L)
+    ; REF-374N: Mount Mortar inner 1F, stable ID92 / append-only slot71
+    dw JohtoMtMortarInsideRuntimeHeader374N
+    db BANK(JohtoMtMortarInsideRuntimeHeader374N)
+    ; REF-374O: append Gold Mt Mortar 2F slot72, B1F slot73
+    dw JohtoMtMortar2FRuntimeHeader374O
+    db BANK(JohtoMtMortar2FRuntimeHeader374O)
+    dw JohtoMtMortarB1FRuntimeHeader374O
+    db BANK(JohtoMtMortarB1FRuntimeHeader374O)
 JohtoHeaderDescriptorsEnd::
 ASSERT JohtoHeaderDescriptorsEnd - JohtoHeaderDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_HEADER_DESCRIPTOR_BYTES
 ASSERT JOHTO_HEADER_DESCRIPTOR_BYTES == 3

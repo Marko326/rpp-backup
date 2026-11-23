@@ -40,10 +40,21 @@ IsBikeRidingAllowed::
 	ld a, [wCurLocalMapID]
 	; Gold Dark Cave is CAVE (bike-eligible), despite using the RPP
 	; INDOOR animation flag. Restrict this exception to the two active Dark Cave regions.
+    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jp z, .mountMortarBike374L
+    cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    jp z, .mountMortarInsideBike374N
+    cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    jp z, .mountMortarDeepBike374O
+    cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
+    jp z, .mountMortarDeepBike374O
 	cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID
 	jp z, .darkCaveBike
 	cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
 	jp z, .darkCaveBike
+	; REF-374D: Gold Burned Tower B1F is CAVE; 1F remains DUNGEON.
+	cp JOHTO_BURNED_TOWER_B1F_LOCAL_ID
+	jp z, .burnedTowerBike
 	cp JOHTO_ROUTE31_VIOLET_GATE_LOCAL_ID
 	jr z, .allowed
 	cp JOHTO_ROUTE_32_RUINS_OF_ALPH_GATE_LOCAL_ID
@@ -106,6 +117,33 @@ IsBikeRidingAllowed::
 	jr z, .allowed
 	callab JohtoDarkCaveBikeFloorAllowed349
 	ret
+.mountMortarBike374L
+    ld a, [wWalkBikeSurfState]
+    cp 1
+    jr z, .allowed
+    callab JohtoMtMortarOutsideBikeFloor374L
+    ret
+
+.mountMortarDeepBike374O
+    ld a, [wWalkBikeSurfState]
+    cp 1
+    jr z, .allowed
+    callab JohtoMtMortarDeepBikeFloor374O
+    ret
+.mountMortarInsideBike374N
+    ld a, [wWalkBikeSurfState]
+    cp 1
+    jr z, .allowed
+    callab JohtoMtMortarInsideBikeFloor374N
+    ret
+.burnedTowerBike
+	; Preserve an existing cave bike on map entry. A fresh mount must
+	; stand on a real Gold FLOOR, never a hop, wall, ladder or UP_WALL.
+	ld a, [wWalkBikeSurfState]
+	cp 1
+	jr z, .allowed
+	callab JohtoBurnedTowerB1FBikeFloorAllowed374D
+	ret
 .icePathBike
 	; Keep an already-mounted bike on cave entry; only new mounting checks FLOOR.
 	ld a, [wWalkBikeSurfState]
@@ -134,7 +172,7 @@ IsBikeRidingAllowed::
 .icePathB2FBlackthornBike
 	ld a, [wWalkBikeSurfState]
 	cp 1
-	jr z, .allowed
+	jp z, .allowed
 	callab JohtoIcePathB2FBlackthornBikeFloorAllowed368C
 	ret
 INCLUDE "data/bike_riding_tilesets.asm"

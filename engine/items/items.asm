@@ -916,7 +916,23 @@ ItemUseSurfboard:
 	ld a, [wCurMapTileset]
 	cp JOHTO_DARK_CAVE
 	jr nz, .legacyShore
+    ld a, [wCurLocalMapID]
+    cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    jr z, .cannotStopSurfing ; no surf/shore on Gold inner 1F
+    cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    jr z, .deepShore374O
+    cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
+    jr z, .deepShore374O
+    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jr nz, .darkCaveShore374L
+    callab JohtoMtMortarOutsideSurfDecision374L
+    jr .verifyDarkCaveShore374L
+.deepShore374O
+    callab JohtoMtMortarDeepSurfDecision374O
+    jr .verifyDarkCaveShore374L
+.darkCaveShore374L
 	callab JohtoDarkCaveSurfDecision
+.verifyDarkCaveShore374L
 	ld a, e
 	and a
 	jr z, .stopSurfing
@@ -1887,6 +1903,13 @@ CanUseEscapeRope::
 	ld a,[wCurMap]
 	cp a,AGATHAS_ROOM
 	jr z,.cannotUse
+    ; REF-374W: stable-ID source-anchored caves must be dispatched before
+    ; the shared JOHTO_DARK_CAVE tileset. Mortar uses that same tileset.
+    callab JohtoEscapeIsTarget374G
+    jr nc, .otherCave374W
+    callab JohtoEscapeAllowed374G
+    ret
+.otherCave374W
 	ld a,[wCurMapTileset]
     cp JOHTO_ICE_PATH
     jr nz, .notIcePathRope368D
@@ -1896,12 +1919,14 @@ CanUseEscapeRope::
     ret
 .notIcePathRope368D
     cp JOHTO_DARK_CAVE
-    jr nz, .oldRopeTilesets365
+    jr nz, .newEscape374G
     ; Cave-specific return, not the old last-heal-center route. This also
     ; rejects an old save with an uninitialized outdoor entry anchor.
     callab JohtoDarkCaveEscapeAllowed365
     ret
-.oldRopeTilesets365
+.newEscape374G
+    ; Ordinary Kanto tilesets retain the original rope eligibility list.
+    ld a, [wCurMapTileset]
 	ld b,a
 	ld hl,EscapeRopeTilesets
 .loop

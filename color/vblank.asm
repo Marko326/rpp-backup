@@ -352,6 +352,198 @@ ENDR
 	ret
 
 
+; REF-374M: Mt. Mortar outside is the only live Gold cave currently using
+; the same $14-water / $40-waterfall 8x8 glyphs. Kanto's older animation
+; targets $14 only and does not know the native Gold waterfall tile $40.
+; hTilesetType remains INDOOR: never globally turn Dark Cave or Burned Tower
+; back into CAVE, where tile $14 may hold rock/other static art.
+; Called inside the map-load-guarded VBlank in color bank $2c.
+JohtoMtMortarAnimateCaveWater374M:
+    ld a, [wCurMap]
+    cp JOHTO_RUNTIME_MAP_HANDLE
+    ret nz
+    ld a, [wCurRegion]
+    cp MAP_REGION_JOHTO
+    ret nz
+    ld a, [wCurLocalMapID]
+    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jr z, .mortarWater374O
+    cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    jr z, .mortarWater374O
+    cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
+    ret nz
+.mortarWater374O
+    ; Avoid changing background tiles while battle or menu owns VRAM.
+    ld a, [wIsInBattle]
+    and a
+    ret nz
+    ld a, [H_AUTOBGTRANSFERENABLED]
+    and a
+    ret nz ; menu/text transfer owns BG VRAM
+    ld a, [hTilesetType]
+    and a
+    ret nz ; do not affect independent animation mode
+
+    ; REF-375K: Gold schedules a tile transfer in VBlank; this port runs
+    ; after Red++'s extra BG, tile and OAM transfers. On an overloaded frame
+    ; it can be past VBlank already. VRAM reads in mode 3 return unusable
+    ; data, which 375J would then buffer and overwrite the $40 waterfall with.
+    ; Defer the *whole animation phase*, including the $14-water update,
+    ; until a genuine VBlank with enough scanlines left for either 16-byte
+    ; transfer. Do not allow bank-1 CGB attribute tiles to be read as gfx.
+    ld a, [rLY]
+    cp $90 ; first VBlank scanline (144)
+    ret c
+    cp $96 ; do not begin after scanline 149
+    ret nc
+    ld a, [rSTAT]
+    and %11
+    cp 1 ; LCD mode 1 = VBlank (VRAM safely readable and writable)
+    ret nz
+    ld a, [rVBK]
+    and 1
+    ret nz ; graphics use VRAM bank 0, not CGB attribute bank 1
+
+    push bc
+    push de
+    push hl
+    ; REF-375J: exact Gold 1.01 Dark Cave $40 tileframe positions:
+    ; read on phase 8, scroll 2bpp buffer on 10,12,14, write on 16.
+    ; Phase 18 is DoneTileAnimation: total 19 scheduled tileframes.
+    ; 375H wrote each new row directly to visible VRAM; 375I stopped the
+    ; waterfall entirely. Neither matches Gold's buffered animation.
+    ; Stay on the caller's WRAM bank for battle/map guards and $14 water.
+    ; Do not push/pop/ret while rSVBK=2: stack resides in banked WRAM1.
+    ld a, [rSVBK]
+    ld c, a
+    ld a, 2
+    ld [rSVBK], a
+    ld a, c
+    ld [W2_MortarWaterfallSavedSVBK], a
+
+    ld a, [W2_MortarWaterfallAnimPhase]
+    cp 19
+    jr c, .validPhase
+    xor a
+.validPhase
+    ld e, a
+    inc a
+    cp 19
+    jr c, .savePhase
+    xor a
+.savePhase
+    ld [W2_MortarWaterfallAnimPhase], a
+    ld a, e
+    cp 8
+    jr z, .tileRead
+    cp 10
+    jr z, .tileScroll
+    cp 12
+    jr z, .tileScroll
+    cp 14
+    jr z, .tileScroll
+    cp 16
+    jr z, .tileWrite
+    jp .tileFinished
+
+.tileRead
+    ld hl, vTileset + $40 * $10
+    ld de, W2_MortarWaterfallTileBuffer
+    ld b, $10
+    ld c, 0 ; XOR of Gold's unmodified $40 tile is $66 in any row phase
+.readTileBytes
+    ld a, [hli]
+    ld [de], a
+    xor c
+    ld c, a
+    inc de
+    dec b
+    jr nz, .readTileBytes
+    ld a, c
+    cp $66
+    jr z, .tileFinished
+    ; A bad (e.g. all-$ff mode-3) read must never be written back.
+    ; Retry the read slot on the next safe VBlank instead of advancing.
+    ld a, 8
+    ld [W2_MortarWaterfallAnimPhase], a
+    jr .tileFinished
+
+.tileScroll
+    ; Exactly Gold ScrollTileDown: rotate one 2bpp pixel row downward
+    ; inside the WRAM buffer, not the tile being scanned by the LCD.
+    ld hl, W2_MortarWaterfallTileBuffer + $e
+    ld d, [hl]
+    inc hl
+    ld e, [hl]
+    dec hl
+    ld b, 7
+.bufferRow
+    dec hl
+    ld a, [hld]
+    ld c, a
+    ld a, [hli]
+    inc hl
+    ld [hli], a
+    ld a, c
+    ld [hl], a
+    dec hl
+    dec hl
+    dec hl
+    dec b
+    jr nz, .bufferRow
+    ld [hl], d
+    inc hl
+    ld [hl], e
+    jr .tileFinished
+
+.tileWrite
+    ld hl, W2_MortarWaterfallTileBuffer
+    ld de, vTileset + $40 * $10
+    ld b, $10
+.writeTileBytes
+    ld a, [hli]
+    ld [de], a
+    inc de
+    dec b
+    jr nz, .writeTileBytes
+
+.tileFinished
+    ld a, [W2_MortarWaterfallSavedSVBK]
+    ld [rSVBK], a
+    ; Keep ordinary cave WATER $14's existing 16-frame left/right cycle.
+    ld a, [hMovingBGTilesCounter1]
+    inc a
+    and 31
+    ld [hMovingBGTilesCounter1], a
+    and 15
+    jr nz, .done
+    ld a, [wMovingBGTilesCounter2]
+    inc a
+    and 7
+    ld [wMovingBGTilesCounter2], a
+    and 4
+    ld hl, vTileset + $14 * $10
+    ld c, $10
+    jr nz, .waterLeft
+.waterRight
+    ld a, [hl]
+    rrca
+    ld [hli], a
+    dec c
+    jr nz, .waterRight
+    jr .done
+.waterLeft
+    ld a, [hl]
+    rlca
+    ld [hli], a
+    dec c
+    jr nz, .waterLeft
+.done
+    pop hl
+    pop de
+    pop bc
+    ret
+
 ; This is the last vblank-timing-sensitive thing that's called
 GbcVBlankHook:
 	; ANM-5.61.67: battle animations that need full-frame horizontal Window
@@ -368,7 +560,11 @@ GbcVBlankHook:
 	ldh a,[hMapLoadVRAMSafeFlag]
 	and a
 	jr nz,.skipMovingBgTiles350B
-	call UpdateMovingBgTiles ; Removed from caller to make space
+    call UpdateMovingBgTiles ; keep stock Kanto OUTDOOR/CAVE animation
+    ; REF-374M: this one Gold DARK_CAVE art has $14 water and $40 waterfall,
+    ; but hTilesetType stays INDOOR to protect unrelated Johto cave tilesets.
+    ; Run only while normal map VRAM updates are safe; don't alter collision.
+    call JohtoMtMortarAnimateCaveWater374M
 .skipMovingBgTiles350B
 
 	; Use the hblank interrupt to get a head-start with vblank stuff

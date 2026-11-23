@@ -1021,6 +1021,14 @@ JohtoPilotTownMapEntries::
     dw JohtoPilotIcePathName
     db 54, 138 ; slot69 Ice Path B2F Blackthorn Side
     dw JohtoPilotIcePathName
+    db 60,  92 ; slot70 Mount Mortar 1F Outside, Gold Mt.Mortar landmark
+    dw JohtoPilotMtMortarName
+    db 60,  92 ; slot71 Mount Mortar 1F Inside, Gold Mt.Mortar landmark
+    dw JohtoPilotMtMortarName
+    db 60,  92 ; slot72 Mount Mortar 2F, Gold Mt.Mortar landmark
+    dw JohtoPilotMtMortarName
+    db 60,  92 ; slot73 Mount Mortar B1F, Gold Mt.Mortar landmark
+    dw JohtoPilotMtMortarName
 JohtoPilotTownMapEntriesEnd::
 ASSERT JohtoPilotTownMapEntriesEnd - JohtoPilotTownMapEntries == NUM_JOHTO_ACTIVE_MAPS * 4
 
@@ -1050,6 +1058,10 @@ JohtoPilotTownMapBrowseIndexBySlot:
     db 38 ; slot67 Ice Path B2F Mahogany Side Gold landmark
     db 38 ; slot68 Ice Path B3F Gold landmark
     db 38 ; slot69 Ice Path B2F Blackthorn Side Gold landmark
+    db 33 ; slot70 Mount Mortar 1F Outside, Gold Mt.Mortar
+    db 33 ; slot71 Mount Mortar 1F Inside
+    db 33 ; slot72 Mount Mortar 2F
+    db 33 ; slot73 Mount Mortar B1F
 JohtoPilotTownMapBrowseIndexBySlotEnd:
 ASSERT JohtoPilotTownMapBrowseIndexBySlotEnd - JohtoPilotTownMapBrowseIndexBySlot == NUM_JOHTO_ACTIVE_MAPS
 
@@ -1084,6 +1096,16 @@ TryLoadSpecialFlyWarpData::
     ld a, [wd732]
     bit 3, a
     jr z, .ordinaryFly365
+    ; REF-374G: reject an invalid saved mouth here as well as at item/menu
+    ; eligibility: never fall back to the last healing center mid-transition.
+    callab JohtoEscapeIsTarget374G
+    jr nc, .otherSpecialRope374G
+    callab JohtoEscapeAllowed374G
+    jp nc, SoftReset
+    callab JohtoEscapeApply374G
+    scf
+    ret
+.otherSpecialRope374G
     ld a, [wCurMapTileset]
     cp JOHTO_ICE_PATH
     jr nz, .darkCaveEscape365
@@ -1205,6 +1227,7 @@ JohtoPilotRoute40Name:: db "Route 40@"
 JohtoPilotRoute41Name:: db "Route 41@"
 JohtoPilotCianwoodName:: db "Cianwood City@"
 JohtoPilotRoute42Name:: db "Route 42@"
+JohtoPilotMtMortarName:: db "Mt.Mortar@"
 JohtoPilotMahoganyName:: db "Mahogany Town@"
 JohtoPilotRoute43Name:: db "Route 43@"
 JohtoPilotLakeOfRageName:: db "Lake of Rage@"

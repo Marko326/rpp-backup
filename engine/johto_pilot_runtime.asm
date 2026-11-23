@@ -360,6 +360,33 @@ JohtoRegisteredWarpRoutes::
     db MAP_REGION_JOHTO, JOHTO_ICE_PATH_B2F_BLACKTHORN_SIDE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_ICE_PATH_B1F_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_ICE_PATH_B3F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ICE_PATH_B2F_BLACKTHORN_SIDE_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_ICE_PATH_B2F_BLACKTHORN_SIDE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ICE_PATH_B3F_LOCAL_ID
+    ; REF-374L: Gold Route42 #3/#4/#5 <-> Mount Mortar 1FOutside #1/#2/#3.
+    ; REF-374N: keep Gold ordinal holes for 2F and B1F, open only inner 1F pairs.
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_42_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_42_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_42_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_ROUTE_42_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ROUTE_42_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_ROUTE_42_LOCAL_ID
+    ; REF-374N: Mt Mortar Outside Gold #5/#6/#8/#9 -> Inside #1/#2/#3/#4.
+    db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID, 5, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID, 7, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID, 8, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    ; REF-374O Gold deep floors: outside #4 <-> 2F #1; inside #6 <-> 2F #2.
+    db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID, 5, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    ; Outside #7 <-> B1F #2; inside #5 <-> B1F #1.
+    db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID, 6, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
 JohtoRegisteredWarpRoutesEnd::
 DEF JOHTO_REGISTERED_WARP_COUNT EQU (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) / JOHTO_REGISTERED_WARP_RECORD_BYTES
 ASSERT (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) % JOHTO_REGISTERED_WARP_RECORD_BYTES == 0
@@ -416,6 +443,19 @@ JohtoPilotResolveRegisteredWarp::
     ld e, [hl]
     ret
 .toJohto
+    ; REF-374H: Bankswitch uses BC for its ROMX return trampoline, so C
+    ; cannot carry the source ID through callab. Pass source in D and target
+    ; in E (both survive Bankswitch); preserve the resolver's original DE.
+    ; Previous REF-374G silently dropped the entrance anchor, denying rope.
+    push hl
+    push bc
+    push de
+    ld d, c
+    ld e, [hl]
+    callab JohtoEscapeRememberOutdoorSource374G
+    pop de
+    pop bc
+    pop hl
     ; PAL241: registered gate entry knows the actual stable source in C.
     ; wWarpedFromWhichMap holds only $FC for *every* native Johto map.
     ; Never use wLastMap or an old physical mapconst to infer gate music.
@@ -487,19 +527,35 @@ JohtoPilotResolveRegisteredWarp::
     ld a, MAP_REGION_JOHTO
     ld [wCurRegion], a
     ; REF-349 video: keep a dedicated dark record with ordinary OBJ colors.
-    ; The destination may be a DARK cave (entry) or the outdoor landing from
-    ; an UNLIT cave (exit). Preserve offset 12 through the shared doorway fade.
-    ; The palette helper clears it only after the new map has been staged.
+    ; The destination may be a PALETTE_DARK cave (entry) or the outdoor landing
+    ; from an unlit cave (exit). Preserve offset 12 through the shared fade;
+    ; the pre-LCD palette helper clears it only after the new map is staged.
     ld a, [wCurLocalMapID]
     cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID
     jr z, .arriveDark365
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
     jr z, .arriveDark365
-    ; Leaving either cave region: preserve dark fade until safe LCD load.
+    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jr z, .arriveDark365
+    cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    jr z, .arriveDark365
+    cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    jr z, .arriveDark365
+    cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
+    jr z, .arriveDark365
+    ; Leaving either dark-cave family: preserve dark fade until safe LCD load.
     ld a, c
     cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID
     jr z, .carryDark365
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
+    jr z, .carryDark365
+    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jr z, .carryDark365
+    cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    jr z, .carryDark365
+    cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    jr z, .carryDark365
+    cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
     jr z, .carryDark365
     jr .normalPalette349
 .arriveDark365
@@ -509,7 +565,15 @@ JohtoPilotResolveRegisteredWarp::
     jr z, .copyDark365
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
     jr z, .copyDark365
-    ld a, 12 ; freshly entered from Route31/46/45: dark until Flash
+    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jr z, .copyDark365
+    cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    jr z, .copyDark365
+    cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    jr z, .copyDark365
+    cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
+    jr z, .copyDark365
+    ld a, 12 ; fresh entry into either PALETTE_DARK cave family starts unlit
     jr .storePalette349
 .carryDark365
     ld a, [wMapPalOffset]
@@ -613,6 +677,10 @@ JohtoPilotMapProfiles::
     johto_map_profile 0, 38, MUSIC_DUNGEON2, 0 ; slot67 Ice Path B2F Mahogany Side
     johto_map_profile 0, 38, MUSIC_DUNGEON2, 0 ; slot68 Ice Path B3F
     johto_map_profile 0, 38, MUSIC_DUNGEON2, 0 ; slot69 Ice Path B2F Blackthorn Side
+    johto_map_profile 0, 33, MUSIC_DUNGEON2, 0 ; slot70 Mount Mortar 1F Outside, CAVE, no Fly
+    johto_map_profile 0, 33, MUSIC_DUNGEON2, 0 ; slot71 Mt Mortar 1F inside, no Fly
+    johto_map_profile 0, 33, MUSIC_DUNGEON2, 0 ; slot72 Mt Mortar 2F, no Fly
+    johto_map_profile 0, 33, MUSIC_DUNGEON2, 0 ; slot73 Mt Mortar B1F, no Fly
 JohtoPilotMapProfilesEnd::
 ASSERT JohtoPilotMapProfilesEnd - JohtoPilotMapProfiles == NUM_JOHTO_ACTIVE_MAPS * JOHTO_MAP_PROFILE_BYTES
 
@@ -926,6 +994,14 @@ JohtoPilotIsClosedOutdoorEdge::
     jp z, .darkCaveClosedEdge
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
     jp z, .darkCaveClosedEdge
+    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jp z, .darkCaveClosedEdge ; finite 40x36 Gold grid
+    cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    jp z, .darkCaveClosedEdge ; finite 40x54 Gold grid
+    cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    jp z, .darkCaveClosedEdge ; finite 40x36
+    cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
+    jp z, .darkCaveClosedEdge ; finite 40x36
     cp JOHTO_ICE_PATH_1F_LOCAL_ID
     jp z, .darkCaveClosedEdge
     cp JOHTO_ICE_PATH_B1F_LOCAL_ID
@@ -1076,7 +1152,8 @@ JohtoPilotIsClosedOutdoorEdge::
     ; REF-349 LEDGE FIX: this early gateway runs BEFORE HandleLedges.
     ; Do not test the Gold role in front here: a valid HOP takeoff faces
     ; a WALL, and rejecting that WALL prevents the jump handler from firing.
-    ; This gateway protects ONLY the finite 40x36 map bounds; the later
+    ; This gateway protects finite map bounds (40x54 for Mt Mortar inside,
+    ; 40x36 for these other caves); the later
     ; JohtoOverworldSouthLandDecision owns interior walls and Gold HOPs.
     ld a, [wPlayerDirection]
     cp PLAYER_DIR_UP
@@ -1087,13 +1164,30 @@ JohtoPilotIsClosedOutdoorEdge::
     jr z, .darkCaveWestEdge
     cp PLAYER_DIR_RIGHT
     ret nz
-    ld a, [wXCoord]
+    ; REF-374T: small Ice Path floors must use their own rightmost
+    ; character cell, not the full-size Dark Cave X=39 perimeter.
+    ; All four Mt Mortar floors (including 1FInside) stay 40 cells wide.
     ld b, JOHTO_DARK_CAVE_WIDTH * 2 - 1
     ld a, [wCurLocalMapID]
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
-    jr nz, .violetRightEdge365
+    jr nz, .iceWidth374T
     ld b, JOHTO_DARK_CAVE_BLACKTHORN_WIDTH * 2 - 1
-.violetRightEdge365
+    jr .checkRightEdge374T
+.iceWidth374T
+    cp JOHTO_ICE_PATH_B2F_BLACKTHORN_SIDE_LOCAL_ID
+    jr nz, .otherIceWidth374T
+    ld b, 5 * 2 - 1 ; Gold Blackthorn-side B2F is 10 cells wide
+    jr .checkRightEdge374T
+.otherIceWidth374T
+    cp JOHTO_ICE_PATH_B1F_LOCAL_ID
+    jr z, .twentyCellIce374T
+    cp JOHTO_ICE_PATH_B2F_MAHOGANY_SIDE_LOCAL_ID
+    jr z, .twentyCellIce374T
+    cp JOHTO_ICE_PATH_B3F_LOCAL_ID
+    jr nz, .checkRightEdge374T
+.twentyCellIce374T
+    ld b, 10 * 2 - 1 ; Gold B1F, B2F Mahogany and B3F are 20 wide
+.checkRightEdge374T
     ld a, [wXCoord]
     cp b
     jp nc, .closed
@@ -1104,8 +1198,35 @@ JohtoPilotIsClosedOutdoorEdge::
     jp z, .closed
     ret
 .darkCaveSouthEdge
+    ; REF-374S: Mt Mortar 1FInside is 20x27 Gold blocks (40x54
+    ; collision cells), unlike the 20x18 Dark Cave/outside/deep maps.
+    ; The old shared Y>=35 guard trapped the player on valid FLOOR
+    ; cells in the lower 18 rows, before Gold role collision ran.
+    ld a, [wCurLocalMapID]
+    cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    jr nz, .darkCaveNormalSouthEdge374S
+    ld a, [wYCoord]
+    cp 27 * 2 - 1 ; Gold MountMortar1FInside (Y=0..53)
+    jp nc, .closed
+    ret
+.darkCaveNormalSouthEdge374S
+    ; REF-374T: three small Ice Path floors are only 9 blocks / 18
+    ; character cells tall.  Reject moving south from Y=17 here, before
+    ; the later Gold role adapter, and retain the Y=35 limit elsewhere.
+    ld a, [wCurLocalMapID]
+    cp JOHTO_ICE_PATH_B2F_MAHOGANY_SIDE_LOCAL_ID
+    jr z, .shortIceSouth374T
+    cp JOHTO_ICE_PATH_B2F_BLACKTHORN_SIDE_LOCAL_ID
+    jr z, .shortIceSouth374T
+    cp JOHTO_ICE_PATH_B3F_LOCAL_ID
+    jr z, .shortIceSouth374T
     ld a, [wYCoord]
     cp JOHTO_DARK_CAVE_HEIGHT * 2 - 1
+    jp nc, .closed
+    ret
+.shortIceSouth374T
+    ld a, [wYCoord]
+    cp 9 * 2 - 1 ; 18-cell high Gold floors, source Y=17 stays closed
     jp nc, .closed
     ret
 .darkCaveWestEdge
@@ -1562,6 +1683,38 @@ JohtoPilotGateArrivalStep::
     ; Gold UnionCave1F (17,3) is WARP_CARPET_DOWN, not a DOOR.
     ; Arrive stationary facing the original UP approach; do not force a
     ; direction or simulate a step. DOWN is only the voluntary exit input.
+    ; REF-374Q: follow the proven Dark Cave return rule (REF-365C).
+    ; Three Gold CAVE destination cells are set INTO an upper wall.  After
+    ; arriving from inside/2F, walk one cell DOWN onto verified Gold FLOOR.
+    ; Do not apply this to the Route42 DOWN carpets or to any LADDER.
+    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jr nz, .notMortarOutsideArrival374Q
+    ld a, [wXCoord]
+    cp 17
+    jr z, .mortarWestCaveArrival374Q
+    cp 11
+    jr z, .mortarSouthCaveArrival374Q
+    cp 29
+    ret nz
+.mortarSouthCaveArrival374Q
+    ld a, [wYCoord]
+    cp 21
+    ret nz
+    ld e, D_DOWN
+    ret
+.mortarWestCaveArrival374Q
+    ld a, [wYCoord]
+    cp 5
+    ret nz
+    ld e, D_DOWN
+    ret
+.notMortarOutsideArrival374Q
+    cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID ; stand on carpet / ladder after transfer
+    ret z
+    cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID ; Gold ladder/carpet arrival stands
+    ret z
+    cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID ; Gold ladder arrival stands
+    ret z
     cp JOHTO_UNION_CAVE_1F_LOCAL_ID
     ret z
     cp JOHTO_ICE_PATH_1F_LOCAL_ID ; Gold indoor DOWN carpet / LADDER arrival stands
@@ -1601,6 +1754,8 @@ JohtoPilotGateArrivalStep::
     ret z
     cp JOHTO_SLOWPOKE_WELL_B2F_LOCAL_ID
     ret z
+    cp JOHTO_ROUTE_42_LOCAL_ID
+    jr z, .route42MortarLanding374L
     cp JOHTO_ROUTE_32_LOCAL_ID
     jr z, .route32CaveLanding
     cp JOHTO_ROUTE_33_LOCAL_ID
@@ -1626,6 +1781,32 @@ JohtoPilotGateArrivalStep::
     cp 5
     ret nz
     jp .down
+.route42MortarLanding374L
+    ld a, [wXCoord]
+    cp 10
+    jr z, .mortarWest374L
+    cp 28
+    jr z, .mortarMid374L
+    cp 46
+    ret nz
+    ld a, [wYCoord]
+    cp 7
+    ret nz
+    ld e, D_DOWN
+    ret
+.mortarWest374L
+    ld a, [wYCoord]
+    cp 5
+    ret nz
+    ld e, D_DOWN
+    ret
+.mortarMid374L
+    ld a, [wYCoord]
+    cp 9
+    ret nz
+    ld e, D_DOWN
+    ret
+
 .route33CaveLanding
     ld a, [wXCoord]
     cp 11
@@ -1664,6 +1845,16 @@ JohtoPilotGateDoorApproachAllowed::
     ld a, [wCurRegion]
     cp MAP_REGION_JOHTO
     ret nz
+    ; REF-374L: the three Gold Route42 CAVE mouths are solid tiles in
+    ; the normal land mask. Permit only their exact upward approach.
+    ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_42_LOCAL_ID
+    jr nz, .notMortarBefore374L
+    callab JohtoMtMortarRoute42DoorBeforeStep374L
+    ld a, e
+    and a
+    ret nz
+.notMortarBefore374L
     ; No indoor center carpet may be treated as an outdoor STEP_ON door.
     ld a, [wCurLocalMapID]
     cp JOHTO_CHERRYGROVE_POKECENTER_1F_LOCAL_ID
@@ -1944,6 +2135,68 @@ JohtoPilotGateDoorApproachAllowed::
     ret
 
 JohtoPilotGateDoorWarpMatched::
+    ld e, 0
+    ld a, [wCurMap]
+    cp JOHTO_RUNTIME_MAP_HANDLE
+    jr nz, .notRoute42Mortar374L
+    ld a, [wCurRegion]
+    cp MAP_REGION_JOHTO
+    jr nz, .notRoute42Mortar374L
+    ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_42_LOCAL_ID
+    jr nz, .notRoute42Mortar374L
+    callab JohtoMtMortarRoute42DoorAfterStep374L
+    ld a, e
+    and a
+    ret nz
+.notRoute42Mortar374L
+    ; REF-374Q: stable local IDs overlap legacy Kanto map numbers. Only
+    ; dispatch native Mortar warp modes after BOTH map/region checks.
+    ld a, [wCurMap]
+    cp JOHTO_RUNTIME_MAP_HANDLE
+    jp nz, .notMortarB1F374O
+    ld a, [wCurRegion]
+    cp MAP_REGION_JOHTO
+    jp nz, .notMortarB1F374O
+    ld a, [wCurLocalMapID]
+    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jr nz, .notMortar374L
+    ; REF-374N: outside CAVE/LADDER must activate on STEP_IN; only exit
+    ; carpets stand until the player's deliberate DOWN collision.
+    ; REF-374P: CheckWarpsNoCollision has already matched an EXACT
+    ; registered Warp coordinate. The shared JOHTO_DARK_CAVE tileset has
+    ; no generic STEP_ON entries, so E=0 silently disables every internal
+    ; cave/ladder transfer. Gold down carpets remain standing/collision-only.
+    callab JohtoMtMortarOutsideCarpetStand374N
+    ld a, e
+    and a
+    ret nz ; E=1: Route42 DOWN carpet; never auto-warp on arrival
+    ld e, 2 ; E=2: immediate STEP_ON for all six Gold inner cave/ladders
+    ret
+.notMortar374L
+    cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    jr nz, .notMortarInside374N
+    callab JohtoMtMortarInsideCarpetStand374N
+    ld a, e
+    and a
+    ret nz ; E=1: two Gold DOWN carpets
+    ld e, 2 ; E=2: four return/deep ladders
+    ret
+.notMortarInside374N
+    cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    jr nz, .notMortar2F374O
+    callab JohtoMtMortarDeepCarpetStand374O
+    ld a, e
+    and a
+    ret nz ; E=1: 2F DOWN carpet to 1FOutside
+    ld e, 2 ; E=2: 2F ladder to 1FInside
+    ret
+.notMortar2F374O
+    cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
+    jr nz, .notMortarB1F374O
+    ld e, 2 ; E=2: both B1F Gold ladders STEP_ON
+    ret
+.notMortarB1F374O
     ld e, 0
     ld a, [wCurRegion]
     cp MAP_REGION_JOHTO
@@ -2339,9 +2592,36 @@ JohtoPilotGateDoorWarpMatched::
 ; Route31 (Y6/7,X4) faces LEFT and is not the physical map edge;
 ; Violet City (Y24/25,X39) faces RIGHT and is the map edge.
 ; E=1 only for the exact open pair and correct outward direction.
+JohtoMtMortarDeepDownCarpetGateway374O::
+    callab JohtoMtMortarDeepDownCarpet374O
+    ret
+
+JohtoMtMortarInsideDownCarpetGateway374N::
+    callab JohtoMtMortarInsideDownCarpet374N
+    ret
+
+JohtoMtMortarOutsideDownCarpetGateway374L::
+    callab JohtoMtMortarOutsideDownCarpet374L
+    ret
+
 JohtoPilotGateExteriorCollisionAllowed::
     ld e, 0
+    ; REF-374Q: Kanto local IDs must never trigger a native cave exit.
+    ld a, [wCurMap]
+    cp JOHTO_RUNTIME_MAP_HANDLE
+    ret nz
+    ld a, [wCurRegion]
+    cp MAP_REGION_JOHTO
+    ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jp z, JohtoMtMortarOutsideDownCarpetGateway374L
+    cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    jp z, JohtoMtMortarInsideDownCarpetGateway374N
+    cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    jp z, JohtoMtMortarDeepDownCarpetGateway374O
+    cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
+    jp z, JohtoMtMortarDeepDownCarpetGateway374O
     cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID
     jp z, JohtoDarkCaveDownCarpet349
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
@@ -2536,7 +2816,23 @@ JohtoPilotGateExteriorCollisionAllowed::
 ; Result E=1 permits the matched collision warp, E=0 denies it.
 JohtoPilotGateCollisionExitAllowed::
     ld e, 1
+    ; REF-374Q: preserve stock Kanto collision-warp permission. Johto
+    ; exact DOWN-carpet checks must not run on Kanto ID 91-94 aliases.
+    ld a, [wCurMap]
+    cp JOHTO_RUNTIME_MAP_HANDLE
+    ret nz
+    ld a, [wCurRegion]
+    cp MAP_REGION_JOHTO
+    ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jp z, JohtoMtMortarOutsideDownCarpetGateway374L
+    cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    jp z, JohtoMtMortarInsideDownCarpetGateway374N
+    cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    jp z, JohtoMtMortarDeepDownCarpetGateway374O
+    cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
+    jp z, JohtoMtMortarDeepDownCarpetGateway374O
     cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID
     jp z, JohtoDarkCaveDownCarpet349
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID

@@ -1,0 +1,441 @@
+; REF-374G ESCAPE-01: Dig/Escape Rope for the eight active Johto maps.
+; Store the true outside source in SAVE-BACKED event bits, never infer it
+; from last-heal or last-map ($FC is shared by all Johto maps).
+; Two unused marker bits guard old saves; no new save/WRAM allocations.
+; EVENT_916 = D84F bit6, EVENT_9B0 = D850 bit0, EVENT_9B9..9BF
+; = D851 bits1..7. All were unreferenced placeholders before REF-374G.
+;
+; REF-374W Mount Mortar saved source: Route42 Gold warp #3/#4/#5.
+; D84F bits 0 and 5 are independent validity marks; bits 3-4 carry a
+; two-bit code (01 west, 10 center, 11 east). Four unused 374V event slots
+; are reserved in place without growing event/SRAM/WRAM structures.
+DEF JOHTO_MORTAR_ESCAPE_BYTE EQU EVENT_JOHTO_MORTAR_ESCAPE_MAGIC_A / 8
+ASSERT (EVENT_JOHTO_MORTAR_ESCAPE_MAGIC_A % 8) == 0
+ASSERT (EVENT_JOHTO_MORTAR_ESCAPE_WEST % 8) == 3
+ASSERT (EVENT_JOHTO_MORTAR_ESCAPE_CENTER % 8) == 4
+ASSERT (EVENT_JOHTO_MORTAR_ESCAPE_MAGIC_B % 8) == 5
+
+; Union 3-bit values: 1=Route32, 2=Route33, 3=Ruins north, 4=Ruins south.
+; Ilex 2-bit values: 1=Azalea-side gate, 2=Route34-side gate.
+; Well/Tower have a single outdoor entrance each.
+SECTION "REF374G Johto Eight-Map Escape", ROMX
+DEF JOHTO_ESCAPE_MAGIC_A_BYTE EQU EVENT_JOHTO_ESCAPE_MAGIC_A / 8
+DEF JOHTO_ESCAPE_MAGIC_B_BYTE EQU EVENT_JOHTO_ESCAPE_MAGIC_B / 8
+DEF JOHTO_ESCAPE_ORIGINS_BYTE EQU EVENT_JOHTO_ESCAPE_UNION_A / 8
+ASSERT (EVENT_JOHTO_ESCAPE_MAGIC_A % 8) == 6
+ASSERT (EVENT_JOHTO_ESCAPE_MAGIC_B % 8) == 0
+ASSERT (EVENT_JOHTO_ESCAPE_UNION_A % 8) == 1
+ASSERT (EVENT_JOHTO_ESCAPE_UNION_B % 8) == 2
+ASSERT (EVENT_JOHTO_ESCAPE_UNION_C % 8) == 3
+ASSERT (EVENT_JOHTO_ESCAPE_ILEX_A % 8) == 4
+ASSERT (EVENT_JOHTO_ESCAPE_ILEX_B % 8) == 5
+ASSERT (EVENT_JOHTO_ESCAPE_WELL % 8) == 6
+ASSERT (EVENT_JOHTO_ESCAPE_TOWER % 8) == 7
+
+; In: D=stable source ID, E=stable destination ID (Bankswitch destroys BC). Only real registered
+; outdoor entries may update the appropriate group. Internal stairs preserve
+; the exact entrance, including either of the two Ruins B1F side passages.
+JohtoEscapeRememberOutdoorSource374G::
+    ld a, e
+    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jp z, .mortar
+    cp JOHTO_ILEX_FOREST_LOCAL_ID
+    jp z, .ilex
+    cp JOHTO_UNION_CAVE_1F_LOCAL_ID
+    jp z, .union1
+    cp JOHTO_UNION_CAVE_B1F_LOCAL_ID
+    jp z, .unionB1
+    cp JOHTO_SLOWPOKE_WELL_B1F_LOCAL_ID
+    jp z, .well
+    cp JOHTO_BURNED_TOWER_1F_LOCAL_ID
+    jp z, .tower
+    ret
+; Only the three real Route42 outdoor warps can set this saved origin.
+; Ignore transfers between the four Mortar maps and do not overwrite the
+; previous outdoor anchor on any internal CAVE/LADDER.
+.mortar
+    ld a, d
+    cp JOHTO_ROUTE_42_LOCAL_ID
+    ret nz
+    ld a, [wWarpedFromWhichWarp]
+    cp 2 ; Gold Route42 #3, west mouth
+    jr z, .mortarWest
+    cp 3 ; Gold Route42 #4, central mouth
+    jr z, .mortarCenter
+    cp 4 ; Gold Route42 #5, east mouth
+    ret nz
+    ld b, $18
+    jr .mortarSave
+.mortarWest
+    ld b, $08
+    jr .mortarSave
+.mortarCenter
+    ld b, $10
+.mortarSave
+    ld hl, wEventFlags + JOHTO_MORTAR_ESCAPE_BYTE
+    ld a, [hl]
+    and $c6 ; preserve only unrelated bits (1,2,6,7)
+    or b
+    or $21 ; both source-validity markers
+    ld [hl], a
+    ret
+.ilex
+    ld a, d
+    cp JOHTO_ILEX_AZALEA_GATE_LOCAL_ID
+    jr z, .ilexAzalea
+    cp JOHTO_ROUTE34_ILEX_GATE_LOCAL_ID
+    jr z, .ilexRoute34
+    xor a
+    jr .storeIlex
+.ilexAzalea
+    ld b, $10
+    jr .storeIlexB
+.ilexRoute34
+    ld b, $20
+.storeIlexB
+    ld a, b
+.storeIlex
+    ld b, a
+    ld hl, wEventFlags + JOHTO_ESCAPE_ORIGINS_BYTE
+    ld a, [hl]
+    and $cf
+    or b
+    ld [hl], a
+    ld a, b
+    jp .markIfValid
+.union1
+    ld a, d
+    cp JOHTO_UNION_CAVE_B1F_LOCAL_ID
+    ret z ; the old exterior is authoritative on return stairs
+    cp JOHTO_ROUTE_32_LOCAL_ID
+    jr z, .unionRoute32
+    cp JOHTO_ROUTE_33_LOCAL_ID
+    jr z, .unionRoute33
+    xor a
+    jr .storeUnion
+.unionRoute32
+    ld a, $02
+    jr .storeUnion
+.unionRoute33
+    ld a, $04
+    jr .storeUnion
+.unionB1
+    ld a, d
+    cp JOHTO_UNION_CAVE_1F_LOCAL_ID
+    ret z
+    cp JOHTO_UNION_CAVE_B2F_LOCAL_ID
+    ret z
+    cp JOHTO_RUINS_OF_ALPH_LOCAL_ID
+    jr nz, .clearUnion
+    ld a, [wWarpedFromWhichWarp]
+    cp 3 ; Ruins outside north cave (6,19)
+    jr z, .unionRuinsNorth
+    cp 4 ; Ruins outside south cave (6,27)
+    jr nz, .clearUnion
+    ld a, $08
+    jr .storeUnion
+.unionRuinsNorth
+    ld a, $06
+    jr .storeUnion
+.clearUnion
+    xor a
+.storeUnion
+    ld b, a
+    ld hl, wEventFlags + JOHTO_ESCAPE_ORIGINS_BYTE
+    ld a, [hl]
+    and $f1
+    or b
+    ld [hl], a
+    ld a, b
+    jp .markIfValid
+.well
+    ld a, d
+    cp JOHTO_SLOWPOKE_WELL_B2F_LOCAL_ID
+    ret z
+    cp JOHTO_AZALEA_TOWN_LOCAL_ID
+    jr z, .wellAzalea
+    xor a
+    jr .storeWell
+.wellAzalea
+    ld a, $40
+.storeWell
+    ld b, a
+    ld hl, wEventFlags + JOHTO_ESCAPE_ORIGINS_BYTE
+    ld a, [hl]
+    and $bf
+    or b
+    ld [hl], a
+    ld a, b
+    jr .markIfValid
+.tower
+    ld a, d
+    cp JOHTO_BURNED_TOWER_B1F_LOCAL_ID
+    ret z
+    cp JOHTO_ECRUTEAK_CITY_LOCAL_ID
+    jr z, .towerEcruteak
+    xor a
+    jr .storeTower
+.towerEcruteak
+    ld a, $80
+.storeTower
+    ld b, a
+    ld hl, wEventFlags + JOHTO_ESCAPE_ORIGINS_BYTE
+    ld a, [hl]
+    and $7f
+    or b
+    ld [hl], a
+    ld a, b
+.markIfValid
+    and a
+    ret z
+    ld hl, wEventFlags + JOHTO_ESCAPE_MAGIC_A_BYTE
+    set 6, [hl]
+    ld hl, wEventFlags + JOHTO_ESCAPE_MAGIC_B_BYTE
+    set 0, [hl]
+    ret
+
+; Carry set iff this is one of the eight supported active Johto maps.
+JohtoEscapeIsTarget374G::
+    ld a, [wCurMap]
+    cp JOHTO_RUNTIME_MAP_HANDLE
+    jr nz, .deny
+    ld a, [wCurRegion]
+    cp MAP_REGION_JOHTO
+    jr nz, .deny
+    ld a, [wCurLocalMapID]
+    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jr z, .allow
+    cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    jr z, .allow
+    cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
+    jr z, .allow
+    cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    jr z, .allow
+    cp JOHTO_ILEX_FOREST_LOCAL_ID
+    jr z, .allow
+    cp JOHTO_UNION_CAVE_1F_LOCAL_ID
+    jr z, .allow
+    cp JOHTO_UNION_CAVE_B1F_LOCAL_ID
+    jr z, .allow
+    cp JOHTO_UNION_CAVE_B2F_LOCAL_ID
+    jr z, .allow
+    cp JOHTO_SLOWPOKE_WELL_B1F_LOCAL_ID
+    jr z, .allow
+    cp JOHTO_SLOWPOKE_WELL_B2F_LOCAL_ID
+    jr z, .allow
+    cp JOHTO_BURNED_TOWER_1F_LOCAL_ID
+    jr z, .allow
+    cp JOHTO_BURNED_TOWER_B1F_LOCAL_ID
+    jr nz, .deny
+.allow
+    scf
+    ret
+.deny
+    and a
+    ret
+
+; Both independent magic bits and a valid origin from the matching group
+; are required. Zero/invalid old-save bits fail closed and do not use items.
+JohtoEscapeAllowed374G::
+    call JohtoEscapeIsTarget374G
+    jp nc, .deny
+    ; Mortar has independent markers and a 2-bit Route42 origin.
+    ld a, [wCurLocalMapID]
+    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jp z, .mortar
+    cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    jp z, .mortar
+    cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
+    jp z, .mortar
+    cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    jp z, .mortar
+    ld a, [wEventFlags + JOHTO_ESCAPE_MAGIC_A_BYTE]
+    bit 6, a
+    jp z, .deny
+    ld a, [wEventFlags + JOHTO_ESCAPE_MAGIC_B_BYTE]
+    bit 0, a
+    jp z, .deny
+    ld a, [wCurLocalMapID]
+    cp JOHTO_ILEX_FOREST_LOCAL_ID
+    jr z, .ilex
+    cp JOHTO_UNION_CAVE_1F_LOCAL_ID
+    jr z, .union
+    cp JOHTO_UNION_CAVE_B1F_LOCAL_ID
+    jr z, .union
+    cp JOHTO_UNION_CAVE_B2F_LOCAL_ID
+    jr z, .union
+    cp JOHTO_SLOWPOKE_WELL_B1F_LOCAL_ID
+    jr z, .well
+    cp JOHTO_SLOWPOKE_WELL_B2F_LOCAL_ID
+    jr z, .well
+    ld a, [wEventFlags + JOHTO_ESCAPE_ORIGINS_BYTE]
+    and $80
+    jp z, .deny
+    jr .allow
+; Mortar uses a distinct pair of guard bits and one of three Route42 codes.
+.mortar
+    ld a, [wEventFlags + JOHTO_MORTAR_ESCAPE_BYTE]
+    and $39
+    cp $29
+    jr z, .allow
+    cp $31
+    jr z, .allow
+    cp $39
+    jp nz, .deny
+    jr .allow
+.well
+    ld a, [wEventFlags + JOHTO_ESCAPE_ORIGINS_BYTE]
+    and $40
+    jp z, .deny
+    jr .allow
+.union
+    ld a, [wEventFlags + JOHTO_ESCAPE_ORIGINS_BYTE]
+    and $0e
+    jp z, .deny
+    cp $0a ; any code outside 1..4 is invalid
+    jp nc, .deny
+    jr .allow
+.ilex
+    ld a, [wEventFlags + JOHTO_ESCAPE_ORIGINS_BYTE]
+    and $30
+    cp $10
+    jr z, .allow
+    cp $20
+    jp nz, .deny
+.allow
+    scf
+    ret
+.deny
+    and a
+    ret
+
+; Entered from the current active map via Dig/Escape Rope. Must be called
+; only on special-warp path after eligibility; also independently checks it.
+; All destinations are ordinary FLOOR just off the original outdoor mouths.
+JohtoEscapeApply374G::
+    call JohtoEscapeAllowed374G
+    jp nc, SoftReset
+    ld a, [wCurLocalMapID]
+    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jp z, .mortar
+    cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    jp z, .mortar
+    cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
+    jp z, .mortar
+    cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    jp z, .mortar
+    cp JOHTO_ILEX_FOREST_LOCAL_ID
+    jp z, .ilex
+    cp JOHTO_UNION_CAVE_1F_LOCAL_ID
+    jr z, .union
+    cp JOHTO_UNION_CAVE_B1F_LOCAL_ID
+    jr z, .union
+    cp JOHTO_UNION_CAVE_B2F_LOCAL_ID
+    jr z, .union
+    cp JOHTO_SLOWPOKE_WELL_B1F_LOCAL_ID
+    jr z, .well
+    cp JOHTO_SLOWPOKE_WELL_B2F_LOCAL_ID
+    jr z, .well
+    ld a, JOHTO_ECRUTEAK_CITY_LOCAL_ID
+    ld hl, .ecruteakData
+    jp .land
+; Escape to Route42 directly below the original cave mouth.
+.mortar
+    ld a, [wEventFlags + JOHTO_MORTAR_ESCAPE_BYTE]
+    and $18
+    cp $08
+    jr z, .mortarWest
+    cp $10
+    jr z, .mortarCenter
+    cp $18
+    jp nz, SoftReset
+    ld a, JOHTO_ROUTE_42_LOCAL_ID
+    ld hl, .mortarEastData
+    jp .land
+.mortarWest
+    ld a, JOHTO_ROUTE_42_LOCAL_ID
+    ld hl, .mortarWestData
+    jp .land
+.mortarCenter
+    ld a, JOHTO_ROUTE_42_LOCAL_ID
+    ld hl, .mortarCenterData
+    jp .land
+.well
+    ld a, JOHTO_AZALEA_TOWN_LOCAL_ID
+    ld hl, .azaleaWellData
+    jp .land
+.union
+    ld a, [wEventFlags + JOHTO_ESCAPE_ORIGINS_BYTE]
+    and $0e
+    cp $02
+    jr z, .route32
+    cp $04
+    jr z, .route33
+    cp $06
+    jr z, .ruinsNorth
+    ld a, JOHTO_RUINS_OF_ALPH_LOCAL_ID
+    ld hl, .ruinsSouthData
+    jp .land
+.route32
+    ld a, JOHTO_ROUTE_32_LOCAL_ID
+    ld hl, .route32Data
+    jp .land
+.route33
+    ld a, JOHTO_ROUTE_33_LOCAL_ID
+    ld hl, .route33Data
+    jp .land
+.ruinsNorth
+    ld a, JOHTO_RUINS_OF_ALPH_LOCAL_ID
+    ld hl, .ruinsNorthData
+    jp .land
+.ilex
+    ld a, [wEventFlags + JOHTO_ESCAPE_ORIGINS_BYTE]
+    and $30
+    cp $10
+    jr z, .azaleaGate
+    ld a, JOHTO_ROUTE_34_LOCAL_ID
+    ld hl, .route34Data
+    jp .land
+.azaleaGate
+    ld a, JOHTO_AZALEA_TOWN_LOCAL_ID
+    ld hl, .azaleaIlexData
+.land
+    ld [wCurLocalMapID], a
+    ld a, JOHTO_RUNTIME_MAP_HANDLE
+    ld [wCurMap], a
+    ld [wDestinationMap], a
+    ld a, MAP_REGION_JOHTO
+    ld [wCurRegion], a
+    ld de, wCurrentTileBlockMapViewPointer
+    ld c, 6
+.copy
+    ld a, [hli]
+    ld [de], a
+    inc de
+    dec c
+    jr nz, .copy
+    ret
+; Verified Route42 Gold CAVE mouths (10,5), (28,9), (46,7).
+; Stand one tile south on FLOOR, not on the cave mouth itself.
+.mortarWestData
+    FLYWARP_DATA JOHTO_ROUTE_42_WIDTH, 6, 10
+.mortarCenterData
+    FLYWARP_DATA JOHTO_ROUTE_42_WIDTH, 10, 28
+.mortarEastData
+    FLYWARP_DATA JOHTO_ROUTE_42_WIDTH, 8, 46
+.route32Data
+    FLYWARP_DATA JOHTO_ROUTE_32_WIDTH, 80, 6
+.route33Data
+    FLYWARP_DATA JOHTO_ROUTE_33_WIDTH, 10, 11
+.ruinsNorthData
+    FLYWARP_DATA JOHTO_RUINS_OF_ALPH_WIDTH, 20, 6
+.ruinsSouthData
+    FLYWARP_DATA JOHTO_RUINS_OF_ALPH_WIDTH, 28, 6
+.azaleaIlexData
+    FLYWARP_DATA JOHTO_SOUTH_AZALEATOWN_WIDTH, 10, 3
+.route34Data
+    FLYWARP_DATA JOHTO_SOUTH_ROUTE34_WIDTH, 36, 13
+.azaleaWellData
+    FLYWARP_DATA JOHTO_SOUTH_AZALEATOWN_WIDTH, 8, 31
+.ecruteakData
+    FLYWARP_DATA JOHTO_ECRUTEAK_WIDTH, 6, 5

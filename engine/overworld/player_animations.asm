@@ -687,6 +687,10 @@ _HandleMidJump:
 	ld [wSimulatedJoypadStatesEnd + 1], a
 	ld [wWastedByteCD3A], a
 	ld [wJoyIgnore], a
+	; REF-374I: after the scripted two-cell ledge movement and shadow end,
+	; arm normal ICE motion from the actual landing cell and final heading.
+	; Never force ICE movement while wd730.7 / wd736.6 are still active.
+	callab JohtoIcePathArmAfterLedge374I
 	ret
 
 PlayerJumpingYScreenCoords:

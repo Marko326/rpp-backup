@@ -146,6 +146,10 @@ LoadTilesetPalette:
 	; Snowy 模式只覆盖与普通版不同的调色板和 tile palette 分配。
 	callba ApplySnowPaletteOverrides
 
+	; Gold darkness is not merely a DMG BGP remap. Source color 2 is
+	; chosen by $FE for BG color 0. Keep the Gold yellow exit visible.
+	call ApplyJohtoUnlitDarkCaveBGP374E
+
 	pop hl
 	pop de
 	pop bc
@@ -241,6 +245,81 @@ ApplyJohtoGoldRoofPalette269:
     ld a,2
     ld [rSVBK],a
     ret
+
+ ; REF-374E: Only the two active Johto Dark Cave maps in the unlit state.
+; The usual $FE BGP maps BG color 0 to source color 2 and colors 1-3 to
+; source color 3. Gold DARKNESS uses near-black color 0 for other cave pals,
+; but a bright (30,30,11) yellow color 0 for the exit hint. Palette 7 is
+; the textbox and is intentionally excluded from the dark cave override.
+; Source palettes are freshly rebuilt by LoadTilesetPalette, so Flash/map exit
+; can restore the normal CAVE colors without a persistent palette cache.
+ApplyJohtoUnlitDarkCaveBGP374E:
+	push de ; only pop after restoring the caller's WRAM bank
+	ld a, [rSVBK]
+	ld d, a ; D stores the original bank; do not clobber it in the loop
+	xor a
+	ld [rSVBK], a
+	ld a, [wCurMap]
+	cp JOHTO_RUNTIME_MAP_HANDLE
+	jr nz, .done
+	ld a, [wCurRegion]
+	cp MAP_REGION_JOHTO
+	jr nz, .done
+	ld a, [wCurMapTileset]
+	cp JOHTO_DARK_CAVE
+	jr nz, .done
+	ld a, [wCurLocalMapID]
+	cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID
+	jr z, .checkDark
+	cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
+	jr z, .checkDark
+	cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+	jr z, .checkDark
+	cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+	jr z, .checkDark
+	cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+	jr z, .checkDark
+	cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
+	jr nz, .done
+.checkDark
+	ld a, [wMapPalOffset]
+	cp 12
+	jr nz, .done
+	ld a, 2
+	ld [rSVBK], a
+	ld hl, W2_BgPaletteData + 4 ; BG palette 0, source RGB5 color 2
+	ld b, 7 ; slots 0..6, excluding textbox 7
+	ld c, 0
+.loop
+	ld a, c
+	cp PAL_BG_YELLOW
+	jr z, .yellow
+	; RGB5 (1,1,2) = $0821 (little endian)
+	ld a, $21
+	ld [hli], a
+	ld a, $08
+	jr .finishColor
+.yellow
+	; RGB5 (30,30,11) = $2bde (Gold DARKNESS yellow)
+	ld a, $de
+	ld [hli], a
+	ld a, $2b
+.finishColor
+	ld [hl], a
+	; Next palette color 2: seven increments from the high byte.
+	rept 7
+		inc hl
+	endr
+	inc c
+	dec b
+	jr nz, .loop
+	ld a, 1
+	ld [W2_ForceBGPUpdate], a
+.done
+	ld a, d
+	ld [rSVBK], a
+	pop de
+	ret
 
 ; Gold gfx/tilesets/roofs.pal; RGB5 units (do not interpolate).
 JohtoNewBarkRoofPalette269:

@@ -39,6 +39,10 @@ DEF MAP_NAME_SIGN_NAVEL_ROCK     EQU MAP_NAME_SIGN_SPECIAL | 7
 DEF MAP_NAME_SIGN_SS_ANNE_BOW     EQU MAP_NAME_SIGN_SPECIAL | 8
 DEF MAP_NAME_SIGN_SS_ANNE_KITCHEN EQU MAP_NAME_SIGN_SPECIAL | 9
 DEF MAP_NAME_SIGN_SS_ANNE_CAPTAIN EQU MAP_NAME_SIGN_SPECIAL | 10
+; REF-374Z: shift both 1F Outside/Inside single-line signs one tile right;
+; B1F, 2F and other map signs keep their usual centering.
+DEF MAP_NAME_SIGN_MORTAR_OUTSIDE EQU MAP_NAME_SIGN_SPECIAL | 11
+DEF MAP_NAME_SIGN_MORTAR_INSIDE  EQU MAP_NAME_SIGN_SPECIAL | 12
 ; Text scratch starts after the 20x4 frame in wTileMapBackup2.
 ; Do not define this with EQU: wTileMapBackup2 is a relocatable WRAM label in RGBDS 0.5.2.
 
@@ -182,7 +186,10 @@ UpdateMapNameSign::
 	jr nz, .newLandmark
 	ld a, [wMapNameSignFloor]
 	cp b
-	jr z, .sameLandmark
+	jr nz, .newLandmark
+	; The resolved region key already distinguishes 1F Outside/Inside.
+	; Same-name/same-floor map transfers keep the no-duplicate rule.
+	jp .sameLandmark
 
 .newLandmark
 	ld a, l
@@ -280,19 +287,19 @@ UpdateMapNameSign::
 	cp JOHTO_ROUTE_36_LOCAL_ID
 	jp z, .johtoRoute36
 	cp JOHTO_UNION_CAVE_1F_LOCAL_ID
-	jp z, .johtoUnionCave
+	jp z, .johtoUnionCave1F
 	cp JOHTO_UNION_CAVE_B1F_LOCAL_ID
-	jp z, .johtoUnionCave
+	jp z, .johtoUnionCaveB1F
 	cp JOHTO_UNION_CAVE_B2F_LOCAL_ID
-	jp z, .johtoUnionCave
+	jp z, .johtoUnionCaveB2F
 	cp JOHTO_SLOWPOKE_WELL_B1F_LOCAL_ID
-	jp z, .johtoSlowpokeWell
+	jp z, .johtoSlowpokeWellB1F
 	cp JOHTO_SLOWPOKE_WELL_B2F_LOCAL_ID
-	jp z, .johtoSlowpokeWell
+	jp z, .johtoSlowpokeWellB2F
 	cp JOHTO_BURNED_TOWER_1F_LOCAL_ID
-	jp z, .johtoBurnedTower
+	jp z, .johtoBurnedTower1F
 	cp JOHTO_BURNED_TOWER_B1F_LOCAL_ID
-	jp z, .johtoBurnedTower
+	jp z, .johtoBurnedTowerB1F
     cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID
     jp z, .johtoDarkCave
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
@@ -347,6 +354,14 @@ UpdateMapNameSign::
 	jp z, .johtoCianwood
     cp JOHTO_ROUTE_42_LOCAL_ID
     jp z, .johtoRoute42
+    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jp z, .johtoMtMortar1FOutside
+    cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    jp z, .johtoMtMortar1FInside
+    cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    jp z, .johtoMtMortar2F374O
+    cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
+    jp z, .johtoMtMortarB1F374O
     cp JOHTO_MAHOGANY_TOWN_LOCAL_ID
     jp z, .johtoMahogany
     cp JOHTO_MAHOGANY_POKECENTER_1F_LOCAL_ID
@@ -396,15 +411,36 @@ UpdateMapNameSign::
 .johtoRoute33
 	ld hl, .JohtoRoute33Name
 	jr .johtoResolved
-.johtoUnionCave
-	ld hl, .JohtoUnionCaveName
-	jr .johtoResolved
-.johtoSlowpokeWell
-	ld hl, .JohtoSlowpokeWellName
-	jr .johtoResolved
-.johtoBurnedTower
-	ld hl, .JohtoBurnedTowerName
-	jr .johtoResolved
+; REF-374M: floor identity is separate from the common landmark pointer.
+; Only these already activated floors are registered (not future cave stages).
+.johtoUnionCave1F
+    ld hl, .JohtoUnionCaveName
+    ld b, 1
+    ret
+.johtoUnionCaveB1F
+    ld hl, .JohtoUnionCaveName
+    ld b, MAP_NAME_SIGN_BASEMENT | 1
+    ret
+.johtoUnionCaveB2F
+    ld hl, .JohtoUnionCaveName
+    ld b, MAP_NAME_SIGN_BASEMENT | 2
+    ret
+.johtoSlowpokeWellB1F
+    ld hl, .JohtoSlowpokeWellName
+    ld b, MAP_NAME_SIGN_BASEMENT | 1
+    ret
+.johtoSlowpokeWellB2F
+    ld hl, .JohtoSlowpokeWellName
+    ld b, MAP_NAME_SIGN_BASEMENT | 2
+    ret
+.johtoBurnedTower1F
+    ld hl, .JohtoBurnedTowerName
+    ld b, 1
+    ret
+.johtoBurnedTowerB1F
+    ld hl, .JohtoBurnedTowerName
+    ld b, MAP_NAME_SIGN_BASEMENT | 1
+    ret
 .johtoDarkCave
     ld hl, .JohtoDarkCaveName
     jr .johtoResolved
@@ -471,6 +507,22 @@ UpdateMapNameSign::
 .johtoRoute42
     ld hl, .JohtoRoute42Name
     jr .johtoResolved
+.johtoMtMortar2F374O
+    ld hl, .JohtoMtMortarName
+    ld b, 2
+    ret
+.johtoMtMortarB1F374O
+    ld hl, .JohtoMtMortarName
+    ld b, MAP_NAME_SIGN_BASEMENT | 1
+    ret
+.johtoMtMortar1FOutside
+    ld hl, .JohtoMtMortarName
+    ld b, MAP_NAME_SIGN_MORTAR_OUTSIDE
+    ret
+.johtoMtMortar1FInside
+    ld hl, .JohtoMtMortarName
+    ld b, MAP_NAME_SIGN_MORTAR_INSIDE
+    ret
 .johtoMahogany
     ld hl, .JohtoMahoganyName
     jr .johtoResolved
@@ -494,10 +546,10 @@ UpdateMapNameSign::
     jr .johtoResolved
 .johtoPark
 	ld hl, .JohtoParkName
-	jr .johtoResolved
+	jp .johtoResolved
 .johtoRoute35
 	ld hl, .JohtoRoute35Name
-	jr .johtoResolved
+	jp .johtoResolved
 .resolveLegacyLandmark
 	ld a, [wCurMap]
 	cp CELADON_MANSION_4
@@ -1054,6 +1106,8 @@ UpdateMapNameSign::
 	dw .SSAnneBowName
 	dw .SSAnneKitchenName
 	dw .SSAnneCaptainName
+	dw .MortarOutsideName
+	dw .MortarInsideName
 
 .GameCornerName
 	db "Rocket Game Corner@"
@@ -1077,6 +1131,10 @@ UpdateMapNameSign::
 	db "Kitchen@"
 .SSAnneCaptainName
 	db "Captain's Room@"
+.MortarOutsideName
+	db "Mt.Mortar Outside@"
+.MortarInsideName
+	db "Mt.Mortar Inside@"
 
 .BuildMapNameSign
 ; Build a 20x4 frame in wTileMapBackup2 using graphics already mirrored in VRAM1.
@@ -1084,6 +1142,9 @@ UpdateMapNameSign::
 	ld b, 2
 	ld c, SCREEN_WIDTH - 2
 	call TextBoxBorder
+
+	; REF-374Z: both 1F names start at column 2 (one tile right of 374Y).
+	; Other floors and signs still use the original centered placement.
 
 	; Count rendered width. $54 is the "Poké" dictionary token used by the three
 	; Pokémon landmark names and expands to four visible characters.
@@ -1103,10 +1164,29 @@ UpdateMapNameSign::
 	inc c
 	jr .countName
 .haveLength
+	; The two 1F region tags are distinct from normal floor numbers.
+	; Both 1F strings start at x=2, with I/O in column 12.
+	; Guard physical Johto identity so unrelated signs cannot use this rule.
+	ld a, [wCurMap]
+	cp JOHTO_RUNTIME_MAP_HANDLE
+	jr nz, .centerName
+	ld a, [wCurRegion]
+	cp MAP_REGION_JOHTO
+	jr nz, .centerName
+	ld a, [wMapNameSignFloor]
+	cp MAP_NAME_SIGN_MORTAR_OUTSIDE
+	jr z, .mortar1FColumn
+	cp MAP_NAME_SIGN_MORTAR_INSIDE
+	jr nz, .centerName
+.mortar1FColumn
+	ld c, 2
+	jr .positionName
+.centerName
 	ld a, SCREEN_WIDTH
 	sub c
 	srl a
 	ld c, a
+.positionName
 	ld b, 0
 	ld hl, wTileMapBackup2 + 2 * SCREEN_WIDTH
 	add hl, bc
@@ -1122,6 +1202,7 @@ UpdateMapNameSign::
 	pop af
 	ld [wd730], a
 	ret
+
 
 .CopyMapNameSignToWindow
 ; Copy four rows to Window BG map $9c00 during a clean VBlank. Then write matching
@@ -1219,6 +1300,7 @@ UpdateMapNameSign::
 .JohtoBurnedTowerName: db "Burned Tower@"
 .JohtoDarkCaveName: db "Dark Cave@"
 .JohtoIcePathName: db "Ice Path@"
+.JohtoMtMortarName: db "Mt.Mortar@" ; Gold landmark spelling
 .JohtoRoute33Name: db "Route 33@"
 .JohtoRoute32Name:      db "Route 32@"
 .JohtoRuinsName: db "Ruins Of Alph@"

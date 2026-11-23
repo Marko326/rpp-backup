@@ -15,6 +15,18 @@ JohtoOlivineRoofs_GFX:: INCBIN "gfx/tilesets/johto_olivine_roofs.2bpp"
  ; on initial load AND ReloadMapData/ReloadTilesetTilePatterns.
 JohtoSouthTilesetGfxFinalizer270::
     callba ApplySnowTilesetGfxPatch
+    ; REF-375J: the atlas was just reloaded (including after START/Party).
+    ; Discard any pending Gold waterfall buffer shifts before they can be
+    ; written over the newly loaded native $40 tile. No ROM0 changes.
+    ; Keep the original WRAM bank in E; no calls or stack operations in bank 2.
+    ld a, [rSVBK]
+    ld e, a
+    ld a, 2
+    ld [rSVBK], a
+    xor a
+    ld [W2_MortarWaterfallAnimPhase], a
+    ld a, e
+    ld [rSVBK], a
     jp JohtoSouthRoofAfterTilesetLoad
 
  ; The seamless path already called InitMapSprites via callba.  Keep the

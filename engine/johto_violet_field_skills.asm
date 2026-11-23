@@ -145,9 +145,27 @@ JohtoOverworldSurfDecision::
     ; Forest/Route34/Goldenrod tilecoll data cannot decide safe shoreline.
     callab JohtoSouthGoldShoreProbe
     jp c, .floorShore
-    jp .shore
+    jp .shore; Same Dark Cave graphics but a DIFFERENT cave role reader (Gold Mt Mortar).
+; Do not treat the two tilesets as the same physical cave.
+
 .darkCave
+    ld a, [wCurLocalMapID]
+    cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    jp z, .shore ; Gold inner 1F has no water cells
+    cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    jr z, .mortarDeep374O
+    cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
+    jr z, .mortarDeep374O
+    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jr nz, .originalDarkCave374L
+    callab JohtoMtMortarOutsideSurfDecision374L
+    jr .darkCaveDecision374L
+.mortarDeep374O
+    callab JohtoMtMortarDeepSurfDecision374O
+    jr .darkCaveDecision374L
+.originalDarkCave374L
     callab JohtoDarkCaveSurfDecision
+.darkCaveDecision374L
     ld a, e
     cp 2
     jp z, .water
@@ -215,6 +233,37 @@ JohtoVioletWaterAhead::
 	ret c
 	call JohtoUnionCaveWaterAhead
 	ret c
+    ; Guard the common Surf entry with full Johto runtime identity.
+    ; A stale local ID must never route Kanto Surf into Mt Mortar roles.
+    ld a, [wCurMap]
+    cp JOHTO_RUNTIME_MAP_HANDLE
+    jr nz, .noMortarSurfAhead374L
+    ld a, [wCurRegion]
+    cp MAP_REGION_JOHTO
+    jr nz, .noMortarSurfAhead374L
+    ld a, [wCurLocalMapID]
+    cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    jr z, .noMortarSurfAhead374L ; no Gold WATER on 1F inside
+    cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    jr z, .mortarDeepWater374O
+    cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
+    jr z, .mortarDeepWater374O
+    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jr nz, .noMortarSurfAhead374L
+    push bc
+    push hl
+    callab JohtoMtMortarOutsideWaterAhead374L
+    pop hl
+    pop bc
+    ret
+.mortarDeepWater374O
+    push bc
+    push hl
+    callab JohtoMtMortarDeepWaterAhead374O
+    pop hl
+    pop bc
+    ret
+.noMortarSurfAhead374L
     push bc
     push hl
     callab JohtoDarkCaveWaterAhead

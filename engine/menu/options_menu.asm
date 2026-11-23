@@ -1373,6 +1373,10 @@ JohtoActiveGSCMusic::
     db MUSIC_GBP_GSC_UNION_CAVE ; slot67 Ice Path B2F Mahogany temporary cave theme
     db MUSIC_GBP_GSC_UNION_CAVE ; slot68 Ice Path B3F temporary cave theme
     db MUSIC_GBP_GSC_UNION_CAVE ; slot69 Ice Path B2F Blackthorn temporary cave theme
+    db MUSIC_GBP_GSC_UNION_CAVE ; slot70 Mount Mortar 1F outside, source GSC cave tune fallback
+    db MUSIC_GBP_GSC_UNION_CAVE ; slot71 Mount Mortar 1F inside, same Gold cave tune fallback
+    db MUSIC_GBP_GSC_UNION_CAVE ; slot72 Mount Mortar 2F original cave music fallback
+    db MUSIC_GBP_GSC_UNION_CAVE ; slot73 Mount Mortar B1F original cave music fallback
 JohtoActiveGSCMusicEnd::
 ASSERT JohtoActiveGSCMusicEnd - JohtoActiveGSCMusic == NUM_JOHTO_ACTIVE_MAPS
 

@@ -17,6 +17,9 @@ LoadOverworldSpritePalettes:
 	; In particular SPRITE_BOULDER must be grey, not the day ROCK yellow.
 	cp JOHTO_ICE_PATH
 	jr z, .gotPaletteList
+	; Gold Dark Cave: shared night OBJ colors, with a separately darkened ROCK.
+	cp JOHTO_DARK_CAVE
+	jr z, .gotPaletteList
 	cp CAVERN
 	jr z, .gotPaletteList
 	cp FOREST
@@ -37,7 +40,70 @@ LoadOverworldSpritePalettes:
 	ld a, b
 	ld [rSVBK], a
 	
-	jr LoadSpritePaletteData
+	call LoadSpritePaletteData
+	; REF-374E: CGB Gold darkness keeps the player colored but sets ROCK
+	; palette to near black. Do not darken OBP0/OBP1 globally.
+	jp ApplyJohtoUnlitDarkCaveRockPalette374E
+
+; Called after the normal sprite palette load; only the Gold ROCK slot is
+; overwritten, and the next ordinary palette load (Flash / map exit) restores it.
+; Never alter Kanto Rock Tunnel, other caves or the local-player palette.
+ApplyJohtoUnlitDarkCaveRockPalette374E:
+	push bc ; saved in the current WRAM bank; pop only after restoring that bank
+	ld a, [rSVBK]
+	ld c, a ; keep the bank in a CPU register across the bank-2 copy
+	xor a
+	ld [rSVBK], a
+	ld a, [wCurMap]
+	cp JOHTO_RUNTIME_MAP_HANDLE
+	jr nz, .done
+	ld a, [wCurRegion]
+	cp MAP_REGION_JOHTO
+	jr nz, .done
+	ld a, [wCurMapTileset]
+	cp JOHTO_DARK_CAVE
+	jr nz, .done
+	ld a, [wCurLocalMapID]
+	cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID
+	jr z, .checkDark
+	cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
+	jr z, .checkDark
+	cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+	jr z, .checkDark
+	cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+	jr z, .checkDark
+	cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+	jr z, .checkDark
+	cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
+	jr nz, .done
+.checkDark
+	ld a, [wMapPalOffset]
+	cp 12 ; unlit only; Flash uses regular cave/rock colors
+	jr nz, .done
+	ld a, 2
+	ld [rSVBK], a
+	ld hl, .goldRockDark
+	ld de, W2_SprPaletteData + PAL_OW_ROCK * 8
+	ld b, 8
+.copy
+	ld a, [hli]
+	ld [de], a
+	inc de
+	dec b
+	jr nz, .copy
+	ld a, 1
+	ld [W2_ForceOBPUpdate], a
+.done
+	ld a, c
+	ld [rSVBK], a
+	pop bc
+	ret
+.goldRockDark
+	; Original pokegold gfx/overworld/npc_sprites.pal, darkness / rock.
+	RGB 1,1,2
+	RGB 0,0,0
+	RGB 0,0,0
+	RGB 0,0,0
 
 LoadAttackSpritePalettes:
 	ld hl,AttackSpritePalettes

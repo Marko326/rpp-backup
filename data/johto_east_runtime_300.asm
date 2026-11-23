@@ -104,9 +104,12 @@ JohtoRoute42EcruteakGateRuntimeObjects::
 
 JohtoRoute42RuntimeObjects::
     db $05
-    db 2 ; west gate only; all three Mt Mortar cave entries stay sealed
+    db 5 ; west gate plus all 3 exact Gold Mount Mortar mouths
     db 8, 0, 2, JOHTO_REGISTERED_WARP_SELECTOR
     db 9, 0, 3, JOHTO_REGISTERED_WARP_SELECTOR
+    db 5, 10, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #3 Mount Mortar western mouth
+    db 9, 28, 1, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #4 center mouth
+    db 7, 46, 2, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #5 eastern mouth
     db 4
     db 10, 4, 1
     db 5, 7, 2
@@ -339,12 +342,50 @@ JohtoEastSpatialRoleAhead::
     ld e, 1
     ret
 
+; Only three Gold CAVE mouths are passable targets on Route42.
+; No other WALL role may be converted to FLOOR by this exception.
+JohtoMtMortarRoute42Approach374L::
+    ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_42_LOCAL_ID
+    jr nz, .deny
+    ld a, [wPlayerDirection]
+    cp PLAYER_DIR_UP
+    jr nz, .deny
+    ld a, [wXCoord]
+    cp 10
+    jr z, .west
+    cp 28
+    jr z, .center
+    cp 46
+    jr nz, .deny
+    ld a, [wYCoord]
+    cp 8
+    jr z, .yes
+    jr .deny
+.west
+    ld a, [wYCoord]
+    cp 6
+    jr z, .yes
+    jr .deny
+.center
+    ld a, [wYCoord]
+    cp 10
+    jr nz, .deny
+.yes
+    scf
+    ret
+.deny
+    and a
+    ret
+
 JohtoEastSpatialStep::
     ; FIX-302: mature masks mark the edge carpets solid. Permit all exact
     ; *inbound* steps to x0/x9,y4/y5 (from adjacent floor AND between carpets).
     ; Outward collision-Warps still belong to JohtoEastPortalCollisionExit.
     call JohtoGateHorizontalCarpetInbound303
     ret c
+    call JohtoMtMortarRoute42Approach374L
+    jr c, .allow
     call JohtoEastSpatialRoleAhead
     ld a, e
     cp 2
