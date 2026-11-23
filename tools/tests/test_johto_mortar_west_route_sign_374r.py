@@ -27,7 +27,7 @@ def test_source_and_gold_west_route():
     ('data/johto_mount_mortar_stage/REF374N_1f_inside_runtime.asm',
      'db 47, 11, 4, JOHTO_REGISTERED_WARP_SELECTOR',
      'db 48, 11, 4, JOHTO_REGISTERED_WARP_SELECTOR'),
-    ('data/game_version.asm','REF-374Z@','REF-374Q@'),
+    ('data/game_version.asm','db "REF-374@"','db "REF-BAD@"'),
 ])
 def test_mutation_caught(path,old,new):
     source=(ROOT/path).read_text()

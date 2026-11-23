@@ -35,7 +35,7 @@ def test_both_area_names_fit_18_character_text_interior():
            '.MortarInsideName\n\tdb "Mt.Mortar Inside@"\n.MortarInsideLine2'),
     (SIGN, '.johtoMtMortarB1F374O\n    ld hl, .JohtoMtMortarName\n    ld b, MAP_NAME_SIGN_BASEMENT | 1',
            '.johtoMtMortarB1F374O\n    ld hl, .JohtoMtMortarName\n    ld b, MAP_NAME_SIGN_BASEMENT | 2'),
-    (VERSION, 'db "REF-375B@"', 'db "REF-374W@"'),
+    (VERSION, 'db "REF-374@"', 'db "REF-BAD@"'),
 ])
 def test_invalid_source_is_detected(path,original,broken):
     original_text=(ROOT / path).read_text()

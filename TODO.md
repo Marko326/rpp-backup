@@ -1,3 +1,9 @@
+
+## REF-374 审计工具修复候选（未提交）
+- 对导出显示的 116 条工具反向 Worktree 差异执行恢复验证；修正正式 `REF-374@` 统一审计入口。
+- 保留阶段冻结审计作显式历史检查，不将 Waterfall 尚未开放或 70 图要求当作现行合同。
+- 与 Gold 1.01 的额外资源对照、ROM/BANK 与实机验证仍未执行；进暗洞自动 Flash 仍是后续独立任务。
+- 详见 `docs/REF374_CURRENT_AUDIT_GATE_REPAIR_DEV.md`。
 ## CLEAN REF-374@｜擂钵山 R2 及配套 Field Moves 收口清单
 - [x] REF-375M@ 开发候选统一为正式 `REF-374@`；游戏运行 ASM/资源相对 375M 保持不变（仅版本标签更换），包含四层原版地图、Warp、楼梯、手动 Flash、Gold 动态 Waterfall、双入口菜单、地标修复。
 - [x] 当前 Waterfall 成功文本：动态宝可梦名 + `used Waterfall!`；已获得用户截图反馈。用户此前 375K 动画视频未见旧大片图像缺损。

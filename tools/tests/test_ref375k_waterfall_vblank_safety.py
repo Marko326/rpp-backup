@@ -96,11 +96,30 @@ def test_safety_guard_fault_injection(old, new):
         assert inspect(original.replace(old, new, 1))
 
 
-def test_party_field_moves_and_gold_tiles_unmodified_relative_to_375j():
-    base = ROOT.parent / 'REF375J_work'
-    if not base.exists():
-        pytest.skip('Previous candidate source not available')
-    for rel in ('engine/menu/start_sub_menus.asm', 'engine/overworld/field_moves.asm',
-                'gfx/tilesets/johto_dark_cave_violet_gold.png',
-                'gfx/blocksets/johto_dark_cave_violet_gold.bst'):
-        assert (ROOT / rel).read_bytes() == (base / rel).read_bytes(), rel
+def test_party_field_move_still_uses_shared_start_menu_exit():
+    # No dependency on external REF375J_work snapshots. Verify the real
+    # release contract directly, including failure path and stack-safe close.
+    menu = (ROOT / 'engine/menu/start_sub_menus.asm').read_text()
+    field = (ROOT / 'engine/overworld/field_moves.asm').read_text()
+    branch = menu.split('.waterfall\n', 1)[1].split('.goBackToMap\n', 1)[0]
+    assert 'callba JohtoMortarWaterfallPartyAction375F' in branch
+    assert 'jp nc,.loop' in branch
+    assert 'call GBPalWhiteOutWithDelay3' in branch
+    shared = menu.split('\n.goBackToMap\n', 1)[1].split('\n.', 1)[0]
+    assert 'call ReloadMapData' in shared
+    assert 'jp CloseTextDisplay' in shared
+    helper = field.split('JohtoMortarWaterfallPartyAction375F::', 1)[1].split('UsedWaterfallTxt:', 1)[0]
+    assert 'callab JohtoMortarWaterfallStart375B' in helper
+    assert 'call CloseTextDisplay' not in helper
+    assert 'call ReloadMapData' not in helper
+    assert 'TX_RAM wcd6d' in field.split('UsedWaterfallTxt:', 1)[1].split('WantToUseWaterfallTxt:', 1)[0]
+    assert 'line "Waterfall!@@"' in field
+
+
+def test_gold_tile_assets_present_in_current_repository():
+    # Prove this archive contains both binary assets; exact source bytes are
+    # checked by the separate Gold resource contract when Gold is supplied.
+    for relative_path in ('gfx/tilesets/johto_dark_cave_violet_gold.png',
+                          'gfx/blocksets/johto_dark_cave_violet_gold.bst'):
+        assert (ROOT / relative_path).is_file()
+        assert (ROOT / relative_path).stat().st_size > 0

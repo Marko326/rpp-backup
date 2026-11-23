@@ -54,7 +54,7 @@ def test_b1f_and_2f_keep_original_individual_centering():
     (SIGN, '\tld hl, wTileMapBackup2 + 2 * SCREEN_WIDTH\n\tadd hl, bc',
            '\tld hl, wTileMapBackup2 + SCREEN_WIDTH\n\tadd hl, bc'),
     (SIGN, '\tcall PlaceString', '\tnop ;call PlaceString'),
-    (VERSION, 'db "REF-375B@"', 'db "REF-374X@"'),
+    (VERSION, 'db "REF-374@"', 'db "REF-BAD@"'),
 ])
 def test_bad_branches_and_scope_are_rejected(path, old, new):
     source = (ROOT / path).read_text()

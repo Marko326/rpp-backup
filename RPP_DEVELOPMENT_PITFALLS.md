@@ -1,3 +1,9 @@
+
+## REF-374 审计入口修复注意（候选）
+- 正式 REF-374 的 74 图和已开放 Waterfall 与早期 374K/374V 冻结合同互斥，不能靠广泛修改旧断言或删除检查制造全绿。
+- 不要把导出 Worktree 中撤销 `4a4111be` 工具提交的 116 条差异再次提交；先恢复其内容，再独立修改工具。
+- `test_ref375k_waterfall_vblank_safety.py` 不得依赖邻近 `REF375J_work` 临时目录。
+- 详见 `docs/REF374_CURRENT_AUDIT_GATE_REPAIR_DEV.md`。
 ## CLEAN REF-374｜擂钵山 R2 当前维护注意
 - REF-375A～M 均为未提交开发候选，正式整理后游戏标签为 `REF-374@`，最近提交基线以项目导出 `c05a4fc9...` 为准；旧记录中的 375F `call CloseTextDisplay` 属于错误中间状态，绝不能复活。
 - Party Field Move 成功返回必须共用 START 的 `jp CloseTextDisplay` 非返回约定，Waterfall 成功前白屏遮蔽需与 Surf、Strength 一致；不要将菜单状态恢复搬到 ROMX helper 中。

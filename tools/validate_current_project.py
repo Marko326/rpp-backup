@@ -34,6 +34,10 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--gold-root', type=Path,
                         help='optional original pokegold-master tree; strengthens the Gold source audit')
+    parser.add_argument('--historical', action='store_true',
+                        help='run the preserved historical milestone source gates (known incompatible with the released build)')
+    parser.add_argument('--full-pytest', action='store_true',
+                        help='run every historical test file instead of the maintained REF-374 set')
     parser.add_argument('--skip-pytest', action='store_true',
                         help='only run static and migration checks')
     parser.add_argument('--jobs', type=int, default=4,
@@ -50,7 +54,7 @@ def main(argv: list[str] | None = None) -> int:
         # Export both aliases so --gold-root actually enables, rather than skips,
         # every relevant source/warp/collision test in the grouped pytest run.
         env['JOHTO_GOLD_SOURCE'] = str(args.gold_root.resolve())
-    checks = [
+    historical_checks = [
         ('REF-374Z Mt Mortar 1F Inside/Outside +1 column; other floors centered',
          [sys.executable, 'tools/johto_mortar_fixed_column_374y_audit.py', '--root', '.']),
         ('REF-374X Mt Mortar one-line full Inside/Outside names and generic centered fallback',
@@ -192,6 +196,32 @@ def main(argv: list[str] | None = None) -> int:
         ('current migration audit', [sys.executable, 'tools/johto_pilot_migration_audit.py', '--project', '.'] +
             (['--gold-root', str(args.gold_root.resolve())] if args.gold_root else [])),
     ]
+    # Released REF-374 uses 74 active maps and an enabled Waterfall. Keep the
+    # old 374K/374V milestone contracts callable in --historical mode, but do
+    # not let contradictory staged/disabled-feature expectations block current
+    # geometry, Field Move and data audits.
+    active_checks = [
+        ('Mt Mortar 1F fixed sign columns', [sys.executable, 'tools/johto_mortar_fixed_column_374y_audit.py', '--root', '.']),
+        ('Mt Mortar full one-line signs', [sys.executable, 'tools/johto_mortar_single_line_374x_audit.py', '--root', '.']),
+        ('Mt Mortar three source anchors / escape / signs', [sys.executable, 'tools/johto_mortar_escape_sign_374w_audit.py', '--root', '.']),
+        ('Mt Mortar Gold ten-ladder directions', [sys.executable, 'tools/johto_mortar_all_ladders_374u_audit.py', '--root', '.']),
+        ('Mt Mortar and adjacent cave finite edges', [sys.executable, 'tools/johto_cave_edge_profiles_374t_audit.py', '--root', '.']),
+        ('Mt Mortar south boundary', [sys.executable, 'tools/johto_mortar_south_boundary_374s_audit.py', '--root', '.']),
+        ('Mt Mortar western source / physical sign', [sys.executable, 'tools/johto_mortar_west_route_sign_374r_audit.py', '--root', '.']),
+        ('Mt Mortar return steps / carpets', [sys.executable, 'tools/johto_mortar_return_374q_audit.py', '--root', '.']),
+        ('Mt Mortar stair STEP_ON dispatch', [sys.executable, 'tools/johto_mortar_warp_activation_374p_audit.py']),
+        ('Dig/Escape Rope bank ABI', [sys.executable, 'tools/johto_escape_374h_bank_abi_audit.py', '--root', '.']),
+        ('Dig/Escape Rope registered destinations', [sys.executable, 'tools/johto_escape_374g_audit.py', '--root', '.']),
+        ('Mt Mortar tile animation / map identity', [sys.executable, 'tools/johto_mortar_name_water_374m_audit.py', '--root', '.']),
+        ('Johto Gold Strength effects / Kanto isolation', [sys.executable, 'tools/johto_strength_gold_dust_369l_audit.py', '--root', '.']),
+        ('ASM local-symbol preflight', [sys.executable, 'tools/asm_symbol_preflight.py']),
+        ('active map table-length preflight', [sys.executable, 'tools/johto_table_assert_preflight.py', '--root', '.']),
+        ('Warp / Field Move public entry', [sys.executable, 'tools/johto_warp_field_entry_gate.py', '--root', '.']),
+        ('active map sign / SAVE location contracts', [sys.executable, 'tools/johto_map_name_sign_audit.py', '--project', '.']),
+    ]
+    checks = historical_checks if args.historical else active_checks
+    print(f'Mode: {"historical milestone" if args.historical else "current REF-374"} '
+          f'({len(checks)} source checks); legacy milestones remain available via --historical', flush=True)
     for label, command in checks:
         name, code, output = run_command(label, command, env)
         print(f'[{"PASS" if code == 0 else "FAIL"}] {name}', flush=True)
@@ -200,7 +230,24 @@ def main(argv: list[str] | None = None) -> int:
             print('Source gate failed; remaining checks were not reported as passing.', file=sys.stderr)
             return 1
     if not args.skip_pytest:
-        test_files = sorted(str(p.relative_to(ROOT)) for p in (ROOT/'tools/tests').glob('test_*.py'))
+        current_names = (
+            'test_ref375*.py',
+            'test_johto_mortar_fixed_column_374y.py',
+            'test_johto_mortar_single_line_374x.py',
+            'test_johto_mortar_escape_sign_374w.py',
+            'test_johto_mortar_all_ladders_374u.py',
+            'test_johto_mortar_return_374q.py',
+            'test_johto_mortar_warp_activation_374p.py',
+            'test_johto_mortar_south_boundary_374s.py',
+            'test_johto_mortar_west_route_sign_374r.py',
+            'test_johto_mortar_name_water_374m.py',
+            'test_johto_save_location_name.py',
+            'test_johto_warp_field_entry_gate.py',
+            'test_ref374_current_tool_gate.py',
+        )
+        paths = (ROOT / 'tools/tests').glob('test_*.py') if (args.historical or args.full_pytest) else (
+            p for pattern in current_names for p in (ROOT / 'tools/tests').glob(pattern))
+        test_files = sorted(set(str(p.relative_to(ROOT)) for p in paths))
         if not test_files:
             print('[FAIL] No pytest test files found', file=sys.stderr)
             return 1

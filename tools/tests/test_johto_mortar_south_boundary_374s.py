@@ -33,5 +33,5 @@ def test_video_floor_to_floor_corruption_is_rejected(x,y):
 
 def test_old_ref374r_version_is_not_misrepresented_as_fix():
     v=(ROOT/VERSION).read_bytes()
-    assert b'REF-374Z@' in v
-    with pytest.raises(AssertionError):verify(ROOT,{VERSION:v.replace(b'REF-374Z@',b'REF-374R@')})
+    assert b'db "REF-374@"' in v
+    with pytest.raises(AssertionError):verify(ROOT,{VERSION:v.replace(b'db "REF-374@"',b'db "REF-BAD@"',1)})

@@ -31,7 +31,7 @@ def verify(root:Path, overrides:dict[str,bytes]|None=None)->list[str]:
         assert condition,reason
         results.append(reason)
 
-    check(('REF-374S@' in version or ('REF-374U@' in version or ('REF-374V@' in version or ('REF-374W@' in version or ('REF-374X@' in version or ('REF-374Y@' in version or 'REF-374Z@' in version)))))), 'REF-374S candidate version')
+    check(('REF-374S@' in version or ('REF-374U@' in version or ('REF-374V@' in version or ('REF-374W@' in version or ('REF-374X@' in version or ('REF-374Y@' in version or ('REF-374Z@' in version or 'REF-374@' in version))))))), 'REF-374S candidate version')
     check('db 27, 20' in header and 'ASSERT @ - JohtoMtMortarInsideGoldRoles374N == 40 * 54' in header,
           'Gold map 20x27 blocks / 40x54 collision cells')
     check(len(inside)==40*54, '1FInside full 40x54 role bytes present')
@@ -55,7 +55,7 @@ def verify(root:Path, overrides:dict[str,bytes]|None=None)->list[str]:
     )
     functional='\n'.join(line.split(';',1)[0].strip() for line in body.splitlines()
                          if line.split(';',1)[0].strip())
-    if ('REF-374U@' in version or ('REF-374V@' in version or ('REF-374W@' in version or ('REF-374X@' in version or ('REF-374Y@' in version or 'REF-374Z@' in version))))):
+    if ('REF-374U@' in version or ('REF-374V@' in version or ('REF-374W@' in version or ('REF-374X@' in version or ('REF-374Y@' in version or ('REF-374Z@' in version or 'REF-374@' in version)))))):
         # REF-374T keeps the S-specific 54-cell branch byte-for-byte and
         # tightens three short Ice Path maps to their actual 18-cell height.
         expected=(

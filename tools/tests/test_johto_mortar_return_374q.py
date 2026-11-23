@@ -19,7 +19,7 @@ def test_full_mortar_return_contract():
     ('engine/johto_pilot_runtime.asm','cp MAP_REGION_JOHTO\n    ret nz\n    ld a, [wCurLocalMapID]\n    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID','cp MAP_REGION_KANTO\n    ret nz\n    ld a, [wCurLocalMapID]\n    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID'),
     ('home/overworld.asm','cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID\n    jr z,.armJohtoCarpetArrival','cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID\n    jr nz,.armJohtoCarpetArrival'),
     ('data/johto_mount_mortar_stage/REF374N_1f_inside_runtime.asm','cp 13\n    jr z, .upperLadders374U','cp 12\n    jr z, .upperLadders374U'),
-    ('data/game_version.asm','REF-374Z@','REF-374P@'),
+    ('data/game_version.asm','db "REF-374@"','db "REF-BAD@"'),
 ])
 def test_mutation_rejected(rel,old,new):
     txt=(ROOT/rel).read_text()

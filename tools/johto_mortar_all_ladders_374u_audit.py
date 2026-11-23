@@ -172,7 +172,7 @@ def audit(root: Path = ROOT, overrides: dict[str, str | bytes] | None = None):
 
     sources = {p: read(p).decode() for p in (OUT, CORE, DEEP)}
     version = read('data/game_version.asm').decode()
-    require(any(f'db "{v}@"' in version for v in ('REF-374U','REF-374V','REF-374W','REF-374X','REF-374Y','REF-374Z','REF-375A','REF-375B')), 'new development label')
+    require(any(f'db "{v}@"' in version for v in ('REF-374U','REF-374V','REF-374W','REF-374X','REF-374Y','REF-374Z','REF-375A','REF-375B','REF-374')), 'new development label')
     # Bind the actual role-byte payload to the unchanged Gold original.
     for map_name, (gold, mid, path, entry, want) in MAPS.items():
         roles = read(SOURCE + gold + '.gold_roles.bin')

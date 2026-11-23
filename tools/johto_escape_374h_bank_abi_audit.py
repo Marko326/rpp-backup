@@ -28,7 +28,7 @@ def audit(root: Path) -> list[str]:
     bankswitch=get('home.asm')
     item=get('engine/items/items.asm')
     version=get('data/game_version.asm')
-    test(any(f'db "{v}"' in version for v in ('REF-374H@', 'REF-374I@', 'REF-374J@', 'REF-374L@', 'REF-374M@', 'REF-374N@', 'REF-374O@', 'REF-374P@', 'REF-374U@', 'REF-374V@', 'REF-374W@', 'REF-374X@', 'REF-374Y@', 'REF-374Z@')), 'incorrect current development version')
+    test(any(f'db "{v}"' in version for v in ('REF-374H@', 'REF-374I@', 'REF-374J@', 'REF-374L@', 'REF-374M@', 'REF-374N@', 'REF-374O@', 'REF-374P@', 'REF-374U@', 'REF-374V@', 'REF-374W@', 'REF-374X@', 'REF-374Y@', 'REF-374Z@', 'REF-374@')), 'incorrect current development version')
     # Show the old regression *must* be caught: the shared farcall trampoline
     # destroys BC when it stores its own return address. DE survives.
     macro = macros.split('callab: MACRO',1)[-1].split('ENDM',1)[0]

@@ -16,7 +16,7 @@ def test_fault_injection():
         ('engine/overworld/map_name_sign.asm', 'ld b, MAP_NAME_SIGN_BASEMENT | 2', 'ld b, MAP_NAME_SIGN_BASEMENT | 3'),
         ('color/vblank.asm', 'call JohtoMtMortarAnimateCaveWater374M', 'nop'),
         ('color/vblank.asm', 'cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID', 'cp JOHTO_ROUTE_42_LOCAL_ID'),
-        ('color/vblank.asm', 'ld hl, vTileset + $40 * $10 + $e', 'ld hl, vTileset + $41 * $10 + $e'),
+        ('color/vblank.asm', 'ld de, vTileset + $40 * $10', 'ld de, vTileset + $41 * $10'),
         ('color/vblank.asm', 'ld hl, vTileset + $14 * $10', 'ld hl, vTileset + $12 * $10'),
         ('data/tileset_headers.asm', 'JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR', 'JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, CAVE'),
         ('data/johto_mount_mortar_stage/REF374L_1f_outside_runtime.asm', 'ret nz ; ordinary WATERFALL stays blocked here', 'jr nz, .pass ; ordinary WATERFALL stays blocked here'),
