@@ -662,9 +662,13 @@ wSlotMachineSavedROMBank:: ; cc5e
 wAnimPalette:: ; cc79
 	ds 1
 
-; Last byte of the pre-existing anonymous $CC7A-$CC96 scratch range.
+; Reserve $CC95 from the old anonymous $CC7A-$CC96 scratch range.
+; Runtime-only cave-family visit state; not SRAM / not a save layout change.
+	ds 27
+wFlashCaveVisitState:: ; cc95, bits 0-5 cave family, bit6 sign ready, bit7 pending
+	ds 1
+ASSERT wFlashCaveVisitState == $cc95
 ; Runtime map-sign region tag; NOT stored in the main save or box save.
-	ds 28
 wMapNameSignLastRegion:: ; cc96, 0 = Kanto/legacy, 1 = Johto
 	ds 1
 ASSERT wMapNameSignLastRegion == $cc96

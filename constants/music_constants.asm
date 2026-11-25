@@ -385,3 +385,4 @@ const_value = 1
 	; REF-348 Gold Burned Tower: exact Gen II field-event cues, pointer aliases only.
 	const GSSFX_BURNED_TOWER_KINESIS
 	const GSSFX_BURNED_TOWER_STRENGTH
+	const GSSFX_FLASH      ; REF-375N: Gold 1.01 field Flash sweep

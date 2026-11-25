@@ -200,3 +200,6 @@ RedSfxHeaderPointers:
 	; Gold FallIntoMapScript cues: reuse the already linked Gen II audio data.
 	dbw BANK(Sfx_Kinesis), Sfx_Kinesis
 	dbw BANK(Sfx_Strength), Sfx_Strength
+
+	; REF-375N: original Gold 1.01 SFX_FLASH, dedicated pulse/sweep pattern.
+	dbw BANK(Sfx_RPPGoldFlash), Sfx_RPPGoldFlash

@@ -305,6 +305,177 @@ JohtoSurfBadgeAllowed349::
     scf
     ret
 
+; REF-375N: Let's Go-style optional Flash on entering a dark cave.
+; LoadMapHeader only prepares a pending question: the map and text Window are
+; not ready there. The first normal map-name-sign update owns the prompt.
+; wFlashCaveVisitState: bits 0-5 = 1 Rock Tunnel, 2 Dark Cave,
+; 3 Mt. Mortar; bit 6 = prepared sign, bit 7 = pending normal-frame prompt.
+; Same cave/other floor, battle or menu re-entry must not re-prompt.
+TryAutoFlashBeforeMapPalette375N::
+    call GetFlashCaveGroup375N
+    and a
+    jr nz, .inside
+    ld [wFlashCaveVisitState], a ; an outdoor/other map ends this cave visit
+    ret
+.inside
+    ld b, a
+    ld a, [wFlashCaveVisitState]
+    and $3f ; low six bits = cave family; bit 6 is transient sign handoff
+    cp b
+    ret z ; already asked (or scheduled) for this cave group
+    ld a, b
+    ld [wFlashCaveVisitState], a ; no prompt unless all gates succeed
+    cp 1
+    jr z, .kanto
+    ld a, [wMapPalOffset]
+    cp 12 ; unlit Gold Johto cave BG
+    ret nz
+    jr .party
+.kanto
+    ld a, [wMapPalOffset]
+    cp 6 ; original Rock Tunnel unlit palette
+    ret nz
+    ld a, [wObtainedKantoBadges]
+    bit 0, a ; Boulder Badge for automatic Kanto question
+    ret z
+.party
+    call FindFlashPartyMonIndex375N
+    ret nc
+    ld hl, wFlashCaveVisitState
+    set 7, [hl] ; defer text until real overworld frames, not LoadMapHeader
+    ret
+
+; Resolve the actual cave family, independent of current lighting.
+; Leaving a family clears the one-visit question, even on No.
+GetFlashCaveGroup375N::
+    ld a, [wCurMap]
+    cp JOHTO_RUNTIME_MAP_HANDLE
+    jr nz, .kanto
+    ld a, [wCurRegion]
+    cp MAP_REGION_JOHTO
+    jr nz, .none
+    ld a, [wCurLocalMapID]
+    cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID
+    jr z, .darkCave
+    cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
+    jr z, .darkCave
+    cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jr z, .mortar
+    cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    jr z, .mortar
+    cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
+    jr z, .mortar
+    cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
+    jr z, .mortar
+.none
+    xor a
+    ret
+.darkCave
+    ld a, 2
+    ret
+.mortar
+    ld a, 3
+    ret
+.kanto
+    cp ROCK_TUNNEL_1
+    jr z, .rockTunnel
+    cp ROCK_TUNNEL_2
+    jr nz, .none
+.rockTunnel
+    ld a, 1
+    ret
+
+; Find the first actual Flash move without touching wWhichPokemon,
+; wWhichTrade, or the START/Party menu selection. A=index, carry=found.
+FindFlashPartyMonIndex375N::
+    ld a, [wPartyCount]
+    and a
+    ret z
+    cp PARTY_LENGTH + 1 ; do not walk beyond the six party structures
+    jr nc, .notFound
+    ld b, a
+    ld hl, wPartyMon1Moves
+.nextPokemon
+    ld c, NUM_MOVES
+.nextMove
+    ld a, [hli]
+    cp FLASH
+    jr z, .found
+    dec c
+    jr nz, .nextMove
+    ld de, wPartyMon2 - wPartyMon1 - NUM_MOVES
+    add hl, de
+    dec b
+    jr nz, .nextPokemon
+.notFound
+    and a ; clear carry
+    ret
+.found
+    ld a, [wPartyCount]
+    sub b ; zero-based index of the Pokemon that actually knows Flash
+    scf
+    ret
+
+; Called ONLY from the regular per-frame map-sign update. On a warp pad,
+; PrimeMapNameSignForWarpPad deliberately waits until after the arrival anim.
+; Yes: say which Pokemon used Flash, then rebuild both DMG and CGB palettes.
+; No: keep dark and hand the same original map-sign logic back to the caller.
+JohtoFlashEntryPrompt375N::
+    ld a, [wFlashCaveVisitState]
+    bit 7, a
+    ret z
+    res 7, a
+    ld [wFlashCaveVisitState], a ; consume even if the player answers No
+    callab Text2_EnterTheText
+    ld hl, .question
+    call PrintTextAndYesNoChoice
+    jr nz, .close
+    call FindFlashPartyMonIndex375N
+    jr nc, .close ; party may have changed: fail closed
+    ld hl, wPartyMonNicks
+    call GetPartyMonName ; copies the selected nickname into wcd6d
+    ld hl, .used
+    call PrintText
+    ; PrintText returns after displaying the final glyph. Do not require a
+    ; second A/B press: play Gold's Flash sweep straight after the sentence.
+    ; Gold 1.01: the SFX_FLASH sweep finishes before BlindingFlash.
+    ; Use the existing Gen-II audio bridge; never replace the map's BGM.
+    call WaitForSoundToFinish
+    ld a, GSSFX_FLASH
+    call PlaySound
+    call WaitForSoundToFinish
+    ; REF-375S: let the used-Flash text fade out with Gold's original
+    ; white-out instead of abruptly hiding Window on its first stage.
+    ; Only at COMPLETE white (rBGP=$00) replace the Window with the name
+    ; sign, so its tile/attribute handoff cannot flash an intermediate box.
+    ; The prepared sign then fades in together with the lit cave rather
+    ; than popping up after the scene has already returned to full color.
+    call GBFadeOutToWhite
+    xor a
+    ld [wMapPalOffset], a
+    ld b, SET_PAL_OVERWORLD
+    call RunPaletteCommand
+    callab FlashPromptPrepareMapNameSign375Q
+    call GBFadeInFromWhite
+    jr .closePrepared
+.close
+    ; No: keep the Q/R immediate sign replacement without a white-out.
+    ; The sign helper never enters the outer UpdateMapNameSign prompt again.
+    callab FlashPromptPrepareMapNameSign375Q
+.closePrepared
+    ; Keep the original non-returning HOME close and its ROM-bank stack ABI.
+    ; The one-shot bit 6 omits Window hide only if the sign was prepared.
+    ld a, [H_LOADEDROMBANK]
+    push af
+    jp CloseTextDisplay
+.question
+    text "It's pitch-black!"
+    line "Use Flash?@@"
+.used
+    TX_RAM wcd6d
+    text " used"
+    line "Flash!@@"
+
 ; Field Flash eligibility shared by Johto and Kanto.
 ; Only unlit caves can use Flash. Region-specific badge rules are unchanged:
 ; Johto Dark Cave + all four Gold Mt.Mortar maps: Zephyr Badge or legacy

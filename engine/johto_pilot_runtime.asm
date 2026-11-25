@@ -14,11 +14,16 @@ JohtoPilotSyncMapIdentity::
     ld [wCurLocalMapID], a
     ld a, [wLastMap]
     cp JOHTO_RUNTIME_MAP_HANDLE
-    ret z
+    jr z, .tryAutoFlash375N
     xor a
     ld [wLastRegion], a
     ld a, [wLastMap]
     ld [wLastLocalMapID], a
+.tryAutoFlash375N
+    ; MAP-AUTOFLASH: this hook is reached once per LoadMapHeader, BEFORE
+    ; RunPaletteCommand builds the new cave BG palettes and BEFORE either
+    ; normal or warp-pad map-name signs can be primed. ROMX owns the scan.
+    callab TryAutoFlashBeforeMapPalette375N
     ret
 
 .nativeJohto
@@ -37,7 +42,7 @@ JohtoPilotSyncMapIdentity::
     ld a, e
     cp JOHTO_INVALID_ACTIVE_SLOT
     jp z, SoftReset
-    ret
+    jr .tryAutoFlash375N
 
 ; Resolve a warp target after the source/last-map identity has been recorded.
 ; Ordinary Kanto IDs pass through unchanged. $FE preserves the explicit ferry

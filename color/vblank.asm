@@ -109,6 +109,19 @@ RefreshPalettesPreVBlank:
 
 	ld a,[rBGP]
 	ld d,a
+	; REF-375R: the dark-cave $FE shade remap must darken the cave, not
+	; the independent CGB text/name-sign UI in BG palette 7.  Keep the
+	; textbox palette's normal color indices even when the cave is unlit.
+	; Only palette 7 is exempt: palettes 0..6 still render Gold darkness.
+	; DMG hardware has no per-tile BG palettes and retains its original $FE.
+	ld a,b
+	cp PAL_BG_TEXT
+	jr nz,.checkFadeIdentity375R
+	ld a,d
+	cp $fe
+	jr nz,.checkFadeIdentity375R
+	ld d,$e4
+.checkFadeIdentity375R
 	; F9/FE doorway stages scale RGB555 directly, so keep the original
 	; four-color index order instead of applying a second DMG shade remap.
 	ldh a,[hDoorwayCGBFadeActive]

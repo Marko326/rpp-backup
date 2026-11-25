@@ -5633,3 +5633,25 @@ Sfx_GlassTing2_Ch6: ; f2780
 	sound $10, $d1, $07dd
 	endchannel
 ; f2787
+
+; REF-375N: Gold 1.01 audio/sfx.asm Sfx_Flash_Ch5, byte-equivalent
+; note lengths, envelopes, pitches and sweep after translating to this engine.
+; The $04 header is the Gen-II pulse channel 5; the duty/pitch sweep data
+; are preserved rather than substituting the earlier SFX_SHINE.
+Sfx_RPPGoldFlash:
+    dbw $04, Sfx_RPPGoldFlash_Ch5
+
+Sfx_RPPGoldFlash_Ch5:
+    dutycycle $1
+    soundinput $ef ; pitch_sweep 14, -7
+    sound $01, $40, $07e8
+    sound $01, $60, $07e8
+    sound $02, $80, $07e8
+    sound $05, $a0, $07e8
+    sound $06, $a0, $07e8
+    sound $07, $80, $07e8
+    sound $08, $60, $07e8
+    sound $09, $30, $07e8
+    sound $0f, $12, $07e8
+    soundinput $08 ; pitch_sweep 0, 8
+    endchannel

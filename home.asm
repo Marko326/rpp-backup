@@ -1306,10 +1306,20 @@ HoldTextDisplayOpen::
 CloseTextDisplay::
 	ld a,[wCurMap]
 	call SwitchToMapRomBank
+	; REF-375Q: Flash entry already replaced the Window with the completed
+	; name sign in VRAM bank 1. Keep that Window visible through normal map
+	; and sprite restoration; every other text caller retains the old hide.
+	ld hl,wFlashCaveVisitState
+	bit 6,[hl]
+	jr z,.hideWindowNormally
+	res 6,[hl] ; one-shot latch; never leak into later menus
+	jr .restoreTextOwner
+.hideWindowNormally
 	ld a,$90
 	ld [hWY],a ; move the window off the screen
 	call DelayFrame
 	call LoadGBPal
+.restoreTextOwner
 	xor a
 	ld [H_AUTOBGTRANSFERENABLED],a ; disable continuous WRAM to VRAM transfer each V-blank
 CloseTextDisplayAfterWindowHide::

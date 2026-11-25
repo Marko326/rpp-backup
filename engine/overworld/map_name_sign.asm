@@ -76,9 +76,40 @@ PrimeMapNameSignForWarpPad::
 	ld a, [wFlags_D733]
 	bit 7, a
 	ret nz
+	; Postpone the warp-pad name Window until after the Flash Yes/No
+	; dialogue. Fly retains its established early-sign behavior.
+	ld a, [wFlashCaveVisitState]
+	bit 7, a
+	ret nz
 	jp UpdateMapNameSign
 
+; REF-375Q: draw only the new landmark's sign while Flash already owns
+; the text Window. This is a pure name-resolution/render entry, NOT a call
+; to UpdateMapNameSign (which would recurse into the Flash question).
+; The sign uses VRAM bank 1 glyphs; after the VBlank transfer it can remain
+; visible while CloseTextDisplay reloads bank 0 map and sprite graphics.
+FlashPromptPrepareMapNameSign375Q::
+	; Stop the text engine's continuous bank-0 Window transfers before
+	; publishing the bank-1 sign, or the next VBlank would overwrite it.
+	xor a
+	ld [H_AUTOBGTRANSFERENABLED],a
+	ld [wMapNameSignTimer],a
+	ld hl,wFlashCaveVisitState
+	res 6,[hl]
+	; Reuse just the already-established name resolution/drawing branch.
+	; Do not invoke the outer prompt/timer-entry logic recursively.
+	call UpdateMapNameSign.mapChanged
+	ld a,[wMapNameSignTimer]
+	and a
+	ret z ; no sign: let the standard close hide the text Window
+	ld hl,wFlashCaveVisitState
+	set 6,[hl] ; one-shot permission to preserve the prepared Window
+	ret
+
 UpdateMapNameSign::
+	; A pending Flash question completes its own text/sprite restore.
+	; If it prepared a sign, the outer frame only decrements its timer.
+	callab JohtoFlashEntryPrompt375N
 ; Called once per normal overworld frame.
 ; A raw map change triggers a fresh Town Map landmark lookup; the popup appears only
 ; when the resolved name pointer actually changes.
