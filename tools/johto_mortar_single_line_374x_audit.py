@@ -27,7 +27,7 @@ def audit(root: Path, overrides: dict[str, str] | None = None) -> list[str]:
     issues: list[str] = []
     def check(condition: bool, label: str) -> None:
         if not condition: issues.append(label)
-    check(any(f'db "{v}@"' in version for v in ('REF-374X', 'REF-374Y', 'REF-374Z', 'REF-375A', 'REF-375B', 'REF-374')), '374X-version')
+    check(any(f'db "{v}@"' in version for v in ('REF-374X', 'REF-374Y', 'REF-374Z', 'REF-375A', 'REF-375B', 'REF-374', 'REF-375N', 'REF-375P', 'REF-375Q', 'REF-375R', 'REF-375')), '374X-version')
     # Two distinct special identities remain. Real Gold 1F Inside/Outside map IDs
     # must continue resolving to separate keys; B1F and 2F have normal floors.
     for identity, label, text in EXPECTED:

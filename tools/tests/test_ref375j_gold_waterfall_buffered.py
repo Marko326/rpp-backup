@@ -28,7 +28,7 @@ def inspect(src):
     def ensure(ok, reason):
         if not ok: problems.append(reason)
     code = src['vb'].split('JohtoMtMortarAnimateCaveWater374M:',1)[1].split('; This is the last vblank',1)[0]
-    ensure(any(f'db "{v}"' in src['version'] for v in ('REF-375K@', 'REF-375L@', 'REF-374@', 'REF-375L@')), '375K/L/M developer version')
+    ensure(any(f'db "{v}"' in src['version'] for v in ('REF-375K@', 'REF-375L@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-375L@')), '375K/L/M developer version')
     for token in (
         'cp JOHTO_RUNTIME_MAP_HANDLE', 'cp MAP_REGION_JOHTO',
         'cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID',

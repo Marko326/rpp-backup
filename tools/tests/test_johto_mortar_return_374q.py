@@ -23,6 +23,9 @@ def test_full_mortar_return_contract():
 ])
 def test_mutation_rejected(rel,old,new):
     txt=(ROOT/rel).read_text()
+    # The release and its next development candidate share this geometry contract.
+    if rel == 'data/game_version.asm' and 'db "REF-375@"' in txt:
+        old = 'db "REF-375@"'
     assert old in txt, 'mutation must actually change the source'
     with pytest.raises(AssertionError):
         verify(ROOT,{rel:txt.replace(old,new,1)})

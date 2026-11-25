@@ -76,7 +76,7 @@ def issues(s):
         result.append('obsolete Mt.Mortar exception still present')
     if s['menu'].count('callba GetCurrentMapNameForSaveScreen') != 2:
         result.append('Save/Continue no longer use shared name reader')
-    if not any(f'db "{v}"' in s['version'] for v in ('REF-375L@', 'REF-374@')):
+    if not any(f'db "{v}"' in s['version'] for v in ('REF-375L@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@')):
         result.append('developer version missing')
     return result
 

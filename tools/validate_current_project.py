@@ -213,6 +213,8 @@ def main(argv: list[str] | None = None) -> int:
         ('Dig/Escape Rope bank ABI', [sys.executable, 'tools/johto_escape_374h_bank_abi_audit.py', '--root', '.']),
         ('Dig/Escape Rope registered destinations', [sys.executable, 'tools/johto_escape_374g_audit.py', '--root', '.']),
         ('Mt Mortar tile animation / map identity', [sys.executable, 'tools/johto_mortar_name_water_374m_audit.py', '--root', '.']),
+        ('REF-375 Flash Yes/No / cave visit / map-sign order',
+         [sys.executable, 'tools/johto_auto_flash_375n_audit.py', '--root', '.']),
         ('Johto Gold Strength effects / Kanto isolation', [sys.executable, 'tools/johto_strength_gold_dust_369l_audit.py', '--root', '.']),
         ('ASM local-symbol preflight', [sys.executable, 'tools/asm_symbol_preflight.py']),
         ('active map table-length preflight', [sys.executable, 'tools/johto_table_assert_preflight.py', '--root', '.']),
@@ -220,7 +222,7 @@ def main(argv: list[str] | None = None) -> int:
         ('active map sign / SAVE location contracts', [sys.executable, 'tools/johto_map_name_sign_audit.py', '--project', '.']),
     ]
     checks = historical_checks if args.historical else active_checks
-    print(f'Mode: {"historical milestone" if args.historical else "current REF-374"} '
+    print(f'Mode: {"historical milestone" if args.historical else "current REF-375"} '
           f'({len(checks)} source checks); legacy milestones remain available via --historical', flush=True)
     for label, command in checks:
         name, code, output = run_command(label, command, env)

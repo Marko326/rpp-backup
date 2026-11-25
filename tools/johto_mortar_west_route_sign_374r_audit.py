@@ -29,7 +29,7 @@ def check(root=ROOT, overrides=None):
     name=txt(MAPSIGN)
     body=name.split('UpdateMapNameSign::',1)[1].split('.CompareNamePointer',1)[0]
     sign_block=body.split('ld a, [wMapNameSignFloor]',1)[-1].split('\n.newLandmark\n',1)[0]
-    ck('target-version', any(tag in txt('data/game_version.asm') for tag in ('REF-374R@','REF-374S@','REF-374U@','REF-374V@','REF-374W@', 'REF-374X@', 'REF-374Y@', 'REF-374Z@', 'REF-374@')))
+    ck('target-version', any(tag in txt('data/game_version.asm') for tag in ('REF-374R@','REF-374S@','REF-374U@','REF-374V@','REF-374W@', 'REF-374X@', 'REF-374Y@', 'REF-374Z@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@')))
     ck('current-raw-map-change-detected', 'call .GetIdentityKey' in body and 'ld [wMapNameSignLastMap], a' in body)
     ck('popup-only-on-identity-change', 'jr nz, .mapChanged' in body and
        'cp b\n\tjr nz, .newLandmark' in body and 'jp .sameLandmark' in sign_block)

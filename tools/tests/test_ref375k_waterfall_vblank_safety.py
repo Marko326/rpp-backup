@@ -53,7 +53,7 @@ def permitted(ly, mode, vram_bank):
 
 def test_gates_before_any_vram_read_or_write():
     assert inspect(src()) == []
-    assert any(v in (ROOT/'data/game_version.asm').read_text() for v in ('REF-375K@', 'REF-375L@', 'REF-374@', 'REF-375L@'))
+    assert any(v in (ROOT/'data/game_version.asm').read_text() for v in ('REF-375K@', 'REF-375L@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-375L@'))
 
 
 @pytest.mark.parametrize('ly,mode,bank,expected', [

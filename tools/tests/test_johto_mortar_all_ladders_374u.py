@@ -99,5 +99,6 @@ def test_ladder_warp_source_coordinate_mutation_rejected(path, old, new):
 def test_wrong_version_rejected():
     path = 'data/game_version.asm'
     text = (ROOT/path).read_text()
-    assert 'db "REF-374@"' in text
-    assert audit(ROOT, {path: text.replace('db "REF-374@"', 'db "REF-BAD@"', 1)})[0]
+    marker = 'db "REF-375@"' if 'db "REF-375@"' in text else 'db "REF-374@"'
+    assert marker in text
+    assert audit(ROOT, {path: text.replace(marker, 'db "REF-BAD@"', 1)})[0]

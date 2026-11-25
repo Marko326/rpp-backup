@@ -58,5 +58,8 @@ def test_b1f_and_2f_keep_original_individual_centering():
 ])
 def test_bad_branches_and_scope_are_rejected(path, old, new):
     source = (ROOT / path).read_text()
+    # The release and its next development candidate share this geometry contract.
+    if path == VERSION and 'db "REF-375@"' in source:
+        old = 'db "REF-375@"'
     assert old in source
     assert audit(ROOT, {path: source.replace(old, new, 1)}), (path, old)

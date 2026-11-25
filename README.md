@@ -1,3 +1,9 @@
+# CLEAN REF-375｜暗洞 Flash 自动询问正式收口
+
+正式基线为用户导出 `常规功能备份` HEAD `011370c65f458ffd6481bc0caa3702926f29388d`（REF-374@）；当前输入 `REF-375S.patch` 与已提供 375S Worktree 对应。目标 `REF-375@`，保留 375S 运行实现；未纳入 REF-375T Pokey Flash 测试夹具，原有战斗测试保留。关东须 Boulder Badge 与队伍 Flash，城都只检查队伍 Flash；Yes 采用 Gold 音效及全白峰值地点牌接力，No 保持黑暗并直接交接。用户认可 375S 过渡观感并明确要求静态审查后收口，不代表全场景设备验收。详见 `docs/CLEAN_REF375_AUTO_FLASH_FINAL_REVIEW.md`。累计功能与工具差异按模式 A 双提交交付，用户自行编译与 Commit/Push。
+
+---
+
 # CLEAN REF-374｜擂钵山 R2 与场地技能正式收口准备
 
 当前正式目标游戏标记为 `REF-374@`，源自用户已应用的 `REF-375M@` 工作副本；最近正式提交据项目导出记录为 `REF-373@ / c05a4fc9...`。本轮只整理版本和开发交接，**不更改 Waterfall、Flash、Warp 或图块运行算法**。当前用户明确暂缓的自动 Flash 以及 Gold 完整事件层不计入本次清理范围。全仓历史审计仍有失败，详细结果与最小设备复测边界见 `docs/CLEAN_REF374_MT_MORTAR_FINAL_ACCEPTANCE.md`。累计差异包含工具脚本，按模式 A 双提交交付；ROM 构建与 Git Commit/Push 由用户自行完成。

@@ -44,7 +44,7 @@ def validate(s):
                  'cp 2 ; Waterfall is entered from the Surf state only',
                  'call JohtoMtMortarOutsideRoleAhead374L','cp 9 ; Gold WATERFALL only'):
         check(term in t, f'target missing {term}')
-    if any(v in s['version'] for v in ('REF-375D@', 'REF-375E@', 'REF-375F@', 'REF-375G@', 'REF-375H@', 'REF-375I@', 'REF-375J@', 'REF-375K@', 'REF-375L@', 'REF-374@')):
+    if any(v in s['version'] for v in ('REF-375D@', 'REF-375E@', 'REF-375F@', 'REF-375G@', 'REF-375H@', 'REF-375I@', 'REF-375J@', 'REF-375K@', 'REF-375L@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@')):
         check('JohtoMortarWaterfallBadgeAllowed375B' not in s['cave'], 'no Waterfall badge helper')
     else:
         check('bit 7, a ; Rising Badge' in s['cave'], 'legacy Rising Badge gate')
@@ -57,7 +57,7 @@ def validate(s):
         check(term in s['inject'],f'forced movement {term}')
     check('call JohtoMtMortarOutsideRoleAt374L' in s['after'] and 'cp 9' in s['after'], 'stop on top-water')
     for key in ('land','surf'):
-        if any(v in s['version'] for v in ('REF-375C@', 'REF-375D@', 'REF-375E@', 'REF-375F@', 'REF-375G@', 'REF-375H@', 'REF-375I@', 'REF-375J@', 'REF-375K@', 'REF-375L@', 'REF-374@')):
+        if any(v in s['version'] for v in ('REF-375C@', 'REF-375D@', 'REF-375E@', 'REF-375F@', 'REF-375G@', 'REF-375H@', 'REF-375I@', 'REF-375J@', 'REF-375K@', 'REF-375L@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@')):
             # New Gold CURRENT_DOWN feedback allows controlled waterfall entry
             # from genuine Surf cells; ascent still requires the MOVING state.
             scoped = (s[key].split('\n.ordinaryTarget\n', 1)[1].split('\n.ordinaryRole\n', 1)[0]
@@ -75,7 +75,7 @@ def validate(s):
     check('callab JohtoMortarWaterfallTarget375B' in s['a'] and 'ld d, WATERFALL' in s['a'] and
           'call HasPartyMove' in s['a'] and
           ('callab JohtoMortarWaterfallBadgeAllowed375B' in s['a']
-           if not any(v in s['version'] for v in ('REF-375D@', 'REF-375E@', 'REF-375F@', 'REF-375G@', 'REF-375H@', 'REF-375I@', 'REF-375J@', 'REF-375K@', 'REF-375L@', 'REF-374@')) else
+           if not any(v in s['version'] for v in ('REF-375D@', 'REF-375E@', 'REF-375F@', 'REF-375G@', 'REF-375H@', 'REF-375I@', 'REF-375J@', 'REF-375K@', 'REF-375L@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@')) else
            'JohtoMortarWaterfallBadgeAllowed375B' not in s['a']),
           'A-button known-move and badge policy')
     check(('callba JohtoMortarWaterfallMenu375B' in s['menu'] or 'callba JohtoMortarWaterfallPartyAction375F' in s['menu']) and 'dw .waterfall' in s['menu'], 'party menu route')
@@ -86,7 +86,7 @@ def validate(s):
     check('call JohtoIcePathInjectSlideInput368F' in s['ice'] and
           'callab JohtoMortarWaterfallInjectInput375B' in s['ice'], 'ice path unaffected')
     check('wWaterfallClimbing::' in s['wram'] and 'wPokedexViewForm::' in s['wram'], 'existing WRAM alias')
-    check('db "REF-375B@"' in s['version'] or 'db "REF-375C@"' in s['version'] or 'db "REF-375D@"' in s['version'] or 'db "REF-375E@"' in s['version'] or 'db "REF-375F@"' in s['version'] or 'db "REF-375G@"' in s['version'] or 'db "REF-375H@"' in s['version'] or 'db "REF-375I@"' in s['version'] or 'db "REF-375J@"' in s['version'] or 'db "REF-375K@"' in s['version'] or 'db "REF-375L@"' in s['version'] or 'db "REF-374@"' in s['version'], 'version')
+    check('db "REF-375B@"' in s['version'] or 'db "REF-375C@"' in s['version'] or 'db "REF-375D@"' in s['version'] or 'db "REF-375E@"' in s['version'] or 'db "REF-375F@"' in s['version'] or 'db "REF-375G@"' in s['version'] or 'db "REF-375H@"' in s['version'] or 'db "REF-375I@"' in s['version'] or 'db "REF-375J@"' in s['version'] or 'db "REF-375K@"' in s['version'] or 'db "REF-375L@"' in s['version'] or 'db "REF-374@"' in s['version'] or ('db "REF-375N@"' in s['version'] or 'db "REF-375@"' in s['version']), 'version')
     return e
 
 

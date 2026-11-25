@@ -1,3 +1,8 @@
+## REF-375｜暗洞自动 Flash：访问状态、Bank ABI 与 Window 交接
+- LoadMapHeader 仅登记待询问；正常地图帧处理对话，Warp Pad 预地点牌遇 pending bit7 必须退让。`$CC95` 低六位为洞穴家族、bit6 一次性地点牌接力、bit7 待询问，不得移位或进入 SRAM。查真实四招式槽，勿改变 Party 游标。
+- 不可在 Flash 回调中递归 `UpdateMapNameSign`，也不可跳过保存 ROM Bank 或 `call CloseTextDisplay`；使用 `push af` + `jp CloseTextDisplay`，标准 HOME 恢复地图和精灵。bit6 仅有效地点牌置位，并在关闭入口消耗；无有效地点牌仍正常隐藏。
+- Yes 不提前隐藏 Window，也不在渐显后才画地点牌；全白时停止自动 BG 传输并执行仅解析/绘制的接力，之后渐显。No 不播放音效或改变照明。CGB `$FE` 仅 palette7 保持 UI 正常色序，DMG 全局色序不变。
+- 旧静态检查曾把递归接力、提前隐藏作为合同，不能拦截相反的视觉回归。最终门禁检查真实分支、全白时序、接力位和 Bank 栈并进行负向注入。源码 PASS 不证明设备帧时序、ROM0 容量或实机效果。详细见 `docs/CLEAN_REF375_AUTO_FLASH_FINAL_REVIEW.md`。
 
 ## REF-374 审计入口修复注意（候选）
 - 正式 REF-374 的 74 图和已开放 Waterfall 与早期 374K/374V 冻结合同互斥，不能靠广泛修改旧断言或删除检查制造全绿。

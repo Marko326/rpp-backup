@@ -39,6 +39,9 @@ def test_both_area_names_fit_18_character_text_interior():
 ])
 def test_invalid_source_is_detected(path,original,broken):
     original_text=(ROOT / path).read_text()
+    # The release and its next development candidate share this geometry contract.
+    if path == VERSION and 'db "REF-375@"' in original_text:
+        original = 'db "REF-375@"'
     assert original in original_text
     override={path:original_text.replace(original,broken,1)}
     assert audit(ROOT, override), (path,original)

@@ -1,3 +1,9 @@
+## CLEAN REF-375@｜暗洞 Flash 自动询问（正式提交准备）
+- [x] 关东 Rock Tunnel 两层需 Boulder Badge 与队伍 Flash；城都 Dark Cave 两图及 Mt. Mortar 四层只需队伍 Flash；同一家族单次访问只问一次，非目标地图清除访问状态。
+- [x] Yes 使用第一只会 Flash 的成员昵称、Gold SFX、白光峰值地点牌交接；No 保持黑暗并直接交接；保留手动 Flash 徽章、标准关闭栈、CGB UI palette7 和 WRAM `$CC95` 地址。
+- [x] 统一正式版本及现行工具门禁；不引入 375T 临时测试夹具。
+- [ ] 用户本轮选择不做设备验证；ROM/MAP/BANK0、CGB/DMG、全部入口、同洞切层、SAVE/CONTINUE、Warp Pad 和手动 Flash 实际运行仍未验证。Gold NPC、道具、事件与 HM07 为独立后续任务。
+- 审查证据、未覆盖风险及命令见 `docs/CLEAN_REF375_AUTO_FLASH_FINAL_REVIEW.md`。
 
 ## REF-374 审计工具修复候选（未提交）
 - 对导出显示的 116 条工具反向 Worktree 差异执行恢复验证；修正正式 `REF-374@` 统一审计入口。

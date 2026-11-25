@@ -41,7 +41,7 @@ def audit(root: Path) -> list[str]:
     ck=lambda ok,desc: errors.append(desc) if not ok else None
     ck('INCLUDE "engine/johto_escape_374g.asm"' in main,'floating ROMX helper not included')
     ck('SECTION "REF374G Johto Eight-Map Escape", ROMX' in code,'escape helper no ROMX section')
-    ck(any(f'db "{v}"' in read('data/game_version.asm') for v in ('REF-374G@', 'REF-374H@', 'REF-374I@', 'REF-374J@', 'REF-374L@', 'REF-374M@', 'REF-374N@', 'REF-374O@', 'REF-374P@', 'REF-374U@', 'REF-374V@', 'REF-374W@', 'REF-374X@', 'REF-374Y@', 'REF-374Z@', 'REF-374@')), 'wrong development version')
+    ck(any(f'db "{v}"' in read('data/game_version.asm') for v in ('REF-374G@', 'REF-374H@', 'REF-374I@', 'REF-374J@', 'REF-374L@', 'REF-374M@', 'REF-374N@', 'REF-374O@', 'REF-374P@', 'REF-374U@', 'REF-374V@', 'REF-374W@', 'REF-374X@', 'REF-374Y@', 'REF-374Z@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@')), 'wrong development version')
     for name in EVENTS:
         sym='EVENT_JOHTO_ESCAPE_'+name
         ck(re.search(r'(?m)^\s*const '+sym+r'\s',constants) is not None,'unreserved '+sym)

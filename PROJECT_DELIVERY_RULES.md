@@ -1,3 +1,11 @@
+# CLEAN REF-375｜当前正式清理交付
+
+最高优先级为 `RPP_PROJECT_CONTEXT/03_PROJECT_REQUIREMENTS.txt`。当前 `REF-375S@` → `REF-375@`；正式基线为导出 `常规功能备份` HEAD `011370c65f458ffd6481bc0caa3702926f29388d`（REF-374@）。累计工具与运行代码差异执行模式 A：单 ZIP 三份 PATCH、两份 TXT，01 增量与 03 全量互斥，02 只暂撤工具及相关维护文档；第一笔功能 Commit 后 `git apply -R 02` 再提交工具。无 375T 夹具、未编译或 Commit/Push。静态审查与设备边界见 `docs/CLEAN_REF375_AUTO_FLASH_FINAL_REVIEW.md`。
+
+---
+
+## 历史正式清理记录（以下旧规则不作为本轮操作指令）
+
 # CLEAN REF-374｜当前正式清理交付说明
 
 项目最高优先级以 `RPP_PROJECT_CONTEXT/03_PROJECT_REQUIREMENTS.txt` 为准；当前由 REF-375M@ 收口为 REF-374@，分支 `常规功能备份`，最近正式 HEAD 以用户导出记录 `c05a4fc9714195983a3c0575c961081e80487ad2` 为基线。累计包含游戏运行代码和 tools 审计，执行模式 A（3 份 PATCH + 2 份 TXT、一 ZIP、两笔用户自主 Git Commit），禁止把两份正向补丁叠加。详见 `docs/CLEAN_REF374_MT_MORTAR_FINAL_ACCEPTANCE.md`。

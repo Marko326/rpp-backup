@@ -22,7 +22,7 @@ def check(asm):
 
 def test_both_field_move_entries_keep_dynamic_name_and_title_case():
     assert check(parts())
-    assert 'db "REF-374@"' in (ROOT / "data/game_version.asm").read_text()
+    assert any(f'db "{tag}"' in (ROOT / "data/game_version.asm").read_text() for tag in ('REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@'))
 
 
 def test_wrong_uppercase_and_hardcoded_mon_cannot_pass():

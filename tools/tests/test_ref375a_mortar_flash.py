@@ -63,7 +63,7 @@ def validate(s):
 def test_flash_only_all_four_maps_and_dark_cave_unchanged():
     assert validate(scopes()) == []
     version = source("data/game_version.asm")
-    assert any(f'db "{v}"' in version for v in ("REF-375A@", "REF-375B@", "REF-375C@", "REF-375D@", "REF-375E@", "REF-375F@", "REF-375G@", "REF-375H@", "REF-375I@", "REF-375J@", "REF-375K@", "REF-375L@", "REF-374@"))
+    assert any(f'db "{v}"' in version for v in ("REF-375A@", "REF-375B@", "REF-375C@", "REF-375D@", "REF-375E@", "REF-375F@", "REF-375G@", "REF-375H@", "REF-375I@", "REF-375J@", "REF-375K@", "REF-375L@", "REF-374@", "REF-375N@", "REF-375R@", "REF-375@"))
     # Freeze the original Flash-only stage without forbidding the next milestone.
     if 'db "REF-375A@"' in version:
         assert "JOHTO_MORTAR_WATERFALL_ARMED" not in source("constants/johto_fixed_map_ids.asm")

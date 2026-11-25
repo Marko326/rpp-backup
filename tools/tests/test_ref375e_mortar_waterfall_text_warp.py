@@ -36,7 +36,7 @@ def validate(s):
     def require(cond, reason):
         if not cond:
             errors.append(reason)
-    require('db "REF-374@"' in s['version'], 'current CLEAN REF-374 release version')
+    require(any(f'db "{tag}"' in s['version'] for tag in ('REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@')), 'current CLEAN REF-374 release version')
     for name in ('a', 'party'):
         marker = '.cannotWaterfall' if name == 'a' else '.notHere'
         fragment = s[name].split('ld hl, UsedWaterfallTxt', 1)[-1].split('\n'+marker+'\n', 1)[0]
@@ -98,6 +98,9 @@ def test_safe_party_text_and_tail_close():
 ])
 def test_mutated_bad_lifecycle_is_rejected(section, old, new):
     s = sources()
+    if section == 'version' and 'REF-375@' in s['version']:
+        old = 'REF-375@'
+        new = 'REF-BAD@'
     assert old in s[section], (section, old)
     s[section] = s[section].replace(old, new, 1)
     assert validate(s), (section, old)

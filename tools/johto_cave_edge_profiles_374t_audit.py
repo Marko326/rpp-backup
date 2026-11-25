@@ -107,7 +107,7 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
     runtime=data(RUNTIME).decode('utf8')
     version=data(VERSION).decode('utf8')
     constants=data('constants/region_map_constants.asm').decode('utf8')
-    ck(any('db "'+v+'"' in version for v in ('REF-374U@','REF-374V@','REF-374W@', 'REF-374X@', 'REF-374Y@', 'REF-374Z@', 'REF-375A@', 'REF-375B@', 'REF-374@')), 'requires REF-374U/V/W development build label')
+    ck(any('db "'+v+'"' in version for v in ('REF-374U@','REF-374V@','REF-374W@', 'REF-374X@', 'REF-374Y@', 'REF-374Z@', 'REF-375A@', 'REF-375B@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@')), 'requires REF-374U/V/W development build label')
     ck('DEF JOHTO_DARK_CAVE_WIDTH EQU 20' in constants and
        'DEF JOHTO_DARK_CAVE_HEIGHT EQU 18' in constants and
        'DEF JOHTO_DARK_CAVE_BLACKTHORN_WIDTH EQU 15' in constants,

@@ -1,3 +1,9 @@
+# CLEAN REF-375｜暗洞 Flash 自动询问
+
+关东岩山隧道两层在未照明且队伍成员已学会 Flash、取得 Boulder Badge 时询问；城都黑暗穴两图和擂钵山四层暂不检查自动 Flash 徽章。每个洞穴家族每次访问最多询问一次；出洞重进重新判断。Yes 显示实际成员昵称，播放 Gold Flash 音效并在白光峰值切换地点牌；No 保持黑暗并直接交接地点牌。手动 Flash、其他场地技能、地图及存档布局不改。用户认可 375S 过渡观感，完整设备验证未执行；见 `docs/CLEAN_REF375_AUTO_FLASH_FINAL_REVIEW.md`。
+
+---
+
 # CLEAN REF-372｜TM/HM 机器与升级招式整理（正式候选）
 
 > **唯一对外发布标签：`REF-372@`。** 上一次正式版本为 `REF-371@`（分支 `常规功能备份`；导出记录 HEAD `58d15635e269d0e5d51365894decc22935002aec`）。开发过程中的字母后缀只是未提交候选，不代表独立的 Git 版本；正式结果见 `docs/CLEAN_REF372_TMHM_FINAL_ACCEPTANCE.md`。
