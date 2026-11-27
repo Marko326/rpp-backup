@@ -29,7 +29,7 @@ def issues(s):
     rows = re.findall(r'^\s*johto_map_profile\s+([01]),\s*(\d+),\s*([^,]+),\s*(\d+)\s*;\s*slot\s*(\d+)', profiles, re.M)
     # Slot 0-4 don't all use explicit comments, so also validate total count.
     all_profiles = re.findall(r'^\s*johto_map_profile\s+([01]),\s*(\d+),\s*([^,]+),\s*(\d+)', profiles, re.M)
-    if len(all_profiles) != 74:
+    if len(all_profiles) != 82:
         result.append('map profile table length changed')
     else:
         for slot in range(70, 74):
@@ -41,7 +41,7 @@ def issues(s):
     fly = s['fly']
     entries = fly.split('JohtoPilotTownMapEntries::', 1)[1].split('JohtoPilotTownMapEntriesEnd::', 1)[0]
     town_entries = re.findall(r'^\s*db\s+(\d+),\s*(\d+)[^\n]*\n\s*dw\s+(\w+)', entries, re.M)
-    if len(town_entries) != 74:
+    if len(town_entries) != 82:
         result.append('Town Map entry count changed')
     else:
         for slot in range(70, 74):
@@ -55,7 +55,7 @@ def issues(s):
         code = line.split(';', 1)[0].strip()
         if code.startswith('db '):
             browse_indices.extend(int(v.strip()) for v in code[3:].split(','))
-    if len(browse_indices) != 74:
+    if len(browse_indices) != 82:
         result.append('Town Map browse slot count changed')
     else:
         if browse_indices[70:74] != [33] * 4:
@@ -69,14 +69,14 @@ def issues(s):
     if 'JohtoPilotMtMortarName:: db "Mt.Mortar@"' not in fly:
         result.append('Mt.Mortar display name missing')
     contract = json.loads(s['contract'])
-    for item in contract['active_maps'][-4:]:
+    for item in contract['active_maps'][70:74]:
         if item.get('town_map_name') != 'Mt.Mortar' or item.get('name') != 'Mt.Mortar':
             result.append('map name contract does not match Mt.Mortar')
     if "('Mt.Mortar', 'Route 42')" in s['audit']:
         result.append('obsolete Mt.Mortar exception still present')
     if s['menu'].count('callba GetCurrentMapNameForSaveScreen') != 2:
         result.append('Save/Continue no longer use shared name reader')
-    if not any(f'db "{v}"' in s['version'] for v in ('REF-375L@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@')):
+    if not any(f'db "{v}"' in s['version'] for v in ('REF-375L@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-376E@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@')):
         result.append('developer version missing')
     return result
 

@@ -52,7 +52,7 @@ def audit(root: Path, overrides: dict[str, str] | None = None) -> list[str]:
     early = sign.split('PrimeMapNameSignForWarpPad::',1)[-1].split('UpdateMapNameSign::',1)[0]
     frame = home.split('OverworldLoopLessDelay::',1)[-1].split('call JoypadOverworld',1)[0]
 
-    gate('db "REF-375@"' in version, 'release version must be REF-375@')
+    gate(any(f'db "{v}"' in version for v in ('REF-375@', 'REF-376E@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@')), 'unsupported Flash contract version')
     gate('callab TryAutoFlashBeforeMapPalette375N' in bridge and
          bridge.count('callab TryAutoFlashBeforeMapPalette375N') == 1,
          'both physical regions must prepare through one early map-header hook')

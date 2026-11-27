@@ -201,6 +201,12 @@ def main(argv: list[str] | None = None) -> int:
     # not let contradictory staged/disabled-feature expectations block current
     # geometry, Field Move and data audits.
     active_checks = [
+        ('REF-376M Whirl Islands cave-mouth arrival / waterfall animation stage',
+         [sys.executable, 'tools/johto_whirl_islands_stage_376f.py', '--root', '.'] +
+         (['--gold-root', str(args.gold_root.resolve())] if args.gold_root else [])),
+        ('REF-376E Route41 Whirlpool / A and Party / live collision / bank budget',
+         [sys.executable, 'tools/johto_whirlpool_376a_audit.py', '--root', '.'] +
+         (['--gold-root', str(args.gold_root.resolve())] if args.gold_root else [])),
         ('Mt Mortar 1F fixed sign columns', [sys.executable, 'tools/johto_mortar_fixed_column_374y_audit.py', '--root', '.']),
         ('Mt Mortar full one-line signs', [sys.executable, 'tools/johto_mortar_single_line_374x_audit.py', '--root', '.']),
         ('Mt Mortar three source anchors / escape / signs', [sys.executable, 'tools/johto_mortar_escape_sign_374w_audit.py', '--root', '.']),
@@ -220,9 +226,16 @@ def main(argv: list[str] | None = None) -> int:
         ('active map table-length preflight', [sys.executable, 'tools/johto_table_assert_preflight.py', '--root', '.']),
         ('Warp / Field Move public entry', [sys.executable, 'tools/johto_warp_field_entry_gate.py', '--root', '.']),
         ('active map sign / SAVE location contracts', [sys.executable, 'tools/johto_map_name_sign_audit.py', '--project', '.']),
+        ('ROM0 relief / capacity evidence', [sys.executable, 'tools/johto_rom0_space_preflight.py', '--root', '.']),
     ]
+    active_checks.append(('all registered Johto Gold seam geometry / viewport bounds',
+        [sys.executable, 'tools/johto_active_seam_coverage_gate_291.py', '--geometry'] +
+        (['--gold-root', str(args.gold_root.resolve())] if args.gold_root else [])))
+    if args.gold_root:
+        active_checks.append(('all active Gold map borders',
+            [sys.executable, 'tools/johto_gold_outdoor_border_audit_339.py', '--gold-root', str(args.gold_root.resolve())]))
     checks = historical_checks if args.historical else active_checks
-    print(f'Mode: {"historical milestone" if args.historical else "current REF-375"} '
+    print(f'Mode: {"historical milestone" if args.historical else "current REF-376"} '
           f'({len(checks)} source checks); legacy milestones remain available via --historical', flush=True)
     for label, command in checks:
         name, code, output = run_command(label, command, env)
@@ -234,6 +247,12 @@ def main(argv: list[str] | None = None) -> int:
     if not args.skip_pytest:
         current_names = (
             'test_ref375*.py',
+            'test_ref376a_whirlpool.py',
+            'test_ref376o_rom0.py',
+            'test_ref376b_visual.py',
+            'test_ref376f_whirl_islands_stage.py',
+            'test_johto_active_seam_coverage_gate_291.py',
+            'test_johto_gold_outdoor_border_audit_339.py',
             'test_johto_mortar_fixed_column_374y.py',
             'test_johto_mortar_single_line_374x.py',
             'test_johto_mortar_escape_sign_374w.py',
@@ -244,6 +263,7 @@ def main(argv: list[str] | None = None) -> int:
             'test_johto_mortar_west_route_sign_374r.py',
             'test_johto_mortar_name_water_374m.py',
             'test_johto_save_location_name.py',
+            'test_johto_map_name_sign_258.py',
             'test_johto_warp_field_entry_gate.py',
             'test_ref374_current_tool_gate.py',
         )

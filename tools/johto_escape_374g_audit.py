@@ -41,7 +41,7 @@ def audit(root: Path) -> list[str]:
     ck=lambda ok,desc: errors.append(desc) if not ok else None
     ck('INCLUDE "engine/johto_escape_374g.asm"' in main,'floating ROMX helper not included')
     ck('SECTION "REF374G Johto Eight-Map Escape", ROMX' in code,'escape helper no ROMX section')
-    ck(any(f'db "{v}"' in read('data/game_version.asm') for v in ('REF-374G@', 'REF-374H@', 'REF-374I@', 'REF-374J@', 'REF-374L@', 'REF-374M@', 'REF-374N@', 'REF-374O@', 'REF-374P@', 'REF-374U@', 'REF-374V@', 'REF-374W@', 'REF-374X@', 'REF-374Y@', 'REF-374Z@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@')), 'wrong development version')
+    ck(any(f'db "{v}"' in read('data/game_version.asm') for v in ('REF-374G@', 'REF-374H@', 'REF-374I@', 'REF-374J@', 'REF-374L@', 'REF-374M@', 'REF-374N@', 'REF-374O@', 'REF-374P@', 'REF-374U@', 'REF-374V@', 'REF-374W@', 'REF-374X@', 'REF-374Y@', 'REF-374Z@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-376E@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@')), 'wrong development version')
     for name in EVENTS:
         sym='EVENT_JOHTO_ESCAPE_'+name
         ck(re.search(r'(?m)^\s*const '+sym+r'\s',constants) is not None,'unreserved '+sym)
@@ -96,7 +96,7 @@ def audit(root: Path) -> list[str]:
     apply=code.split('JohtoEscapeApply374G::',1)[-1]
     ck('call JohtoEscapeAllowed374G' in apply and 'jp nc, SoftReset' in apply,
        'invalid midway state falls to last center')
-    ck(apply.count('FLYWARP_DATA ') == len(COORDS) + 3,'wrong landing count')
+    ck(apply.count('FLYWARP_DATA ') == len(COORDS) + 3 + 4,'wrong landing count')
     for coord in COORDS:
         ck('FLYWARP_DATA '+coord in apply,'missing / changed safe landing '+coord)
     ck('ld [wCurLocalMapID], a' in apply and 'ld [wDestinationMap], a' in apply and

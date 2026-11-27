@@ -2,7 +2,7 @@
 """Fail-closed preflight for *all active* Johto map-name popups.
 
 Checks the stable-ID runtime roster, the neutral-gate filter, each named
-landmark dispatch and literal, and the Town Map name table used for Save/Continue.
+landmark dispatch, literal and explicit floor identity, and the Town Map name table used for Save/Continue.
 This is an ASM source audit; it does not emulate the ROM.
 
 Usage: python tools/johto_map_name_sign_audit.py --project .
@@ -72,11 +72,11 @@ def audit(root: Path) -> dict:
               'each newly activated map must have exactly one sign policy')
         for m in maps:
             check('contract_policy_' + m['id'],
-                  set(m) == ({'id', 'role', 'name', 'town_map_name'} if m.get('role') == 'named'
+                  set(m) == ({'id', 'role', 'name', 'town_map_name', 'floor_tag'} if m.get('role') == 'named'
                              else {'id', 'role', 'town_map_name'}) and
                   m.get('role') in ('neutral', 'named') and
                   (m['id'].endswith('_GATE_LOCAL_ID') == (m.get('role') == 'neutral')),
-                  'active gate must be neutral; all other maps need an explicit named policy')
+                  'active gate must be neutral; all other maps need a named and explicit floor policy')
 
         neutral = section(sign, '.IsNeutralMap', '.legacyNeutralMap')
         resolve = section(sign, '.ResolvePhysicalLandmark', '.resolveLegacyLandmark')
@@ -113,6 +113,76 @@ def audit(root: Path) -> dict:
         for target, label in re.findall(r'(?m)^(\.johto\w+)\s*\n\s*ld hl,\s*(\.Johto\w+Name)\s*$', resolve):
             label_targets[target] = label
 
+        # Parse the actual return path, including the shared floor-zero handler.
+        # Do not infer a floor from a target label or from a Town Map name.
+        code = '\n'.join(line.split(';', 1)[0].strip() for line in resolve.splitlines()
+                         if line.split(';', 1)[0].strip())
+        handlers = dict(re.findall(r'(?ms)^(\.johto\w+)\n(.*?)(?=^\.\w+\s*$|\Z)', code))
+        zero_handler = handlers.get('.johtoResolved', '').strip() == 'ld b, 0\nret'
+        check('shared_zero_floor_handler', zero_handler, 'shared no-floor path must set B=0 and return')
+
+        def returned_floor(target):
+            body = handlers.get(target, '').strip()
+            if target == '.johtoRoute32' and body == 'ld hl, .JohtoRoute32Name' and zero_handler:
+                # This is the sole intentional fallthrough to .johtoResolved.
+                if 'ld hl, .JohtoRoute32Name\n.johtoResolved\n' in code:
+                    return '0'
+            if re.fullmatch(r'ld hl, \.Johto\w+Name\n(?:jr|jp) \.johtoResolved', body) and zero_handler:
+                return '0'
+            result = re.fullmatch(r'ld hl, \.Johto\w+Name\nld b, ([^\n]+)\nret', body)
+            return result.group(1) if result else None
+
+        # The name pointer AND floor identity must control popup suppression.
+        transition = section(sign, '.resolveLandmark', '.newLandmark')
+        transition = '\n'.join(line.split(';', 1)[0].strip() for line in transition.splitlines()
+                               if line.split(';', 1)[0].strip())
+        check('floor_change_identity',
+              'ld a, [wMapNameSignNamePtr]\ncp l\njr nz, .newLandmark\n'
+              'ld a, [wMapNameSignNamePtr + 1]\ncp h\njr nz, .newLandmark\n'
+              'ld a, [wMapNameSignFloor]\ncp b\njr nz, .newLandmark\njp .sameLandmark' in transition,
+              'different floors must show a new sign; same name and floor must not duplicate')
+        def instructions(block):
+            return [line.split(';', 1)[0].strip() for line in block.splitlines()
+                    if line.split(';', 1)[0].strip()]
+
+        # Each entry must commit the complete name/floor tuple before rendering
+        # or cancellation. A store in only one branch cannot cover the other.
+        stores = ['ld a, l', 'ld [wMapNameSignNamePtr], a',
+                  'ld a, h', 'ld [wMapNameSignNamePtr + 1], a',
+                  'ld a, b', 'ld [wMapNameSignFloor], a']
+        new = instructions(section(sign, '.newLandmark', '.storeWithoutShowing'))
+        silent = instructions(section(sign, '.storeWithoutShowing', '.sameLandmark'))
+        check('floor_store_new_landmark', new[:len(stores)] == stores,
+              'new landmark must store resolved HL and B before any render/cancel branch')
+        check('floor_store_without_showing', silent == stores,
+              'silent initial resolution must store resolved HL and B before same-landmark cancellation')
+        check('floor_initial_resolution', instructions(section(sign, '.resolveLandmark', '.newLandmark'))[:4] ==
+              ['call .ResolvePhysicalLandmark', 'ld a, [wMapNameSignNamePtr + 1]',
+               'and a', 'jr z, .storeWithoutShowing'],
+              'first named map must initialize the tuple without showing a sign')
+        check('floor_cancel_no_stale_popup', instructions(section(sign, '.sameLandmark', '.CompareNamePointer')) ==
+              ['jp .cancel'] and instructions(section(sign, '.cancel', '.mapChanged')) ==
+              ['xor a', 'ld [wMapNameSignTimer], a', 'jr .hide'],
+              'same/neutral transition retires the visible sign without overwriting the identity')
+        suffix = instructions(section(sign, '.appendFloor', '.copySpecialName'))
+        # Freeze the complete small renderer control flow, not isolated writes:
+        # the two long-name exceptions omit ONLY the basement separator.
+        expected_suffix = [
+            'ld a, [wMapNameSignFloor]', 'and a', 'ret z', 'ld c, a',
+            'bit 7, a', 'jr z, .writeFloorSeparator',
+            'ld de, PokemonMansionName', 'call .CompareNamePointer', 'jr z, .omitFloorSeparator',
+            'ld de, SeafoamIslandsName', 'call .CompareNamePointer', 'jr z, .omitFloorSeparator',
+            '.writeFloorSeparator', 'ld a, c', 'ld [hl], " "', 'inc hl',
+            '.omitFloorSeparator', 'ld a, c', '.checkBasementPrefix',
+            'bit 7, a', 'jr z, .floorNumberReady', 'ld [hl], "B"', 'inc hl', 'and $7f',
+            '.floorNumberReady', 'ld b, a', 'ld c, 0', 'ld a, b', '.countFloorTens',
+            'cp 10', 'jr c, .writeFloorDigits', 'sub 10', 'inc c', 'jr .countFloorTens',
+            '.writeFloorDigits', 'ld b, a', 'ld a, c', 'and a', 'jr z, .writeFloorOnes',
+            'add "0"', 'ld [hli], a', '.writeFloorOnes', 'ld a, b', 'add "0"',
+            'ld [hli], a', 'ld [hl], "F"', 'inc hl', 'ld [hl], "@"', 'ret',
+        ]
+        check('floor_suffix_render', suffix == expected_suffix,
+              'floor renderer must preserve separator exceptions, basement branch, decimal digits and terminator')
         for slot, entry in enumerate(maps):
             ident = entry['id']
             if slot >= len(town_labels):
@@ -124,6 +194,9 @@ def audit(root: Path) -> dict:
                   name_text(town_name) == name_text(entry['town_map_name']),
                   f'slot {slot} uses {town_label}={town_name!r}, expected {entry["town_map_name"]!r}')
             if entry['role'] == 'named':
+                actual_floor = returned_floor(dispatch.get(ident, ''))
+                check('popup_floor_' + ident, actual_floor is not None and actual_floor == entry.get('floor_tag'),
+                      f'actual floor={actual_floor!r}; expected={entry.get("floor_tag")!r}')
                 label = label_targets.get(dispatch.get(ident, ''))
                 actual_name = sign_texts.get(label)
                 check('popup_name_' + ident, actual_name is not None and

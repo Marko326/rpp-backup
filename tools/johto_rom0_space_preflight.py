@@ -6,6 +6,7 @@ from a previous build and cannot certify the present source's linkability.
 """
 from __future__ import annotations
 import argparse
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -51,7 +52,53 @@ def gateway_estimate(block: str) -> int:
     return size
 
 
-def inspect(project: Path, require_fresh_map: bool = False, minimum_rom0_slack: int = 64) -> dict:
+def source_version(project: Path) -> str:
+    """Read the actual db literal, not comments or document version headings."""
+    text = (project / 'data/game_version.asm').read_text(encoding='utf8')
+    matches = re.findall(r'^\s*db\s+"(REF-\d+[A-Z]?)@"\s*(?:;[^\n]*)?$', text, re.M)
+    if len(matches) != 1:
+        raise ValueError('expected exactly one actual game version db literal')
+    return matches[0]
+
+
+def map_version_record(path: Path) -> tuple[str, str]:
+    """RPP's exported version note must identify the actual Red MAP entry."""
+    text = path.read_text(encoding='utf-8-sig')
+    current = re.findall(r'^当前版本[：:]\s*(REF-\d+[A-Z]?)@?\s*$', text, re.M)
+    red = re.findall(r'^\s*-\s+patches/rppred\.map[：:]\s*(REF-\d+[A-Z]?)@?(?:\s*[（(][^\n]*[）)])?\s*$', text, re.M)
+    if len(current) != 1 or len(red) != 1:
+        raise ValueError('version note needs one current version and one patches/rppred.map version')
+    return current[0], red[0]
+
+
+def build_fingerprint(project: Path, map_path: Path) -> dict:
+    """Owner-side reproducibility record, not an attestation of linker execution.
+
+    Hash runtime sources/assets plus the build scripts. Exclude generated gfx,
+    ROM/MAP outputs, audit scripts and export metadata. Record only immediately
+    after a successful clean owner build; never retrofit this to an old MAP.
+    """
+    suffixes = {'.asm', '.png', '.blk', '.bin', '.bst', '.tilecoll', '.kmp', '.link'}
+    dirs = ('audio', 'color', 'constants', 'crysaudio', 'data', 'engine', 'gfx',
+            'home', 'macros', 'maps', 'scripts', 'text', 'pic')
+    paths = {p for p in project.iterdir() if p.is_file() and p.suffix in suffixes}
+    for dirname in dirs:
+        paths.update(p for p in (project / dirname).rglob('*') if p.is_file() and p.suffix in suffixes | {'.map'})
+    for rel in ('Makefile', '.rgbds-version', 'tools/Makefile', 'tools/common.h',
+                'tools/gfx.c', 'tools/scan_includes.c', 'tools/pkmncompress.c'):
+        if (project / rel).is_file():
+            paths.add(project / rel)
+    digest = hashlib.sha256()
+    for path in sorted(paths, key=lambda p: p.relative_to(project).as_posix()):
+        digest.update(path.relative_to(project).as_posix().encode('utf8') + b'\0')
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return {'schema': 1, 'target': 'red', 'version': source_version(project),
+            'source_file_count': len(paths), 'source_sha256': digest.hexdigest(),
+            'map_sha256': hashlib.sha256(map_path.read_bytes()).hexdigest()}
+
+
+def inspect(project: Path, require_fresh_map: bool = False, minimum_rom0_slack: int = 64,
+            version_record: Path | None = None, fingerprint_record: Path | None = None) -> dict:
     project = Path(project)
     issues = []
     warnings = []
@@ -105,6 +152,41 @@ def inspect(project: Path, require_fresh_map: bool = False, minimum_rom0_slack: 
         issues.append('callab no longer matches assessed ROM0 6-byte call ABI')
     if not re.search(r'Bankswitch::(?s:.*?)\.Return\s+pop bc\s+ld a,b\s+ld \[H_LOADEDROMBANK\],a\s+ld \[MBC1RomBank\],a\s+ret', home):
         issues.append('Bankswitch must preserve C/Z flags during bank restoration')
+    # REF-376O preserves the original HOME entry and moves only the middle
+    # of GetMonHeader, after BANK(BaseStats) is already selected. Do not use
+    # callab here: its clobbers would change the public ABI.
+    version_file = project / 'data/game_version.asm'
+    relocation = (version_file.is_file() and any(v in version_file.read_text() for v in ('REF-376O@', 'REF-376P@', 'REF-376@'))) or 'GetMonHeaderBanked376O' in home
+    if relocation:
+        def clean(text):
+            return '\n'.join(code_lines_with_labels(text))
+        def code_lines_with_labels(text):
+            return [line.split(';', 1)[0].strip() for line in text.splitlines()
+                    if line.split(';', 1)[0].strip()]
+        try:
+            wrapper_code = clean(home.split('GetMonHeader::', 1)[1].split('GetPartyMonName2::', 1)[0])
+            expected = ('ld a,[H_LOADEDROMBANK]\npush af\nld a,BANK(BaseStats)\n'
+                        'ld [H_LOADEDROMBANK],a\nld [MBC1RomBank],a\n'
+                        'call GetMonHeaderBanked376O\npop af\nld [H_LOADEDROMBANK],a\n'
+                        'ld [MBC1RomBank],a\nret')
+            if wrapper_code != expected:
+                issues.append('GetMonHeader HOME gateway must select and restore the bank and AF with the original ABI')
+            decoder = (project / 'engine/compact_mon_header.asm').read_text()
+            body = clean(decoder.split('GetMonHeaderBanked376O::', 1)[1].split('ASSERT BANK(GetMonHeaderBanked376O)', 1)[0])
+            # Hash of the comment-free, label-preserving REF-376N middle body;
+            # the only additional instruction allowed is its new final RET.
+            frozen = '93671311b45cd0ae7d826e6f3a4ea8d1945d40b9f75b9497db44d1ef917bb000'
+            if not body.endswith('\nret') or hashlib.sha256(body[:-4].encode()).hexdigest() != frozen:
+                issues.append('GetMonHeader banked decoder differs from frozen original middle body')
+            if ('ASSERT BANK(GetMonHeaderBanked376O) == BANK(BaseStats)' not in decoder or
+                    not re.search(r'SECTION "bank30",ROMX,BANK\[\$30\]\s*\n\s*BaseStats: INCLUDE "data/base_stats.asm"(?:(?!SECTION).)*?INCLUDE "engine/compact_mon_header.asm"', main, re.S)):
+                issues.append('GetMonHeader decoder must share the fixed BaseStats bank $30')
+            predef = clean((project / 'home/predef.asm').read_text())
+            if '.done\npop af\nld [H_LOADEDROMBANK], a\nld [MBC1RomBank], a\nret' not in predef:
+                issues.append('Predef must restore selected bank before returning to banked decoder')
+            metrics['ref376o_decoder_relocation'] = True
+        except (OSError, IndexError) as exc:
+            issues.append('GetMonHeader relocation source missing: ' + str(exc))
     # The attached MAP is a prior successful link, NOT a result from the
     # current sources. Detect its old local-label layout before trusting slack.
     map_path = project / 'patches/rppred.map'
@@ -117,6 +199,11 @@ def inspect(project: Path, require_fresh_map: bool = False, minimum_rom0_slack: 
             new_label = 'CollisionCheckOnWater.johtoSurfNotWater'
             stale = (any(label in rom0.group(1) for label in old_labels)
                      or new_label not in rom0.group(1))
+            if relocation:
+                bank30 = re.search(r'(?ms)^ROMX bank #48:(.*?)(?=^ROMX bank #|^WRAM|\Z)', map_text)
+                marker = bool(bank30 and re.search(r'(?m)^\s+\$[0-9a-fA-F]+ = GetMonHeaderBanked376O\s*$', bank30.group(1)))
+                metrics['map_ref376o_decoder_in_bank30'] = marker
+                stale |= not marker
             metrics['rom0_map_is_from_new_dispatcher'] = not stale
             m = re.search(r'SLACK: \$([0-9a-fA-F]+)', rom0.group(1))
             if m:
@@ -142,11 +229,41 @@ def inspect(project: Path, require_fresh_map: bool = False, minimum_rom0_slack: 
             elif require_fresh_map:
                 issues.append('MAP has no parseable ROM0 SLACK')
             if stale and require_fresh_map:
-                issues.append('MAP still contains pre-relocation ROM0 Surf labels; obtain a fresh user-side link')
+                issues.append('MAP lacks current relocation evidence; obtain a fresh user-side link')
         elif require_fresh_map:
             issues.append('MAP lacks ROM0 bank section')
     elif require_fresh_map:
         issues.append('no MAP supplied: user-side linking is required')
+    # Layout compatibility and freshness are independent. A version mismatch
+    # must fail strict mode even if old/new symbol addresses are identical.
+    if map_path.exists():
+        record = Path(version_record) if version_record is not None else project / 'patches/RPP_MAP_版本说明.md'
+        try:
+            actual = source_version(project)
+            note_version, map_version = map_version_record(record)
+            metrics.update(source_version=actual, map_record_current_version=note_version,
+                           map_record_red_version=map_version)
+            if actual != note_version or actual != map_version:
+                raise ValueError(f'MAP version mismatch: source {actual}, note {note_version}, Red MAP {map_version}')
+            metrics['map_version_matches_source'] = True
+        except (OSError, UnicodeError, ValueError) as exc:
+            metrics['map_version_matches_source'] = False
+            message = 'MAP version evidence missing or invalid: ' + str(exc)
+            (issues if require_fresh_map else warnings).append(message)
+        if fingerprint_record is not None:
+            try:
+                recorded = json.loads(Path(fingerprint_record).read_text(encoding='utf8'))
+                expected_record = build_fingerprint(project, map_path)
+                if recorded != expected_record:
+                    raise ValueError('source or Red MAP fingerprint mismatch')
+                metrics['map_build_fingerprint_matches'] = True
+            except (OSError, UnicodeError, ValueError) as exc:
+                metrics['map_build_fingerprint_matches'] = False
+                issues.append('MAP build fingerprint invalid: ' + str(exc))
+        else:
+            warnings.append('No owner-build fingerprint: version metadata and layout cannot prove same-version source freshness')
+    elif fingerprint_record is not None:
+        issues.append('MAP build fingerprint supplied without MAP')
     warnings.append('STATIC ONLY: user-side rgblink + freshly generated MAP required for ROM0 capacity acceptance')
     return {'status':'PASS_STATIC_ONLY' if not issues else 'FAIL',
             'issues':issues,'warnings':warnings,'metrics':metrics}
@@ -156,9 +273,21 @@ def main() -> int:
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path.cwd())
     parser.add_argument('--require-fresh-map', action='store_true',
-                        help='fail if MAP lacks the new ROM0 layout or has <64B slack; for owner build gate')
+                        help='fail if MAP layout, version record or 64B capacity policy is not satisfied')
+    parser.add_argument('--map-version-record', type=Path, help='RPP MAP export note (default patches/RPP_MAP_版本说明.md)')
+    parser.add_argument('--build-fingerprint', type=Path, help='verify optional owner-build SHA256 record')
+    parser.add_argument('--record-build-fingerprint', type=Path, help='capture record immediately after successful owner build; not retrospective proof')
     args=parser.parse_args()
-    result=inspect(args.root, require_fresh_map=args.require_fresh_map)
+    if args.record_build_fingerprint and args.build_fingerprint:
+        parser.error('record and verification are separate operations')
+    result=inspect(args.root, require_fresh_map=args.require_fresh_map or bool(args.record_build_fingerprint),
+                   version_record=args.map_version_record, fingerprint_record=args.build_fingerprint)
+    if args.record_build_fingerprint and result['status'] == 'PASS_STATIC_ONLY':
+        record = build_fingerprint(args.root, args.root / 'patches/rppred.map')
+        # Never overwrite an older record to make a mismatch disappear.
+        with args.record_build_fingerprint.open('x', encoding='utf8') as out:
+            json.dump(record, out, indent=2, ensure_ascii=False)
+            out.write('\n')
     print(json.dumps(result,ensure_ascii=False,indent=2))
     return 0 if result['status']=='PASS_STATIC_ONLY' else 1
 

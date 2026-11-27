@@ -70,11 +70,12 @@ def audit(root:Path, overrides=None, reference_gold:Path|None=None)->list[str]:
           'Gold OAM must be composed after sprites, before unused-slot clear')
     check('wWhichAnimationOffsets:: ; cd50\n; Scratch' in wram and
           'wJohtoGoldDustSlot2Y369R:: ; cd51' in wram and
-          'wJohtoGoldDustSlot2Source369R:: ; cd54\n\tds 1\n\tds 1 ; CD55' in wram and
+          'wJohtoGoldDustSlot2Source369R:: ; cd54\n\tds 1' in wram and
+          'wJohtoWhirlpoolPending:: ; cd55, selected party slot + 1\n\tds 1\nASSERT wJohtoWhirlpoolPending == $cd55' in wram and
           'wJohtoGoldDustDirection:: ; cd56' in wram and
           'wJohtoGoldDustSpriteIndex:: ; cd57' in wram and
           'wJohtoGoldDustFrames:: ; cd58' in wram and
-          '\tds 1 ; CD55: original final scratch byte' in wram,
+          'ASSERT wJohtoWhirlpoolPending == $cd55' in wram,
           'must reuse only last 3 bytes of existing 9-byte WRAM scratch without resizing')
     check('SECTION "Johto Gold Strength Dust", ROMX\nINCLUDE' in read(MAIN),
           'Gold logic must live outside BANK0 and fixed Bank3')
@@ -90,8 +91,8 @@ def audit(root:Path, overrides=None, reference_gold:Path|None=None)->list[str]:
             check(art.read_bytes() == reference_gold.read_bytes(),
                   'dust artwork differs from the supplied Gold source PNG')
     todo=read(TODO)
-    check('**怪力推动岩石的局部视觉反馈（源码实现 REF-369L）**' in todo and
-          '**[ ] 待验收**' in todo, 'TODO must mark code done while preserving device acceptance')
+    check('- [x] Whirlpool、Surf、Waterfall、Strength、自行车、Flash、Dig／Escape Rope。' in todo and
+          '376M/N/O 已有功能按用户此前确认的结果沿用' in todo, 'TODO must record completed Gold Strength code and prior user acceptance')
     return errors
 
 

@@ -26,6 +26,15 @@ CAVE_BLACKTHORN = 'data/johto_dark_cave_stage/DarkCaveBlackthornEntrance.roles.b
 FROZEN_ROUTES_HASH = 'b01907270c237275d8bb5d28655ab1d8d329695907eb05c1c6f30ced6eb6f364'
 FROZEN_IDS_HASH = '0570a770cb9d3f89464b8876c911cab19c597a85a20d5b26da6d60067aad2df4'
 OBJECTS = {
+    "JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID": ("data/johto_whirl_islands_stage/REF376K_LUGIA_CHAMBER_runtime.asm", "JohtoWhirlLugiaRuntimeObjects376K"),
+    "JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID": ("data/johto_whirl_islands_stage/REF376J_B2F_runtime.asm", "JohtoWhirlB2FRuntimeObjects376J"),
+    "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID": ("data/johto_whirl_islands_stage/REF376I_B1F_runtime.asm", "JohtoWhirlB1FRuntimeObjects376I"),
+    "JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID": ("data/johto_whirl_islands_stage/REF376I_CAVE_runtime.asm", "JohtoWhirlCaveRuntimeObjects376I"),
+    "JOHTO_WHIRL_ISLAND_SE_LOCAL_ID": ("data/johto_whirl_islands_stage/REF376H_SE_runtime.asm", "JohtoWhirlSERuntimeObjects376H"),
+    "JOHTO_WHIRL_ISLAND_SW_LOCAL_ID": ("data/johto_whirl_islands_stage/REF376H_SW_runtime.asm", "JohtoWhirlSWRuntimeObjects376H"),
+    "JOHTO_WHIRL_ISLAND_NE_LOCAL_ID": ("data/johto_whirl_islands_stage/REF376H_NE_runtime.asm", "JohtoWhirlNERuntimeObjects376H"),
+    "JOHTO_ROUTE_41_LOCAL_ID": ("data/johto_west_sea_runtime_299.asm", "JohtoRoute41RuntimeObjects"),
+    "JOHTO_WHIRL_ISLAND_NW_LOCAL_ID": ("data/johto_whirl_islands_stage/REF376G_NW_runtime.asm", "JohtoWhirlNWRuntimeObjects376G"),
     'JOHTO_ROUTE_31_LOCAL_ID': ('data/johto_pilot_map_headers.asm', 'JohtoPilotRoute31RuntimeObjects'),
     'JOHTO_ROUTE_45_LOCAL_ID': ('data/johto_south_chain_runtime_328.asm', 'JohtoRoute45RuntimeObjects'),
     'JOHTO_ROUTE_46_LOCAL_ID': ('data/johto_south_chain_runtime_328.asm', 'JohtoRoute46RuntimeObjects'),
@@ -241,7 +250,10 @@ def bike_entry(bike: str, cave_id: str) -> bool:
         helper = part.split('\n.mountMortarBike374L\n', 1)[1] if '\n.mountMortarBike374L\n' in part else ''
         return ('callab JohtoMtMortarOutsideBikeFloor374L' in helper and
                 'cp 1' in helper and 'jr z, .allowed' in helper and 'ret' in helper)
-    if branch is None or branch[1] != '.darkCaveBike':
+    if cave_id in {'JOHTO_WHIRL_ISLAND_'+name+'_LOCAL_ID' for name in ('NW','NE','SW','CAVE','SE','B1F','B2F','LUGIA_CHAMBER')}:
+        range_code = r'cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID\s+jr c, \.notWhirlBike376K\s+cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID \+ 1\s+jp c, \.darkCaveBike\s+\.notWhirlBike376K'
+        if not re.search(range_code, pre): return False
+    elif branch is None or branch[1] != '.darkCaveBike':
         return False
     helper = part.split('\n.darkCaveBike\n', 1)[1] if '\n.darkCaveBike\n' in part else ''
     return ('callab JohtoDarkCaveBikeFloorAllowed349' in helper and
@@ -367,7 +379,7 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> dict:
         'JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID',
         'JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID',
         'JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID',
-        'JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID', 'JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID'})
+        'JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID', 'JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID', 'JOHTO_WHIRL_ISLAND_NW_LOCAL_ID', 'JOHTO_WHIRL_ISLAND_NE_LOCAL_ID', 'JOHTO_WHIRL_ISLAND_SW_LOCAL_ID', 'JOHTO_WHIRL_ISLAND_SE_LOCAL_ID', 'JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID', 'JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID', 'JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID', 'JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID'})
     errors = [c['check'] + (': ' + c['detail'] if c['detail'] else '') for c in checks if c['status'] == 'FAIL']
     return {'status': 'PASS_SOURCE_ONLY' if not errors else 'FAIL', 'passed': len(checks)-len(errors),
             'failed': len(errors), 'errors': errors, 'checks': checks}

@@ -77,9 +77,9 @@ def audit(root: Path, changes: dict[str, bytes | str] | None = None, gold_root: 
     ck('route44_east_visual_only_header', all(x in header for x in (
        'db WEST | EAST ; DEV-326 Gold physical seam; IcePath cave still sealed',
        'JohtoRoute44EastBlackthornPreview::\nJohtoBlackthornBlocks:: INCBIN "maps/johto_pilot/BlackthornCity.east_preview.blk"',
-       'dw JohtoRoute44EastBlackthornPreview + 9 * 20',
-       'dw wOverworldMap + 3 * (JOHTO_ROUTE_44_WIDTH + 6) + JOHTO_ROUTE_44_WIDTH + 3',
-       'db JOHTO_ROUTE_44_HEIGHT\n    db 20 ; Gold BlackthornCity width\n    db 18 ; connection Y alignment for -9 block offset',
+       'dw JohtoRoute44EastBlackthornPreview + 6 * 20',
+       'dw wOverworldMap + JOHTO_ROUTE_44_WIDTH + 3',
+       'db JOHTO_ROUTE_44_HEIGHT + MAP_BORDER\n    db 20 ; Gold BlackthornCity width\n    db 18 ; connection Y alignment for -9 block offset',
        'dw wOverworldMap + 7 + 20',
        'ASSERT JohtoRoute44HeaderEnd - JohtoRoute44RuntimeHeader == 34',
        'ASSERT BANK(JohtoRoute44RuntimeHeader) == BANK(JohtoRoute44EastBlackthornPreview)',

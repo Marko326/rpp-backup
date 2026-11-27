@@ -12,6 +12,7 @@ from pathlib import Path
 B1 = 'data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm'
 B2 = 'data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime_368a.asm'
 PUSH = 'engine/overworld/player_state.asm'
+DISPATCH = 'data/johto_mount_mortar_stage/REF374N_1f_inside_runtime.asm'
 
 
 def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[str]:
@@ -25,6 +26,8 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
         if not ok: problems.append(reason)
 
     b1,b2,engine = read(B1),read(B2),read(PUSH)
+    if 'jpab JohtoCaveStrengthPushDispatch376M' in engine:
+        engine += read(DISPATCH)
     roles1=(root/'data/johto_ice_path_stage/IcePathB1F.roles.bin').read_bytes()
     roles2=(root/'data/johto_ice_path_stage/IcePathB2FMahoganySide.roles.bin').read_bytes()
     pits=[(11,2),(4,7),(5,12),(12,13)]
@@ -94,7 +97,7 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
        'Gold B2F PIT arrival coordinates must be real but never reverse-trigger')
     ck('ld a, GSSFX_BURNED_TOWER_STRENGTH' in b1 and 'ld a, SFX_STRENGTH' not in b1,
        'Gold Strength sound constant must exist in the current sound table')
-    ck(any(f'db "{v}"' in read('data/game_version.asm') for v in ('REF-369B@', 'REF-369C@', 'REF-369D@', 'REF-369E@', 'REF-369F@', 'REF-369G@', 'REF-369H@', 'REF-369I@', 'REF-369@')),
+    ck(any(f'db "{v}"' in read('data/game_version.asm') for v in ('REF-369B@', 'REF-369C@', 'REF-369D@', 'REF-369E@', 'REF-369F@', 'REF-369G@', 'REF-369H@', 'REF-369I@', 'REF-369@', 'REF-376O@', 'REF-376P@', 'REF-376@')),
        'REF-369B/369C WIP development label missing')
     return problems
 

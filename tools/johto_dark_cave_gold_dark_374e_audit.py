@@ -24,7 +24,7 @@ def audit(root: Path=ROOT, overrides:dict[str,str]|None=None, gold:Path|None=Non
         nonlocal c
         assert cond, name
         c+=1
-    chk(any(f'db "{v}"' in version for v in ('REF-374E@', 'REF-374F@', 'REF-374G@', 'REF-374H@', 'REF-374I@', 'REF-374J@', 'REF-374L@', 'REF-374M@', 'REF-374N@', 'REF-374O@', 'REF-374P@', 'REF-374U@', 'REF-374V@')), 'development version REF-374E/F/G')
+    chk(any(f'db "{v}"' in version for v in ('REF-374E@', 'REF-374F@', 'REF-374G@', 'REF-374H@', 'REF-374I@', 'REF-374J@', 'REF-374L@', 'REF-374M@', 'REF-374N@', 'REF-374O@', 'REF-374P@', 'REF-374U@', 'REF-374V@', 'REF-376O@', 'REF-376P@', 'REF-376@')), 'development version REF-374E/F/G')
     chk('FadePalJohtoDark349:: db %11111110, %11100100, %11100100' in fade,
         'must preserve dark BG / bright player OBP, no global OBP dimming')
     chk('cp JOHTO_DARK_CAVE\n\tjr z, .gotPaletteList' in sprites and

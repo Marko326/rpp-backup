@@ -54,7 +54,7 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> tuple[
     entry = public.split('IsBikeRidingAllowed::', 1)[-1].split('\n.legacyBike\n', 1)[0]
     entry_clean = re.sub(r';[^\n]*', '', entry)
     check('cp JOHTO_RUNTIME_MAP_HANDLE' in entry_clean and
-          re.search(r'ld a, \[wCurRegion\]\s+dec a\s+jr nz, \.legacyBike', entry_clean) is not None and
+          re.search(r'ld a, \[wCurRegion\]\s+dec a\s+(?:jr|jp) nz, \.legacyBike', entry_clean) is not None and
           'ld a, [wCurLocalMapID]' in entry, 'Bicycle public map/Johto guard missing')
     check('JOHTO_ICE_PATH' not in source('data/bike_riding_tilesets.asm'),
           'Ice Path globally whitelisted without checking live FLOOR role')
@@ -99,7 +99,7 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> tuple[
         # even when arriving on ICE/LADDER from another floor.
         wrapper_match = re.search(r'(?ms)^' + re.escape(label) + r'\s*\n(.*?)(?=^\.[A-Za-z]|^INCLUDE|\Z)', public)
         wrapper = wrapper_match.group(1) if wrapper_match else ''
-        check(bool(re.search(r'ld a, \[wWalkBikeSurfState\]\s+cp 1\s+jr z, \.allowed\s+callab '
+        check(bool(re.search(r'ld a, \[wWalkBikeSurfState\]\s+cp 1\s+(?:jr|jp) z, \.allowed\s+callab '
                              + re.escape(helper) + r'\s+ret', wrapper)),
               f'{map_name}: mounted player must remain on bicycle after stair transition')
         helper_match = re.search(r'(?ms)^' + re.escape(helper) + r'::\s*\n(.*?)(?=^[A-Za-z_][\w]*::|\Z)', asm)

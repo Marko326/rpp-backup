@@ -20,8 +20,10 @@ def test_current_gate_runs_real_source_checks_including_warp_and_waterfall(monke
 
     monkeypatch.setattr(gate, 'run_command', record)
     assert gate.main(['--skip-pytest']) == 0
-    assert len(observed) == 18
+    assert len(observed) == 22
     names = ' '.join(label for label, _ in observed)
+    assert 'Whirl Islands cave-mouth arrival / waterfall animation stage' in names
+    assert 'Route41 Whirlpool / A and Party / live collision' in names
     assert 'ten-ladder' in names
     assert 'Warp / Field Move' in names
     assert 'tile animation' in names
@@ -45,7 +47,7 @@ def test_historical_checks_are_still_available_and_failure_remains_visible(monke
 
 def test_current_version_mutation_cannot_bypass_geometry_and_sign_audit():
     v = (ROOT / VERSION).read_text()
-    marker = 'db "REF-375@"' if 'db "REF-375@"' in v else 'db "REF-374@"'
+    marker = 'db "REF-376@"' if 'db "REF-376@"' in v else 'db "REF-376P@"' if 'db "REF-376P@"' in v else 'db "REF-376O@"' if 'db "REF-376O@"' in v else ('db "REF-376K@"' if 'db "REF-376K@"' in v else ('db "REF-375@"' if 'db "REF-375@"' in v else 'db "REF-374@"'))
     assert marker in v
     bad = v.replace(marker, 'db "REF-UNSUPPORTED@"', 1)
     assert '374Z-development-version' in audit(ROOT, {VERSION: bad})
@@ -59,7 +61,13 @@ def test_current_version_mutation_cannot_bypass_geometry_and_sign_audit():
 
 def test_release_version_comment_and_label_are_consistent():
     text = (ROOT / VERSION).read_text()
-    if 'db "REF-375@"' in text:
+    if 'db "REF-376@"' in text:
+        assert 'Canonical project version REF-376;' in text
+    elif 'db "REF-376P@"' in text:
+        assert 'Canonical project version REF-376P;' in text
+    elif 'db "REF-376O@"' in text or 'db "REF-376K@"' in text:
+        assert 'Canonical project version REF-376O;' in text
+    elif 'db "REF-375@"' in text:
         assert 'Canonical project version REF-375;' in text
     else:
         assert 'Canonical project version REF-374;' in text

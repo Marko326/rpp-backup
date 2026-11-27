@@ -48,6 +48,20 @@ def read_active_maps(root: Path) -> list[dict]:
     # an active descriptor merely because a similarly named label exists.
     labels = dict(re.findall(
         r'(?m)^(\w+)::\s*INCBIN\s+"((?:maps/(?:johto_pilot|johto_ice_path_stage)|data/johto_mount_mortar_stage)/[^"\n]+\.blk)"', src))
+    # NW shares the original block resource with its runtime header; no duplicate Bank $42 bytes.
+    nw = root / 'data/johto_whirl_islands_stage/REF376G_NW_runtime.asm'
+    if nw.is_file():
+        labels.update(dict(re.findall(r'(?m)^(JohtoWhirlNWRuntimeBlocks376G)::\s*INCBIN\s+"(data/johto_whirl_islands_stage/WhirlIslandNW.gold.blk)"', nw.read_text())))
+    for name in ('NE','SW','SE'):
+        path=root/f'data/johto_whirl_islands_stage/REF376H_{name}_runtime.asm'
+        labels.update(dict(re.findall(r'(?m)^(JohtoWhirl\w+RuntimeBlocks376H)::\s*INCBIN\s+"(data/johto_whirl_islands_stage/WhirlIsland\w+.gold.blk)"',path.read_text())))
+    for name in ('CAVE','B1F'):
+        path=root/f'data/johto_whirl_islands_stage/REF376I_{name}_runtime.asm'
+        labels.update(dict(re.findall(r'(?m)^(JohtoWhirl\w+RuntimeBlocks376I)::\s*INCBIN\s+"(data/johto_whirl_islands_stage/WhirlIsland\w+.gold.blk)"',path.read_text())))
+    path=root/'data/johto_whirl_islands_stage/REF376J_B2F_runtime.asm'
+    labels.update(dict(re.findall(r'(?m)^(JohtoWhirlB2FRuntimeBlocks376J)::\s*INCBIN\s+"(data/johto_whirl_islands_stage/WhirlIslandB2F.gold.blk)"',path.read_text())))
+    path=root/'data/johto_whirl_islands_stage/REF376K_LUGIA_CHAMBER_runtime.asm'
+    labels.update(dict(re.findall(r'(?m)^(JohtoWhirlLugiaRuntimeBlocks376K)::\s*INCBIN\s+"(data/johto_whirl_islands_stage/WhirlIslandLugiaChamber.gold.blk)"',path.read_text())))
     section = src.split('JohtoPilotSourceRecords::', 1)[-1].split('JohtoPilotSourceRecordsEnd::', 1)[0]
     rows = re.findall(r'(?m)^\s*db\s+MAP_REGION_JOHTO\s*,\s*(JOHTO_\w+_LOCAL_ID)\s*,[^\n]*\n\s*dw\s+(\w+)', section)
     if len(rows) != count:
@@ -268,6 +282,10 @@ def audit(root: Path, gold_root: Path, skips: set[str]) -> dict:
     cave_source = (root/'engine/johto_dark_cave_stage2.asm').read_text()
     item_source = (root/'engine/items/items.asm').read_text()
     for name, symbol, path, helper, count, size in (
+        ('WhirlIslandLugiaChamber','JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID','data/johto_whirl_islands_stage/WhirlIslandLugiaChamber.gold_roles.bin','JohtoDarkCave',112,20*18),
+        ('WhirlIslandB2F','JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID','data/johto_whirl_islands_stage/WhirlIslandB2F.gold_roles.bin','JohtoDarkCave',156,20*36),
+        ('WhirlIslandSW','JOHTO_WHIRL_ISLAND_SW_LOCAL_ID','data/johto_whirl_islands_stage/WhirlIslandSW.gold_roles.bin','JohtoDarkCave',40,20*18),
+        ('WhirlIslandSE','JOHTO_WHIRL_ISLAND_SE_LOCAL_ID','data/johto_whirl_islands_stage/WhirlIslandSE.gold_roles.bin','JohtoDarkCave',40,10*18),
         ('DarkCaveVioletEntrance', 'JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID',
          'data/johto_dark_cave_stage/DarkCaveVioletEntrance.roles.bin', 'JohtoDarkCave', 64, 40*36),
         ('DarkCaveBlackthornEntrance', 'JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID',

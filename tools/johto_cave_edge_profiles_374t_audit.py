@@ -16,6 +16,14 @@ VERSION = 'data/game_version.asm'
 # All currently active cave maps routed through .darkCaveClosedEdge.
 # Values are the original Gold character-cell grid dimensions (not blocks).
 CAVES = {
+    "JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID": ("data/johto_whirl_islands_stage/WhirlIslandLugiaChamber.gold_roles.bin", 20, 18),
+    "JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID": ("data/johto_whirl_islands_stage/WhirlIslandB2F.gold_roles.bin", 20, 36),
+    "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID": ("data/johto_whirl_islands_stage/WhirlIslandB1F.gold_roles.bin", 40, 36),
+    "JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID": ("data/johto_whirl_islands_stage/WhirlIslandCave.gold_roles.bin", 10, 18),
+    "JOHTO_WHIRL_ISLAND_SE_LOCAL_ID": ("data/johto_whirl_islands_stage/WhirlIslandSE.gold_roles.bin", 10, 18),
+    "JOHTO_WHIRL_ISLAND_SW_LOCAL_ID": ("data/johto_whirl_islands_stage/WhirlIslandSW.gold_roles.bin", 20, 18),
+    "JOHTO_WHIRL_ISLAND_NE_LOCAL_ID": ("data/johto_whirl_islands_stage/WhirlIslandNE.gold_roles.bin", 20, 18),
+    "JOHTO_WHIRL_ISLAND_NW_LOCAL_ID": ("data/johto_whirl_islands_stage/WhirlIslandNW.gold_roles.bin", 10, 18),
     'JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID': ('data/johto_dark_cave_stage/DarkCaveVioletEntrance.roles.bin', 40, 36),
     'JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID': ('data/johto_dark_cave_stage/DarkCaveBlackthornEntrance.roles.bin', 30, 36),
     'JOHTO_ICE_PATH_1F_LOCAL_ID': ('data/johto_ice_path_stage/IcePath1F.roles.bin', 40, 36),
@@ -39,6 +47,20 @@ jr nz, .iceWidth374T
 ld b, JOHTO_DARK_CAVE_BLACKTHORN_WIDTH * 2 - 1
 jr .checkRightEdge374T
 .iceWidth374T
+cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+jr z, .smallWhirlWidth376G
+cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
+jr z, .smallWhirlWidth376G
+cp JOHTO_WHIRL_ISLAND_SE_LOCAL_ID
+jr z, .smallWhirlWidth376G
+cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+jr z, .twentyCellIce374T
+cp JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+jr z, .twentyCellIce374T
+cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+jr z, .twentyCellIce374T
+cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID
+jr z, .twentyCellIce374T
 cp JOHTO_ICE_PATH_B2F_BLACKTHORN_SIDE_LOCAL_ID
 jr nz, .otherIceWidth374T
 ld b, 5 * 2 - 1
@@ -52,6 +74,9 @@ cp JOHTO_ICE_PATH_B3F_LOCAL_ID
 jr nz, .checkRightEdge374T
 .twentyCellIce374T
 ld b, 10 * 2 - 1
+jr .checkRightEdge374T
+.smallWhirlWidth376G
+ld b, 9
 .checkRightEdge374T
 ld a, [wXCoord]
 cp b
@@ -68,6 +93,18 @@ jp nc, .closed
 ret
 .darkCaveNormalSouthEdge374S
 ld a, [wCurLocalMapID]
+cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+jr z, .shortIceSouth374T
+cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
+jr z, .shortIceSouth374T
+cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+jr z, .shortIceSouth374T
+cp JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+jr z, .shortIceSouth374T
+cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID
+jr z, .shortIceSouth374T
+cp JOHTO_WHIRL_ISLAND_SE_LOCAL_ID
+jr z, .shortIceSouth374T
 cp JOHTO_ICE_PATH_B2F_MAHOGANY_SIDE_LOCAL_ID
 jr z, .shortIceSouth374T
 cp JOHTO_ICE_PATH_B2F_BLACKTHORN_SIDE_LOCAL_ID
@@ -107,7 +144,7 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
     runtime=data(RUNTIME).decode('utf8')
     version=data(VERSION).decode('utf8')
     constants=data('constants/region_map_constants.asm').decode('utf8')
-    ck(any('db "'+v+'"' in version for v in ('REF-374U@','REF-374V@','REF-374W@', 'REF-374X@', 'REF-374Y@', 'REF-374Z@', 'REF-375A@', 'REF-375B@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@')), 'requires REF-374U/V/W development build label')
+    ck(any('db "'+v+'"' in version for v in ('REF-374U@','REF-374V@','REF-374W@', 'REF-374X@', 'REF-374Y@', 'REF-374Z@', 'REF-375A@', 'REF-375B@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-376E@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@')), 'requires REF-374U/V/W development build label')
     ck('DEF JOHTO_DARK_CAVE_WIDTH EQU 20' in constants and
        'DEF JOHTO_DARK_CAVE_HEIGHT EQU 18' in constants and
        'DEF JOHTO_DARK_CAVE_BLACKTHORN_WIDTH EQU 15' in constants,

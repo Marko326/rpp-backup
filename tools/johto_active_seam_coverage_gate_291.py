@@ -48,7 +48,7 @@ NARROW_SEAM_CONTRACTS = {
     ('Route45','NORTH','BlackthornCity'): (
         'data/johto_south_chain_runtime_328.asm',
         'JohtoRoute45RuntimeHeader::','JohtoRoute45HeaderEnd::',
-        'db JOHTO_ROUTE_45_WIDTH\n    db JOHTO_BLACKTHORN_CITY_WIDTH',
+        'db JOHTO_ROUTE_45_WIDTH + MAP_BORDER\n    db JOHTO_BLACKTHORN_CITY_WIDTH',
         'dw JohtoBlackthornBlocks + JOHTO_BLACKTHORN_CITY_WIDTH * (JOHTO_BLACKTHORN_CITY_HEIGHT - 3)'),
     ('Route46','SOUTH','Route29'): (
         'data/johto_south_chain_runtime_328.asm',
@@ -73,8 +73,8 @@ NARROW_SEAM_CONTRACTS = {
     ('Route30','SOUTH','CherrygroveCity'): (
         'data/johto_pilot_map_headers.asm',
         'JohtoPilotRoute30RuntimeHeader::','JohtoPilotRoute30RuntimeHeaderEnd::',
-        'db JOHTO_ROUTE_30_WIDTH\n    db JOHTO_CHERRYGROVE_WIDTH',
-        'dw JohtoPilotCherrygroveRuntimeBlocks + 5'),
+        'db JOHTO_ROUTE_30_WIDTH + 6\n    db JOHTO_CHERRYGROVE_WIDTH',
+        'dw JohtoPilotCherrygroveRuntimeBlocks + 2'),
     ('Route32','NORTH','VioletCity'): (
         'data/johto_route32_runtime.asm',
         'JohtoPilotRoute32RuntimeHeader::','JohtoPilotRoute32RuntimeHeaderEnd::',
@@ -83,8 +83,8 @@ NARROW_SEAM_CONTRACTS = {
     ('Route34','NORTH','GoldenrodCity'): (
         'data/johto_south_runtime.asm',
         'JohtoSouthRoute34RuntimeHeader::','JohtoSouthRoute34HeaderEnd::',
-        'db 10\n    db 20',
-        'dw JohtoSouthGoldenrodCityBlocks + 20 * (18 - 3) + 5'),
+        'db 16\n    db 20',
+        'dw JohtoSouthGoldenrodCityBlocks + 20 * (18 - 3) + 2'),
     ('Route35','NORTH','Route36'): (
         'data/johto_north_runtime_283.asm',
         'JohtoNorthRoute35RuntimeHeader::','JohtoNorthRoute35HeaderEnd::',
@@ -93,8 +93,8 @@ NARROW_SEAM_CONTRACTS = {
     ('Route40','SOUTH','Route41'): (
         'data/johto_west_sea_runtime_299.asm',
         'JohtoRoute40RuntimeHeader::','JohtoRoute40HeaderEnd::',
-        'db JOHTO_ROUTE_40_WIDTH\n    db JOHTO_ROUTE_41_WIDTH',
-        'dw JohtoRoute41Blocks + 15'),
+        'db JOHTO_ROUTE_40_WIDTH + MAP_BORDER\n    db JOHTO_ROUTE_41_WIDTH',
+        'dw JohtoRoute41Blocks + 12'),
     ('Route39','SOUTH','OlivineCity'): (
         'data/johto_west_runtime_297.asm',
         'JohtoRoute39RuntimeHeader::','JohtoRoute39HeaderEnd::',
@@ -113,13 +113,13 @@ SIDE_SEAM_CONTRACTS = {
     ('Route46','EAST','Route45'): (
         'data/johto_south_chain_runtime_328.asm',
         'JohtoRoute46RuntimeHeader::','JohtoRoute46HeaderEnd::',
-        'db JOHTO_ROUTE_45_HEIGHT - 36\n    db JOHTO_ROUTE_45_WIDTH',
-        'dw JohtoRoute45Blocks + JOHTO_ROUTE_45_WIDTH * 36'),
+        'db JOHTO_ROUTE_45_HEIGHT - 36 + MAP_BORDER\n    db JOHTO_ROUTE_45_WIDTH',
+        'dw JohtoRoute45Blocks + JOHTO_ROUTE_45_WIDTH * 33'),
     ('Route44','EAST','BlackthornCity'): (
         'data/johto_route44_runtime_324.asm',
         'JohtoRoute44RuntimeHeader::','JohtoRoute44HeaderEnd::',
-        'db JOHTO_ROUTE_44_HEIGHT\n    db 20 ; Gold BlackthornCity width',
-        'dw JohtoRoute44EastBlackthornPreview + 9 * 20'),
+        'db JOHTO_ROUTE_44_HEIGHT + MAP_BORDER\n    db 20 ; Gold BlackthornCity width',
+        'dw JohtoRoute44EastBlackthornPreview + 6 * 20'),
     ('Route31','WEST','VioletCity'): (
         'data/johto_pilot_map_headers.asm',
         'JohtoPilotRoute31RuntimeHeader::','JohtoPilotRoute31RuntimeHeaderEnd::',
@@ -220,15 +220,132 @@ def audit(project: Path, active_ids: list[int], layouts: dict[str,tuple[int,int]
     return {'status':'PASS_STATIC_ONLY' if not errors else 'FAIL',
             'checks':checks,'errors':errors}
 
+# REF-376B: independent Gold macro geometry for every live registered seam.
+# Only these previously reviewed clipped strips are intentionally retained;
+# with Gold source, verify no missing non-border art intersects FLOOR/WATER
+# viewports in the conservative static model. This is not a reachability proof.
+LEGACY_CLIPPED = {
+    ('Route30','NORTH','Route31'): (130,3,10),
+    ('Route31','WEST','VioletCity'): (197,78,9),
+    ('Route36','EAST','VioletCity'): (0,141,9),
+    ('Route37','NORTH','EcruteakCity'): (305,3,13),
+    ('Route37','SOUTH','Route36'): (10,195,13),
+    ('Route38','WEST','Route39'): (7,78,9),
+    ('Route38','EAST','EcruteakCity'): (100,101,9),
+    ('Route39','SOUTH','OlivineCity'): (5,339,10),
+    ('Route42','WEST','EcruteakCity'): (197,108,9),
+    ('Route43','NORTH','LakeOfRage'): (302,0,13),
+    ('Route46','SOUTH','Route29'): (10,339,10),
+}
+
+
+def audit_gold_geometry(project: Path, gold_root: Path | None = None, overrides=None):
+    from johto_surf_coverage_audit import read_active_maps
+    from johto_gold_connection_reference import frozen_gold_direct_seams
+    from johto_gold_door_audit import GoldCollisionIndex
+    project=Path(project); overrides=overrides or {}; errors=[]; rows=[]
+    def read(path):
+        return overrides.get(str(path), (project/path).read_text())
+    const={'MAP_BORDER':3,'wOverworldMap':0}
+    for p in (project/'constants').glob('*.asm'):
+        for k,v in re.findall(r'^\s*DEF\s+(\w+)\s+EQU\s+(\d+)\s*(?:;.*)?$',read(p.relative_to(project)),re.M):
+            const[k]=int(v)
+    def value(s):
+        s=re.sub(r'\$([\da-fA-F]+)',lambda m:str(int(m[1],16)),s)
+        s=re.sub(r'\b[A-Za-z_]\w*\b',lambda m:str(const[m[0]]),s)
+        if not re.fullmatch(r'[\d+*() \-]+',s): raise ValueError('unsupported expression '+s)
+        return eval(s,{'__builtins__':{}})
+    def strip(src,dst,length,sw,tw,direction):
+        nr,nc=(3,length) if direction in ('NORTH','SOUTH') else (length,3)
+        return {dst+r*(sw+6)+c:src+r*tw+c for r in range(nr) for c in range(nc)}
+    try:
+        maps=read_active_maps(project)
+        desc=read('data/johto_header_descriptors.asm')
+        headers=re.findall(r'^\s*dw\s+(\w+RuntimeHeader\w*)\s*$',desc,re.M)
+        if len(headers)!=len(maps): raise ValueError('header cardinality')
+        combined='\n'.join(read(p.relative_to(project)) for p in sorted([*(project/'data').rglob('*.asm'),*(project/'engine').rglob('*.asm')]))
+        by_name={m['map']:label for m,label in zip(maps,headers)}
+        bodies={}
+        for name in {n for a,d,b in APPROVED for n in (a,b)}:
+            m=re.search(r'^'+re.escape(by_name[name])+r'::?\s*\n',combined,re.M)
+            if not m: raise ValueError('missing header '+name)
+            lines=[x.split(';')[0].strip() for x in combined[m.end():].splitlines()[:100]]
+            bodies[name]=[x[3:] for x in lines if x.startswith(('dw ','db '))]
+        # Cross-check the actual registry, rather than inferring it from headers.
+        defs=read('constants/region_map_constants.asm')+'\n'+read('constants/johto_fixed_map_ids.asm')
+        ids={k:int(v) for k,v in re.findall(r'^DEF\s+(JOHTO_\w+_LOCAL_ID)\s+EQU\s+(\d+)\b',defs,re.M)}
+        by_id={m['stable_id']:m['map'] for m in maps}
+        reg=read('data/johto_pilot_source_resources.asm').split('JohtoPilotSourceConnections::',1)[1].split('JohtoPilotSourceConnectionsEnd::',1)[0]
+        records=re.findall(r'^\s*db MAP_REGION_JOHTO,\s*(JOHTO_\w+_LOCAL_ID),\s*(NORTH|SOUTH|WEST|EAST),\s*MAP_REGION_JOHTO,\s*(JOHTO_\w+_LOCAL_ID)',reg,re.M)
+        actual={(by_id[ids[a]],d,by_id[ids[b]]) for a,d,b in records}
+        if actual!=APPROVED or len(records)!=len(actual): raise ValueError('registered seam set changed; review required')
+        gold=frozen_gold_direct_seams(); index=GoldCollisionIndex(Path(gold_root)) if gold_root else None
+        if index:
+            attrs={m[1]:int(m[2],16) for m in re.finditer(r'^\s*map_attributes\s+(\w+),\s*\w+,\s*\$([\da-fA-F]+)',(Path(gold_root)/'data/maps/attributes.asm').read_text(),re.M)}
+            # Current Gold source must agree with the frozen reference offsets.
+            raw_attrs=(Path(gold_root)/'data/maps/attributes.asm').read_text()
+            actual_gold={}; name=None
+            for line in raw_attrs.splitlines():
+                m=re.match(r'\s*map_attributes\s+(\w+),',line)
+                if m: name=m[1]
+                m=re.match(r'\s*connection\s+(north|south|west|east),\s*(\w+),\s*\w+,\s*(-?\d+)\s*(?:;.*)?$',line)
+                if m and name: actual_gold[name,m[1]]=(m[2],int(m[3]))
+        for a,d,b in sorted(actual):
+            edge=(a,d,b); lines=bodies[a]
+            h,w=map(value,lines[1].split(',')); th,tw=map(value,bodies[b][1].split(','))
+            target,offset=gold[a,d.lower()]
+            if target!=b: raise ValueError('Gold target mismatch '+str(edge))
+            if index:
+                if actual_gold.get((a,d.lower()))!=(b,offset): raise ValueError('Gold offset mismatch '+str(edge))
+                if index.dimensions[index.map_const[a]]!=(w,h) or index.dimensions[index.map_const[b]]!=(tw,th): raise ValueError('Gold dimension mismatch '+str(edge))
+            src=max(0,-offset-3); dst=max(0,offset+3); ns=d in ('NORTH','SOUTH')
+            length=min((w if ns else h)+3-offset,tw if ns else th)-src
+            gs=(tw*(th-3)+src if d=='NORTH' else src if d=='SOUTH' else tw*src+tw-3 if d=='WEST' else tw*src)
+            gd=(dst if d=='NORTH' else (w+6)*(h+3)+dst if d=='SOUTH' else (w+6)*dst if d=='WEST' else (w+6)*dst+w+3)
+            expected=(gs,gd,length)
+            dirs=[x.strip() for x in lines[5].split('|')]; i=dirs.index(d)
+            rec=lines[6+8*i:14+8*i]
+            if rec[0]!='JOHTO_RUNTIME_MAP_HANDLE' or value(rec[4])!=tw: raise ValueError('connection ABI '+str(edge))
+            live=(value(re.sub(r'^\w+','0',rec[1])),value(rec[2]),value(rec[3]))
+            # Check unchanged crossing coordinates and window pointer separately.
+            yy=th*2-1 if d=='NORTH' else 0 if d=='SOUTH' else -offset*2
+            xx=-offset*2 if ns else tw*2-1 if d=='WEST' else 0
+            win=(tw+6)*th+1 if d=='NORTH' else (tw+6)*2-6 if d=='WEST' else tw+7
+            if tuple(map(value,rec[5:8]))!=(yy,xx,win): errors.append(f'{edge}: crossing ABI differs from Gold')
+            if live!=LEGACY_CLIPPED.get(edge,expected): errors.append(f'{edge}: strip {live}, expected {LEGACY_CLIPPED.get(edge,expected)}')
+            so,do,n=live; nr,nc=(3,n) if ns else (n,3)
+            if not (n>0 and so>=0 and do>=0 and so%tw+nc<=tw and do%(w+6)+nc<=w+6 and so+(nr-1)*tw+nc<=tw*th and do+(nr-1)*(w+6)+nc<=min((w+6)*(h+6),1300)):
+                errors.append(f'{edge}: source/WRAM strip overflow')
+            missing_visible=0; poses=0
+            if index and live!=expected:
+                raw=(Path(gold_root)/'maps'/index.block_files[b]).read_bytes()
+                gs_map=strip(*expected,w,tw,d); live_map=strip(*live,w,tw,d)
+                missing={k for k,v in gs_map.items() if k not in live_map and raw[v]!=attrs[a]}
+                seen_missing=set()
+                for (x,y),cell in index.cells(a).items():
+                    if cell['role'] not in ('FLOOR','WATER'): continue
+                    view={(y//2+1+dy)*(w+6)+x//2+1+dx for dy in range(5) for dx in range(5+x%2)}
+                    hit=missing&view
+                    if hit: poses+=1; seen_missing.update(hit)
+                missing_visible=len(seen_missing)
+                if missing_visible: errors.append(f'{edge}: {missing_visible} missing non-border Gold blocks in {poses} potential viewports')
+            rows.append(dict(edge=edge,live=live,gold=expected,legacy_clipped=live!=expected,missing_visible=missing_visible if index else None,viewport_poses=poses if index else None))
+    except (OSError,KeyError,ValueError,IndexError,TypeError) as exc:
+        errors.append(str(exc))
+    return dict(status='FAIL' if errors else 'PASS_STATIC_ONLY',count=len(rows),legacy=sum(r['legacy_clipped'] for r in rows),rows=rows,errors=errors, gold_viewports=bool(gold_root))
+
+
 if __name__=='__main__':
     import argparse
     parser=argparse.ArgumentParser()
     parser.add_argument('--project',type=Path,default=Path('.'))
+    parser.add_argument('--gold-root',type=Path)
+    parser.add_argument('--geometry',action='store_true')
     args=parser.parse_args()
     try:
         from johto_pilot_migration_audit import EXPECTED_ACTIVE_IDS, MAP_LAYOUTS
     except ImportError:
         from tools.johto_pilot_migration_audit import EXPECTED_ACTIVE_IDS, MAP_LAYOUTS
-    result=audit(args.project,EXPECTED_ACTIVE_IDS,MAP_LAYOUTS)
+    result=audit_gold_geometry(args.project,args.gold_root) if args.geometry else audit(args.project,EXPECTED_ACTIVE_IDS,MAP_LAYOUTS)
     print(json.dumps(result,ensure_ascii=False,indent=2))
     raise SystemExit(bool(result['errors']))

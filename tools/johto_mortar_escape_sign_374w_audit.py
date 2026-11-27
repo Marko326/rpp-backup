@@ -39,7 +39,7 @@ def audit(root: Path, overrides: dict[str, str] | None = None) -> list[str]:
     def check(ok, label):
         if not ok: errors.append(label)
     esc, item, warp, runtime, events, sign, version = (get(k) for k in FILES)
-    check(any(f'db "{v}"' in version for v in ('REF-374W@','REF-374X@', 'REF-374Y@', 'REF-374Z@', 'REF-375A@', 'REF-375B@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@')), '374W-or-X-development-version')
+    check(any(f'db "{v}"' in version for v in ('REF-374W@','REF-374X@', 'REF-374Y@', 'REF-374Z@', 'REF-375A@', 'REF-375B@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-376E@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@')), '374W-or-X-development-version')
     for sym, bit in (('MAGIC_A', 0), ('WEST', 3), ('CENTER', 4), ('MAGIC_B', 5)):
         symbol = 'EVENT_JOHTO_MORTAR_ESCAPE_' + sym
         check(bool(re.search(r'(?m)^\s*const\s+' + symbol + r'\s', events)), 'reserved-' + sym)

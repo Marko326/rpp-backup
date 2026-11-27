@@ -33,7 +33,7 @@ def validate(s):
     def need(ok, why):
         if not ok:
             errors.append(why)
-    need(any(f'db "{tag}"' in s['version'] for tag in ('REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@')), 'current CLEAN REF-374 release label')
+    need(any(f'db "{tag}"' in s['version'] for tag in ('REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@')), 'current CLEAN REF-374 release label')
     need('callba JohtoMortarWaterfallPartyAction375F' in s['success'], 'Party dispatch to ROMX helper')
     need('jp nc,.loop' in s['success'], 'Failure returns to Party without closing')
     need([line.split(';',1)[0].strip() for line in s['success'].splitlines() if line.split(';',1)[0].strip()] == ['callba JohtoMortarWaterfallPartyAction375F', 'jp nc,.loop', 'call GBPalWhiteOutWithDelay3'], 'Success must white-out then fall through to standard close')

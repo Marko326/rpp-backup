@@ -1,3 +1,73 @@
+# REF-376P：不能把指令存在等同于正确执行，也不能把 MAP 符号相同等同于当前版本构建
+
+- 楼层后缀必须验证完整控制流：地下 bit7 条件、普通空格、Mansion/Seafoam 仅地下层省空格例外、十位数/个位数及终止符。独立故障注入，保留正确运行 ASM。
+- MAP 容量和新鲜度分别判定：严格门禁必须读取实际 `data/game_version.asm` db 与 RPP 版本说明中的当前版本、Red MAP 条目，三者一致才可接受；仅有相同符号、相同余量不够。没有原始编译记录不得伪造；同版本修改用用户成功构建时记录的输入及 MAP 指纹复核，指纹不是编译真实性证明。历史 O 110 B 不算 P 链接结果。
+
+# REF-376O：楼层状态每个分支都要查，MAP 证据不能跨版
+
+- `.newLandmark` 与 `.storeWithoutShowing` 独立保存名称和楼层；只查 `cp b` 仍可能漏掉任何一个保存。分别做删除故障注入，保持正确运行 ASM 不变。
+- ROM0 实测低于64 B 不能正式封版。仅在原已选 BaseStats Bank 后搬移主体，保留 HOME 原返回 Bank 和寄存器；禁止误用 callab；新 MAP 必须有正确 Bank 符号及足够余量，历史 MAP/静态字节估算不是新链接。实际工作区中的 JR→JP 修正不得丢失。
+
+# REF-376N：地名通过不代表楼层通过
+
+- 新地图复用公共地名时仍要逐一登记 `wMapNameSignFloor`；同名多层不能只核对 HL 地名指针。现行 `johto_map_name_sign_audit.py` 为每个 named 活动图检查实际 B 返回值、共享零楼层路径与 name+floor 比较，防回归包含错误楼层、遗漏楼层、缺合同、旧洞退化。无明确 Gold 楼层数据的子洞必须记录推定与资料缺失，不能写成原版已证实。公共 Town Map/Save 地标保持独立，禁止为了楼层牌修改公共地名或新增存档布局。
+
+# REF-376M：多入口暗洞不能复用错误的 Dark Cave 回程，物理对象不能随事件一起漏掉
+
+- 同 tileset 不等于同入口或同用途。新增洞穴应逐一审查 Gold CAVE/DUNGEON、Dig/Rope 源入口、真实目标 FLOOR、存档有效标记、内部 Warp 保留、Bank ABI；不能使用共享 $FC/last-heal 推断出口。既有洞穴进入新 ROM 时未登记锚点必须 fail closed，不消耗绳。核对实际未引用存档位而非盲加 SRAM。
+- Gold `object_event` 里的 Strength 物理石头属于地形机制，即使排除剧情和道具也需检查。Whirl B1F (23,26) 原版 FLOOR，推动目标是真实二格目标而非石头现坐标；保留其他 sprite 碰撞、旧 Kanto/Burned Tower/Ice/Mortar 路由及 carry ABI。固定 Bank $03 不再增长，搬迁 dispatcher 后 predef 仍只消费 WRAM 结果字节。地图回程模型应计入新物体初始占位，不能冒充全部动态状态或实机测试。
+
+# REF-376L：洞口到达步出必须按 Gold 碰撞角色分类；B2F 瀑布要在 VBlank 预算前段更新
+
+- 不要把 Whirl Islands 八图的 `JohtoPilotGateArrivalStep` 整体 `ret z`。Gold 17 对双向 Warp 的目的地角色不同：`CAVE` 到达要模拟一次 `D_DOWN`；`LADDER` 到达原地站立；`WARP_CARPET_DOWN` 到达也站立，玩家按 DOWN 才触发出口。四个 Route41 外口的 CAVE 步出原已存在；本轮补齐 B1F `(17,21)` 与 B2F `(7,25)` 两个 CAVE 目的地。
+- B1F `(17,21)` 下方是 Gold `HOP_DOWN`，不能把角色表改成普通 FLOOR；标准 `PlayerStepOutFromDoor` 的模拟 DOWN 会继续走原版落差处理。B2F `(7,25)` 下方为 FLOOR。NW/NE/SW/SE、连接洞穴和 Lugia Chamber 的 DOWN carpets 下方是 WALL，绝不能统一自动步出；内部 LADDER 也不能被改成 CAVE。
+- Whirl B2F 的 waterfall block `$2C` 使用 tileset tile `$40`。其 `JOHTO_DARK_CAVE` header 保持 `INDOOR`，由 buffered cave-water animator 专门更新 `$40`。该 VBlank hook 在大量图块/精灵传输后执行，旧 `$96` 扫描线门槛可能让相位反复延后；把 waterfall 调用放在 hook 的其他移动图块写入之前，并保留 LCD mode1、VBK0、map-load guard，安全窗口最多到 LY `$97`（LY<`$98`）。静态源码检查不能证明手机帧率，必须用连续录像确认水流确实变化，且菜单/战斗/换图不污染图块。
+- 相关审计：`tools/johto_whirl_islands_stage_376f.py` 对34个 Warp 方向按 Gold 目标角色逐一 trace；`tools/johto_mortar_name_water_374m_audit.py` 与 `test_ref375k_waterfall_vblank_safety.py` 锁定 B2F 动画调度和时序边界。
+
+# REF-376K：同洞家族最后一图的边框、出口与 ROMX 路由
+
+- B2F #3 是 Gold CAVE 踩入型，洛奇亚洞穴 #1 是 (9,13) DOWN carpet；不得把两者统一为 STEP_ON，也不能强制到达后多走一格。
+- $0F 边框属于原版水域，20×18 格边界须独立限制，不能继承 B2F 的 20×36 高度。
+- 自行车入口函数已在 $2A，不是 ROM0；连续稳定 ID 52–59 使用精确范围，越界不能套用洞穴策略。
+- 只移植物理资源、碰撞及回程，不引入银色羽毛门槛、洛奇亚事件或遭遇。静态通路不是实机验收。
+
+# REF-376J：跨 Bank 角色探测与单向回程资格
+
+- `callab`/RST $18 会覆盖 A、BC、HL，不能直接跨 Bank 调用以 B=Y、C=X 输入或 A 返回角色的函数；在目标 Bank 内读坐标并 `cp 9`，以 Z 标志返回。
+- 单向跳崖恢复前要同时审计 Surf 有/无和 Waterfall 有/无的可达/可返图。无 Surf 时开放 NE (12,8)/(12,9) 会有120格不可返；本轮以徽章许可、队伍招式联合守卫，保存并恢复菜单选择临时字段。
+- B2F 宽20高36格、边框 $2E，不得套用其他岛洞的宽高或边框。原始 Warp ordinal #3 对应未开放洛奇亚洞穴，不得删除而移动 #4。
+
+# REF-376I：多层回程有向图与原始 Warp ordinal
+
+- B1F 接入不意味着 NE 所有跳崖即可开放：封闭 B2F 时完整跳崖有 107 个静态可达但不可返回的格子。暂禁 NE (12,8)/(12,9) 的右跳，仍留原版前方 WALL；其余6个右跳恢复。连接洞穴虽登记，普通路线还不可达；不把登记数冒充完成 R2。
+- 禁止删除中间的未开放 Warp 行，否则 Gold 后续目标 ordinal 错位。保留 B1F #7/#8 和 SW #5 真实编号，未注册且碰撞封闭。内部梯子 STEP_ON、下出口 carpet 站立再 DOWN；内部 Flash 调色保留，不能每层重置为暗色。
+- 有向通路模型是源码层检查，不等于设备可回程。无最新 MAP 不标记真实 ROMX/BANK0 余量。详见 `docs/REF376I_WHIRL_B1F_RETURN_STAGE.md`。
+
+# REF-376H：一向跳崖与分阶段回程
+
+东北岛若在 B1F 尚未接通时开启 Gold HOP_RIGHT，静态有向图中存在可进入但无法返回入口的格子。本轮临时将 NE role10 和全部未启用 LADDER role8 视为 WALL；原始 .blk 和角色表不改。B1F 接入时应完整恢复原版方向跳跃、梯子、落点及过冲保护。
+
+# REF-376E@ — Gold 潮旋踩入强制旋转
+
+Route41 四处 $07 漩涡允许冲浪进入，真实步结束后执行 Gold 16 帧原地旋转／8 帧反向旋转退回／16 帧原地旋转及最终朝向；复用正常坐标、滚屏和 VRAM 条带更新。$36 已消除地块正常通行，浮标不变。保留376D消障与海水、接缝、存档，不新增事件或岛屿 Warp。无新 WRAM/BANK0 指令，未编译或实机验收。详见 `docs/REF376E_WHIRLPOOL_FORCED_MOVEMENT.md`。
+
+## REF-376D｜潮旋菜单消障残影与水纹
+
+- 菜单恢复旧 VRAM 画面不是重新提交新地图；队伍入口只登记动作，完整退栈之后才能在地图执行。禁止直接 CALL 消耗 HOME Bank 栈的 CloseTextDisplay。
+- Gold 先准备地图数据，等待 SFX_SURF 结束，再提交新画面，不能只硬加视频秒数延时。
+- 匿名 WRAM 不必然空闲：$CC94 与队伍 OAM 缓冲重叠。使用既有 $CD55 trade scratch 的海路专属、换图清零别名；只在 Route41 读取并校验队伍序号。
+- 海水调色应经 RPP 调色板暂存及现有 VBlank 刷新，非海图、菜单、战斗和淡入淡出恢复原色；禁止直接写硬件调色或修改基础调色板。详见 `docs/REF376D_WHIRLPOOL_SHARED_PERFORMANCE.md`。
+
+## REF-376C｜ROMX 固定段链接冲突
+
+- ROM 总余量不能代替固定 BANK 连续余量。376B 新增 256 B 潮旋素材时 $2C 仅剩 185 B，rgblink 无法放置 Move Names；迁移名称段前需核对 BANK(符号)、指针及 packed decoder Bank ABI。
+- 以前成功的 MAP 只能作为局部预算基线，不能冒充新编译结果。 详见 `docs/REF376C_MOVE_NAMES_BANK_RELOCATION.md`。
+
+## REF-376B｜潮旋与可视条带
+- 场地技能消障不等于环境动画。Gold 四 quadrant 各四帧，分时在安全 VBlank 窗更新，不能在任意 scanline 一次性写 64 字节。
+- 窄图连宽图必须同时计算源起点、目标起点及长度；仅增加长度会错位/越界。可视条带与 crossing ABI 分离。不能把历史裁剪全部盲目恢复，按可见非背景地块审计。
+- 审计应解析现行 Header/Object 后缀和 Gold attributes 无尾逗号格式。静态通过不代表设备时序/边界已验收。详见 `docs/REF376B_WHIRLPOOL_VISUAL_SEAMS.md`。
+
 ## REF-375｜暗洞自动 Flash：访问状态、Bank ABI 与 Window 交接
 - LoadMapHeader 仅登记待询问；正常地图帧处理对话，Warp Pad 预地点牌遇 pending bit7 必须退让。`$CC95` 低六位为洞穴家族、bit6 一次性地点牌接力、bit7 待询问，不得移位或进入 SRAM。查真实四招式槽，勿改变 Party 游标。
 - 不可在 Flash 回调中递归 `UpdateMapNameSign`，也不可跳过保存 ROM Bank 或 `call CloseTextDisplay`；使用 `push af` + `jp CloseTextDisplay`，标准 HOME 恢复地图和精灵。bit6 仅有效地点牌置位，并在关闭入口消耗；无有效地点牌仍正常隐藏。
@@ -1967,3 +2037,35 @@ This file is the persistent, Git-tracked record of repeatable development failur
 - `GetMachineName` 的 ROMX 迁移保留 TM/HM 前缀在同一 Bank；`GetName` 需要在 `callab` 外保存 AF/BC/HL，`GetItemName` 保存 AF，外层已有的 BC/HL 保存继续生效。DE 由 Bankswitch 和原函数保留。
 - `CheckIfInOutsideMap` 依赖 Z 返回，`IsBikeRidingAllowed` 依赖 Carry 返回；Bankswitch 的 bank restore 只用 LD/POP，不改目标函数最终 flags。更改 Bankswitch 实现时必须重新审查这两个合同。
 - `PlayTrainerMusic` 的代码和 `FemaleTrainerList`/`EvilTrainerList` 必须同 Bank；`IsBikeRidingAllowed` 与 `BikeRidingTilesets` 同 Bank。ROMX section 有余量不等于已成功链接，必须用新 Red/Blue/TEST MAP 证明。
+
+
+# REF-376 收口新增踩坑记录
+
+## CAVE 洞口、楼梯与向下地毯不能共用同一到达动作
+
+- 目的地碰撞角色为 `CAVE` 时，Gold 的普通洞口到达需要模拟一次 DOWN，角色自动向下步出一格。
+- `LADDER` 到达应原地站立；`WARP_CARPET_DOWN` 到达也应原地站立，随后由玩家主动按 DOWN 触发地毯出口。
+- 不要按“地图在地下”或“Warp 来自洞穴”推断自动步出。必须按每个目的地坐标的 Gold 碰撞角色逐个判定。
+- REF-376L 的 34 方向合同审计已覆盖四个 Route41 洞口、B1F/B2F 洞口、梯子和地毯。
+
+## Gold 瀑布动画必须沿用帧数据，但写 VRAM 仍受 RPP VBlank 所有权约束
+
+- Whirl Islands B2F 的 `$40` Waterfall 使用 Gold 原版 tileframe；不能只导入图块而遗漏帧缓冲读取/滚动/写回。
+- 更新必须在移动图块处理前进入安全 VBlank 窗口，保留 LCD mode、VBK0、地图加载保护；禁止在任意主循环时段直接写 VRAM。
+
+## 多入口 Dig/Escape Rope 必须记录真实外口来源
+
+- Whirl Islands 四个 Route41 外口落点不同；不能统一返回最近 Warp、当前地图或固定治疗点。
+- 内部楼层 Warp 不覆盖入口来源；旧存档没有有效入口记录时应拒绝错误传送，提示玩家出洞后重新进入初始化。
+- `callab`/Bankswitch 会破坏 BC/HL；跨 Bank 传递入口坐标必须遵循现有 D/E 保存与恢复合同。
+
+## 楼层地名与物理地图 ID 是两种身份
+
+- Town Map、Save/Continue 使用公共地标 Whirl Islands；地点牌额外显示 1F/B1F/B2F。不要把楼层后缀写进持久地标 ID。
+- 同层不同物理地图不重复弹牌；跨层应重新弹牌。Connecting Cave=B1F、Lugia Chamber=B2F 是项目拓扑推定，不应描述成 Gold 原版明文标签。
+
+## Gold 差异必须在清理文档中明示
+
+- Gold 要求 Glacier Badge 才能使用 Whirlpool；REF-376 保留此前项目决定，不要求该徽章。若未来改成 Gold 严格一致，应单独修改资格门禁并验收。
+- 自动 Flash 询问、地点牌楼层后缀是 RPP 扩展，不是 Gold 原版行为。
+- 事件/物件层不等于物理地图：Gold 的物件、隐藏物品、Lugia 与鱼群遭遇未随 R2 地图移植；不要将“八图已接入”写成“Gold 全内容已完成”。

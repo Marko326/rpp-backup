@@ -59,9 +59,9 @@ def check(root: Path, gold: Path|None = None):
     vm=re.search(r'(?m)^\s*db "REF-(\d+)[A-Z]?@"',version_text)
     req('version_ref342_or_later', vm is not None and int(vm.group(1)) >= 342)
     req('matched_dispatches_all_three_floors', all(tok in matched for tok in (
-        'cp JOHTO_UNION_CAVE_1F_LOCAL_ID\n    jr z, .unionCave1FWarpMatched342',
-        'cp JOHTO_UNION_CAVE_B1F_LOCAL_ID\n    jr z, .unionCaveB1FWarpMatched342',
-        'cp JOHTO_UNION_CAVE_B2F_LOCAL_ID\n    jr z, .unionCaveB2FWarpMatched342')))
+        'cp JOHTO_UNION_CAVE_1F_LOCAL_ID\n    jp z, .unionCave1FWarpMatched342',
+        'cp JOHTO_UNION_CAVE_B1F_LOCAL_ID\n    jp z, .unionCaveB1FWarpMatched342',
+        'cp JOHTO_UNION_CAVE_B2F_LOCAL_ID\n    jp z, .unionCaveB2FWarpMatched342')))
     req('ladder_mode_is_immediate', '.unionCaveLadder342\n    ld e, 2' in matched)
     req('directional_mode_only_arms', '.unionCaveDirectional342\n    ld e, 1' in matched)
     req('onef_carpet_x17_classification', '.unionCave1FWarpMatched342' in matched and 'cp 17\n    jr z, .unionCaveDirectional342' in matched)

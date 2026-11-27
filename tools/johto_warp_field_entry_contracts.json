@@ -543,6 +543,574 @@
       ],
       "step": "NONE",
       "new_route_review": true
+    },
+    {
+      "name": "route41_to_whirl_nw",
+      "from": "JOHTO_ROUTE_41_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_NW_LOCAL_ID",
+      "ordinal": 0,
+      "landing": [
+        5,
+        7
+      ],
+      "departure": [
+        12,
+        17
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_nw_to_route41",
+      "from": "JOHTO_WHIRL_ISLAND_NW_LOCAL_ID",
+      "to": "JOHTO_ROUTE_41_LOCAL_ID",
+      "ordinal": 0,
+      "landing": [
+        12,
+        17
+      ],
+      "departure": [
+        5,
+        7
+      ],
+      "step": "DOWN",
+      "after_step": [
+        12,
+        18
+      ],
+      "new_route_review": true
+    },
+    {
+      "name": "route41_to_whirl_ne",
+      "from": "JOHTO_ROUTE_41_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_NE_LOCAL_ID",
+      "ordinal": 1,
+      "landing": [
+        3,
+        13
+      ],
+      "departure": [
+        36,
+        19
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_ne_to_route41",
+      "from": "JOHTO_WHIRL_ISLAND_NE_LOCAL_ID",
+      "to": "JOHTO_ROUTE_41_LOCAL_ID",
+      "ordinal": 0,
+      "landing": [
+        36,
+        19
+      ],
+      "departure": [
+        3,
+        13
+      ],
+      "step": "DOWN",
+      "after_step": [
+        36,
+        20
+      ],
+      "new_route_review": true
+    },
+    {
+      "name": "route41_to_whirl_sw",
+      "from": "JOHTO_ROUTE_41_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_SW_LOCAL_ID",
+      "ordinal": 2,
+      "landing": [
+        5,
+        7
+      ],
+      "departure": [
+        12,
+        37
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_sw_to_route41",
+      "from": "JOHTO_WHIRL_ISLAND_SW_LOCAL_ID",
+      "to": "JOHTO_ROUTE_41_LOCAL_ID",
+      "ordinal": 0,
+      "landing": [
+        12,
+        37
+      ],
+      "departure": [
+        5,
+        7
+      ],
+      "step": "DOWN",
+      "after_step": [
+        12,
+        38
+      ],
+      "new_route_review": true
+    },
+    {
+      "name": "route41_to_whirl_se",
+      "from": "JOHTO_ROUTE_41_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_SE_LOCAL_ID",
+      "ordinal": 3,
+      "landing": [
+        5,
+        13
+      ],
+      "departure": [
+        36,
+        45
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_se_to_route41",
+      "from": "JOHTO_WHIRL_ISLAND_SE_LOCAL_ID",
+      "to": "JOHTO_ROUTE_41_LOCAL_ID",
+      "ordinal": 0,
+      "landing": [
+        36,
+        45
+      ],
+      "departure": [
+        5,
+        13
+      ],
+      "step": "DOWN",
+      "after_step": [
+        36,
+        46
+      ],
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_nw_gold_2",
+      "from": "JOHTO_WHIRL_ISLAND_NW_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID",
+      "ordinal": 1,
+      "landing": [
+        5,
+        5
+      ],
+      "departure": [
+        5,
+        3
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_nw_gold_3",
+      "from": "JOHTO_WHIRL_ISLAND_NW_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_SW_LOCAL_ID",
+      "ordinal": 2,
+      "landing": [
+        3,
+        15
+      ],
+      "departure": [
+        3,
+        15
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_nw_gold_4",
+      "from": "JOHTO_WHIRL_ISLAND_NW_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID",
+      "ordinal": 3,
+      "landing": [
+        3,
+        13
+      ],
+      "departure": [
+        7,
+        15
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_ne_gold_2",
+      "from": "JOHTO_WHIRL_ISLAND_NE_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID",
+      "ordinal": 1,
+      "landing": [
+        35,
+        3
+      ],
+      "departure": [
+        17,
+        3
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_ne_gold_3",
+      "from": "JOHTO_WHIRL_ISLAND_NE_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID",
+      "ordinal": 2,
+      "landing": [
+        29,
+        9
+      ],
+      "departure": [
+        13,
+        11
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_sw_gold_2",
+      "from": "JOHTO_WHIRL_ISLAND_SW_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID",
+      "ordinal": 1,
+      "landing": [
+        23,
+        31
+      ],
+      "departure": [
+        17,
+        3
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_sw_gold_3",
+      "from": "JOHTO_WHIRL_ISLAND_SW_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID",
+      "ordinal": 2,
+      "landing": [
+        9,
+        31
+      ],
+      "departure": [
+        3,
+        3
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_sw_gold_4",
+      "from": "JOHTO_WHIRL_ISLAND_SW_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_NW_LOCAL_ID",
+      "ordinal": 3,
+      "landing": [
+        3,
+        15
+      ],
+      "departure": [
+        3,
+        15
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_se_gold_2",
+      "from": "JOHTO_WHIRL_ISLAND_SE_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID",
+      "ordinal": 1,
+      "landing": [
+        31,
+        29
+      ],
+      "departure": [
+        5,
+        3
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_cave_gold_1",
+      "from": "JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID",
+      "ordinal": 0,
+      "landing": [
+        17,
+        21
+      ],
+      "departure": [
+        7,
+        5
+      ],
+      "step": "DOWN",
+      "new_route_review": true,
+      "after_step": [
+        17,
+        22
+      ]
+    },
+    {
+      "name": "whirl_cave_gold_2",
+      "from": "JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_NW_LOCAL_ID",
+      "ordinal": 1,
+      "landing": [
+        7,
+        15
+      ],
+      "departure": [
+        3,
+        13
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_b1f_gold_1",
+      "from": "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_NW_LOCAL_ID",
+      "ordinal": 0,
+      "landing": [
+        5,
+        3
+      ],
+      "departure": [
+        5,
+        5
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_b1f_gold_2",
+      "from": "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_NE_LOCAL_ID",
+      "ordinal": 1,
+      "landing": [
+        17,
+        3
+      ],
+      "departure": [
+        35,
+        3
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_b1f_gold_3",
+      "from": "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_NE_LOCAL_ID",
+      "ordinal": 2,
+      "landing": [
+        13,
+        11
+      ],
+      "departure": [
+        29,
+        9
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_b1f_gold_4",
+      "from": "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_SW_LOCAL_ID",
+      "ordinal": 3,
+      "landing": [
+        3,
+        3
+      ],
+      "departure": [
+        9,
+        31
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_b1f_gold_5",
+      "from": "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_SW_LOCAL_ID",
+      "ordinal": 4,
+      "landing": [
+        17,
+        3
+      ],
+      "departure": [
+        23,
+        31
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_b1f_gold_6",
+      "from": "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_SE_LOCAL_ID",
+      "ordinal": 5,
+      "landing": [
+        5,
+        3
+      ],
+      "departure": [
+        31,
+        29
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_b1f_gold_9",
+      "from": "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID",
+      "ordinal": 8,
+      "landing": [
+        7,
+        5
+      ],
+      "departure": [
+        17,
+        21
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_whirl_island_b1f_gold_7",
+      "from": "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID",
+      "ordinal": 6,
+      "landing": [
+        11,
+        5
+      ],
+      "departure": [
+        25,
+        21
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_whirl_island_b1f_gold_8",
+      "from": "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID",
+      "ordinal": 7,
+      "landing": [
+        7,
+        11
+      ],
+      "departure": [
+        13,
+        27
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_whirl_island_b2f_gold_1",
+      "from": "JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID",
+      "ordinal": 0,
+      "landing": [
+        25,
+        21
+      ],
+      "departure": [
+        11,
+        5
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_whirl_island_b2f_gold_2",
+      "from": "JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID",
+      "ordinal": 1,
+      "landing": [
+        13,
+        27
+      ],
+      "departure": [
+        7,
+        11
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_whirl_island_b2f_gold_4",
+      "from": "JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_SW_LOCAL_ID",
+      "ordinal": 3,
+      "landing": [
+        17,
+        15
+      ],
+      "departure": [
+        13,
+        31
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_whirl_island_sw_gold_5",
+      "from": "JOHTO_WHIRL_ISLAND_SW_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID",
+      "ordinal": 4,
+      "landing": [
+        13,
+        31
+      ],
+      "departure": [
+        17,
+        15
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_whirl_island_b2f_gold_3",
+      "from": "JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID",
+      "ordinal": 2,
+      "landing": [
+        9,
+        13
+      ],
+      "departure": [
+        7,
+        25
+      ],
+      "step": "NONE",
+      "new_route_review": true
+    },
+    {
+      "name": "whirl_whirl_island_lugia_chamber_gold_1",
+      "from": "JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID",
+      "to": "JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID",
+      "ordinal": 0,
+      "landing": [
+        7,
+        25
+      ],
+      "departure": [
+        9,
+        13
+      ],
+      "step": "DOWN",
+      "new_route_review": true,
+      "after_step": [
+        7,
+        26
+      ]
     }
   ],
   "must_stay_stationary": [
@@ -681,7 +1249,15 @@
     "JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID",
     "JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID",
     "JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID",
-    "JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID"
+    "JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID",
+    "JOHTO_WHIRL_ISLAND_NW_LOCAL_ID",
+    "JOHTO_WHIRL_ISLAND_NE_LOCAL_ID",
+    "JOHTO_WHIRL_ISLAND_SW_LOCAL_ID",
+    "JOHTO_WHIRL_ISLAND_SE_LOCAL_ID",
+    "JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID",
+    "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID",
+    "JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID",
+    "JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID"
   ],
   "frozen_ref365c_route_rows": [
     "MAP_REGION_JOHTO,JOHTO_CHERRYGROVE_LOCAL_ID,0,MAP_REGION_JOHTO,JOHTO_GUIDE_GENTS_HOUSE_LOCAL_ID",
@@ -1010,6 +1586,86 @@
       "source_reference": "data/johto_mount_mortar_stage/REF374O_deep_floors_contract.json:B1F",
       "audit_test_file": "tools/tests/test_johto_mount_mortar_deep_374o.py",
       "audit_test_function": "test_activations_and_gold_warps"
+    },
+    {
+      "stable_id": 52,
+      "bike_policy": "FLOOR_ONLY_CAVE",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "DARK_CAVE",
+      "warp_arrival_review": "NW only: standing carpet, Route41 south arrival; three ladders closed",
+      "source_reference": "data/johto_whirl_islands_stage/REF376F_gold_contract.json",
+      "audit_test_file": "tools/tests/test_ref376f_whirl_islands_stage.py",
+      "audit_test_function": "test_nw_activation_contract"
+    },
+    {
+      "stable_id": 53,
+      "bike_policy": "FLOOR_ONLY_CAVE",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "DARK_CAVE",
+      "warp_arrival_review": "Only exterior pair; internal ladders closed",
+      "source_reference": "data/johto_whirl_islands_stage/REF376F_gold_contract.json",
+      "audit_test_file": "tools/tests/test_ref376f_whirl_islands_stage.py",
+      "audit_test_function": "test_nw_activation_contract"
+    },
+    {
+      "stable_id": 54,
+      "bike_policy": "FLOOR_ONLY_CAVE",
+      "surf_policy": "GOLD_WATER",
+      "flash_policy": "DARK_CAVE",
+      "warp_arrival_review": "Only exterior pair; internal ladders closed",
+      "source_reference": "data/johto_whirl_islands_stage/REF376F_gold_contract.json",
+      "audit_test_file": "tools/tests/test_ref376f_whirl_islands_stage.py",
+      "audit_test_function": "test_nw_activation_contract"
+    },
+    {
+      "stable_id": 56,
+      "bike_policy": "FLOOR_ONLY_CAVE",
+      "surf_policy": "GOLD_WATER",
+      "flash_policy": "DARK_CAVE",
+      "warp_arrival_review": "Only exterior pair; internal ladders closed",
+      "source_reference": "data/johto_whirl_islands_stage/REF376F_gold_contract.json",
+      "audit_test_file": "tools/tests/test_ref376f_whirl_islands_stage.py",
+      "audit_test_function": "test_nw_activation_contract"
+    },
+    {
+      "stable_id": 55,
+      "bike_policy": "FLOOR_ONLY_CAVE",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "DARK_CAVE",
+      "warp_arrival_review": "Gold internal ladders and cave/carpet; B2F unavailable; exact arrival stays stationary",
+      "source_reference": "data/johto_whirl_islands_stage/REF376F_gold_contract.json",
+      "audit_test_file": "tools/tests/test_ref376f_whirl_islands_stage.py",
+      "audit_test_function": "test_internal_directed_return"
+    },
+    {
+      "stable_id": 57,
+      "bike_policy": "FLOOR_ONLY_CAVE",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "DARK_CAVE",
+      "warp_arrival_review": "Gold internal ladders and cave/carpet; B2F unavailable; exact arrival stays stationary",
+      "source_reference": "data/johto_whirl_islands_stage/REF376F_gold_contract.json",
+      "audit_test_file": "tools/tests/test_ref376f_whirl_islands_stage.py",
+      "audit_test_function": "test_internal_directed_return"
+    },
+    {
+      "stable_id": 58,
+      "bike_policy": "FLOOR_ONLY_CAVE",
+      "surf_policy": "GOLD_WATER",
+      "flash_policy": "DARK_CAVE",
+      "warp_arrival_review": "Three Gold B2F ladders, stationary reciprocal landings; Lugia cave sealed; 156 WATER and 24 WATERFALL with current",
+      "source_reference": "data/johto_whirl_islands_stage/REF376F_gold_contract.json",
+      "audit_test_file": "tools/tests/test_ref376f_whirl_islands_stage.py",
+      "audit_test_function": "test_internal_directed_return"
+    },
+    {
+      "stable_id": 59,
+      "bike_policy": "FLOOR_ONLY_CAVE",
+      "surf_policy": "GOLD_WATER",
+      "flash_policy": "DARK_CAVE",
+      "warp_arrival_review": "B2F #3 STEP_ON -> chamber #1 DOWN carpet, stationary reciprocal landings; 112 WATER; no events",
+      "source_reference": "data/johto_whirl_islands_stage/REF376F_gold_contract.json",
+      "audit_test_file": "tools/tests/test_ref376f_whirl_islands_stage.py",
+      "audit_test_function": "test_internal_directed_return"
     }
   ],
   "approved_route_groups": [

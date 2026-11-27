@@ -36,7 +36,7 @@ def validate(s):
     def require(cond, reason):
         if not cond:
             errors.append(reason)
-    require(any(f'db "{tag}"' in s['version'] for tag in ('REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@')), 'current CLEAN REF-374 release version')
+    require(any(f'db "{tag}"' in s['version'] for tag in ('REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@')), 'current CLEAN REF-374 release version')
     for name in ('a', 'party'):
         marker = '.cannotWaterfall' if name == 'a' else '.notHere'
         fragment = s[name].split('ld hl, UsedWaterfallTxt', 1)[-1].split('\n'+marker+'\n', 1)[0]
@@ -94,12 +94,12 @@ def test_safe_party_text_and_tail_close():
     ('exit', 'jp CloseTextDisplay', 'call CloseTextDisplay'),
     ('exit', 'call ReloadMapData', 'nop'),
     ('prompt', 'Want to use', 'Do you want to use'),
-    ('version', 'REF-374@', 'REF-375F@'),
+    ('version', 'REF-376@', 'REF-375F@'),
 ])
 def test_mutated_bad_lifecycle_is_rejected(section, old, new):
     s = sources()
-    if section == 'version' and 'REF-375@' in s['version']:
-        old = 'REF-375@'
+    if section == 'version' and any(tag in s['version'] for tag in ('REF-376@', 'REF-376P@', 'REF-376O@', 'REF-376K@')):
+        old = next(tag for tag in ('REF-376@', 'REF-376P@', 'REF-376O@', 'REF-376K@') if tag in s['version'])
         new = 'REF-BAD@'
     assert old in s[section], (section, old)
     s[section] = s[section].replace(old, new, 1)

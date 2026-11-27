@@ -22,7 +22,8 @@ def checks(vblank, menu, field_moves):
             errors.append(msg)
     require('cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID' in b and
             'cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID' in b and
-            'cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID' in b, 'scope must be Mount Mortar only')
+            'cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID' in b and
+            'cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID' in b, 'scope must include Mount Mortar and Whirl Islands B2F only')
     require('ld a, [H_AUTOBGTRANSFERENABLED]' in b and
             'ld a, [wIsInBattle]' in b and
             'ld a, [hTilesetType]' in b, 'VBlank safety guards stay')
@@ -35,8 +36,10 @@ def checks(vblank, menu, field_moves):
     require('ld hl, vTileset + $14 * $10' in b and
             'rrca' in b and 'rlca' in b and 'and 15' in b,
             'ordinary cave water must keep 16-frame motion')
-    require('call JohtoMtMortarAnimateCaveWater374M' in vblank,
-            'Mount Mortar water animation still runs')
+    hook = '\n'.join(line.split(';',1)[0].strip() for line in vblank.split('GbcVBlankHook:',1)[1].split('; If necessary, copy palettes',1)[0].splitlines() if line.split(';',1)[0].strip())
+    require('call JohtoMtMortarAnimateCaveWater374M' in vblank and
+            'call JohtoMtMortarAnimateCaveWater374M\ncall JohtoSeaAnimationMap376D' in hook,
+            'Gold cave waterfall animation runs first in the VBlank moving-tile hook')
     section = menu.split('\n.waterfall\n', 1)[1].split('\n.goBackToMap\n',1)[0]
     shared = menu.split('\n.goBackToMap\n', 1)[1].split('\n.newBadgeRequired\n', 1)[0]
     require('callba JohtoMortarWaterfallPartyAction375F' in section and

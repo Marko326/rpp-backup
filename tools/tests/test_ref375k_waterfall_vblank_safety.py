@@ -22,13 +22,13 @@ def inspect(source):
     issues = []
     # All guards MUST be before stack-saving/WRAM2 switch and before touching VRAM.
     before = s.split('    push bc', 1)[0]
-    for token in ('ld a, [rLY]\n', 'cp $90', 'ret c', 'cp $96', 'ret nc',
+    for token in ('ld a, [rLY]\n', 'cp $90', 'ret c', 'cp $98', 'ret nc',
                   'ld a, [rSTAT]', 'and %11', 'cp 1', 'ret nz',
                   'ld a, [rVBK]', 'and 1', 'ret nz ; graphics use VRAM bank 0'):
         if token not in before:
             issues.append('Missing early VRAM access guard: ' + token)
     order = [before.find(t) for t in ('ld a, [rLY]', 'cp $90', 'ret c',
-                                      'cp $96', 'ret nc', 'ld a, [rSTAT]',
+                                      'cp $98', 'ret nc', 'ld a, [rSTAT]',
                                       'and %11', 'cp 1', 'ld a, [rVBK]',
                                       'and 1', 'ret nz ; graphics use VRAM bank 0')]
     if order != sorted(order) or -1 in order:
@@ -48,18 +48,18 @@ def inspect(source):
 
 
 def permitted(ly, mode, vram_bank):
-    return 0x90 <= ly < 0x96 and mode == 1 and vram_bank == 0
+    return 0x90 <= ly < 0x98 and mode == 1 and vram_bank == 0
 
 
 def test_gates_before_any_vram_read_or_write():
     assert inspect(src()) == []
-    assert any(v in (ROOT/'data/game_version.asm').read_text() for v in ('REF-375K@', 'REF-375L@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-375L@'))
+    assert any(v in (ROOT/'data/game_version.asm').read_text() for v in ('REF-375K@', 'REF-375L@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@', 'REF-375L@'))
 
 
 @pytest.mark.parametrize('ly,mode,bank,expected', [
     (143, 0, 0, False), (143, 3, 0, False),
     (144, 1, 0, True), (147, 1, 0, True), (149, 1, 0, True),
-    (150, 1, 0, False), (153, 1, 0, False), (0, 2, 0, False),
+    (150, 1, 0, True), (151, 1, 0, True), (152, 1, 0, False), (153, 1, 0, False), (0, 2, 0, False),
     (148, 3, 0, False), (148, 0, 0, False), (148, 1, 1, False),
 ] )
 def test_valid_animation_vram_window(ly, mode, bank, expected):
@@ -83,7 +83,7 @@ def test_375j_bad_vram_read_is_never_buffered_in_illegal_mode():
 @pytest.mark.parametrize('old,new', [
     ('    ld a, [rLY]\n', '    nop\n'),
     ('    cp $90 ; first VBlank scanline (144)', '    cp $80 ; broken early gate'),
-    ('    cp $96 ; do not begin after scanline 149', '    cp $a0 ; broken late gate'),
+    ('    cp $98 ; allow through LY=151; two full VBlank lines remain for one 16-byte transfer', '    cp $a0 ; broken late gate'),
     ('    ld a, [rSTAT]\n', '    nop\n'),
     ('    cp 1 ; LCD mode 1 = VBlank (VRAM safely readable and writable)', '    cp 3 ; unsafe LCD mode'),
     ('    ld a, [rVBK]\n', '    nop\n'),

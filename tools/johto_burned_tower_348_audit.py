@@ -67,7 +67,7 @@ def audit(root=ROOT, gold=None):
         require(f'JOHTO_BURNED_TOWER_B1F_LOCAL_ID, {ordinal}, MAP_REGION_JOHTO' not in route, f'B1F arrival {ordinal} improperly active')
     require('callab JohtoPilotResolveWarpDestination' not in below.split('JohtoBurnedTowerMaybeFallWarp::',1)[1].split('JohtoEnterMapAnimationDispatcher::',1)[0], 'fall helper resolves destination twice')
     require('set 7, [hl]' in below and 'callab JohtoBurnedTowerMaybeFallWarp' in read('home/overworld.asm'), 'fall flag and call chain')
-    require('callba CheckForCollisionWhenPushingBoulderLegacy' in below and 'callab JohtoBurnedTowerB1FCheckForCollisionWhenPushingBoulder' in read('engine/overworld/player_state.asm'), 'reuse Strength collision entry')
+    require('callba CheckForCollisionWhenPushingBoulderLegacy' in below and 'callab JohtoBurnedTowerB1FCheckForCollisionWhenPushingBoulder' in (read('engine/overworld/player_state.asm')+read('data/johto_mount_mortar_stage/REF374N_1f_inside_runtime.asm')), 'reuse Strength collision entry')
     require('xor $fe' in below and 'ld [hSCY], a' in below, 'reuse elevator SCY shaking waveform')
     require('INCLUDE "data/johto_burned_tower/REF348_b1f_runtime.asm"' in read('main.asm'), 'B1F runtime included')
     require('DEF NUM_JOHTO_ACTIVE_MAPS EQU 64' in read('constants/region_map_constants.asm'), '64 active maps')

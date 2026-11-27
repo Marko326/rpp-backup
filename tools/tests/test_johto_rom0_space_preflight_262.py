@@ -10,11 +10,12 @@ import shutil
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
-from johto_rom0_space_preflight import inspect
+from johto_rom0_space_preflight import inspect, source_version
 
 SOURCE_FILES = (
     'home/overworld.asm', 'home.asm', 'main.asm',
     'engine/johto_violet_field_skills.asm', 'macros/asm_macros.asm',
+    'engine/compact_mon_header.asm', 'home/predef.asm', 'data/game_version.asm',
 )
 
 class Rom0BudgetPreflight262(unittest.TestCase):
@@ -37,7 +38,11 @@ class Rom0BudgetPreflight262(unittest.TestCase):
         p = self.root / 'patches/rppred.map'
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text('ROM0 bank #0:\n SECTION: $0150-$3eee ($3d9f bytes) ["Main"]\n'
-                     f' $0f0c = {label}\n SLACK: ${slack} bytes\nROMX bank #1:\n')
+                     f' $0f0c = {label}\n SLACK: ${slack} bytes\nROMX bank #1:\n'
+                     'ROMX bank #48:\n $5455 = GetMonHeaderBanked376O\n')
+        version = source_version(self.root)
+        (p.parent / 'RPP_MAP_版本说明.md').write_text(
+            f'当前版本：{version}\n- patches/rppred.map：{version}\n', encoding='utf8')
 
     def test_source_only_passes_without_rom_link_claim(self):
         got = inspect(self.root)

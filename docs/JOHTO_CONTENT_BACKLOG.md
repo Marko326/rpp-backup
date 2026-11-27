@@ -1,3 +1,26 @@
+# CLEAN REF-376@ 当前洞穴/地图状态
+
+- 城都活动地图：82 张；登记方向 Warp：248 条。
+- 漩涡列岛固定 ID 52–59 的八张物理地图均已活动，17 对双向 Warp/34 个方向全部登记；当前完成范围为 R2 物理地图及非剧情通行层，不代表 Gold R3/R4 内容完成。
+- 共享功能：CAVE 自动向下步出、LADDER/地毯独立触发、Flash/暗洞配色、自行车、Surf、Waterfall、Strength、Dig/Escape Rope、多入口回程、楼层地点牌。
+- 事件类继续不做：NPC、道具、训练师、剧情、洛奇亚事件、野生/钓鱼遭遇。Gold 物件与事件差异见 `CLEAN_REF376_FINAL_ACCEPTANCE.md`。
+- 剩余独立 TODO：按 B 加速冲浪；战斗系统接入后测战斗返回；必要时核实 Connecting Cave/Lugia Chamber 的官方楼层命名。
+- 下方 REF-338/340 的地图数量、优先级和未激活清单是历史规划快照，不可用于推断 REF-376@ 当前活动地图数量。当前状态以 `README.md`、`FEATURES.md`、`TODO.md` 和 `docs/CLEAN_REF376_FINAL_ACCEPTANCE.md` 为准。
+
+---
+
+> **REF-376K@ 更新**：洛奇亚洞穴（ID59、slot81）接入 Gold 1.01 物理地图、112 WATER、$0F 边框；B2F #3 踩入洞口至洞穴 #1，原地站立到达，洞穴 (9,13) 向下地毯回 B2F #3。八张漩涡列岛地图全部登记，82 活动图／248 方向 Warp，原版含 Route41 的 34 条方向 Warp（17 对）全部接通。跨层 Flash、Surf、地点牌、音乐、存读档地名保留，洛奇亚、银色羽毛、NPC、道具、遇敌及剧情不移植。静态有向模型有 Surf（有或无 Waterfall）1082 可达格、无 Surf 650 可达格，均可返回外口。ROM0 指令长度不增加，自行车范围判断在 ROMX $2A 由 35 B 缩为 9 B；WRAM/SRAM 布局不变。Dig/Rope 多入口回程与 SURF-SPEED-01 仍是独立 TODO。尚未获得最新手机 MAP、未自行编译或实机验收，等待用户签收后再正式清理。详见 `docs/REF376K_WHIRL_COMPLETE_PHYSICAL.md`。
+
+> **REF-376J@ 更新**：B2F（ID58、slot80）接入原版地形、156 WATER、24 WATERFALL、$2E 边框及三对内部梯子，81活动登记图／246方向 Warp。复用擂钵山 Waterfall 上升、自然下冲与 VBlank 安全瀑布动画；Gold 原版编号不变，洛奇亚洞穴仍封。东北岛余两处右跳在 Surf 可用（徽章许可且队伍有 Surf）时恢复，避免无 Surf 的单向卡死。静态有向模型有 Surf 时可达1017格、无 Surf 时650格，均能返回外口；无需 Waterfall 即存在回程。保留 Flash 跨层、地图名称和原始资源，事件类不改。ROM0 指令字节不增加，WRAM/SRAM 布局不变；最新手机 MAP 未提供，未编译或实机验收。Dig/Rope 与 SURF-SPEED-01 保留待办。详见 `docs/REF376J_WHIRL_B2F_STAGE.md`。
+
+> **REF-376I@ 更新**：B1F／连接洞穴登记，80活动登记图／240方向 Warp；NE 六处右跳恢复，B2F 三条梯子及 NE 两处危险跳跃暂闭，连接洞穴暂不可达。下一步 B2F 水域、瀑布、安全回程及恢复剩余跳崖；洛奇亚洞穴仅物理图。事件类一律不改，SURF-SPEED-01 保留。
+
+> **REF-376H@ 更新**：四个外口（NW/NE/SW/SE）接入候选；78活动图／222方向 Warp。内梯与 NE 单向跳崖暂闭，待 B1F 回程开放后恢复。SW/SE 水域与 Flash 接入。仅 R2、无事件；SURF-SPEED-01 仍待办。
+
+> **REF-376G@ 更新**：西北岛（ID52）及 Route41 第一对外口接入源码候选，75 活动图／216 方向 Warp；其他七岛及三条 NW 梯子封闭。未编译或实机验收；后续逐岛开放。事件类不做，SURF-SPEED-01 仍为独立 TODO。
+
+> **REF-376F 更新**：按用户要求继续漩涡列岛 R2 物理地图，事件类一律不改。ID52–59 八张 Gold 原版图、逐格角色、边框和全部 34 条方向 Warp（含 Route41 四个洞口）已冻结为非活动资源；先接 NW 外口及安全回程，后续逐图开放。B 键加速冲浪登记 `SURF-SPEED-01`，独立实施，不混入地图移植。游戏仍 REF-376E@；未收到新 MAP/设备证明。
+
 > **REF-374K 物理洞穴开发范围更新**：用户明确后续继续洞穴/室内 R2（地图、碰撞、双向 Warp、必要的 Field Moves），**当前不补 NPC、道具、训练师、遇敌和剧情**。下一组选擂钵山而非先开漩涡列岛；`MountMortar1FOutside`（ID91）、`MountMortar1FInside`（ID92）的 Gold 资源与 15 个 Warp 已在 REF-374K 预备，但未活动，不可玩。后续依次接 1FOutside 的 Route42 三外口、1FInside、B1F/2F，跨层和瀑布未完成之前必须保持未开放。历史 M0/M1/M2/M3 表为施工背景，不代表 R3/R4 已成为用户最新开发目标。
 
 > **REF-364 黑暗洞穴状态纠偏（2026-11-09）**：本文件下方 57 活动地图等为早期阶段快照，不能用于推断 REF-364 现状。当前城都 64 张活动地图 / 164 条 Warp，Dark Cave **桔梗侧 ID190** 已开放 Route31/Route46 两对室外出口；**烟墨侧 ID99** 尚未活动。Gold 整座洞穴是同层两张地图，内部 ID190 `(17,1)` `CAVE` STEP_IN ↔ ID99 `(3,25)` `WARP_CARPET_DOWN` DOWN，连同 Route45 外口尚待实施；不是 B1F/B2F。按用户要求只做地形/Field Moves（含 Rock Smash、Dig/离洞绳），不做 NPC/遭遇/剧情等。以 [`JOHTO_DARK_CAVE_TOPOLOGY_AND_FIELD_MOVES_REF364.md`](JOHTO_DARK_CAVE_TOPOLOGY_AND_FIELD_MOVES_REF364.md) 的五 Warp / 三室外入口及验收标准为最新专项需求；旧表格只作历史背景。

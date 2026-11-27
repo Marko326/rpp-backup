@@ -64,7 +64,7 @@ def test_optional_flash_contract():
     (FILES[5], 'bit 7, a\n\tret nz', 'bit 7, a\n\tret z'),
     (FILES[6], 'ASSERT wFlashCaveVisitState == $cc95', 'ASSERT wFlashCaveVisitState == $cc96'),
     (FILES[3], 'callab JohtoFlashEligibility349', 'nop'),
-    (FILES[4], 'db "REF-375@"', 'db "REF-374@"'),
+    (FILES[4], 'db "REF-376@"', 'db "REF-374@"'),
     *[(FILES[1], 'cp ' + ident, 'cp BAD_ID_' + str(i)) for i, ident in enumerate(JOHTO)],
     (FILES[1], 'cp ROCK_TUNNEL_1', 'cp ROUTE_1'),
     (FILES[1], 'cp ROCK_TUNNEL_2', 'cp ROUTE_2'),

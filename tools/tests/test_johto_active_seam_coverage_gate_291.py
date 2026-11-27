@@ -1,6 +1,8 @@
 """An added direct seam is blocked until explicitly reviewed, not silently skipped."""
 import unittest
 from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from tools.johto_active_seam_coverage_gate_291 import audit
 from tools.johto_pilot_migration_audit import EXPECTED_ACTIVE_IDS, MAP_LAYOUTS
 
@@ -44,7 +46,7 @@ class ActiveSeamCoverage291(unittest.TestCase):
     def test_route30_offset_replaced_fails(self):
         rel='data/johto_pilot_map_headers.asm'
         src=(ROOT/rel).read_text()
-        old='dw JohtoPilotCherrygroveRuntimeBlocks + 5'
+        old='dw JohtoPilotCherrygroveRuntimeBlocks + 2'
         self.assertIn(old,src)
         r=self.run_audit(overrides={rel:src.replace(old,'dw JohtoPilotCherrygroveRuntimeBlocks',1)})
         self.assertIn('preview_width_and_source_reviewed_Route30_SOUTH',
@@ -63,10 +65,10 @@ class ActiveSeamCoverage291(unittest.TestCase):
 
     def test_route30_south_old_fifteen_columns_is_rejected(self):
         # Historical NPC .223 bug: old macro silently copied 15 columns
-        # instead of ten offset from Cherrygrove column five.
+        # with an incorrect starting column; 376B uses 16 from column two.
         rel='data/johto_pilot_map_headers.asm'
         src=(ROOT/rel).read_text()
-        old='db JOHTO_ROUTE_30_WIDTH\n    db JOHTO_CHERRYGROVE_WIDTH'
+        old='db JOHTO_ROUTE_30_WIDTH + 6\n    db JOHTO_CHERRYGROVE_WIDTH'
         self.assertIn(old,src)
         r=self.run_audit(overrides={rel:src.replace(old,
             'db JOHTO_ROUTE_30_WIDTH + 5\n    db JOHTO_CHERRYGROVE_WIDTH',1)})

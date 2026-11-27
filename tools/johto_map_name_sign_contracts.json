@@ -5,43 +5,50 @@
       "id": "JOHTO_NEW_BARK_LOCAL_ID",
       "role": "named",
       "name": "New Bark Town",
-      "town_map_name": "New Bark Town"
+      "town_map_name": "New Bark Town",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ROUTE_29_LOCAL_ID",
       "role": "named",
       "name": "Route 29",
-      "town_map_name": "Route 29"
+      "town_map_name": "Route 29",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_CHERRYGROVE_LOCAL_ID",
       "role": "named",
       "name": "Cherrygrove City",
-      "town_map_name": "Cherrygrove City"
+      "town_map_name": "Cherrygrove City",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ROUTE_30_LOCAL_ID",
       "role": "named",
       "name": "Route 30",
-      "town_map_name": "Route 30"
+      "town_map_name": "Route 30",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ROUTE_31_LOCAL_ID",
       "role": "named",
       "name": "Route 31",
-      "town_map_name": "Route 31"
+      "town_map_name": "Route 31",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_GUIDE_GENTS_HOUSE_LOCAL_ID",
       "role": "named",
       "name": "Cherrygrove City",
-      "town_map_name": "Cherrygrove City"
+      "town_map_name": "Cherrygrove City",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_VIOLET_CITY_LOCAL_ID",
       "role": "named",
       "name": "Violet City",
-      "town_map_name": "Violet City"
+      "town_map_name": "Violet City",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ROUTE31_VIOLET_GATE_LOCAL_ID",
@@ -52,7 +59,8 @@
       "id": "JOHTO_ROUTE_32_LOCAL_ID",
       "role": "named",
       "name": "Route 32",
-      "town_map_name": "Route 32"
+      "town_map_name": "Route 32",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ROUTE_32_RUINS_OF_ALPH_GATE_LOCAL_ID",
@@ -63,7 +71,8 @@
       "id": "JOHTO_RUINS_OF_ALPH_LOCAL_ID",
       "role": "named",
       "name": "Ruins Of Alph",
-      "town_map_name": "Ruins Of Alph"
+      "town_map_name": "Ruins Of Alph",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ROUTE36_RUINS_GATE_LOCAL_ID",
@@ -74,25 +83,29 @@
       "id": "JOHTO_ROUTE_36_LOCAL_ID",
       "role": "named",
       "name": "Route 36",
-      "town_map_name": "Route 36"
+      "town_map_name": "Route 36",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_UNION_CAVE_1F_LOCAL_ID",
       "role": "named",
       "name": "Union Cave",
-      "town_map_name": "Union Cave"
+      "town_map_name": "Union Cave",
+      "floor_tag": "1"
     },
     {
       "id": "JOHTO_ROUTE_33_LOCAL_ID",
       "role": "named",
       "name": "Route 33",
-      "town_map_name": "Route 33"
+      "town_map_name": "Route 33",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_AZALEA_TOWN_LOCAL_ID",
       "role": "named",
       "name": "Azalea Town",
-      "town_map_name": "Azalea Town"
+      "town_map_name": "Azalea Town",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ILEX_AZALEA_GATE_LOCAL_ID",
@@ -103,7 +116,8 @@
       "id": "JOHTO_ILEX_FOREST_LOCAL_ID",
       "role": "named",
       "name": "Ilex Forest",
-      "town_map_name": "Ilex Forest"
+      "town_map_name": "Ilex Forest",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ROUTE34_ILEX_GATE_LOCAL_ID",
@@ -114,13 +128,15 @@
       "id": "JOHTO_ROUTE_34_LOCAL_ID",
       "role": "named",
       "name": "Route 34",
-      "town_map_name": "Route 34"
+      "town_map_name": "Route 34",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_GOLDENROD_CITY_LOCAL_ID",
       "role": "named",
       "name": "Goldenrod City",
-      "town_map_name": "Goldenrod City"
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ROUTE35_GOLDENROD_GATE_LOCAL_ID",
@@ -131,13 +147,15 @@
       "id": "JOHTO_ROUTE_35_LOCAL_ID",
       "role": "named",
       "name": "Route 35",
-      "town_map_name": "Route 35"
+      "town_map_name": "Route 35",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_NATIONAL_PARK_LOCAL_ID",
       "role": "named",
       "name": "National Park",
-      "town_map_name": "National Park"
+      "town_map_name": "National Park",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ROUTE_35_NATIONAL_PARK_GATE_LOCAL_ID",
@@ -153,13 +171,15 @@
       "id": "JOHTO_ROUTE_37_LOCAL_ID",
       "role": "named",
       "name": "Route 37",
-      "town_map_name": "Route 37"
+      "town_map_name": "Route 37",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ECRUTEAK_CITY_LOCAL_ID",
       "role": "named",
       "name": "Ecruteak City",
-      "town_map_name": "Ecruteak City"
+      "town_map_name": "Ecruteak City",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ROUTE_38_ECRUTEAK_GATE_LOCAL_ID",
@@ -170,37 +190,43 @@
       "id": "JOHTO_ROUTE_38_LOCAL_ID",
       "role": "named",
       "name": "Route 38",
-      "town_map_name": "Route 38"
+      "town_map_name": "Route 38",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ROUTE_39_LOCAL_ID",
       "role": "named",
       "name": "Route 39",
-      "town_map_name": "Route 39"
+      "town_map_name": "Route 39",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_OLIVINE_CITY_LOCAL_ID",
       "role": "named",
       "name": "Olivine City",
-      "town_map_name": "Olivine City"
+      "town_map_name": "Olivine City",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ROUTE_40_LOCAL_ID",
       "role": "named",
       "name": "Route 40",
-      "town_map_name": "Route 40"
+      "town_map_name": "Route 40",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ROUTE_41_LOCAL_ID",
       "role": "named",
       "name": "Route 41",
-      "town_map_name": "Route 41"
+      "town_map_name": "Route 41",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_CIANWOOD_CITY_LOCAL_ID",
       "role": "named",
       "name": "Cianwood City",
-      "town_map_name": "Cianwood City"
+      "town_map_name": "Cianwood City",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ROUTE_42_ECRUTEAK_GATE_LOCAL_ID",
@@ -211,13 +237,15 @@
       "id": "JOHTO_ROUTE_42_LOCAL_ID",
       "role": "named",
       "name": "Route 42",
-      "town_map_name": "Route 42"
+      "town_map_name": "Route 42",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_MAHOGANY_TOWN_LOCAL_ID",
       "role": "named",
       "name": "Mahogany Town",
-      "town_map_name": "Mahogany Town"
+      "town_map_name": "Mahogany Town",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ROUTE_43_MAHOGANY_GATE_LOCAL_ID",
@@ -228,7 +256,8 @@
       "id": "JOHTO_ROUTE_43_LOCAL_ID",
       "role": "named",
       "name": "Route 43",
-      "town_map_name": "Route 43"
+      "town_map_name": "Route 43",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ROUTE_43_GATE_LOCAL_ID",
@@ -239,31 +268,36 @@
       "id": "JOHTO_LAKE_OF_RAGE_LOCAL_ID",
       "role": "named",
       "name": "Lake of Rage",
-      "town_map_name": "Lake of Rage"
+      "town_map_name": "Lake of Rage",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ROUTE_44_LOCAL_ID",
       "role": "named",
       "name": "Route 44",
-      "town_map_name": "Route 44"
+      "town_map_name": "Route 44",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_BLACKTHORN_CITY_LOCAL_ID",
       "role": "named",
       "name": "Blackthorn City",
-      "town_map_name": "Blackthorn City"
+      "town_map_name": "Blackthorn City",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ROUTE_45_LOCAL_ID",
       "role": "named",
       "name": "Route 45",
-      "town_map_name": "Route 45"
+      "town_map_name": "Route 45",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ROUTE_46_LOCAL_ID",
       "role": "named",
       "name": "Route 46",
-      "town_map_name": "Route 46"
+      "town_map_name": "Route 46",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ROUTE_29_ROUTE_46_GATE_LOCAL_ID",
@@ -274,163 +308,246 @@
       "id": "JOHTO_CHERRYGROVE_POKECENTER_1F_LOCAL_ID",
       "role": "named",
       "name": "Cherrygrove City",
-      "town_map_name": "Cherrygrove City"
+      "town_map_name": "Cherrygrove City",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ROUTE_32_POKECENTER_1F_LOCAL_ID",
       "role": "named",
       "name": "Route 32",
-      "town_map_name": "Route 32"
+      "town_map_name": "Route 32",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_AZALEA_POKECENTER_1F_LOCAL_ID",
       "role": "named",
       "name": "Azalea Town",
-      "town_map_name": "Azalea Town"
+      "town_map_name": "Azalea Town",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_VIOLET_POKECENTER_1F_LOCAL_ID",
       "role": "named",
       "name": "Violet City",
-      "town_map_name": "Violet City"
+      "town_map_name": "Violet City",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_GOLDENROD_POKECENTER_1F_LOCAL_ID",
       "role": "named",
       "name": "Goldenrod City",
-      "town_map_name": "Goldenrod City"
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ECRUTEAK_POKECENTER_1F_LOCAL_ID",
       "role": "named",
       "name": "Ecruteak City",
-      "town_map_name": "Ecruteak City"
+      "town_map_name": "Ecruteak City",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_OLIVINE_POKECENTER_1F_LOCAL_ID",
       "role": "named",
       "name": "Olivine City",
-      "town_map_name": "Olivine City"
+      "town_map_name": "Olivine City",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_CIANWOOD_POKECENTER_1F_LOCAL_ID",
       "role": "named",
       "name": "Cianwood City",
-      "town_map_name": "Cianwood City"
+      "town_map_name": "Cianwood City",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_MAHOGANY_POKECENTER_1F_LOCAL_ID",
       "role": "named",
       "name": "Mahogany Town",
-      "town_map_name": "Mahogany Town"
+      "town_map_name": "Mahogany Town",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_BLACKTHORN_POKECENTER_1F_LOCAL_ID",
       "role": "named",
       "name": "Blackthorn City",
-      "town_map_name": "Blackthorn City"
+      "town_map_name": "Blackthorn City",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_UNION_CAVE_B1F_LOCAL_ID",
       "role": "named",
       "name": "Union Cave",
-      "town_map_name": "Union Cave"
+      "town_map_name": "Union Cave",
+      "floor_tag": "MAP_NAME_SIGN_BASEMENT | 1"
     },
     {
       "id": "JOHTO_UNION_CAVE_B2F_LOCAL_ID",
       "role": "named",
       "name": "Union Cave",
-      "town_map_name": "Union Cave"
+      "town_map_name": "Union Cave",
+      "floor_tag": "MAP_NAME_SIGN_BASEMENT | 2"
     },
     {
       "id": "JOHTO_SLOWPOKE_WELL_B1F_LOCAL_ID",
       "role": "named",
       "name": "Slowpoke Well",
-      "town_map_name": "Slowpoke Well"
+      "town_map_name": "Slowpoke Well",
+      "floor_tag": "MAP_NAME_SIGN_BASEMENT | 1"
     },
     {
       "id": "JOHTO_SLOWPOKE_WELL_B2F_LOCAL_ID",
       "role": "named",
       "name": "Slowpoke Well",
-      "town_map_name": "Slowpoke Well"
+      "town_map_name": "Slowpoke Well",
+      "floor_tag": "MAP_NAME_SIGN_BASEMENT | 2"
     },
     {
       "id": "JOHTO_BURNED_TOWER_1F_LOCAL_ID",
       "role": "named",
       "name": "Burned Tower",
-      "town_map_name": "Ecruteak City"
+      "town_map_name": "Ecruteak City",
+      "floor_tag": "1"
     },
     {
       "id": "JOHTO_BURNED_TOWER_B1F_LOCAL_ID",
       "role": "named",
       "name": "Burned Tower",
-      "town_map_name": "Ecruteak City"
+      "town_map_name": "Ecruteak City",
+      "floor_tag": "MAP_NAME_SIGN_BASEMENT | 1"
     },
     {
       "id": "JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID",
       "role": "named",
       "name": "Dark Cave",
-      "town_map_name": "Route 31"
+      "town_map_name": "Route 31",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID",
       "role": "named",
       "name": "Dark Cave",
-      "town_map_name": "Route 45"
+      "town_map_name": "Route 45",
+      "floor_tag": "0"
     },
     {
       "id": "JOHTO_ICE_PATH_1F_LOCAL_ID",
       "role": "named",
       "name": "Ice Path",
-      "town_map_name": "Ice Path"
+      "town_map_name": "Ice Path",
+      "floor_tag": "1"
     },
     {
       "id": "JOHTO_ICE_PATH_B1F_LOCAL_ID",
       "role": "named",
       "name": "Ice Path",
-      "town_map_name": "Ice Path"
+      "town_map_name": "Ice Path",
+      "floor_tag": "$81"
     },
     {
       "id": "JOHTO_ICE_PATH_B2F_MAHOGANY_SIDE_LOCAL_ID",
       "role": "named",
       "name": "Ice Path",
-      "town_map_name": "Ice Path"
+      "town_map_name": "Ice Path",
+      "floor_tag": "$82"
     },
     {
       "id": "JOHTO_ICE_PATH_B3F_LOCAL_ID",
       "role": "named",
       "name": "Ice Path",
-      "town_map_name": "Ice Path"
+      "town_map_name": "Ice Path",
+      "floor_tag": "$83"
     },
     {
       "id": "JOHTO_ICE_PATH_B2F_BLACKTHORN_SIDE_LOCAL_ID",
       "role": "named",
       "name": "Ice Path",
-      "town_map_name": "Ice Path"
+      "town_map_name": "Ice Path",
+      "floor_tag": "$82"
     },
     {
       "id": "JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID",
       "role": "named",
       "name": "Mt.Mortar",
-      "town_map_name": "Mt.Mortar"
+      "town_map_name": "Mt.Mortar",
+      "floor_tag": "MAP_NAME_SIGN_MORTAR_OUTSIDE"
     },
     {
       "id": "JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID",
       "role": "named",
       "name": "Mt.Mortar",
-      "town_map_name": "Mt.Mortar"
+      "town_map_name": "Mt.Mortar",
+      "floor_tag": "MAP_NAME_SIGN_MORTAR_INSIDE"
     },
     {
       "id": "JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID",
       "role": "named",
       "name": "Mt.Mortar",
-      "town_map_name": "Mt.Mortar"
+      "town_map_name": "Mt.Mortar",
+      "floor_tag": "2"
     },
     {
       "id": "JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID",
       "role": "named",
       "name": "Mt.Mortar",
-      "town_map_name": "Mt.Mortar"
+      "town_map_name": "Mt.Mortar",
+      "floor_tag": "MAP_NAME_SIGN_BASEMENT | 1"
+    },
+    {
+      "id": "JOHTO_WHIRL_ISLAND_NW_LOCAL_ID",
+      "role": "named",
+      "name": "Whirl Islands",
+      "town_map_name": "Whirl Islands",
+      "floor_tag": "1"
+    },
+    {
+      "id": "JOHTO_WHIRL_ISLAND_NE_LOCAL_ID",
+      "role": "named",
+      "name": "Whirl Islands",
+      "town_map_name": "Whirl Islands",
+      "floor_tag": "1"
+    },
+    {
+      "id": "JOHTO_WHIRL_ISLAND_SW_LOCAL_ID",
+      "role": "named",
+      "name": "Whirl Islands",
+      "town_map_name": "Whirl Islands",
+      "floor_tag": "1"
+    },
+    {
+      "id": "JOHTO_WHIRL_ISLAND_SE_LOCAL_ID",
+      "role": "named",
+      "name": "Whirl Islands",
+      "town_map_name": "Whirl Islands",
+      "floor_tag": "1"
+    },
+    {
+      "id": "JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID",
+      "role": "named",
+      "name": "Whirl Islands",
+      "town_map_name": "Whirl Islands",
+      "floor_tag": "MAP_NAME_SIGN_BASEMENT | 1"
+    },
+    {
+      "id": "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID",
+      "role": "named",
+      "name": "Whirl Islands",
+      "town_map_name": "Whirl Islands",
+      "floor_tag": "MAP_NAME_SIGN_BASEMENT | 1"
+    },
+    {
+      "id": "JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID",
+      "role": "named",
+      "name": "Whirl Islands",
+      "town_map_name": "Whirl Islands",
+      "floor_tag": "MAP_NAME_SIGN_BASEMENT | 2"
+    },
+    {
+      "id": "JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID",
+      "role": "named",
+      "name": "Whirl Islands",
+      "town_map_name": "Whirl Islands",
+      "floor_tag": "MAP_NAME_SIGN_BASEMENT | 2"
     }
   ]
 }

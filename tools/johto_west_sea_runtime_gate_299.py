@@ -178,8 +178,8 @@ def _core(root: Path, gold_root: Path, reference_root: Path,
         cw = _section(west, "JohtoCianwoodRuntimeHeader::", "JohtoCianwoodHeaderEnd::")
         ol = _section(old_west, "JohtoOlivineRuntimeHeader::", "JohtoOlivineHeaderEnd::")
         ck("header_route40_exact",
-           all(x in r40 for x in ("db SOUTH | EAST", "dw JohtoRoute41Blocks + 15", "db 30",
-                                  "dw JohtoRoute40EastOlivineMirror + JOHTO_OLIVINE_CITY_WIDTH * 9",
+           all(x in r40 for x in ("db SOUTH | EAST", "dw JohtoRoute41Blocks + 12", "db 30",
+                                  "dw JohtoRoute40EastOlivineMirror + JOHTO_OLIVINE_CITY_WIDTH * 6",
                                   "db 9", "db 18")) and
            "ASSERT JohtoRoute40HeaderEnd - JohtoRoute40RuntimeHeader == 34" in west)
         ck("header_route41_exact",

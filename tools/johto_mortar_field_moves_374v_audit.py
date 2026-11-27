@@ -26,7 +26,7 @@ def audit(root: Path, gold: Path | None = None, overrides: dict[str, str] | None
     errors: list[str] = []
     def check(cond: bool, desc: str) -> None:
         if not cond: errors.append(desc)
-    check(any('db "'+v+'"' in get('data/game_version.asm') for v in ('REF-374V@','REF-374W@', 'REF-374X@', 'REF-374Y@', 'REF-374Z@', 'REF-375A@', 'REF-375B@')), 'version must be REF-374V@')
+    check(any('db "'+v+'"' in get('data/game_version.asm') for v in ('REF-374V@','REF-374W@', 'REF-374X@', 'REF-374Y@', 'REF-374Z@', 'REF-375A@', 'REF-375B@','REF-376O@', 'REF-376P@', 'REF-376@')), 'version must be REF-374V@')
     for name, filename, label, x, y, width, height in BOULDERS:
         src = get(STAGE+filename)
         block = src.split(label+'::', 1)
@@ -57,6 +57,8 @@ def audit(root: Path, gold: Path | None = None, overrides: dict[str, str] | None
 
     player=get('engine/overworld/player_state.asm')
     block=player.split('CheckForCollisionWhenPushingBoulder:',1)[1].split('CheckForCollisionWhenPushingBoulderLegacy:',1)[0]
+    if 'jpab JohtoCaveStrengthPushDispatch376M' in block:
+        block=get(STAGE+'REF374N_1f_inside_runtime.asm').split('JohtoCaveStrengthPushDispatch376M::',1)[-1]
     check(all(s in block for s in (
         'cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID',
         'cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID',
@@ -109,7 +111,7 @@ def audit(root: Path, gold: Path | None = None, overrides: dict[str, str] | None
           or 'cp 2 ; WATER: only while Surf is active' in get(STAGE+'REF374L_1f_outside_runtime.asm'),
           'Mt Mortar surf-only WATER guard retained')
     outside=get(STAGE+'REF374L_1f_outside_runtime.asm')
-    if 'REF-375B@' in get('data/game_version.asm'):
+    if any(v in get('data/game_version.asm') for v in ('REF-375B@','REF-376K@','REF-376O@', 'REF-376P@', 'REF-376@')):
         check('ret nz ; ordinary WATERFALL stays blocked here' in outside and
               'cp JOHTO_MORTAR_WATERFALL_MOVING' in outside and
               'callab JohtoMortarWaterfallTarget375B' in get('engine/overworld/field_moves.asm'),

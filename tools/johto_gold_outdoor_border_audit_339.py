@@ -38,12 +38,12 @@ def audit(root: Path, gold_root: Path, overrides: dict[str, str] | None = None) 
     attrs = {
         m.group(1): int(m.group(2), 16)
         for m in re.finditer(
-            r'(?m)^\s*map_attributes\s+(\w+)\s*,\s*[^,]+,\s*\$([\da-fA-F]+)\s*,',
+            r'(?m)^\s*map_attributes\s+(\w+)\s*,\s*[^,]+,\s*\$([\da-fA-F]+)\s*(?:,|;|$)',
             (gold_root / 'data/maps/attributes.asm').read_text(encoding='utf-8'))
     }
     maps = read_active_maps(root)
     descriptors = read('data/johto_header_descriptors.asm').split('JohtoHeaderDescriptors::', 1)[1].split('JohtoHeaderDescriptorsEnd::', 1)[0]
-    headers = re.findall(r'(?m)^\s*dw\s+(\w+RuntimeHeader)\s*$', descriptors)
+    headers = re.findall(r'(?m)^\s*dw\s+(\w+RuntimeHeader\w*)\s*$', descriptors)
     if len(headers) != len(maps):
         errors.append(f'header cardinality {len(headers)} != active maps {len(maps)}')
 
@@ -59,12 +59,12 @@ def audit(root: Path, gold_root: Path, overrides: dict[str, str] | None = None) 
             continue
         body = match['body']
         tileset = re.search(r'(?m)^\s*db\s+(JOHTO_\w+)\b', body)
-        object_rows = re.findall(r'(?m)^\s*dw\s+(\w+RuntimeObjects)\s*$', body)
+        object_rows = re.findall(r'(?m)^\s*dw\s+(\w+(?:RuntimeObjects|Objects)\w*)\s*(?:;.*)?$', body)
         if not tileset or not object_rows:
             errors.append(f'{name}: cannot determine tileset or RuntimeObjects')
             continue
         objects = object_rows[-1]
-        match_obj = re.search(r'(?m)^' + re.escape(objects) + r'::\s*\n\s*db\s+\$([\da-fA-F]+)', combined)
+        match_obj = re.search(r'(?m)^' + re.escape(objects) + r'::?\s*\n\s*db\s+\$([\da-fA-F]+)', combined)
         if not match_obj:
             errors.append(f'{name}: missing border byte at {objects}')
             continue

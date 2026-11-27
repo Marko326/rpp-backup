@@ -1,6 +1,6 @@
 from pathlib import Path
 import pytest
-from tools.johto_ice_path_strength_pit_369b_audit import audit, B1, B2, PUSH
+from tools.johto_ice_path_strength_pit_369b_audit import audit, B1, B2, PUSH, DISPATCH
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -24,7 +24,7 @@ def test_ref369b_active_strength_pit_contract():
     (B2, 'jp JohtoIcePathB2FMahoganySyncLanded369B', 'ret', 'hidden until'),
     (B2, 'ld [wSpriteStateData2 + $25], a', 'ld [wSpriteStateData2 + $29], a', 'visibility'),
     (PUSH, 'scf\n\tsbc a ; A=$ff, carry=1', 'ld a, $ff', 'carry ABI'),
-    (PUSH, 'callab JohtoIcePathB1FCheckPush369B', 'callab JohtoBurnedTowerB1FCheckForCollisionWhenPushingBoulder', 'push collision'),
+    (DISPATCH, 'callab JohtoIcePathB1FCheckPush369B', 'callab JohtoBurnedTowerB1FCheckForCollisionWhenPushingBoulder', 'push collision'),
 ])
 def test_mutation_is_blocked(file,needle,replacement,expected):
     source=(ROOT/file).read_text()

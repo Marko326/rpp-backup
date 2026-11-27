@@ -31,7 +31,7 @@ def validate(s):
         if not ok:
             errors.append(label)
 
-    require(any('db "'+v+'"' in s['version'] for v in ('REF-375C@','REF-375D@','REF-375E@','REF-375F@','REF-375G@', 'REF-375H@', 'REF-375I@', 'REF-375J@', 'REF-375K@', 'REF-375L@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@')), 'correct developer version')
+    require(any('db "'+v+'"' in s['version'] for v in ('REF-375C@','REF-375D@','REF-375E@','REF-375F@','REF-375G@', 'REF-375H@', 'REF-375I@', 'REF-375J@', 'REF-375K@', 'REF-375L@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@')), 'correct developer version')
     menu = s['menu']
     # Guard must occur on the actual per-Pokemon move scan, not only after
     # choosing an item from the already drawn menu.

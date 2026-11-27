@@ -35,13 +35,13 @@ def test_both_area_names_fit_18_character_text_interior():
            '.MortarInsideName\n\tdb "Mt.Mortar Inside@"\n.MortarInsideLine2'),
     (SIGN, '.johtoMtMortarB1F374O\n    ld hl, .JohtoMtMortarName\n    ld b, MAP_NAME_SIGN_BASEMENT | 1',
            '.johtoMtMortarB1F374O\n    ld hl, .JohtoMtMortarName\n    ld b, MAP_NAME_SIGN_BASEMENT | 2'),
-    (VERSION, 'db "REF-374@"', 'db "REF-BAD@"'),
+    (VERSION, 'db "REF-376@"', 'db "REF-BAD@"'),
 ])
 def test_invalid_source_is_detected(path,original,broken):
     original_text=(ROOT / path).read_text()
     # The release and its next development candidate share this geometry contract.
-    if path == VERSION and 'db "REF-375@"' in original_text:
-        original = 'db "REF-375@"'
+    if path == VERSION and ('db "REF-376@"' in original_text or 'db "REF-376P@"' in original_text or 'db "REF-376O@"' in original_text or 'db "REF-376K@"' in original_text):
+        original = 'db "REF-376@"' if 'db "REF-376@"' in original_text else 'db "REF-376P@"' if 'db "REF-376P@"' in original_text else 'db "REF-376O@"' if 'db "REF-376O@"' in original_text else 'db "REF-376K@"'
     assert original in original_text
     override={path:original_text.replace(original,broken,1)}
     assert audit(ROOT, override), (path,original)

@@ -1,6 +1,14 @@
-## CLEAN REF-367 当前安装入口（历史 REF-365A 说明保留在下方）
+## CLEAN REF-376@ 当前安装入口
 
-正式清理 ZIP 包含 `01` 当前候选→CLEAN、`02` CLEAN→仅游戏功能的工具反向隔离、`03` 干净 REF-366 HEAD→CLEAN，及两份中文提交日志。先选 `01` 或 `03`，不得叠加；用 `git apply --check` 验证后应用，然后应用 `02`、提交游戏，执行 `git apply -R 02` 恢复工具并提交。实际 ROM 编译/空间/手机验收由用户负责；历史旧文是档案而非本轮操作说明。详见 `docs/CLEAN_REF367_ICE_PATH_1F_B1F_FINAL_ACCEPTANCE.md`。
+清理 ZIP 固定包含三份补丁和两份中文提交日志：
+
+- `01_REF-376P_to_CLEAN_REF-376_INCREMENTAL.patch`：仅适用于已经应用 REF-376P 的当前工作区。
+- `02_CLEAN_REF-376_TOOL_REVERSE.patch`：在完整 CLEAN 状态上临时撤下工具、测试及维护文档，用于先提交游戏功能。
+- `03_GIT_fccc6d63_to_CLEAN_REF-376_FULL.patch`：适用于干净正式 HEAD `fccc6d636eb66c309aa4d817f42cbebc16d1bb00`。
+
+**01 与 03 二选一，不能叠加。** 应用所选补丁后，先应用 02 并按第一份中文日志提交游戏；再执行 `git apply -R 02_CLEAN_REF-376_TOOL_REVERSE.patch` 恢复工具/文档，按第二份日志提交工具。AI 不编译 ROM、不执行 Commit/Push。
+
+应用前必须在真实仓库核对 `git rev-parse HEAD`、`git status --short`，运行 `git apply --check` 和 `git diff --check`。ZIP 不含 `.git`，不能替代真实 HEAD 身份检查。完整步骤、Gold 差异、缺失资源及验收边界见 `docs/CLEAN_REF376_FINAL_ACCEPTANCE.md`。
 
 ## REF-365A@ 黑暗洞穴开发候选｜基于实际工作区的补丁说明
 

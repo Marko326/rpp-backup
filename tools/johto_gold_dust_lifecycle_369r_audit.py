@@ -75,7 +75,8 @@ def audit(root, overrides=None):
     require('wJohtoGoldDustSlot2Y369R:: ; cd51' in wram and
             'wJohtoGoldDustSlot2X369R:: ; cd52' in wram and
             'wJohtoGoldDustSlot2Frames369R:: ; cd53' in wram and
-            'wJohtoGoldDustSlot2Source369R:: ; cd54\n\tds 1\n\tds 1 ; CD55' in wram and
+            'wJohtoGoldDustSlot2Source369R:: ; cd54\n\tds 1' in wram and
+          'wJohtoWhirlpoolPending:: ; cd55, selected party slot + 1\n\tds 1\nASSERT wJohtoWhirlpoolPending == $cd55' in wram and
             'wJohtoGoldDustDirection:: ; cd56' in wram and
             'wJohtoGoldDustFrames:: ; cd58' in wram and
             'wJohtoGoldDustSourceAndFacing369Q:: ; cd59' in wram,

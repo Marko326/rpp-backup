@@ -1,3 +1,14 @@
+# CLEAN REF-376@｜当前正式清理交付（最高优先级）
+
+- 当前目标正式版号：`REF-376@`；正式基线：分支 `常规功能备份`，HEAD `fccc6d636eb66c309aa4d817f42cbebc16d1bb00`（REF-375）。
+- 当前累计差异同时包含游戏功能与 `tools/` 审计/测试，必须使用模式 A：一个 ZIP 固定三份 PATCH、两份中文提交日志；01 当前 REF-376P 工作区→CLEAN 与 03 HEAD→CLEAN 互斥，02 CLEAN→仅游戏功能用于两笔提交隔离。
+- 01/03 只能二选一；得到 CLEAN 后先应用 02 提交游戏，再 `git apply -R 02` 恢复工具/文档并提交工具。AI 不编译 ROM、不执行 Commit/Push。
+- 本轮不增加游戏功能；沿用用户此前已验收的 376L/M/N/O 游戏实现。战斗返回待战斗系统接入，按 B 加速冲浪 `SURF-SPEED-01` 保留 TODO。事件/NPC/道具/训练师/遇敌不移植。
+- Gold 1.01 八张 Whirl Islands 物理地图与 34 方向 Warp 对照通过；其他洞穴现行审计通过。REF-376O MAP 是最近真实链接证据（ROM0 110 B），不是新 REF-376@ 链接证据。RPP ZIP 未附三份源 `.map` 资源，完整构建仍须在真实手机工程中进行。
+- 当前导出工作区 `data/evos_moves.asm` 有一项未进入 RPP Worktree patch 的既有差异；按前次交接承诺保留，并纳入 03 全量补丁。详情见 `docs/CLEAN_REF376_FINAL_ACCEPTANCE.md`。
+
+---
+
 # CLEAN REF-375｜当前正式清理交付
 
 最高优先级为 `RPP_PROJECT_CONTEXT/03_PROJECT_REQUIREMENTS.txt`。当前 `REF-375S@` → `REF-375@`；正式基线为导出 `常规功能备份` HEAD `011370c65f458ffd6481bc0caa3702926f29388d`（REF-374@）。累计工具与运行代码差异执行模式 A：单 ZIP 三份 PATCH、两份 TXT，01 增量与 03 全量互斥，02 只暂撤工具及相关维护文档；第一笔功能 Commit 后 `git apply -R 02` 再提交工具。无 375T 夹具、未编译或 Commit/Push。静态审查与设备边界见 `docs/CLEAN_REF375_AUTO_FLASH_FINAL_REVIEW.md`。

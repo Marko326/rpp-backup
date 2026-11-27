@@ -34,7 +34,7 @@ def test_mortar_both_gold_boulders_and_exact_push_and_badge():
     (STAGE+'REF374O_deep_floors_runtime.asm',
       'object SPRITE_BOULDER, 9, 10, STAY, BOULDER_MOVEMENT_BYTE_2',
       'object SPRITE_BOULDER, 9, 11, STAY, BOULDER_MOVEMENT_BYTE_2','B1F'),
-    ('engine/overworld/player_state.asm',
+    (STAGE+'REF374N_1f_inside_runtime.asm',
       'callab JohtoMtMortarStrengthCheckPush374V',
       'callab JohtoIcePathB1FCheckPush369B','dispatcher'),
     (STAGE+'REF374N_1f_inside_runtime.asm',
