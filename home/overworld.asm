@@ -53,6 +53,11 @@ EnterMap::
     cp MAP_REGION_JOHTO
     jr nz,.noJohtoCarpetArrival
     ld a,[wCurLocalMapID]
+    cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    jr c,.notWhirlCarpet376H
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID + 1
+    jr c,.armJohtoCarpetArrival
+.notWhirlCarpet376H
     cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
     jr z,.armJohtoCarpetArrival
     cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID

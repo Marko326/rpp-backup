@@ -3433,6 +3433,30 @@ SECTION "Johto Dark Cave Violet", ROMX
 INCLUDE "data/johto_dark_cave_stage/REF349_stage2_runtime.asm"
 INCLUDE "engine/johto_dark_cave_stage2.asm"
 
+SECTION "Johto Whirl Island NW 376G", ROMX
+INCLUDE "data/johto_whirl_islands_stage/REF376G_NW_runtime.asm"
+
+SECTION "Johto Whirl Island NE 376H", ROMX
+INCLUDE "data/johto_whirl_islands_stage/REF376H_NE_runtime.asm"
+
+SECTION "Johto Whirl Island SW 376H", ROMX
+INCLUDE "data/johto_whirl_islands_stage/REF376H_SW_runtime.asm"
+
+SECTION "Johto Whirl Island SE 376H", ROMX
+INCLUDE "data/johto_whirl_islands_stage/REF376H_SE_runtime.asm"
+
+SECTION "Johto Whirl Island CAVE 376I", ROMX
+INCLUDE "data/johto_whirl_islands_stage/REF376I_CAVE_runtime.asm"
+
+SECTION "Johto Whirl Island B1F 376I", ROMX
+INCLUDE "data/johto_whirl_islands_stage/REF376I_B1F_runtime.asm"
+
+SECTION "Johto Whirl Island B2F 376J", ROMX
+INCLUDE "data/johto_whirl_islands_stage/REF376J_B2F_runtime.asm"
+
+SECTION "Johto Whirl Island Lugia Chamber 376K", ROMX
+INCLUDE "data/johto_whirl_islands_stage/REF376K_LUGIA_CHAMBER_runtime.asm"
+
 ; REF-367F: live 1F only. Ice walks like FLOOR; basement ladders remain closed.
 ; Standalone floating ROMX bank avoids ROM0 art/collision and crowded banks.
 SECTION "Johto Ice Path 1F Walk Pilot 367F", ROMX
@@ -3498,6 +3522,7 @@ INCLUDE "data/johto_west_runtime_297.asm"
 ; ROM0 and nearly-full west Bank $51. Bank $52 is dedicated expansion ROMX.
 SECTION "Johto West Sea Runtime 299", ROMX, BANK[$52]
 INCLUDE "data/johto_west_sea_runtime_299.asm"
+INCLUDE "engine/overworld/johto_whirlpool_376a.asm"
 
 ; MAP-300: east gate/Route42/Mahogany runtime isolated from ROM0 and packed banks.
 SECTION "Johto East Runtime 300", ROMX, BANK[$53]

@@ -333,29 +333,8 @@ GetTileTwoStepsInFrontOfPlayer:
 	ret
 
 CheckForCollisionWhenPushingBoulder:
-	ld a, [wCurMap]
-	cp JOHTO_RUNTIME_MAP_HANDLE
-	jr nz, .legacy
-	ld a, [wCurLocalMapID]
-	cp JOHTO_BURNED_TOWER_B1F_LOCAL_ID
-	jr z, .burnedTower
-	cp JOHTO_ICE_PATH_B1F_LOCAL_ID
-	jr z, .icePath
-	cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
-	jr z, .mountMortar
-	cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
-	jr nz, .legacy
-.mountMortar
-	callab JohtoMtMortarStrengthCheckPush374V
-	ret
-.icePath
-	callab JohtoIcePathB1FCheckPush369B
-	ret
-.burnedTower
-	callab JohtoBurnedTowerB1FCheckForCollisionWhenPushingBoulder
-	ret
-.legacy
-	jp CheckForCollisionWhenPushingBoulderLegacy
+	; REF-376M: keep the crowded bank $03 free; all paths write the same result byte.
+	jpab JohtoCaveStrengthPushDispatch376M
 
 CheckForCollisionWhenPushingBoulderLegacy:
 	call GetTileTwoStepsInFrontOfPlayer

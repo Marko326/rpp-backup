@@ -4,7 +4,7 @@
 ; dispatcher (the Route31/Violet outdoor seam is preview-only; the gate uses
 ; registered Warps). Runtime blocks and headers remain separate in bank $43.
 ; Format: region (1), stable ID (1), width (1), height (1), source .blk ptr (2), ROM bank (1).
-DEF JOHTO_PILOT_SOURCE_COUNT EQU 74
+DEF JOHTO_PILOT_SOURCE_COUNT EQU 82
 DEF JOHTO_PILOT_SOURCE_RECORD_BYTES EQU 7
 DEF JOHTO_PILOT_SOURCE_CONNECTION_COUNT EQU 52
 DEF JOHTO_PILOT_CONNECTION_BYTES EQU 5
@@ -356,6 +356,30 @@ JohtoPilotSourceRecords::
     db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID, 20, 18
     dw JohtoMtMortarB1FSourceGoldBlocks374O
     db BANK(JohtoMtMortarB1FSourceGoldBlocks374O)
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_NW_LOCAL_ID, 5, 9
+    dw JohtoWhirlNWRuntimeBlocks376G
+    db BANK(JohtoWhirlNWRuntimeBlocks376G)
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_NE_LOCAL_ID, 10, 9
+    dw JohtoWhirlNERuntimeBlocks376H
+    db BANK(JohtoWhirlNERuntimeBlocks376H)
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_SW_LOCAL_ID, 10, 9
+    dw JohtoWhirlSWRuntimeBlocks376H
+    db BANK(JohtoWhirlSWRuntimeBlocks376H)
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_SE_LOCAL_ID, 5, 9
+    dw JohtoWhirlSERuntimeBlocks376H
+    db BANK(JohtoWhirlSERuntimeBlocks376H)
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID, 5, 9
+    dw JohtoWhirlCaveRuntimeBlocks376I
+    db BANK(JohtoWhirlCaveRuntimeBlocks376I)
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID, 20, 18
+    dw JohtoWhirlB1FRuntimeBlocks376I
+    db BANK(JohtoWhirlB1FRuntimeBlocks376I)
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID, 10, 18
+    dw JohtoWhirlB2FRuntimeBlocks376J
+    db BANK(JohtoWhirlB2FRuntimeBlocks376J)
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID, 10, 9
+    dw JohtoWhirlLugiaRuntimeBlocks376K
+    db BANK(JohtoWhirlLugiaRuntimeBlocks376K)
 JohtoPilotSourceRecordsEnd::
 ASSERT JohtoPilotSourceRecordsEnd - JohtoPilotSourceRecords == JOHTO_PILOT_SOURCE_COUNT * JOHTO_PILOT_SOURCE_RECORD_BYTES
 

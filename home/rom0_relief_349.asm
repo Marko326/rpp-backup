@@ -33,10 +33,10 @@ CheckIfInOutsideMap::
 IsBikeRidingAllowed::
 	ld a, [wCurMap]
 	cp JOHTO_RUNTIME_MAP_HANDLE
-	jr nz, .legacyBike
+	jp nz, .legacyBike
 	ld a, [wCurRegion]
 	dec a ; Johto region=1; same Z flag as cp 1, saving one ROM0 byte
-	jr nz, .legacyBike
+	jp nz, .legacyBike
 	ld a, [wCurLocalMapID]
 	; Gold Dark Cave is CAVE (bike-eligible), despite using the RPP
 	; INDOOR animation flag. Restrict this exception to the two active Dark Cave regions.
@@ -48,6 +48,11 @@ IsBikeRidingAllowed::
     jp z, .mountMortarDeepBike374O
     cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
     jp z, .mountMortarDeepBike374O
+    cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    jr c, .notWhirlBike376K
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID + 1
+    jp c, .darkCaveBike
+.notWhirlBike376K
 	cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID
 	jp z, .darkCaveBike
 	cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID

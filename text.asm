@@ -14,7 +14,8 @@ TEXT_11 EQU TEXT_10 + 1
 
 POKEDEX_TEXT   EQU TEXT_11 + 1
 POKEDEX_TEXT_2 EQU $32
-MOVE_NAMES     EQU POKEDEX_TEXT + 1
+; REF-376C: leave bank $2C for the VBlank/GBC code and its animation data.
+MOVE_NAMES     EQU $2A
 
 INCLUDE "macros.asm"
 INCLUDE "hram.asm"

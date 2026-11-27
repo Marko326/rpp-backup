@@ -701,6 +701,7 @@ FieldMoveNames:
 	db "Teleport@"
 	db "Softboiled@"
 	db "Headbutt@"
+	db "Whirlpool@"
 
 PokemonMenuEntries:
 	db   "Stats"
@@ -736,7 +737,10 @@ GetMonFieldMoves:
 	; REF-375C: Waterfall is a Johto field move only. Other field moves
 	; remain visible in both regions when the selected Pokemon knows them.
 	cp WATERFALL
+	jr z, .johtoFieldMove376A
+	cp WHIRLPOOL
 	jr nz, .lookupFieldMove
+.johtoFieldMove376A
 	ld a, [wCurRegion]
 	cp MAP_REGION_JOHTO
 	jr nz, .nextMove
@@ -790,4 +794,5 @@ FieldMoveDisplayData:
 	db SOFTBOILED, $09, $08
 	db HEADBUTT, $0A, $0A
 	db WATERFALL, $03, $09 ; Mount Mortar Gold WATERFALL role; nine-letter name
+	db WHIRLPOOL, $0B, $09 ; Johto Gold WHIRLPOOL, nine-letter name
 	db $ff ; list terminator

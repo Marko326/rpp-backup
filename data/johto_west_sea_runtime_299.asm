@@ -1,6 +1,7 @@
 ; MAP-299: Olivine west -> Route40 -> Route41 -> Cianwood outdoor sea chain.
 ; Gold blocks and mature NPC-243 collision/water roles are preserved. Whirl
-; Islands, Whirlpool, trainers, items and all Cianwood indoor Warps stay closed.
+; Islands, trainers, items and deferred indoor Warps stay closed.
+; REF-376A: Whirlpool uses the live block replacement, not a permanent mask.
 
 JohtoRoute40Blocks:: INCBIN "maps/johto_pilot/Route40.runtime.blk"
 ASSERT @ - JohtoRoute40Blocks == JOHTO_ROUTE_40_WIDTH * JOHTO_ROUTE_40_HEIGHT
@@ -27,18 +28,18 @@ JohtoRoute40RuntimeHeader::
     db SOUTH | EAST
     ; South -> Route41 north, Gold offset -15 blocks.
     db JOHTO_RUNTIME_MAP_HANDLE
-    dw JohtoRoute41Blocks + 15
-    dw wOverworldMap + (JOHTO_ROUTE_40_HEIGHT + 3) * (JOHTO_ROUTE_40_WIDTH + 6) + 3
-    db JOHTO_ROUTE_40_WIDTH
+    dw JohtoRoute41Blocks + 12
+    dw wOverworldMap + (JOHTO_ROUTE_40_HEIGHT + 3) * (JOHTO_ROUTE_40_WIDTH + 6)
+    db JOHTO_ROUTE_40_WIDTH + MAP_BORDER
     db JOHTO_ROUTE_41_WIDTH
     db 0
     db 30
     dw wOverworldMap + 7 + JOHTO_ROUTE_41_WIDTH
     ; East -> Olivine west, Gold offset -9 blocks.
     db JOHTO_RUNTIME_MAP_HANDLE
-    dw JohtoRoute40EastOlivineMirror + JOHTO_OLIVINE_CITY_WIDTH * 9
-    dw wOverworldMap + 3 * (JOHTO_ROUTE_40_WIDTH + 6) + JOHTO_ROUTE_40_WIDTH + 3
-    db 9
+    dw JohtoRoute40EastOlivineMirror + JOHTO_OLIVINE_CITY_WIDTH * 6
+    dw wOverworldMap + JOHTO_ROUTE_40_WIDTH + 3
+    db 12
     db JOHTO_OLIVINE_CITY_WIDTH
     db 18
     db 0
@@ -113,7 +114,11 @@ JohtoRoute40RuntimeObjects::
 
 JohtoRoute41RuntimeObjects::
     db $35 ; Gold water border
-    db 0 ; four Whirl Islands cave entries remain intentionally closed
+    db 4 ; four original Whirl Islands mouths
+    db 17, 12, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold Route41 #1
+    db 19, 36, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold Route41 #2
+    db 37, 12, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold Route41 #3
+    db 45, 36, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold Route41 #4
     db 0
     db 0
 
@@ -273,6 +278,34 @@ JohtoWestSeaSpatialRoleAhead::
     pop de
     add hl, de
     ld e, [hl]
+    ; REF-376E: only the four original Whirlpool quadrants may become WATER.
+    ; Live $07 is enterable while surfing; $36 is ordinary cleared water.
+    ld a, e
+    cp 1
+    ret nz
+    push bc
+    push de
+    push hl
+    call JohtoWhirlpoolBlockAhead376A
+    jr nc, .unchanged376A
+    ld a, [hl]
+    cp $36 ; Gold's cleared Whirlpool block: WATER, BUOY, WATER, BUOY
+    jr z, .whirlpoolWater376E
+    cp $07 ; uncleared Whirlpool: enter while surfing, then forced return
+    jr nz, .unchanged376A
+    ld a, [wWalkBikeSurfState]
+    cp 2
+    jr nz, .unchanged376A
+.whirlpoolWater376E
+    pop hl
+    pop de
+    pop bc
+    ld e, 2
+    ret
+.unchanged376A
+    pop hl
+    pop de
+    pop bc
     ret
 .offMap
     pop hl

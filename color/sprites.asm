@@ -64,6 +64,22 @@ ApplyJohtoUnlitDarkCaveRockPalette374E:
 	cp JOHTO_DARK_CAVE
 	jr nz, .done
 	ld a, [wCurLocalMapID]
+	cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+	jr z, .checkDark
+	cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
+	jr z, .checkDark
+	cp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+	jr z, .checkDark
+	cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+	jr z, .checkDark
+	cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID
+	jr z, .checkDark
+	cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+	jr z, .checkDark
+	cp JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+	jr z, .checkDark
+	cp JOHTO_WHIRL_ISLAND_SE_LOCAL_ID
+	jr z, .checkDark
 	cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID
 	jr z, .checkDark
 	cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID

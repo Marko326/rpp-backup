@@ -863,5 +863,5 @@ These are probably only interesting to people wanting to use this as a baserom
 * Trainer sprites can be stored in any Rombank
 * Town Map is no longer RLE encoded, uses the more flexible Gen 2 format (a standard tilemap)
 * Removed this weird unnecessary duplicate check causing some trainer class names to be listed twice
-* Fixed an oversight causing things that weren't Items to accidentally show up with a TM/HM name 
+* Fixed an oversight causing things that weren't Items to accidentally show up with a TM/HM name
 * More

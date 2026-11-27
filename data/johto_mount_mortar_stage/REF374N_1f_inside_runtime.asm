@@ -385,6 +385,8 @@ JohtoMtMortarStrengthCheckPush374V::
     inc c
 .role
     ld a, [wCurLocalMapID]
+    cp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    jr z, .whirl376M
     cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
     jr z, .basement
     call JohtoMtMortarInsideRoleAt374N
@@ -400,6 +402,14 @@ JohtoMtMortarStrengthCheckPush374V::
     ld a, e
     and a
     jr nz, .blocked
+    jr .sprites
+.whirl376M
+    ld d, b
+    ld e, c
+    callab JohtoWhirlB1FPushFloor376M
+    ld a, e
+    and a
+    jr nz, .blocked
 .sprites
     callba CheckForBoulderCollisionWithSprites
     jr c, .blocked ; farcall preserves carry, not A
@@ -410,3 +420,34 @@ JohtoMtMortarStrengthCheckPush374V::
     ld a, $ff
     ld [wTileInFrontOfBoulderAndBoulderCollisionResult], a
     ret
+
+; Floating ROMX dispatcher, preserves the predef result-byte contract.
+JohtoCaveStrengthPushDispatch376M::
+	ld a, [wCurMap]
+	cp JOHTO_RUNTIME_MAP_HANDLE
+	jr nz, .legacy
+	ld a, [wCurRegion]
+	cp MAP_REGION_JOHTO
+	jr nz, .legacy
+	ld a, [wCurLocalMapID]
+	cp JOHTO_BURNED_TOWER_B1F_LOCAL_ID
+	jr z, .burnedTower
+	cp JOHTO_ICE_PATH_B1F_LOCAL_ID
+	jr z, .icePath
+	cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+	jr z, .mountMortar
+	cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
+	jr z, .mountMortar
+	cp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+	jr nz, .legacy
+.mountMortar
+	callab JohtoMtMortarStrengthCheckPush374V
+	ret
+.icePath
+	callab JohtoIcePathB1FCheckPush369B
+	ret
+.burnedTower
+	callab JohtoBurnedTowerB1FCheckForCollisionWhenPushingBoulder
+	ret
+.legacy
+	jpab CheckForCollisionWhenPushingBoulderLegacy

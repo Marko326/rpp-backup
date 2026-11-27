@@ -377,6 +377,22 @@ UpdateMapNameSign::
 	jp z, .johtoOlivine
 	cp JOHTO_ROUTE_40_LOCAL_ID
 	jp z, .johtoRoute40
+    cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    jp z, .johtoWhirl1F376N
+    cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
+    jp z, .johtoWhirlB1F376M
+    cp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    jp z, .johtoWhirlB1F376M
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    jp z, .johtoWhirlB2F376M
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID
+    jp z, .johtoWhirlB2F376M
+    cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+    jp z, .johtoWhirl1F376N
+    cp JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+    jp z, .johtoWhirl1F376N
+    cp JOHTO_WHIRL_ISLAND_SE_LOCAL_ID
+    jp z, .johtoWhirl1F376N
 	cp JOHTO_ROUTE_41_LOCAL_ID
 	jp z, .johtoRoute41
 	cp JOHTO_CIANWOOD_CITY_LOCAL_ID
@@ -529,6 +545,20 @@ UpdateMapNameSign::
 .johtoRoute40
 	ld hl, .JohtoRoute40Name
 	jr .johtoResolved
+; REF-376N: four surface caves share 1F; connecting cave and Lugia
+; chamber inherit the adjacent B1F/B2F via their Gold cave-mouth links.
+.johtoWhirl1F376N
+    ld hl, .JohtoWhirlIslandsName
+    ld b, 1
+    ret
+.johtoWhirlB1F376M
+    ld hl, .JohtoWhirlIslandsName
+    ld b, MAP_NAME_SIGN_BASEMENT | 1
+    ret
+.johtoWhirlB2F376M
+    ld hl, .JohtoWhirlIslandsName
+    ld b, MAP_NAME_SIGN_BASEMENT | 2
+    ret
 .johtoRoute41
 	ld hl, .JohtoRoute41Name
 	jr .johtoResolved
@@ -565,16 +595,16 @@ UpdateMapNameSign::
     jr .johtoResolved
 .johtoRoute44
     ld hl, .JohtoRoute44Name
-    jr .johtoResolved
+    jp .johtoResolved
 .johtoBlackthorn
     ld hl, .JohtoBlackthornName
-    jr .johtoResolved
+    jp .johtoResolved
 .johtoRoute45
     ld hl, .JohtoRoute45Name
-    jr .johtoResolved
+    jp .johtoResolved
 .johtoRoute46
     ld hl, .JohtoRoute46Name
-    jr .johtoResolved
+    jp .johtoResolved
 .johtoPark
 	ld hl, .JohtoParkName
 	jp .johtoResolved
@@ -1331,6 +1361,7 @@ UpdateMapNameSign::
 .JohtoBurnedTowerName: db "Burned Tower@"
 .JohtoDarkCaveName: db "Dark Cave@"
 .JohtoIcePathName: db "Ice Path@"
+.JohtoWhirlIslandsName: db "Whirl Islands@"
 .JohtoMtMortarName: db "Mt.Mortar@" ; Gold landmark spelling
 .JohtoRoute33Name: db "Route 33@"
 .JohtoRoute32Name:      db "Route 32@"

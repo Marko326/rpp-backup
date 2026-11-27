@@ -23,11 +23,11 @@ JohtoRoute45RuntimeHeader::
     dw JohtoRoute45TextPointers
     dw JohtoSouthernScript
     db NORTH | WEST
-    ; NORTH: Blackthorn southern three rows, Gold x0..9.
+    ; NORTH: Blackthorn southern three rows, Gold visible x0..12.
     db JOHTO_RUNTIME_MAP_HANDLE
     dw JohtoBlackthornBlocks + JOHTO_BLACKTHORN_CITY_WIDTH * (JOHTO_BLACKTHORN_CITY_HEIGHT - 3)
     dw wOverworldMap + 3
-    db JOHTO_ROUTE_45_WIDTH
+    db JOHTO_ROUTE_45_WIDTH + MAP_BORDER
     db JOHTO_BLACKTHORN_CITY_WIDTH
     db JOHTO_BLACKTHORN_CITY_HEIGHT * 2 - 1
     db 0
@@ -36,7 +36,7 @@ JohtoRoute45RuntimeHeader::
     db JOHTO_RUNTIME_MAP_HANDLE
     dw JohtoRoute46Blocks + JOHTO_ROUTE_46_WIDTH - 3
     dw wOverworldMap + (3 + 36) * (JOHTO_ROUTE_45_WIDTH + 6)
-    db JOHTO_ROUTE_45_HEIGHT - 36
+    db JOHTO_ROUTE_45_HEIGHT - 36 + MAP_BORDER
     db JOHTO_ROUTE_46_WIDTH
     db -72
     db JOHTO_ROUTE_46_WIDTH * 2 - 1
@@ -63,9 +63,9 @@ JohtoRoute46RuntimeHeader::
     dw wOverworldMap + 7 + JOHTO_ROUTE_29_WIDTH
     ; EAST: Route45 left edge, Gold -36 offset.
     db JOHTO_RUNTIME_MAP_HANDLE
-    dw JohtoRoute45Blocks + JOHTO_ROUTE_45_WIDTH * 36
-    dw wOverworldMap + 3 * (JOHTO_ROUTE_46_WIDTH + 6) + JOHTO_ROUTE_46_WIDTH + 3
-    db JOHTO_ROUTE_45_HEIGHT - 36
+    dw JohtoRoute45Blocks + JOHTO_ROUTE_45_WIDTH * 33
+    dw wOverworldMap + JOHTO_ROUTE_46_WIDTH + 3
+    db JOHTO_ROUTE_45_HEIGHT - 36 + MAP_BORDER
     db JOHTO_ROUTE_45_WIDTH
     db 72
     db 0

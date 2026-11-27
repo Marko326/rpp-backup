@@ -31,12 +31,12 @@ JohtoRoute44RuntimeHeader::
     db 0
     db JOHTO_MAHOGANY_TOWN_WIDTH * 2 - 1
     dw wOverworldMap + 6 + 2 * JOHTO_MAHOGANY_TOWN_WIDTH
-    ; EAST -> Blackthorn west border. Gold offset -9: source rows 9..17.
+    ; EAST -> Blackthorn west border. Gold offset -9: source rows 6..17.
     ; The outer three columns are painted; DEV-326 allows the Gold dry edge.
     db JOHTO_RUNTIME_MAP_HANDLE
-    dw JohtoRoute44EastBlackthornPreview + 9 * 20
-    dw wOverworldMap + 3 * (JOHTO_ROUTE_44_WIDTH + 6) + JOHTO_ROUTE_44_WIDTH + 3
-    db JOHTO_ROUTE_44_HEIGHT
+    dw JohtoRoute44EastBlackthornPreview + 6 * 20
+    dw wOverworldMap + JOHTO_ROUTE_44_WIDTH + 3
+    db JOHTO_ROUTE_44_HEIGHT + MAP_BORDER
     db 20 ; Gold BlackthornCity width
     db 18 ; connection Y alignment for -9 block offset
     db 0  ; destination X alignment

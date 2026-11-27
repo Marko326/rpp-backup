@@ -160,3 +160,54 @@ GetCompactMonGrowthRate:
 	ret
 .growthValues
 	db 0,3,4,5
+
+; REF-376O: relocated verbatim from HOME GetMonHeader. The HOME wrapper
+; selects BANK(BaseStats) before calling and restores the original bank after.
+; Preserve original BC/DE/HL, wd11e, wMonHIndex and fossil/ghost handling.
+GetMonHeaderBanked376O::
+	push bc
+	push de
+	push hl
+	ld a,[wd11e]
+	push af
+	ld a,[wd0b5]
+	ld [wd11e],a
+	ld de,FossilKabutopsPic
+	ld b,$66 ; size of Kabutops fossil and Ghost sprites
+	cp FOSSIL_KABUTOPS ; Kabutops fossil
+	jr z,.specialID
+	ld de,GhostPic
+	cp MON_GHOST ; Ghost
+	jr z,.specialID
+	ld de,FossilAerodactylPic
+	ld b,$77 ; size of Aerodactyl fossil sprite
+	cp FOSSIL_AERODACTYL ; Aerodactyl fossil
+	jr z,.specialID
+	predef IndexToPokedex   ; convert pokemon ID in [wd11e] to pokedex number
+	ld a,[wd11e]
+	dec a
+	ld bc,COMPACT_MON_HEADER_SIZE
+	ld hl,BaseStats
+	call AddNTimes
+	; FORM-5.27.00: stock records are compact in ROM. Bank $30 is already
+	; mapped here; rebuild the unchanged 28-byte wMonHeader runtime ABI.
+	call DecodeCompactMonHeader
+	jr .done
+.specialID
+	ld hl,wMonHSpriteDim
+	ld [hl],b ; write sprite dimensions
+	inc hl
+	ld [hl],e ; write front sprite pointer
+	inc hl
+	ld [hl],d
+	jr .done
+.done
+	ld a,[wd0b5]
+	ld [wMonHIndex],a
+	pop af
+	ld [wd11e],a
+	pop hl
+	pop de
+	pop bc
+	ret
+ASSERT BANK(GetMonHeaderBanked376O) == BANK(BaseStats)

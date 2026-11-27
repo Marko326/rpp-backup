@@ -35,6 +35,10 @@ HandleLedges:
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+    jp z, .whirlNE376I
+    cp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    jp z, .whirlB1F376I
     cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
     jr z, .mortarInside374N
     cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
@@ -44,6 +48,39 @@ HandleLedges:
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
     ret nz
     ld hl, JohtoDarkCaveBlackthornGoldHops
+    jp .ruinsCoordinateHopLookup
+.whirlNE376I
+    ; Two one-way hops require usable Surf for safe return through B2F.
+    ld a, [wXCoord]
+    cp 12
+    jr nz, .whirlNEReady376J
+    ld a, [wYCoord]
+    cp 8
+    jr z, .whirlNESurf376J
+    cp 9
+    jr nz, .whirlNEReady376J
+.whirlNESurf376J
+    callab JohtoSurfBadgeAllowed349
+    ret nc
+    ld a, [wWhichPokemon]
+    push af
+    ld a, [wWhichTrade]
+    push af
+    ld d, SURF
+    callab HasPartyMove
+    ; POP BC and LD preserve the Z result through restoring menu scratch.
+    pop bc
+    ld a, b
+    ld [wWhichTrade], a
+    pop bc
+    ld a, b
+    ld [wWhichPokemon], a
+    ret nz
+.whirlNEReady376J
+    ld hl, JohtoWhirlNEGoldHops376I
+    jp .ruinsCoordinateHopLookup
+.whirlB1F376I
+    ld hl, JohtoWhirlB1FGoldHops376I
     jp .ruinsCoordinateHopLookup
 .mortar2F374O
     ld hl, JohtoMtMortar2FGoldHops374O
@@ -324,6 +361,10 @@ JohtoSouthHopLandingGuard::
     jp z, .unionCaveB1F
     cp JOHTO_BURNED_TOWER_B1F_LOCAL_ID
     jp z, .burnedTowerB1F
+    cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+    jp z, .whirlNEGuard376I
+    cp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    jp z, .whirlB1FGuard376I
     cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
     jp z, .mortarInsideGuard374N
     cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
@@ -354,6 +395,12 @@ JohtoSouthHopLandingGuard::
     jp .scan
 .darkCaveBlackthorn
     ld hl, JohtoDarkCaveBlackthornGoldHops
+    jp .scan
+.whirlNEGuard376I
+    ld hl, JohtoWhirlNEGoldHops376I
+    jp .scan
+.whirlB1FGuard376I
+    ld hl, JohtoWhirlB1FGoldHops376I
     jp .scan
 .mortar2FGuard374O
     ld hl, JohtoMtMortar2FGoldHops374O
@@ -1091,4 +1138,38 @@ JohtoMtMortar2FGoldHops374O:
     db 25, 24, PLAYER_DIR_DOWN
     db 30, 24, PLAYER_DIR_DOWN
     db 31, 24, PLAYER_DIR_DOWN
+    db $ff
+
+JohtoWhirlNEGoldHops376I:
+    db 4, 8, PLAYER_DIR_RIGHT
+    db 12, 8, PLAYER_DIR_RIGHT
+    db 4, 9, PLAYER_DIR_RIGHT
+    db 12, 9, PLAYER_DIR_RIGHT
+    db 4, 10, PLAYER_DIR_RIGHT
+    db 4, 11, PLAYER_DIR_RIGHT
+    db 12, 14, PLAYER_DIR_RIGHT
+    db 12, 15, PLAYER_DIR_RIGHT
+    db $ff
+
+JohtoWhirlB1FGoldHops376I:
+    db 22, 8, PLAYER_DIR_RIGHT
+    db 24, 8, PLAYER_DIR_RIGHT
+    db 22, 9, PLAYER_DIR_RIGHT
+    db 24, 9, PLAYER_DIR_RIGHT
+    db 20, 10, PLAYER_DIR_DOWN
+    db 21, 10, PLAYER_DIR_DOWN
+    db 8, 12, PLAYER_DIR_RIGHT
+    db 20, 12, PLAYER_DIR_DOWN
+    db 21, 12, PLAYER_DIR_DOWN
+    db 8, 13, PLAYER_DIR_RIGHT
+    db 8, 14, PLAYER_DIR_DOWN
+    db 8, 14, PLAYER_DIR_RIGHT
+    db 27, 14, PLAYER_DIR_LEFT
+    db 27, 15, PLAYER_DIR_LEFT
+    db 20, 18, PLAYER_DIR_DOWN
+    db 21, 18, PLAYER_DIR_DOWN
+    db 16, 22, PLAYER_DIR_DOWN
+    db 17, 22, PLAYER_DIR_DOWN
+    db 18, 22, PLAYER_DIR_DOWN
+    db 18, 22, PLAYER_DIR_RIGHT
     db $ff

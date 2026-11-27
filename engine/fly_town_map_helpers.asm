@@ -1029,6 +1029,22 @@ JohtoPilotTownMapEntries::
     dw JohtoPilotMtMortarName
     db 60,  92 ; slot73 Mount Mortar B1F, Gold Mt.Mortar landmark
     dw JohtoPilotMtMortarName
+    db 108, 36 ; slot74 Whirl Islands
+    dw JohtoPilotWhirlIslandsName
+    db 108, 36 ; slot75 Whirl Islands NE
+    dw JohtoPilotWhirlIslandsName
+    db 108, 36 ; slot76 Whirl Islands SW
+    dw JohtoPilotWhirlIslandsName
+    db 108, 36 ; slot77 Whirl Islands SE
+    dw JohtoPilotWhirlIslandsName
+    db 108, 36 ; slot78 Whirl Islands CAVE
+    dw JohtoPilotWhirlIslandsName
+    db 108, 36 ; slot79 Whirl Islands B1F
+    dw JohtoPilotWhirlIslandsName
+    db 108, 36 ; slot80 Whirl Islands B2F
+    dw JohtoPilotWhirlIslandsName
+    db 108, 36 ; slot81 Whirl Islands Lugia chamber
+    dw JohtoPilotWhirlIslandsName
 JohtoPilotTownMapEntriesEnd::
 ASSERT JohtoPilotTownMapEntriesEnd - JohtoPilotTownMapEntries == NUM_JOHTO_ACTIVE_MAPS * 4
 
@@ -1062,6 +1078,14 @@ JohtoPilotTownMapBrowseIndexBySlot:
     db 33 ; slot71 Mount Mortar 1F Inside
     db 33 ; slot72 Mount Mortar 2F
     db 33 ; slot73 Mount Mortar B1F
+    db 29 ; slot74 Whirl Islands
+    db 29 ; slot75 Whirl Islands NE
+    db 29 ; slot76 Whirl Islands SW
+    db 29 ; slot77 Whirl Islands SE
+    db 29 ; slot78 Whirl Islands CAVE
+    db 29 ; slot79 Whirl Islands B1F
+    db 29 ; slot80 Whirl Islands B2F
+    db 29 ; slot81 Whirl Islands Lugia chamber
 JohtoPilotTownMapBrowseIndexBySlotEnd:
 ASSERT JohtoPilotTownMapBrowseIndexBySlotEnd - JohtoPilotTownMapBrowseIndexBySlot == NUM_JOHTO_ACTIVE_MAPS
 
@@ -1227,6 +1251,7 @@ JohtoPilotRoute40Name:: db "Route 40@"
 JohtoPilotRoute41Name:: db "Route 41@"
 JohtoPilotCianwoodName:: db "Cianwood City@"
 JohtoPilotRoute42Name:: db "Route 42@"
+JohtoPilotWhirlIslandsName:: db "Whirl Islands@"
 JohtoPilotMtMortarName:: db "Mt.Mortar@"
 JohtoPilotMahoganyName:: db "Mahogany Town@"
 JohtoPilotRoute43Name:: db "Route 43@"

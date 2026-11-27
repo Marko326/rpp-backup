@@ -386,3 +386,4 @@ const_value = 1
 	const GSSFX_BURNED_TOWER_KINESIS
 	const GSSFX_BURNED_TOWER_STRENGTH
 	const GSSFX_FLASH      ; REF-375N: Gold 1.01 field Flash sweep
+	const GSSFX_WHIRLPOOL  ; REF-376A: Gold SFX_SURF, reuse linked Gen II sequence

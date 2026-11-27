@@ -114,7 +114,7 @@ JohtoOlivineRuntimeHeader::
     db JOHTO_RUNTIME_MAP_HANDLE
     dw JohtoOlivineWestRoute40Mirror + JOHTO_ROUTE_40_WIDTH - 3
     dw wOverworldMap + (9 + 3) * (JOHTO_OLIVINE_CITY_WIDTH + 6)
-    db 9
+    db 12
     db JOHTO_ROUTE_40_WIDTH
     db -18
     db JOHTO_ROUTE_40_WIDTH * 2 - 1

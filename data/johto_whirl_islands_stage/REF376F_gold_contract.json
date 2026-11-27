@@ -1,0 +1,546 @@
+{
+  "active": false,
+  "atlas_sha256": "170c22e8ce99451de10475d4bd284d3c0a01a8d53eb220baacefc013144e0e34",
+  "landmark": "LANDMARK_WHIRL_ISLANDS",
+  "maps": {
+    "WHIRL_ISLAND_B1F": {
+      "blocks_sha256": "ce7e4f0304e29c3b06165ab762a73abd6d2cc7b75c0d2a337b9faf432e50eb15",
+      "border": 9,
+      "border_roles": [
+        "FLOOR",
+        "FLOOR",
+        "FLOOR",
+        "FLOOR"
+      ],
+      "id": 57,
+      "name": "WhirlIslandB1F",
+      "role_counts": {
+        "CAVE": 1,
+        "FLOOR": 825,
+        "HOP_DOWN": 8,
+        "HOP_DOWN_RIGHT": 2,
+        "HOP_LEFT": 2,
+        "HOP_RIGHT": 6,
+        "LADDER": 8,
+        "UP_WALL": 84,
+        "WALL": 504
+      },
+      "roles_sha256": "9fda00848a86ecfd5a3bbeed83fabbe6fe5c054366ebd0f7dc118c5e1737881e",
+      "size_blocks": [
+        20,
+        18
+      ],
+      "size_cells": [
+        40,
+        36
+      ],
+      "warps": [
+        {
+          "source_role": "LADDER",
+          "target": "WHIRL_ISLAND_NW",
+          "target_gold_ordinal": 2,
+          "x": 5,
+          "y": 5
+        },
+        {
+          "source_role": "LADDER",
+          "target": "WHIRL_ISLAND_NE",
+          "target_gold_ordinal": 2,
+          "x": 35,
+          "y": 3
+        },
+        {
+          "source_role": "LADDER",
+          "target": "WHIRL_ISLAND_NE",
+          "target_gold_ordinal": 3,
+          "x": 29,
+          "y": 9
+        },
+        {
+          "source_role": "LADDER",
+          "target": "WHIRL_ISLAND_SW",
+          "target_gold_ordinal": 3,
+          "x": 9,
+          "y": 31
+        },
+        {
+          "source_role": "LADDER",
+          "target": "WHIRL_ISLAND_SW",
+          "target_gold_ordinal": 2,
+          "x": 23,
+          "y": 31
+        },
+        {
+          "source_role": "LADDER",
+          "target": "WHIRL_ISLAND_SE",
+          "target_gold_ordinal": 2,
+          "x": 31,
+          "y": 29
+        },
+        {
+          "source_role": "LADDER",
+          "target": "WHIRL_ISLAND_B2F",
+          "target_gold_ordinal": 1,
+          "x": 25,
+          "y": 21
+        },
+        {
+          "source_role": "LADDER",
+          "target": "WHIRL_ISLAND_B2F",
+          "target_gold_ordinal": 2,
+          "x": 13,
+          "y": 27
+        },
+        {
+          "source_role": "CAVE",
+          "target": "WHIRL_ISLAND_CAVE",
+          "target_gold_ordinal": 1,
+          "x": 17,
+          "y": 21
+        }
+      ]
+    },
+    "WHIRL_ISLAND_B2F": {
+      "blocks_sha256": "49f1ef583067a530c0cc1d703f0c5aabe42b0fb6c71d078b1c829fbd0aa4a281",
+      "border": 46,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "id": 58,
+      "name": "WhirlIslandB2F",
+      "role_counts": {
+        "CAVE": 1,
+        "FLOOR": 78,
+        "LADDER": 3,
+        "UP_WALL": 25,
+        "WALL": 433,
+        "WATER": 156,
+        "WATERFALL": 24
+      },
+      "roles_sha256": "24de73c363ba4f5ad36a6b297c3d07a6580b46c4e8096405b88f692086f53815",
+      "size_blocks": [
+        10,
+        18
+      ],
+      "size_cells": [
+        20,
+        36
+      ],
+      "warps": [
+        {
+          "source_role": "LADDER",
+          "target": "WHIRL_ISLAND_B1F",
+          "target_gold_ordinal": 7,
+          "x": 11,
+          "y": 5
+        },
+        {
+          "source_role": "LADDER",
+          "target": "WHIRL_ISLAND_B1F",
+          "target_gold_ordinal": 8,
+          "x": 7,
+          "y": 11
+        },
+        {
+          "source_role": "CAVE",
+          "target": "WHIRL_ISLAND_LUGIA_CHAMBER",
+          "target_gold_ordinal": 1,
+          "x": 7,
+          "y": 25
+        },
+        {
+          "source_role": "LADDER",
+          "target": "WHIRL_ISLAND_SW",
+          "target_gold_ordinal": 5,
+          "x": 13,
+          "y": 31
+        }
+      ]
+    },
+    "WHIRL_ISLAND_CAVE": {
+      "blocks_sha256": "f1bf9c7aeb7b746117a609284507c3f53e8ab7c1d41a173148324f54c5af879d",
+      "border": 9,
+      "border_roles": [
+        "FLOOR",
+        "FLOOR",
+        "FLOOR",
+        "FLOOR"
+      ],
+      "id": 55,
+      "name": "WhirlIslandCave",
+      "role_counts": {
+        "FLOOR": 132,
+        "LADDER": 1,
+        "UP_WALL": 4,
+        "WALL": 42,
+        "WARP_CARPET_DOWN": 1
+      },
+      "roles_sha256": "896075f81796531fc5bb6e939ba79f82ec5eca5fc2e1eeab7c2fcdea3215f376",
+      "size_blocks": [
+        5,
+        9
+      ],
+      "size_cells": [
+        10,
+        18
+      ],
+      "warps": [
+        {
+          "source_role": "WARP_CARPET_DOWN",
+          "target": "WHIRL_ISLAND_B1F",
+          "target_gold_ordinal": 9,
+          "x": 7,
+          "y": 5
+        },
+        {
+          "source_role": "LADDER",
+          "target": "WHIRL_ISLAND_NW",
+          "target_gold_ordinal": 4,
+          "x": 3,
+          "y": 13
+        }
+      ]
+    },
+    "WHIRL_ISLAND_LUGIA_CHAMBER": {
+      "blocks_sha256": "4c1d17d1fd8a329a3528ebcc27271e71e1576fd698b181f739b4e5f279f69da8",
+      "border": 15,
+      "border_roles": [
+        "WATER",
+        "WATER",
+        "WATER",
+        "WATER"
+      ],
+      "id": 59,
+      "name": "WhirlIslandLugiaChamber",
+      "role_counts": {
+        "FLOOR": 57,
+        "UP_WALL": 21,
+        "WALL": 169,
+        "WARP_CARPET_DOWN": 1,
+        "WATER": 112
+      },
+      "roles_sha256": "b7e1993454a2be0cc8f33d93a551aed54d851af2daf0cabb86af0114b38e386c",
+      "size_blocks": [
+        10,
+        9
+      ],
+      "size_cells": [
+        20,
+        18
+      ],
+      "warps": [
+        {
+          "source_role": "WARP_CARPET_DOWN",
+          "target": "WHIRL_ISLAND_B2F",
+          "target_gold_ordinal": 3,
+          "x": 9,
+          "y": 13
+        }
+      ]
+    },
+    "WHIRL_ISLAND_NE": {
+      "blocks_sha256": "f00dc817699a4c3b23649c82dbd8d750c886228674347d6b096da21ac7c28ee9",
+      "border": 9,
+      "border_roles": [
+        "FLOOR",
+        "FLOOR",
+        "FLOOR",
+        "FLOOR"
+      ],
+      "id": 53,
+      "name": "WhirlIslandNE",
+      "role_counts": {
+        "FLOOR": 235,
+        "HOP_RIGHT": 8,
+        "LADDER": 2,
+        "UP_WALL": 18,
+        "WALL": 96,
+        "WARP_CARPET_DOWN": 1
+      },
+      "roles_sha256": "e9b58757892c3529d9f965bcc006398dce26cbc0a3839b57978a329bc54ce2fb",
+      "size_blocks": [
+        10,
+        9
+      ],
+      "size_cells": [
+        20,
+        18
+      ],
+      "warps": [
+        {
+          "source_role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_41",
+          "target_gold_ordinal": 2,
+          "x": 3,
+          "y": 13
+        },
+        {
+          "source_role": "LADDER",
+          "target": "WHIRL_ISLAND_B1F",
+          "target_gold_ordinal": 2,
+          "x": 17,
+          "y": 3
+        },
+        {
+          "source_role": "LADDER",
+          "target": "WHIRL_ISLAND_B1F",
+          "target_gold_ordinal": 3,
+          "x": 13,
+          "y": 11
+        }
+      ]
+    },
+    "WHIRL_ISLAND_NW": {
+      "blocks_sha256": "496963bdf71511427edd51f13d50578a800f60a2e694f21a4cd482a3b363811e",
+      "border": 9,
+      "border_roles": [
+        "FLOOR",
+        "FLOOR",
+        "FLOOR",
+        "FLOOR"
+      ],
+      "id": 52,
+      "name": "WhirlIslandNW",
+      "role_counts": {
+        "FLOOR": 122,
+        "LADDER": 3,
+        "UP_WALL": 9,
+        "WALL": 45,
+        "WARP_CARPET_DOWN": 1
+      },
+      "roles_sha256": "7a1515a4cef0b7ad69221987c05b17bcd8354a80c77e7e0bc3bd40c5690778a8",
+      "size_blocks": [
+        5,
+        9
+      ],
+      "size_cells": [
+        10,
+        18
+      ],
+      "warps": [
+        {
+          "source_role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_41",
+          "target_gold_ordinal": 1,
+          "x": 5,
+          "y": 7
+        },
+        {
+          "source_role": "LADDER",
+          "target": "WHIRL_ISLAND_B1F",
+          "target_gold_ordinal": 1,
+          "x": 5,
+          "y": 3
+        },
+        {
+          "source_role": "LADDER",
+          "target": "WHIRL_ISLAND_SW",
+          "target_gold_ordinal": 4,
+          "x": 3,
+          "y": 15
+        },
+        {
+          "source_role": "LADDER",
+          "target": "WHIRL_ISLAND_CAVE",
+          "target_gold_ordinal": 2,
+          "x": 7,
+          "y": 15
+        }
+      ]
+    },
+    "WHIRL_ISLAND_SE": {
+      "blocks_sha256": "bdbba1ff5945f063449449f75ef837c356bbff154c480ce48e48316fc8e900cc",
+      "border": 15,
+      "border_roles": [
+        "WATER",
+        "WATER",
+        "WATER",
+        "WATER"
+      ],
+      "id": 56,
+      "name": "WhirlIslandSE",
+      "role_counts": {
+        "FLOOR": 65,
+        "LADDER": 1,
+        "UP_WALL": 9,
+        "WALL": 64,
+        "WARP_CARPET_DOWN": 1,
+        "WATER": 40
+      },
+      "roles_sha256": "1e4d76ad3e8659799b5724cd76ec758d08e39486f5f591c92c3432ca1515a41a",
+      "size_blocks": [
+        5,
+        9
+      ],
+      "size_cells": [
+        10,
+        18
+      ],
+      "warps": [
+        {
+          "source_role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_41",
+          "target_gold_ordinal": 4,
+          "x": 5,
+          "y": 13
+        },
+        {
+          "source_role": "LADDER",
+          "target": "WHIRL_ISLAND_B1F",
+          "target_gold_ordinal": 6,
+          "x": 5,
+          "y": 3
+        }
+      ]
+    },
+    "WHIRL_ISLAND_SW": {
+      "blocks_sha256": "387ab5e10d7986eeab0bdadb65f6bfa3ca7a6675ecd352d249d579fe9c42ae0a",
+      "border": 9,
+      "border_roles": [
+        "FLOOR",
+        "FLOOR",
+        "FLOOR",
+        "FLOOR"
+      ],
+      "id": 54,
+      "name": "WhirlIslandSW",
+      "role_counts": {
+        "FLOOR": 223,
+        "LADDER": 4,
+        "UP_WALL": 29,
+        "WALL": 63,
+        "WARP_CARPET_DOWN": 1,
+        "WATER": 40
+      },
+      "roles_sha256": "2ed60334ca2f69d23396bb927c25d862467d07ffb9884d0742036a305901e303",
+      "size_blocks": [
+        10,
+        9
+      ],
+      "size_cells": [
+        20,
+        18
+      ],
+      "warps": [
+        {
+          "source_role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_41",
+          "target_gold_ordinal": 3,
+          "x": 5,
+          "y": 7
+        },
+        {
+          "source_role": "LADDER",
+          "target": "WHIRL_ISLAND_B1F",
+          "target_gold_ordinal": 5,
+          "x": 17,
+          "y": 3
+        },
+        {
+          "source_role": "LADDER",
+          "target": "WHIRL_ISLAND_B1F",
+          "target_gold_ordinal": 4,
+          "x": 3,
+          "y": 3
+        },
+        {
+          "source_role": "LADDER",
+          "target": "WHIRL_ISLAND_NW",
+          "target_gold_ordinal": 3,
+          "x": 3,
+          "y": 15
+        },
+        {
+          "source_role": "LADDER",
+          "target": "WHIRL_ISLAND_B2F",
+          "target_gold_ordinal": 4,
+          "x": 17,
+          "y": 15
+        }
+      ]
+    }
+  },
+  "music": "MUSIC_UNION_CAVE",
+  "palette": "PALETTE_DARK",
+  "role_encoding": [
+    "FLOOR",
+    "WALL",
+    "WATER",
+    "UP_WALL",
+    "HOP_DOWN",
+    "HOP_LEFT",
+    "WARP_CARPET_DOWN",
+    "CAVE",
+    "LADDER",
+    "WATERFALL",
+    "HOP_RIGHT",
+    "HOP_DOWN_LEFT",
+    "HOP_DOWN_RIGHT"
+  ],
+  "route41": {
+    "blocks_sha256": "f3a6bd6537804df16df04154aff0e20bde244126fbb2cb9919b470918dfe6c93",
+    "size_blocks": [
+      25,
+      27
+    ],
+    "warps": [
+      {
+        "neighbor_roles": {
+          "east": "WALL",
+          "north": "FLOOR",
+          "south": "FLOOR",
+          "west": "WALL"
+        },
+        "source_role": "CAVE",
+        "target": "WHIRL_ISLAND_NW",
+        "target_gold_ordinal": 1,
+        "x": 12,
+        "y": 17
+      },
+      {
+        "neighbor_roles": {
+          "east": "WALL",
+          "north": "FLOOR",
+          "south": "FLOOR",
+          "west": "WALL"
+        },
+        "source_role": "CAVE",
+        "target": "WHIRL_ISLAND_NE",
+        "target_gold_ordinal": 1,
+        "x": 36,
+        "y": 19
+      },
+      {
+        "neighbor_roles": {
+          "east": "WALL",
+          "north": "FLOOR",
+          "south": "FLOOR",
+          "west": "WALL"
+        },
+        "source_role": "CAVE",
+        "target": "WHIRL_ISLAND_SW",
+        "target_gold_ordinal": 1,
+        "x": 12,
+        "y": 37
+      },
+      {
+        "neighbor_roles": {
+          "east": "WALL",
+          "north": "FLOOR",
+          "south": "FLOOR",
+          "west": "WALL"
+        },
+        "source_role": "CAVE",
+        "target": "WHIRL_ISLAND_SE",
+        "target_gold_ordinal": 1,
+        "x": 36,
+        "y": 45
+      }
+    ]
+  },
+  "stage": "REF-376F_INACTIVE_PHYSICAL_RESOURCES",
+  "tileset": "TILESET_DARK_CAVE"
+}

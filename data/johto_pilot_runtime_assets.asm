@@ -7,7 +7,7 @@ ASSERT JOHTO_PILOT == 28
 ; P5-002 activates five source-audited outdoor maps; other stable IDs remain gated.
 ASSERT JOHTO_NEW_BARK_LOCAL_ID == 0
 ASSERT JOHTO_ROUTE_29_LOCAL_ID == 1
-ASSERT NUM_JOHTO_ACTIVE_MAPS == 74
+ASSERT NUM_JOHTO_ACTIVE_MAPS == 82
 
 JohtoPilot_GFX:: INCBIN "gfx/tilesets/johto.2bpp"
 JohtoPilot_Block:: INCBIN "gfx/blocksets/johto.bst"
@@ -372,6 +372,38 @@ JohtoMtMortarB1FRuntimeDescriptor374O::
     db JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID, JOHTO_DARK_CAVE, 20, 18
     dw JohtoMtMortarB1FRuntimeBlocks374O
     db BANK(JohtoMtMortarB1FRuntimeBlocks374O)
+JohtoWhirlNWRuntimeDescriptor376G::
+    db JOHTO_WHIRL_ISLAND_NW_LOCAL_ID, JOHTO_DARK_CAVE, 5, 9
+    dw JohtoWhirlNWRuntimeBlocks376G
+    db BANK(JohtoWhirlNWRuntimeBlocks376G)
+JohtoWhirlNERuntimeDescriptor376H::
+    db JOHTO_WHIRL_ISLAND_NE_LOCAL_ID, JOHTO_DARK_CAVE, 10, 9
+    dw JohtoWhirlNERuntimeBlocks376H
+    db BANK(JohtoWhirlNERuntimeBlocks376H)
+JohtoWhirlSWRuntimeDescriptor376H::
+    db JOHTO_WHIRL_ISLAND_SW_LOCAL_ID, JOHTO_DARK_CAVE, 10, 9
+    dw JohtoWhirlSWRuntimeBlocks376H
+    db BANK(JohtoWhirlSWRuntimeBlocks376H)
+JohtoWhirlSERuntimeDescriptor376H::
+    db JOHTO_WHIRL_ISLAND_SE_LOCAL_ID, JOHTO_DARK_CAVE, 5, 9
+    dw JohtoWhirlSERuntimeBlocks376H
+    db BANK(JohtoWhirlSERuntimeBlocks376H)
+JohtoWhirlCaveRuntimeDescriptor376I::
+    db JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID, JOHTO_DARK_CAVE, 5, 9
+    dw JohtoWhirlCaveRuntimeBlocks376I
+    db BANK(JohtoWhirlCaveRuntimeBlocks376I)
+JohtoWhirlB1FRuntimeDescriptor376I::
+    db JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID, JOHTO_DARK_CAVE, 20, 18
+    dw JohtoWhirlB1FRuntimeBlocks376I
+    db BANK(JohtoWhirlB1FRuntimeBlocks376I)
+JohtoWhirlB2FRuntimeDescriptor376J::
+    db JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID, JOHTO_DARK_CAVE, 10, 18
+    dw JohtoWhirlB2FRuntimeBlocks376J
+    db BANK(JohtoWhirlB2FRuntimeBlocks376J)
+JohtoWhirlLugiaRuntimeDescriptor376K::
+    db JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID, JOHTO_DARK_CAVE, 10, 9
+    dw JohtoWhirlLugiaRuntimeBlocks376K
+    db BANK(JohtoWhirlLugiaRuntimeBlocks376K)
 JohtoPilotRuntimeResourceDescriptorsEnd::
 ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_PILOT_RUNTIME_RECORD_SIZE
 

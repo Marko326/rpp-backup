@@ -122,15 +122,25 @@ JohtoMortarWaterfallTarget375B::
     ret nz
     ld a, [wCurLocalMapID]
     cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jr z, .map376J
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
     ret nz
+.map376J
     ld a, [wPlayerDirection]
     cp PLAYER_DIR_UP
     ret nz
     ld a, [wWalkBikeSurfState]
     cp 2 ; Waterfall is entered from the Surf state only
     ret nz
+    ld a, [wCurLocalMapID]
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    jr z, .whirl376J
     call JohtoMtMortarOutsideRoleAhead374L
     cp 9 ; Gold WATERFALL only, never ordinary WATER(2)
+    jr .role376J
+.whirl376J
+    callab JohtoWhirlB2FWaterfallAhead376J
+.role376J
     ret nz
     ld e, 1
     ret
@@ -167,7 +177,10 @@ JohtoMortarWaterfallInjectInput375B::
     jr nz, .stop
     ld a, [wCurLocalMapID]
     cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jr z, .map376J
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
     jr nz, .stop
+.map376J
     ld a, [wWalkBikeSurfState]
     cp 2
     jr nz, .stop
@@ -182,8 +195,15 @@ JohtoMortarWaterfallInjectInput375B::
     ld b, a
     ld a, [wXCoord]
     ld c, a
+    ld a, [wCurLocalMapID]
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    jr z, .whirl376J
     call JohtoMtMortarOutsideRoleAt374L
     cp 9 ; Gold WATERFALL / CURRENT_DOWN
+    jr .role376J
+.whirl376J
+    callab JohtoWhirlB2FWaterfallCurrent376J
+.role376J
     jr nz, .done
     ld a, D_DOWN | B_BUTTON
     jr .inject
@@ -220,7 +240,10 @@ JohtoMortarWaterfallAfterStep375B::
     jr nz, .stop
     ld a, [wCurLocalMapID]
     cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
+    jr z, .map376J
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
     jr nz, .stop
+.map376J
     ld a, [wWalkBikeSurfState]
     cp 2
     jr nz, .stop
@@ -228,8 +251,15 @@ JohtoMortarWaterfallAfterStep375B::
     ld b, a
     ld a, [wXCoord]
     ld c, a
+    ld a, [wCurLocalMapID]
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    jr z, .whirl376J
     call JohtoMtMortarOutsideRoleAt374L
     cp 9
+    jr .role376J
+.whirl376J
+    callab JohtoWhirlB2FWaterfallCurrent376J
+.role376J
     jr nz, .stop
     ld a, JOHTO_MORTAR_WATERFALL_ARMED
     ld [wWaterfallClimbing], a

@@ -87,6 +87,9 @@ W2_TransformEnemyPalette       EQU $d796 ; 8 bytes
 ; This is not saved WRAM1 and must be accessed with rSVBK=2 only.
 W2_MortarWaterfallAnimPhase     EQU $d7a0 ; 0..18, matching Gold tileframes
 W2_MortarWaterfallSavedSVBK     EQU $d7a1
+W2_JohtoWhirlpoolPhase          EQU $d7a2 ; 0..103, eight Gold 13-slot cycles
+W2_JohtoSeaPaletteActive        EQU $d7a3 ; transient palette staging ownership
+ASSERT W2_JohtoSeaPaletteActive < $d7b0
 W2_MortarWaterfallTileBuffer    EQU $d7b0 ; 16 bytes, one 2bpp tile
 ASSERT W2_TransformEnemyPalette + 8 <= W2_MortarWaterfallAnimPhase
 

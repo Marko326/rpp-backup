@@ -2053,11 +2053,11 @@ const_value = 0
 	;const EVENT_7FF                                  ; inactive legacy 7FF; no current event slot
 	const EVENT_800                                  ; current 3D0, (D845, bit 0)
 	const EVENT_BEAT_MANSION_2_TRAINER_0             ; current 3D1, (D845, bit 1)
-	const EVENT_802                                  ; current 3D2, (D845, bit 2)
-	const EVENT_803                                  ; current 3D3, (D845, bit 3)
-	const EVENT_804                                  ; current 3D4, (D845, bit 4)
-	const EVENT_805                                  ; current 3D5, (D845, bit 5)
-	const EVENT_806                                  ; current 3D6, (D845, bit 6)
+	const EVENT_JOHTO_WHIRL_ESCAPE_ORIGIN_A                                  ; current 3D2, (D845, bit 2)
+	const EVENT_JOHTO_WHIRL_ESCAPE_ORIGIN_B                                  ; current 3D3, (D845, bit 3)
+	const EVENT_JOHTO_WHIRL_ESCAPE_ORIGIN_C                                  ; current 3D4, (D845, bit 4)
+	const EVENT_JOHTO_WHIRL_ESCAPE_MAGIC_A                                  ; current 3D5, (D845, bit 5)
+	const EVENT_JOHTO_WHIRL_ESCAPE_MAGIC_B                                  ; current 3D6, (D845, bit 6)
 	const EVENT_807                                  ; current 3D7, (D845, bit 7)
 	;const EVENT_808                                  ; inactive legacy 808; no current event slot
 	;const EVENT_809                                  ; inactive legacy 809; no current event slot

@@ -203,3 +203,5 @@ RedSfxHeaderPointers:
 
 	; REF-375N: original Gold 1.01 SFX_FLASH, dedicated pulse/sweep pattern.
 	dbw BANK(Sfx_RPPGoldFlash), Sfx_RPPGoldFlash
+	; Gold 1.01 PlayWhirlpoolSound calls SFX_SURF. Existing sequence matches.
+	dbw BANK(Sfx_Surf), Sfx_Surf

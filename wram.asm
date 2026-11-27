@@ -1350,7 +1350,12 @@ wJohtoGoldDustSlot2Frames369R:: ; cd53
 	ds 1
 wJohtoGoldDustSlot2Source369R:: ; cd54
 	ds 1
-	ds 1 ; CD55: original final scratch byte
+; REF-376D: Route41-only queued party slot, outside save data. This byte
+; aliases the legacy trade OT scratch only during trade, not sea movement.
+; ClearVariablesOnEnterMap already clears this entire scratch range.
+wJohtoWhirlpoolPending:: ; cd55, selected party slot + 1
+	ds 1
+ASSERT wJohtoWhirlpoolPending == $cd55
 ; REF-369L: transient, not saved, cleared by ClearVariablesOnEnterMap.
 ; Gold temporary boulder dust uses its own lifetime and remains after a stone falls.
 wJohtoGoldDustDirection:: ; cd56

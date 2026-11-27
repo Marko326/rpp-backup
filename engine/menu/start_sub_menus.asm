@@ -160,6 +160,7 @@ StartMenu_Pokemon:
 	dw .teleport
 	dw .softboiled
 	dw .headbutt
+	dw .whirlpool376A
 .fly
 	bit 2,a ; does the player have the Thunder Badge?
 	jp z,.newBadgeRequired
@@ -363,6 +364,12 @@ StartMenu_Pokemon:
 	and a
 	jp z,.loop
 	jp CloseTextDisplay
+.whirlpool376A
+	; REF-376D: arm only; standard START tail-close restores the map first.
+	callba JohtoWhirlpoolParty376A
+	jp nc,.loop
+	call GBPalWhiteOutWithDelay3
+	jr .goBackToMap
 .waterfall
 	; REF-375G: ROMX validates and arms like the other successful Field Moves.
 	; On success, hide the Party->map graphics reload just like Surf/Strength,

@@ -9,6 +9,16 @@
 ; D84F bits 0 and 5 are independent validity marks; bits 3-4 carry a
 ; two-bit code (01 west, 10 center, 11 east). Four unused 374V event slots
 ; are reserved in place without growing event/SRAM/WRAM structures.
+; REF-376M: D845 bits 2..6 were unused EVENT_802..806 placeholders.
+; Origin 1..4 = Route41 NW/NE/SW/SE; two independent validity bits.
+; Preserve bits 0,1,7; no new save bytes or story events.
+DEF JOHTO_WHIRL_ESCAPE_BYTE EQU EVENT_JOHTO_WHIRL_ESCAPE_ORIGIN_A / 8
+ASSERT (EVENT_JOHTO_WHIRL_ESCAPE_ORIGIN_A % 8) == 2
+ASSERT EVENT_JOHTO_WHIRL_ESCAPE_ORIGIN_B == EVENT_JOHTO_WHIRL_ESCAPE_ORIGIN_A + 1
+ASSERT EVENT_JOHTO_WHIRL_ESCAPE_ORIGIN_C == EVENT_JOHTO_WHIRL_ESCAPE_ORIGIN_A + 2
+ASSERT EVENT_JOHTO_WHIRL_ESCAPE_MAGIC_A == EVENT_JOHTO_WHIRL_ESCAPE_ORIGIN_A + 3
+ASSERT EVENT_JOHTO_WHIRL_ESCAPE_MAGIC_B == EVENT_JOHTO_WHIRL_ESCAPE_ORIGIN_A + 4
+
 DEF JOHTO_MORTAR_ESCAPE_BYTE EQU EVENT_JOHTO_MORTAR_ESCAPE_MAGIC_A / 8
 ASSERT (EVENT_JOHTO_MORTAR_ESCAPE_MAGIC_A % 8) == 0
 ASSERT (EVENT_JOHTO_MORTAR_ESCAPE_WEST % 8) == 3
@@ -36,6 +46,12 @@ ASSERT (EVENT_JOHTO_ESCAPE_TOWER % 8) == 7
 ; outdoor entries may update the appropriate group. Internal stairs preserve
 ; the exact entrance, including either of the two Ruins B1F side passages.
 JohtoEscapeRememberOutdoorSource374G::
+    ld a, e
+    cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    jr c, .otherTarget376M
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID + 1
+    jp c, JohtoWhirlEscapeRemember376M
+.otherTarget376M
     ld a, e
     cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
     jp z, .mortar
@@ -203,6 +219,12 @@ JohtoEscapeIsTarget374G::
     cp MAP_REGION_JOHTO
     jr nz, .deny
     ld a, [wCurLocalMapID]
+    cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    jr c, .otherTarget376M
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID + 1
+    jp c, .allow
+.otherTarget376M
+    ld a, [wCurLocalMapID]
     cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
     jr z, .allow
     cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
@@ -240,6 +262,12 @@ JohtoEscapeAllowed374G::
     call JohtoEscapeIsTarget374G
     jp nc, .deny
     ; Mortar has independent markers and a 2-bit Route42 origin.
+    ld a, [wCurLocalMapID]
+    cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    jr c, .otherTarget376M
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID + 1
+    jp c, JohtoWhirlEscapeAllowed376M
+.otherTarget376M
     ld a, [wCurLocalMapID]
     cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
     jp z, .mortar
@@ -315,6 +343,12 @@ JohtoEscapeAllowed374G::
 JohtoEscapeApply374G::
     call JohtoEscapeAllowed374G
     jp nc, SoftReset
+    ld a, [wCurLocalMapID]
+    cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    jr c, .otherTarget376M
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID + 1
+    jp c, .whirl376M
+.otherTarget376M
     ld a, [wCurLocalMapID]
     cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
     jp z, .mortar
@@ -439,3 +473,78 @@ JohtoEscapeApply374G::
     FLYWARP_DATA JOHTO_SOUTH_AZALEATOWN_WIDTH, 8, 31
 .ecruteakData
     FLYWARP_DATA JOHTO_ECRUTEAK_WIDTH, 6, 5
+
+.whirl376M
+    ld a, [wEventFlags + JOHTO_WHIRL_ESCAPE_BYTE]
+    and $1c
+    ; Code is 4, 8, 12 or 16; map to index 0..3, each table row 6 bytes.
+    rrca
+    rrca
+    dec a
+    ld l, a
+    ld h, 0
+    add hl, hl
+    ld d, h
+    ld e, l
+    add hl, hl
+    add hl, de
+    ld de, .whirlLandings376M
+    add hl, de
+    ld a, JOHTO_ROUTE_41_LOCAL_ID
+    jp .land
+.whirlLandings376M
+    FLYWARP_DATA JOHTO_ROUTE_41_WIDTH, 18, 12
+    FLYWARP_DATA JOHTO_ROUTE_41_WIDTH, 20, 36
+    FLYWARP_DATA JOHTO_ROUTE_41_WIDTH, 38, 12
+    FLYWARP_DATA JOHTO_ROUTE_41_WIDTH, 46, 36
+
+; Only a real Route41 outdoor entry may write the saved anchor.
+; Internal stairs/caves leave it intact even after Save/Continue.
+JohtoWhirlEscapeRemember376M::
+    ld a, d
+    cp JOHTO_ROUTE_41_LOCAL_ID
+    ret nz
+    ld a, [wWarpedFromWhichWarp]
+    cp 4
+    jr nc, .invalid
+    ld c, a
+    ld b, 0
+    ld hl, .targets
+    add hl, bc
+    ld a, [hl]
+    cp e
+    jr nz, .invalid
+    ld a, c
+    inc a
+    add a, a
+    add a, a
+    or $60
+    jr .save
+.invalid
+    xor a
+.save
+    ld b, a
+    ld hl, wEventFlags + JOHTO_WHIRL_ESCAPE_BYTE
+    ld a, [hl]
+    and $83
+    or b
+    ld [hl], a
+    ret
+.targets
+    db JOHTO_WHIRL_ISLAND_NW_LOCAL_ID, JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+    db JOHTO_WHIRL_ISLAND_SW_LOCAL_ID, JOHTO_WHIRL_ISLAND_SE_LOCAL_ID
+
+; Called only after stable map/region check. Both marker bits and one of
+; four valid origins required; older saves must leave and reenter once.
+JohtoWhirlEscapeAllowed376M::
+    ld a, [wEventFlags + JOHTO_WHIRL_ESCAPE_BYTE]
+    and $7c
+    cp $64
+    jr c, .deny
+    cp $74
+    jr nc, .deny
+    scf
+    ret
+.deny
+    and a
+    ret

@@ -1377,6 +1377,14 @@ JohtoActiveGSCMusic::
     db MUSIC_GBP_GSC_UNION_CAVE ; slot71 Mount Mortar 1F inside, same Gold cave tune fallback
     db MUSIC_GBP_GSC_UNION_CAVE ; slot72 Mount Mortar 2F original cave music fallback
     db MUSIC_GBP_GSC_UNION_CAVE ; slot73 Mount Mortar B1F original cave music fallback
+    db MUSIC_GBP_GSC_UNION_CAVE ; slot74 Whirl Islands NW, Gold Union Cave
+    db MUSIC_GBP_GSC_UNION_CAVE ; slot75 Whirl Islands NE
+    db MUSIC_GBP_GSC_UNION_CAVE ; slot76 Whirl Islands SW
+    db MUSIC_GBP_GSC_UNION_CAVE ; slot77 Whirl Islands SE
+    db MUSIC_GBP_GSC_UNION_CAVE ; slot78 Whirl Islands CAVE
+    db MUSIC_GBP_GSC_UNION_CAVE ; slot79 Whirl Islands B1F
+    db MUSIC_GBP_GSC_UNION_CAVE ; slot80 Whirl Islands B2F
+    db MUSIC_GBP_GSC_UNION_CAVE ; slot81 Whirl Islands Lugia chamber
 JohtoActiveGSCMusicEnd::
 ASSERT JohtoActiveGSCMusicEnd - JohtoActiveGSCMusic == NUM_JOHTO_ACTIVE_MAPS
 

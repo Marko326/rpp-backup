@@ -392,6 +392,40 @@ JohtoRegisteredWarpRoutes::
     db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_41_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_NW_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_ROUTE_41_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_41_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_NE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_ROUTE_41_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_41_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_SW_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_ROUTE_41_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_41_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_SE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_SE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_ROUTE_41_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_NW_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_NW_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_NW_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_NE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_NE_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_SW_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_SW_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_SW_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_SE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID, 5, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_SE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID, 8, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID, 6, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID, 7, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_SW_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
 JohtoRegisteredWarpRoutesEnd::
 DEF JOHTO_REGISTERED_WARP_COUNT EQU (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) / JOHTO_REGISTERED_WARP_RECORD_BYTES
 ASSERT (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) % JOHTO_REGISTERED_WARP_RECORD_BYTES == 0
@@ -536,6 +570,22 @@ JohtoPilotResolveRegisteredWarp::
     ; from an unlit cave (exit). Preserve offset 12 through the shared fade;
     ; the pre-LCD palette helper clears it only after the new map is staged.
     ld a, [wCurLocalMapID]
+    cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    jr z, .arriveDark365
+    cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
+    jr z, .arriveDark365
+    cp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    jr z, .arriveDark365
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    jr z, .arriveDark365
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID
+    jr z, .arriveDark365
+    cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+    jr z, .arriveDark365
+    cp JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+    jr z, .arriveDark365
+    cp JOHTO_WHIRL_ISLAND_SE_LOCAL_ID
+    jr z, .arriveDark365
     cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID
     jr z, .arriveDark365
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
@@ -550,6 +600,22 @@ JohtoPilotResolveRegisteredWarp::
     jr z, .arriveDark365
     ; Leaving either dark-cave family: preserve dark fade until safe LCD load.
     ld a, c
+    cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    jr z, .carryDark365
+    cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
+    jr z, .carryDark365
+    cp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    jr z, .carryDark365
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    jr z, .carryDark365
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID
+    jr z, .carryDark365
+    cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+    jr z, .carryDark365
+    cp JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+    jr z, .carryDark365
+    cp JOHTO_WHIRL_ISLAND_SE_LOCAL_ID
+    jr z, .carryDark365
     cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID
     jr z, .carryDark365
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
@@ -566,6 +632,11 @@ JohtoPilotResolveRegisteredWarp::
 .arriveDark365
     ; An internal map transfer keeps FLASH-lit and unlit cave palettes.
     ld a, c
+    cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    jr c, .otherDarkSource376I
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID + 1
+    jr c, .copyDark365
+.otherDarkSource376I
     cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID
     jr z, .copyDark365
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
@@ -686,6 +757,14 @@ JohtoPilotMapProfiles::
     johto_map_profile 0, 33, MUSIC_DUNGEON2, 0 ; slot71 Mt Mortar 1F inside, no Fly
     johto_map_profile 0, 33, MUSIC_DUNGEON2, 0 ; slot72 Mt Mortar 2F, no Fly
     johto_map_profile 0, 33, MUSIC_DUNGEON2, 0 ; slot73 Mt Mortar B1F, no Fly
+    johto_map_profile 0, 29, MUSIC_DUNGEON2, 0 ; slot74 Whirl Islands (browse index)
+    johto_map_profile 0, 29, MUSIC_DUNGEON2, 0 ; slot75 Whirl Islands NE
+    johto_map_profile 0, 29, MUSIC_DUNGEON2, 0 ; slot76 Whirl Islands SW
+    johto_map_profile 0, 29, MUSIC_DUNGEON2, 0 ; slot77 Whirl Islands SE
+    johto_map_profile 0, 29, MUSIC_DUNGEON2, 0 ; slot78 Whirl Islands CAVE
+    johto_map_profile 0, 29, MUSIC_DUNGEON2, 0 ; slot79 Whirl Islands B1F
+    johto_map_profile 0, 29, MUSIC_DUNGEON2, 0 ; slot80 Whirl Islands B2F
+    johto_map_profile 0, 29, MUSIC_DUNGEON2, 0 ; slot81 Whirl Islands Lugia chamber
 JohtoPilotMapProfilesEnd::
 ASSERT JohtoPilotMapProfilesEnd - JohtoPilotMapProfiles == NUM_JOHTO_ACTIVE_MAPS * JOHTO_MAP_PROFILE_BYTES
 
@@ -999,6 +1078,22 @@ JohtoPilotIsClosedOutdoorEdge::
     jp z, .darkCaveClosedEdge
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
     jp z, .darkCaveClosedEdge
+    cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    jp z, .darkCaveClosedEdge
+    cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
+    jp z, .darkCaveClosedEdge
+    cp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    jp z, .darkCaveClosedEdge
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    jp z, .darkCaveClosedEdge
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID
+    jp z, .darkCaveClosedEdge
+    cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+    jp z, .darkCaveClosedEdge
+    cp JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+    jp z, .darkCaveClosedEdge
+    cp JOHTO_WHIRL_ISLAND_SE_LOCAL_ID
+    jp z, .darkCaveClosedEdge
     cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
     jp z, .darkCaveClosedEdge ; finite 40x36 Gold grid
     cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
@@ -1166,7 +1261,7 @@ JohtoPilotIsClosedOutdoorEdge::
     cp PLAYER_DIR_DOWN
     jr z, .darkCaveSouthEdge
     cp PLAYER_DIR_LEFT
-    jr z, .darkCaveWestEdge
+    jp z, .darkCaveWestEdge
     cp PLAYER_DIR_RIGHT
     ret nz
     ; REF-374T: small Ice Path floors must use their own rightmost
@@ -1179,6 +1274,20 @@ JohtoPilotIsClosedOutdoorEdge::
     ld b, JOHTO_DARK_CAVE_BLACKTHORN_WIDTH * 2 - 1
     jr .checkRightEdge374T
 .iceWidth374T
+    cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    jr z, .smallWhirlWidth376G
+    cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
+    jr z, .smallWhirlWidth376G
+    cp JOHTO_WHIRL_ISLAND_SE_LOCAL_ID
+    jr z, .smallWhirlWidth376G
+    cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+    jr z, .twentyCellIce374T
+    cp JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+    jr z, .twentyCellIce374T
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    jr z, .twentyCellIce374T
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID
+    jr z, .twentyCellIce374T
     cp JOHTO_ICE_PATH_B2F_BLACKTHORN_SIDE_LOCAL_ID
     jr nz, .otherIceWidth374T
     ld b, 5 * 2 - 1 ; Gold Blackthorn-side B2F is 10 cells wide
@@ -1192,6 +1301,9 @@ JohtoPilotIsClosedOutdoorEdge::
     jr nz, .checkRightEdge374T
 .twentyCellIce374T
     ld b, 10 * 2 - 1 ; Gold B1F, B2F Mahogany and B3F are 20 wide
+    jr .checkRightEdge374T
+.smallWhirlWidth376G
+    ld b, 9
 .checkRightEdge374T
     ld a, [wXCoord]
     cp b
@@ -1219,6 +1331,18 @@ JohtoPilotIsClosedOutdoorEdge::
     ; character cells tall.  Reject moving south from Y=17 here, before
     ; the later Gold role adapter, and retain the Y=35 limit elsewhere.
     ld a, [wCurLocalMapID]
+    cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    jr z, .shortIceSouth374T
+    cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
+    jr z, .shortIceSouth374T
+    cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+    jr z, .shortIceSouth374T
+    cp JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+    jr z, .shortIceSouth374T
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID
+    jr z, .shortIceSouth374T
+    cp JOHTO_WHIRL_ISLAND_SE_LOCAL_ID
+    jr z, .shortIceSouth374T
     cp JOHTO_ICE_PATH_B2F_MAHOGANY_SIDE_LOCAL_ID
     jr z, .shortIceSouth374T
     cp JOHTO_ICE_PATH_B2F_BLACKTHORN_SIDE_LOCAL_ID
@@ -1636,6 +1760,71 @@ JohtoPilotGateArrivalStep::
     ld e, D_DOWN
     ret
 .notRoute31CaveArrival349
+    ld a, [wCurLocalMapID]
+    cp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    jr z, .whirlB1FCaveArrival376L
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    jr z, .whirlB2FCaveArrival376L
+    ; Gold down carpets have a WALL immediately south and LADDER arrivals
+    ; are step-in landings: both must remain stationary after the Warp.
+    cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    ret z
+    cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
+    ret z
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID
+    ret z
+    cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+    ret z
+    cp JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+    ret z
+    cp JOHTO_WHIRL_ISLAND_SE_LOCAL_ID
+    ret z
+    cp JOHTO_ROUTE_41_LOCAL_ID
+    jr nz, .notWhirlArrival376G
+    ld a, [wXCoord]
+    cp 12
+    jr z, .whirlWest376H
+    cp 36
+    ret nz
+    ld a, [wYCoord]
+    cp 19
+    jr z, .whirlExit376H
+    cp 45
+    ret nz
+    jr .whirlExit376H
+.whirlWest376H
+    ld a, [wYCoord]
+    cp 17
+    jr z, .whirlExit376H
+    cp 37
+    ret nz
+.whirlExit376H
+    ld e, D_DOWN
+    ret
+; REF-376L: only Gold CAVE destination cells receive the normal cave-mouth
+; step-out. The exact next cells are checked in the Gold role manifest:
+; B1F (17,21)->(17,22) HOP_DOWN; B2F (7,25)->(7,26) FLOOR.
+; Do not apply this to the down carpets or any LADDER arrival above.
+.whirlB1FCaveArrival376L
+    ld a, [wXCoord]
+    cp 17
+    ret nz
+    ld a, [wYCoord]
+    cp 21
+    ret nz
+    ld e, D_DOWN
+    ret
+.whirlB2FCaveArrival376L
+    ld a, [wXCoord]
+    cp 7
+    ret nz
+    ld a, [wYCoord]
+    cp 25
+    ret nz
+    ld e, D_DOWN
+    ret
+.notWhirlArrival376G
+    ld a, [wCurLocalMapID]
     call JohtoPilotIsVerticalGatePairMap314
     jr z, .verticalGateArrivalDispatch314
     cp JOHTO_ECRUTEAK_CITY_LOCAL_ID
@@ -1853,6 +2042,24 @@ JohtoPilotGateDoorApproachAllowed::
     ; REF-374L: the three Gold Route42 CAVE mouths are solid tiles in
     ; the normal land mask. Permit only their exact upward approach.
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_41_LOCAL_ID
+    jp z, JohtoWhirlRoute41BeforeStep376G
+    cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    ret z ; never bypass cave role collision
+    cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
+    ret z ; never bypass cave role collision
+    cp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    ret z ; never bypass cave role collision
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    ret z ; never bypass cave role collision
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID
+    ret z ; never bypass cave role collision
+    cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+    ret z ; never bypass cave role collision
+    cp JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+    ret z ; never bypass cave role collision
+    cp JOHTO_WHIRL_ISLAND_SE_LOCAL_ID
+    ret z ; never bypass cave role collision
     cp JOHTO_ROUTE_42_LOCAL_ID
     jr nz, .notMortarBefore374L
     callab JohtoMtMortarRoute42DoorBeforeStep374L
@@ -2164,6 +2371,17 @@ JohtoPilotGateDoorWarpMatched::
     cp MAP_REGION_JOHTO
     jp nz, .notMortarB1F374O
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_41_LOCAL_ID
+    jr nz, .notWhirlRoute376G
+    ld e, 2 ; exact registered surface entrance already matched
+    ret
+.notWhirlRoute376G
+    cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    jr c, .notWhirlNW376G
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID + 1
+    jr nc, .notWhirlNW376G
+    jp JohtoWhirlWarpMode376I
+.notWhirlNW376G
     cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
     jr nz, .notMortar374L
     ; REF-374N: outside CAVE/LADDER must activate on STEP_IN; only exit
@@ -2619,6 +2837,24 @@ JohtoPilotGateExteriorCollisionAllowed::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    jp z, JohtoWhirlNWDownCarpet376G
+    cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
+    jp z, JohtoWhirlNWDownCarpet376G
+    cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+    jp z, JohtoWhirlNWDownCarpet376G
+    cp JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+    jp z, JohtoWhirlNWDownCarpet376G
+    cp JOHTO_WHIRL_ISLAND_SE_LOCAL_ID
+    jp z, JohtoWhirlNWDownCarpet376G
+    cp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    jp z, JohtoWhirlRoute41NoCollisionWarp376G
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    jp z, JohtoWhirlRoute41NoCollisionWarp376G
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID
+    jp z, JohtoWhirlNWDownCarpet376G
+    cp JOHTO_ROUTE_41_LOCAL_ID
+    jp z, JohtoWhirlRoute41NoCollisionWarp376G
     cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
     jp z, JohtoMtMortarOutsideDownCarpetGateway374L
     cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
@@ -2830,6 +3066,24 @@ JohtoPilotGateCollisionExitAllowed::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    jp z, JohtoWhirlNWDownCarpet376G
+    cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
+    jp z, JohtoWhirlNWDownCarpet376G
+    cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+    jp z, JohtoWhirlNWDownCarpet376G
+    cp JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+    jp z, JohtoWhirlNWDownCarpet376G
+    cp JOHTO_WHIRL_ISLAND_SE_LOCAL_ID
+    jp z, JohtoWhirlNWDownCarpet376G
+    cp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    jp z, JohtoWhirlRoute41NoCollisionWarp376G
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    jp z, JohtoWhirlRoute41NoCollisionWarp376G
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID
+    jp z, JohtoWhirlNWDownCarpet376G
+    cp JOHTO_ROUTE_41_LOCAL_ID
+    jp z, JohtoWhirlRoute41NoCollisionWarp376G
     cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
     jp z, JohtoMtMortarOutsideDownCarpetGateway374L
     cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
@@ -3238,5 +3492,115 @@ JohtoIcePath1FDownCarpet367F::
     cp 27
     ret nz
 .open
+    ld e, 1
+    ret
+
+; REF-376H: all four exact Gold Route41 dry cave mouths.
+JohtoWhirlRoute41BeforeStep376G::
+    ld e, 0
+    ld a, [wWalkBikeSurfState]
+    cp 2
+    ret z
+    ld a, [wPlayerDirection]
+    cp PLAYER_DIR_UP
+    jr z, .up
+    cp PLAYER_DIR_DOWN
+    ret nz
+    ld a, [wYCoord]
+    inc a
+    jr .target
+.up
+    ld a, [wYCoord]
+    dec a
+.target
+    push bc
+    ld b, a
+    ld a, [wXCoord]
+    cp 12
+    jr z, .west
+    cp 36
+    ld a, b
+    pop bc
+    ret nz
+    cp 19
+    jr z, .open
+    cp 45
+    ret nz
+    jr .open
+.west
+    ld a, b
+    pop bc
+    cp 17
+    jr z, .open
+    cp 37
+    ret nz
+.open
+    ld e, 1
+    ret
+JohtoWhirlRoute41NoCollisionWarp376G::
+    ld e, 0
+    ret
+JohtoWhirlNWDownCarpet376G::
+    ld e, 0
+    ld a, [wPlayerDirection]
+    cp PLAYER_DIR_DOWN
+    ret nz
+    jr JohtoWhirlCarpetCell376I
+
+JohtoWhirlWarpMode376I::
+    call JohtoWhirlCarpetCell376I
+    ld a, e
+    and a
+    ret nz
+    ld e, 2 ; internal Gold LADDER/CAVE STEP_ON (already matched)
+    ret
+
+JohtoWhirlCarpetCell376I::
+    ld e, 0
+    ld a, [wCurLocalMapID]
+    cp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    ret z
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    ret z
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID
+    jr z, .lugia376K
+    cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
+    jr z, .cave
+    cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+    jr z, .ne
+    cp JOHTO_WHIRL_ISLAND_SE_LOCAL_ID
+    jr z, .se
+    ld a, [wXCoord]
+    cp 5
+    ret nz
+    ld a, [wYCoord]
+    cp 7
+    jr .match
+.cave
+    ld a, [wXCoord]
+    cp 7
+    ret nz
+    ld a, [wYCoord]
+    cp 5
+    jr .match
+.ne
+    ld a, [wXCoord]
+    cp 3
+    ret nz
+    jr .south
+.se
+    ld a, [wXCoord]
+    cp 5
+    ret nz
+    jr .south
+.lugia376K
+    ld a, [wXCoord]
+    cp 9
+    ret nz
+.south
+    ld a, [wYCoord]
+    cp 13
+.match
+    ret nz
     ld e, 1
     ret

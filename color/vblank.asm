@@ -379,6 +379,8 @@ JohtoMtMortarAnimateCaveWater374M:
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    jr z, .mortarWater374O
     cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
     jr z, .mortarWater374O
     cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
@@ -407,7 +409,7 @@ JohtoMtMortarAnimateCaveWater374M:
     ld a, [rLY]
     cp $90 ; first VBlank scanline (144)
     ret c
-    cp $96 ; do not begin after scanline 149
+    cp $98 ; allow through LY=151; two full VBlank lines remain for one 16-byte transfer
     ret nc
     ld a, [rSTAT]
     and %11
@@ -557,6 +559,216 @@ JohtoMtMortarAnimateCaveWater374M:
     pop bc
     ret
 
+; REF-376D: Gold sea animation, shared by Route41 and its two direct
+; neighbours. Only these maps own the Gold writer; other maps retain stock.
+JohtoSeaAnimationMap376D:
+    ld a, [wCurMap]
+    cp JOHTO_RUNTIME_MAP_HANDLE
+    ret nz
+    ld a, [wCurRegion]
+    cp MAP_REGION_JOHTO
+    ret nz
+    ld a, [wCurMapTileset]
+    cp JOHTO_PILOT
+    ret nz
+    ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_41_LOCAL_ID
+    ret z
+    cp JOHTO_ROUTE_40_LOCAL_ID
+    ret z
+    cp JOHTO_CIANWOOD_CITY_LOCAL_ID
+    ret
+
+JohtoAnimateWhirlpool376B:
+    ld a, [hTilesetType]
+    cp OUTDOOR
+    jp nz, JohtoSeaRestorePalette376D
+    ld a, [wIsInBattle]
+    and a
+    jp nz, JohtoSeaRestorePalette376D
+    ld a, [H_AUTOBGTRANSFERENABLED]
+    and a
+    jp nz, JohtoSeaRestorePalette376D
+    ld a, [rBGP]
+    cp $e4 ; never overlay during fades, dark or non-standard palettes
+    jp nz, JohtoSeaRestorePalette376D
+    ld a, [rLY]
+    cp $90
+    ret c
+    cp $94 ; one tile, leave time for subsequent palette transfer
+    ret nc
+    ld a, [rSTAT]
+    and %11
+    cp 1
+    ret nz
+    ld a, [rVBK]
+    and 1
+    ret nz
+    ; No calls or stack operations with WRAM bank 2 selected.
+    ld a, [rSVBK]
+    ld c, a
+    ld a, 2
+    ld [rSVBK], a
+    ld a, [W2_JohtoWhirlpoolPhase]
+    cp 104 ; 8 Gold ticks x 13 slots, water uses all eight ticks
+    jr c, .valid
+    xor a
+.valid
+    ld b, a
+    inc a
+    cp 104
+    jr c, .save
+    xor a
+.save
+    ld [W2_JohtoWhirlpoolPhase], a
+    ld a, c
+    ld [rSVBK], a
+    ld a, b
+    ld c, 0 ; Gold tick 0..7
+.frame
+    cp 13
+    jr c, .slot
+    sub 13
+    inc c
+    jr .frame
+.slot
+    and a
+    jr z, .water
+    cp 3
+    jp z, .palette
+    cp 5
+    jr z, .flower
+    sub 6
+    ret c
+    cp 4
+    ret nc
+    ; Four contiguous 64-byte quadrant sources, one 16-byte frame each.
+    ld b, a
+    add a
+    ld e, a
+    ld d, 0
+    ld hl, .destinations
+    add hl, de
+    ld a, [hli]
+    ld e, a
+    ld d, [hl]
+    ld a, b
+    rrca
+    rrca
+    and $c0
+    ld b, a
+    ld a, c
+    and 3 ; Whirlpool repeats every four Gold ticks
+    swap a
+    add b
+    ld l, a
+    ld h, 0
+    ld bc, .frames
+    add hl, bc
+    jr .copyTile
+.water
+    ld a, c
+    and 6
+    add a
+    add a
+    add a ; four 16-byte water frames, every other tick
+    ld l, a
+    ld h, 0
+    ld bc, .waterFrames
+    add hl, bc
+    ld de, vTileset + $14 * $10
+    jr .copyTile
+.flower
+    ld a, c
+    and 2
+    add a
+    add a
+    add a ; two CGB frames
+    ld l, a
+    ld h, 0
+    ld bc, .flowerFrames
+    add hl, bc
+    ld de, vTileset + $03 * $10
+.copyTile
+    ; Four VBlank lines still remain at $96; one 16-byte tile fits.
+    ld a, [rLY]
+    cp $96
+    ret nc
+    ld b, $10
+.copy
+    ld a, [hli]
+    ld [de], a
+    inc de
+    dec b
+    jr nz, .copy
+    ret
+.palette
+    ; Gold cycles color 0 of the WATER palette through 0,1,2,1.
+    ; Stage only that color in RPP's ordinary palette buffer; existing
+    ; RefreshPalettesVBlank owns hardware writes and scanline guards.
+    ld a, c
+    and 1
+    ret nz
+    ld a, c
+    and 6
+    cp 6
+    jr nz, .paletteOffset
+    ld a, 2
+.paletteOffset
+    ld l, a
+    ld h, 0
+    ld de, W2_BgPaletteData + PAL_BG_WATER * 8
+    add hl, de
+    ld a, [rSVBK]
+    ld c, a
+    ld a, 2
+    ld [rSVBK], a
+    ld a, [hli]
+    ld [W2_BgPaletteDataBuffer + PAL_BG_WATER * 8], a
+    ld a, [hl]
+    ld [W2_BgPaletteDataBuffer + PAL_BG_WATER * 8 + 1], a
+    ld a, 1
+    ld [W2_BgPaletteDataModified], a
+    ld [W2_JohtoSeaPaletteActive], a
+    ld a, c
+    ld [rSVBK], a
+    ret
+.destinations
+    dw vTileset + $32 * $10, vTileset + $33 * $10
+    dw vTileset + $42 * $10, vTileset + $43 * $10
+.frames
+    INCBIN "gfx/tilesets/whirlpool/1.2bpp"
+    INCBIN "gfx/tilesets/whirlpool/2.2bpp"
+    INCBIN "gfx/tilesets/whirlpool/3.2bpp"
+    INCBIN "gfx/tilesets/whirlpool/4.2bpp"
+    ASSERT @ - .frames == 4 * 4 * $10
+.waterFrames
+    INCBIN "gfx/tilesets/johto_sea_anim/water.2bpp"
+    ASSERT @ - .waterFrames == 4 * $10
+.flowerFrames
+    INCBIN "gfx/tilesets/johto_sea_anim/flower1.2bpp"
+    INCBIN "gfx/tilesets/johto_sea_anim/flower2.2bpp"
+    ASSERT @ - .flowerFrames == 2 * $10
+
+; Menu, battle, fade or non-sea map: request the normal source palette on
+; the next pre-VBlank. Never change W2_BgPaletteData itself.
+JohtoSeaRestorePalette376D:
+    ld a, [rSVBK]
+    ld c, a
+    ld a, 2
+    ld [rSVBK], a
+    ld a, [W2_JohtoSeaPaletteActive]
+    and a
+    jr z, .done
+    xor a
+    ld [W2_JohtoSeaPaletteActive], a
+    inc a
+    ld [W2_ForceBGPUpdate], a
+.done
+    ld a, c
+    ld [rSVBK], a
+    ret
+
 ; This is the last vblank-timing-sensitive thing that's called
 GbcVBlankHook:
 	; ANM-5.61.67: battle animations that need full-frame horizontal Window
@@ -568,16 +780,25 @@ GbcVBlankHook:
 	ld a, [wBattleAnimWX]
 	ld [rWX], a
 .battleAnimWXDone
-	; REF-350: this writer was moved here from home/vblank, so it needs the
-	; same map-load guard as the original DOR-1.17B VBlank path.
+	; REF-376L: run the Gold $40 waterfall transfer before sea/stock tile
+	; animation work in this late hook. The old placement could reach the
+	; $96 cutoff after those writers and defer every waterfall phase.
+	; Keep the map-load guard ahead of every VRAM writer.
 	ldh a,[hMapLoadVRAMSafeFlag]
 	and a
-	jr nz,.skipMovingBgTiles350B
-    call UpdateMovingBgTiles ; keep stock Kanto OUTDOOR/CAVE animation
-    ; REF-374M: this one Gold DARK_CAVE art has $14 water and $40 waterfall,
-    ; but hTilesetType stays INDOOR to protect unrelated Johto cave tilesets.
-    ; Run only while normal map VRAM updates are safe; don't alter collision.
+	jr nz,.mapLoadMovingBg376D
     call JohtoMtMortarAnimateCaveWater374M
+    call JohtoSeaAnimationMap376D
+    jr nz, .stockMovingBg376D
+    call JohtoAnimateWhirlpool376B
+    jr .afterSea376D
+.stockMovingBg376D
+    call JohtoSeaRestorePalette376D
+    call UpdateMovingBgTiles ; keep stock animation on all non-sea maps
+.afterSea376D
+    jr .skipMovingBgTiles350B
+.mapLoadMovingBg376D
+    call JohtoSeaRestorePalette376D
 .skipMovingBgTiles350B
 
 	; Use the hblank interrupt to get a head-start with vblank stuff

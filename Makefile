@@ -113,6 +113,8 @@ gfx/red/intro_nido_3.6x6.2bpp: rgbgfx += -h
 gfx/game_boy.norepeat.2bpp: tools/gfx += --remove-duplicates
 gfx/theend.interleave.2bpp: tools/gfx += --interleave --png=$<
 gfx/tilesets/%.2bpp: tools/gfx += --trim-whitespace
+gfx/tilesets/whirlpool/%.2bpp: tools/gfx =
+gfx/tilesets/johto_sea_anim/%.2bpp: tools/gfx =
 
 %.png: ;
 

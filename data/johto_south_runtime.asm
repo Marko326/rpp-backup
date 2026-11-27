@@ -124,9 +124,9 @@ JohtoSouthRoute34RuntimeHeader::
     dw JohtoSouthScript
     db NORTH
     db JOHTO_RUNTIME_MAP_HANDLE
-    dw JohtoSouthGoldenrodCityBlocks + 20 * (18 - 3) + 5
-    dw wOverworldMap + 3
-    db 10
+    dw JohtoSouthGoldenrodCityBlocks + 20 * (18 - 3) + 2
+    dw wOverworldMap
+    db 16
     db 20
     db 35
     db 10

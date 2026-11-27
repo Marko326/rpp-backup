@@ -167,6 +167,22 @@ JohtoHeaderDescriptors::
     db BANK(JohtoMtMortar2FRuntimeHeader374O)
     dw JohtoMtMortarB1FRuntimeHeader374O
     db BANK(JohtoMtMortarB1FRuntimeHeader374O)
+    dw JohtoWhirlNWRuntimeHeader376G
+    db BANK(JohtoWhirlNWRuntimeHeader376G)
+    dw JohtoWhirlNERuntimeHeader376H
+    db BANK(JohtoWhirlNERuntimeHeader376H)
+    dw JohtoWhirlSWRuntimeHeader376H
+    db BANK(JohtoWhirlSWRuntimeHeader376H)
+    dw JohtoWhirlSERuntimeHeader376H
+    db BANK(JohtoWhirlSERuntimeHeader376H)
+    dw JohtoWhirlCaveRuntimeHeader376I
+    db BANK(JohtoWhirlCaveRuntimeHeader376I)
+    dw JohtoWhirlB1FRuntimeHeader376I
+    db BANK(JohtoWhirlB1FRuntimeHeader376I)
+    dw JohtoWhirlB2FRuntimeHeader376J
+    db BANK(JohtoWhirlB2FRuntimeHeader376J)
+    dw JohtoWhirlLugiaRuntimeHeader376K
+    db BANK(JohtoWhirlLugiaRuntimeHeader376K)
 JohtoHeaderDescriptorsEnd::
 ASSERT JohtoHeaderDescriptorsEnd - JohtoHeaderDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_HEADER_DESCRIPTOR_BYTES
 ASSERT JOHTO_HEADER_DESCRIPTOR_BYTES == 3

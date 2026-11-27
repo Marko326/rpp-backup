@@ -5,6 +5,8 @@ TryFieldMove:: ; predef
 	call GetPredefRegisters
 
 .Main:
+	callab TryJohtoWhirlpool376A
+	ret z
 	call TrySurf
 	ret z
 	call TryCut

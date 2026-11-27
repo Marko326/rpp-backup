@@ -4,6 +4,22 @@
 ; Input B=Y, C=X; result A=role (out of bounds => 1 WALL). BC/DE unchanged.
 JohtoDarkCaveRoleAt::
     ld a, [wCurLocalMapID]
+    cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    jp z, JohtoWhirlNWRoleAt376G
+    cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+    jp z, JohtoWhirlNERoleAt376H
+    cp JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+    jp z, JohtoWhirlSWRoleAt376H
+    cp JOHTO_WHIRL_ISLAND_SE_LOCAL_ID
+    jp z, JohtoWhirlSERoleAt376H
+    cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
+    jp z, JohtoWhirlCaveRoleAt376I
+    cp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    jp z, JohtoWhirlB1FRoleAt376I
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    jp z, JohtoWhirlB2FRoleAt376J
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID
+    jp z, JohtoWhirlLugiaRoleAt376K
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
     jp z, .blackthorn
     ld a, b
@@ -114,6 +130,22 @@ JohtoDarkCaveBikeFloorAllowed349::
     cp MAP_REGION_JOHTO
     jr nz, .deny
     ld a, [wCurLocalMapID]
+    cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_WHIRL_ISLAND_SE_LOCAL_ID
+    jr z, .supported365
     cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID
     jr z, .supported365
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
@@ -162,6 +194,12 @@ JohtoDarkCaveLandDecision::
     call JohtoDarkCaveRoleAhead
     cp 1 ; wall
     ret z
+    cp 9 ; WATERFALL
+    jr nz, .notWaterfall376J
+    call JohtoWhirlWaterfallEntry376J
+    ret nc
+    jp .pass
+.notWaterfall376J
     ; REF-365: Gold role7 is the exact Violet->Blackthorn STEP_IN cave door.
     cp 2 ; water must be entered through Surf field move
     jr nz, .directional
@@ -185,9 +223,25 @@ JohtoDarkCaveLandDecision::
     jr .pass
 .leftHop
     cp 5
-    jr nz, .pass
+    jr nz, .rightHop376I
     ld a, [wPlayerDirection]
     cp PLAYER_DIR_RIGHT
+    ret z
+    jr .pass
+.rightHop376I
+    cp 10
+    jr nz, .downRight376I
+    ld a, [wPlayerDirection]
+    cp PLAYER_DIR_LEFT
+    ret z
+    jr .pass
+.downRight376I
+    cp 12
+    jr nz, .pass
+    ld a, [wPlayerDirection]
+    cp PLAYER_DIR_LEFT
+    ret z
+    cp PLAYER_DIR_UP
     ret z
 .pass
     ld e, 0
@@ -203,6 +257,14 @@ JohtoDarkCaveWaterAhead::
     cp MAP_REGION_JOHTO
     jr nz, .no
     ld a, [wCurLocalMapID]
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_WHIRL_ISLAND_SE_LOCAL_ID
+    jr z, .supported365
     cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID
     jr z, .supported365
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
@@ -230,6 +292,14 @@ JohtoDarkCaveSurfDecision::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_WHIRL_ISLAND_SE_LOCAL_ID
+    jr z, .supported365
     cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID
     jr z, .supported365
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
@@ -237,7 +307,12 @@ JohtoDarkCaveSurfDecision::
 .supported365
     call JohtoDarkCaveRoleAhead
     cp 2
+    jr z, .water376J
+    cp 9
     jr nz, .shore
+    call JohtoWhirlWaterfallEntry376J
+    ret nc
+.water376J
     ld e, 2
     ret
 .shore
@@ -355,6 +430,22 @@ GetFlashCaveGroup375N::
     cp MAP_REGION_JOHTO
     jr nz, .none
     ld a, [wCurLocalMapID]
+    cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    jr z, .whirl376G
+    cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
+    jr z, .whirl376G
+    cp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    jr z, .whirl376G
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    jr z, .whirl376G
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID
+    jr z, .whirl376G
+    cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+    jr z, .whirl376G
+    cp JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+    jr z, .whirl376G
+    cp JOHTO_WHIRL_ISLAND_SE_LOCAL_ID
+    jr z, .whirl376G
     cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID
     jr z, .darkCave
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
@@ -375,6 +466,9 @@ GetFlashCaveGroup375N::
     ret
 .mortar
     ld a, 3
+    ret
+.whirl376G
+    ld a, 4
     ret
 .kanto
     cp ROCK_TUNNEL_1
@@ -503,6 +597,22 @@ JohtoFlashEligibility349::
     cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
     jr z, .supported365
     cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+    jr z, .supported365
+    cp JOHTO_WHIRL_ISLAND_SE_LOCAL_ID
     jr nz, .notDark
 .supported365
     ld a, [wMapPalOffset]
@@ -589,6 +699,22 @@ JohtoDarkCavePreLCDPalette349::
     cp 12 ; FadePalJohtoDark349
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
+    jr z, .apply
+    cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
+    jr z, .apply
+    cp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    jr z, .apply
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    jr z, .apply
+    cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID
+    jr z, .apply
+    cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
+    jr z, .apply
+    cp JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
+    jr z, .apply
+    cp JOHTO_WHIRL_ISLAND_SE_LOCAL_ID
+    jr z, .apply
     cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID
     jr z, .apply
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
@@ -727,4 +853,323 @@ JohtoStrengthBadgeAllowed374V::
     ret
 .allowed
     scf
+    ret
+
+; In B=Y,C=X. Out A=role; BC/DE preserved. Only the unopened Lugia chamber cave is WALL.
+JohtoWhirlNWRoleAt376G::
+    ld a, b
+    cp 18
+    jr nc, .wall
+    ld a, c
+    cp 10
+    jr nc, .wall
+    push de
+    ld l, b
+    ld h, 0
+    add hl, hl ; 2Y
+    ld d, h
+    ld e, l
+    add hl, hl
+    add hl, hl ; 8Y
+    add hl, de ; 10Y
+    ld d, 0
+    ld e, c
+    add hl, de
+    ld de, JohtoWhirlNWGoldRoles376G
+    add hl, de
+    ld a, [hl]
+    pop de
+    ret
+.wall
+    ld a, 1
+    ret
+JohtoWhirlNWGoldRoles376G::
+    INCBIN "data/johto_whirl_islands_stage/WhirlIslandNW.gold_roles.bin"
+ASSERT @ - JohtoWhirlNWGoldRoles376G == 10 * 18
+
+JohtoWhirlNERoleAt376H::
+    ld a, b
+    cp 18
+    jr nc, .wall
+    ld a, c
+    cp 20
+    jr nc, .wall
+    push de
+    ld l, b
+    ld h, 0
+    add hl, hl
+    ld d, h
+    ld e, l
+    add hl, hl
+    add hl, hl
+    add hl, de ; 10Y
+    add hl, hl ; 20Y
+    ld d, 0
+    ld e, c
+    add hl, de
+    ld de, JohtoWhirlNEGoldRoles376H
+    add hl, de
+    ld a, [hl]
+    pop de
+    ret
+.wall
+    ld a, 1
+    ret
+JohtoWhirlNEGoldRoles376H::
+    INCBIN "data/johto_whirl_islands_stage/WhirlIslandNE.gold_roles.bin"
+ASSERT @ - JohtoWhirlNEGoldRoles376H == 20 * 18
+
+JohtoWhirlSWRoleAt376H::
+    ld a, b
+    cp 18
+    jr nc, .wall
+    ld a, c
+    cp 20
+    jr nc, .wall
+    push de
+    ld l, b
+    ld h, 0
+    add hl, hl
+    ld d, h
+    ld e, l
+    add hl, hl
+    add hl, hl
+    add hl, de ; 10Y
+    add hl, hl ; 20Y
+    ld d, 0
+    ld e, c
+    add hl, de
+    ld de, JohtoWhirlSWGoldRoles376H
+    add hl, de
+    ld a, [hl]
+    pop de
+    ret
+.wall
+    ld a, 1
+    ret
+JohtoWhirlSWGoldRoles376H::
+    INCBIN "data/johto_whirl_islands_stage/WhirlIslandSW.gold_roles.bin"
+ASSERT @ - JohtoWhirlSWGoldRoles376H == 20 * 18
+
+JohtoWhirlSERoleAt376H::
+    ld a, b
+    cp 18
+    jr nc, .wall
+    ld a, c
+    cp 10
+    jr nc, .wall
+    push de
+    ld l, b
+    ld h, 0
+    add hl, hl
+    ld d, h
+    ld e, l
+    add hl, hl
+    add hl, hl
+    add hl, de ; 10Y
+    ld d, 0
+    ld e, c
+    add hl, de
+    ld de, JohtoWhirlSEGoldRoles376H
+    add hl, de
+    ld a, [hl]
+    pop de
+    ret
+.wall
+    ld a, 1
+    ret
+JohtoWhirlSEGoldRoles376H::
+    INCBIN "data/johto_whirl_islands_stage/WhirlIslandSE.gold_roles.bin"
+ASSERT @ - JohtoWhirlSEGoldRoles376H == 10 * 18
+
+JohtoWhirlCaveRoleAt376I::
+    ld a, b
+    cp 18
+    jr nc, .wall
+    ld a, c
+    cp 10
+    jr nc, .wall
+    push de
+    ld l, b
+    ld h, 0
+    add hl, hl
+    ld d, h
+    ld e, l
+    add hl, hl
+    add hl, hl
+    add hl, de ; 10Y
+    ld d, 0
+    ld e, c
+    add hl, de
+    ld de, JohtoWhirlCaveGoldRoles376I
+    add hl, de
+    ld a, [hl]
+    pop de
+    ret
+.wall
+    ld a, 1
+    ret
+JohtoWhirlCaveGoldRoles376I::
+    INCBIN "data/johto_whirl_islands_stage/WhirlIslandCave.gold_roles.bin"
+ASSERT @ - JohtoWhirlCaveGoldRoles376I == 10 * 18
+
+JohtoWhirlB1FRoleAt376I::
+    ld a, b
+    cp 36
+    jr nc, .wall
+    ld a, c
+    cp 40
+    jr nc, .wall
+    push de
+    ld l, b
+    ld h, 0
+    add hl, hl
+    add hl, hl
+    add hl, hl ; 8Y
+    ld d, h
+    ld e, l
+    add hl, hl
+    add hl, hl ; 32Y
+    add hl, de ; 40Y
+    ld d, 0
+    ld e, c
+    add hl, de
+    ld de, JohtoWhirlB1FGoldRoles376I
+    add hl, de
+    ld a, [hl]
+    pop de
+    ret
+.wall
+    ld a, 1
+    ret
+JohtoWhirlB1FGoldRoles376I::
+    INCBIN "data/johto_whirl_islands_stage/WhirlIslandB1F.gold_roles.bin"
+ASSERT @ - JohtoWhirlB1FGoldRoles376I == 40 * 36
+
+JohtoWhirlB2FRoleAt376J::
+    ld a, b
+    cp 36
+    jr nc, .wall
+    ld a, c
+    cp 20
+    jr nc, .wall
+    push de
+    ld l, b
+    ld h, 0
+    add hl, hl
+    add hl, hl ; 4Y
+    ld d, h
+    ld e, l
+    add hl, hl
+    add hl, hl ; 16Y
+    add hl, de ; 20Y
+    ld d, 0
+    ld e, c
+    add hl, de
+    ld de, JohtoWhirlB2FGoldRoles376J
+    add hl, de
+    ld a, [hl]
+    pop de
+    ret
+.wall
+    ld a, 1
+    ret
+JohtoWhirlB2FGoldRoles376J::
+    INCBIN "data/johto_whirl_islands_stage/WhirlIslandB2F.gold_roles.bin"
+ASSERT @ - JohtoWhirlB2FGoldRoles376J == 20 * 36
+
+; Carry only if entering B2F WATERFALL vertically from WATER/current while surfing.
+; Same checked source rule as Mount Mortar; BC, DE and HL preserved.
+JohtoWhirlWaterfallEntry376J::
+    ld a, [wCurLocalMapID]
+    cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    jr nz, .blocked
+    ld a, [wWalkBikeSurfState]
+    cp 2
+    jr nz, .blocked
+    ld a, [wPlayerDirection]
+    cp PLAYER_DIR_UP
+    jr z, .source
+    cp PLAYER_DIR_DOWN
+    jr nz, .blocked
+.source
+    push bc
+    push hl
+    ld a, [wYCoord]
+    ld b, a
+    ld a, [wXCoord]
+    ld c, a
+    call JohtoWhirlB2FRoleAt376J
+    pop hl
+    pop bc
+    cp 2
+    jr z, .allowed
+    cp 9
+    jr nz, .blocked
+.allowed
+    scf
+    ret
+.blocked
+    and a
+    ret
+
+; RST $18 overwrites A and BC; return Z, not a role in A. The current
+; coordinate probe must load B/C AFTER bank switching.
+JohtoWhirlB2FWaterfallAhead376J::
+    call JohtoDarkCaveRoleAhead
+    cp 9
+    ret
+JohtoWhirlB2FWaterfallCurrent376J::
+    ld a, [wYCoord]
+    ld b, a
+    ld a, [wXCoord]
+    ld c, a
+    call JohtoWhirlB2FRoleAt376J
+    cp 9
+    ret
+
+JohtoWhirlLugiaRoleAt376K::
+    ld a, b
+    cp 18
+    jr nc, .wall
+    ld a, c
+    cp 20
+    jr nc, .wall
+    push de
+    ld l, b
+    ld h, 0
+    add hl, hl
+    add hl, hl ; 4Y
+    ld d, h
+    ld e, l
+    add hl, hl
+    add hl, hl ; 16Y
+    add hl, de ; 20Y
+    ld d, 0
+    ld e, c
+    add hl, de
+    ld de, JohtoWhirlLugiaGoldRoles376K
+    add hl, de
+    ld a, [hl]
+    pop de
+    ret
+.wall
+    ld a, 1
+    ret
+JohtoWhirlLugiaGoldRoles376K::
+    INCBIN "data/johto_whirl_islands_stage/WhirlIslandLugiaChamber.gold_roles.bin"
+ASSERT @ - JohtoWhirlLugiaGoldRoles376K == 20 * 18
+
+; REF-376M: same Gold FLOOR-only predicate and farcall DE/E ABI as Mortar.
+JohtoWhirlB1FPushFloor376M::
+    ld b, d
+    ld c, e
+    ld e, 1
+    ld a, [wCurLocalMapID]
+    cp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
+    ret nz
+    call JohtoWhirlB1FRoleAt376I
+    and a
+    ret nz
+    ld e, 0
     ret

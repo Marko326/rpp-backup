@@ -121,11 +121,10 @@ JohtoPilotRoute30RuntimeHeader::
     ; SOUTH: each 11-byte connection record must begin with the map handle.
     ; Keep this byte even though the source map uses the shared $FC handle.
     db JOHTO_RUNTIME_MAP_HANDLE
-    ; Existing SOUTH: Gold -5 source offset; copy only city columns 5..14 (10 blocks),
-    ; not the unsafe 15-column legacy SOUTH macro expansion.
-    dw JohtoPilotCherrygroveRuntimeBlocks + 5
-    dw wOverworldMap + (JOHTO_ROUTE_30_HEIGHT + 3) * (JOHTO_ROUTE_30_WIDTH + 6) + 3
-    db JOHTO_ROUTE_30_WIDTH
+    ; REF-376B: Gold -5 offset, full 16-column viewport strip.
+    dw JohtoPilotCherrygroveRuntimeBlocks + 2
+    dw wOverworldMap + (JOHTO_ROUTE_30_HEIGHT + 3) * (JOHTO_ROUTE_30_WIDTH + 6)
+    db JOHTO_ROUTE_30_WIDTH + 6
     db JOHTO_CHERRYGROVE_WIDTH
     db 0
     db 10 ; Route30 x=3 -> Cherrygrove x=8 (2x2 tiles)

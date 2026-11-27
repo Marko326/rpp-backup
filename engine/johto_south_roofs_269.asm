@@ -25,6 +25,13 @@ JohtoSouthTilesetGfxFinalizer270::
     ld [rSVBK], a
     xor a
     ld [W2_MortarWaterfallAnimPhase], a
+    ld a, [rSVBK]
+    and 7
+    cp 2
+    jr nz, .skipWhirlpoolReset
+    xor a
+    ld [W2_JohtoWhirlpoolPhase], a
+.skipWhirlpoolReset
     ld a, e
     ld [rSVBK], a
     jp JohtoSouthRoofAfterTilesetLoad

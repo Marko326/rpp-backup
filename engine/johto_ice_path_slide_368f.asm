@@ -30,7 +30,7 @@ JohtoIcePathArmAfterStep368F::
     jr nz, .clear
     ld a, [wWalkBikeSurfState]
     cp 2 ; Surf
-    jr z, .clear
+    jr z, .surfStep376E
     call JohtoIcePathPlayerOnIce368F
     jr nz, .clear
     ld a, [wPlayerMovingDirection]
@@ -48,6 +48,11 @@ JohtoIcePathArmAfterStep368F::
 .clear
     xor a
     ld [wIcePathSlideHeading], a
+    ret
+.surfStep376E
+    xor a
+    ld [wIcePathSlideHeading], a
+    callab JohtoWhirlpoolForceAfterStep376E
     ret
 
 ; REF-374I: Gold ledge -> ICE handoff for Ice Path 1F / B2F Blackthorn.
@@ -92,6 +97,24 @@ JohtoIcePathArmAfterLedge374I::
     ret
 
 JohtoOverworldInjectSpecialMovement375B::
+    ; CD55 is a map-only scratch alias: do not read trade data on other maps.
+    ld a, [wCurMap]
+    cp JOHTO_RUNTIME_MAP_HANDLE
+    jr nz, .movement
+    ld a, [wCurRegion]
+    cp MAP_REGION_JOHTO
+    jr nz, .movement
+    ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_41_LOCAL_ID
+    jr nz, .movement
+    ld a, [wJohtoWhirlpoolPending]
+    and a
+    jr z, .movement
+    cp PARTY_LENGTH + 1
+    jr nc, .movement
+    callab JohtoWhirlpoolResume376D
+    ret c ; pending field move owns this frame
+.movement
     call JohtoIcePathInjectSlideInput368F
     callab JohtoMortarWaterfallInjectInput375B
     ret
