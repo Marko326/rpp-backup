@@ -205,12 +205,13 @@ JohtoMortarWaterfallInjectInput375B::
     callab JohtoWhirlB2FWaterfallCurrent376J
 .role376J
     jr nz, .done
-    ld a, D_DOWN | B_BUTTON
+    ; REF-377A: forced water moves use normal Surf cadence, not fast Surf.
+    ld a, D_DOWN
     jr .inject
 .ascent
     ld a, JOHTO_MORTAR_WATERFALL_MOVING
     ld [wWaterfallClimbing], a
-    ld a, D_UP | B_BUTTON
+    ld a, D_UP
 .inject
     ld [hJoyHeld], a
     xor a

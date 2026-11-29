@@ -380,15 +380,32 @@ OverworldLoopLessDelay::
 	ld a,[wd736]
 	bit 6,a ; jumping a ledge?
 	jr nz,.normalPlayerSpriteAdvancement
-	call DoBikeSpeedup ; if riding a bike and not jumping a ledge
-	call DoBikeSpeedup ; added
-	call DoBikeSpeedup ; added
+.fastBikeOrSurf
+	; Four one-pixel updates per frame: bicycle or player-held B Pikachu Surf.
+	call DoBikeSpeedup
+	call DoBikeSpeedup
+	call DoBikeSpeedup
 	jr .notRunning
 .normalPlayerSpriteAdvancement
-	; Make you surf at bike speed
+	; REF-377B: only the selected Surfing Pikachu mount may use 4 px/frame.
+	; hJoyHeld is sampled at the step boundary, not during a step.
 	ld a,[wWalkBikeSurfState]
 	cp a, $02
-	jr z, .surfFaster
+	jr nz, .landSpeed
+	ld a,[wd730]
+	bit 7,a ; simulated input is never player-controlled fast Surf
+	jr nz,.surfFaster
+	ld a,[wd736]
+	bit 6,a ; preserve scripted ledge movement
+	jr nz,.surfFaster
+	ld a,[wd728]
+	bit 2,a ; current Surf mount is Pikachu (save-backed)
+	jr z,.surfFaster
+	ld a,[hJoyHeld]
+	and B_BUTTON
+	jr nz,.fastBikeOrSurf
+	jr .surfFaster
+.landSpeed
 	; ILEX-217: jumping must finish at the accepted two-cell landing.
 	; Do not let B-button running advance a third cell through trees.
 	; Other ordinary walking and surfing retain their original speed.
@@ -404,7 +421,7 @@ OverworldLoopLessDelay::
 	and B_BUTTON ; Are you holding B?
 	jr z, .notRunning ; If you aren't holding B, skip ahead to step normally.
 .surfFaster
-	call DoBikeSpeedup ; Make you go faster if you were holding B
+	call DoBikeSpeedup ; ordinary Surf or B-button running
 .notRunning ; Normal code resumes here
 	call AdvancePlayerSprite
 	ld a,[wWalkCounter]
@@ -507,8 +524,11 @@ NewBattle::
 	and a
 	ret
 
-; function to make bikes twice as fast as walking
+; One optional extra pixel update. The final normal update owns step completion.
 DoBikeSpeedup::
+	ld a,[wWalkCounter]
+	cp 2
+	ret c ; never exhaust the step before the mandatory final update
 	ld a,[wNPCMovementScriptPointerTableNum]
 	and a
 	ret nz
