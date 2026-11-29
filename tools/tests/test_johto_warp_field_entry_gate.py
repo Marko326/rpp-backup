@@ -30,8 +30,8 @@ def test_current_activation_and_high_risk_arrivals_pass():
     result = audit(ROOT)
     assert result['status'] == 'PASS_SOURCE_ONLY', result['errors']
     assert result['passed'] >= 55
-    assert len(registered_routes((ROOT/PILOT).read_text())) == 248
-    assert len(active_ids((ROOT/ROSTER).read_text())) == 82
+    assert len(registered_routes((ROOT/PILOT).read_text())) == 257
+    assert len(active_ids((ROOT/ROSTER).read_text())) == 85
 
 
 def test_removing_real_bike_public_entry_fails():
@@ -102,7 +102,7 @@ def test_new_registered_warp_without_review_fails():
 
 def test_new_active_map_without_review_fails():
     old = 'JOHTO_INVALID_ACTIVE_SLOT, 57, 58, JOHTO_INVALID_ACTIVE_SLOT'
-    new = '82, 57, 58, JOHTO_INVALID_ACTIVE_SLOT'
+    new = '85, 57, 58, JOHTO_INVALID_ACTIVE_SLOT'
     _fails('new_active_map_requires_field_and_arrival_review', _mutate(ROSTER, old, new))
 
 
@@ -125,7 +125,7 @@ def test_frozen_map_inventory_cannot_be_silently_extended():
     import json
     path = 'tools/johto_warp_field_entry_contracts.json'
     data = json.loads((ROOT/path).read_text())
-    data['frozen_ref365c_active_map_ids'].append(100)
+    data['frozen_ref365c_active_map_ids'].append(101)
     _fails('frozen_ref365c_active_map_inventory_unchanged', {path: json.dumps(data)})
 
 

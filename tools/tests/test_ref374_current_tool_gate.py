@@ -21,8 +21,9 @@ def test_current_gate_runs_real_source_checks_including_warp_and_waterfall(monke
 
     monkeypatch.setattr(gate, 'run_command', record)
     assert gate.main(['--skip-pytest']) == 0
-    assert len(observed) == 24
+    assert len(observed) == 25
     names = ' '.join(label for label, _ in observed)
+    assert 'Dragon Den Gold physical resources and runtime activation' in names
     assert 'Whirl Islands cave-mouth arrival / waterfall animation stage' in names
     assert 'Route41 Whirlpool / A and Party / live collision' in names
     assert 'ten-ladder' in names

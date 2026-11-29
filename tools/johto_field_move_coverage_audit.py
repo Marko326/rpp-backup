@@ -15,7 +15,7 @@ import re
 import sys
 
 from johto_gold_door_audit import GoldCollisionIndex
-from johto_surf_coverage_audit import read_active_maps
+from johto_surf_coverage_audit import read_active_maps, reference_cells
 from johto_surf_preflight import check_project
 
 HOP_ROLES = {
@@ -363,7 +363,7 @@ def audit(root: Path, gold_root: Path) -> dict:
     errors = list(cut_errors)
     for item in active:
         name = item['map']
-        cells = gold.cells(name)
+        cells = reference_cells(root, item, gold)
         water = {(c['y'], c['x']) for c in cells.values() if c['role'] == 'WATER'}
         trees = {(c['y'], c['x'], c['block_id']) for c in cells.values()
                  if c['role'] == 'CUT_TREE'}

@@ -100,7 +100,8 @@ def audit(root: Path) -> list[str]:
     apply=code.split('JohtoEscapeApply374G::',1)[-1]
     ck('call JohtoEscapeAllowed374G' in apply and 'jp nc, SoftReset' in apply,
        'invalid midway state falls to last center')
-    ck(apply.count('FLYWARP_DATA ') == len(COORDS) + 3 + 4,'wrong landing count')
+    ck(apply.count('FLYWARP_DATA ') == len(COORDS) + 3 + 4 + 1,'wrong landing count')
+    ck('FLYWARP_DATA JOHTO_BLACKTHORN_CITY_WIDTH, 2, 20' in apply, 'Dragon Den safe landing')
     for coord in COORDS:
         ck('FLYWARP_DATA '+coord in apply,'missing / changed safe landing '+coord)
     ck('ld [wCurLocalMapID], a' in apply and 'ld [wDestinationMap], a' in apply and
@@ -108,7 +109,8 @@ def audit(root: Path) -> list[str]:
        'special warp region/local/position payload incomplete')
     # Verify all user-specified role-grid landings actually are FLOOR (0).
     for map_name,width,x,y in [('AzaleaTown',40,3,10),('AzaleaTown',40,31,8),
-                               ('Route34',20,13,36),('Route33',20,11,10),('EcruteakCity',40,5,6)]:
+                               ('Route34',20,13,36),('Route33',20,11,10),('EcruteakCity',40,5,6),
+                               ('BlackthornCity',40,20,2)]:
         fp=root/f'maps/johto_pilot/{map_name}.roles.bin'
         if not fp.exists():fp=root/f'maps/johto_pilot/{map_name}.blocked_mask.bin'
         roles=fp.read_bytes()

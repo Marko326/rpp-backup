@@ -46,7 +46,7 @@ def test_real_gold_role_corruption_caught():
     with pytest.raises(AssertionError):verify(ROOT,{path:bytes(blob)})
 
 
-def test_all_81_map_sign_policies_registered():
+def test_all_active_map_sign_policies_registered():
     # A new active cave map must be present in the existing fail-closed
     # landmark contract, not only in the new local Mt Mortar audit.
     import json
@@ -54,8 +54,8 @@ def test_all_81_map_sign_policies_registered():
     result=audit(ROOT)
     assert result['status']=='PASS_STATIC_ONLY', result['errors']
     contract=json.loads((ROOT/'tools/johto_map_name_sign_contracts.json').read_text())
-    assert len(contract['active_maps'])==82
-    assert [row['id'] for row in contract['active_maps'][-12:]]==[
+    assert len(contract['active_maps'])==85
+    assert [row['id'] for row in contract['active_maps'][-15:]]==[
         'JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID',
         'JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID',
         'JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID',
@@ -68,4 +68,7 @@ def test_all_81_map_sign_policies_registered():
         'JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID',
         'JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID',
         'JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID',
+        'JOHTO_DRAGONS_DEN_1F_LOCAL_ID',
+        'JOHTO_DRAGONS_DEN_B1F_LOCAL_ID',
+        'JOHTO_DRAGON_SHRINE_LOCAL_ID',
     ]

@@ -1,0 +1,302 @@
+{
+  "atlases": {
+    "TILESET_CAVE": {
+      "sha256": "170c22e8ce99451de10475d4bd284d3c0a01a8d53eb220baacefc013144e0e34",
+      "source": "data/tilesets/cave_metatiles.bin"
+    },
+    "TILESET_JOHTO": {
+      "sha256": "6b2819162233464b2fe671da41a82ae8a1c65bb9b2ee4393691d896c3708397e",
+      "source": "data/tilesets/johto_metatiles.bin"
+    }
+  },
+  "environment": "CAVE",
+  "landmark": "LANDMARK_DRAGONS_DEN",
+  "maps": {
+    "BLACKTHORN_CITY": {
+      "blocks_sha256": "f6460760a67901f6dce2b4df3f3c75c68e429a5c71bd907c725a955578e4676c",
+      "border": 113,
+      "border_roles": [
+        "FLOOR",
+        "FLOOR",
+        "FLOOR",
+        "FLOOR"
+      ],
+      "id": 71,
+      "name": "BlackthornCity",
+      "role_counts": {
+        "CAVE": 2,
+        "DOOR": 6,
+        "FLOOR": 844,
+        "HOP_DOWN": 47,
+        "UP_WALL": 35,
+        "WALL": 426,
+        "WATER": 80
+      },
+      "size_blocks": [
+        20,
+        18
+      ],
+      "size_cells": [
+        40,
+        36
+      ],
+      "tileset": "TILESET_JOHTO",
+      "warps": [
+        {
+          "neighbors": {
+            "east": "WALL",
+            "north": "WALL",
+            "south": "FLOOR",
+            "west": "WALL"
+          },
+          "source_role": "DOOR",
+          "target": "BLACKTHORN_GYM_1F",
+          "target_gold_ordinal": 1,
+          "x": 18,
+          "y": 11
+        },
+        {
+          "neighbors": {
+            "east": "WALL",
+            "north": "WALL",
+            "south": "FLOOR",
+            "west": "WALL"
+          },
+          "source_role": "DOOR",
+          "target": "BLACKTHORN_DRAGON_SPEECH_HOUSE",
+          "target_gold_ordinal": 1,
+          "x": 13,
+          "y": 21
+        },
+        {
+          "neighbors": {
+            "east": "WALL",
+            "north": "WALL",
+            "south": "FLOOR",
+            "west": "WALL"
+          },
+          "source_role": "DOOR",
+          "target": "BLACKTHORN_EMYS_HOUSE",
+          "target_gold_ordinal": 1,
+          "x": 29,
+          "y": 23
+        },
+        {
+          "neighbors": {
+            "east": "WALL",
+            "north": "WALL",
+            "south": "FLOOR",
+            "west": "WALL"
+          },
+          "source_role": "DOOR",
+          "target": "BLACKTHORN_MART",
+          "target_gold_ordinal": 2,
+          "x": 15,
+          "y": 29
+        },
+        {
+          "neighbors": {
+            "east": "WALL",
+            "north": "WALL",
+            "south": "FLOOR",
+            "west": "WALL"
+          },
+          "source_role": "DOOR",
+          "target": "BLACKTHORN_POKECENTER_1F",
+          "target_gold_ordinal": 1,
+          "x": 21,
+          "y": 29
+        },
+        {
+          "neighbors": {
+            "east": "WALL",
+            "north": "WALL",
+            "south": "FLOOR",
+            "west": "WALL"
+          },
+          "source_role": "DOOR",
+          "target": "MOVE_DELETERS_HOUSE",
+          "target_gold_ordinal": 1,
+          "x": 9,
+          "y": 31
+        },
+        {
+          "neighbors": {
+            "east": "WALL",
+            "north": "FLOOR",
+            "south": "HOP_DOWN",
+            "west": "WALL"
+          },
+          "source_role": "CAVE",
+          "target": "ICE_PATH_1F",
+          "target_gold_ordinal": 2,
+          "x": 36,
+          "y": 9
+        },
+        {
+          "neighbors": {
+            "east": "WALL",
+            "north": "FLOOR",
+            "south": "FLOOR",
+            "west": "WALL"
+          },
+          "source_role": "CAVE",
+          "target": "DRAGONS_DEN_1F",
+          "target_gold_ordinal": 1,
+          "x": 20,
+          "y": 1
+        }
+      ]
+    },
+    "DRAGONS_DEN_1F": {
+      "blocks_sha256": "a63c4071f659eb56c8f9454bf06ef3609d0fac87e1effb8167a640c4485f308e",
+      "border": 9,
+      "border_roles": [
+        "FLOOR",
+        "FLOOR",
+        "FLOOR",
+        "FLOOR"
+      ],
+      "id": 100,
+      "name": "DragonsDen1F",
+      "role_counts": {
+        "FLOOR": 127,
+        "LADDER": 2,
+        "UP_WALL": 8,
+        "WALL": 41,
+        "WARP_CARPET_DOWN": 2
+      },
+      "roles_sha256": "5839625b5f63ff20febd9992c620ba58ecc15d47352b68f274692e8c19e0f2b1",
+      "size_blocks": [
+        5,
+        9
+      ],
+      "size_cells": [
+        10,
+        18
+      ],
+      "tileset": "TILESET_CAVE",
+      "warps": [
+        {
+          "neighbors": {
+            "east": "FLOOR",
+            "north": "FLOOR",
+            "south": "WALL",
+            "west": "FLOOR"
+          },
+          "source_role": "WARP_CARPET_DOWN",
+          "target": "BLACKTHORN_CITY",
+          "target_gold_ordinal": 8,
+          "x": 3,
+          "y": 5
+        },
+        {
+          "neighbors": {
+            "east": "FLOOR",
+            "north": "FLOOR",
+            "south": "FLOOR",
+            "west": "FLOOR"
+          },
+          "source_role": "LADDER",
+          "target": "DRAGONS_DEN_1F",
+          "target_gold_ordinal": 4,
+          "x": 3,
+          "y": 3
+        },
+        {
+          "neighbors": {
+            "east": "FLOOR",
+            "north": "FLOOR",
+            "south": "WALL",
+            "west": "FLOOR"
+          },
+          "source_role": "WARP_CARPET_DOWN",
+          "target": "DRAGONS_DEN_B1F",
+          "target_gold_ordinal": 1,
+          "x": 5,
+          "y": 15
+        },
+        {
+          "neighbors": {
+            "east": "FLOOR",
+            "north": "FLOOR",
+            "south": "FLOOR",
+            "west": "FLOOR"
+          },
+          "source_role": "LADDER",
+          "target": "DRAGONS_DEN_1F",
+          "target_gold_ordinal": 2,
+          "x": 5,
+          "y": 13
+        }
+      ]
+    },
+    "DRAGONS_DEN_B1F": {
+      "blocks_sha256": "67d8df70453e5b38957700261e74e84c3d52b54e8d3904ea5d4ea49da7cf2b49",
+      "border": 113,
+      "border_roles": [
+        "FLOOR",
+        "FLOOR",
+        "FLOOR",
+        "FLOOR"
+      ],
+      "id": 101,
+      "name": "DragonsDenB1F",
+      "role_counts": {
+        "BUOY": 38,
+        "CAVE": 1,
+        "FLOOR": 584,
+        "UP_WALL": 56,
+        "WALL": 323,
+        "WATER": 437,
+        "WHIRLPOOL": 1
+      },
+      "roles_sha256": "49784e2487a686e8df5f07a0f87eda1792b696f2d9e9a7f9ba08245ea4db9f4f",
+      "size_blocks": [
+        20,
+        18
+      ],
+      "size_cells": [
+        40,
+        36
+      ],
+      "tileset": "TILESET_JOHTO",
+      "warps": [
+        {
+          "neighbors": {
+            "east": "WALL",
+            "north": "FLOOR",
+            "south": "FLOOR",
+            "west": "WALL"
+          },
+          "source_role": "CAVE",
+          "target": "DRAGONS_DEN_1F",
+          "target_gold_ordinal": 3,
+          "x": 20,
+          "y": 3
+        }
+      ]
+    }
+  },
+  "music": "MUSIC_DRAGONS_DEN",
+  "palette": "PALETTE_NITE",
+  "role_encoding": [
+    "FLOOR",
+    "WALL",
+    "WATER",
+    "UP_WALL",
+    "HOP_DOWN",
+    "HOP_LEFT",
+    "WARP_CARPET_DOWN",
+    "CAVE",
+    "LADDER",
+    "WATERFALL",
+    "HOP_RIGHT",
+    "HOP_DOWN_LEFT",
+    "HOP_DOWN_RIGHT",
+    "BUOY",
+    "WHIRLPOOL",
+    "DOOR"
+  ],
+  "stage": "REF-379A_INACTIVE_PHYSICAL_RESOURCES"
+}

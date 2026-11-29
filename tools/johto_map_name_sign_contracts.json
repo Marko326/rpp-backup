@@ -548,6 +548,27 @@
       "name": "Whirl Islands",
       "town_map_name": "Whirl Islands",
       "floor_tag": "MAP_NAME_SIGN_BASEMENT | 2"
+    },
+    {
+      "id": "JOHTO_DRAGONS_DEN_1F_LOCAL_ID",
+      "role": "named",
+      "name": "Dragon's Den",
+      "town_map_name": "Dragon's Den",
+      "floor_tag": "1"
+    },
+    {
+      "id": "JOHTO_DRAGONS_DEN_B1F_LOCAL_ID",
+      "role": "named",
+      "name": "Dragon's Den",
+      "town_map_name": "Dragon's Den",
+      "floor_tag": "MAP_NAME_SIGN_BASEMENT | 1"
+    },
+    {
+      "id": "JOHTO_DRAGON_SHRINE_LOCAL_ID",
+      "role": "named",
+      "name": "Dragon Shrine",
+      "town_map_name": "Dragon Shrine",
+      "floor_tag": "0"
     }
   ]
 }

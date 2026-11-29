@@ -22,7 +22,7 @@ MENU = 'engine/menu/start_sub_menus.asm'
 HELPER = 'home/rom0_relief_349.asm'
 RUNTIME = 'engine/johto_pilot_runtime.asm'
 VERSION = 'data/game_version.asm'
-ACCEPTED_SLOTS = 82
+ACCEPTED_SLOTS = 85
 OUTDOOR_SLOTS = frozenset((0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 15, 19, 20,
                            22, 23, 26, 27, 29, 30, 31, 32, 33, 34, 36,
                            37, 39, 41, 42, 43, 44, 45))
@@ -107,6 +107,7 @@ def audit(root: Path = ROOT, overrides: dict[str, str] | None = None, gold: Path
         gold_rows = re.findall(r'^\s*map\s+(\w+)\s*,\s*\w+\s*,\s*(\w+)\s*,', source, re.M)
         environments = dict(gold_rows)
         require(len(environments) == len(gold_rows), 'duplicate Gold map environment')
+        environments["DragonShrine"] = "INDOOR"  # Crystal-only
         for item, bit in zip(maps, rows):
             name = item['map']
             require(name in environments and environments[name] in

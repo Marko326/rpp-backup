@@ -83,6 +83,9 @@ def verify(root:Path, overrides:dict[str,bytes]|None=None)->list[str]:
     if version_at_least(version, 'REF-376K'):
         i=expected.index('cp JOHTO_ICE_PATH_B2F_MAHOGANY_SIDE_LOCAL_ID')
         expected=expected[:i]+('cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID','jr z, .shortIceSouth374T','cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID','jr z, .shortIceSouth374T','cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID','jr z, .shortIceSouth374T','cp JOHTO_WHIRL_ISLAND_SW_LOCAL_ID','jr z, .shortIceSouth374T','cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID','jr z, .shortIceSouth374T','cp JOHTO_WHIRL_ISLAND_SE_LOCAL_ID','jr z, .shortIceSouth374T')+expected[i:]
+    if version_at_least(version, 'REF-379B'):
+        i=expected.index('cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID')
+        expected=expected[:i]+('cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID', 'jp z, .shortIceSouth374T')+expected[i:]
     check(functional=='\n'.join(expected), 'map-ID-qualified 53/35/17 southern boundary dispatch')
     # Static model of the branch's exact two numerical limits, used alongside
     # the required assembly instruction/order contract (not independent CPU sim).

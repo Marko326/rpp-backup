@@ -1666,6 +1666,36 @@
       "source_reference": "data/johto_whirl_islands_stage/REF376F_gold_contract.json",
       "audit_test_file": "tools/tests/test_ref376f_whirl_islands_stage.py",
       "audit_test_function": "test_internal_directed_return"
+    },
+    {
+      "stable_id": 100,
+      "bike_policy": "FLOOR_ONLY_CAVE",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Original reciprocal Warp, stationary ladder/carpet, cave mouth DOWN step",
+      "source_reference": "data/johto_dragons_den_stage/REF379A_gold_contract.json",
+      "audit_test_file": "tools/tests/test_ref379a_dragons_den_stage.py",
+      "audit_test_function": "test_frozen_resources"
+    },
+    {
+      "stable_id": 101,
+      "bike_policy": "FLOOR_ONLY_CAVE",
+      "surf_policy": "GOLD_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Original reciprocal Warp, stationary ladder/carpet, cave mouth DOWN step",
+      "source_reference": "data/johto_dragons_den_stage/REF379C_crystal_contract.json",
+      "audit_test_file": "tools/tests/test_ref379a_dragons_den_stage.py",
+      "audit_test_function": "test_frozen_resources"
+    },
+    {
+      "stable_id": 222,
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Crystal door return DOWN step; two stationary exit carpets share exterior door",
+      "source_reference": "data/johto_dragons_den_stage/REF379C_crystal_contract.json",
+      "audit_test_file": "tools/tests/test_ref379a_dragons_den_stage.py",
+      "audit_test_function": "test_frozen_resources"
     }
   ],
   "approved_route_groups": [
@@ -1797,6 +1827,65 @@
           "from": "JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID",
           "ordinal": 0,
           "to": "JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "Dragon Den 379B",
+      "audit_test_file": "tools/tests/test_ref379a_dragons_den_stage.py",
+      "audit_test_function": "test_frozen_resources",
+      "rows": [
+        {
+          "from": "JOHTO_BLACKTHORN_CITY_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_DRAGONS_DEN_1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_DRAGONS_DEN_1F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_BLACKTHORN_CITY_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_DRAGONS_DEN_1F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_DRAGONS_DEN_1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_DRAGONS_DEN_1F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_DRAGONS_DEN_B1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_DRAGONS_DEN_1F_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_DRAGONS_DEN_1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_DRAGONS_DEN_B1F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_DRAGONS_DEN_1F_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "Crystal Dragon Shrine 379C",
+      "audit_test_file": "tools/tests/test_ref379a_dragons_den_stage.py",
+      "audit_test_function": "test_frozen_resources",
+      "rows": [
+        {
+          "from": "JOHTO_DRAGONS_DEN_B1F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_DRAGON_SHRINE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_DRAGON_SHRINE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_DRAGONS_DEN_B1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_DRAGON_SHRINE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_DRAGONS_DEN_B1F_LOCAL_ID"
         }
       ]
     }

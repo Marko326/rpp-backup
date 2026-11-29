@@ -107,7 +107,7 @@ def audit(root:Path,gold_root:Path|None=None)->dict:
   ck('eight_cave_registered_routes',all(x in parsed for x in ROUTES))
   registry=warp_audit(root)
   ck('reviewed_global_warp_inventory', any(row['check']=='new_or_changed_route_requires_review' and row['status']=='PASS' for row in registry['checks']))
-  ck('unique_registered_routes_and_byte_count',len(parsed)==len(registered_routes(route)) and 0<len(parsed)<256 and len({r[:2] for r in parsed})==len(parsed))
+  ck('unique_registered_routes_and_byte_count',len(parsed)==len(registered_routes(route)) and 0<len(parsed) and 5*len(parsed)<=0x4000 and "cp HIGH(JohtoRegisteredWarpRoutesEnd)" in route and "cp LOW(JohtoRegisteredWarpRoutesEnd)" in route and len({r[:2] for r in parsed})==len(parsed))
   for a,b,c in ROUTES:
    ck('warp_'+a+'_'+str(b),any(x==a and y==b and z==c for x,y,z in parsed))
   vio=load('data/johto_dark_cave_stage/REF349_stage2_runtime.asm')

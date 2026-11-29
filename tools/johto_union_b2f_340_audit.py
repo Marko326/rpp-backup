@@ -52,7 +52,9 @@ def check(root:Path,gold:Path|None=None):
      'DEF JOHTO_REGISTERED_WARP_RECORD_BYTES EQU 5' in txt('engine/johto_pilot_runtime.asm') and
      'DEF JOHTO_REGISTERED_WARP_COUNT EQU (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) / JOHTO_REGISTERED_WARP_RECORD_BYTES' in txt('engine/johto_pilot_runtime.asm') and
      'ASSERT (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) % JOHTO_REGISTERED_WARP_RECORD_BYTES == 0' in txt('engine/johto_pilot_runtime.asm') and
-     'ASSERT JOHTO_REGISTERED_WARP_COUNT < 256' in txt('engine/johto_pilot_runtime.asm') and
+     'ASSERT BANK(JohtoRegisteredWarpRoutes) == BANK(JohtoRegisteredWarpRoutesEnd)' in txt('engine/johto_pilot_runtime.asm') and
+     'cp HIGH(JohtoRegisteredWarpRoutesEnd)' in txt('engine/johto_pilot_runtime.asm') and
+     'cp LOW(JohtoRegisteredWarpRoutesEnd)' in txt('engine/johto_pilot_runtime.asm') and
      len(re.findall(r'(?m)^\s*db\s+MAP_REGION_',routes)) > 0)
  req('townmap_slot58','slot58 Union Cave B2F' in txt('engine/fly_town_map_helpers.asm'))
  req('music_slot58','slot58 Union Cave B2F' in txt('engine/menu/options_menu.asm'))

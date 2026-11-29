@@ -62,6 +62,13 @@ def read_active_maps(root: Path) -> list[dict]:
     labels.update(dict(re.findall(r'(?m)^(JohtoWhirlB2FRuntimeBlocks376J)::\s*INCBIN\s+"(data/johto_whirl_islands_stage/WhirlIslandB2F.gold.blk)"',path.read_text())))
     path=root/'data/johto_whirl_islands_stage/REF376K_LUGIA_CHAMBER_runtime.asm'
     labels.update(dict(re.findall(r'(?m)^(JohtoWhirlLugiaRuntimeBlocks376K)::\s*INCBIN\s+"(data/johto_whirl_islands_stage/WhirlIslandLugiaChamber.gold.blk)"',path.read_text())))
+    for name in ('DragonsDen1F', 'DragonsDenB1F'):
+        path = root / f'data/johto_dragons_den_stage/REF379B_{name}_runtime.asm'
+        if path.is_file():
+            labels.update(dict(re.findall(r'(?m)^(JohtoDragonsDen\w+RuntimeBlocks379B)::\s*INCBIN\s+"(data/johto_dragons_den_stage/DragonsDen\w+\.(?:gold|crystal)\.blk)"', path.read_text())))
+    shrine = root / 'data/johto_dragons_den_stage/REF379C_DragonShrine_runtime.asm'
+    if shrine.is_file():
+        labels.update(dict(re.findall(r'(?m)^(JohtoDragonShrineRuntimeBlocks379C)::\s*INCBIN\s+"(data/johto_dragons_den_stage/DragonShrine\.crystal\.blk)"', shrine.read_text())))
     section = src.split('JohtoPilotSourceRecords::', 1)[-1].split('JohtoPilotSourceRecordsEnd::', 1)[0]
     rows = re.findall(r'(?m)^\s*db\s+MAP_REGION_JOHTO\s*,\s*(JOHTO_\w+_LOCAL_ID)\s*,[^\n]*\n\s*dw\s+(\w+)', section)
     if len(rows) != count:
@@ -79,6 +86,9 @@ def read_active_maps(root: Path) -> list[dict]:
         if name.endswith('.gold.blk'):
             name = name.removesuffix('.gold.blk')
             exact_gold = True
+        elif name.endswith('.crystal.blk'):
+            name = name.removesuffix('.crystal.blk')
+            exact_gold = False
         elif name.endswith('.reference.blk'):
             name = name.removesuffix('.reference.blk')
             exact_gold = False  # Compact/remapped house is not Gold byte-identical.
@@ -89,6 +99,13 @@ def read_active_maps(root: Path) -> list[dict]:
     if len({r['stable_id'] for r in out}) != count or len({r['map'] for r in out}) != count:
         raise ValueError('duplicate stable IDs or map names')
     return out
+
+
+def reference_cells(root, item, gold):
+    if not item['source_asset'].endswith('.crystal.blk'):
+        return gold.cells(item['map'])
+    from johto_dragons_den_379a_stage import crystal_cells
+    return crystal_cells(root, item['map'])
 
 
 def water_components(water: set[tuple[int, int]]) -> list[dict]:
@@ -321,6 +338,10 @@ def audit(root: Path, gold_root: Path, skips: set[str]) -> dict:
                     if raw[y*width+x]==2}
         if gold_water==role_water:
             registered.add(name)
+    if any(r['map']=='DragonsDenB1F' for r in active):
+        from johto_dragons_den_379a_stage import audit as dragon_audit
+        if not dragon_audit(root, gold_root):
+            registered.add('DragonsDenB1F')
     known_maps = {r['map'] for r in active}
     if not skips <= known_maps:
         raise ValueError('skip map not active: ' + ', '.join(sorted(skips - known_maps)))
@@ -329,7 +350,7 @@ def audit(root: Path, gold_root: Path, skips: set[str]) -> dict:
     rows = []
     for item in active:
         name = item['map']
-        cells = gold.cells(name)
+        cells = reference_cells(root, item, gold)
         water = {(v['y'], v['x']) for v in cells.values() if v['role'] == 'WATER'}
         if item['exact_gold']:
             path = root / item['source_asset']

@@ -95,13 +95,13 @@ def audit(root: Path, gold: Path | None = None, overrides=None) -> list[str]:
             quad = tuple(roles[(y+dy)*50+x+dx] for dy,dx in ((0,0),(0,1),(1,0),(1,1)))
             need(quad==(1,1,2,1), f'initial Whirlpool/Buoy/Water/Buoy at {x},{y}')
             need(3+(y//2+3)*31+x//2 < 0x514, 'live map buffer bounds')
-    table = section(code,'.targets\n','JohtoWhirlpoolActionTarget376A:')
+    table = section(code,'\n.targets\n','JohtoWhirlpoolActionTarget376A:')
     pairs = tuple((int(x),int(y)) for x,y in re.findall(r'^\s*db (\d+), (\d+)\s*$',table,re.M))
     need(pairs==TARGETS, 'exact target table')
     for x,y in TARGETS:
         need(f'db {x}, {y}\n    dw wOverworldMap + ({y} / 2 + 3) * (JOHTO_ROUTE_41_WIDTH + 6) + {x} / 2 + 3' in table, f'pointer formula {x},{y}')
     identity = section(code,'JohtoWhirlpoolBlockAhead376A::','\n.targets\n')
-    need(all(f'cp {sym}\n    jr nz, .no' in identity for sym in ('JOHTO_RUNTIME_MAP_HANDLE','MAP_REGION_JOHTO','JOHTO_ROUTE_41_LOCAL_ID')), 'map/region identity gate')
+    need(all(f'cp {sym}\n    jr nz, .no' in identity for sym in ('JOHTO_RUNTIME_MAP_HANDLE','MAP_REGION_JOHTO')) and 'cp JOHTO_ROUTE_41_LOCAL_ID\n    jr z, .supported379B\n    cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID\n    jr nz, .no' in identity, 'map/region identity gate')
     for direction,op in [('UP','dec c'),('DOWN','inc c'),('LEFT','dec b'),('RIGHT','inc b')]:
         need(f'cp PLAYER_DIR_{direction}' in identity and op in identity, f'{direction} target')
     target = section(code,'JohtoWhirlpoolActionTarget376A:','TryJohtoWhirlpool376A::')

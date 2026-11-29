@@ -26,6 +26,9 @@ CAVE_BLACKTHORN = 'data/johto_dark_cave_stage/DarkCaveBlackthornEntrance.roles.b
 FROZEN_ROUTES_HASH = 'b01907270c237275d8bb5d28655ab1d8d329695907eb05c1c6f30ced6eb6f364'
 FROZEN_IDS_HASH = '0570a770cb9d3f89464b8876c911cab19c597a85a20d5b26da6d60067aad2df4'
 OBJECTS = {
+    "JOHTO_DRAGONS_DEN_1F_LOCAL_ID": ("data/johto_dragons_den_stage/REF379B_DragonsDen1F_runtime.asm", "JohtoDragonsDen1FRuntimeObjects379B"),
+    "JOHTO_DRAGON_SHRINE_LOCAL_ID": ("data/johto_dragons_den_stage/REF379C_DragonShrine_runtime.asm", "JohtoDragonShrineRuntimeObjects379C"),
+    "JOHTO_DRAGONS_DEN_B1F_LOCAL_ID": ("data/johto_dragons_den_stage/REF379B_DragonsDenB1F_runtime.asm", "JohtoDragonsDenB1FRuntimeObjects379B"),
     "JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID": ("data/johto_whirl_islands_stage/REF376K_LUGIA_CHAMBER_runtime.asm", "JohtoWhirlLugiaRuntimeObjects376K"),
     "JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID": ("data/johto_whirl_islands_stage/REF376J_B2F_runtime.asm", "JohtoWhirlB2FRuntimeObjects376J"),
     "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID": ("data/johto_whirl_islands_stage/REF376I_B1F_runtime.asm", "JohtoWhirlB1FRuntimeObjects376I"),

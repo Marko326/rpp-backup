@@ -112,7 +112,7 @@ def audit(root, gold=None, overrides=None):
         ck(sha(read(ATLAS))==c['atlas_sha256'],'shared cave atlas differs from Gold')
         ck(sha(read('maps/johto_pilot/Route41.runtime.blk'))==c['route41']['blocks_sha256'],'Route41 original blocks drift')
         slots=active_ids(read('data/johto_stable_id_slots.asm').decode())
-        ck(len(slots)==82 and {i:slots.get(i) for i in range(52,60)}=={52:74,53:75,54:76,55:78,56:77,57:79,58:80,59:81},'island active roster must be eight maps')
+        ck({i:slots.get(i) for i in range(52,60)}=={52:74,53:75,54:76,55:78,56:77,57:79,58:80,59:81},'island active roster must be eight maps')
         fixed=read('constants/johto_fixed_map_ids.asm').decode()
         runtime=read('engine/johto_pilot_runtime.asm').decode()
         routes=registered_routes(runtime)
@@ -137,7 +137,7 @@ def audit(root, gold=None, overrides=None):
             guard=body.split('pop de\n',1)[1]
             ck(guard=='ret\n.wall\nld a, 1\nret',name+' open ladders / NE hops')
         ck(set(row for row in routes if 'WHIRL_ISLAND' in row)==expected,'eight-map reciprocal runtime Warp drift')
-        ck(len(routes)==248,'active Warp count drift')
+        ck(len(routes)==len(set(routes)), 'active Warp rows must be unique; full inventory checked by Warp gate')
         ck(warp_objects(read('data/johto_west_sea_runtime_299.asm').decode(),'JohtoRoute41RuntimeObjects')==[(12,17,0),(36,19,0),(12,37,0),(36,45,0)],'Route41 four original mouths')
         ck(version_at_least(read('data/game_version.asm').decode(), 'REF-376O'),'eight-map stage version')
         # Every Gold Warp arrival is classified from the *destination* cell:

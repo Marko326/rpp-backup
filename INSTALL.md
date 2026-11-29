@@ -1,3 +1,14 @@
+## CLEAN REF-379@ 正式收口安装入口（当前）
+
+- `01_REF-379C_to_CLEAN_REF-379_INCREMENTAL.patch`：当前已应用 REF-379C 工作区 → 正式完整状态。
+- `03_HEAD_e58d714f_to_CLEAN_REF-379_FULL.patch`：干净 REF-378 HEAD `e58d714f0c85872b814d96f0162ba94cef271d48` → 同一完整状态。
+- 01/03 二选一，不叠加。先核对 `git rev-parse HEAD`、`git status --short`、`git apply --check`。再应用 `02_CLEAN_REF-379_TOOL_REVERSE.patch`，按功能日志提交第一笔；`git apply -R 02_CLEAN_REF-379_TOOL_REVERSE.patch` 恢复工具和文档后按工具日志提交第二笔。每步检查工作区，不强制覆盖。
+- 游戏运行时 ASM、图形、地图及版本号均留在功能提交；离线审计、冻结 JSON 合同及维护文档为第二笔。两笔最终均为 REF-379@。真实提交、编译和 MAP 由用户执行；正式版最低复测为版本显示、启动/读档、新 MAP ROM0 ≥64 B，已验收候选行为不重复开发。
+
+以下为历史安装说明，不适用于本轮。
+
+---
+
 ## REF-378@ 正式收口安装入口（当前）
 
 - 当前实际开发状态：REF-378B，97 路径未提交差异；正式 HEAD：`e4e67edc90c27037221afda8a5a26c373a683b59`。

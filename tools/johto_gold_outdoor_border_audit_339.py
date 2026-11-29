@@ -22,7 +22,7 @@ from johto_surf_coverage_audit import read_active_maps
 
 # Maintainers should review this exception on the *independent* mature forest
 # blockset rather than blindly copying Gold's numeric border block $05.
-REVIEWED_REMAP = {'IlexForest': ('JOHTO_ILEX_FOREST', 0x00)}
+REVIEWED_REMAP = {'IlexForest': ('JOHTO_ILEX_FOREST', 0x00), 'DragonShrine': ('JOHTO_DRAGON_SHRINE', 0x00), 'DragonsDenB1F': ('JOHTO_DRAGONS_DEN_CRYSTAL', 0x71)}
 
 
 def audit(root: Path, gold_root: Path, overrides: dict[str, str] | None = None) -> dict[str, Any]:
@@ -69,7 +69,7 @@ def audit(root: Path, gold_root: Path, overrides: dict[str, str] | None = None) 
             errors.append(f'{name}: missing border byte at {objects}')
             continue
         runtime = int(match_obj[1], 16)
-        expected = attrs.get(name)
+        expected = 0 if name == "DragonShrine" else attrs.get(name)
         if expected is None:
             errors.append(f'{name}: absent from Gold attributes')
             continue

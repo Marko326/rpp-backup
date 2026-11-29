@@ -249,6 +249,9 @@ def main(argv: list[str] | None = None) -> int:
     # not let contradictory staged/disabled-feature expectations block current
     # geometry, Field Move and data audits.
     active_checks = [
+        ('Dragon Den Gold physical resources and runtime activation',
+         [sys.executable, 'tools/johto_dragons_den_379a_stage.py', '--root', '.'] +
+         (['--gold-root', str(args.gold_root.resolve())] if args.gold_root else [])),
         ('REF-376M Whirl Islands cave-mouth arrival / waterfall animation stage',
          [sys.executable, 'tools/johto_whirl_islands_stage_376f.py', '--root', '.'] +
          (['--gold-root', str(args.gold_root.resolve())] if args.gold_root else [])),
@@ -326,6 +329,7 @@ def main(argv: list[str] | None = None) -> int:
             'test_johto_audit_phase.py',
             'test_ref376b_visual.py',
             'test_ref376f_whirl_islands_stage.py',
+            'test_ref379a_dragons_den_stage.py',
             'test_johto_active_seam_coverage_gate_291.py',
             'test_johto_gold_outdoor_border_audit_339.py',
             'test_johto_mortar_fixed_column_374y.py',

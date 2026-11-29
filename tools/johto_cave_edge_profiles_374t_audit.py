@@ -20,6 +20,8 @@ VERSION = 'data/game_version.asm'
 # All currently active cave maps routed through .darkCaveClosedEdge.
 # Values are the original Gold character-cell grid dimensions (not blocks).
 CAVES = {
+    "JOHTO_DRAGONS_DEN_1F_LOCAL_ID": ("data/johto_dragons_den_stage/DragonsDen1F.gold_roles.bin", 10, 18),
+    "JOHTO_DRAGONS_DEN_B1F_LOCAL_ID": ("data/johto_dragons_den_stage/DragonsDenB1F.crystal_roles.bin", 40, 36),
     "JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID": ("data/johto_whirl_islands_stage/WhirlIslandLugiaChamber.gold_roles.bin", 20, 18),
     "JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID": ("data/johto_whirl_islands_stage/WhirlIslandB2F.gold_roles.bin", 20, 36),
     "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID": ("data/johto_whirl_islands_stage/WhirlIslandB1F.gold_roles.bin", 40, 36),
@@ -51,6 +53,8 @@ jr nz, .iceWidth374T
 ld b, JOHTO_DARK_CAVE_BLACKTHORN_WIDTH * 2 - 1
 jr .checkRightEdge374T
 .iceWidth374T
+cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
+jp z, .smallWhirlWidth376G
 cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
 jr z, .smallWhirlWidth376G
 cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
@@ -97,6 +101,8 @@ jp nc, .closed
 ret
 .darkCaveNormalSouthEdge374S
 ld a, [wCurLocalMapID]
+cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
+jp z, .shortIceSouth374T
 cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
 jr z, .shortIceSouth374T
 cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
@@ -165,14 +171,14 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
     ck(source_ids == runtime_ids and len(set(source_ids)) == len(source_ids), 'active cave source/runtime registration mismatch')
     dispatched = re.findall(r'(?m)^cp (JOHTO_\w+_LOCAL_ID)\njp z, \.darkCaveClosedEdge$', commands(dispatch))
     ck(set(dispatched) == set(CAVES) and len(dispatched) == len(CAVES), 'finite cave dispatch/profile registration mismatch')
-    family = re.compile(r'JOHTO_(?:DARK_CAVE_|ICE_PATH_|MOUNT_MORTAR_|WHIRL_ISLAND_)')
+    family = re.compile(r'JOHTO_(?:DARK_CAVE_|ICE_PATH_|MOUNT_MORTAR_|WHIRL_ISLAND_|DRAGONS_DEN_)')
     ck({mid for mid in source_ids if family.match(mid)} <= CAVES.keys(), 'active cave family missing finite-edge profile')
     for localid,(role,w,h) in CAVES.items():
         ck(bool(re.search(r'cp '+localid+r'\s+jp z, \.darkCaveClosedEdge\b',dispatch)),
            localid+': must dispatch into finite cave perimeter before Gold collision')
         ck(localid in source_ids and localid in runtime_ids, localid+': missing active registration')
         roles=data(role)
-        ck(len(roles)==w*h and all(c<=12 for c in roles),
+        ck(len(roles)==w*h and all(c<= (16 if localid == "JOHTO_DRAGONS_DEN_B1F_LOCAL_ID" else 12) for c in roles),
            localid+': Gold character role grid length/role domain mismatch')
     right=body.split('\n.darkCaveClosedEdge',1)[-1].split('cp PLAYER_DIR_RIGHT\n    ret nz',1)
     right=right[1].split('\n.darkCaveNorthEdge',1)[0] if len(right)==2 else ''
