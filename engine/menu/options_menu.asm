@@ -1385,6 +1385,9 @@ JohtoActiveGSCMusic::
     db MUSIC_GBP_GSC_UNION_CAVE ; slot79 Whirl Islands B1F
     db MUSIC_GBP_GSC_UNION_CAVE ; slot80 Whirl Islands B2F
     db MUSIC_GBP_GSC_UNION_CAVE ; slot81 Whirl Islands Lugia chamber
+    db MUSIC_GBP_GSC_DRAGONS_DEN ; slot82 Dragon Den
+    db MUSIC_GBP_GSC_DRAGONS_DEN ; slot83 Dragon Den
+    db MUSIC_GBP_GSC_DRAGONS_DEN ; slot84 Crystal Dragon Shrine
 JohtoActiveGSCMusicEnd::
 ASSERT JohtoActiveGSCMusicEnd - JohtoActiveGSCMusic == NUM_JOHTO_ACTIVE_MAPS
 

@@ -230,6 +230,9 @@ DEF JOHTO_KARENS_ROOM_LOCAL_ID EQU 219 ; KarensRoom | Gold 16:6
 DEF JOHTO_LANCES_ROOM_LOCAL_ID EQU 220 ; LancesRoom | Gold 16:7
 DEF JOHTO_HALL_OF_FAME_LOCAL_ID EQU 221 ; HallOfFame | Gold 16:8
 
+; Crystal-only additions use the append-only extension range.
+DEF JOHTO_DRAGON_SHRINE_LOCAL_ID EQU 222 ; Crystal DragonShrine
+
 ; Guard key junctions against accidental ID shifting.
 ASSERT JOHTO_ROUTE_37_LOCAL_ID == 21
 ASSERT JOHTO_ECRUTEAK_CITY_LOCAL_ID == 22

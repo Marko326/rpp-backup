@@ -183,6 +183,12 @@ JohtoHeaderDescriptors::
     db BANK(JohtoWhirlB2FRuntimeHeader376J)
     dw JohtoWhirlLugiaRuntimeHeader376K
     db BANK(JohtoWhirlLugiaRuntimeHeader376K)
+    dw JohtoDragonsDen1FRuntimeHeader379B
+    db BANK(JohtoDragonsDen1FRuntimeHeader379B)
+    dw JohtoDragonsDenB1FRuntimeHeader379B
+    db BANK(JohtoDragonsDenB1FRuntimeHeader379B)
+    dw JohtoDragonShrineRuntimeHeader379C
+    db BANK(JohtoDragonShrineRuntimeHeader379C)
 JohtoHeaderDescriptorsEnd::
 ASSERT JohtoHeaderDescriptorsEnd - JohtoHeaderDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_HEADER_DESCRIPTOR_BYTES
 ASSERT JOHTO_HEADER_DESCRIPTOR_BYTES == 3

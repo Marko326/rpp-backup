@@ -7,7 +7,7 @@ ASSERT JOHTO_PILOT == 28
 ; P5-002 activates five source-audited outdoor maps; other stable IDs remain gated.
 ASSERT JOHTO_NEW_BARK_LOCAL_ID == 0
 ASSERT JOHTO_ROUTE_29_LOCAL_ID == 1
-ASSERT NUM_JOHTO_ACTIVE_MAPS == 82
+ASSERT NUM_JOHTO_ACTIVE_MAPS == 85
 
 JohtoPilot_GFX:: INCBIN "gfx/tilesets/johto.2bpp"
 JohtoPilot_Block:: INCBIN "gfx/blocksets/johto.bst"
@@ -404,6 +404,18 @@ JohtoWhirlLugiaRuntimeDescriptor376K::
     db JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID, JOHTO_DARK_CAVE, 10, 9
     dw JohtoWhirlLugiaRuntimeBlocks376K
     db BANK(JohtoWhirlLugiaRuntimeBlocks376K)
+JohtoDragonsDen1FRuntimeDescriptor379B::
+    db JOHTO_DRAGONS_DEN_1F_LOCAL_ID, JOHTO_DARK_CAVE, 5, 9
+    dw JohtoDragonsDen1FRuntimeBlocks379B
+    db BANK(JohtoDragonsDen1FRuntimeBlocks379B)
+JohtoDragonsDenB1FRuntimeDescriptor379B::
+    db JOHTO_DRAGONS_DEN_B1F_LOCAL_ID, JOHTO_DRAGONS_DEN_CRYSTAL, 20, 18
+    dw JohtoDragonsDenB1FRuntimeBlocks379B
+    db BANK(JohtoDragonsDenB1FRuntimeBlocks379B)
+JohtoDragonShrineRuntimeDescriptor379C::
+    db JOHTO_DRAGON_SHRINE_LOCAL_ID, JOHTO_DRAGON_SHRINE, 5, 5
+    dw JohtoDragonShrineRuntimeBlocks379C
+    db BANK(JohtoDragonShrineRuntimeBlocks379C)
 JohtoPilotRuntimeResourceDescriptorsEnd::
 ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_PILOT_RUNTIME_RECORD_SIZE
 
@@ -412,6 +424,12 @@ ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescri
 ; A/flags are not outputs through callab; this does NOT activate a map.
 JohtoPilotGetRuntimeResourceDescriptor::
     ld a, e
+    cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
+    jp z, .dragonDen0379B
+    cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
+    jp z, .dragonDen1379B
+    cp JOHTO_DRAGON_SHRINE_LOCAL_ID
+    jp z, .dragonShrine379C
     cp JOHTO_NEW_BARK_LOCAL_ID
     jp z, .newBark
     cp JOHTO_ROUTE_29_LOCAL_ID
@@ -698,10 +716,10 @@ JohtoPilotGetRuntimeResourceDescriptor::
     jp .valid
 .route33
     ld hl, JohtoRoute33RuntimeDescriptor
-    jr .valid
+    jp .valid
 .route36
     ld hl, JohtoPilotRoute36RuntimeDescriptor
-    jr .valid
+    jp .valid
 .alphGate
     ld hl, JohtoPilotAlphSouthGateRuntimeDescriptor
     jr .valid
@@ -764,6 +782,16 @@ JohtoPilotGetRuntimeResourceDescriptor::
     jr .valid
 .route32
     ld hl, JohtoPilotRoute32RuntimeDescriptor
+    jr .valid
+.dragonDen0379B
+    ld hl, JohtoDragonsDen1FRuntimeDescriptor379B
+    jr .valid
+.dragonDen1379B
+    ld hl, JohtoDragonsDenB1FRuntimeDescriptor379B
+    jr .valid
+.dragonShrine379C
+    ld hl, JohtoDragonShrineRuntimeDescriptor379C
+    jr .valid
 .valid
     ld d, BANK(JohtoPilotRuntimeResourceDescriptors)
     ret

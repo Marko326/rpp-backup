@@ -1045,6 +1045,12 @@ JohtoPilotTownMapEntries::
     dw JohtoPilotWhirlIslandsName
     db 108, 36 ; slot81 Whirl Islands Lugia chamber
     dw JohtoPilotWhirlIslandsName
+    db 52, 140 ; slot82 Dragon Den, Gold browse landmark
+    dw JohtoPilotDragonsDenName
+    db 52, 140 ; slot83 Dragon Den, Gold browse landmark
+    dw JohtoPilotDragonsDenName
+    db 52, 140 ; slot84 Crystal Dragon Shrine
+    dw JohtoPilotDragonShrineName
 JohtoPilotTownMapEntriesEnd::
 ASSERT JohtoPilotTownMapEntriesEnd - JohtoPilotTownMapEntries == NUM_JOHTO_ACTIVE_MAPS * 4
 
@@ -1086,6 +1092,9 @@ JohtoPilotTownMapBrowseIndexBySlot:
     db 29 ; slot79 Whirl Islands B1F
     db 29 ; slot80 Whirl Islands B2F
     db 29 ; slot81 Whirl Islands Lugia chamber
+    db 40 ; slot82 Dragon Den
+    db 40 ; slot83 Dragon Den
+    db 40 ; slot84 Crystal Dragon Shrine
 JohtoPilotTownMapBrowseIndexBySlotEnd:
 ASSERT JohtoPilotTownMapBrowseIndexBySlotEnd - JohtoPilotTownMapBrowseIndexBySlot == NUM_JOHTO_ACTIVE_MAPS
 
@@ -1252,6 +1261,8 @@ JohtoPilotRoute41Name:: db "Route 41@"
 JohtoPilotCianwoodName:: db "Cianwood City@"
 JohtoPilotRoute42Name:: db "Route 42@"
 JohtoPilotWhirlIslandsName:: db "Whirl Islands@"
+JohtoPilotDragonsDenName:: db "Dragon's Den@"
+JohtoPilotDragonShrineName:: db "Dragon Shrine@"
 JohtoPilotMtMortarName:: db "Mt.Mortar@"
 JohtoPilotMahoganyName:: db "Mahogany Town@"
 JohtoPilotRoute43Name:: db "Route 43@"

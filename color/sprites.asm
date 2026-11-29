@@ -9,8 +9,20 @@ LoadOverworldSpritePalettes:
 
 	; Does the map we're on use dark/night palettes?
 	; Load the matching Object Pals if so
+    ld hl,SpritePalettesNite
+    ld a, [wCurMap]
+    cp JOHTO_RUNTIME_MAP_HANDLE
+    jr nz, .normalTileset379B
+    ld a, [wCurRegion]
+    cp MAP_REGION_JOHTO
+    jr nz, .normalTileset379B
+    ld a, [wCurLocalMapID]
+    cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
+    jr z, .gotPaletteList
+    cp JOHTO_DRAGON_SHRINE_LOCAL_ID
+    jr z, .gotPaletteList
+.normalTileset379B
 	ld a, [wCurMapTileset]
-	ld hl,SpritePalettesNite
 	cp ICE_CAVERN
 	jr z, .gotPaletteList
 	; The Gold Ice Path cave uses the dark/cave OBJ palettes too.

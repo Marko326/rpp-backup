@@ -4,7 +4,7 @@
 ; dispatcher (the Route31/Violet outdoor seam is preview-only; the gate uses
 ; registered Warps). Runtime blocks and headers remain separate in bank $43.
 ; Format: region (1), stable ID (1), width (1), height (1), source .blk ptr (2), ROM bank (1).
-DEF JOHTO_PILOT_SOURCE_COUNT EQU 82
+DEF JOHTO_PILOT_SOURCE_COUNT EQU 85
 DEF JOHTO_PILOT_SOURCE_RECORD_BYTES EQU 7
 DEF JOHTO_PILOT_SOURCE_CONNECTION_COUNT EQU 52
 DEF JOHTO_PILOT_CONNECTION_BYTES EQU 5
@@ -380,6 +380,15 @@ JohtoPilotSourceRecords::
     db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID, 10, 9
     dw JohtoWhirlLugiaRuntimeBlocks376K
     db BANK(JohtoWhirlLugiaRuntimeBlocks376K)
+    db MAP_REGION_JOHTO, JOHTO_DRAGONS_DEN_1F_LOCAL_ID, 5, 9
+    dw JohtoDragonsDen1FRuntimeBlocks379B
+    db BANK(JohtoDragonsDen1FRuntimeBlocks379B)
+    db MAP_REGION_JOHTO, JOHTO_DRAGONS_DEN_B1F_LOCAL_ID, 20, 18
+    dw JohtoDragonsDenB1FRuntimeBlocks379B
+    db BANK(JohtoDragonsDenB1FRuntimeBlocks379B)
+    db MAP_REGION_JOHTO, JOHTO_DRAGON_SHRINE_LOCAL_ID, 5, 5
+    dw JohtoDragonShrineRuntimeBlocks379C
+    db BANK(JohtoDragonShrineRuntimeBlocks379C)
 JohtoPilotSourceRecordsEnd::
 ASSERT JohtoPilotSourceRecordsEnd - JohtoPilotSourceRecords == JOHTO_PILOT_SOURCE_COUNT * JOHTO_PILOT_SOURCE_RECORD_BYTES
 

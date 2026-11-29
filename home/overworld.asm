@@ -16,6 +16,8 @@ EnterMap::
 	ld a,[wCurMapTileset]
 	cp JOHTO_HOUSE
 	jr z,.armJohtoCarpetArrival
+	cp JOHTO_DRAGON_SHRINE
+	jr z,.armJohtoCarpetArrival
 	cp JOHTO_GATE
 	jr z,.armJohtoCarpetArrival
 	cp JOHTO_SOUTH_GATE
@@ -53,6 +55,8 @@ EnterMap::
     cp MAP_REGION_JOHTO
     jr nz,.noJohtoCarpetArrival
     ld a,[wCurLocalMapID]
+    cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
+    jr z,.armJohtoCarpetArrival
     cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
     jr c,.notWhirlCarpet376H
     cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID + 1

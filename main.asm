@@ -3457,6 +3457,15 @@ INCLUDE "data/johto_whirl_islands_stage/REF376J_B2F_runtime.asm"
 SECTION "Johto Whirl Island Lugia Chamber 376K", ROMX
 INCLUDE "data/johto_whirl_islands_stage/REF376K_LUGIA_CHAMBER_runtime.asm"
 
+SECTION "Johto Dragons Den 1F 379B", ROMX
+INCLUDE "data/johto_dragons_den_stage/REF379B_DragonsDen1F_runtime.asm"
+
+SECTION "Johto Dragons Den B1F 379B", ROMX
+INCLUDE "data/johto_dragons_den_stage/REF379B_DragonsDenB1F_runtime.asm"
+
+SECTION "Johto Dragons Den collision 379B", ROMX
+INCLUDE "engine/johto_dragons_den_379b.asm"
+
 ; REF-367F: live 1F only. Ice walks like FLOOR; basement ladders remain closed.
 ; Standalone floating ROMX bank avoids ROM0 art/collision and crowded banks.
 SECTION "Johto Ice Path 1F Walk Pilot 367F", ROMX
@@ -3578,3 +3587,18 @@ ASSERT JohtoTownMapTilemapEnd - JohtoTownMapTilemap == 360
 
 SECTION "Johto 2MB ROM Boundary", ROMX[$7FFF], BANK[$7F]
     db $00
+
+SECTION "Johto Crystal Dragon Den Art 379C", ROMX
+JohtoDragonDenCrystal_GFX:: INCBIN "gfx/tilesets/johto_dragons_den_crystal.bin"
+ASSERT @ - JohtoDragonDenCrystal_GFX == 96 * 16
+JohtoDragonDenCrystal_Block:: INCBIN "gfx/blocksets/johto_dragons_den_crystal.bst"
+ASSERT BANK(JohtoDragonDenCrystal_GFX) == BANK(JohtoDragonDenCrystal_Block)
+
+SECTION "Johto Crystal Dragon Shrine Art 379C", ROMX
+JohtoDragonShrine_GFX:: INCBIN "gfx/tilesets/johto_dragon_shrine.bin"
+ASSERT @ - JohtoDragonShrine_GFX == 96 * 16
+JohtoDragonShrine_Block:: INCBIN "gfx/blocksets/johto_dragon_shrine.bst"
+ASSERT BANK(JohtoDragonShrine_GFX) == BANK(JohtoDragonShrine_Block)
+
+SECTION "Johto Crystal Dragon Shrine 379C", ROMX
+INCLUDE "data/johto_dragons_den_stage/REF379C_DragonShrine_runtime.asm"

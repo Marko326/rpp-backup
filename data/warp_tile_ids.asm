@@ -41,8 +41,10 @@ WarpTileIDPointers:
     dw JohtoBurnedTowerB1FWarpTileIDs ; ID39: only the registered ladder is immediate
 	dw JohtoDarkCaveWarpTileIDs ; ID40: DOWN collision carpet only, never STEP_ON
 	dw JohtoIcePathWarpTileIDs ; ID41: DOWN collision carpets, not STEP_ON
+	dw JohtoDarkCaveWarpTileIDs ; ID42: coordinate-checked cave/door
+	dw JohtoHouseWarpTileIDs ; ID43: exact DOWN collision carpets
 WarpTileIDPointersEnd:
-ASSERT WarpTileIDPointersEnd - WarpTileIDPointers == (JOHTO_ICE_PATH + 1) * 2
+ASSERT WarpTileIDPointersEnd - WarpTileIDPointers == (JOHTO_DRAGON_SHRINE + 1) * 2
 OverworldWarpTileIDs:
 	db 27,88,$FF
 ForestGateWarpTileIDs:

@@ -361,6 +361,9 @@ JohtoSurfBadgeAllowed349::
     ; REF-374V: Gold Fog Badge permits Surf in the live cave tilesets:
     ; Union/Slowpoke and Dark Cave/Mount Mortar. Do not require a Kanto
     ; Soul Badge on these caves. Other maps keep the existing legacy gate.
+    ld a, [wCurLocalMapID]
+    cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
+    jr z, .johtoCave
     ld a, [wCurMapTileset]
     cp JOHTO_UNION_CAVE
     jr z, .johtoCave

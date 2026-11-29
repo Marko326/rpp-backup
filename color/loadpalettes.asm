@@ -14,6 +14,18 @@ LoadTilesetPalette:
 	ld [rSVBK],a
 	ld a,[wCurMapTileset] ; Located in wram bank 1
 	ld b,a
+    ld c, 0
+    ld a, [wCurMap]
+    cp JOHTO_RUNTIME_MAP_HANDLE
+    jr nz, .paletteChoice379B
+    ld a, [wCurRegion]
+    cp MAP_REGION_JOHTO
+    jr nz, .paletteChoice379B
+    ld a, [wCurLocalMapID]
+    cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
+    jr nz, .paletteChoice379B
+    inc c
+.paletteChoice379B
 	ld a,$02
 	ld [rSVBK],a
 	push de ; push previous wram bank
@@ -23,6 +35,12 @@ LoadTilesetPalette:
 
 	ld a,b ; Get wCurMapTileset
 	push af
+    ld a, c
+    and a
+    ld a, b
+    jr z, .paletteSet379B
+    ld a, JOHTO_DARK_CAVE ; Gold NITE colors, retain JOHTO tile assignments
+.paletteSet379B
 	; FIX-267: retain the high byte of the tileset*8 palette-table offset.
 	; ID $20 starts at $0100, not $0000 (the old SLA E wrapped).
 	ld l,a

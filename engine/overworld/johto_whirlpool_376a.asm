@@ -15,7 +15,10 @@ JohtoWhirlpoolBlockAhead376A::
     jr nz, .no
     ld a, [wCurLocalMapID]
     cp JOHTO_ROUTE_41_LOCAL_ID
+    jr z, .supported379B
+    cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
     jr nz, .no
+.supported379B
     ld a, [wXCoord]
     ld b, a
     ld a, [wYCoord]
@@ -40,6 +43,13 @@ JohtoWhirlpoolBlockAhead376A::
 .left
     dec b
 .find
+    ld a, [wCurLocalMapID]
+    cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
+    jr nz, .route41Targets379B
+    ld hl, .dragonTarget379B
+    ld d, 1
+    jr .loop
+.route41Targets379B
     ld hl, .targets
     ld d, 4
 .loop
@@ -64,6 +74,9 @@ JohtoWhirlpoolBlockAhead376A::
 .no
     and a
     ret
+.dragonTarget379B
+    db 10, 20
+    dw wOverworldMap + (20 / 2 + 3) * (20 + 6) + 10 / 2 + 3
 .targets
     ; 16x16 coordinates; live 32x32 block address with 3-block border.
     db 22, 12
@@ -231,7 +244,10 @@ JohtoWhirlpoolForceAfterStep376E::
     ret nz
     ld a, [wCurLocalMapID]
     cp JOHTO_ROUTE_41_LOCAL_ID
+    jr z, .supported379B
+    cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
     ret nz
+.supported379B
     ld a, [wWalkBikeSurfState]
     cp 2
     ret nz
@@ -287,7 +303,14 @@ JohtoWhirlpoolForceAfterStep376E::
     ; It is the water cell just entered from; never move through a buoy.
     push bc
     push de
+    ld a, [wCurLocalMapID]
+    cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
+    jr nz, .westSeaReverse379B
+    callab JohtoDragonsDenReverseRole379B
+    jr .reverseRole379B
+.westSeaReverse379B
     call JohtoWestSeaSpatialRoleAhead
+.reverseRole379B
     ld a, e
     cp 2
     pop de

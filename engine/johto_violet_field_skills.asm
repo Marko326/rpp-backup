@@ -28,12 +28,16 @@ JohtoOverworldSurfDecision::
 	jp z, .unionCave
     cp JOHTO_DARK_CAVE
     jp z, .darkCave
+    cp JOHTO_DRAGONS_DEN_CRYSTAL
+    jp z, .dragonDen379B
 	cp JOHTO_PILOT
 	jp nz, .legacy
 	ld a, [wCurRegion]
 	cp MAP_REGION_JOHTO
 	jp nz, .legacy
 	ld a, [wCurLocalMapID]
+    cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
+    jp z, .dragonDen379B
     cp JOHTO_ROUTE_35_LOCAL_ID
     jp z, .southModern
     ; FIX-295: Ecruteak uses the JOHTO_PILOT graphics but its Gold
@@ -150,6 +154,8 @@ JohtoOverworldSurfDecision::
 
 .darkCave
     ld a, [wCurLocalMapID]
+    cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
+    jp z, .dragonDen379B
     cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
     jp z, .shore ; Gold inner 1F has no water cells
     cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
@@ -165,6 +171,10 @@ JohtoOverworldSurfDecision::
     jr .darkCaveDecision374L
 .originalDarkCave374L
     callab JohtoDarkCaveSurfDecision
+    jr .darkCaveDecision374L
+.dragonDen379B
+    callab JohtoDragonsDenSurfDecision379B
+    jr .darkCaveDecision374L
 .darkCaveDecision374L
     ld a, e
     cp 2
@@ -242,6 +252,8 @@ JohtoVioletWaterAhead::
     cp MAP_REGION_JOHTO
     jr nz, .noMortarSurfAhead374L
     ld a, [wCurLocalMapID]
+    cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
+    jr z, .dragonWater379B
     cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
     jr z, .noMortarSurfAhead374L ; no Gold WATER on 1F inside
     cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID
@@ -253,6 +265,13 @@ JohtoVioletWaterAhead::
     push bc
     push hl
     callab JohtoMtMortarOutsideWaterAhead374L
+    pop hl
+    pop bc
+    ret
+.dragonWater379B
+    push bc
+    push hl
+    callab JohtoDragonsDenWaterAhead379B
     pop hl
     pop bc
     ret

@@ -569,6 +569,12 @@ JohtoSeaAnimationMap376D:
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurMapTileset]
+    cp JOHTO_DRAGONS_DEN_CRYSTAL
+    jr nz, .ordinarySea376D
+    ld a, [wCurLocalMapID]
+    cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
+    ret
+.ordinarySea376D
     cp JOHTO_PILOT
     ret nz
     ld a, [wCurLocalMapID]

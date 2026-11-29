@@ -214,11 +214,15 @@ JohtoEscapeRememberOutdoorSource374G::
 JohtoEscapeIsTarget374G::
     ld a, [wCurMap]
     cp JOHTO_RUNTIME_MAP_HANDLE
-    jr nz, .deny
+    jp nz, .deny
     ld a, [wCurRegion]
     cp MAP_REGION_JOHTO
-    jr nz, .deny
+    jp nz, .deny
     ld a, [wCurLocalMapID]
+    cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
+    jp z, .allow
+    cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
+    jp z, .allow
     cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
     jr c, .otherTarget376M
     cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID + 1
@@ -248,7 +252,7 @@ JohtoEscapeIsTarget374G::
     cp JOHTO_BURNED_TOWER_1F_LOCAL_ID
     jr z, .allow
     cp JOHTO_BURNED_TOWER_B1F_LOCAL_ID
-    jr nz, .deny
+    jp nz, .deny
 .allow
     scf
     ret
@@ -263,6 +267,10 @@ JohtoEscapeAllowed374G::
     jp nc, .deny
     ; Mortar has independent markers and a 2-bit Route42 origin.
     ld a, [wCurLocalMapID]
+    cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
+    jp z, .allow
+    cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
+    jp z, .allow
     cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
     jr c, .otherTarget376M
     cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID + 1
@@ -344,6 +352,10 @@ JohtoEscapeApply374G::
     call JohtoEscapeAllowed374G
     jp nc, SoftReset
     ld a, [wCurLocalMapID]
+    cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
+    jp z, .dragon379B
+    cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
+    jp z, .dragon379B
     cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
     jr c, .otherTarget376M
     cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID + 1
@@ -433,6 +445,11 @@ JohtoEscapeApply374G::
 .azaleaGate
     ld a, JOHTO_AZALEA_TOWN_LOCAL_ID
     ld hl, .azaleaIlexData
+    jp .land
+.dragon379B
+    ld a, JOHTO_BLACKTHORN_CITY_LOCAL_ID
+    ld hl, .dragonData379B
+    jp .land
 .land
     ld [wCurLocalMapID], a
     ld a, JOHTO_RUNTIME_MAP_HANDLE
@@ -451,6 +468,8 @@ JohtoEscapeApply374G::
     ret
 ; Verified Route42 Gold CAVE mouths (10,5), (28,9), (46,7).
 ; Stand one tile south on FLOOR, not on the cave mouth itself.
+.dragonData379B
+    FLYWARP_DATA JOHTO_BLACKTHORN_CITY_WIDTH, 2, 20
 .mortarWestData
     FLYWARP_DATA JOHTO_ROUTE_42_WIDTH, 6, 10
 .mortarCenterData

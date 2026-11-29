@@ -426,10 +426,20 @@ JohtoRegisteredWarpRoutes::
     db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_SW_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
+    ; REF-379B: three reciprocal Dragon Den Warp pairs, including same-map ladder.
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_CITY_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_DRAGONS_DEN_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_DRAGONS_DEN_1F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_BLACKTHORN_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_DRAGONS_DEN_1F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_DRAGONS_DEN_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_DRAGONS_DEN_1F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_DRAGONS_DEN_1F_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_DRAGONS_DEN_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_DRAGONS_DEN_B1F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_DRAGONS_DEN_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_DRAGONS_DEN_B1F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_DRAGON_SHRINE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_DRAGON_SHRINE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_DRAGON_SHRINE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
 JohtoRegisteredWarpRoutesEnd::
 DEF JOHTO_REGISTERED_WARP_COUNT EQU (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) / JOHTO_REGISTERED_WARP_RECORD_BYTES
 ASSERT (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) % JOHTO_REGISTERED_WARP_RECORD_BYTES == 0
-ASSERT JOHTO_REGISTERED_WARP_COUNT < 256
+ASSERT BANK(JohtoRegisteredWarpRoutes) == BANK(JohtoRegisteredWarpRoutesEnd)
 
 JohtoPilotResolveRegisteredWarp::
     ; Called only when hWarpDestinationMap = $FB. Source identity is still
@@ -452,12 +462,16 @@ JohtoPilotResolveRegisteredWarp::
     ld a, [wCurRegion]
     ld b, a
     ld hl, JohtoRegisteredWarpRoutes
-    ld d, JOHTO_REGISTERED_WARP_COUNT
+    ; REF-379C: 257+ records no longer fit an 8-bit counter. Walk to
+    ; the actual table end (HL is advanced by exactly five bytes per miss).
 .loop
-    ld a, d
-    and a
+    ld a, h
+    cp HIGH(JohtoRegisteredWarpRoutesEnd)
+    jr nz, .readRegisteredRow379C
+    ld a, l
+    cp LOW(JohtoRegisteredWarpRoutesEnd)
     jp z, SoftReset ; unknown or inactive warp never falls into Kanto IDs
-    dec d
+.readRegisteredRow379C
     ld a, [hli]
     cp b
     jp nz, .skipFour
@@ -765,6 +779,9 @@ JohtoPilotMapProfiles::
     johto_map_profile 0, 29, MUSIC_DUNGEON2, 0 ; slot79 Whirl Islands B1F
     johto_map_profile 0, 29, MUSIC_DUNGEON2, 0 ; slot80 Whirl Islands B2F
     johto_map_profile 0, 29, MUSIC_DUNGEON2, 0 ; slot81 Whirl Islands Lugia chamber
+    johto_map_profile 0, 40, MUSIC_DUNGEON2, 0 ; slot82 Dragon Den
+    johto_map_profile 0, 40, MUSIC_DUNGEON2, 0 ; slot83 Dragon Den
+    johto_map_profile 0, 40, MUSIC_DUNGEON2, 0 ; slot84 Crystal Dragon Shrine
 JohtoPilotMapProfilesEnd::
 ASSERT JohtoPilotMapProfilesEnd - JohtoPilotMapProfiles == NUM_JOHTO_ACTIVE_MAPS * JOHTO_MAP_PROFILE_BYTES
 
@@ -1078,6 +1095,10 @@ JohtoPilotIsClosedOutdoorEdge::
     jp z, .darkCaveClosedEdge
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
     jp z, .darkCaveClosedEdge
+    cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
+    jp z, .darkCaveClosedEdge
+    cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
+    jp z, .darkCaveClosedEdge
     cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
     jp z, .darkCaveClosedEdge
     cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
@@ -1274,6 +1295,8 @@ JohtoPilotIsClosedOutdoorEdge::
     ld b, JOHTO_DARK_CAVE_BLACKTHORN_WIDTH * 2 - 1
     jr .checkRightEdge374T
 .iceWidth374T
+    cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
+    jp z, .smallWhirlWidth376G
     cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
     jr z, .smallWhirlWidth376G
     cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
@@ -1331,6 +1354,8 @@ JohtoPilotIsClosedOutdoorEdge::
     ; character cells tall.  Reject moving south from Y=17 here, before
     ; the later Gold role adapter, and retain the Y=35 limit elsewhere.
     ld a, [wCurLocalMapID]
+    cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
+    jp z, .shortIceSouth374T
     cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
     jr z, .shortIceSouth374T
     cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
@@ -1761,6 +1786,40 @@ JohtoPilotGateArrivalStep::
     ret
 .notRoute31CaveArrival349
     ld a, [wCurLocalMapID]
+    cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
+    ret z
+    cp JOHTO_DRAGON_SHRINE_LOCAL_ID
+    ret z
+    cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
+    jr nz, .notDragonCave379B
+    ld a, [wXCoord]
+    cp 19
+    jr z, .shrineDoorArrival379C
+    cp 20
+    ret nz
+    ld a, [wYCoord]
+    cp 3
+    jr .dragonArrival379C
+.shrineDoorArrival379C
+    ld a, [wYCoord]
+    cp 29
+.dragonArrival379C
+    ret nz
+    ld e, D_DOWN
+    ret
+.notDragonCave379B
+    cp JOHTO_BLACKTHORN_CITY_LOCAL_ID
+    jr nz, .notDragonTown379B
+    ld a, [wXCoord]
+    cp 20
+    jr nz, .notDragonTown379B
+    ld a, [wYCoord]
+    cp 1
+    jr nz, .notDragonTown379B
+    ld e, D_DOWN
+    ret
+.notDragonTown379B
+    ld a, [wCurLocalMapID]
     cp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
     jr z, .whirlB1FCaveArrival376L
     cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
@@ -2039,6 +2098,15 @@ JohtoPilotGateDoorApproachAllowed::
     ld a, [wCurRegion]
     cp MAP_REGION_JOHTO
     ret nz
+    ld a, [wCurLocalMapID]
+    cp JOHTO_BLACKTHORN_CITY_LOCAL_ID
+    call z, JohtoDragonsDenTownApproach379B
+    ld a, e
+    and a
+    ret nz
+    ld a, [wCurLocalMapID]
+    cp JOHTO_DRAGON_SHRINE_LOCAL_ID
+    ret z
     ; REF-374L: the three Gold Route42 CAVE mouths are solid tiles in
     ; the normal land mask. Permit only their exact upward approach.
     ld a, [wCurLocalMapID]
@@ -2370,6 +2438,18 @@ JohtoPilotGateDoorWarpMatched::
     ld a, [wCurRegion]
     cp MAP_REGION_JOHTO
     jp nz, .notMortarB1F374O
+    ld a, [wCurLocalMapID]
+    cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
+    jp z, JohtoDragonsDenWarpMode379B
+    cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
+    jp z, JohtoDragonsDenWarpMode379B
+    cp JOHTO_DRAGON_SHRINE_LOCAL_ID
+    jp z, JohtoDragonsDenWarpMode379B
+    cp JOHTO_BLACKTHORN_CITY_LOCAL_ID
+    call z, JohtoDragonsDenTownMatched379B
+    ld a, e
+    and a
+    ret nz
     ld a, [wCurLocalMapID]
     cp JOHTO_ROUTE_41_LOCAL_ID
     jr nz, .notWhirlRoute376G
@@ -2837,6 +2917,12 @@ JohtoPilotGateExteriorCollisionAllowed::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
+    jp z, JohtoDragonsDenDownCarpet379B
+    cp JOHTO_DRAGON_SHRINE_LOCAL_ID
+    jp z, JohtoDragonsDenDownCarpet379B
+    cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
+    jp z, JohtoWhirlRoute41NoCollisionWarp376G
     cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
     jp z, JohtoWhirlNWDownCarpet376G
     cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
@@ -3066,6 +3152,12 @@ JohtoPilotGateCollisionExitAllowed::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
+    jp z, JohtoDragonsDenDownCarpet379B
+    cp JOHTO_DRAGON_SHRINE_LOCAL_ID
+    jp z, JohtoDragonsDenDownCarpet379B
+    cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
+    jp z, JohtoWhirlRoute41NoCollisionWarp376G
     cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
     jp z, JohtoWhirlNWDownCarpet376G
     cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
@@ -3603,4 +3695,86 @@ JohtoWhirlCarpetCell376I::
 .match
     ret nz
     ld e, 1
+    ret
+
+; REF-379B: exact Gold Dragon Den arrival and trigger contracts.
+JohtoDragonsDenTownApproach379B::
+    ld e, 0
+    ld a, [wWalkBikeSurfState]
+    cp 2
+    ret z
+    ld a, [wXCoord]
+    cp 20
+    ret nz
+    ld a, [wPlayerDirection]
+    cp PLAYER_DIR_UP
+    jr z, .up
+    cp PLAYER_DIR_DOWN
+    ret nz
+    ld a, [wYCoord]
+    and a
+    jr .match
+.up
+    ld a, [wYCoord]
+    cp 2
+.match
+    ret nz
+    ld e, 1
+    ret
+JohtoDragonsDenTownMatched379B::
+    ld e, 0
+    ld a, [wXCoord]
+    cp 20
+    ret nz
+    ld a, [wYCoord]
+    cp 1
+    ret nz
+    ld e, 2
+    ret
+JohtoDragonsDenCarpetCell379B::
+    ld e, 0
+    ld a, [wCurLocalMapID]
+    cp JOHTO_DRAGON_SHRINE_LOCAL_ID
+    jr z, .shrine379C
+    cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
+    ret nz
+    ld a, [wXCoord]
+    cp 3
+    jr z, .north
+    cp 5
+    ret nz
+    ld a, [wYCoord]
+    cp 15
+    jr .match
+.north
+    ld a, [wYCoord]
+    cp 5
+.match
+    ret nz
+    ld e, 1
+    ret
+.shrine379C
+    ld a, [wYCoord]
+    cp 9
+    ret nz
+    ld a, [wXCoord]
+    cp 4
+    jr z, .shrineMatch379C
+    cp 5
+    ret nz
+.shrineMatch379C
+    ld e, 1
+    ret
+JohtoDragonsDenDownCarpet379B::
+    ld e, 0
+    ld a, [wPlayerDirection]
+    cp PLAYER_DIR_DOWN
+    ret nz
+    jp JohtoDragonsDenCarpetCell379B
+JohtoDragonsDenWarpMode379B::
+    call JohtoDragonsDenCarpetCell379B
+    ld a, e
+    and a
+    ret nz
+    ld e, 2 ; matched LADDER/CAVE step-on, including same-map ladder
     ret
