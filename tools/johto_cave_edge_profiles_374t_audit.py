@@ -6,6 +6,10 @@ size, plus the edge-step model. This is STATIC; not a ROM/CPU simulation.
 All Gold HOP/UP_WALL/WARP decisions remain with the downstream adapters.
 """
 from __future__ import annotations
+try:
+    from .rpp_version import version_at_least
+except ImportError:  # direct CLI execution
+    from rpp_version import version_at_least
 import argparse
 from pathlib import Path
 import re
@@ -144,7 +148,7 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
     runtime=data(RUNTIME).decode('utf8')
     version=data(VERSION).decode('utf8')
     constants=data('constants/region_map_constants.asm').decode('utf8')
-    ck(any('db "'+v+'"' in version for v in ('REF-374U@','REF-374V@','REF-374W@', 'REF-374X@', 'REF-374Y@', 'REF-374Z@', 'REF-375A@', 'REF-375B@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-376E@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@')), 'requires REF-374U/V/W development build label')
+    ck(version_at_least(version, 'REF-374U'), 'requires REF-374U/V/W development build label')
     ck('DEF JOHTO_DARK_CAVE_WIDTH EQU 20' in constants and
        'DEF JOHTO_DARK_CAVE_HEIGHT EQU 18' in constants and
        'DEF JOHTO_DARK_CAVE_BLACKTHORN_WIDTH EQU 15' in constants,
@@ -152,9 +156,21 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
     seg=runtime.split('JohtoPilotIsClosedOutdoorEdge::',1)
     body=seg[1].split('\n.unionCaveClosedEdge',1)[0] if len(seg)==2 else ''
     dispatch=body.split('.route37ClosedEdge',1)[0]
+    # Cross-check the live source and runtime registration and actual dispatch.
+    # The profile table must not silently omit a newly dispatched cave.
+    source_rows = data('data/johto_pilot_source_resources.asm').decode('utf8').split('JohtoPilotSourceRecords::', 1)[1].split('JohtoPilotSourceRecordsEnd::', 1)[0]
+    runtime_rows = data('data/johto_pilot_runtime_assets.asm').decode('utf8').split('JohtoPilotRuntimeResourceDescriptors::', 1)[1].split('JohtoPilotRuntimeResourceDescriptorsEnd::', 1)[0]
+    source_ids = re.findall(r'(?m)^\s*db MAP_REGION_JOHTO, (JOHTO_\w+_LOCAL_ID),', source_rows)
+    runtime_ids = re.findall(r'(?m)^\s*db (JOHTO_\w+_LOCAL_ID),', runtime_rows)
+    ck(source_ids == runtime_ids and len(set(source_ids)) == len(source_ids), 'active cave source/runtime registration mismatch')
+    dispatched = re.findall(r'(?m)^cp (JOHTO_\w+_LOCAL_ID)\njp z, \.darkCaveClosedEdge$', commands(dispatch))
+    ck(set(dispatched) == set(CAVES) and len(dispatched) == len(CAVES), 'finite cave dispatch/profile registration mismatch')
+    family = re.compile(r'JOHTO_(?:DARK_CAVE_|ICE_PATH_|MOUNT_MORTAR_|WHIRL_ISLAND_)')
+    ck({mid for mid in source_ids if family.match(mid)} <= CAVES.keys(), 'active cave family missing finite-edge profile')
     for localid,(role,w,h) in CAVES.items():
         ck(bool(re.search(r'cp '+localid+r'\s+jp z, \.darkCaveClosedEdge\b',dispatch)),
            localid+': must dispatch into finite cave perimeter before Gold collision')
+        ck(localid in source_ids and localid in runtime_ids, localid+': missing active registration')
         roles=data(role)
         ck(len(roles)==w*h and all(c<=12 for c in roles),
            localid+': Gold character role grid length/role domain mismatch')

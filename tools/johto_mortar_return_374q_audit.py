@@ -8,6 +8,10 @@ REF-365C Dark Cave, where only the CAVE return cell receives this movement.
 This is NOT an emulator/ROM verification.
 """
 from __future__ import annotations
+try:
+    from .rpp_version import version_at_least
+except ImportError:  # direct CLI execution
+    from rpp_version import version_at_least
 import argparse
 from pathlib import Path
 
@@ -39,7 +43,7 @@ def check(root: Path, overrides: dict[str, str] | None = None):
     rearm = chunk(enter, ".checkCaveCarpetArrival", "\n.noJohtoCarpetArrival")
     def has_all(s,*parts): return all(part in s for part in parts)
     results = {
-      'Q-version': ('REF-374Q@' in ver or ('REF-374R@' in ver or ('REF-374S@' in ver or ('REF-374U@' in ver or ('REF-374V@' in ver or ('REF-374W@' in ver or ('REF-374X@' in ver or ('REF-374Y@' in ver or ('REF-374Z@' in ver or ('REF-374@' in ver or ('REF-375N@' in ver or ('REF-375R@' in ver or ('REF-375@' in ver or ('REF-376E@' in ver or 'REF-376K@' in ver or 'REF-376P@' in ver or 'REF-376O@' in ver or 'REF-376@' in ver)))))))))))))),
+      'Q-version': (version_at_least(ver, 'REF-374Q')),
       'dark-cave-reference-still-present': has_all(arrival,'cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID','cp 17','cp 1','ld e, D_DOWN'),
       'outside-Gold-cave-arrival-positions': has_all(fixed,'cp 17','cp 5','cp 11','cp 29','cp 21','ld e, D_DOWN'),
       'outside-other-arrivals-stand': has_all(fixed,'ret nz','.notMortarOutsideArrival374Q') and not ('ld e, D_DOWN\n    ret\n    cp JOHTO' in fixed),

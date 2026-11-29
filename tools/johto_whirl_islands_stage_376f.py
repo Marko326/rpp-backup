@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Offline Gold 1.01 Whirl Islands resource/warp gate; runtime activation is audited separately."""
 from __future__ import annotations
+try:
+    from .rpp_version import version_at_least
+except ImportError:  # direct CLI execution
+    from rpp_version import version_at_least
 import argparse
 from collections import Counter
 import hashlib
@@ -135,7 +139,7 @@ def audit(root, gold=None, overrides=None):
         ck(set(row for row in routes if 'WHIRL_ISLAND' in row)==expected,'eight-map reciprocal runtime Warp drift')
         ck(len(routes)==248,'active Warp count drift')
         ck(warp_objects(read('data/johto_west_sea_runtime_299.asm').decode(),'JohtoRoute41RuntimeObjects')==[(12,17,0),(36,19,0),(12,37,0),(36,45,0)],'Route41 four original mouths')
-        ck(any(v in read('data/game_version.asm').decode() for v in ('REF-376O@', 'REF-376P@', 'REF-376@')),'eight-map stage version')
+        ck(version_at_least(read('data/game_version.asm').decode(), 'REF-376O'),'eight-map stage version')
         # Every Gold Warp arrival is classified from the *destination* cell:
         # CAVE mouths simulate one DOWN step; LADDER and DOWN-carpet landings
         # stay put. This is the same PlayerStepOutFromDoor path used by houses

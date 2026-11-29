@@ -5,6 +5,10 @@ This is a source/data contract, not ROM CPU emulation.  The video fixture comes
 from the embedded GBPK-INPUT-LOG in 374R.mp4 and is intentionally not bundled.
 """
 from __future__ import annotations
+try:
+    from .rpp_version import version_at_least
+except ImportError:  # direct CLI execution
+    from rpp_version import version_at_least
 import argparse
 from pathlib import Path
 import re
@@ -28,10 +32,11 @@ def verify(root:Path, overrides:dict[str,bytes]|None=None)->list[str]:
     version=read(VERSION).decode()
     results=[]
     def check(condition:bool,reason:str):
-        assert condition,reason
+        if not (condition):
+            raise AssertionError(reason)
         results.append(reason)
 
-    check(('REF-374S@' in version or ('REF-374U@' in version or ('REF-374V@' in version or ('REF-374W@' in version or ('REF-374X@' in version or ('REF-374Y@' in version or ('REF-374Z@' in version or ('REF-374@' in version or ('REF-375N@' in version or ('REF-375R@' in version or ('REF-375@' in version or ('REF-376E@' in version or 'REF-376K@' in version or 'REF-376P@' in version or 'REF-376O@' in version or 'REF-376@' in version)))))))))))), 'REF-374S candidate version')
+    check((version_at_least(version, 'REF-374S')), 'REF-374S candidate version')
     check('db 27, 20' in header and 'ASSERT @ - JohtoMtMortarInsideGoldRoles374N == 40 * 54' in header,
           'Gold map 20x27 blocks / 40x54 collision cells')
     check(len(inside)==40*54, '1FInside full 40x54 role bytes present')
@@ -55,7 +60,7 @@ def verify(root:Path, overrides:dict[str,bytes]|None=None)->list[str]:
     )
     functional='\n'.join(line.split(';',1)[0].strip() for line in body.splitlines()
                          if line.split(';',1)[0].strip())
-    if ('REF-374U@' in version or ('REF-374V@' in version or ('REF-374W@' in version or ('REF-374X@' in version or ('REF-374Y@' in version or ('REF-374Z@' in version or ('REF-374@' in version or ('REF-375N@' in version or ('REF-375R@' in version or ('REF-375@' in version or ('REF-376E@' in version or 'REF-376K@' in version or 'REF-376P@' in version or 'REF-376O@' in version or 'REF-376@' in version))))))))))):
+    if (version_at_least(version, 'REF-374U')):
         # REF-374T keeps the S-specific 54-cell branch byte-for-byte and
         # tightens three short Ice Path maps to their actual 18-cell height.
         expected=(
@@ -75,7 +80,7 @@ def verify(root:Path, overrides:dict[str,bytes]|None=None)->list[str]:
             'jp nc, .closed',
             'ret',
         )
-    if 'REF-376K@' in version or 'REF-376P@' in version or 'REF-376O@' in version or 'REF-376@' in version:
+    if version_at_least(version, 'REF-376K'):
         i=expected.index('cp JOHTO_ICE_PATH_B2F_MAHOGANY_SIDE_LOCAL_ID')
         expected=expected[:i]+('cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID','jr z, .shortIceSouth374T','cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID','jr z, .shortIceSouth374T','cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID','jr z, .shortIceSouth374T','cp JOHTO_WHIRL_ISLAND_SW_LOCAL_ID','jr z, .shortIceSouth374T','cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID','jr z, .shortIceSouth374T','cp JOHTO_WHIRL_ISLAND_SE_LOCAL_ID','jr z, .shortIceSouth374T')+expected[i:]
     check(functional=='\n'.join(expected), 'map-ID-qualified 53/35/17 southern boundary dispatch')

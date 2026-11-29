@@ -54,7 +54,8 @@ class Model:
         for m in self.contract['maps']:
             name = m['name']
             data = (self.root / 'data/johto_ice_path_stage' / f'{name}.roles.bin').read_bytes()
-            assert len(data) == m['width_cells'] * m['height_cells']
+            if not (len(data) == m['width_cells'] * m['height_cells']):
+                raise AssertionError("len(data) == m['width_cells'] * m['height_cells']")
             self.roles[name] = data
         self.boulders = dict(enumerate(BOULDERS))
 

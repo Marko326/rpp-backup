@@ -116,9 +116,12 @@ def build_plan(root: Path = ROOT) -> dict:
                        'warp_events': m['warp_events']})
 
     first, basement = floors
-    assert first['role_counts']['PIT'] == 11
-    assert basement['role_counts']['UP_WALL'] == 26
-    assert sum(basement['role_counts'][r] for r in basement['role_counts'] if r.startswith('HOP')) == 29
+    if not (first['role_counts']['PIT'] == 11):
+        raise AssertionError("first['role_counts']['PIT'] == 11")
+    if not (basement['role_counts']['UP_WALL'] == 26):
+        raise AssertionError("basement['role_counts']['UP_WALL'] == 26")
+    if not (sum(basement['role_counts'][r] for r in basement['role_counts'] if r.startswith('HOP')) == 29):
+        raise AssertionError("sum(basement['role_counts'][r] for r in basement['role_counts'] if r.startswith('HOP')) == 29")
     if len(first['warp_events']) != 14 or len(basement['warp_events']) != 6:
         raise ValueError('Gold ordinal count changed')
     if tuple(w['role'] for w in basement['warp_events'][:5]) != ARRIVAL_ROLE:
@@ -247,7 +250,8 @@ def make_candidate(plan: dict, root: Path = ROOT) -> dict[str, bytes]:
         local = 'JOHTO_BURNED_TOWER_1F_LOCAL_ID' if r['source'] == 'BurnedTower1F' else 'JOHTO_BURNED_TOWER_B1F_LOCAL_ID'
         dest = 'JOHTO_ECRUTEAK_CITY_LOCAL_ID' if r['destination'] == 'EcruteakCity' else ('JOHTO_BURNED_TOWER_B1F_LOCAL_ID' if r['destination'] == 'BurnedTowerB1F' else 'JOHTO_BURNED_TOWER_1F_LOCAL_ID')
         route.append(f'    db MAP_REGION_JOHTO, {local}, {r["ordinal"]}, MAP_REGION_JOHTO, {dest} ; {r["role"]}')
-    assert len(route) - 3 == 16
+    if not (len(route) - 3 == 16):
+        raise AssertionError('len(route) - 3 == 16')
     files[str(ROUTES)] = ('\n'.join(route) + '\n').encode('utf-8')
 
     files[str(PLAN)] = (json.dumps(plan, indent=2, ensure_ascii=False) + '\n').encode('utf-8')

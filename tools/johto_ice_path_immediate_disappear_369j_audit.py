@@ -6,6 +6,11 @@ Offline source guard; device and ROM build validation still necessary.
 from pathlib import Path
 import argparse
 
+try:
+    from .rpp_version import version_at_least
+except ImportError:
+    from rpp_version import version_at_least
+
 B1='data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm'
 HOME='home.asm'
 OAM='engine/overworld/oam.asm'
@@ -47,7 +52,7 @@ def audit(root:Path, overrides:dict[str,str]|None=None)->list[str]:
     ck('CALL_INDIRECT PrepareOAMData' in read(HOME) and
        "cp $ff ; off-screen (don't draw)" in read(OAM),
        'DelayFrame OAM rebuild/off-screen c1x2 sentinel changed')
-    ck('db "REF-369@"' in read(VERSION),'developer version must be REF-369@')
+    ck(version_at_least(read(VERSION), 'REF-369J'),'developer version must be at least REF-369J')
     return errors
 
 if __name__=='__main__':

@@ -1,4 +1,5 @@
 """REF-375M: Waterfall used-move capitalization only (source level)."""
+from tools.rpp_version import version_at_least
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,7 +23,7 @@ def check(asm):
 
 def test_both_field_move_entries_keep_dynamic_name_and_title_case():
     assert check(parts())
-    assert any(f'db "{tag}"' in (ROOT / "data/game_version.asm").read_text() for tag in ('REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@'))
+    assert version_at_least((ROOT / 'data/game_version.asm').read_text(), 'REF-374')
 
 
 def test_wrong_uppercase_and_hardcoded_mon_cannot_pass():

@@ -3,6 +3,7 @@
 Source-only review, not ROM/console validation.  Check all three independent
 slot-indexed tables, including the unchanged Route42 slot, with fault probes.
 """
+from tools.rpp_version import version_at_least
 from pathlib import Path
 import re
 import json
@@ -76,7 +77,7 @@ def issues(s):
         result.append('obsolete Mt.Mortar exception still present')
     if s['menu'].count('callba GetCurrentMapNameForSaveScreen') != 2:
         result.append('Save/Continue no longer use shared name reader')
-    if not any(f'db "{v}"' in s['version'] for v in ('REF-375L@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-376E@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@')):
+    if not version_at_least(s['version'], 'REF-375L'):
         result.append('developer version missing')
     return result
 

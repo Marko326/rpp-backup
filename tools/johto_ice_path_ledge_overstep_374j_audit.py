@@ -10,6 +10,11 @@ import argparse
 import re
 from pathlib import Path
 
+try:
+    from .rpp_version import version_at_least
+except ImportError:
+    from rpp_version import version_at_least
+
 SOURCE_HOPS = {
     'IcePath1F': ('JohtoIcePath1FGoldHops368D', 40, 36,
                   [(35, 16, 'LEFT'), (35, 16, 'DOWN'),
@@ -77,10 +82,16 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
     ck('callab JohtoIcePathArmAfterLedge374I' in anim and
        anim.index('callab JohtoIcePathArmAfterLedge374I') < anim.index('PlayerJumpingYScreenCoords:'),
        'keep REF-374I sliding arm only after jump is finished, not as extra scripted movement')
-    ck('callab JohtoIcePathInjectSlideInput368F' in home and
+    # The current wrapper owns special movement dispatch. Require a real
+    # unconditional ICE call on its movement branch, before Waterfall.
+    wrapper = slide.split('JohtoOverworldInjectSpecialMovement375B::', 1)[-1].split('JohtoIcePathInjectSlideInput368F::', 1)[0]
+    wrapper_code = '\n'.join(line.split(';', 1)[0] for line in wrapper.splitlines())
+    home_code = '\n'.join(line.split(';', 1)[0] for line in home.splitlines())
+    ck(bool(re.search(r'call JoypadOverworld\s+callab JohtoOverworldInjectSpecialMovement375B\s+callba SafariZoneCheck', home_code)) and
+       bool(re.search(r'\.movement\s+call JohtoIcePathInjectSlideInput368F\s+callab JohtoMortarWaterfallInjectInput375B\s+ret\s*$', wrapper_code)) and
        'JohtoIcePathArmAfterLedge374I::' in slide,
        'slide handoff/injection must remain connected after fixing overstep')
-    ck(any(f'db "{v}"' in read('data/game_version.asm') for v in ('REF-374J@','REF-374L@', 'REF-374M@', 'REF-374N@','REF-374O@', 'REF-374P@', 'REF-374U@', 'REF-374V@')), 'expected REF-374J developer version')
+    ck(version_at_least(read('data/game_version.asm'), 'REF-374J'), 'minimum REF-374J required')
     ck('johto_ice_path_ledge_overstep_374j_audit.py' in read('tools/validate_current_project.py'),
        'landing overstep regression not registered in unified gate')
     # Check every original supported hop and compute the exact cell on which

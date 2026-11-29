@@ -7,6 +7,11 @@ barrier. Static-only: ROM, MAP, device timing and save reload remain unverified.
 from pathlib import Path
 import argparse
 
+try:
+    from .rpp_version import version_at_least
+except ImportError:
+    from rpp_version import version_at_least
+
 B1 = 'data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm'
 GOLD_PITS = [(11, 2), (4, 7), (5, 12), (12, 13)]
 
@@ -43,8 +48,8 @@ def audit(root: Path, overrides: dict[str, str] | None = None) -> list[str]:
           'source/pit event masks changed')
     check('JohtoIcePathB1FBoulderFellText369G:\n    text "The boulder fell"\n    line "through."\n    done\n    db "@"' in drop,
           'Gold boulder-fell-through message/terminator missing')
-    check('db "REF-369@"' in (root/'data/game_version.asm').read_text(),
-          'developer version must be REF-369@')
+    check(version_at_least((root/'data/game_version.asm').read_text(), 'REF-369G'),
+          'developer version must be at least REF-369G')
     check('call JohtoIcePathGoldQuake369M' in drop and
           'JohtoIcePathGoldQuake369M::' in text and 'ld e, 2' in text and 'xor $fc' in text,
           'dedicated Gold amplitude-2 quake symbol missing')

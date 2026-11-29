@@ -6,6 +6,14 @@ Deliberately an offline assertion; not RGBDS linking or phone verification.
 from pathlib import Path
 from collections import deque,Counter
 import hashlib,re,json,argparse
+try:
+ from .rpp_version import version_at_least
+ from .johto_mount_mortar_stage_374k_audit import active_table_contract, ROLE_CODES
+ from .johto_gold_tileset_semantics import collision_rows
+except ImportError:
+ from rpp_version import version_at_least
+ from johto_mount_mortar_stage_374k_audit import active_table_contract, ROLE_CODES
+ from johto_gold_tileset_semantics import collision_rows
 ROOT=Path(__file__).resolve().parents[1]
 D='data/johto_mount_mortar_stage/'
 NAMES={'2F':'MountMortar2FInside','B1F':'MountMortarB1F'}
@@ -19,7 +27,7 @@ HOPS={4:[('PLAYER_DIR_DOWN',0,1)],5:[('PLAYER_DIR_LEFT',-1,0)],
       10:[('PLAYER_DIR_RIGHT',1,0)],11:[('PLAYER_DIR_DOWN',0,1),('PLAYER_DIR_LEFT',-1,0)],
       12:[('PLAYER_DIR_DOWN',0,1),('PLAYER_DIR_RIGHT',1,0)]}
 
-def audit(root=ROOT, overrides=None):
+def audit(root=ROOT, overrides=None, gold_root=None):
  root=Path(root);overrides=overrides or {};errors=[]
  def ck(p,m):
   if not p:errors.append(m)
@@ -31,22 +39,39 @@ def audit(root=ROOT, overrides=None):
  runtime=read(D+'REF374O_deep_floors_runtime.asm');gold=json.loads(read(D+'REF374O_deep_floors_contract.json'))
  version=read('data/game_version.asm');head=read('data/johto_header_descriptors.asm')
  resources=read('data/johto_pilot_runtime_assets.asm');src=read('data/johto_pilot_source_resources.asm')
- ck(('REF-374O@' in version or ('REF-374P@' in version or ('REF-374Q@' in version or ('REF-374R@' in version or ('REF-374S@' in version or ('REF-374U@' in version or ('REF-374V@' in version or ('REF-374W@' in version or ('REF-374X@' in version or ('REF-374Y@' in version or 'REF-374Z@' in version)))))))))),'expected REF-374O development version')
- ck('DEF NUM_JOHTO_ACTIVE_MAPS EQU 74' in read('constants/region_map_constants.asm'),'active 72->74 without reindex')
- for p in ('data/johto_stable_id_slots.asm','data/johto_pilot_runtime_assets.asm'):
-  ck('ASSERT NUM_JOHTO_ACTIVE_MAPS == 74' in read(p),p+' active table assertion')
+ ck(version_at_least(version, 'REF-374O'),'minimum REF-374O required')
+ count,issues=active_table_contract(read,74)
+ errors.extend(issues)
  row=next(x for x in slot.splitlines() if '; $50-$5f' in x)
  entries=[x.strip() for x in row.partition(';')[0].split('db',1)[1].split(',')]
  ck(len(entries)==16 and entries[11:16]==['70','71','72','73','66'],'stable 91-94 append 70-73, ID95=66 unchanged')
- ck('DEF JOHTO_PILOT_SOURCE_COUNT EQU 74' in src,'source table row count mismatch')
  ck('REF374O_deep_floors_runtime.asm' in read('main.asm'),'Gold deep-floor runtime missing from main')
- ck('johto_map_profile 0, 32, MUSIC_DUNGEON2, 0 ; slot72' in core and 'johto_map_profile 0, 32, MUSIC_DUNGEON2, 0 ; slot73' in core,'no Fly on 2F or B1F')
+ profiles=core.split('JohtoPilotMapProfiles::',1)[1].split('JohtoPilotMapProfilesEnd::',1)[0]
+ rows=[line.split(';',1)[0].strip() for line in profiles.splitlines() if line.split(';',1)[0].strip()]
+ # REF-375L corrected all four Mortar landmark IDs from Route42 (32) to 33.
+ landmark=33 if version_at_least(version,'REF-375L') else 32
+ ck(len(rows)==count and len(rows)>73 and all(rows[i]==f'johto_map_profile 0, {landmark}, MUSIC_DUNGEON2, 0' for i in (72,73)), 'no Fly on 2F or B1F / profile count or landmark')
  # Original Gold data integrity is independent of object/event staging.
  for stage,name in NAMES.items():
   meta=gold[stage];blocks=raw(D+name+'.gold.blk');roles=raw(D+name+'.gold_roles.bin')
   ck(len(blocks)==20*18 and hashlib.sha256(blocks).hexdigest()==meta['blocks_sha256'],name+' Gold blocks')
   ck(len(roles)==40*36 and hashlib.sha256(roles).hexdigest()==meta['roles_sha256'],name+' Gold role grid')
   ck(meta['size_blocks']==[20,18] and meta['size_roles']==[40,36],name+' geometry')
+  if gold_root is not None:
+   # Compare the independent original bytes, quadrants and warp ordinals;
+   # merely agreeing with the project's local JSON hash is insufficient.
+   try:
+    gold_root=Path(gold_root)
+    original=(gold_root/'maps'/f'{name}.blk').read_bytes()
+    ck(blocks==original,name+' original Gold blocks')
+    table=collision_rows(gold_root,'TILESET_DARK_CAVE')
+    expected_roles=bytes(ROLE_CODES[table[original[(y//2)*20+x//2]][(y%2)*2+x%2]] for y in range(36) for x in range(40))
+    ck(roles==expected_roles,name+' original Gold quadrant roles')
+    source=(gold_root/'maps'/f'{name}.asm').read_text()
+    expected_warps=[(int(x),int(y),dst,int(n)) for x,y,dst,n in re.findall(r'^\s*warp_event\s+(\d+),\s*(\d+),\s*([A-Z_0-9]+),\s*(\d+)',source,re.M)]
+    ck(expected_warps==[(w['x'],w['y'],w['target'],w['target_ordinal']) for w in meta['warps_original_gold_1_based']],name+' original Gold warp ordinals')
+   except (OSError,ValueError,TypeError,KeyError,IndexError) as exc:
+    errors.append(name+' Gold source error: '+str(exc))
   for warp in meta['warps_original_gold_1_based']:
    x,y=warp['x'],warp['y'];expected=6 if stage=='2F' and (x,y)==(17,33) else 8
    ck(roles[y*40+x]==expected,name+f' warp role {x},{y}')
@@ -87,7 +112,11 @@ def audit(root=ROOT, overrides=None):
  sign=read('engine/overworld/map_name_sign.asm')
  ck('.johtoMtMortar2F374O' in sign and '.johtoMtMortarB1F374O' in sign and 'MAP_NAME_SIGN_BASEMENT | 1' in sign,'2F / B1F map sign and floor suffix')
  ck(re.search(r'cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID\s+jp z, \.johtoMtMortarB1F374O',sign) is not None,'B1F must dispatch to its own basement label')
- ck((all(x in read('engine/johto_escape_374g.asm') for x in ('JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID', 'JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID', 'cp JOHTO_ROUTE_42_LOCAL_ID')) if ('REF-374W@' in version or ('REF-374X@' in version or ('REF-374Y@' in version or 'REF-374Z@' in version))) else 'JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID' not in read('engine/johto_escape_374g.asm') and 'JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID' not in read('engine/johto_escape_374g.asm')), 'deep floor escape requires valid Route42 source anchor')
+ escape=read('engine/johto_escape_374g.asm')
+ if version_at_least(version,'REF-374W'):
+  ck(all(re.search(r'cp '+ID(floor)+r'\s+j[pr] z, \.mortar\b',escape) for floor in ('2F_INSIDE','B1F')) and 'cp JOHTO_ROUTE_42_LOCAL_ID' in escape,'deep floor escape requires valid Route42 source anchor')
+ else:
+  ck(all(ID(floor) not in escape for floor in ('2F_INSIDE','B1F')),'deep floor escape requires valid Route42 source anchor')
  ledges=read('engine/overworld/ledges.asm')
  hops_table=ledges.split('JohtoMtMortar2FGoldHops374O:',1)[1].split('db $ff',1)[0]
  actual=[(int(x),int(y),d) for x,y,d in re.findall(r'db\s+(\d+),\s*(\d+),\s*(PLAYER_DIR_(?:LEFT|RIGHT|DOWN))',hops_table)]
@@ -110,7 +139,7 @@ def audit(root=ROOT, overrides=None):
  return errors
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--root',type=Path,default=ROOT);a=p.parse_args();e=audit(a.root)
+ p=argparse.ArgumentParser();p.add_argument('--root',type=Path,default=ROOT);p.add_argument('--gold-root',type=Path);a=p.parse_args();e=audit(a.root,gold_root=a.gold_root)
  if e:
   for line in e:print('FAIL',line)
   return 1

@@ -29,7 +29,8 @@ def check(root:Path,overrides:dict[str,str|bytes]|None=None)->list[str]:
         roles=raw('data/johto_dark_cave_stage/DarkCaveVioletEntrance.roles.bin')
         yes(roles==expectation and len(roles)==1440,'role grid not identical to Gold')
         yes(roles[15*40+3]==6 and roles[1*40+17]==7 and roles[33*40+35]==6,'Gold cave exits role mismatch')
-        assert len(roles)==1440
+        if not (len(roles)==1440):
+            raise AssertionError('len(roles)==1440')
         yes(Counter(roles)==Counter({0:1002,1:296,2:64,3:41,4:12,5:14,6:10,7:1}),'role totals wrong')
         # Test the *executed two-step jump*, not just the declared number of
         # ledges. The original REF349 test mistakenly shifted the source one

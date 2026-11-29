@@ -8,6 +8,11 @@ import argparse
 import re
 from pathlib import Path
 
+try:
+    from .rpp_version import version_at_least
+except ImportError:
+    from rpp_version import version_at_least
+
 EVENTS = 'constants/event_constants.asm'
 WRAM = 'wram.asm'
 B1 = 'data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm'
@@ -203,8 +208,8 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
     land_policy = b1.split('JohtoIcePathB1FLandDecision367K::', 1)[1].split('JohtoIcePathB1FIsIce368F::', 1)[0]
     ck('cp 3 ; PIT: Gold B1F has exactly four' in land_policy and 'jp z, .allow' in land_policy,
        'player PIT collision must allow only the four Gold registered source cells')
-    ck(any(f'db "{v}"' in version for v in ('REF-369B@', 'REF-369C@', 'REF-369E@', 'REF-369F@', 'REF-369G@', 'REF-369H@', 'REF-369I@', 'REF-369O@', 'REF-369@')),
-       'event ownership still requires REF-369B@ or REF-369C@ development label')
+    ck(version_at_least(version, 'REF-369B'),
+       'event ownership requires minimum REF-369B')
     return errors
 
 

@@ -8,6 +8,11 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+try:
+    from .rpp_version import version_at_least
+except ImportError:
+    from rpp_version import version_at_least
+
 FALL = 'data/johto_burned_tower/REF348_b1f_runtime.asm'
 PALETTE = 'color/sprites.asm'
 OBJ_PAL = 'color/data/spritepalettes.asm'
@@ -72,7 +77,7 @@ def audit(root: Path, overrides: dict[str, str] | None = None) -> list[str]:
     check('predef HideObject' in seafoam and 'predef ShowObject' in seafoam and
           'SetEventReuseHL EVENT_SEAFOAM4_BOULDER1_DOWN_HOLE' in seafoam,
           'Seafoam Islands uses its own hide/show flag transition, not Johto B2F sprite priming')
-    check('db "REF-369@"' in read(VERSION), 'developer version must be REF-369@')
+    check(version_at_least(read(VERSION), 'REF-369U'), 'developer version must be at least REF-369U')
     return errors
 
 

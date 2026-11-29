@@ -59,8 +59,10 @@ def audit(root: Path) -> dict:
         constants = (root / 'constants/region_map_constants.asm').read_text(encoding='utf-8')
         fixed = (root / 'constants/johto_fixed_map_ids.asm').read_text(encoding='utf-8')
         maps = contract['active_maps']
-        assert contract['schema'] == 'johto-map-sign-contract-v1'
-        assert isinstance(maps, list)
+        if not (contract['schema'] == 'johto-map-sign-contract-v1'):
+            raise AssertionError("contract['schema'] == 'johto-map-sign-contract-v1'")
+        if not (isinstance(maps, list)):
+            raise AssertionError('isinstance(maps, list)')
         desc = section(assets, 'JohtoPilotRuntimeResourceDescriptors', 'JohtoPilotRuntimeResourceDescriptorsEnd')
         active = re.findall(r'(?m)^\s*db\s+(JOHTO_\w+_LOCAL_ID)\s*,', desc)
         count = int(re.search(r'DEF\s+NUM_JOHTO_ACTIVE_MAPS\s+EQU\s+(\d+)', constants).group(1))

@@ -8,6 +8,10 @@ WALL cells. Not a Game Boy emulator: the role readers are backed by the
 identical Gold role-grid byte files and the warp executor by the P audit.
 """
 from __future__ import annotations
+try:
+    from .rpp_version import version_at_least
+except ImportError:  # direct CLI execution
+    from rpp_version import version_at_least
 
 import argparse
 import re
@@ -172,7 +176,7 @@ def audit(root: Path = ROOT, overrides: dict[str, str | bytes] | None = None):
 
     sources = {p: read(p).decode() for p in (OUT, CORE, DEEP)}
     version = read('data/game_version.asm').decode()
-    require(any(f'db "{v}@"' in version for v in ('REF-374U','REF-374V','REF-374W','REF-374X','REF-374Y','REF-374Z','REF-375A','REF-375B','REF-374', 'REF-375N', 'REF-375P', 'REF-375Q', 'REF-375R', 'REF-375', 'REF-376E', 'REF-376K', 'REF-376O', 'REF-376P', 'REF-376')), 'new development label')
+    require(version_at_least(version, 'REF-374U'), 'new development label')
     # Bind the actual role-byte payload to the unchanged Gold original.
     for map_name, (gold, mid, path, entry, want) in MAPS.items():
         roles = read(SOURCE + gold + '.gold_roles.bin')

@@ -9,6 +9,11 @@ import argparse
 from pathlib import Path
 import re
 
+try:
+    from .rpp_version import version_at_least
+except ImportError:
+    from rpp_version import version_at_least
+
 BORDERS = {
     'ice_path_1f_runtime_367e.asm': ('JohtoIcePath1FObjects367E::', 0x09),
     'ice_path_b1f_runtime_367k.asm': ('JohtoIcePathB1FObjects367K::', 0x19),
@@ -35,7 +40,7 @@ def audit(root: Path, overrides: dict[str, str] | None = None) -> list[str]:
     bst = (root / 'gfx/blocksets/johto_ice_path_gold.bst').read_bytes()
     if len(bst) != 64*16 or bst[9*16:10*16] != bytes([18]*16) or bst[25*16:26*16] != bytes([6,7,6,7,22,23,22,23]*2):
         errors.append('Gold tileset block 09/19 changed: ground/rock semantics unsafe')
-    if 'db "REF-369@"' not in (root/'data/game_version.asm').read_text():
+    if not version_at_least((root/'data/game_version.asm').read_text(), 'REF-369F'):
         errors.append('REF-369F version absent')
     return errors
 

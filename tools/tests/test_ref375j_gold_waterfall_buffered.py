@@ -4,6 +4,7 @@ Source/static/model-only; not a Game Boy ROM/VRAM execution proof.
 Read the supplied Gold 1.01 archive directly if present in the workspace,
 otherwise assert the locally audited Gold frame contract in source.
 """
+from tools.rpp_version import version_at_least
 from pathlib import Path
 import hashlib
 import re
@@ -28,7 +29,7 @@ def inspect(src):
     def ensure(ok, reason):
         if not ok: problems.append(reason)
     code = src['vb'].split('JohtoMtMortarAnimateCaveWater374M:',1)[1].split('; This is the last vblank',1)[0]
-    ensure(any(f'db "{v}"' in src['version'] for v in ('REF-375K@', 'REF-375L@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@', 'REF-375L@')), '375K/L/M developer version')
+    ensure(version_at_least(src['version'], 'REF-375K'), '375K/L/M developer version')
     for token in (
         'cp JOHTO_RUNTIME_MAP_HANDLE', 'cp MAP_REGION_JOHTO',
         'cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID',
@@ -155,11 +156,16 @@ def test_mutation_caught(part,old,new):
 def test_gold_101_local_reference_if_available():
     """Local user-provided Gold 1.01 source is authoritative for frame order."""
     import zipfile
-    archive = ROOT.parent / 'pokegold_1.01.zip'
-    if not archive.exists():
-        pytest.skip('Original Gold 1.01 archive is an external development reference')
-    with zipfile.ZipFile(archive) as z:
-        data = z.read('data/tileset_anims.asm').decode('utf-8')
+    import os
+    gold_root = os.environ.get('GOLD_SOURCE_ROOT') or os.environ.get('JOHTO_GOLD_SOURCE')
+    if gold_root:
+        data = (Path(gold_root) / 'data/tileset_anims.asm').read_text()
+    else:
+        archive = ROOT.parent / 'pokegold_1.01.zip'
+        if not archive.exists():
+            pytest.skip('Original Gold 1.01 archive is an external development reference')
+        with zipfile.ZipFile(archive) as z:
+            data = z.read('data/tileset_anims.asm').decode('utf-8')
     section = data.split('TilesetDarkCaveAnim:',1)[1].split('TilesetIcePathAnim:',1)[0]
     frames = [line.strip().removeprefix('tileframe ').strip() for line in section.splitlines()
               if line.strip().startswith('tileframe ')]

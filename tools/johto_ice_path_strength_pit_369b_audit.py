@@ -5,6 +5,10 @@ No ROM is assembled. This checks active ABI, original Gold coordinates,
 source-vs-destination event flags, boulder collision and bank3 byte budget.
 """
 from __future__ import annotations
+try:
+    from .rpp_version import version_at_least
+except ImportError:  # direct CLI execution
+    from rpp_version import version_at_least
 import argparse
 import re
 from pathlib import Path
@@ -97,7 +101,7 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
        'Gold B2F PIT arrival coordinates must be real but never reverse-trigger')
     ck('ld a, GSSFX_BURNED_TOWER_STRENGTH' in b1 and 'ld a, SFX_STRENGTH' not in b1,
        'Gold Strength sound constant must exist in the current sound table')
-    ck(any(f'db "{v}"' in read('data/game_version.asm') for v in ('REF-369B@', 'REF-369C@', 'REF-369D@', 'REF-369E@', 'REF-369F@', 'REF-369G@', 'REF-369H@', 'REF-369I@', 'REF-369@', 'REF-376O@', 'REF-376P@', 'REF-376@')),
+    ck(version_at_least(read('data/game_version.asm'), 'REF-369B'),
        'REF-369B/369C WIP development label missing')
     return problems
 

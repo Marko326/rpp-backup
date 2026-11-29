@@ -2,6 +2,7 @@
 
 Source-level plus pure timing/bitplane models only. No ROM/emulator claim.
 """
+from tools.rpp_version import version_at_least
 from pathlib import Path
 import re
 import pytest
@@ -53,7 +54,7 @@ def permitted(ly, mode, vram_bank):
 
 def test_gates_before_any_vram_read_or_write():
     assert inspect(src()) == []
-    assert any(v in (ROOT/'data/game_version.asm').read_text() for v in ('REF-375K@', 'REF-375L@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@', 'REF-375L@'))
+    assert version_at_least((ROOT / 'data/game_version.asm').read_text(), 'REF-375K')
 
 
 @pytest.mark.parametrize('ly,mode,bank,expected', [

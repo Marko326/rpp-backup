@@ -72,3 +72,16 @@ def test_guard_must_still_use_2_cell_delta():
            '.left\n    dec b\n    dec b',
            '.left\n    dec b\n    inc b',
            'Gold two-cell RIGHT/LEFT/DOWN')
+
+
+def test_wrapper_cannot_disconnect_ice_input():
+    broken('engine/johto_ice_path_slide_368f.asm',
+           '    call JohtoIcePathInjectSlideInput368F',
+           '    nop ; call JohtoIcePathInjectSlideInput368F',
+           'slide handoff/injection')
+
+
+def test_home_cannot_disconnect_special_movement():
+    broken(HOME, 'callab JohtoOverworldInjectSpecialMovement375B',
+           'nop ; callab JohtoOverworldInjectSpecialMovement375B',
+           'slide handoff/injection')

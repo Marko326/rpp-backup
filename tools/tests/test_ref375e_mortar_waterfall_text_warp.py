@@ -5,6 +5,8 @@ text-session closer that POPs START's saved bank and JP's to UpdateSprites.
 We require the exact already-working Surf/Strength menu-exit lifecycle.
 Source-only evidence; not a ROM execution or device proof.
 """
+from tools.rpp_version import replace_active_db
+from tools.rpp_version import version_at_least
 from pathlib import Path
 import pytest
 
@@ -36,7 +38,7 @@ def validate(s):
     def require(cond, reason):
         if not cond:
             errors.append(reason)
-    require(any(f'db "{tag}"' in s['version'] for tag in ('REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@')), 'current CLEAN REF-374 release version')
+    require(version_at_least(s['version'], 'REF-374'), 'current CLEAN REF-374 release version')
     for name in ('a', 'party'):
         marker = '.cannotWaterfall' if name == 'a' else '.notHere'
         fragment = s[name].split('ld hl, UsedWaterfallTxt', 1)[-1].split('\n'+marker+'\n', 1)[0]
@@ -94,13 +96,16 @@ def test_safe_party_text_and_tail_close():
     ('exit', 'jp CloseTextDisplay', 'call CloseTextDisplay'),
     ('exit', 'call ReloadMapData', 'nop'),
     ('prompt', 'Want to use', 'Do you want to use'),
-    ('version', 'REF-376@', 'REF-375F@'),
+    ('version', None, 'db "REF-375F@"'),
+    ('version', None, 'db "REF-BAD@"'),
 ])
 def test_mutated_bad_lifecycle_is_rejected(section, old, new):
     s = sources()
-    if section == 'version' and any(tag in s['version'] for tag in ('REF-376@', 'REF-376P@', 'REF-376O@', 'REF-376K@')):
-        old = next(tag for tag in ('REF-376@', 'REF-376P@', 'REF-376O@', 'REF-376K@') if tag in s['version'])
-        new = 'REF-BAD@'
+    if section == 'version':
+        assert validate(s) == []
+        s['version'] = replace_active_db(s['version'], new)
+        assert 'current CLEAN REF-374 release version' in validate(s)
+        return
     assert old in s[section], (section, old)
     s[section] = s[section].replace(old, new, 1)
     assert validate(s), (section, old)

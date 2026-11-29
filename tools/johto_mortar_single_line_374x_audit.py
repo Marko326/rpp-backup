@@ -5,6 +5,10 @@ Static ASM/label/width audit. Does NOT build or emulate the ROM.
 Overrides allow negative-source fault injection without touching the worktree.
 """
 from __future__ import annotations
+try:
+    from .rpp_version import version_at_least
+except ImportError:  # direct CLI execution
+    from rpp_version import version_at_least
 from pathlib import Path
 import argparse
 import re
@@ -27,7 +31,7 @@ def audit(root: Path, overrides: dict[str, str] | None = None) -> list[str]:
     issues: list[str] = []
     def check(condition: bool, label: str) -> None:
         if not condition: issues.append(label)
-    check(any(f'db "{v}@"' in version for v in ('REF-374X', 'REF-374Y', 'REF-374Z', 'REF-375A', 'REF-375B', 'REF-374', 'REF-375N', 'REF-375P', 'REF-375Q', 'REF-375R', 'REF-375', 'REF-376E', 'REF-376K', 'REF-376O', 'REF-376P', 'REF-376')), '374X-version')
+    check(version_at_least(version, 'REF-374X'), '374X-version')
     # Two distinct special identities remain. Real Gold 1F Inside/Outside map IDs
     # must continue resolving to separate keys; B1F and 2F have normal floors.
     for identity, label, text in EXPECTED:

@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """REF-375N optional Flash entry prompt source audit (NOT a ROM execution test)."""
 from __future__ import annotations
+try:
+    from .rpp_version import version_at_least
+except ImportError:  # direct CLI execution
+    from rpp_version import version_at_least
 import argparse
 import re
 from pathlib import Path
@@ -52,7 +56,7 @@ def audit(root: Path, overrides: dict[str, str] | None = None) -> list[str]:
     early = sign.split('PrimeMapNameSignForWarpPad::',1)[-1].split('UpdateMapNameSign::',1)[0]
     frame = home.split('OverworldLoopLessDelay::',1)[-1].split('call JoypadOverworld',1)[0]
 
-    gate(any(f'db "{v}"' in version for v in ('REF-375@', 'REF-376E@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@')), 'unsupported Flash contract version')
+    gate(version_at_least(version, 'REF-375'), 'unsupported Flash contract version')
     gate('callab TryAutoFlashBeforeMapPalette375N' in bridge and
          bridge.count('callab TryAutoFlashBeforeMapPalette375N') == 1,
          'both physical regions must prepare through one early map-header hook')

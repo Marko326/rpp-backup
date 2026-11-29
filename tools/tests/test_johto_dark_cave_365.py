@@ -1,6 +1,7 @@
 """REF-365 Gold Dark Cave same-floor source gate; no ROM/emulator claims."""
 from pathlib import Path
 import sys
+import re
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -13,10 +14,15 @@ def test_gold_two_regions_and_bidirectional_warps():
     assert result['passed'] >= 49
 
 
-def test_no_smashable_rocks_or_move_logic_added():
+def test_violet_original_smash_rocks_blackthorn_none_and_no_private_move_logic():
+    # REF-373 added the original four Violet rocks via the shared handler.
+    # The old REF-365 no-object condition is no longer the live contract.
     run = (ROOT/'data/johto_dark_cave_stage/REF349_stage2_runtime.asm').read_text()
-    assert 'db 0 ; no signs or Rock Smash objects' in run
-    assert 'db 0 ; no signs/NPCs/items until later' in run
+    violet, blackthorn = run.split('JohtoDarkCaveObjects:',1)[1].split('JohtoDarkCaveBlackthornObjects:',1)
+    coords = re.findall(r'(?m)^\s*object SPRITE_SMASHABLE_ROCK,\s*(\d+),\s*(\d+), STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, \$1', violet)
+    assert [(int(x),int(y)) for x,y in coords] == [(16,14),(27,6),(7,14),(36,31)]
+    assert 'SPRITE_SMASHABLE_ROCK' not in blackthorn
+    assert 'db 0 ; no signs or Rock Smash objects' in blackthorn
     assert 'JohtoDarkCaveRockSmash' not in (ROOT/'engine/johto_dark_cave_stage2.asm').read_text()
 
 
@@ -116,14 +122,14 @@ def test_current_global_registry_guard_rejects_stale_ice_path_map_count(monkeypa
     def broken_read(path, *args, **kwargs):
         result = original(path, *args, **kwargs)
         if path.as_posix().endswith('constants/region_map_constants.asm'):
-            assert 'DEF NUM_JOHTO_ACTIVE_MAPS EQU 70' in result
-            return result.replace('DEF NUM_JOHTO_ACTIVE_MAPS EQU 70',
-                                  'DEF NUM_JOHTO_ACTIVE_MAPS EQU 66', 1)
+            match = re.search(r'(?m)^DEF NUM_JOHTO_ACTIVE_MAPS EQU ([0-9]+)$', result)
+            assert match
+            return result[:match.start(1)] + str(int(match[1])-1) + result[match.end(1):]
         return result
     with monkeypatch.context() as ctx:
         ctx.setattr(Path, 'read_text', broken_read)
         result = audit(ROOT)
-    assert 'current_70_active_maps' in result['errors']
+    assert any('active source descriptor count' in issue for issue in result['errors'])
 
 
 def test_current_global_warp_gate_rejects_dropped_route(monkeypatch):
@@ -140,11 +146,11 @@ def test_current_global_warp_gate_rejects_dropped_route(monkeypatch):
             lines = table.splitlines(keepends=True)
             candidates = [i for i, line in enumerate(lines)
                           if line.lstrip().startswith('db MAP_REGION_JOHTO, JOHTO_')]
-            assert len(candidates) == 192, len(candidates)
+            assert candidates
             lines.pop(candidates[-1])
             return before + sep + ''.join(lines) + sep2 + suffix
         return result
     with monkeypatch.context() as ctx:
         ctx.setattr(Path, 'read_text', broken_read)
         result = audit(ROOT)
-    assert 'current_192_unique_registered_routes' in result['errors']
+    assert 'reviewed_global_warp_inventory' in result['errors']

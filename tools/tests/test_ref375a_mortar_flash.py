@@ -2,6 +2,7 @@
 
 This is a source-level review, not a linked-ROM or runtime-lighting test.
 """
+from tools.rpp_version import active_label, version_at_least
 from pathlib import Path
 import pytest
 
@@ -63,9 +64,9 @@ def validate(s):
 def test_flash_only_all_four_maps_and_dark_cave_unchanged():
     assert validate(scopes()) == []
     version = source("data/game_version.asm")
-    assert any(f'db "{v}"' in version for v in ("REF-375A@", "REF-375B@", "REF-375C@", "REF-375D@", "REF-375E@", "REF-375F@", "REF-375G@", "REF-375H@", "REF-375I@", "REF-375J@", "REF-375K@", "REF-375L@", "REF-374@", "REF-375N@", "REF-375R@", "REF-375@", "REF-376K@", "REF-376O@", "REF-376P@", "REF-376@"))
+    assert version_at_least(version, 'REF-375A')
     # Freeze the original Flash-only stage without forbidding the next milestone.
-    if 'db "REF-375A@"' in version:
+    if active_label(version) == 'REF-375A@':
         assert "JOHTO_MORTAR_WATERFALL_ARMED" not in source("constants/johto_fixed_map_ids.asm")
         assert "dw .surf ; Unused" in source("engine/menu/start_sub_menus.asm")
 

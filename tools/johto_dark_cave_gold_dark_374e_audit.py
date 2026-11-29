@@ -5,6 +5,10 @@ This does not build ROMs or prove visual timing. Requires source-level guards
 for the two active Johto Dark Cave IDs, Flash state, and Gold exact RGB5 data.
 """
 from __future__ import annotations
+try:
+    from .rpp_version import version_at_least
+except ImportError:  # direct CLI execution
+    from rpp_version import version_at_least
 import argparse
 from pathlib import Path
 import re
@@ -22,9 +26,10 @@ def audit(root: Path=ROOT, overrides:dict[str,str]|None=None, gold:Path|None=Non
     c=0
     def chk(cond, name):
         nonlocal c
-        assert cond, name
+        if not (cond):
+            raise AssertionError(name)
         c+=1
-    chk(any(f'db "{v}"' in version for v in ('REF-374E@', 'REF-374F@', 'REF-374G@', 'REF-374H@', 'REF-374I@', 'REF-374J@', 'REF-374L@', 'REF-374M@', 'REF-374N@', 'REF-374O@', 'REF-374P@', 'REF-374U@', 'REF-374V@', 'REF-376O@', 'REF-376P@', 'REF-376@')), 'development version REF-374E/F/G')
+    chk(version_at_least(version, 'REF-374E'), 'development version REF-374E/F/G')
     chk('FadePalJohtoDark349:: db %11111110, %11100100, %11100100' in fade,
         'must preserve dark BG / bright player OBP, no global OBP dimming')
     chk('cp JOHTO_DARK_CAVE\n\tjr z, .gotPaletteList' in sprites and
@@ -84,7 +89,8 @@ def negatives(root=ROOT,gold=None):
           'FadePalJohtoDark349:: db %11111110, %11111110, %11111110'),
     ]
     for filename,old,new in cases:
-        assert old in originals[filename], (filename,old)
+        if not (old in originals[filename]):
+            raise AssertionError((filename,old))
         ov={filename:originals[filename].replace(old,new,1)}
         try: audit(root,ov,gold)
         except AssertionError: pass

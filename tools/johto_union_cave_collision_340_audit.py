@@ -25,7 +25,8 @@ def parse_gold_collisions():
         m=re.search(r'\btilecoll\s+([^;]+);\s*([0-9a-fA-F]{2})',line)
         if m:
             rows[int(m.group(2),16)]=[v.strip() for v in m.group(1).split(',')]
-    assert len(rows)==64
+    if not (len(rows)==64):
+        raise AssertionError('len(rows)==64')
     return rows
 
 COLL=parse_gold_collisions()
@@ -54,7 +55,8 @@ summary={}
 for name in MAPS:
     gold=(GOLD/'maps'/f'{name}.blk').read_bytes()
     run=(ROOT/'maps/johto_pilot'/f'{name}.runtime.blk').read_bytes()
-    assert len(gold)==len(run)==180
+    if not (len(gold)==len(run)==180):
+        raise AssertionError('len(gold)==len(run)==180')
     def role(x,y):
         bid=gold[(y//2)*10+x//2]
         return COLL[bid][(y%2)*2+(x%2)]

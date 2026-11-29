@@ -5,6 +5,10 @@ Static ASM branch/identity and 20-tile-window guard, not a ROM emulator.
 Supports source overrides for negative regression tests.
 """
 from __future__ import annotations
+try:
+    from .rpp_version import version_at_least
+except ImportError:  # direct CLI execution
+    from rpp_version import version_at_least
 import argparse
 from pathlib import Path
 import re
@@ -33,7 +37,7 @@ def audit(root: Path, overrides: dict[str, str] | None = None) -> list[str]:
         if not condition:
             failures.append(key)
 
-    check(any(f'db "{v}@"' in version for v in ('REF-374Z', 'REF-375A', 'REF-375B', 'REF-374', 'REF-375N', 'REF-375P', 'REF-375Q', 'REF-375R', 'REF-375', 'REF-376E', 'REF-376K', 'REF-376O', 'REF-376P', 'REF-376')), '374Z-development-version')
+    check(version_at_least(version, 'REF-374Z'), '374Z-development-version')
     names = {
         '.MortarOutsideName': ONE_F_NAMES[0],
         '.MortarInsideName': ONE_F_NAMES[1],

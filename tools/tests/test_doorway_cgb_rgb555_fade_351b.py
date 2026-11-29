@@ -1,4 +1,5 @@
 from pathlib import Path
+from tools.rpp_version import version_at_least
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -60,8 +61,21 @@ def audit_source(overworld, fade, vblank, wram, hram, version, init):
 
     bg_mapping = vblank.split(".doNextBgPal:", 1)[1].split(".checkSprPalettes", 1)[0]
     obj_mapping = vblank.split("\n.checkDoorwaySprIdentity\n", 1)[1].split("\n.doNextSprColor\n", 1)[0]
-    assert "cp $f9" in bg_mapping and "cp $fe" in bg_mapping and "ld d,$e4" in bg_mapping
-    assert "cp $f9" in obj_mapping and "cp $fe" in obj_mapping and "ld d,$e4" in obj_mapping
+
+    # Bind the entire executable identity selector, not just its label or
+    # its shade constant. A branch skipping the identity write must fail.
+    def instructions(body):
+        return [line.split(';', 1)[0].strip() for line in body.splitlines()
+                if line.split(';', 1)[0].strip()]
+    for name, body in [('Bg', bg_mapping.split('\n.checkFadeIdentity375R\n', 1)[1]),
+                       ('Spr', obj_mapping)]:
+        if name == 'Bg':
+            body = body.split('.doNextBgColor:', 1)[0]
+        expected = ['ldh a,[hDoorwayCGBFadeActive]', 'and a',
+                    f'jr z,.doNext{name}Color', 'ldh a,[rBGP]', 'cp $f9',
+                    f'jr z,.doorway{name}Identity', 'cp $fe',
+                    f'jr nz,.doNext{name}Color', f'.doorway{name}Identity', 'ld d,$e4']
+        assert instructions(body) == expected, f'{name} doorway identity control flow'
 
     prepare = vblank.split("DoorwayFadePreparePalette:\n", 1)[1].split("; Floor-scaled", 1)[0]
     assert "ld de,W2_DoorwayFadeTwoThirdsBuffer" in prepare
@@ -98,7 +112,7 @@ def audit_source(overworld, fade, vblank, wram, hram, version, init):
 
     assert "hDoorwayCGBFadeActive  EQU $FFDE" in hram
     assert "hDoorwayFadeSavedSVBK  EQU $FFDF" in hram
-    assert 'db "REF-364@"' in version
+    assert version_at_least(version, 'REF-364')
     assert "ldh [hDoorwayCGBFadeActive], a" in init
     assert "W2_DoorwayFadeTwoThirdsBuffer + $80 == W2_DoorwayFadeOneThirdBuffer" in wram
     assert "W2_DoorwayFadeOneThirdBuffer + $80 == W2_TilesetPaletteMap" in wram
@@ -193,11 +207,31 @@ def test_negative_injection_leaving_the_doorway_flag_armed_is_rejected():
         )
 
 
-def test_negative_injection_reenabling_dmg_shade_remap_is_rejected():
-    vblank = read("color/vblank.asm").replace("ld d,$e4", "ld d,a", 1)
+@pytest.mark.parametrize("label", [".doorwayBgIdentity", ".doorwaySprIdentity"])
+def test_negative_injection_reenabling_dmg_shade_remap_is_rejected(label):
+    original = read("color/vblank.asm")
+    marker = label + "\n\tld d,$e4"
+    assert original.count(marker) == 1
+    vblank = original.replace(marker, label + "\n\tld d,a", 1)
     with pytest.raises(AssertionError):
         audit_source(
             read("home/overworld.asm"), read("home/fade.asm"), vblank,
             read("color/wram.asm"), read("hram.asm"),
             read("data/game_version.asm"), read("color/init.asm")
         )
+
+
+@pytest.mark.parametrize('name', ['Bg', 'Spr'])
+@pytest.mark.parametrize('old,new', [('jr z,.doorway{n}Identity', 'jr nz,.doorway{n}Identity'),
+    ('cp $fe\n\tjr nz,.doNext{n}Color', 'cp $fe\n\tjr .doNext{n}Color'),
+    ('.doorway{n}Identity\n\tld d,$e4', '.doorway{n}Identity\n\tjr .doNext{n}Color\n\tld d,$e4')])
+def test_identity_control_flow_mutations(name, old, new):
+    original = read('color/vblank.asm')
+    args = [read('home/overworld.asm'), read('home/fade.asm'), original,
+            read('color/wram.asm'), read('hram.asm'), read('data/game_version.asm'), read('color/init.asm')]
+    audit_source(*args)
+    old, new = old.format(n=name), new.format(n=name)
+    assert original.count(old) == 1
+    args[2] = original.replace(old, new, 1)
+    with pytest.raises(AssertionError, match='identity control flow'):
+        audit_source(*args)

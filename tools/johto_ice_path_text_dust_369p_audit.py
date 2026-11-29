@@ -6,6 +6,11 @@ Tests reachable code placement and Gold script contract; not a ROM replay.
 from pathlib import Path
 import argparse
 
+try:
+    from .rpp_version import version_at_least
+except ImportError:
+    from rpp_version import version_at_least
+
 B1 = 'data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm'
 PUSH = 'engine/overworld/push_boulder.asm'
 DUST = 'engine/overworld/johto_gold_strength_dust_369l.asm'
@@ -82,7 +87,7 @@ def audit(root: Path, overrides: dict[str, str] | None = None) -> list[str]:
     req('ld [rOBP1]' not in read(KANTO) and 'ld [rOBP1]' not in dust and
         'ld a, $10 | PAL_OW_EMOJI' in render,
         'never reintroduce Kanto flashing or incorrect Gold palette')
-    req('db "REF-369@"' in read(VERSION), 'REF-369@ version missing')
+    req(version_at_least(read(VERSION), 'REF-369P'), 'minimum REF-369P version missing')
     return failures
 
 

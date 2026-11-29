@@ -8,21 +8,28 @@ never satisfy a live-version gate.
 from __future__ import annotations
 import re
 
+try:
+    from .rpp_version import active_label, canonical_matches, version_at_least
+except ImportError:  # direct CLI execution
+    from rpp_version import active_label, canonical_matches, version_at_least
+
 
 def approved_phase(version_source: str, constants_source: str, minimum_maps: int,
                    minimum_ref: int = 312) -> bool:
-    # Only match an actual db instruction, not a past REF-NNN@ comment.
-    labels = re.findall(r'(?m)^\s*db\s+"([^"\n]+)"\s*(?:;[^\n]*)?$', version_source)
-    if len(labels) != 1:
+    # One shared parser / ordering for all live REF gates. A numeric minimum
+    # admits development letters at that number, as before.
+    if not version_at_least(version_source, f'REF-{minimum_ref}A'):
         return False
-    version = re.fullmatch(r'REF-(\d{3})[A-Z]?@', labels[0])
-    if version is None or int(version.group(1)) < minimum_ref:
+    label = active_label(version_source)
+    # Preserve old REF-5.62.NNN annotations for historical synthetic fixtures.
+    # The new canonical format must agree exactly, including its suffix.
+    legacy = re.findall(r'(?m)^\s*;\s*Canonical project version REF-5\.62\.(\d+)\b', version_source)
+    declarations = re.findall(r'(?mi)^[ \t]*;[ \t]*Canonical[ \t]+project[ \t]+version\b', version_source)
+    if len(declarations) > 1 or len(legacy) > 1:
         return False
-
-    # Full source files document the canonical release.  Small synthetic
-    # fixtures need not carry that comment, but a present one must agree.
-    canonical = re.findall(r'Canonical project version REF-5\.62\.(\d+)\b', version_source)
-    if len(canonical) > 1 or (canonical and int(canonical[0]) != int(version.group(1))):
+    if legacy and int(legacy[0]) != int(re.match(r'REF-(\d+)', label)[1]):
+        return False
+    if declarations and not legacy and not canonical_matches(version_source):
         return False
 
     counts = re.findall(r'(?m)^DEF\s+NUM_JOHTO_ACTIVE_MAPS\s+EQU\s+(\d+)\b', constants_source)

@@ -144,11 +144,18 @@ def selftest():
             table.write_text('JohtoActiveGSCMusic::\n' + ''.join(f' db {i}\n' for i in rows) +
                              'JohtoActiveGSCMusicEnd::\n'
                              'ASSERT JohtoActiveGSCMusicEnd - JohtoActiveGSCMusic == NUM_JOHTO_ACTIVE_MAPS\n')
-        write([1, 2, 3]); assert not inspect(root)[0]
-        write([1, 2]); assert any('got 2 bytes, expected 3' in x for x in inspect(root)[0])
-        write([1, 2, 3, 4]); assert any('got 4 bytes, expected 3' in x for x in inspect(root)[0])
+        write([1, 2, 3])
+        if not (not inspect(root)[0]):
+            raise AssertionError('not inspect(root)[0]')
+        write([1, 2])
+        if not (any('got 2 bytes, expected 3' in x for x in inspect(root)[0])):
+            raise AssertionError("any('got 2 bytes, expected 3' in x for x in inspect(root)[0])")
+        write([1, 2, 3, 4])
+        if not (any('got 4 bytes, expected 3' in x for x in inspect(root)[0])):
+            raise AssertionError("any('got 4 bytes, expected 3' in x for x in inspect(root)[0])")
         table.write_text('JohtoActiveGSCMusic::\n db 1\nJohtoActiveGSCMusicEnd::\n')
-        assert any('MISSING:' in x for x in inspect(root)[0])
+        if not (any('MISSING:' in x for x in inspect(root)[0])):
+            raise AssertionError("any('MISSING:' in x for x in inspect(root)[0])")
     print('SELF-TEST PASS: matched, missing row, extra row, removed ASSERT')
 
 

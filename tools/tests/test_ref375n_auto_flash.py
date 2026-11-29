@@ -1,4 +1,5 @@
 """REF-375N optional cave Flash: source gates and negative mutations."""
+from tools.rpp_version import replace_active_db
 from pathlib import Path
 import pytest
 from tools.johto_auto_flash_375n_audit import FILES, JOHTO, audit
@@ -64,13 +65,17 @@ def test_optional_flash_contract():
     (FILES[5], 'bit 7, a\n\tret nz', 'bit 7, a\n\tret z'),
     (FILES[6], 'ASSERT wFlashCaveVisitState == $cc95', 'ASSERT wFlashCaveVisitState == $cc96'),
     (FILES[3], 'callab JohtoFlashEligibility349', 'nop'),
-    (FILES[4], 'db "REF-376@"', 'db "REF-374@"'),
+    (FILES[4], None, 'db "REF-374@"'),
     *[(FILES[1], 'cp ' + ident, 'cp BAD_ID_' + str(i)) for i, ident in enumerate(JOHTO)],
     (FILES[1], 'cp ROCK_TUNNEL_1', 'cp ROUTE_1'),
     (FILES[1], 'cp ROCK_TUNNEL_2', 'cp ROUTE_2'),
 ])
 def test_regression_mutations(path, old, new):
     src = (ROOT/path).read_text()
+    if path == FILES[4] and old is None:
+        assert audit(ROOT) == []
+        assert audit(ROOT, {path: replace_active_db(src, new)})
+        return
     assert old in src, (path, old)
     if path == FILES[1] and ('ObtainedKantoBadges' in old or old.startswith('cp JOHTO_') or old.startswith('cp ROCK_TUNNEL_')):
         start = src.index('TryAutoFlashBeforeMapPalette375N::')

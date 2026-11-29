@@ -10,6 +10,11 @@ from collections import Counter
 from pathlib import Path
 import re
 
+try:
+    from .rpp_version import version_at_least
+except ImportError:
+    from rpp_version import version_at_least
+
 MAPS = {
     'IcePath1F': ('ice_path_1f_runtime_367e.asm', 'JohtoIcePath1FIsIce368F', 'JohtoIcePath1FRoleAt367F', (40, 36)),
     'IcePathB1F': ('ice_path_b1f_runtime_367k.asm', 'JohtoIcePathB1FIsIce368F', 'JohtoIcePathB1FRoleAt367K', (20, 36)),
@@ -51,7 +56,7 @@ def audit(root: Path, overrides: dict[str, str] | None = None) -> tuple[list[str
     movement = get('engine/overworld/movement.asm')
     facing = get('data/facing.asm')
 
-    ck('db "REF-369@"' in get('data/game_version.asm'), 'development game version not advanced to REF-368@')
+    ck(version_at_least(get('data/game_version.asm'), 'REF-368F'), 'minimum REF-368F required')
     ck('SECTION "Johto Ice Path Auto Slide 368F", ROMX' in main and
        'INCLUDE "engine/johto_ice_path_slide_368f.asm"' in main and
        'ice_path_slide_state_367d.asm"' not in main,
@@ -62,16 +67,20 @@ def audit(root: Path, overrides: dict[str, str] | None = None) -> tuple[list[str
     ck('ld [wIcePathSlideHeading], a' in clear and
        'callba ClearVariablesOnEnterMap' in home.split('EnterMap::', 1)[-1].split('OverworldLoop::', 1)[0],
        'map changes/warp arrivals must clear sliding state')
-    ck(bool(re.search(r'call JoypadOverworld[^\n]*\n\s*;[^\n]*\n\s*;[^\n]*\n\s*callab JohtoIcePathInjectSlideInput368F\s+callba SafariZoneCheck',home)),
+    home_code = '\n'.join(line.split(';', 1)[0] for line in home.splitlines())
+    wrapper = section(slide, 'JohtoOverworldInjectSpecialMovement375B', 'JohtoIcePathInjectSlideInput368F')
+    wrapper_code = '\n'.join(line.split(';', 1)[0] for line in wrapper.splitlines())
+    ck(bool(re.search(r'call JoypadOverworld\s+callab JohtoOverworldInjectSpecialMovement375B\s+callba SafariZoneCheck', home_code)) and
+       bool(re.search(r'\.movement\s+call JohtoIcePathInjectSlideInput368F\s+callab JohtoMortarWaterfallInjectInput375B\s+ret\s*$', wrapper_code)),
        'slide input must be injected after script/real Joypad at the completed-step boundary')
     ck(bool(re.search(r'ld a,\[wWalkCounter\]\s+and a\s+jp nz,CheckMapConnections[^\n]*\n;[^\n]*\n\s*;[^\n]*\n\s*callab JohtoIcePathArmAfterStep368F',home)),
        'slide state must arm only after AdvancePlayerSprite finishes the real walk')
     col = home.split('CollisionCheckOnLand::', 1)[-1].split('CheckTilePassable::', 1)[0]
-    ck(bool(re.search(r'\.collision\s+;[^\n]*\n\s*;[^\n]*\n\s*xor a\s+ld \[wIcePathSlideHeading\], a',col)),
+    ck(bool(re.search(r'\.collision\s+callab JohtoMortarWaterfallStop375B\s+xor a\s+ld \[wIcePathSlideHeading\], a', '\n'.join(line.split(';', 1)[0] for line in col.splitlines()))),
        'normal collision failure must disarm ICE, avoiding infinite wall/sprite pushing')
     ck(bool(re.search(r'\.battleOccurred\s+.*?ld \[hJoyHeld\],a\s+ld \[wIcePathSlideHeading\],a',home,re.S)),
        'battle/script entry must disarm ICE movement')
-    arm=section(slide,'JohtoIcePathArmAfterStep368F','JohtoIcePathInjectSlideInput368F')
+    arm=section(slide,'JohtoIcePathArmAfterStep368F','JohtoIcePathArmAfterLedge374I')
     inj=section(slide,'JohtoIcePathInjectSlideInput368F','JohtoIcePathPlayerOnIce368F')
     read=section(slide,'JohtoIcePathPlayerOnIce368F')
     ck(all(t in arm for t in ('bit 7, a ; scripted movement', 'bit 6, a ; jumping',
@@ -90,7 +99,8 @@ def audit(root: Path, overrides: dict[str, str] | None = None) -> tuple[list[str
            (key == 'DOWN' and 'cp PLAYER_DIR_DOWN' in inj and 'ld a, D_DOWN' in inj),
            f'invalid remembered direction test for {key}')
         ck('ld a, D_'+key in inj, f'{key} heading must map to matching joypad bit')
-    ck('cp JOHTO_RUNTIME_MAP_HANDLE' in read and 'cp MAP_REGION_JOHTO' in read and
+    reader_code = '\n'.join(line.split(';', 1)[0] for line in read.splitlines())
+    ck(bool(re.search(r'ld a, \[wCurMap\]\s+cp JOHTO_RUNTIME_MAP_HANDLE\s+jp nz, \.notIce\s+ld a, \[wCurRegion\]\s+cp MAP_REGION_JOHTO\s+jp nz, \.notIce\s+ld a, \[wCurLocalMapID\]', reader_code)) and
        all('cp '+ident in read for ident in ('JOHTO_ICE_PATH_1F_LOCAL_ID',
            'JOHTO_ICE_PATH_B1F_LOCAL_ID','JOHTO_ICE_PATH_B2F_MAHOGANY_SIDE_LOCAL_ID',
            'JOHTO_ICE_PATH_B2F_BLACKTHORN_SIDE_LOCAL_ID','JOHTO_ICE_PATH_B3F_LOCAL_ID')),

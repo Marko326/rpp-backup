@@ -1,5 +1,6 @@
 """REF-351C doorway-only fast 2bpp graphics transfer contract (static)."""
 from pathlib import Path
+from tools.rpp_version import version_at_least
 import re
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -69,7 +70,7 @@ def test_map_guard_released_only_after_player_graphics():
 
 
 def test_version_and_old_map_hdma_are_untouched():
-    assert 'db "REF-364@"' in src("data/game_version.asm")
+    assert version_at_least(src("data/game_version.asm"), 'REF-364')
     body = src("color/refreshmaps.asm")
     assert body.count("call .copyDoorwayMapRowsHDMA") == 2
     assert "ld a,$80 ; one 16-byte HBlank DMA block" in body

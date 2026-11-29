@@ -4,6 +4,7 @@ These tests do not emulate a ROM or prove frame-accurate movement. The state
 machine is compared with Gold terrain for each quadrant cell and every guard
 is deliberately corrupted to make sure a missing safety condition fails.
 """
+from tools.rpp_version import version_at_least
 from pathlib import Path
 import pytest
 
@@ -44,7 +45,7 @@ def validate(s):
                  'cp 2 ; Waterfall is entered from the Surf state only',
                  'call JohtoMtMortarOutsideRoleAhead374L','cp 9 ; Gold WATERFALL only'):
         check(term in t, f'target missing {term}')
-    if any(v in s['version'] for v in ('REF-375D@', 'REF-375E@', 'REF-375F@', 'REF-375G@', 'REF-375H@', 'REF-375I@', 'REF-375J@', 'REF-375K@', 'REF-375L@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@')):
+    if version_at_least(s['version'], 'REF-375D'):
         check('JohtoMortarWaterfallBadgeAllowed375B' not in s['cave'], 'no Waterfall badge helper')
     else:
         check('bit 7, a ; Rising Badge' in s['cave'], 'legacy Rising Badge gate')
@@ -52,12 +53,13 @@ def validate(s):
                  'bit 7, a ; never steal input from scripted movement',
                  'bit 6, a ; never override a ledge jump',
                  'cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID','cp 2',
-                 'ld a, D_UP | B_BUTTON','ld [hJoyHeld], a',
+                 'ld a, D_UP','ld [hJoyHeld], a',
                  'ld [hJoyPressed], a','ld [hJoyReleased], a'):
         check(term in s['inject'],f'forced movement {term}')
+    check('B_BUTTON' not in s['inject'], 'forced waterfall must not request fast Surf')
     check('call JohtoMtMortarOutsideRoleAt374L' in s['after'] and 'cp 9' in s['after'], 'stop on top-water')
     for key in ('land','surf'):
-        if any(v in s['version'] for v in ('REF-375C@', 'REF-375D@', 'REF-375E@', 'REF-375F@', 'REF-375G@', 'REF-375H@', 'REF-375I@', 'REF-375J@', 'REF-375K@', 'REF-375L@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@')):
+        if version_at_least(s['version'], 'REF-375C'):
             # New Gold CURRENT_DOWN feedback allows controlled waterfall entry
             # from genuine Surf cells; ascent still requires the MOVING state.
             scoped = (s[key].split('\n.ordinaryTarget\n', 1)[1].split('\n.ordinaryRole\n', 1)[0]
@@ -75,7 +77,7 @@ def validate(s):
     check('callab JohtoMortarWaterfallTarget375B' in s['a'] and 'ld d, WATERFALL' in s['a'] and
           'call HasPartyMove' in s['a'] and
           ('callab JohtoMortarWaterfallBadgeAllowed375B' in s['a']
-           if not any(v in s['version'] for v in ('REF-375D@', 'REF-375E@', 'REF-375F@', 'REF-375G@', 'REF-375H@', 'REF-375I@', 'REF-375J@', 'REF-375K@', 'REF-375L@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@')) else
+           if not version_at_least(s['version'], 'REF-375D') else
            'JohtoMortarWaterfallBadgeAllowed375B' not in s['a']),
           'A-button known-move and badge policy')
     check(('callba JohtoMortarWaterfallMenu375B' in s['menu'] or 'callba JohtoMortarWaterfallPartyAction375F' in s['menu']) and 'dw .waterfall' in s['menu'], 'party menu route')
@@ -86,7 +88,7 @@ def validate(s):
     check('call JohtoIcePathInjectSlideInput368F' in s['ice'] and
           'callab JohtoMortarWaterfallInjectInput375B' in s['ice'], 'ice path unaffected')
     check('wWaterfallClimbing::' in s['wram'] and 'wPokedexViewForm::' in s['wram'], 'existing WRAM alias')
-    check(any(f'db "{tag}"' in s['version'] for tag in ('REF-375B@','REF-375C@','REF-375D@','REF-375E@','REF-375F@','REF-375G@','REF-375H@','REF-375I@','REF-375J@','REF-375K@','REF-375L@','REF-374@','REF-375N@','REF-375R@','REF-375@','REF-376K@','REF-376O@','REF-376P@','REF-376@')), 'version')
+    check(version_at_least(s['version'], 'REF-375B'), 'version')
     return e
 
 
@@ -105,7 +107,7 @@ def test_waterfall_code_guards_and_unchanged_gold_roles():
  ('target','cp 9 ; Gold WATERFALL only','cp 2'),
  ('inject','bit 7, a ; never steal input from scripted movement','bit 5, a'),
  ('inject','bit 6, a ; never override a ledge jump','bit 5, a'),
- ('inject','ld a, D_UP | B_BUTTON','ld a, D_DOWN | B_BUTTON'),
+ ('inject','ld a, D_UP','ld a, D_DOWN'),
  ('after','cp 9','cp 2'),
  ('land','cp JOHTO_MORTAR_WATERFALL_MOVING','cp JOHTO_MORTAR_WATERFALL_ARMED'),
  ('surf','cp PLAYER_DIR_UP','cp PLAYER_DIR_DOWN'),

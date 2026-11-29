@@ -4,6 +4,7 @@
 POP's the saved bank and never returns normally. Guard this structural ABI and
 preserve the existing location, badge and move checks. Source-only audit.
 """
+from tools.rpp_version import version_at_least
 from pathlib import Path
 import pytest
 
@@ -33,7 +34,7 @@ def validate(s):
     def need(ok, why):
         if not ok:
             errors.append(why)
-    need(any(f'db "{tag}"' in s['version'] for tag in ('REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@')), 'current CLEAN REF-374 release label')
+    need(version_at_least(s['version'], 'REF-374'), 'current CLEAN REF-374 release label')
     need('callba JohtoMortarWaterfallPartyAction375F' in s['success'], 'Party dispatch to ROMX helper')
     need('jp nc,.loop' in s['success'], 'Failure returns to Party without closing')
     need([line.split(';',1)[0].strip() for line in s['success'].splitlines() if line.split(';',1)[0].strip()] == ['callba JohtoMortarWaterfallPartyAction375F', 'jp nc,.loop', 'call GBPalWhiteOutWithDelay3'], 'Success must white-out then fall through to standard close')

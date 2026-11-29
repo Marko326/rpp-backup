@@ -1,4 +1,5 @@
 """Gold Mt Mortar return behavior + purposeful regression injections (no ROM)."""
+from tools.rpp_version import replace_active_db
 from pathlib import Path
 import sys
 import pytest
@@ -24,8 +25,6 @@ def test_full_mortar_return_contract():
 def test_mutation_rejected(rel,old,new):
     txt=(ROOT/rel).read_text()
     # The release and its next development candidate share this geometry contract.
-    if rel == 'data/game_version.asm' and ('db "REF-376@"' in txt or 'db "REF-376P@"' in txt or 'db "REF-376O@"' in txt or 'db "REF-376K@"' in txt):
-        old = 'db "REF-376@"' if 'db "REF-376@"' in txt else 'db "REF-376P@"' if 'db "REF-376P@"' in txt else 'db "REF-376O@"' if 'db "REF-376O@"' in txt else 'db "REF-376K@"'
-    assert old in txt, 'mutation must actually change the source'
+    assert rel == 'data/game_version.asm' or old in txt, 'mutation must actually change the source'
     with pytest.raises(AssertionError):
-        verify(ROOT,{rel:txt.replace(old,new,1)})
+        verify(ROOT,{rel:(replace_active_db(txt, new) if rel == 'data/game_version.asm' else txt.replace(old,new,1))})

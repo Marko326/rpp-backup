@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """REF-374I: source and Gold-role audit of hop->ICE handoff (not a ROM emulator)."""
 from __future__ import annotations
+try:
+    from .rpp_version import version_at_least
+except ImportError:  # direct CLI execution
+    from rpp_version import version_at_least
 import argparse
 from pathlib import Path
 import re
@@ -88,7 +92,7 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
        'callab JohtoIcePathArmAfterStep368F' in home and
        re.search(r'\.collision\s+(?:callab JohtoMortarWaterfallStop375B\s+)?;[^\n]*\n\s*;[^\n]*\n\s*xor a\s+ld \[wIcePathSlideHeading\], a',home) is not None,
        'forced ICE steps must retain normal collision and disarm on wall/sprite')
-    ck(any(f'db "{v}"' in read('data/game_version.asm') for v in ('REF-374I@', 'REF-374J@', 'REF-374L@', 'REF-374M@', 'REF-374N@', 'REF-374O@', 'REF-374P@', 'REF-374U@', 'REF-374V@', 'REF-375A@', 'REF-375B@')), 'expected REF-374I/J development version')
+    ck(version_at_least(read('data/game_version.asm'), 'REF-374I'), 'expected REF-374I/J development version')
     ck('johto_ice_path_ledge_slide_374i_audit.py' in read('tools/validate_current_project.py'),
        'new regression must be included in standard validation entry')
     expected_labels = {

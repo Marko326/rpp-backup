@@ -2,6 +2,11 @@
 """REF-369L: Gold Johto dust and quiet Kanto guard; replaces REF-369K audit."""
 from pathlib import Path
 import argparse
+
+try:
+    from .rpp_version import version_at_least
+except ImportError:
+    from rpp_version import version_at_least
 PUSH='engine/overworld/push_boulder.asm'
 DUST='engine/overworld/ssanne.asm'
 VERSION='data/game_version.asm'
@@ -29,7 +34,7 @@ def audit(root:Path,overrides=None):
  dust=read(DUST)
  if 'AnimateBoulderDustQuiet369K::\n\tld a, $81' not in dust:errors.append('quiet Kanto dust missing')
  if 'ld [rOBP1]' in dust:errors.append('global Strength palette cycle is still present')
- if 'db "REF-369@"' not in read(VERSION):errors.append('current label missing')
+ if not version_at_least(read(VERSION), 'REF-369K'):errors.append('current label missing')
  return errors
 if __name__=='__main__':
  ap=argparse.ArgumentParser();ap.add_argument('--root',default='.');errs=audit(Path(ap.parse_args().root));

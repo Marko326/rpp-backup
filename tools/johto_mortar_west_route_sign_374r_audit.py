@@ -5,6 +5,10 @@ Offline source / directed-role graph check, NOT an emulator or a proof that
 all visible paths are walkable on device. No ROM is built by this tool.
 """
 from __future__ import annotations
+try:
+    from .rpp_version import version_at_least
+except ImportError:  # direct CLI execution
+    from rpp_version import version_at_least
 import argparse
 from collections import deque
 from pathlib import Path
@@ -29,7 +33,7 @@ def check(root=ROOT, overrides=None):
     name=txt(MAPSIGN)
     body=name.split('UpdateMapNameSign::',1)[1].split('.CompareNamePointer',1)[0]
     sign_block=body.split('ld a, [wMapNameSignFloor]',1)[-1].split('\n.newLandmark\n',1)[0]
-    ck('target-version', any(tag in txt('data/game_version.asm') for tag in ('REF-374R@','REF-374S@','REF-374U@','REF-374V@','REF-374W@', 'REF-374X@', 'REF-374Y@', 'REF-374Z@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-376E@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@')))
+    ck('target-version', version_at_least(txt('data/game_version.asm'), 'REF-374R'))
     ck('current-raw-map-change-detected', 'call .GetIdentityKey' in body and 'ld [wMapNameSignLastMap], a' in body)
     ck('popup-only-on-identity-change', 'jr nz, .mapChanged' in body and
        'cp b\n\tjr nz, .newLandmark' in body and 'jp .sameLandmark' in sign_block)

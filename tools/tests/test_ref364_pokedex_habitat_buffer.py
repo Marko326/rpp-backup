@@ -11,10 +11,25 @@ from pathlib import Path
 import re
 
 import pytest
+from tools.rpp_version import version_at_least
 
 ROOT = Path(__file__).resolve().parents[2]
 CAPACITY = 30
 LOGICAL_EXTRA_MAX = 2
+# Existing encounter map identities must not disappear merely because new maps
+# were added. New map IDs are still fully checked against the same buffer.
+ACCEPTED_MAPS = frozenset("""
+ROUTE_1 ROUTE_2 ROUTE_3 ROUTE_4 ROUTE_5 ROUTE_6 ROUTE_7 ROUTE_8 ROUTE_9 ROUTE_10
+ROUTE_11 ROUTE_12 ROUTE_13 ROUTE_14 ROUTE_15 ROUTE_16 ROUTE_17 ROUTE_18 ROUTE_19
+ROUTE_20 ROUTE_21 ROUTE_22 ROUTE_23 ROUTE_24 ROUTE_25 VIRIDIAN_FOREST MT_MOON_1
+MT_MOON_2 MT_MOON_3 ROCK_TUNNEL_1 POWER_PLANT MT_MOON_SQUARE VICTORY_ROAD_1
+POKEMONTOWER_1 POKEMONTOWER_2 POKEMONTOWER_3 POKEMONTOWER_4 POKEMONTOWER_5
+POKEMONTOWER_6 POKEMONTOWER_7 SEAFOAM_ISLANDS_2 SEAFOAM_ISLANDS_3 SEAFOAM_ISLANDS_4
+SEAFOAM_ISLANDS_5 MANSION_1 SEAFOAM_ISLANDS_1 VICTORY_ROAD_2 DIGLETTS_CAVE
+VICTORY_ROAD_3 MANSION_2 MANSION_3 MANSION_4 SAFARI_ZONE_EAST SAFARI_ZONE_NORTH
+SAFARI_ZONE_WEST SAFARI_ZONE_CENTER UNKNOWN_DUNGEON_2 UNKNOWN_DUNGEON_3
+UNKNOWN_DUNGEON_1 ROCK_TUNNEL_2
+""".split())
 
 
 def source(name):
@@ -44,20 +59,46 @@ def active_lines(text, hard):
     assert branch is None, "unterminated encounter conditional"
 
 
+def encounter_includes(wild):
+    # Use the actual active INCLUDE directives, not a guessed folder name.
+    includes = []
+    for raw in wild.splitlines():
+        line = raw.split(';', 1)[0].strip()
+        if not line.startswith('INCLUDE'):
+            continue
+        match = re.fullmatch(r'INCLUDE\s+"([^"\n]+)"', line)
+        assert match, f'unsupported encounter INCLUDE: {line}'
+        path = Path(match[1])
+        assert not path.is_absolute() and '..' not in path.parts, path
+        includes.append(match[1])
+    assert includes and len(set(includes)) == len(includes), 'missing/duplicate encounter includes'
+    return includes
+
+
+def encounter_source(path):
+    assert (ROOT / path).is_file(), (
+        f'Wild encounter source missing from project export: {path}; '
+        'supply the actual RPP source before claiming habitat capacity verified')
+    return source(path)
+
+
 def parse_encounters(hard):
     wild = source("data/wild_mons.asm")
-    table_text = wild.split("WildDataTable:", 1)[1].split("\n\tdb $ff", 1)[0]
-    maps = re.findall(r"^\s*wild_data\s+(\w+),\s*(\w+)\s*$", table_text, re.M)
+    body = wild.split("WildDataTable:", 1)[1]
+    table_text, end, _ = body.partition("\n\tdb $ff")
+    assert end, "missing encounter table terminator"
+    records = [line.split(';', 1)[0].strip() for line in table_text.splitlines()]
+    records = [line for line in records if line]
+    parsed = [re.fullmatch(r'wild_data\s+(\w+),\s*(\w+)', line) for line in records]
+    assert all(parsed), 'unsupported active wild-data table row'
+    maps = [match.groups() for match in parsed]
     assert maps and len(set(map_id for map_id, _ in maps)) == len(maps)
-    assert not re.search(r"^\s*(?:IF|ELSE|ENDC)\b", table_text, re.M)
-
-    # Only source encounter files in the active WildDataTable INCLUDE list.
-    included = re.findall(r'^INCLUDE "(data/wildPokemon/[^\"]+)"', wild, re.M)
+    included = encounter_includes(wild)
     entries = {}
     for path in included:
         current = None
         values = []
-        for line in active_lines(source(path), hard):
+        for line in active_lines(encounter_source(path), hard):
             label = re.fullmatch(r"([A-Za-z_]\w*):", line)
             if label:
                 if current is not None:
@@ -140,22 +181,26 @@ def test_scan_code_skips_remaining_slots_but_keeps_land_water_separate():
 
 
 def test_source_scope_and_version():
-    wild = source("data/wild_mons.asm")
-    # _RED and _BLUE share the same Kanto habitat data in this REF snapshot.
-    assert not re.search(r"\b(?:_RED|_BLUE)\b", wild)
-    assert all(not re.search(r"\b(?:_RED|_BLUE)\b", source(path))
-               for path in re.findall(r'^INCLUDE "(data/wildPokemon/[^\"]+)"', wild, re.M))
-    assert 'db "REF-364@"' in source("data/game_version.asm")
+    assert version_at_least(source("data/game_version.asm"), "REF-364"), "minimum REF-364 required"
     # Keep capacity checks where the logical second layer owns them.
     townmap = source("main.asm")
     assert "ld c, 29 ; keep one of wBuffer's 30 bytes reserved" in townmap
+
+
+def test_encounter_sources_share_red_blue_data():
+    wild = source("data/wild_mons.asm")
+    # _RED and _BLUE share the same Kanto habitat data in this REF snapshot.
+    assert not re.search(r"\b(?:_RED|_BLUE)\b", wild)
+    assert all(not re.search(r"\b(?:_RED|_BLUE)\b", encounter_source(path))
+               for path in encounter_includes(wild))
 
 
 @pytest.mark.parametrize("hard", [False, True], ids=["normal", "hard"])
 def test_all_species_keep_same_visible_locations_and_fit_buffer(hard):
     data = parse_encounters(hard)
     species = sorted({mon for _, land, water in data for slots in (land, water) for mon in slots})
-    assert len(data) == 60 and species
+    assert ACCEPTED_MAPS <= {map_id for map_id, _, _ in data}, "accepted encounter map missing"
+    assert species
     sizes = {}
     for mon in species:
         before = habitat_records(data, mon, dedupe=False)
@@ -181,3 +226,20 @@ def test_future_over_capacity_encounter_data_is_rejected():
     sample = [(f"MAP_{i}", ("MON",), ()) for i in range(28)]
     with pytest.raises(AssertionError, match="wBuffer overflow"):
         check_budget(len(habitat_records(sample, "MON", True)))
+
+
+def test_include_parser_tracks_actual_source_paths():
+    assert encounter_includes('INCLUDE "data/new_layout/encounters.asm" ; real source\n') == [
+        'data/new_layout/encounters.asm']
+    with pytest.raises(AssertionError):
+        encounter_includes('INCLUDE "../outside.asm"')
+    with pytest.raises(AssertionError):
+        encounter_includes('INCLUDE "a.asm"\nINCLUDE "a.asm"')
+
+
+def test_hard_data_parser_checks_both_branches():
+    text = 'IF DEF(_HARD)\ndb $01\nELSE\ndb $00\nENDC\n'
+    assert list(active_lines(text, True)) == ['db $01']
+    assert list(active_lines(text, False)) == ['db $00']
+    with pytest.raises(AssertionError):
+        list(active_lines('IF DEF(_RED)\ndb $01\nENDC', False))

@@ -8,6 +8,11 @@ from __future__ import annotations
 from pathlib import Path
 import argparse
 
+try:
+    from .rpp_version import version_at_least
+except ImportError:
+    from rpp_version import version_at_least
+
 FALL = 'data/johto_burned_tower/REF348_b1f_runtime.asm'
 LANDING = 'data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime_368a.asm'
 SLIDE = 'engine/johto_ice_path_slide_368f.asm'
@@ -59,7 +64,7 @@ def audit(root: Path, overrides: dict[str, str] | None = None) -> list[str]:
     check('call DoBikeSpeedup' in overworld and 'call AdvancePlayerSprite' in overworld and
           'ld a,$10\n\tld [wWalkCounter],a' in overworld,
           'keep existing 60FPS movement counter, B speedup, collision and step pipeline')
-    check('REF-369@' in ver, 'development version marker not advanced to REF-369@')
+    check(version_at_least(ver, 'REF-369T'), 'development version marker below REF-369T')
     return errors
 
 

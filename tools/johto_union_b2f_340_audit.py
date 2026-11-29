@@ -11,7 +11,9 @@ def check(root:Path,gold:Path|None=None):
   else:p.append(name)
  def txt(f):return (root/f).read_text()
  def part(s,a,b=None):
-  x=s.split(a,1); assert len(x)==2,a
+  x=s.split(a,1)
+  if not (len(x)==2):
+      raise AssertionError(a)
   return x[1].split(b,1)[0] if b else x[1]
  c=txt('constants/region_map_constants.asm')
  active_match=re.search(r'(?m)^DEF NUM_JOHTO_ACTIVE_MAPS EQU (\d+)\s*$',c)

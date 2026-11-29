@@ -2,19 +2,27 @@
 """REF-374F: Flight requires an outside map (Gold ROUTE/TOWN) in all regions.
 
 Static source contract + negative mutations, not ROM assembly or device testing.
-The original 70 slots are frozen; slot70 is Mt Mortar CAVE, not a newly
-invented whitelist; a newly activated map must update this contract deliberately.
+Preserve the accepted slots; new maps must be checked against Gold, not
+classified from their own runtime flags.
 """
 from __future__ import annotations
 import argparse
 from pathlib import Path
 import re
 
+try:
+    from .rpp_version import version_at_least
+    from .johto_surf_coverage_audit import read_active_maps
+except ImportError:  # CLI
+    from rpp_version import version_at_least
+    from johto_surf_coverage_audit import read_active_maps
+
 ROOT = Path(__file__).resolve().parents[1]
 MENU = 'engine/menu/start_sub_menus.asm'
 HELPER = 'home/rom0_relief_349.asm'
 RUNTIME = 'engine/johto_pilot_runtime.asm'
 VERSION = 'data/game_version.asm'
+ACCEPTED_SLOTS = 82
 OUTDOOR_SLOTS = frozenset((0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 15, 19, 20,
                            22, 23, 26, 27, 29, 30, 31, 32, 33, 34, 36,
                            37, 39, 41, 42, 43, 44, 45))
@@ -40,10 +48,11 @@ def audit(root: Path = ROOT, overrides: dict[str, str] | None = None, gold: Path
 
     def require(test, msg):
         nonlocal checks
-        assert test, msg
+        if not (test):
+            raise AssertionError(msg)
         checks += 1
 
-    require(any(f'db "{v}"' in version for v in ('REF-374F@', 'REF-374G@', 'REF-374H@', 'REF-374I@', 'REF-374J@', 'REF-374L@', 'REF-374M@', 'REF-374N@', 'REF-374O@', 'REF-374P@', 'REF-374U@', 'REF-374V@')), 'REF-374F/G development version required')
+    require(version_at_least(version, 'REF-374F'), 'minimum REF-374F required')
     fly = menu.split('\n.fly\n', 1)[1].split('\n.cannotFlyHere\n', 1)[0]
     # Verifies badge -> 3 historical Kanto exceptions -> shared outdoor gate.
     # Any direct Johto/region bypass or inverted Z condition changes this trace.
@@ -76,13 +85,35 @@ def audit(root: Path = ROOT, overrides: dict[str, str] | None = None, gold: Path
     require('cp JOHTO_INVALID_ACTIVE_SLOT' in lookup and 'jp z, SoftReset' in lookup,
             'Unregistered local maps must not be accepted')
     profiles = runtime.split('JohtoPilotMapProfiles::', 1)[1].split('JohtoPilotMapProfilesEnd::', 1)[0]
-    rows = re.findall(r'(?m)^\s*johto_map_profile\s+([01])\s*,', profiles)
-    require(len(rows) == 74 and 'NUM_JOHTO_ACTIVE_MAPS * JOHTO_MAP_PROFILE_BYTES' in runtime,
-            '72 active maps with append-only slot71 CAVE outdoor=0')
+    # Parse every row, including appended maps. Unsupported row syntax is an
+    # error, not an opportunity to silently omit a map from the audit.
+    records = [line.split(';', 1)[0].strip() for line in profiles.splitlines()]
+    records = [line for line in records if line]
+    parsed = [re.fullmatch(r'johto_map_profile\s+([01])\s*,\s*[^,]+,\s*[^,]+,\s*[^,]+', line)
+              for line in records]
+    require(all(parsed), 'invalid Johto map profile row')
+    rows = [match[1] for match in parsed]
+    maps = read_active_maps(root)
+    require(len(rows) == len(maps) and len(rows) >= ACCEPTED_SLOTS and
+            'NUM_JOHTO_ACTIVE_MAPS * JOHTO_MAP_PROFILE_BYTES' in runtime,
+            'profile rows must cover all active maps and preserve accepted slots')
     outdoor = frozenset(i for i, bit in enumerate(rows) if bit == '1')
-    require(outdoor == OUTDOOR_SLOTS, 'Gold environment flags must match registered 31 outdoor / 40 non-outdoor maps')
-    require(all((i in OUTDOOR_SLOTS) == (rows[i] == '1') for i in range(74)),
-            'Every registered Johto slot must return correct flight permission')
+    require(outdoor.intersection(range(ACCEPTED_SLOTS)) == OUTDOOR_SLOTS,
+            'accepted Gold environment flags changed')
+    require(gold is not None or len(rows) == ACCEPTED_SLOTS,
+            'new active slots require independent Gold environment verification')
+    if gold is not None:
+        source = (gold / 'data/maps/maps.asm').read_text(encoding='utf-8')
+        gold_rows = re.findall(r'^\s*map\s+(\w+)\s*,\s*\w+\s*,\s*(\w+)\s*,', source, re.M)
+        environments = dict(gold_rows)
+        require(len(environments) == len(gold_rows), 'duplicate Gold map environment')
+        for item, bit in zip(maps, rows):
+            name = item['map']
+            require(name in environments and environments[name] in
+                    ('TOWN', 'ROUTE', 'INDOOR', 'CAVE', 'ENVIRONMENT_5', 'GATE', 'DUNGEON'),
+                    f'{name}: missing/unknown Gold environment')
+            require((bit == '1') == (environments[name] in ('ROUTE', 'TOWN')),
+                    f'{name}: Fly flag differs from Gold environment')
     require(all(rows[i] == '0' for i in (70,71,72,73)), 'Mt Mortar both Gold CAVE maps must reject Fly')
     # Critical explicit representative coverage: caves, gates, tower, centers.
     require(all(rows[i] == '0' for i in (5, 7, 13, 17, 21, 24, 40, 47, 57, 59, 61, 62, 63, 64, 65, 66, 67, 68, 69)),
@@ -114,11 +145,15 @@ def negatives(root: Path = ROOT, gold: Path | None = None):
          'johto_map_profile 1, 4, MUSIC_DUNGEON2, 0 ; slot63'),
         (RUNTIME, 'johto_map_profile 1, 28, MUSIC_ROUTES1, 0 ; slot32',
          'johto_map_profile 0, 28, MUSIC_ROUTES1, 0 ; slot32'),
+        (RUNTIME, 'johto_map_profile 0, 29, MUSIC_DUNGEON2, 0 ; slot81',
+         'johto_map_profile 1, 29, MUSIC_DUNGEON2, 0 ; slot81'),
+        (RUNTIME, 'johto_map_profile 0, 29, MUSIC_DUNGEON2, 0 ; slot81 Whirl Islands Lugia chamber', ''),
         (RUNTIME, 'ld a, [wCurLocalMapID]\n    ld e, a\n    call JohtoPilotGetMapProfile',
          'ld a, [wCurMap]\n    ld e, a\n    call JohtoPilotGetMapProfile'),
     ]
     for file, old, new in changes:
-        assert old in source[file], ('mutation not applicable', file, old)
+        if not (old in source[file]):
+            raise AssertionError(('mutation not applicable', file, old))
         overrides = {file: source[file].replace(old, new, 1)}
         try:
             audit(root, overrides, gold)

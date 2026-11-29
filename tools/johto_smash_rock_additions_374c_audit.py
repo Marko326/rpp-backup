@@ -5,6 +5,10 @@ Source-only: no ROM assembly, bank-space proof, or phone verification. The
 original Gold source may also be supplied via --gold-root for cross-validation.
 """
 from __future__ import annotations
+try:
+    from .rpp_version import version_at_least
+except ImportError:  # direct CLI execution
+    from rpp_version import version_at_least
 
 import argparse
 from pathlib import Path
@@ -48,7 +52,7 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None,
             issues.append(detail)
 
     route, tower, field, version = [read(x).decode() for x in (ROUTE, TOWER, FIELD, VERSION)]
-    require(any(f'db "{v}"' in version for v in ('REF-374C@', 'REF-374D@', 'REF-374E@', 'REF-374F@', 'REF-374G@', 'REF-374H@', 'REF-374I@', 'REF-374J@', 'REF-374L@', 'REF-374M@', 'REF-374N@', 'REF-374O@', 'REF-374P@', 'REF-374U@', 'REF-374V@')), 'REF-374C/D/E/F developer version incorrect')
+    require(version_at_least(version, 'REF-374C'), 'REF-374C/D/E/F developer version incorrect')
     require('INCLUDE "data/johto_burned_tower/REF347_1f_runtime.asm"' in read('main.asm').decode(),
             'active Burned Tower 1F runtime was unlinked')
     require('INCLUDE "data/johto_west_sea_runtime_299.asm"' in read('main.asm').decode(),

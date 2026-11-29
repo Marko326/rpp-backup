@@ -8,8 +8,13 @@ this is the preferred single entrypoint for a received project archive.
 Usage:
     python tools/validate_current_project.py
     python tools/validate_current_project.py --gold-root /path/to/pokegold-master
+    python tools/validate_current_project.py --historical --diagnose --timeout-seconds 120
 """
 from __future__ import annotations
+try:
+    from .rpp_version import active_label, canonical_matches
+except ImportError:  # direct CLI execution
+    from rpp_version import active_label, canonical_matches
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -17,17 +22,37 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import signal
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def run_command(label: str, command: list[str], env: dict[str, str]) -> tuple[str, int, str]:
+def run_command(label: str, command: list[str], env: dict[str, str],
+                timeout: float | None = None) -> tuple[str, int, str]:
+    """Capture one independent gate, preserving failures and timeout output."""
+    started = time.monotonic()
     try:
-        result = subprocess.run(command, cwd=ROOT, env=env, capture_output=True,
-                                text=True, errors='replace', check=False)
-        return label, result.returncode, result.stdout + result.stderr
+        with subprocess.Popen(command, cwd=ROOT, env=env, stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT, text=True, errors='replace',
+                              start_new_session=(os.name == 'posix' and timeout is not None)) as process:
+            try:
+                output, _ = process.communicate(timeout=timeout)
+                code = process.returncode
+            except subprocess.TimeoutExpired:
+                if os.name == 'posix':
+                    try:
+                        os.killpg(process.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                else:
+                    process.kill()
+                output, _ = process.communicate()
+                code = 124
+                output += f'\n[TIMEOUT] exceeded {timeout:g}s; partial results only\n'
+        return label, code, output + f'\n[EXIT {code}] elapsed {time.monotonic()-started:.2f}s\n'
     except OSError as exc:
-        return label, 127, str(exc)
+        return label, 127, f'{exc}\n[EXIT 127] elapsed {time.monotonic()-started:.2f}s'
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -37,15 +62,37 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--historical', action='store_true',
                         help='run the preserved historical milestone source gates (known incompatible with the released build)')
     parser.add_argument('--full-pytest', action='store_true',
-                        help='run every historical test file instead of the maintained REF-374 set')
+                        help='run every historical test file instead of the maintained current set')
     parser.add_argument('--skip-pytest', action='store_true',
                         help='only run static and migration checks')
+    parser.add_argument('--diagnose', action='store_true',
+                        help='continue after failed source checks; report every group and return nonzero on any failure')
+    parser.add_argument('--timeout-seconds', type=float,
+                        help='per source check / pytest group timeout; diagnose defaults to 180s')
     parser.add_argument('--jobs', type=int, default=4,
                         help='parallel pytest groups (1-4, default 4)')
     args = parser.parse_args(argv)
+    if args.timeout_seconds is not None and not (0 < args.timeout_seconds < float('inf')):
+        parser.error('--timeout-seconds must be positive and finite')
+    timeout = args.timeout_seconds if args.timeout_seconds is not None else (180 if args.diagnose else None)
+    def execute(label, command, env):
+        return run_command(label, command, env, timeout=timeout) if timeout is not None else run_command(label, command, env)
     if not 1 <= args.jobs <= 4:
         parser.error('--jobs must be from 1 to 4')
+    if sys.flags.optimize:
+        print('[FAIL] optimized Python disables audit assertions; run without -O', file=sys.stderr)
+        return 1
+    try:
+        version_source = (ROOT / 'data/game_version.asm').read_text()
+        if not canonical_matches(version_source):
+            raise ValueError('canonical version must exactly match the active DB')
+        current_version = active_label(version_source, require_structure=True)
+    except (OSError, ValueError) as exc:
+        print(f'[FAIL] invalid project identity: {exc}', file=sys.stderr)
+        return 1
     env = os.environ.copy()
+    if timeout is not None:
+        env['PYTHONUNBUFFERED'] = '1'
     if args.gold_root:
         if not args.gold_root.is_dir():
             parser.error(f'--gold-root does not exist: {args.gold_root}')
@@ -76,7 +123,8 @@ def main(argv: list[str] | None = None) -> int:
         ('REF-374P Mount Mortar Gold stair actual STEP_ON warp dispatch',
          [sys.executable, 'tools/johto_mortar_warp_activation_374p_audit.py']),
         ('REF-374O Mount Mortar B1F and 2F Gold deep-floor safety',
-         [sys.executable, 'tools/johto_mount_mortar_deep_374o_audit.py', '--root', '.']),
+         [sys.executable, 'tools/johto_mount_mortar_deep_374o_audit.py', '--root', '.'] +
+         (['--gold-root', str(args.gold_root.resolve())] if args.gold_root else [])),
         ('REF-374N Mount Mortar inner 1F four-way safety',
          [sys.executable, 'tools/johto_mount_mortar_inside_374n_audit.py', '--root', '.']),
         ('REF-374M Mt Mortar name + native Johto cave floors + scoped water and waterfall',
@@ -215,6 +263,12 @@ def main(argv: list[str] | None = None) -> int:
         ('Mt Mortar south boundary', [sys.executable, 'tools/johto_mortar_south_boundary_374s_audit.py', '--root', '.']),
         ('Mt Mortar western source / physical sign', [sys.executable, 'tools/johto_mortar_west_route_sign_374r_audit.py', '--root', '.']),
         ('Mt Mortar return steps / carpets', [sys.executable, 'tools/johto_mortar_return_374q_audit.py', '--root', '.']),
+        ('Mt Mortar Gold source resources and activation lifecycle',
+         [sys.executable, 'tools/johto_mount_mortar_stage_374k_audit.py', '--root', '.'] +
+         (['--gold-root', str(args.gold_root.resolve())] if args.gold_root else [])),
+        ('Mt Mortar Gold deep-floor safety',
+         [sys.executable, 'tools/johto_mount_mortar_deep_374o_audit.py', '--root', '.'] +
+         (['--gold-root', str(args.gold_root.resolve())] if args.gold_root else [])),
         ('Mt Mortar stair STEP_ON dispatch', [sys.executable, 'tools/johto_mortar_warp_activation_374p_audit.py']),
         ('Dig/Escape Rope bank ABI', [sys.executable, 'tools/johto_escape_374h_bank_abi_audit.py', '--root', '.']),
         ('Dig/Escape Rope registered destinations', [sys.executable, 'tools/johto_escape_374g_audit.py', '--root', '.']),
@@ -235,28 +289,78 @@ def main(argv: list[str] | None = None) -> int:
         active_checks.append(('all active Gold map borders',
             [sys.executable, 'tools/johto_gold_outdoor_border_audit_339.py', '--gold-root', str(args.gold_root.resolve())]))
     checks = historical_checks if args.historical else active_checks
-    print(f'Mode: {"historical milestone" if args.historical else "current REF-376"} '
+    print(f'Mode: {"historical milestone" if args.historical else "current " + current_version} '
           f'({len(checks)} source checks); legacy milestones remain available via --historical', flush=True)
+    source_codes = []
     for label, command in checks:
-        name, code, output = run_command(label, command, env)
+        name, code, output = execute(label, command, env)
+        source_codes.append(code)
         print(f'[{"PASS" if code == 0 else "FAIL"}] {name}', flush=True)
         print(output.rstrip(), flush=True)
-        if code:
+        if code and not args.diagnose:
             print('Source gate failed; remaining checks were not reported as passing.', file=sys.stderr)
             return 1
+    print(f'Source checks: {source_codes.count(0)}/{len(checks)} passed; '
+          f'{sum(code != 0 for code in source_codes)} failed (including {source_codes.count(124)} timed out)', flush=True)
+    failed = any(source_codes)
     if not args.skip_pytest:
         current_names = (
-            'test_ref375*.py',
+            'test_ref375a_mortar_flash.py',
+            'test_ref375b_mortar_waterfall.py',
+            'test_ref375c_mortar_waterfall_current_party.py',
+            'test_ref375d_mortar_waterfall_party_return.py',
+            'test_ref375e_mortar_waterfall_text_warp.py',
+            'test_ref375h_mortar_waterfall_visual_restore.py',
+            'test_ref375i_waterfall_outline_stability.py',
+            'test_ref375j_gold_waterfall_buffered.py',
+            'test_ref375k_waterfall_vblank_safety.py',
+            'test_ref375l_mortar_landmark.py',
+            'test_ref375m_waterfall_success_text.py',
+            'test_ref375n_auto_flash.py',
+            'test_ref375r_flash_ui_palette.py',
+            'test_ref375s_flash_white_peak.py',
             'test_ref376a_whirlpool.py',
             'test_ref376o_rom0.py',
+            'test_ref377a_surf_speed.py',
+            'test_rpp_version.py',
+            'test_johto_audit_phase.py',
             'test_ref376b_visual.py',
             'test_ref376f_whirl_islands_stage.py',
             'test_johto_active_seam_coverage_gate_291.py',
             'test_johto_gold_outdoor_border_audit_339.py',
             'test_johto_mortar_fixed_column_374y.py',
+            # Older live contracts restored to the maintained gate after
+            # removing their fixed historical version dependencies.
+            'test_johto_cave_edge_profiles_374t.py',
+            'test_johto_dark_cave_365.py',
+            'test_johto_rom0_space_preflight_262.py',
+            'test_johto_ice_path_air_wall_374b.py',
+            'test_johto_ice_path_ledge_slide_374i.py',
+            'test_johto_ice_path_ledge_overstep_374j.py',
+            'test_johto_fly_environment_374f.py',
+            'test_johto_ice_path_border_369f.py',
+            'test_johto_ice_path_boulder_fall_369g.py',
+            'test_johto_ice_path_boulder_quiet_369k.py',
+            'test_johto_ice_path_immediate_disappear_369j.py',
+            'test_johto_ice_path_pit_arrival_visual_369u.py',
+            'test_johto_ice_path_pit_fade_sprite_slide_369t.py',
+            'test_johto_ice_path_player_fall_369s.py',
+            'test_johto_ice_path_save_flags_369b.py',
+            'test_johto_ice_path_text_dust_369p.py',
+            'test_johto_gold_dust_lifecycle_369r.py',
+            'test_johto_strength_push_drop_369o.py',
+            'test_johto_ice_path_slide_368f.py',
+            'test_johto_smash_rock_additions_374c.py',
+            'test_doorway_cgb_rgb555_fade_351b.py',
+            'test_doorway_fast_copy_351c.py',
+            'test_doorway_lcdon_copy_pair_351a.py',
+            'test_ref363_both_trainer_atomic_exit.py',
+            'test_live_legacy_audits.py',
             'test_johto_mortar_single_line_374x.py',
             'test_johto_mortar_escape_sign_374w.py',
             'test_johto_mortar_all_ladders_374u.py',
+            'test_johto_mount_mortar_stage_374k.py',
+            'test_johto_mount_mortar_deep_374o.py',
             'test_johto_mortar_return_374q.py',
             'test_johto_mortar_warp_activation_374p.py',
             'test_johto_mortar_south_boundary_374s.py',
@@ -267,6 +371,10 @@ def main(argv: list[str] | None = None) -> int:
             'test_johto_warp_field_entry_gate.py',
             'test_ref374_current_tool_gate.py',
         )
+        missing = [name for name in current_names if not (ROOT / 'tools/tests' / name).is_file()]
+        if missing:
+            print('[FAIL] missing required current tests: ' + ', '.join(missing), file=sys.stderr)
+            return 1
         paths = (ROOT / 'tools/tests').glob('test_*.py') if (args.historical or args.full_pytest) else (
             p for pattern in current_names for p in (ROOT / 'tools/tests').glob(pattern))
         test_files = sorted(set(str(p.relative_to(ROOT)) for p in paths))
@@ -275,23 +383,27 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         # Group independently to keep individual pytest processes bounded.
         groups = [test_files[i:i + 19] for i in range(0, len(test_files), 19)]
+        print(f'Pytest selected {len(test_files)} files in {len(groups)} groups; '
+              f'jobs={args.jobs}, timeout={timeout if timeout is not None else "none"}', flush=True)
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
             futures = {
-                pool.submit(run_command, f'pytest group {idx + 1}/{len(groups)}',
+                pool.submit(execute, f'pytest group {idx + 1}/{len(groups)} ({len(files)} files)',
                             [sys.executable, '-m', 'pytest', '-q', '--tb=short', *files], env): idx
                 for idx, files in enumerate(groups)
             }
-            outputs = [None] * len(groups)
+            group_codes = []
             for future in as_completed(futures):
-                outputs[futures[future]] = future.result()
-        failed = False
-        for name, code, output in outputs:
-            print(f'[{"PASS" if code == 0 else "FAIL"}] {name}', flush=True)
-            print(output.rstrip(), flush=True)
-            failed |= bool(code)
-        if failed:
-            print('FAIL: at least one pytest group failed', file=sys.stderr)
-            return 1
+                name, code, output = future.result()
+                group_codes.append(code)
+                print(f'[{"PASS" if code == 0 else "FAIL"}] {name}', flush=True)
+                print(output.rstrip(), flush=True)
+        print(f'Pytest groups: {group_codes.count(0)}/{len(groups)} passed; '
+              f'{sum(code != 0 for code in group_codes)} failed (including {group_codes.count(124)} timed out). '
+              'Individual pytest summaries above describe executed tests; timeouts are incomplete.', flush=True)
+        failed |= any(group_codes)
+    if failed:
+        print('FAIL: at least one source check or pytest group failed', file=sys.stderr)
+        return 1
     print('PASS: source/test checks only; ROM link, fresh MAP, and device test remain required.')
     return 0
 

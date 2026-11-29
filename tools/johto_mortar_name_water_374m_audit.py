@@ -5,6 +5,10 @@ Source-only and map-contract audit. Does NOT assemble a ROM, prove VBlank timing
 or establish phone/video results.
 """
 from __future__ import annotations
+try:
+    from .rpp_version import version_at_least
+except ImportError:  # direct CLI execution
+    from rpp_version import version_at_least
 import argparse
 from pathlib import Path
 import re
@@ -43,11 +47,11 @@ def audit(root: Path = ROOT, overrides: dict[str, str | bytes] | None = None) ->
     runtime = read('data/johto_mount_mortar_stage/REF374L_1f_outside_runtime.asm').decode('utf-8')
     version = read('data/game_version.asm').decode('utf-8')
 
-    check(any(v in version for v in ('REF-374M@', 'REF-374N@', 'REF-374O@', 'REF-374P@', 'REF-374Q@', 'REF-374R@', 'REF-374S@', 'REF-374U@', 'REF-374V@', 'REF-374W@', 'REF-374X@', 'REF-374Y@', 'REF-374Z@', 'REF-375A@', 'REF-375B@', 'REF-375C@', 'REF-375D@', 'REF-375E@', 'REF-375F@', 'REF-375G@', 'REF-375H@', 'REF-375I@', 'REF-375J@', 'REF-375K@', 'REF-375L@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-376E@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@')), 'missing REF-374M/N game version')
+    check(version_at_least(version, 'REF-374M'), 'missing REF-374M/N game version')
     check('db "Mt.Mortar@"' in sign, 'Mt. Mortar Gold name not in sign local strings')
     display_branch = re.search(r'(?ms)^\.ResolvePhysicalLandmark\s*$\n(.*?)(?=^\.resolveLegacyLandmark\s*$)', sign).group(1)
     floor_contract = dict(FLOORS)
-    if ('REF-374W@' in version or ('REF-374X@' in version or ('REF-374Y@' in version or ('REF-374Z@' in version or ('REF-375A@' in version or any(v in version for v in ('REF-375B@','REF-375C@','REF-375D@','REF-375E@','REF-375F@','REF-375G@','REF-375H@','REF-375I@','REF-375J@', 'REF-375K@', 'REF-375L@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-376E@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@'))))))):
+    if (version_at_least(version, 'REF-374W')):
         # In REF-374W the two 1F areas share Gold 1F but carry different
         # special-name keys to render complete Inner/Outer text on row 2.
         floor_contract['JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID'] = ('.johtoMtMortar1FOutside', '.JohtoMtMortarName', 'MAP_NAME_SIGN_MORTAR_OUTSIDE')
@@ -100,16 +104,13 @@ def audit(root: Path = ROOT, overrides: dict[str, str | bytes] | None = None) ->
           'ret nz ; do not affect independent animation mode' in body,
           'do not animate while an independent menu/tile mode owns the screen')
     land = runtime.split('JohtoMtMortarOutsideLandDecision374L::',1)[1].split('JohtoMtMortarOutsideSurfDecision374L::',1)[0]
-    if any(v in version for v in ('REF-375B@','REF-375C@','REF-375D@','REF-375E@','REF-375F@','REF-375G@','REF-375H@','REF-375I@','REF-375J@', 'REF-375K@', 'REF-375L@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-376E@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@')):
+    if version_at_least(version, 'REF-375B'):
         check('ret nz ; ordinary WATERFALL stays blocked here' in land and
               'cp JOHTO_MORTAR_WATERFALL_MOVING' in land and
               'cp PLAYER_DIR_UP' in land and 'cp 9' in land,
               'Gold waterfall must remain blocked except authorized upward climb')
     else:
-        check(('ret nz ; includes WALL/WATERFALL' if any(v in version for v in
-               ('REF-374N@','REF-374O@','REF-374P@','REF-374Q@','REF-374R@',
-                'REF-374S@','REF-374U@','REF-374V@','REF-374W@','REF-374X@',
-                'REF-374Y@','REF-374Z@','REF-375A@'))
+        check(('ret nz ; includes WALL/WATERFALL' if version_at_least(version, 'REF-374N')
                else 'ret nz ; includes WALL/CAVE/LADDER/WATERFALL') in runtime and
               'cp 9' not in land, 'unimplemented waterfall must remain blocked')
     return problems

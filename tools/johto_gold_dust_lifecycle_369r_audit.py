@@ -6,6 +6,11 @@ Static source gate only. Does not replace RGBDS build or video acceptance.
 from pathlib import Path
 import re
 
+try:
+    from .rpp_version import version_at_least
+except ImportError:
+    from rpp_version import version_at_least
+
 DUST='engine/overworld/johto_gold_strength_dust_369l.asm'
 WRAM='wram.asm'
 OAM='engine/overworld/oam.asm'
@@ -95,7 +100,7 @@ def audit(root, overrides=None):
             'ld a, SFX_CUT\n\tjp PlaySound' in push and
             'ld [rOBP1]' not in dust,
             'Kanto must keep its original quiet push path without Gold smoke/flash')
-    require('db "REF-369@"' in src(VER), 'REF-369R development version missing')
+    require(version_at_least(src(VER), 'REF-369R'), 'REF-369R development version missing')
     return errors
 
 if __name__=='__main__':

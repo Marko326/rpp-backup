@@ -5,6 +5,10 @@ Source-level check, not an RGBDS build or device test. Includes deterministic
 negative mutations so a silently removed/loosened guard fails the same gate.
 """
 from __future__ import annotations
+try:
+    from .rpp_version import version_at_least
+except ImportError:  # direct CLI execution
+    from rpp_version import version_at_least
 
 import argparse
 from collections import Counter
@@ -72,7 +76,7 @@ def audit(root: Path = ROOT, *, overrides: dict[str, str] | None = None, gold: P
           'DEF JOHTO_BURNED_TOWER_B1F_ROLE_LADDER EQU 5' in below and
           'DEF JOHTO_BURNED_TOWER_B1F_ROLE_WALL EQU 7' in below,
           'role ABI unchanged')
-    check(any(f'db "{v}"' in read('data/game_version.asm') for v in ('REF-374D@', 'REF-374E@', 'REF-374F@', 'REF-374G@', 'REF-374H@', 'REF-374I@', 'REF-374J@', 'REF-374L@', 'REF-374M@', 'REF-374N@', 'REF-374O@', 'REF-374P@', 'REF-374U@', 'REF-374V@')), 'development version')
+    check(version_at_least(read('data/game_version.asm'), 'REF-374D'), 'development version')
     if gold:
         maps = (gold / 'data/maps/maps.asm').read_text()
         check(bool(re.search(r'map BurnedTowerB1F, TILESET_CAVE, CAVE, ', maps)) and

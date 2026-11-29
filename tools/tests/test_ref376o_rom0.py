@@ -78,7 +78,10 @@ def test_decoder_corruption_fails(project, rel, old, new, diagnostic):
 ])
 def test_strict_capacity_gate(project, slack, marker, wrong_bank, passed):
     map_fixture(project, slack, marker, wrong_bank)
-    got = inspect(project, require_fresh_map=True)
+    # Synthetic record only exercises checker semantics, not a real linker.
+    record = project / 'fixture-build.json'
+    record.write_text(json.dumps(build_fingerprint(project, project / 'patches/rppred.map')))
+    got = inspect(project, require_fresh_map=True, fingerprint_record=record)
     assert (got['status'] == 'PASS_STATIC_ONLY') == passed, got
     assert inspect(project)['status'] == 'PASS_STATIC_ONLY'
 
@@ -122,3 +125,11 @@ def test_owner_build_fingerprint_rejects_changed_map(project):
     map_fixture(project, 111)
     got = inspect(project, True, fingerprint_record=record_path)
     assert got['status'] == 'FAIL' and not got['metrics']['map_build_fingerprint_matches'], got
+
+
+def test_matching_layout_without_owner_fingerprint_is_not_fresh(project):
+    map_fixture(project, 110)
+    assert inspect(project, require_map_layout=True)['status'] == 'PASS_STATIC_ONLY'
+    got = inspect(project, require_fresh_map=True)
+    assert got['status'] == 'FAIL'
+    assert any('No owner-build fingerprint' in issue for issue in got['issues'])

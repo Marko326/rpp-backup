@@ -5,6 +5,10 @@ This is NOT a linker or exact free-space calculation. The included MAP may be
 from a previous build and cannot certify the present source's linkability.
 """
 from __future__ import annotations
+try:
+    from .rpp_version import active_label, version_at_least
+except ImportError:  # direct CLI execution
+    from rpp_version import active_label, version_at_least
 import argparse
 import hashlib
 import json
@@ -55,10 +59,7 @@ def gateway_estimate(block: str) -> int:
 def source_version(project: Path) -> str:
     """Read the actual db literal, not comments or document version headings."""
     text = (project / 'data/game_version.asm').read_text(encoding='utf8')
-    matches = re.findall(r'^\s*db\s+"(REF-\d+[A-Z]?)@"\s*(?:;[^\n]*)?$', text, re.M)
-    if len(matches) != 1:
-        raise ValueError('expected exactly one actual game version db literal')
-    return matches[0]
+    return active_label(text).removesuffix('@')
 
 
 def map_version_record(path: Path) -> tuple[str, str]:
@@ -98,7 +99,9 @@ def build_fingerprint(project: Path, map_path: Path) -> dict:
 
 
 def inspect(project: Path, require_fresh_map: bool = False, minimum_rom0_slack: int = 64,
-            version_record: Path | None = None, fingerprint_record: Path | None = None) -> dict:
+            version_record: Path | None = None, fingerprint_record: Path | None = None,
+            *, require_map_layout: bool = False) -> dict:
+    strict_layout = require_fresh_map or require_map_layout
     project = Path(project)
     issues = []
     warnings = []
@@ -156,7 +159,7 @@ def inspect(project: Path, require_fresh_map: bool = False, minimum_rom0_slack: 
     # of GetMonHeader, after BANK(BaseStats) is already selected. Do not use
     # callab here: its clobbers would change the public ABI.
     version_file = project / 'data/game_version.asm'
-    relocation = (version_file.is_file() and any(v in version_file.read_text() for v in ('REF-376O@', 'REF-376P@', 'REF-376@'))) or 'GetMonHeaderBanked376O' in home
+    relocation = (version_file.is_file() and version_at_least(version_file.read_text(), 'REF-376O')) or 'GetMonHeaderBanked376O' in home
     if relocation:
         def clean(text):
             return '\n'.join(code_lines_with_labels(text))
@@ -222,17 +225,17 @@ def inspect(project: Path, require_fresh_map: bool = False, minimum_rom0_slack: 
                     # --require-fresh-map refuses it without exception.
                     shortage = (f'MAP ROM0 slack {slack} B below safety minimum '
                                 f'{minimum_rom0_slack} B')
-                    if require_fresh_map:
+                    if strict_layout:
                         issues.append(shortage)
                     else:
                         warnings.append(shortage + '; source-only audit cannot certify build')
-            elif require_fresh_map:
+            elif strict_layout:
                 issues.append('MAP has no parseable ROM0 SLACK')
-            if stale and require_fresh_map:
+            if stale and strict_layout:
                 issues.append('MAP lacks current relocation evidence; obtain a fresh user-side link')
-        elif require_fresh_map:
+        elif strict_layout:
             issues.append('MAP lacks ROM0 bank section')
-    elif require_fresh_map:
+    elif strict_layout:
         issues.append('no MAP supplied: user-side linking is required')
     # Layout compatibility and freshness are independent. A version mismatch
     # must fail strict mode even if old/new symbol addresses are identical.
@@ -249,7 +252,7 @@ def inspect(project: Path, require_fresh_map: bool = False, minimum_rom0_slack: 
         except (OSError, UnicodeError, ValueError) as exc:
             metrics['map_version_matches_source'] = False
             message = 'MAP version evidence missing or invalid: ' + str(exc)
-            (issues if require_fresh_map else warnings).append(message)
+            (issues if strict_layout else warnings).append(message)
         if fingerprint_record is not None:
             try:
                 recorded = json.loads(Path(fingerprint_record).read_text(encoding='utf8'))
@@ -261,7 +264,9 @@ def inspect(project: Path, require_fresh_map: bool = False, minimum_rom0_slack: 
                 metrics['map_build_fingerprint_matches'] = False
                 issues.append('MAP build fingerprint invalid: ' + str(exc))
         else:
-            warnings.append('No owner-build fingerprint: version metadata and layout cannot prove same-version source freshness')
+            metrics['map_build_fingerprint_matches'] = False
+            message = 'No owner-build fingerprint: version metadata and layout cannot prove same-version source freshness'
+            (issues if require_fresh_map else warnings).append(message)
     elif fingerprint_record is not None:
         issues.append('MAP build fingerprint supplied without MAP')
     warnings.append('STATIC ONLY: user-side rgblink + freshly generated MAP required for ROM0 capacity acceptance')
@@ -273,14 +278,17 @@ def main() -> int:
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path.cwd())
     parser.add_argument('--require-fresh-map', action='store_true',
-                        help='fail if MAP layout, version record or 64B capacity policy is not satisfied')
+                        help='require matching owner-build fingerprint, MAP layout, version record and 64B capacity policy')
     parser.add_argument('--map-version-record', type=Path, help='RPP MAP export note (default patches/RPP_MAP_版本说明.md)')
-    parser.add_argument('--build-fingerprint', type=Path, help='verify optional owner-build SHA256 record')
+    parser.add_argument('--build-fingerprint', type=Path, help='verify owner-build SHA256 record (required for --require-fresh-map)')
     parser.add_argument('--record-build-fingerprint', type=Path, help='capture record immediately after successful owner build; not retrospective proof')
     args=parser.parse_args()
     if args.record_build_fingerprint and args.build_fingerprint:
         parser.error('record and verification are separate operations')
-    result=inspect(args.root, require_fresh_map=args.require_fresh_map or bool(args.record_build_fingerprint),
+    if args.record_build_fingerprint and args.require_fresh_map:
+        parser.error('recording a fingerprint is not verification; use separate commands')
+    result=inspect(args.root, require_fresh_map=args.require_fresh_map,
+                   require_map_layout=bool(args.record_build_fingerprint),
                    version_record=args.map_version_record, fingerprint_record=args.build_fingerprint)
     if args.record_build_fingerprint and result['status'] == 'PASS_STATIC_ONLY':
         record = build_fingerprint(args.root, args.root / 'patches/rppred.map')

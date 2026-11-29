@@ -1,5 +1,6 @@
 """REF-374C source fault injections; never modify files in the worktree."""
 from pathlib import Path
+from tools.rpp_version import replace_active_db
 from tools.johto_smash_rock_additions_374c_audit import audit, ROUTE, TOWER, FIELD, VERSION, ROUTE_ROLES
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -47,4 +48,4 @@ def test_wrong_land_role_detected():
 
 def test_bad_version_detected():
     src = (ROOT / VERSION).read_text()
-    assert audit(ROOT, {VERSION: src.replace('REF-374L@', 'REF-374B@')})
+    assert audit(ROOT, {VERSION: replace_active_db(src, 'db "REF-374B@"')})

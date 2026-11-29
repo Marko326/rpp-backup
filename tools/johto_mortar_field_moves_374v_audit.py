@@ -5,6 +5,10 @@ This is a SOURCE audit, not an RGBDS build or mobile playthrough.  Independent
 Gold map-source and quadrant role files are required when --gold is supplied.
 """
 from __future__ import annotations
+try:
+    from .rpp_version import version_at_least
+except ImportError:  # direct CLI execution
+    from rpp_version import version_at_least
 import argparse
 import os
 from pathlib import Path
@@ -26,7 +30,7 @@ def audit(root: Path, gold: Path | None = None, overrides: dict[str, str] | None
     errors: list[str] = []
     def check(cond: bool, desc: str) -> None:
         if not cond: errors.append(desc)
-    check(any('db "'+v+'"' in get('data/game_version.asm') for v in ('REF-374V@','REF-374W@', 'REF-374X@', 'REF-374Y@', 'REF-374Z@', 'REF-375A@', 'REF-375B@','REF-376O@', 'REF-376P@', 'REF-376@')), 'version must be REF-374V@')
+    check(version_at_least(get('data/game_version.asm'), 'REF-374V'), 'version must be REF-374V@')
     for name, filename, label, x, y, width, height in BOULDERS:
         src = get(STAGE+filename)
         block = src.split(label+'::', 1)
@@ -111,7 +115,7 @@ def audit(root: Path, gold: Path | None = None, overrides: dict[str, str] | None
           or 'cp 2 ; WATER: only while Surf is active' in get(STAGE+'REF374L_1f_outside_runtime.asm'),
           'Mt Mortar surf-only WATER guard retained')
     outside=get(STAGE+'REF374L_1f_outside_runtime.asm')
-    if any(v in get('data/game_version.asm') for v in ('REF-375B@','REF-376K@','REF-376O@', 'REF-376P@', 'REF-376@')):
+    if version_at_least(get('data/game_version.asm'), 'REF-375B'):
         check('ret nz ; ordinary WATERFALL stays blocked here' in outside and
               'cp JOHTO_MORTAR_WATERFALL_MOVING' in outside and
               'callab JohtoMortarWaterfallTarget375B' in get('engine/overworld/field_moves.asm'),

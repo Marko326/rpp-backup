@@ -11,6 +11,11 @@ import argparse
 import json
 import re
 
+try:
+    from .rpp_version import version_at_least
+except ImportError:
+    from rpp_version import version_at_least
+
 B1 = 'data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm'
 B2 = 'data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime_368a.asm'
 PILOT = 'engine/johto_pilot_runtime.asm'
@@ -98,7 +103,7 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
                row.get('step')=='NONE' and row.get('new_route_review') is True
                for row in contract['critical_arrivals']),
            f'PIT {i+1} must have explicit safe receive-only warp field review')
-    ck('db "REF-369@"' in read('data/game_version.asm'), 'development version not REF-369@')
+    ck(version_at_least(read('data/game_version.asm'), 'REF-369S'), 'development version below REF-369S')
     return errors
 
 

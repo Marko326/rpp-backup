@@ -1,4 +1,5 @@
 """Reproduce REF-374R trapped DOWN movement from GBPK-INPUT-LOG positions."""
+from tools.rpp_version import replace_active_db
 import sys
 from pathlib import Path
 import pytest
@@ -33,6 +34,4 @@ def test_video_floor_to_floor_corruption_is_rejected(x,y):
 
 def test_old_ref374r_version_is_not_misrepresented_as_fix():
     v=(ROOT/VERSION).read_bytes()
-    marker = b'db "REF-376@"' if b'db "REF-376@"' in v else b'db "REF-376P@"' if b'db "REF-376P@"' in v else b'db "REF-376O@"' if b'db "REF-376O@"' in v else (b'db "REF-376K@"' if b'db "REF-376K@"' in v else b'db "REF-374@"')
-    assert marker in v
-    with pytest.raises(AssertionError):verify(ROOT,{VERSION:v.replace(marker,b'db "REF-BAD@"',1)})
+    with pytest.raises(AssertionError):verify(ROOT,{VERSION:replace_active_db(v,'db "REF-BAD@"')})

@@ -1,4 +1,5 @@
 """REF-374Z: shift one tile right, align only Mt. Mortar 1F Inside/Outside, never B1F/2F."""
+from tools.rpp_version import replace_active_db
 from pathlib import Path
 import sys
 import pytest
@@ -59,7 +60,5 @@ def test_b1f_and_2f_keep_original_individual_centering():
 def test_bad_branches_and_scope_are_rejected(path, old, new):
     source = (ROOT / path).read_text()
     # The release and its next development candidate share this geometry contract.
-    if path == VERSION and ('db "REF-376@"' in source or 'db "REF-376P@"' in source or 'db "REF-376O@"' in source or 'db "REF-376K@"' in source):
-        old = 'db "REF-376@"' if 'db "REF-376@"' in source else 'db "REF-376P@"' if 'db "REF-376P@"' in source else 'db "REF-376O@"' if 'db "REF-376O@"' in source else 'db "REF-376K@"'
-    assert old in source
-    assert audit(ROOT, {path: source.replace(old, new, 1)}), (path, old)
+    assert path == VERSION or old in source
+    assert audit(ROOT, {path: (replace_active_db(source, new) if path == VERSION else source.replace(old, new, 1))}), (path, old)

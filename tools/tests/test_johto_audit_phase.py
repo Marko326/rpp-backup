@@ -35,3 +35,11 @@ def test_history_comments_and_canonical_label_are_allowed():
            '; Canonical project version REF-5.62.319; one in-ROM label\n'
            '    db "REF-319@"\n')
     assert approved_phase(src, 'DEF NUM_JOHTO_ACTIVE_MAPS EQU 42', 39)
+
+
+def test_modern_annotation_matches_active_suffix():
+    constants = 'DEF NUM_JOHTO_ACTIVE_MAPS EQU 82'
+    src = '; Canonical project version REF-378A; one shared label\n    db "REF-378A@"\n'
+    assert approved_phase(src, constants, 39)
+    assert not approved_phase(src.replace('version REF-378A;', 'version REF-378;'), constants, 39)
+    assert not approved_phase(src.replace('version REF-378A;', 'version REF-377;'), constants, 39)

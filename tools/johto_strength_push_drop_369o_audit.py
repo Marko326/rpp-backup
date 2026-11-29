@@ -8,6 +8,11 @@ import argparse
 import re
 from pathlib import Path
 
+try:
+    from .rpp_version import version_at_least
+except ImportError:
+    from rpp_version import version_at_least
+
 PUSH = 'engine/overworld/push_boulder.asm'
 DUST = 'engine/overworld/johto_gold_strength_dust_369l.asm'
 B1 = 'data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm'
@@ -80,7 +85,7 @@ def audit(root: Path, overrides: dict[str,str] | None = None) -> list[str]:
     check('ld [rOBP1]' not in kanto and 'ld c, 8 ; number of steps in animation' in kanto and
           'call Delay3' in kanto,
           'Kanto prior quiet smoke must remain unchanged')
-    check('db "REF-369@"' in read(VER), 'version REF-369@ missing')
+    check(version_at_least(read(VER), 'REF-369O'), 'version REF-369@ missing')
     return errors
 
 

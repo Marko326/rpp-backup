@@ -4,6 +4,10 @@
 Only source/structural checks: this is NOT a CPU emulator or a ROM build.
 """
 from __future__ import annotations
+try:
+    from .rpp_version import version_at_least
+except ImportError:  # direct CLI execution
+    from rpp_version import version_at_least
 from pathlib import Path
 import argparse
 import re
@@ -28,7 +32,7 @@ def audit(root: Path) -> list[str]:
     bankswitch=get('home.asm')
     item=get('engine/items/items.asm')
     version=get('data/game_version.asm')
-    test(any(f'db "{v}"' in version for v in ('REF-374H@', 'REF-374I@', 'REF-374J@', 'REF-374L@', 'REF-374M@', 'REF-374N@', 'REF-374O@', 'REF-374P@', 'REF-374U@', 'REF-374V@', 'REF-374W@', 'REF-374X@', 'REF-374Y@', 'REF-374Z@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-376E@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@')), 'incorrect current development version')
+    test(version_at_least(version, 'REF-374H'), 'incorrect current development version')
     # Show the old regression *must* be caught: the shared farcall trampoline
     # destroys BC when it stores its own return address. DE survives.
     macro = macros.split('callab: MACRO',1)[-1].split('ENDM',1)[0]

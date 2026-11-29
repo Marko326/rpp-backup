@@ -7,6 +7,14 @@ This is source + topology verification, NOT a ROM build or emulator acceptance.
 from __future__ import annotations
 import argparse,collections,json,re
 from pathlib import Path
+try:
+ from .rpp_version import version_at_least
+ from .johto_surf_coverage_audit import read_active_maps
+ from .johto_warp_field_entry_gate import active_ids, registered_routes, audit as warp_audit
+except ImportError:
+ from rpp_version import version_at_least
+ from johto_surf_coverage_audit import read_active_maps
+ from johto_warp_field_entry_gate import active_ids, registered_routes, audit as warp_audit
 
 CAVE_MAPS={
  'DarkCaveVioletEntrance':{'id':190,'w':40,'h':36,'water':64,'hops':26,'warps':[(3,15,6),(17,1,7),(35,33,6)]},
@@ -86,16 +94,20 @@ def audit(root:Path,gold_root:Path|None=None)->dict:
    ck(name+'_hops_exact',actual.count(4)+actual.count(5)==spec['hops'])
    ck(name+'_warp_role_exact',all(actual[y*w+x]==role for x,y,role in spec['warps']))
    ck(name+'_all_coordinate_bounds',all(0<=x<w and 0<=y<h for x,y,_ in spec['warps']))
-  constants=load('constants/region_map_constants.asm')
-  # The global registry grew after REF-365; keep exact current cardinality
-  # while retaining every Dark Cave-specific direction/ordinal/Gold check.
-  ck('current_82_active_maps','DEF NUM_JOHTO_ACTIVE_MAPS EQU 82' in constants)
+  # The Dark Cave contract owns two specific maps, not a global count.
+  # Reconcile the independent live descriptors with the stable-ID slot table.
+  roster=read_active_maps(root)
+  slots=active_ids(load('data/johto_stable_id_slots.asm'))
+  ck('active_descriptor_slot_agreement', slots=={row['stable_id']:row['slot'] for row in roster})
+  ck('both_dark_cave_maps_active', all(any(row['map']==name and row['stable_id']==spec['id'] for row in roster) for name,spec in CAVE_MAPS.items()))
   route=load('engine/johto_pilot_runtime.asm')
   warp=route.split('JohtoRegisteredWarpRoutes::')[1].split('JohtoRegisteredWarpRoutesEnd::')[0]
   parsed=[(m.group(1),int(m.group(2)),m.group(3)) for m in re.finditer(
     r'(?m)^\s*db MAP_REGION_JOHTO, (JOHTO_\w+_LOCAL_ID), (\d+), MAP_REGION_JOHTO, (JOHTO_\w+_LOCAL_ID)',warp)]
   ck('eight_cave_registered_routes',all(x in parsed for x in ROUTES))
-  ck('current_248_unique_registered_routes',len(parsed)==248 and len({r[:2] for r in parsed})==248)
+  registry=warp_audit(root)
+  ck('reviewed_global_warp_inventory', any(row['check']=='new_or_changed_route_requires_review' and row['status']=='PASS' for row in registry['checks']))
+  ck('unique_registered_routes_and_byte_count',len(parsed)==len(registered_routes(route)) and 0<len(parsed)<256 and len({r[:2] for r in parsed})==len(parsed))
   for a,b,c in ROUTES:
    ck('warp_'+a+'_'+str(b),any(x==a and y==b and z==c for x,y,z in parsed))
   vio=load('data/johto_dark_cave_stage/REF349_stage2_runtime.asm')
@@ -150,7 +162,7 @@ def audit(root:Path,gold_root:Path|None=None)->dict:
   ck('all_three_legal_rope_destinations',all(x in cave for x in ('FLYWARP_DATA JOHTO_ROUTE_31_WIDTH, 6, 34','FLYWARP_DATA JOHTO_ROUTE_46_WIDTH, 6, 14','FLYWARP_DATA JOHTO_ROUTE_45_WIDTH, 6, 2')))
   ck('old_save_no_origin_denies_rope','jr z, .deny ; old save/invalid origin' in cave)
   ck('no_rock_smash_runtime_hook',not re.search(r'JohtoDarkCaveRockSmash|JohtoDarkCaveBreakableRock',cave))
-  ck('REF365_or_newer_version', re.search(r'REF-(?:365@|36[6-9][A-Z]?@|368A@|374E@|376[A-Z]?@)', load('data/game_version.asm')) is not None)
+  ck('REF365_or_newer_version', version_at_least(load('data/game_version.asm'), 'REF-365'))
   ck('main_65_slot_descriptors',all(x in load('data/johto_header_descriptors.asm') for x in ('dw JohtoDarkCaveBlackthornRuntimeHeader','NUM_JOHTO_ACTIVE_MAPS')))
  except (OSError,IndexError,ValueError,KeyError,AssertionError) as exc:
   errors.append(f'ERROR loading/parsing reference: {exc}')

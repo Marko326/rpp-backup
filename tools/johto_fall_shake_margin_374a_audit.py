@@ -6,6 +6,10 @@ phone acceptance. Intentional string mutations prove the checker rejects
 missing/misplaced preparation and changed Gold quake pacing.
 """
 from __future__ import annotations
+try:
+    from .rpp_version import version_at_least
+except ImportError:  # direct CLI execution
+    from rpp_version import version_at_least
 
 from pathlib import Path
 
@@ -42,7 +46,7 @@ def in_order(code: str, parts: tuple[str, ...], label: str) -> None:
 
 def audit(sources: dict[Path, str]) -> None:
     field, burned, ice, version = (sources[p] for p in (FIELD, BURNED, ICE, VERSION))
-    require(any(f'db "{v}"' in version for v in ('REF-374A@', 'REF-374B@', 'REF-374C@', 'REF-374D@', 'REF-374E@', 'REF-374F@', 'REF-374G@', 'REF-374H@', 'REF-374I@', 'REF-374J@', 'REF-374L@', 'REF-374M@', 'REF-374N@', 'REF-374O@', 'REF-374P@', 'REF-374U@', 'REF-374V@')), 'development version must be REF-374A/B/C/D/E/F@')
+    require(version_at_least(version, 'REF-374A'), 'development version must be REF-374A/B/C/D/E/F@')
     guard = section(field, 'RockSmashPrepareVerticalMargins373O::',
                     'WantToSmashRockText373A:')
     require(field.count('call RockSmashPrepareVerticalMargins373O') == 1,

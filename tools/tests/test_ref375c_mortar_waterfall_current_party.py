@@ -3,6 +3,7 @@
 Source and role-grid guard tests. These do not execute ROM frames; in-game
 animation and all four ROM/MAP builds remain device-owner acceptance tasks.
 """
+from tools.rpp_version import version_at_least
 from pathlib import Path
 import pytest
 
@@ -31,7 +32,7 @@ def validate(s):
         if not ok:
             errors.append(label)
 
-    require(any('db "'+v+'"' in s['version'] for v in ('REF-375C@','REF-375D@','REF-375E@','REF-375F@','REF-375G@', 'REF-375H@', 'REF-375I@', 'REF-375J@', 'REF-375K@', 'REF-375L@', 'REF-374@', 'REF-375N@', 'REF-375R@', 'REF-375@', 'REF-376K@', 'REF-376O@', 'REF-376P@', 'REF-376@')), 'correct developer version')
+    require(version_at_least(s['version'], 'REF-375C'), 'correct developer version')
     menu = s['menu']
     # Guard must occur on the actual per-Pokemon move scan, not only after
     # choosing an item from the already drawn menu.
@@ -41,6 +42,7 @@ def validate(s):
             'Kanto Waterfall must not appear in Party move selection')
     require('db WATERFALL, $03, $09' in s['name'], 'Waterfall display still indexed')
     inj = s['inject']
+    require('B_BUTTON' not in inj, 'forced waterfall must not request fast Surf')
     for x in ('bit 7, a ; never steal input from scripted movement',
               'bit 6, a ; never override a ledge jump',
               'cp JOHTO_RUNTIME_MAP_HANDLE', 'cp MAP_REGION_JOHTO',
@@ -49,11 +51,11 @@ def validate(s):
               'cp JOHTO_MORTAR_WATERFALL_MOVING',
               'call JohtoMtMortarOutsideRoleAt374L',
               'cp 9 ; Gold WATERFALL / CURRENT_DOWN',
-              'ld a, D_DOWN | B_BUTTON', 'ld a, D_UP | B_BUTTON',
+              'ld a, D_DOWN', 'ld a, D_UP',
               'ld [hJoyHeld], a', 'ld [hJoyPressed], a',
               'ld [hJoyReleased], a'):
         require(x in inj, 'inject missing ' + x)
-    require(0 <= inj.find('cp JOHTO_MORTAR_WATERFALL_ARMED') < inj.find('ld a, D_DOWN | B_BUTTON'),
+    require(0 <= inj.find('cp JOHTO_MORTAR_WATERFALL_ARMED') < inj.find('ld a, D_DOWN'),
             'climb state keeps priority over downstream current')
     for name in ('land', 'surf'):
         code = s[name]
@@ -96,7 +98,7 @@ def test_guards_and_gold_waterfall_topology():
     ('menu', 'cp WATERFALL', 'cp SURF'),
     ('menu', 'jr nz, .nextMove', 'jr z, .nextMove'),
     ('inject', 'cp 9 ; Gold WATERFALL / CURRENT_DOWN', 'cp 2 ; normal WATER'),
-    ('inject', 'ld a, D_DOWN | B_BUTTON', 'ld a, D_UP | B_BUTTON'),
+    ('inject', 'ld a, D_DOWN', 'ld a, D_UP'),
     ('inject', 'cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID', 'cp JOHTO_ICE_PATH_1F_LOCAL_ID'),
     ('inject', 'bit 7, a ; never steal input from scripted movement', 'bit 4, a'),
     ('land', 'cp PLAYER_DIR_DOWN', 'cp PLAYER_DIR_LEFT'),

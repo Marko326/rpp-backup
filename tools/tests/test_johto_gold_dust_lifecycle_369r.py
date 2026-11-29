@@ -4,6 +4,7 @@ Static/inferred behavior only; no RGBDS build or device frames generated here.
 """
 from pathlib import Path
 import pytest
+from tools.rpp_version import replace_active_db
 from tools.johto_gold_dust_lifecycle_369r_audit import (
     audit, DUST, WRAM, OAM, START, FALL, KANTO, VER,
 )
@@ -12,6 +13,8 @@ ROOT=Path(__file__).resolve().parents[2]
 
 def change(path, old, new):
     data=(ROOT/path).read_text()
+    if path == VER:
+        return {path: replace_active_db(data, new)}
     assert data.count(old)==1,(path,old,data.count(old))
     return {path:data.replace(old,new,1)}
 
@@ -39,7 +42,7 @@ def test_static_multislot_gate():
     (START,'\tld [wJohtoGoldDustSlot2Frames369R], a','\tnop ; leaked secondary after START'),
     (FALL,'    ld [wJohtoGoldDustSlot2Frames369R], a','    nop ; leaked secondary after text'),
     (KANTO,'\tcallab AnimateBoulderDustQuiet369K','\tcallab AnimateBoulderDust'),
-    (VER,'REF-369@','REF-369Q@'),
+    (VER,None,'db "REF-369Q@"'),
 ])
 def test_bad_implementation_is_caught(path,old,new):
     assert audit(ROOT, change(path,old,new)), (path,old)

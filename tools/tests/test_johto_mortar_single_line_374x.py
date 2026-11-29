@@ -1,4 +1,5 @@
 """REF-374X source/width regression and deliberate fault injection."""
+from tools.rpp_version import replace_active_db
 from pathlib import Path
 import sys
 import pytest
@@ -40,8 +41,6 @@ def test_both_area_names_fit_18_character_text_interior():
 def test_invalid_source_is_detected(path,original,broken):
     original_text=(ROOT / path).read_text()
     # The release and its next development candidate share this geometry contract.
-    if path == VERSION and ('db "REF-376@"' in original_text or 'db "REF-376P@"' in original_text or 'db "REF-376O@"' in original_text or 'db "REF-376K@"' in original_text):
-        original = 'db "REF-376@"' if 'db "REF-376@"' in original_text else 'db "REF-376P@"' if 'db "REF-376P@"' in original_text else 'db "REF-376O@"' if 'db "REF-376O@"' in original_text else 'db "REF-376K@"'
-    assert original in original_text
-    override={path:original_text.replace(original,broken,1)}
+    assert path == VERSION or original in original_text
+    override={path:(replace_active_db(original_text, broken) if path == VERSION else original_text.replace(original,broken,1))}
     assert audit(ROOT, override), (path,original)

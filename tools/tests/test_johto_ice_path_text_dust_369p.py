@@ -1,6 +1,7 @@
 """REF-369P regression and fault injection for dialog and temporary smoke."""
 from pathlib import Path
 import pytest
+from tools.rpp_version import replace_active_db
 from tools.johto_ice_path_text_dust_369p_audit import audit, B1, PUSH, DUST, START, KANTO, VERSION
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -8,6 +9,8 @@ ROOT=Path(__file__).resolve().parents[2]
 
 def corrupt(path, before, after):
     data=(ROOT/path).read_text()
+    if path == VERSION:
+        return {path: replace_active_db(data, after)}
     assert before in data, (path, before)
     return {path:data.replace(before,after,1)}
 
@@ -28,7 +31,7 @@ def test_ref369p_real_paths():
     (DUST,'    ld [hl], c','    nop ; dust X not snapshotted'),
     (DUST,'ld a, [hl]\n    and $03','ld a, [wSpriteStateData1 + 9]\n    and $03'),
     (KANTO,'\tld a, $81 ; quiet dust mode','\tld [rOBP1], a\n\tld a, $81 ; quiet dust mode'),
-    (VERSION,'REF-369@','REF-369O@'),
+    (VERSION,None,'db "REF-369O@"'),
 ])
 def test_regressions_caught(path,before,after):
     assert audit(ROOT, corrupt(path,before,after)), path
@@ -40,8 +43,13 @@ def test_b1f_text_id_is_above_four_sprites():
 
 
 def test_gold_reference_waitbutton_close():
-    gold=Path('/mnt/data/_refcheck/gold/JOHTO_HANDOFF_REF312_REFERENCE_COMPLETE/REFERENCES/Gold/pokegold-master/maps/IcePathB1F.asm')
-    if gold.exists():
-        source=gold.read_text()
-        section=source.split('.FinishBoulder:',1)[1].split('.BoulderFallsThrough:',1)[0]
-        assert [section.index(x) for x in ('opentext','writetext','waitbutton','closetext')]==sorted(section.index(x) for x in ('opentext','writetext','waitbutton','closetext'))
+    import os
+    root = os.environ.get('GOLD_SOURCE_ROOT') or os.environ.get('JOHTO_GOLD_SOURCE')
+    if not root:
+        pytest.skip('Gold reference not supplied')
+    gold = Path(root) / 'maps/IcePathB1F.asm'
+    assert gold.is_file(), f'missing supplied Gold source: {gold}'
+    source = gold.read_text()
+    section = source.split('.FinishBoulder:', 1)[1].split('.BoulderFallsThrough:', 1)[0]
+    positions = [section.index(x) for x in ('opentext', 'writetext', 'waitbutton', 'closetext')]
+    assert positions == sorted(positions)

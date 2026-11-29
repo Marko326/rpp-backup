@@ -7,10 +7,11 @@ import sys
 import tempfile
 import unittest
 import shutil
+import json
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
-from johto_rom0_space_preflight import inspect, source_version
+from johto_rom0_space_preflight import inspect, source_version, build_fingerprint
 
 SOURCE_FILES = (
     'home/overworld.asm', 'home.asm', 'main.asm',
@@ -79,7 +80,10 @@ class Rom0BudgetPreflight262(unittest.TestCase):
         self.write_map(slack='003f')
         self.assertEqual('FAIL', inspect(self.root, require_fresh_map=True)['status'])
         self.write_map(slack='0080')
-        self.assertEqual('PASS_STATIC_ONLY', inspect(self.root, require_fresh_map=True)['status'])
+        self.assertEqual('FAIL', inspect(self.root, require_fresh_map=True)['status'])
+        record = self.root / 'fixture-build.json'
+        record.write_text(json.dumps(build_fingerprint(self.root, self.root / 'patches/rppred.map')))
+        self.assertEqual('PASS_STATIC_ONLY', inspect(self.root, require_fresh_map=True, fingerprint_record=record)['status'])
 
 if __name__ == '__main__':
     unittest.main()

@@ -3,6 +3,7 @@
 This checks the integration routing and deliberately corrupts real audit inputs.
 No ROM or device behavior is inferred from these source tests.
 """
+from tools.rpp_version import replace_active_db, canonical_matches
 from pathlib import Path
 
 from tools import validate_current_project as gate
@@ -20,11 +21,13 @@ def test_current_gate_runs_real_source_checks_including_warp_and_waterfall(monke
 
     monkeypatch.setattr(gate, 'run_command', record)
     assert gate.main(['--skip-pytest']) == 0
-    assert len(observed) == 22
+    assert len(observed) == 24
     names = ' '.join(label for label, _ in observed)
     assert 'Whirl Islands cave-mouth arrival / waterfall animation stage' in names
     assert 'Route41 Whirlpool / A and Party / live collision' in names
     assert 'ten-ladder' in names
+    assert 'Gold source resources and activation lifecycle' in names
+    assert 'Gold deep-floor safety' in names
     assert 'Warp / Field Move' in names
     assert 'tile animation' in names
     assert 'Flash Yes/No / cave visit / map-sign order' in names
@@ -47,9 +50,7 @@ def test_historical_checks_are_still_available_and_failure_remains_visible(monke
 
 def test_current_version_mutation_cannot_bypass_geometry_and_sign_audit():
     v = (ROOT / VERSION).read_text()
-    marker = 'db "REF-376@"' if 'db "REF-376@"' in v else 'db "REF-376P@"' if 'db "REF-376P@"' in v else 'db "REF-376O@"' if 'db "REF-376O@"' in v else ('db "REF-376K@"' if 'db "REF-376K@"' in v else ('db "REF-375@"' if 'db "REF-375@"' in v else 'db "REF-374@"'))
-    assert marker in v
-    bad = v.replace(marker, 'db "REF-UNSUPPORTED@"', 1)
+    bad = replace_active_db(v, 'db "REF-UNSUPPORTED@"')
     assert '374Z-development-version' in audit(ROOT, {VERSION: bad})
 
     source = (ROOT / SIGN).read_text()
@@ -61,14 +62,91 @@ def test_current_version_mutation_cannot_bypass_geometry_and_sign_audit():
 
 def test_release_version_comment_and_label_are_consistent():
     text = (ROOT / VERSION).read_text()
-    if 'db "REF-376@"' in text:
-        assert 'Canonical project version REF-376;' in text
-    elif 'db "REF-376P@"' in text:
-        assert 'Canonical project version REF-376P;' in text
-    elif 'db "REF-376O@"' in text or 'db "REF-376K@"' in text:
-        assert 'Canonical project version REF-376O;' in text
-    elif 'db "REF-375@"' in text:
-        assert 'Canonical project version REF-375;' in text
-    else:
-        assert 'Canonical project version REF-374;' in text
-        assert 'db "REF-374@"' in text
+    assert canonical_matches(text)
+
+
+def test_current_gate_rejects_inconsistent_identity_before_source_checks(monkeypatch, tmp_path, capsys):
+    path = tmp_path / VERSION
+    path.parent.mkdir()
+    path.write_text('; Canonical project version REF-300; wrong\nGameVersionText::\n db "REF-378A@"\n')
+    monkeypatch.setattr(gate, 'ROOT', tmp_path)
+    def unexpected(*args):
+        raise AssertionError('must reject identity before launching any source check')
+    monkeypatch.setattr(gate, 'run_command', unexpected)
+    assert gate.main(['--skip-pytest']) == 1
+    assert 'canonical version must exactly match' in capsys.readouterr().err
+
+
+def test_required_test_file_missing_is_not_silently_dropped(monkeypatch, tmp_path, capsys):
+    version = tmp_path / VERSION
+    version.parent.mkdir()
+    version.write_text((ROOT / VERSION).read_text())
+    tests = tmp_path / 'tools/tests'
+    tests.mkdir(parents=True)
+    for path in (ROOT / 'tools/tests').glob('test_*.py'):
+        if path.name != 'test_ref377a_surf_speed.py':
+            (tests / path.name).touch()
+    monkeypatch.setattr(gate, 'ROOT', tmp_path)
+    monkeypatch.setattr(gate, 'run_command', lambda label, cmd, env: (label, 0, 'mocked source check'))
+    assert gate.main([]) == 1
+    assert 'missing required current tests: test_ref377a_surf_speed.py' in capsys.readouterr().err
+
+
+def test_diagnosis_continues_after_failure_and_timeout(monkeypatch, capsys):
+    calls=[]
+    def record(label, command, env, timeout=None):
+        calls.append((label,timeout))
+        return label, (124 if len(calls)==1 else 1 if len(calls)==2 else 0), 'synthetic diagnostic output'
+    monkeypatch.setattr(gate,'run_command',record)
+    assert gate.main(['--historical','--skip-pytest','--diagnose','--timeout-seconds','5'])==1
+    assert len(calls)>2 and all(timeout==5 for _,timeout in calls)
+    output=capsys.readouterr().out
+    assert '2 failed (including 1 timed out)' in output
+
+
+def test_real_subprocess_timeout_preserves_output():
+    import os,sys
+    name,code,output=gate.run_command('timeout test',[sys.executable,'-u','-c','import time; print("started",flush=True); time.sleep(20)'],os.environ.copy(),timeout=2)
+    assert code==124 and 'started' in output and '[TIMEOUT]' in output
+    assert '[EXIT 124]' in output
+
+
+def test_real_subprocess_exit_failure_is_not_hidden():
+    import os,sys
+    _,code,output=gate.run_command('exit test',[sys.executable,'-c','import sys; print("diagnostic",file=sys.stderr); sys.exit(7)'],os.environ.copy(),timeout=5)
+    assert code==7 and 'diagnostic' in output and '[EXIT 7]' in output
+
+
+def test_diagnosis_reports_all_pytest_groups_after_source_failure(monkeypatch, capsys):
+    calls=[]
+    def record(label, command, env, timeout=None):
+        calls.append(label)
+        if label.startswith('pytest group 1/'):
+            return label,124,'synthetic timeout'
+        if label.startswith('pytest group 2/'):
+            return label,1,'synthetic failure'
+        return label,1 if len(calls)==1 else 0,'synthetic output'
+    monkeypatch.setattr(gate,'run_command',record)
+    assert gate.main(['--diagnose','--jobs','1','--timeout-seconds','5'])==1
+    groups=[label for label in calls if label.startswith('pytest group ')]
+    assert len(groups)>=2
+    assert '2 failed (including 1 timed out)' in capsys.readouterr().out
+
+
+import pytest
+
+@pytest.mark.parametrize('missing', [('SECTION',), ('GameVersionText::',), ('SECTION', 'GameVersionText::')])
+def test_current_gate_requires_real_version_section_and_label(monkeypatch, tmp_path, capsys, missing):
+    text = (ROOT / VERSION).read_text()
+    path = tmp_path / VERSION
+    path.parent.mkdir()
+    lines = text.splitlines(keepends=True)
+    damaged = ''.join(line for line in lines if not any(line.strip().startswith(prefix) for prefix in missing))
+    assert damaged != text and canonical_matches(damaged)  # legacy fixture compatibility
+    path.write_text(damaged)
+    monkeypatch.setattr(gate, 'ROOT', tmp_path)
+    def unexpected(*args):
+        raise AssertionError('invalid structure must not launch any source check')
+    monkeypatch.setattr(gate, 'run_command', unexpected)
+    assert gate.main(['--skip-pytest']) == 1
+    assert 'invalid project identity' in capsys.readouterr().err

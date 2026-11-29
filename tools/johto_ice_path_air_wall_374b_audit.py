@@ -4,6 +4,10 @@
 Source-only; does NOT assemble a ROM or prove sprite/event movement on hardware.
 """
 from __future__ import annotations
+try:
+    from .rpp_version import version_at_least
+except ImportError:  # direct CLI execution
+    from rpp_version import version_at_least
 import argparse
 from pathlib import Path
 import re
@@ -113,7 +117,7 @@ def audit(root: Path, overrides: dict[str,str | bytes] | None = None) -> list[st
     require('callab HandleLedges' in route and
             'callab JohtoIcePathB2FBlackthornLandDecision368C' in route,
             'B2F jump execution must precede ordinary land collision')
-    require(any(f'db "{v}"' in get('data/game_version.asm').decode() for v in ('REF-374B@','REF-374C@', 'REF-374D@','REF-374E@', 'REF-374F@', 'REF-374G@', 'REF-374H@', 'REF-374I@', 'REF-374J@', 'REF-374L@', 'REF-374M@', 'REF-374N@', 'REF-374O@', 'REF-374P@', 'REF-374U@', 'REF-374V@')),
+    require(version_at_least(get('data/game_version.asm').decode(), 'REF-374B'),
             'REF-374B/C/D/E developer version missing')
     return issues
 

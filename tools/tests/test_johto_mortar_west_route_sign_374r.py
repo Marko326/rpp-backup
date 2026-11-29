@@ -1,4 +1,5 @@
 """REF-374R: no duplicate gate sign; allow a popup on physical cave map change."""
+from tools.rpp_version import replace_active_db
 from pathlib import Path
 import sys
 import pytest
@@ -32,11 +33,9 @@ def test_source_and_gold_west_route():
 def test_mutation_caught(path,old,new):
     source=(ROOT/path).read_text()
     # The release and its next development candidate share this geometry contract.
-    if path == 'data/game_version.asm' and ('db "REF-376@"' in source or 'db "REF-376P@"' in source or 'db "REF-376O@"' in source or 'db "REF-376K@"' in source):
-        old = 'db "REF-376@"' if 'db "REF-376@"' in source else 'db "REF-376P@"' if 'db "REF-376P@"' in source else 'db "REF-376O@"' if 'db "REF-376O@"' in source else 'db "REF-376K@"'
-    assert old in source
+    assert path == 'data/game_version.asm' or old in source
     with pytest.raises(AssertionError):
-        verify(ROOT,{path:source.replace(old,new,1).encode()})
+        verify(ROOT,{path:(replace_active_db(source, new) if path == 'data/game_version.asm' else source.replace(old,new,1)).encode()})
 
 
 def test_real_gold_role_corruption_caught():

@@ -28,7 +28,11 @@ def test_missing_live_romx_include_rejected():
 
 
 def test_joypad_hook_rejected_when_missing():
-    fail_when(HOME,'callab JohtoIcePathInjectSlideInput368F','; missing input call')
+    fail_when(HOME,'callab JohtoOverworldInjectSpecialMovement375B','; missing input call')
+
+
+def test_wrapper_ice_input_hook_rejected_when_missing():
+    fail_when(SLIDE,'call JohtoIcePathInjectSlideInput368F','nop ; call JohtoIcePathInjectSlideInput368F')
 
 
 def test_incomplete_step_hook_rejected():
@@ -70,11 +74,11 @@ def test_bank_coordinate_race_rejected():
 
 
 def test_live_role_dispatch_region_guard_rejected():
-    fail_when(SLIDE,'cp MAP_REGION_JOHTO', 'cp MAP_REGION_KANTO')
+    fail_when(SLIDE,'cp MAP_REGION_JOHTO\n    jp nz, .notIce', 'cp MAP_REGION_KANTO\n    jp nz, .notIce')
 
 
 def test_overworld_slide_not_started_by_warp_rejected():
-    fail_when(SLIDE,'ld a, [wPlayerMovingDirection]', 'ld a, [wPlayerDirection]')
+    fail_when(SLIDE,'ld a, [wPlayerMovingDirection]\n    cp PLAYER_DIR_UP', 'ld a, [wPlayerDirection]\n    cp PLAYER_DIR_UP')
 
 
 def test_surf_guard_rejected():
