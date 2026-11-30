@@ -1,3 +1,11 @@
+# CLEAN REF-380@ — 当前正式清理交付
+
+- 最高优先级为 `RPP_PROJECT_CONTEXT/03_PROJECT_REQUIREMENTS.txt`。正式 REF-379 HEAD `10c94a0ceac865eb4664439f5dc4c1e02fcc9f4a`；分支 `常规功能备份`。增量以最后实际导出 REF-380F.zip 加已交付的380G增量重放的源码树为基线；用户本次明确要求正式清理，但没有另行上传380G完整工作区或MAP。 模式A，三份PATCH及两份中文提交日志，一个ZIP；01/03互斥，02只撤回离线工具、冻结审计JSON及配套文档，游戏运行ASM/地图/图形和版号始终保留。详见 INSTALL.md。
+- 不改变玩法，不伪造用户验收、正式MAP或构建指纹；旧MAP只能作为历史参考。保留用户本地修改与所有仍使用的原版参考资源；历史阶段的测试和标签不机械重命名。真实Commit/Push由用户完成。
+- 以下为历史规则及交接记录。
+
+---
+
 # CLEAN REF-379@ — 当前正式清理交付
 
 - 最高优先级为 `RPP_PROJECT_CONTEXT/03_PROJECT_REQUIREMENTS.txt`；当前由已应用 REF-379C 收口为 REF-379@，干净基线为 REF-378 HEAD `e58d714f0c85872b814d96f0162ba94cef271d48`。本轮累计含玩法与离线工具，执行模式 A：一个 ZIP、三份 PATCH、两份中文提交日志。01 增量和03 全量二选一，02 仅反向隔离工具/测试/冻结审计 JSON 及维护文档，第一笔功能提交后 `git apply -R 02` 恢复再提交第二笔。详见 INSTALL.md。

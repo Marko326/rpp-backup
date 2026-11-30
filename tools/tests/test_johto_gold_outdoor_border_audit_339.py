@@ -21,8 +21,8 @@ class ActiveGoldBorders339(unittest.TestCase):
     def test_full_active_maps_and_all_shared_borders(self):
         r=self.clean
         self.assertEqual('PASS_STATIC_ONLY',r['status'],r['errors'])
-        self.assertEqual(85,r['active_maps'])
-        self.assertEqual(85,len(r['rows']))
+        self.assertEqual(88,r['active_maps'])
+        self.assertEqual(88,len(r['rows']))
         self.assertGreaterEqual(r['outdoor_shared_count'],25)
         self.assertTrue(all(row['verdict']=='PASS' for row in r['rows'] if row['tileset']=='JOHTO_PILOT'))
     def test_cherrygrove_142_surf_viewports_in_block_buffer(self):

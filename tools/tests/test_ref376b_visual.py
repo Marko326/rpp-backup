@@ -9,11 +9,11 @@ from johto_active_seam_coverage_gate_291 import audit_gold_geometry
 from johto_whirlpool_376a_audit import audit
 
 
-def test_all_52_registered_seams():
+def test_all_54_registered_seams():
     gold=os.environ.get('GOLD_SOURCE_ROOT')
     result=audit_gold_geometry(ROOT,Path(gold) if gold else None)
     assert result['errors']==[]
-    assert result['count']==52 and result['legacy']==11
+    assert result['count']==54 and result['legacy']==11
     if gold: assert all(row['missing_visible']==0 for row in result['rows'])
 
 

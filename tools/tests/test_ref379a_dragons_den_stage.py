@@ -77,7 +77,7 @@ def test_crystal_asset_and_shrine_exit_corruption():
 def test_warp_lookup_uses_full_table_end():
     text=(ROOT/'engine/johto_pilot_runtime.asm').read_text()
     from tools.johto_warp_field_entry_gate import registered_routes
-    assert len(registered_routes(text)) == 257
+    assert len(registered_routes(text)) == 264
     lookup=text.split('JohtoPilotResolveRegisteredWarp::',1)[1].split('JohtoPilotMapProfiles::',1)[0]
     assert 'ld d, JOHTO_REGISTERED_WARP_COUNT' not in lookup
     assert 'ld a, h\n    cp HIGH(JohtoRegisteredWarpRoutesEnd)' in lookup

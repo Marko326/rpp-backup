@@ -249,6 +249,8 @@ def main(argv: list[str] | None = None) -> int:
     # not let contradictory staged/disabled-feature expectations block current
     # geometry, Field Move and data audits.
     active_checks = [
+        ('Crystal Route27 family active source resources / Bank $42 relocation',
+         [sys.executable, 'tools/johto_route27_380a_stage.py', '--root', '.']),
         ('Dragon Den Gold physical resources and runtime activation',
          [sys.executable, 'tools/johto_dragons_den_379a_stage.py', '--root', '.'] +
          (['--gold-root', str(args.gold_root.resolve())] if args.gold_root else [])),
@@ -330,6 +332,7 @@ def main(argv: list[str] | None = None) -> int:
             'test_ref376b_visual.py',
             'test_ref376f_whirl_islands_stage.py',
             'test_ref379a_dragons_den_stage.py',
+            'test_ref380a_route27_stage.py',
             'test_johto_active_seam_coverage_gate_291.py',
             'test_johto_gold_outdoor_border_audit_339.py',
             'test_johto_mortar_fixed_column_374y.py',

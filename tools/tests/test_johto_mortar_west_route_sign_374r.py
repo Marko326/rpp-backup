@@ -54,8 +54,8 @@ def test_all_active_map_sign_policies_registered():
     result=audit(ROOT)
     assert result['status']=='PASS_STATIC_ONLY', result['errors']
     contract=json.loads((ROOT/'tools/johto_map_name_sign_contracts.json').read_text())
-    assert len(contract['active_maps'])==85
-    assert [row['id'] for row in contract['active_maps'][-15:]]==[
+    assert len(contract['active_maps'])==88
+    assert [row['id'] for row in contract['active_maps'][-18:]]==[
         'JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID',
         'JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID',
         'JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID',
@@ -71,4 +71,7 @@ def test_all_active_map_sign_policies_registered():
         'JOHTO_DRAGONS_DEN_1F_LOCAL_ID',
         'JOHTO_DRAGONS_DEN_B1F_LOCAL_ID',
         'JOHTO_DRAGON_SHRINE_LOCAL_ID',
+        'JOHTO_ROUTE_27_LOCAL_ID',
+        'JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID',
+        'JOHTO_TOHJO_FALLS_LOCAL_ID',
     ]

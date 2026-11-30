@@ -30,7 +30,7 @@ def issues(s):
     rows = re.findall(r'^\s*johto_map_profile\s+([01]),\s*(\d+),\s*([^,]+),\s*(\d+)\s*;\s*slot\s*(\d+)', profiles, re.M)
     # Slot 0-4 don't all use explicit comments, so also validate total count.
     all_profiles = re.findall(r'^\s*johto_map_profile\s+([01]),\s*(\d+),\s*([^,]+),\s*(\d+)', profiles, re.M)
-    if len(all_profiles) != 85:
+    if len(all_profiles) != 88:
         result.append('map profile table length changed')
     else:
         for slot in range(70, 74):
@@ -42,7 +42,7 @@ def issues(s):
     fly = s['fly']
     entries = fly.split('JohtoPilotTownMapEntries::', 1)[1].split('JohtoPilotTownMapEntriesEnd::', 1)[0]
     town_entries = re.findall(r'^\s*db\s+(\d+),\s*(\d+)[^\n]*\n\s*dw\s+(\w+)', entries, re.M)
-    if len(town_entries) != 85:
+    if len(town_entries) != 88:
         result.append('Town Map entry count changed')
     else:
         for slot in range(70, 74):
@@ -56,7 +56,7 @@ def issues(s):
         code = line.split(';', 1)[0].strip()
         if code.startswith('db '):
             browse_indices.extend(int(v.strip()) for v in code[3:].split(','))
-    if len(browse_indices) != 85:
+    if len(browse_indices) != 88:
         result.append('Town Map browse slot count changed')
     else:
         if browse_indices[70:74] != [33] * 4:
@@ -65,7 +65,7 @@ def issues(s):
             result.append('Route42 browse slots changed')
     browse = s['browse'].split('JohtoBrowseEntries:', 1)[1].split('JohtoBrowseEntriesEnd:', 1)[0]
     landmarks = re.findall(r'^\s*db\s+(\d+),\s*(\d+)[^\n]*\n\s*dw\s+(\w+)', browse, re.M)
-    if len(landmarks) != 45 or landmarks[32:34] != [('60', '100', 'JohtoBrowseRoute42Name'), ('60', '92', 'JohtoBrowseMtMortarName')]:
+    if len(landmarks) != 47 or landmarks[32:34] != [('60', '100', 'JohtoBrowseRoute42Name'), ('60', '92', 'JohtoBrowseMtMortarName')]:
         result.append('Gold browse landmarks 32/33 no longer match')
     if 'JohtoPilotMtMortarName:: db "Mt.Mortar@"' not in fly:
         result.append('Mt.Mortar display name missing')

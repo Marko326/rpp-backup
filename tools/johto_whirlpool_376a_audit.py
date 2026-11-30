@@ -101,7 +101,8 @@ def audit(root: Path, gold: Path | None = None, overrides=None) -> list[str]:
     for x,y in TARGETS:
         need(f'db {x}, {y}\n    dw wOverworldMap + ({y} / 2 + 3) * (JOHTO_ROUTE_41_WIDTH + 6) + {x} / 2 + 3' in table, f'pointer formula {x},{y}')
     identity = section(code,'JohtoWhirlpoolBlockAhead376A::','\n.targets\n')
-    need(all(f'cp {sym}\n    jr nz, .no' in identity for sym in ('JOHTO_RUNTIME_MAP_HANDLE','MAP_REGION_JOHTO')) and 'cp JOHTO_ROUTE_41_LOCAL_ID\n    jr z, .supported379B\n    cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID\n    jr nz, .no' in identity, 'map/region identity gate')
+    need(all(f'cp {sym}\n    jp nz, .no' in identity for sym in ('JOHTO_RUNTIME_MAP_HANDLE','MAP_REGION_JOHTO')) and 'cp JOHTO_ROUTE_27_LOCAL_ID\n    jr z, .supported379B\n    cp JOHTO_ROUTE_41_LOCAL_ID\n    jr z, .supported379B\n    cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID\n    jp nz, .no' in identity, 'map/region identity gate')
+    need('db 66, 14\n    dw wOverworldMap + (14 / 2 + 3) * (40 + 6) + 66 / 2 + 3' in identity, 'Route27 exact live target')
     for direction,op in [('UP','dec c'),('DOWN','inc c'),('LEFT','dec b'),('RIGHT','inc b')]:
         need(f'cp PLAYER_DIR_{direction}' in identity and op in identity, f'{direction} target')
     target = section(code,'JohtoWhirlpoolActionTarget376A:','TryJohtoWhirlpool376A::')
@@ -173,7 +174,7 @@ def audit(root: Path, gold: Path | None = None, overrides=None) -> list[str]:
     force = section(code, 'JohtoWhirlpoolForceAfterStep376E::', 'JohtoWhirlpoolSpinFrames376E:')
     spin = section(code, 'JohtoWhirlpoolSpinFrames376E:', 'ASSERT BANK(')
     need(ordered(force, ('cp JOHTO_RUNTIME_MAP_HANDLE', 'ret nz', 'cp MAP_REGION_JOHTO', 'ret nz',
-          'cp JOHTO_ROUTE_41_LOCAL_ID', 'ret nz', 'cp 2', 'ret nz', 'ld a, [wWalkCounter]',
+          'cp JOHTO_ROUTE_27_LOCAL_ID', 'jr z, .supported379B', 'cp JOHTO_ROUTE_41_LOCAL_ID', 'jr z, .supported379B', 'cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID', 'ret nz', 'cp 2', 'ret nz', 'ld a, [wWalkCounter]',
           'and a', 'ret nz', 'ld a, [wCurOpponent]', 'and a', 'ret nz', 'ld a, [wIsInBattle]',
           'and a', 'ret nz', 'ld a, [wXCoord]', 'ld b, a', 'ld a, [wYCoord]', 'ld c, a',
           'call JohtoWhirlpoolBlockAhead376A.find', 'ret nc', 'ld a, [hl]', 'cp $07', 'ret nz',
@@ -183,6 +184,7 @@ def audit(root: Path, gold: Path | None = None, overrides=None) -> list[str]:
         need(f'cp PLAYER_DIR_{direction}' in force and
              f'ld a, PLAYER_DIR_{reverse}\n    lb bc, SPRITE_FACING_{facing}, SPRITE_FACING_{reverse}\n    lb de, {dy}, {dx}' in force,
              'Gold reverse direction/delta: '+direction)
+    need('cp JOHTO_ROUTE_27_LOCAL_ID\n    jr z, .route27Reverse380C' in force and '.route27Reverse380C\n    callab JohtoRoute27FamilyRoleAhead380B\n    jr .reverseRole379B' in force, 'Route27 reverse uses its own live role reader')
     need(ordered(force, ('ld [wPlayerDirection], a', 'call JohtoWestSeaSpatialRoleAhead', 'ld a, e', 'cp 2', 'jp nz, .cancel',
           'ld [wPlayerMovingDirection], a', 'ld [wSpriteStateData1 + 3], a', 'ld [wSpriteStateData1 + 5], a',
           'ld c, 16', 'call JohtoWhirlpoolSpinFrames376E', 'ld a, d', 'ld [wSpriteStateData1 + 3], a',

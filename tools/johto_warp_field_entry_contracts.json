@@ -1696,6 +1696,36 @@
       "source_reference": "data/johto_dragons_den_stage/REF379C_crystal_contract.json",
       "audit_test_file": "tools/tests/test_ref379a_dragons_den_stage.py",
       "audit_test_function": "test_frozen_resources"
+    },
+    {
+      "stable_id": 193,
+      "bike_policy": "OUTDOOR",
+      "surf_policy": "GOLD_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Crystal original door/cave approaches, DOWN return step and stationary carpet arrival",
+      "source_reference": "data/johto_route27_stage/REF380A_crystal_contract.json",
+      "audit_test_file": "tools/tests/test_ref380a_route27_stage.py",
+      "audit_test_function": "test_380d_live_routes_and_activation"
+    },
+    {
+      "stable_id": 196,
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Crystal original door/cave approaches, DOWN return step and stationary carpet arrival",
+      "source_reference": "data/johto_route27_stage/REF380A_crystal_contract.json",
+      "audit_test_file": "tools/tests/test_ref380a_route27_stage.py",
+      "audit_test_function": "test_380d_live_routes_and_activation"
+    },
+    {
+      "stable_id": 205,
+      "bike_policy": "FLOOR_ONLY_CAVE",
+      "surf_policy": "GOLD_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Crystal original door/cave approaches, DOWN return step and stationary carpet arrival",
+      "source_reference": "data/johto_route27_stage/REF380A_crystal_contract.json",
+      "audit_test_file": "tools/tests/test_ref380a_route27_stage.py",
+      "audit_test_function": "test_380d_live_routes_and_activation"
     }
   ],
   "approved_route_groups": [
@@ -1886,6 +1916,48 @@
           "from": "JOHTO_DRAGON_SHRINE_LOCAL_ID",
           "ordinal": 1,
           "to": "JOHTO_DRAGONS_DEN_B1F_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "Crystal Route27 family 380D",
+      "audit_test_file": "tools/tests/test_ref380a_route27_stage.py",
+      "audit_test_function": "test_380d_live_routes_and_activation",
+      "rows": [
+        {
+          "from": "JOHTO_ROUTE_27_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ROUTE_27_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_TOHJO_FALLS_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ROUTE_27_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_TOHJO_FALLS_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ROUTE_27_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_ROUTE_27_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TOHJO_FALLS_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ROUTE_27_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TOHJO_FALLS_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_ROUTE_27_LOCAL_ID"
         }
       ]
     }

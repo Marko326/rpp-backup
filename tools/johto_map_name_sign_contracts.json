@@ -569,6 +569,27 @@
       "name": "Dragon Shrine",
       "town_map_name": "Dragon Shrine",
       "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_ROUTE_27_LOCAL_ID",
+      "role": "named",
+      "name": "Route 27",
+      "town_map_name": "Route 27",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID",
+      "role": "named",
+      "name": "Route 27",
+      "town_map_name": "Route 27",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_TOHJO_FALLS_LOCAL_ID",
+      "role": "named",
+      "name": "Tohjo Falls",
+      "town_map_name": "Tohjo Falls",
+      "floor_tag": "0"
     }
   ]
 }

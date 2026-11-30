@@ -43,8 +43,17 @@ def inspect(source):
               '    ld hl, vTileset + $14 * $10',
               '    jr z, .tileRead', '    jr z, .tileScroll', '    jr z, .tileWrite'):
         if t not in s: issues.append('Gold waterfall still needs to animate: ' + t)
-    if not re.search(r'\.tileRead\s*\n\s*ld hl, vTileset \+ \$40 \* \$10[\s\S]*?ld c, 0[\s\S]*?\.readTileBytes[\s\S]*?xor c[\s\S]*?cp \$66[\s\S]*?jr z, \.tileFinished[\s\S]*?ld a, 8[\s\S]*?ld \[W2_MortarWaterfallAnimPhase\], a', s):
+    if not re.search(r'\.tileRead\s*\n\s*ld hl, vTileset \+ \$40 \* \$10[\s\S]*?ld c, d[\s\S]*?\.readTileBytes[\s\S]*?xor c[\s\S]*?ld a, c\s*\n\s*and a[\s\S]*?jr z, \.tileFinished[\s\S]*?ld a, 8[\s\S]*?ld \[W2_MortarWaterfallAnimPhase\], a', s):
         issues.append('Gold glyph XOR invariant must reject bad VRAM reads and retry the tile read')
+    selector = ('ld d, $66\n    ld a, [wCurLocalMapID]\n    cp JOHTO_TOHJO_FALLS_LOCAL_ID\n'
+                '    jr nz, .waterfallChecksumReady380G\n    ld d, $81\n.waterfallChecksumReady380G')
+    if selector not in s or s.index(selector) > s.index('ld [rSVBK], a'):
+        issues.append('Map-specific glyph checksum must be selected before WRAM2 switch')
+    water = s.split('.tileFinished\n    ld a, [W2_MortarWaterfallSavedSVBK]', 1)[1]
+    if not re.search(r'and 15\s*\n\s*jr nz, \.done[\s\S]*?ld a, \[rLY\]\s*\n\s*cp \$90\s*\n\s*jr c, \.deferWater380G\s*\n\s*cp \$99\s*\n\s*jr nc, \.deferWater380G\s*\n\s*ld a, \[rSTAT\]\s*\n\s*and %11\s*\n\s*cp 1\s*\n\s*jr nz, \.deferWater380G', water):
+        issues.append('Missing late ordinary-water transfer guard')
+    if '.deferWater380G\n    ld a, [hMovingBGTilesCounter1]\n    dec a\n    and 31\n    ld [hMovingBGTilesCounter1], a' not in water:
+        issues.append('Late ordinary-water tick must be retried')
     return issues
 
 
@@ -89,7 +98,14 @@ def test_375j_bad_vram_read_is_never_buffered_in_illegal_mode():
     ('    cp 1 ; LCD mode 1 = VBlank (VRAM safely readable and writable)', '    cp 3 ; unsafe LCD mode'),
     ('    ld a, [rVBK]\n', '    nop\n'),
     ('    ret nz ; graphics use VRAM bank 0, not CGB attribute bank 1', '    nop ; unguarded VRAM bank'),
-    ('    cp $66\n', '    cp $00\n'),
+    ('    ld d, $66\n', '    ld d, $00\n'),
+    ('    ld d, $81\n', '    ld d, $66\n'),
+    ('    jr nz, .waterfallChecksumReady380G', '    jr z, .waterfallChecksumReady380G'),
+    ('    ld c, d ; seed', '    ld c, 0 ; seed'),
+    ('    and a ; zero iff', '    cp $66 ; zero iff'),
+    ('    cp $99\n', '    cp $9a\n'),
+    ('    jr nc, .deferWater380G', '    nop'),
+    ('    dec a\n    and 31\n', '    nop\n    and 31\n'),
 ] )
 def test_safety_guard_fault_injection(old, new):
         original = src()
@@ -124,3 +140,267 @@ def test_gold_tile_assets_present_in_current_repository():
                           'gfx/blocksets/johto_dark_cave_violet_gold.bst'):
         assert (ROOT / relative_path).is_file()
         assert (ROOT / relative_path).stat().st_size > 0
+
+
+# REF-380G: execute the actual small animation routine, not a second copy of
+# its decision logic. This is a source-level instruction/bitplane model only;
+# no ROM build, PPU, interrupt scheduler or emulator is involved.
+from functools import reduce
+from operator import xor
+from PIL import Image
+import sys
+sys.path.insert(0, str(ROOT / "tools"))
+from johto_indoor_tiles_converter import strict_2bpp
+
+
+class WaterfallSource:
+    def __init__(self, source):
+        self.ops, self.labels = [], {}
+        self.ids = {name: int(value) for name, value in re.findall(
+            r'^DEF (JOHTO_\w+_LOCAL_ID) EQU (\d+)',
+            (ROOT/'constants/johto_fixed_map_ids.asm').read_text(), re.M)}
+        self.constants = dict(self.ids, JOHTO_RUNTIME_MAP_HANDLE=0xfc,
+                              MAP_REGION_JOHTO=1)
+        self.constants.update({'vTileset + $40 * $10': 0x9400,
+                               'vTileset + $14 * $10': 0x9140,
+                               'W2_MortarWaterfallTileBuffer': 0xd7b0,
+                               'W2_MortarWaterfallTileBuffer + $e': 0xd7be})
+        for raw in code(source).split('; REF-376D: Gold sea animation', 1)[0].splitlines():
+            line = raw.partition(';')[0].strip()
+            if not line:
+                continue
+            if line.startswith('.') and ' ' not in line:
+                self.labels[line] = len(self.ops)
+            else:
+                op, _, arg = line.partition(' ')
+                self.ops.append((op, [v.strip() for v in arg.split(',')] if arg else []))
+
+    def frame(self, mem):
+        r = dict(a=0, b=0x12, c=0x34, d=0x56, e=0x78, h=0x9a, l=0xbc)
+        stack, pc, z, carry = [], 0, False, False
+        ticks, ly_tick, last_vram_access = 0, None, None
+        pairs = ('bc', 'de', 'hl')
+        initial = {p: tuple(r[k] for k in p) for p in pairs}
+        original_bank = mem['rSVBK']
+
+        def pair(p):
+            return r[p[0]] * 256 + r[p[1]]
+
+        def setpair(p, v):
+            r[p[0]], r[p[1]] = (v >> 8) & 255, v & 255
+
+        def addr(v):
+            key = v[1:-1]
+            if key in ('hl', 'hli', 'hld', 'de'):
+                n = pair(key[:2])
+                if key == 'hli': setpair('hl', n + 1)
+                if key == 'hld': setpair('hl', n - 1)
+                return n
+            return key
+
+        def bank_check(key):
+            is_w2 = (isinstance(key, str) and key.startswith('W2_') or
+                     isinstance(key, int) and 0xd7b0 <= key < 0xd7c0)
+            if is_w2: assert mem['rSVBK'] & 7 == 2
+            if key == 'wCurLocalMapID': assert mem['rSVBK'] & 7 != 2
+
+        def value(v):
+            nonlocal ly_tick, last_vram_access
+            if v in r: return r[v]
+            if v in pairs: return pair(v)
+            if v in self.constants: return self.constants[v]
+            if v.startswith('['):
+                key = addr(v); bank_check(key)
+                if key == 'rLY':
+                    if ly_tick is None: ly_tick = ticks
+                    # Worst entry position: final dot of the initial LY.
+                    return (mem[key] + (911 + ticks - ly_tick)//912) % 154
+                if key == 'rSTAT' and ly_tick is not None and mem['rSTAT'] == 1:
+                    ly = (mem['rLY'] + (911 + ticks - ly_tick)//912) % 154
+                    return 1 if ly >= 144 else 0
+                if isinstance(key, int) and 0x9000 <= key < 0x9800:
+                    last_vram_access = ticks + 8
+                return mem[key]
+            return int(v.replace('$', '0x').replace('%', '0b'), 0)
+
+        def condition(c):
+            return {'z': z, 'nz': not z, 'c': carry, 'nc': not carry}[c]
+
+        for _ in range(1000):
+            op, a = self.ops[pc]; pc += 1
+            if op == 'ld':
+                dst, source = a; v = value(source)
+                if dst in r: r[dst] = v
+                elif dst in pairs: setpair(dst, v)
+                else:
+                    key = addr(dst); bank_check(key); mem[key] = v
+                    if isinstance(key, int) and 0x9000 <= key < 0x9800:
+                        last_vram_access = ticks + 8
+                # Conservative absolute LD timing (including HRAM LD aliases).
+                if dst in pairs: ticks += 12
+                elif any(x.startswith('[') for x in a):
+                    ticks += 8 if any(x in ('[hl]', '[hli]', '[hld]', '[de]') for x in a) else 16
+                else: ticks += 4 if source in r else 8
+            elif op in ('cp', 'and', 'xor'):
+                v = value(a[0]); ticks += 4 if a[0] in r else 8
+                if op == 'cp': z, carry = r['a'] == v, r['a'] < v
+                else:
+                    r['a'] = (r['a'] & v) if op == 'and' else (r['a'] ^ v)
+                    z, carry = r['a'] == 0, False
+            elif op in ('inc', 'dec'):
+                n = 1 if op == 'inc' else -1; dst = a[0]
+                if dst in pairs: setpair(dst, pair(dst) + n); ticks += 8
+                else: r[dst] = (r[dst] + n) & 255; z = r[dst] == 0; ticks += 4
+            elif op in ('rrca', 'rlca'):
+                v = r['a']; r['a'] = ((v >> 1) | (v << 7)) & 255 if op == 'rrca' else ((v << 1) | (v >> 7)) & 255
+                z, carry = False, bool(v & (1 if op == 'rrca' else 128)); ticks += 4
+            elif op in ('jr', 'jp'):
+                take = len(a) == 1 or condition(a[0])
+                if take: pc = self.labels[a[-1]]
+                ticks += (12 if take else 8) if op == 'jr' else (16 if take else 12)
+            elif op in ('push', 'pop'):
+                assert mem['rSVBK'] & 7 == original_bank & 7
+                if op == 'push': stack.append(pair(a[0])); ticks += 16
+                else: setpair(a[0], stack.pop()); ticks += 12
+            elif op == 'ret':
+                if a and not condition(a[0]): ticks += 8; continue
+                assert not stack and mem['rSVBK'] == original_bank
+                assert {p: tuple(r[k] for k in p) for p in pairs} == initial
+                return None if last_vram_access is None else last_vram_access - ly_tick
+            else: raise AssertionError(op)
+        raise AssertionError('animation frame did not terminate')
+
+    def memory(self, ident, tile, **overrides):
+        mem = dict(wCurMap=0xfc, wCurRegion=1, wCurLocalMapID=ident,
+                   wIsInBattle=0, H_AUTOBGTRANSFERENABLED=0, hTilesetType=0,
+                   rLY=151, rSTAT=1, rVBK=0, rSVBK=0xf9,
+                   W2_MortarWaterfallAnimPhase=0, W2_MortarWaterfallSavedSVBK=0,
+                   hMovingBGTilesCounter1=0, wMovingBGTilesCounter2=0)
+        mem.update({0x9400+i: v for i, v in enumerate(tile)})
+        mem.update({0xd7b0+i: 0 for i in range(16)})
+        mem.update({0x9140+i: v for i, v in enumerate(bytes(range(16)))})
+        mem.update(overrides)
+        return mem
+
+
+def waterfall_glyphs():
+    gold = strict_2bpp(Image.open(ROOT/'gfx/tilesets/johto_dark_cave_violet_gold.png'), 96)[0x400:0x410]
+    crystal = (ROOT/'gfx/tilesets/johto_tohjo_falls.bin').read_bytes()[0x400:0x410]
+    assert crystal == strict_2bpp(Image.open(ROOT/'gfx/tilesets/johto_tohjo_falls.png'), 96)[0x400:0x410]
+    assert reduce(xor, gold) == 0x66 and reduce(xor, crystal) == 0x81
+    return gold, crystal
+
+
+@pytest.mark.parametrize('ident', [58, 91, 93, 94, 205])
+def test_380g_actual_glyph_rotates_eight_cycles(ident):
+    model = WaterfallSource(src())
+    original = waterfall_glyphs()[ident == 205]
+    mem = model.memory(ident, original)
+    tile = lambda: bytes(mem[0x9400+i] for i in range(16))
+    for n in range(8):
+        before_cycle = tile()
+        for phase in range(19):
+            before = tile()
+            model.frame(mem)
+            assert mem['W2_MortarWaterfallAnimPhase'] == (phase+1)%19
+            if phase != 16: assert tile() == before
+        shift = (n+1)*6 % 16
+        assert tile() == original[-shift:] + original[:-shift]
+        assert tile() != before_cycle
+    assert tile() == original
+
+
+@pytest.mark.parametrize('ident', [91, 205])
+def test_380g_bad_glyph_retries_without_vram_corruption(ident):
+    gold, crystal = waterfall_glyphs()
+    model = WaterfallSource(src())
+    for bad in (bytes(16), b'\xff'*16, crystal if ident == 91 else gold):
+        mem = model.memory(ident, bad, W2_MortarWaterfallAnimPhase=8)
+        for _ in range(25):
+            model.frame(mem)
+            assert mem['W2_MortarWaterfallAnimPhase'] == 8
+            assert bytes(mem[0x9400+i] for i in range(16)) == bad
+        # A subsequent healthy read must recover; never leave a stale phase.
+        good = gold if ident == 91 else crystal
+        mem.update({0x9400+i: v for i,v in enumerate(good)})
+        for _ in range(9): model.frame(mem)
+        assert bytes(mem[0x9400+i] for i in range(16)) == good[-6:] + good[:-6]
+
+
+@pytest.mark.parametrize('overrides', [dict(wCurMap=0), dict(wCurRegion=0),
+    dict(wCurLocalMapID=100), dict(wIsInBattle=1), dict(H_AUTOBGTRANSFERENABLED=1),
+    dict(hTilesetType=1), dict(rLY=143), dict(rLY=152), dict(rSTAT=3), dict(rVBK=1)])
+def test_380g_actual_guards_leave_phase_and_memory_untouched(overrides):
+    model = WaterfallSource(src())
+    mem = model.memory(205, waterfall_glyphs()[1], W2_MortarWaterfallAnimPhase=16, **overrides)
+    before = mem.copy(); assert model.frame(mem) is None and mem == before
+
+
+def test_380g_late_safe_scanline_transfer_budget():
+    # At double speed, even the end of LY=151 leaves two complete scanlines.
+    # Conservative CPU instruction count through the final VRAM write, including
+    # simultaneous ordinary water updates. Not a real PPU/interrupt timing test.
+    model = WaterfallSource(src())
+    for ident in (91, 205):
+        for phase in range(19):
+            for counter in (3, 7):
+                mem = model.memory(ident, waterfall_glyphs()[ident == 205],
+                    W2_MortarWaterfallAnimPhase=phase, hMovingBGTilesCounter1=15,
+                    wMovingBGTilesCounter2=counter)
+                ticks = model.frame(mem)
+                assert ticks is None or ticks <= 2*456*2, (ident, phase, ticks)
+                if phase in (8,16): assert ticks is not None
+                if mem['hMovingBGTilesCounter1'] == 15:
+                    assert mem['wMovingBGTilesCounter2'] == counter
+                    assert bytes(mem[0x9140+i] for i in range(16)) == bytes(range(16))
+                    # The due water update must be retried, not discarded.
+                    mem['rLY'] = 145
+                    model.frame(mem)
+                    assert mem['hMovingBGTilesCounter1'] == 16
+                    assert mem['wMovingBGTilesCounter2'] == (counter+1)%8
+
+
+def test_380g_old_checksum_reproduces_reported_static_crystal_glyph():
+    broken = src().replace('    ld d, $81\n', '    ld d, $66\n', 1)
+    model = WaterfallSource(broken)
+    crystal = waterfall_glyphs()[1]
+    mem = model.memory(205, crystal)
+    for _ in range(40): model.frame(mem)
+    assert mem['W2_MortarWaterfallAnimPhase'] == 8
+    assert bytes(mem[0x9400+i] for i in range(16)) == crystal
+
+
+def test_380g_tohjo_animated_glyphs_are_only_native_water_cells():
+    stage = ROOT/'data/johto_route27_stage'
+    blocks = (stage/'TohjoFalls.crystal.blk').read_bytes()
+    roles = (stage/'TohjoFalls.crystal_roles.bin').read_bytes()
+    metatiles = (ROOT/'gfx/blocksets/johto_tohjo_falls.bst').read_bytes()
+    counts = {0x14: 0, 0x40: 0}
+    for y in range(18):
+        for x in range(30):
+            off = blocks[y//2*15+x//2]*16 + (y%2)*8 + (x%2)*2
+            tiles = tuple(metatiles[off+i] for i in (0,1,4,5))
+            role = roles[y*30+x]
+            assert (0x40 in tiles) == (role == 13)
+            assert (0x14 in tiles) == (role == 2)
+            if role == 13: assert tiles == (0x40,)*4
+            for tile in counts:
+                counts[tile] += tile in tiles
+    assert counts == {0x14:104, 0x40:40}
+
+
+def test_380g_independent_crystal_cave_animation_schedule():
+    import os
+    root = os.environ.get('CRYSTAL_SOURCE_ROOT')
+    if not root:
+        pytest.skip('Crystal source not supplied')
+    p = Path(root)/'engine/tilesets/tileset_anims.asm'
+    if not p.is_file(): p = Path(root)/'pokecrystal-master/engine/tilesets/tileset_anims.asm'
+    body = p.read_text().split('TilesetCaveAnim:',1)[1].split('TilesetIcePathAnim:',1)[0]
+    assert 'TilesetDarkCaveAnim:' in body
+    phases = re.findall(r'^\s*dw\s+([^\n]+)', body, re.M)
+    assert len(phases) == 19
+    assert [phases[i].strip() for i in (8,10,12,14,16)] == [
+        'vTiles2 tile $40, ReadTileToAnimBuffer',
+        'wTileAnimBuffer, ScrollTileDown', 'wTileAnimBuffer, ScrollTileDown',
+        'wTileAnimBuffer, ScrollTileDown', 'vTiles2 tile $40, WriteTileFromAnimBuffer']

@@ -1,3 +1,13 @@
+## CLEAN REF-380@ 正式收口安装入口（当前）
+
+- `01_REF-380G_to_CLEAN_REF-380_INCREMENTAL.patch`：已应用380G且无其他修改的工作区 → 正式380。380G基线由实际380F导出和已交付380G增量重放；若尚在380F，先应用此前380G开发增量，不能直接叠加正式全量。
+- `03_HEAD_10c94a0c_to_CLEAN_REF-380_FULL.patch`：干净 REF-379 HEAD `10c94a0ceac865eb4664439f5dc4c1e02fcc9f4a` → 同一正式380完整状态。
+- 01与03二选一；先核实 `git rev-parse HEAD`、`git status --short` 和 `git apply --check`，再应用所选补丁。勿使用强制覆盖或擅自重置。
+- 应用 `02_CLEAN_REF-380_TOOL_REVERSE.patch`，按功能日志执行第一次 Git Commit；随后 `git apply -R 02_CLEAN_REF-380_TOOL_REVERSE.patch` 恢复工具、审计合同及文档，按工具日志执行第二次 Commit。两笔均保留正式版号380。
+- 实际编译、MAP、Commit、Push由用户执行。正式版最小复测见 [docs/CLEAN_REF380_ROUTE27_FINAL_ACCEPTANCE.md](docs/CLEAN_REF380_ROUTE27_FINAL_ACCEPTANCE.md)。以下历史安装步骤不适用于本轮。
+
+---
+
 ## CLEAN REF-379@ 正式收口安装入口（当前）
 
 - `01_REF-379C_to_CLEAN_REF-379_INCREMENTAL.patch`：当前已应用 REF-379C 工作区 → 正式完整状态。

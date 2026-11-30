@@ -69,6 +69,9 @@ def read_active_maps(root: Path) -> list[dict]:
     shrine = root / 'data/johto_dragons_den_stage/REF379C_DragonShrine_runtime.asm'
     if shrine.is_file():
         labels.update(dict(re.findall(r'(?m)^(JohtoDragonShrineRuntimeBlocks379C)::\s*INCBIN\s+"(data/johto_dragons_den_stage/DragonShrine\.crystal\.blk)"', shrine.read_text())))
+    route27 = root/'data/johto_route27_stage/REF380B_runtime.asm'
+    if route27.is_file():
+        labels.update(dict(re.findall(r'(?m)^(JohtoRoute27OriginalCrystalBlocks380D|JohtoRoute27HouseBlocks380B|JohtoTohjoFallsBlocks380B)::\s*INCBIN\s+"(data/johto_route27_stage/\w+\.crystal\.blk)"',route27.read_text())))
     section = src.split('JohtoPilotSourceRecords::', 1)[-1].split('JohtoPilotSourceRecordsEnd::', 1)[0]
     rows = re.findall(r'(?m)^\s*db\s+MAP_REGION_JOHTO\s*,\s*(JOHTO_\w+_LOCAL_ID)\s*,[^\n]*\n\s*dw\s+(\w+)', section)
     if len(rows) != count:
@@ -104,7 +107,10 @@ def read_active_maps(root: Path) -> list[dict]:
 def reference_cells(root, item, gold):
     if not item['source_asset'].endswith('.crystal.blk'):
         return gold.cells(item['map'])
-    from johto_dragons_den_379a_stage import crystal_cells
+    if item['source_asset'].startswith('data/johto_route27_stage/'):
+        from johto_route27_380a_stage import crystal_cells
+    else:
+        from johto_dragons_den_379a_stage import crystal_cells
     return crystal_cells(root, item['map'])
 
 
@@ -342,6 +348,11 @@ def audit(root: Path, gold_root: Path, skips: set[str]) -> dict:
         from johto_dragons_den_379a_stage import audit as dragon_audit
         if not dragon_audit(root, gold_root):
             registered.add('DragonsDenB1F')
+    if any(r['map']=='Route27' for r in active):
+        from johto_route27_380a_stage import audit as route_audit, audit_runtime, audit_dispatch
+        audit_runtime(root,route_audit(root))
+        audit_dispatch(root)
+        registered.update(('Route27','TohjoFalls'))
     known_maps = {r['map'] for r in active}
     if not skips <= known_maps:
         raise ValueError('skip map not active: ' + ', '.join(sorted(skips - known_maps)))

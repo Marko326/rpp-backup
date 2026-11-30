@@ -22,7 +22,7 @@ from johto_surf_coverage_audit import read_active_maps
 
 # Maintainers should review this exception on the *independent* mature forest
 # blockset rather than blindly copying Gold's numeric border block $05.
-REVIEWED_REMAP = {'IlexForest': ('JOHTO_ILEX_FOREST', 0x00), 'DragonShrine': ('JOHTO_DRAGON_SHRINE', 0x00), 'DragonsDenB1F': ('JOHTO_DRAGONS_DEN_CRYSTAL', 0x71)}
+REVIEWED_REMAP = {'TohjoFalls': ('JOHTO_TOHJO_FALLS', 0x09), 'Route27SandstormHouse': ('JOHTO_ROUTE27_HOUSE', 0x00), 'IlexForest': ('JOHTO_ILEX_FOREST', 0x00), 'DragonShrine': ('JOHTO_DRAGON_SHRINE', 0x00), 'DragonsDenB1F': ('JOHTO_DRAGONS_DEN_CRYSTAL', 0x71)}
 
 
 def audit(root: Path, gold_root: Path, overrides: dict[str, str] | None = None) -> dict[str, Any]:

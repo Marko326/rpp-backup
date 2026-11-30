@@ -1,0 +1,439 @@
+{
+  "assets": {
+    "NewBarkTown.crystal.blk": "41a1012a051d22ade1b6cdb14577c4b6ad3e195be7024d6f3a020a9f7f5fedd3",
+    "NewBarkTown.crystal_roles.bin": "b36058ec7649d652774f237148d12ac6a202141296c2139a099fb0c01a556ac3",
+    "Route27.crystal.blk": "3cb0a49ff5ee3fc373f09902d51286b8e49eb3eafd4275af2abbf07a7c525c80",
+    "Route27.crystal_roles.bin": "8ec697329a2dd6a08fd72def9fd0307e5dd5991f5858e88c104ae71c2a939553",
+    "Route27SandstormHouse.crystal.blk": "341091faf66b7301a8e60a12ac119adcc2ae0919956156dfd7d5ef24b8bc89b3",
+    "Route27SandstormHouse.crystal_roles.bin": "58ac2f7dfa715129f94fec0bba7cd1f47094d30f84ef4ebdce7185d217b5beb4",
+    "TohjoFalls.crystal.blk": "ee31e254b7e87edaba063c4600fac2a56e38096ab30983979cd45137f2e62fbd",
+    "TohjoFalls.crystal_roles.bin": "1eb59c14330d6c7325b6317fc909c969621a9fdb27e7f21f3b7b2b70086be369",
+    "cave.crystal_96tiles.png": "18b05393af631c687ea7172919f1cf468520ae54c6665d0cda00babe1628a5c7",
+    "cave.crystal_collision.asm": "b08ea213d7265d607f870b15002bf87395435dc38e6ca827ab9b56765259fef9",
+    "cave.crystal_metatiles.bin": "01b0d299482c98724420b4dc0642a20ac57c4b3662754325f098dceef4de391e",
+    "cave.crystal_palette_map.asm": "afd03028313b538f890c261fa755ea2c8c1389d13394def30b74e6e3e40773a1",
+    "house.crystal_96tiles.png": "472c9d6145ae69076365c50612f203c7d7146a3c8cbe0d56217cfacc1348cc04",
+    "house.crystal_collision.asm": "ba33dd37f0c3a5699ef299017cfea76482b7606bc5baef1b09a6c6363ec8291d",
+    "house.crystal_metatiles.bin": "d78a6d4069db718796fac89ce4a3998c86291b7b1622e88ce3a393622e844720",
+    "house.crystal_palette_map.asm": "07946f6c7d82ab9f80dd601bbabdb0a382974b4c2737da276c4b6d2617727075",
+    "johto.crystal_96tiles.png": "686b7c886e3732a6cb46398541b4a1285adef868bd62ada87f536a26ecf3dbab",
+    "johto.crystal_collision.asm": "f01ad718e45160f52225973f146502d2df25b13862e671bb9a5f3bd82cb87c4f",
+    "johto.crystal_metatiles.bin": "4af44f22edf06b8c4dd949c0acfad0a74a05554d63278d8f5791ba0e7bf13017",
+    "johto.crystal_palette_map.asm": "4b5e03d4301233d180d1acca89808aefd9dfc7f44c01a1a9fff6319d8536427f"
+  },
+  "atlases": {
+    "cave": {
+      "encoded_2bpp_sha256": "d6c5cdb0fb28859d5025b83f15e4150c037c194cd2d496373d4e5224cb34029e",
+      "window_tiles": 96
+    },
+    "house": {
+      "encoded_2bpp_sha256": "64ecd6b274a2da0512ac959d981c9c5defeca5bf597af0e23c37b383c2a2b41b",
+      "window_tiles": 96
+    },
+    "johto": {
+      "encoded_2bpp_sha256": "5892783408ad3c51b2415ab33844d638cf1b42822843497c41b9f595a63d9b0f",
+      "window_tiles": 96
+    }
+  },
+  "maps": {
+    "NEW_BARK_TOWN": {
+      "border": 5,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "WEST | EAST",
+      "counts": {
+        "DOOR": 4,
+        "FLOOR": 162,
+        "HEADBUTT_TREE": 10,
+        "WALL": 176,
+        "WATER": 8
+      },
+      "id": 0,
+      "name": "NewBarkTown",
+      "profile": "TILESET_JOHTO, TOWN, LANDMARK_NEW_BARK_TOWN, MUSIC_NEW_BARK_TOWN, FALSE, PALETTE_AUTO, FISHGROUP_OCEAN",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/NewBarkTown.blk",
+      "tileset": "johto",
+      "used_tiles": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        20,
+        22,
+        26,
+        27,
+        28,
+        30,
+        31,
+        38,
+        46,
+        47,
+        55,
+        56,
+        57,
+        58,
+        61,
+        62,
+        63,
+        76,
+        78,
+        79,
+        92,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "DOOR",
+          "target": "ELMS_LAB",
+          "target_ordinal": 1,
+          "x": 6,
+          "y": 3
+        },
+        {
+          "role": "DOOR",
+          "target": "PLAYERS_HOUSE_1F",
+          "target_ordinal": 1,
+          "x": 13,
+          "y": 5
+        },
+        {
+          "role": "DOOR",
+          "target": "PLAYERS_NEIGHBORS_HOUSE",
+          "target_ordinal": 1,
+          "x": 3,
+          "y": 11
+        },
+        {
+          "role": "DOOR",
+          "target": "ELMS_HOUSE",
+          "target_ordinal": 1,
+          "x": 11,
+          "y": 13
+        }
+      ]
+    },
+    "ROUTE_27": {
+      "border": 53,
+      "border_roles": [
+        "WATER",
+        "WATER",
+        "WATER",
+        "WATER"
+      ],
+      "connections": "WEST | EAST",
+      "counts": {
+        "BUOY": 68,
+        "CAVE": 2,
+        "DOOR": 1,
+        "FLOOR": 175,
+        "HEADBUTT_TREE": 12,
+        "HOP_DOWN": 10,
+        "HOP_DOWN_LEFT": 1,
+        "LADDER": 52,
+        "TALL_GRASS": 24,
+        "UP_WALL": 22,
+        "WALL": 585,
+        "WATER": 487,
+        "WHIRLPOOL": 1
+      },
+      "id": 193,
+      "name": "Route27",
+      "profile": "TILESET_JOHTO, ROUTE, LANDMARK_ROUTE_27, MUSIC_ROUTE_26, FALSE, PALETTE_AUTO, FISHGROUP_OCEAN",
+      "size": [
+        40,
+        9
+      ],
+      "source": "maps/Route27.blk",
+      "tileset": "johto",
+      "used_tiles": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        10,
+        11,
+        12,
+        16,
+        17,
+        18,
+        20,
+        22,
+        26,
+        27,
+        28,
+        30,
+        31,
+        43,
+        44,
+        45,
+        46,
+        47,
+        50,
+        51,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        66,
+        67,
+        70,
+        71,
+        73,
+        75,
+        76,
+        77,
+        78,
+        79,
+        86,
+        87,
+        88,
+        92,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "DOOR",
+          "target": "ROUTE_27_SANDSTORM_HOUSE",
+          "target_ordinal": 1,
+          "x": 33,
+          "y": 7
+        },
+        {
+          "role": "CAVE",
+          "target": "TOHJO_FALLS",
+          "target_ordinal": 1,
+          "x": 26,
+          "y": 5
+        },
+        {
+          "role": "CAVE",
+          "target": "TOHJO_FALLS",
+          "target_ordinal": 2,
+          "x": 36,
+          "y": 5
+        }
+      ]
+    },
+    "ROUTE_27_SANDSTORM_HOUSE": {
+      "border": 0,
+      "border_roles": [
+        "FLOOR",
+        "FLOOR",
+        "FLOOR",
+        "FLOOR"
+      ],
+      "connections": "0",
+      "counts": {
+        "BOOKSHELF": 2,
+        "FLOOR": 42,
+        "RADIO": 1,
+        "TOWN_MAP": 1,
+        "TV": 1,
+        "WALL": 14,
+        "WARP_CARPET_DOWN": 2,
+        "WINDOW": 1
+      },
+      "id": 196,
+      "name": "Route27SandstormHouse",
+      "profile": "TILESET_HOUSE, INDOOR, LANDMARK_ROUTE_27, MUSIC_AZALEA_TOWN, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        4,
+        4
+      ],
+      "source": "maps/House1.blk",
+      "tileset": "house",
+      "used_tiles": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        36,
+        38,
+        39,
+        41,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        54,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        74
+      ],
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_27",
+          "target_ordinal": 1,
+          "x": 2,
+          "y": 7
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_27",
+          "target_ordinal": 1,
+          "x": 3,
+          "y": 7
+        }
+      ]
+    },
+    "TOHJO_FALLS": {
+      "border": 9,
+      "border_roles": [
+        "FLOOR",
+        "FLOOR",
+        "FLOOR",
+        "FLOOR"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 171,
+        "UP_WALL": 30,
+        "WALL": 193,
+        "WARP_CARPET_DOWN": 2,
+        "WATER": 104,
+        "WATERFALL": 40
+      },
+      "id": 205,
+      "name": "TohjoFalls",
+      "profile": "TILESET_CAVE, CAVE, LANDMARK_TOHJO_FALLS, MUSIC_UNION_CAVE, TRUE, PALETTE_NITE, FISHGROUP_LAKE",
+      "size": [
+        15,
+        9
+      ],
+      "source": "maps/TohjoFalls.blk",
+      "tileset": "cave",
+      "used_tiles": [
+        1,
+        5,
+        7,
+        10,
+        11,
+        12,
+        13,
+        20,
+        21,
+        22,
+        23,
+        26,
+        27,
+        28,
+        29,
+        36,
+        37,
+        38,
+        39,
+        64
+      ],
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_27",
+          "target_ordinal": 2,
+          "x": 13,
+          "y": 15
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_27",
+          "target_ordinal": 3,
+          "x": 25,
+          "y": 15
+        }
+      ]
+    }
+  },
+  "role_encoding": [
+    "FLOOR",
+    "WALL",
+    "WATER",
+    "UP_WALL",
+    "LADDER",
+    "TALL_GRASS",
+    "BUOY",
+    "HEADBUTT_TREE",
+    "HOP_DOWN",
+    "HOP_DOWN_LEFT",
+    "CAVE",
+    "DOOR",
+    "WHIRLPOOL",
+    "WATERFALL",
+    "WARP_CARPET_DOWN",
+    "BOOKSHELF",
+    "TOWN_MAP",
+    "WINDOW",
+    "TV",
+    "RADIO"
+  ],
+  "route26_connection_offset": -45,
+  "seam_water_rows": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "stage": "REF-380A_INACTIVE_RESOURCES"
+}

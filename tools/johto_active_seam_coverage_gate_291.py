@@ -15,6 +15,7 @@ from pathlib import Path
 # Separate from EXPECTED_CONNECTIONS in the migration audit on purpose.
 # Adding an edge to the registry or that list alone is NOT sufficient to pass.
 APPROVED = {
+    ('NewBarkTown','EAST','Route27'),('Route27','WEST','NewBarkTown'),
     ('NewBarkTown','WEST','Route29'),('Route29','EAST','NewBarkTown'),
     ('Route29','WEST','CherrygroveCity'),('CherrygroveCity','EAST','Route29'),
     ('CherrygroveCity','NORTH','Route30'),('Route30','SOUTH','CherrygroveCity'),

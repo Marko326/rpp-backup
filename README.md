@@ -1,3 +1,13 @@
+# REF-380@ — 27号道路、都城瀑布及住宅正式收口
+
+正式 REF-379 HEAD `10c94a0ceac865eb4664439f5dc4c1e02fcc9f4a`；分支 `常规功能备份`。增量以最后实际导出 REF-380F.zip 加已交付的380G增量重放的源码树为基线；用户本次明确要求正式清理，但没有另行上传380G完整工作区或MAP。 本轮不修改游戏行为，仅去候选字母、合并维护记录及准备双提交。88张城都活动地图、264条方向 Warp、54条直接连接。三张新图使用 Crystal 原版物理地图，若叶镇东侧双向 Surf 连接开放，26号道路保持封闭。
+
+模式 A：`01_REF-380G_to_CLEAN_REF-380_INCREMENTAL.patch`（380G）或 `03_HEAD_10c94a0c_to_CLEAN_REF-380_FULL.patch`（干净379 HEAD）二选一；再应用 `02_CLEAN_REF-380_TOOL_REVERSE.patch` 隔离工具与维护文档，提交功能；`git apply -R 02_CLEAN_REF-380_TOOL_REVERSE.patch` 恢复工具后提交第二笔。实际工作区如有额外本地修改，先检查，不强制覆盖。详见 [安装说明](INSTALL.md) 和 [正式记录](docs/CLEAN_REF380_ROUTE27_FINAL_ACCEPTANCE.md)。
+
+保留用户本地招式表及冰路长跳转修正；最近实际 MAP 是380F（ROM0 69 B），正式版预计70 B，仍需真实构建。未取得380G实机验收单独结果，不以正式收口替代实测。以下为历史交接。
+
+---
+
 # REF-379@ — 龙之穴物理地图正式收口
 
 正式基线：分支 `常规功能备份`，REF-378 HEAD `e58d714f0c85872b814d96f0162ba94cef271d48`。用户已应用 REF-379C 并反馈实机未见问题；本轮仅正式收口，不改变已验收玩法。烟墨市入口、龙之穴1F/B1F（ID100/101）和水晶版龙之祠堂（ID222）完整接入，合计85张城都活动图、257条方向 Warp。详见 [正式收口记录](docs/CLEAN_REF379_DRAGONS_DEN_FINAL_ACCEPTANCE.md)。
