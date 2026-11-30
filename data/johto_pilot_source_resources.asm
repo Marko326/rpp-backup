@@ -4,9 +4,9 @@
 ; dispatcher (the Route31/Violet outdoor seam is preview-only; the gate uses
 ; registered Warps). Runtime blocks and headers remain separate in bank $43.
 ; Format: region (1), stable ID (1), width (1), height (1), source .blk ptr (2), ROM bank (1).
-DEF JOHTO_PILOT_SOURCE_COUNT EQU 85
+DEF JOHTO_PILOT_SOURCE_COUNT EQU 88
 DEF JOHTO_PILOT_SOURCE_RECORD_BYTES EQU 7
-DEF JOHTO_PILOT_SOURCE_CONNECTION_COUNT EQU 52
+DEF JOHTO_PILOT_SOURCE_CONNECTION_COUNT EQU 54
 DEF JOHTO_PILOT_CONNECTION_BYTES EQU 5
 DEF JOHTO_PILOT_SOURCE_BANK EQU $42
 ASSERT NUM_JOHTO_ACTIVE_MAPS == JOHTO_PILOT_SOURCE_COUNT
@@ -107,9 +107,16 @@ ASSERT @ - JohtoIcePathB2FBlackthornSourceGoldBlocks368C == 5 * 9
 JohtoMtMortarOutsideSourceGoldBlocks374L::
     INCBIN "data/johto_mount_mortar_stage/MountMortar1FOutside.gold.blk"
 ASSERT @ - JohtoMtMortarOutsideSourceGoldBlocks374L == 20 * 18
+; REF-380A: move only this immutable original resource to the empty $54 bank.
+; Preserve source descriptor order, its BANK(label), all runtime blocks and
+; the connection table/resolver in $42. PUSHS/POPS restores this section.
+PUSHS
+SECTION "Johto Mt Mortar inner original source", ROMX, BANK[$54]
 JohtoMtMortarInsideSourceGoldBlocks374N::
     INCBIN "data/johto_mount_mortar_stage/MountMortar1FInside.gold.blk"
 ASSERT @ - JohtoMtMortarInsideSourceGoldBlocks374N == 20 * 27
+ASSERT BANK(JohtoMtMortarInsideSourceGoldBlocks374N) == $54
+POPS
 JohtoMtMortar2FSourceGoldBlocks374O::
     INCBIN "data/johto_mount_mortar_stage/MountMortar2FInside.gold.blk"
 ASSERT @ - JohtoMtMortar2FSourceGoldBlocks374O == 20 * 18
@@ -389,6 +396,15 @@ JohtoPilotSourceRecords::
     db MAP_REGION_JOHTO, JOHTO_DRAGON_SHRINE_LOCAL_ID, 5, 5
     dw JohtoDragonShrineRuntimeBlocks379C
     db BANK(JohtoDragonShrineRuntimeBlocks379C)
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_27_LOCAL_ID, 40, 9
+    dw JohtoRoute27OriginalCrystalBlocks380D
+    db BANK(JohtoRoute27OriginalCrystalBlocks380D)
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoRoute27HouseBlocks380B
+    db BANK(JohtoRoute27HouseBlocks380B)
+    db MAP_REGION_JOHTO, JOHTO_TOHJO_FALLS_LOCAL_ID, 15, 9
+    dw JohtoTohjoFallsBlocks380B
+    db BANK(JohtoTohjoFallsBlocks380B)
 JohtoPilotSourceRecordsEnd::
 ASSERT JohtoPilotSourceRecordsEnd - JohtoPilotSourceRecords == JOHTO_PILOT_SOURCE_COUNT * JOHTO_PILOT_SOURCE_RECORD_BYTES
 
@@ -462,6 +478,8 @@ JohtoPilotSourceConnections::
     db MAP_REGION_JOHTO, JOHTO_ROUTE_46_LOCAL_ID, EAST, MAP_REGION_JOHTO, JOHTO_ROUTE_45_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_ROUTE_46_LOCAL_ID, SOUTH, MAP_REGION_JOHTO, JOHTO_ROUTE_29_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_ROUTE_29_LOCAL_ID, NORTH, MAP_REGION_JOHTO, JOHTO_ROUTE_46_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_NEW_BARK_LOCAL_ID, EAST, MAP_REGION_JOHTO, JOHTO_ROUTE_27_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_27_LOCAL_ID, WEST, MAP_REGION_JOHTO, JOHTO_NEW_BARK_LOCAL_ID
 JohtoPilotSourceConnectionsEnd::
 ASSERT JohtoPilotSourceConnectionsEnd - JohtoPilotSourceConnections == JOHTO_PILOT_SOURCE_CONNECTION_COUNT * JOHTO_PILOT_CONNECTION_BYTES
 

@@ -43,7 +43,7 @@ const_value = 0
 	; These are unused
 	const JOHTO_GATE_GOLD_GREEN ; 28
 	const JOHTO_GATE_GOLD_BROWN ; 29
-	const MAP_PALETTE_2A    ; 2A
+	const JOHTO_CRYSTAL_HOUSE_GLASS ; 2A
 	const MAP_PALETTE_2B    ; 2B
 	const MAP_PALETTE_2C    ; 2C
 	const MAP_PALETTE_2D    ; 2D

@@ -17,4 +17,21 @@ ClearVariablesOnEnterMap:
 	ld hl, wWhichTrade
 	ld bc, wStandingOnWarpPadOrHole - wWhichTrade
 	call FillMemory
+    ; Moved from near-full Bank $03 to $54; existing far-call callers unchanged.
+    ; Arm exact DOWN carpets on entry without adding bytes to ROM0.
+    ld a, [wCurMap]
+    cp JOHTO_RUNTIME_MAP_HANDLE
+    ret nz
+    ld a, [wCurRegion]
+    cp MAP_REGION_JOHTO
+    ret nz
+    ld a, [wCurMapTileset]
+    cp JOHTO_TOHJO_FALLS
+    jr z, .arm380D
+    cp JOHTO_ROUTE27_HOUSE
+    ret nz
+.arm380D
+    ld hl, wd736
+    res 2, [hl]
+    callba IsPlayerStandingOnWarp
 	ret

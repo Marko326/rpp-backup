@@ -1388,6 +1388,9 @@ JohtoActiveGSCMusic::
     db MUSIC_GBP_GSC_DRAGONS_DEN ; slot82 Dragon Den
     db MUSIC_GBP_GSC_DRAGONS_DEN ; slot83 Dragon Den
     db MUSIC_GBP_GSC_DRAGONS_DEN ; slot84 Crystal Dragon Shrine
+    db MUSIC_GBP_GSC_ROUTE26 ; slot85 Crystal Route27
+    db MUSIC_GBP_GSC_AZALEA_TOWN ; slot86 Crystal house
+    db MUSIC_GBP_GSC_UNION_CAVE ; slot87 Crystal Tohjo Falls
 JohtoActiveGSCMusicEnd::
 ASSERT JohtoActiveGSCMusicEnd - JohtoActiveGSCMusic == NUM_JOHTO_ACTIVE_MAPS
 

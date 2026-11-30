@@ -2070,9 +2070,9 @@ const_value = 0
 	const EVENT_810                                  ; current 3D8, (D846, bit 0)
 	const EVENT_BEAT_MANSION_3_TRAINER_0             ; current 3D9, (D846, bit 1)
 	const EVENT_BEAT_MANSION_3_TRAINER_1             ; current 3DA, (D846, bit 2)
-	const EVENT_813                                  ; current 3DB, (D846, bit 3)
-	const EVENT_814                                  ; current 3DC, (D846, bit 4)
-	const EVENT_815                                  ; current 3DD, (D846, bit 5)
+	const EVENT_JOHTO_TOHJO_ESCAPE_WEST                                  ; current 3DB, (D846, bit 3)
+	const EVENT_JOHTO_TOHJO_ESCAPE_EAST                                  ; current 3DC, (D846, bit 4)
+	const EVENT_JOHTO_TOHJO_ESCAPE_MAGIC                                  ; current 3DD, (D846, bit 5)
 	const EVENT_816                                  ; current 3DE, (D846, bit 6)
 	const EVENT_817                                  ; current 3DF, (D846, bit 7)
 	;const EVENT_818                                  ; inactive legacy 818; no current event slot

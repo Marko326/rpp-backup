@@ -96,7 +96,6 @@ INCLUDE "engine/joypad.asm"
 
 INCLUDE "data/map_header_banks.asm"
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-INCLUDE "engine/overworld/clear_variables.asm"
 INCLUDE "engine/overworld/player_state.asm"
 INCLUDE "engine/overworld/poison.asm"
 INCLUDE "engine/overworld/daycare_exp.asm"
@@ -3602,3 +3601,10 @@ ASSERT BANK(JohtoDragonShrine_GFX) == BANK(JohtoDragonShrine_Block)
 
 SECTION "Johto Crystal Dragon Shrine 379C", ROMX
 INCLUDE "data/johto_dragons_den_stage/REF379C_DragonShrine_runtime.asm"
+; REF-380D: active Crystal Route27 family, runtime art and exact spatial policy
+; Active-slot, connection, Warp and field/arrival dispatch are registered.
+SECTION "Johto Crystal Route27 family 380B", ROMX, BANK[$54]
+INCLUDE "data/johto_route27_stage/REF380B_runtime.asm"
+INCLUDE "data/johto_route27_stage/REF380B_roles.asm"
+INCLUDE "engine/overworld/clear_variables.asm"
+INCLUDE "data/johto_route27_stage/REF380C_dispatch.asm"

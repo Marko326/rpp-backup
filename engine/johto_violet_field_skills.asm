@@ -28,6 +28,8 @@ JohtoOverworldSurfDecision::
 	jp z, .unionCave
     cp JOHTO_DARK_CAVE
     jp z, .darkCave
+    cp JOHTO_TOHJO_FALLS
+    jp z, .route27Family380C
     cp JOHTO_DRAGONS_DEN_CRYSTAL
     jp z, .dragonDen379B
 	cp JOHTO_PILOT
@@ -36,6 +38,8 @@ JohtoOverworldSurfDecision::
 	cp MAP_REGION_JOHTO
 	jp nz, .legacy
 	ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_27_LOCAL_ID
+    jp z, .route27Family380C
     cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
     jp z, .dragonDen379B
     cp JOHTO_ROUTE_35_LOCAL_ID
@@ -91,7 +95,16 @@ JohtoOverworldSurfDecision::
 	jp .waterOrShore
 .newBark
 	call JohtoNewBarkWaterAhead
-	jp .waterOrShore
+    jp c, .water
+    ld a, [wPlayerDirection]
+    cp PLAYER_DIR_RIGHT
+    jp nz, .shore
+    ld a, [wXCoord]
+    cp 19
+    jp nz, .shore
+    ld a, $ff
+    ld [wTileInFrontOfPlayer], a
+    jp .shore
 .cherrygrove
 	call JohtoCherrygroveWaterAhead
 	jp c, .water
@@ -171,6 +184,9 @@ JohtoOverworldSurfDecision::
     jr .darkCaveDecision374L
 .originalDarkCave374L
     callab JohtoDarkCaveSurfDecision
+    jr .darkCaveDecision374L
+.route27Family380C
+    callab JohtoRoute27FamilySurfDecision380B
     jr .darkCaveDecision374L
 .dragonDen379B
     callab JohtoDragonsDenSurfDecision379B
@@ -252,6 +268,10 @@ JohtoVioletWaterAhead::
     cp MAP_REGION_JOHTO
     jr nz, .noMortarSurfAhead374L
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_27_LOCAL_ID
+    jp z, .route27Water380C
+    cp JOHTO_TOHJO_FALLS_LOCAL_ID
+    jp z, .route27Water380C
     cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
     jr z, .dragonWater379B
     cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
@@ -265,6 +285,13 @@ JohtoVioletWaterAhead::
     push bc
     push hl
     callab JohtoMtMortarOutsideWaterAhead374L
+    pop hl
+    pop bc
+    ret
+.route27Water380C
+    push bc
+    push hl
+    callab JohtoRoute27FamilyWaterAhead380B
     pop hl
     pop bc
     ret
@@ -413,6 +440,7 @@ JohtoNewBarkWaterAhead::
 	jp nc, .noWater
 	ld a, e
 	cp 20
+    jr z, .eastSeam380D
 	jp nc, .noWater
 	ld hl, JohtoNewBarkGoldWaterCells
 .loop
@@ -428,6 +456,19 @@ JohtoNewBarkWaterAhead::
 .skipX
 	inc hl
 	jr .loop
+.eastSeam380D
+    ; Only the newly connected right edge; the destination cells are all WATER.
+    ld a, [wXCoord]
+    cp 19
+    jr nz, .noWater
+    ld a, [wSpriteStateData1 + 9]
+    cp SPRITE_FACING_RIGHT
+    jr nz, .noWater
+    ld a, d
+    cp 6
+    jr c, .noWater
+    cp 10
+    jr nc, .noWater
 .yesWater
 	scf
 	jr .done

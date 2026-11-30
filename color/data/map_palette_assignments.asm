@@ -57,5 +57,7 @@ INCLUDE "color/tilesets/johto_dark_cave_violet.asm" ; REF-349: Gold Dark Cave CA
 INCLUDE "color/tilesets/johto_ice_path_1f.asm" ; JOHTO_ICE_PATH (41), exact Gold 96 tile palettes
 INCLUDE "color/tilesets/johto_dragons_den_crystal.asm"
 INCLUDE "color/tilesets/johto_dragon_shrine.asm"
+INCLUDE "color/tilesets/johto_tohjo_falls.asm"
+INCLUDE "color/tilesets/johto_route27_house.asm"
 MapPaletteAssignmentsEnd::
-ASSERT MapPaletteAssignmentsEnd - MapPaletteAssignments == (JOHTO_DRAGON_SHRINE + 1) * $60
+ASSERT MapPaletteAssignmentsEnd - MapPaletteAssignments == (JOHTO_ROUTE27_HOUSE + 1) * $60

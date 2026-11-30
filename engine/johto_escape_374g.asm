@@ -28,6 +28,12 @@ ASSERT (EVENT_JOHTO_MORTAR_ESCAPE_MAGIC_B % 8) == 5
 ; Union 3-bit values: 1=Route32, 2=Route33, 3=Ruins north, 4=Ruins south.
 ; Ilex 2-bit values: 1=Azalea-side gate, 2=Route34-side gate.
 ; Well/Tower have a single outdoor entrance each.
+; REF-380C: existing unused event slots at D846 bits3..5, same save byte.
+; Marker + exactly one origin bit; 00/11 origins fail closed.
+DEF JOHTO_TOHJO_ESCAPE_BYTE EQU EVENT_JOHTO_TOHJO_ESCAPE_WEST / 8
+ASSERT EVENT_JOHTO_TOHJO_ESCAPE_WEST % 8 == 3
+ASSERT EVENT_JOHTO_TOHJO_ESCAPE_EAST == EVENT_JOHTO_TOHJO_ESCAPE_WEST + 1
+ASSERT EVENT_JOHTO_TOHJO_ESCAPE_MAGIC == EVENT_JOHTO_TOHJO_ESCAPE_WEST + 2
 SECTION "REF374G Johto Eight-Map Escape", ROMX
 DEF JOHTO_ESCAPE_MAGIC_A_BYTE EQU EVENT_JOHTO_ESCAPE_MAGIC_A / 8
 DEF JOHTO_ESCAPE_MAGIC_B_BYTE EQU EVENT_JOHTO_ESCAPE_MAGIC_B / 8
@@ -47,6 +53,8 @@ ASSERT (EVENT_JOHTO_ESCAPE_TOWER % 8) == 7
 ; the exact entrance, including either of the two Ruins B1F side passages.
 JohtoEscapeRememberOutdoorSource374G::
     ld a, e
+    cp JOHTO_TOHJO_FALLS_LOCAL_ID
+    jp z, JohtoTohjoEscapeRemember380C
     cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
     jr c, .otherTarget376M
     cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID + 1
@@ -219,6 +227,8 @@ JohtoEscapeIsTarget374G::
     cp MAP_REGION_JOHTO
     jp nz, .deny
     ld a, [wCurLocalMapID]
+    cp JOHTO_TOHJO_FALLS_LOCAL_ID
+    jp z, .allow
     cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
     jp z, .allow
     cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
@@ -267,6 +277,8 @@ JohtoEscapeAllowed374G::
     jp nc, .deny
     ; Mortar has independent markers and a 2-bit Route42 origin.
     ld a, [wCurLocalMapID]
+    cp JOHTO_TOHJO_FALLS_LOCAL_ID
+    jp z, JohtoTohjoEscapeAllowed380C
     cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
     jp z, .allow
     cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
@@ -352,6 +364,8 @@ JohtoEscapeApply374G::
     call JohtoEscapeAllowed374G
     jp nc, SoftReset
     ld a, [wCurLocalMapID]
+    cp JOHTO_TOHJO_FALLS_LOCAL_ID
+    jp z, .tohjo380C
     cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
     jp z, .dragon379B
     cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
@@ -446,6 +460,20 @@ JohtoEscapeApply374G::
     ld a, JOHTO_AZALEA_TOWN_LOCAL_ID
     ld hl, .azaleaIlexData
     jp .land
+.tohjo380C
+    ld a, [wEventFlags + JOHTO_TOHJO_ESCAPE_BYTE]
+    and $38
+    cp $28
+    jr z, .tohjoWest380C
+    cp $30
+    jp nz, SoftReset
+    ld hl, .tohjoEastData380C
+    jr .tohjoLand380C
+.tohjoWest380C
+    ld hl, .tohjoWestData380C
+.tohjoLand380C
+    ld a, JOHTO_ROUTE_27_LOCAL_ID
+    jp .land
 .dragon379B
     ld a, JOHTO_BLACKTHORN_CITY_LOCAL_ID
     ld hl, .dragonData379B
@@ -468,6 +496,10 @@ JohtoEscapeApply374G::
     ret
 ; Verified Route42 Gold CAVE mouths (10,5), (28,9), (46,7).
 ; Stand one tile south on FLOOR, not on the cave mouth itself.
+.tohjoWestData380C
+    FLYWARP_DATA 40, 6, 26
+.tohjoEastData380C
+    FLYWARP_DATA 40, 6, 36
 .dragonData379B
     FLYWARP_DATA JOHTO_BLACKTHORN_CITY_WIDTH, 2, 20
 .mortarWestData
@@ -562,6 +594,45 @@ JohtoWhirlEscapeAllowed376M::
     jr c, .deny
     cp $74
     jr nc, .deny
+    scf
+    ret
+.deny
+    and a
+    ret
+
+; REF-380C: Route27's actual source Warp #2 / #3. Source D, target E
+; supplied by the registered Warp resolver. Clear an invalid/stale origin,
+; and preserve every unrelated event bit in D846.
+JohtoTohjoEscapeRemember380C::
+    ld b, 0
+    ld a, d
+    cp JOHTO_ROUTE_27_LOCAL_ID
+    jr nz, .store
+    ld a, [wWarpedFromWhichWarp]
+    cp 1
+    jr z, .west
+    cp 2
+    jr nz, .store
+    ld b, $30
+    jr .store
+.west
+    ld b, $28
+.store
+    ld hl, wEventFlags + JOHTO_TOHJO_ESCAPE_BYTE
+    ld a, [hl]
+    and $c7
+    or b
+    ld [hl], a
+    ret
+
+JohtoTohjoEscapeAllowed380C::
+    ld a, [wEventFlags + JOHTO_TOHJO_ESCAPE_BYTE]
+    and $38
+    cp $28
+    jr z, .allow
+    cp $30
+    jr nz, .deny
+.allow
     scf
     ret
 .deny

@@ -911,6 +911,9 @@ ItemUseSurfboard:
 	ld hl,TilePairCollisionsWater
 	call CheckForTilePairCollisions
 	jr c,.cannotStopSurfing
+	; REF-380E: manual Surf dismount uses the same spatial policy as movement.
+	callab JohtoRoute27ManualShore380E
+	jr c, .verifyDarkCaveShore374L
 	; This cave's legacy passable-tile list is just $ff. Its Gold shore
 	; permission is spatial, including directional HOP/UP_WALL landings.
 	ld a, [wCurMapTileset]

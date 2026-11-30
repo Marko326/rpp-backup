@@ -169,6 +169,10 @@ JohtoBrowseEntries:
 	dw JohtoBrowseRoute46Name
 	db  84, 156 ; SilverCaveName
 	dw JohtoBrowseSilverCaveName
+    db 116, 156 ; Route27: east-edge proxy, not Crystal Kanto coordinate
+    dw JohtoBrowseRoute27Name
+    db 108, 156 ; Tohjo Falls: east-edge proxy
+    dw JohtoBrowseTohjoFallsName
 JohtoBrowseEntriesEnd:
 ASSERT JohtoBrowseEntriesEnd - JohtoBrowseEntries == 4 * JOHTO_TOWNMAP_LANDMARK_COUNT
 JohtoNewBarkName:        db "New Bark_Town@"
@@ -219,3 +223,6 @@ JohtoBrowseDarkCaveName: db "Dark Cave@"
 JohtoBrowseRoute46Name: db "Route 46@"
 JohtoBrowseSilverCaveName: db "Silver Cave@"
 
+
+JohtoBrowseRoute27Name: db "Route 27@"
+JohtoBrowseTohjoFallsName: db "Tohjo Falls@"

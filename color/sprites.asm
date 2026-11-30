@@ -32,6 +32,8 @@ LoadOverworldSpritePalettes:
 	; Gold Dark Cave: shared night OBJ colors, with a separately darkened ROCK.
 	cp JOHTO_DARK_CAVE
 	jr z, .gotPaletteList
+	cp JOHTO_TOHJO_FALLS
+	jr z, .gotPaletteList
 	cp CAVERN
 	jr z, .gotPaletteList
 	cp FOREST

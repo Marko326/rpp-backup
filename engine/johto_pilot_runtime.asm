@@ -436,6 +436,13 @@ JohtoRegisteredWarpRoutes::
     db MAP_REGION_JOHTO, JOHTO_DRAGONS_DEN_B1F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_DRAGON_SHRINE_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_DRAGON_SHRINE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_DRAGON_SHRINE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_27_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_27_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_TOHJO_FALLS_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_27_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_TOHJO_FALLS_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_ROUTE_27_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ROUTE_27_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_TOHJO_FALLS_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_ROUTE_27_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_TOHJO_FALLS_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ROUTE_27_LOCAL_ID
 JohtoRegisteredWarpRoutesEnd::
 DEF JOHTO_REGISTERED_WARP_COUNT EQU (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) / JOHTO_REGISTERED_WARP_RECORD_BYTES
 ASSERT (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) % JOHTO_REGISTERED_WARP_RECORD_BYTES == 0
@@ -782,6 +789,9 @@ JohtoPilotMapProfiles::
     johto_map_profile 0, 40, MUSIC_DUNGEON2, 0 ; slot82 Dragon Den
     johto_map_profile 0, 40, MUSIC_DUNGEON2, 0 ; slot83 Dragon Den
     johto_map_profile 0, 40, MUSIC_DUNGEON2, 0 ; slot84 Crystal Dragon Shrine
+    johto_map_profile 1, 45, MUSIC_ROUTES3, 0 ; slot85 Route27
+    johto_map_profile 0, 45, MUSIC_CITIES2, 0 ; slot86 house inherits Route27
+    johto_map_profile 0, 46, MUSIC_DUNGEON2, 0 ; slot87 Tohjo Falls
 JohtoPilotMapProfilesEnd::
 ASSERT JohtoPilotMapProfilesEnd - JohtoPilotMapProfiles == NUM_JOHTO_ACTIVE_MAPS * JOHTO_MAP_PROFILE_BYTES
 
@@ -1046,7 +1056,15 @@ JohtoPilotIsClosedOutdoorEdge::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_NEW_BARK_LOCAL_ID
+    jp z, JohtoNewBarkEastEdge380D
     ; Both shared Gold centers need the exact 10x8 interior bounds.
+    cp JOHTO_ROUTE_27_LOCAL_ID
+    jp z, JohtoRoute27EdgeGateway380C
+    cp JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID
+    jp z, JohtoRoute27EdgeGateway380C
+    cp JOHTO_TOHJO_FALLS_LOCAL_ID
+    jp z, JohtoRoute27EdgeGateway380C
     cp JOHTO_CHERRYGROVE_POKECENTER_1F_LOCAL_ID
     jp z, .verticalGateClosedEdge314
     cp JOHTO_ROUTE_32_POKECENTER_1F_LOCAL_ID
@@ -1774,6 +1792,12 @@ JohtoPilotGateArrivalStep::
     ; Gold house DOOR $39; step out using the existing simulated DOWN step.
     ; Do not extend this to Route31's gate carpets or the cave interior.
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_27_LOCAL_ID
+    jp z, JohtoRoute27ArrivalGateway380C
+    cp JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID
+    ret z
+    cp JOHTO_TOHJO_FALLS_LOCAL_ID
+    ret z
     cp JOHTO_ROUTE_31_LOCAL_ID
     jr nz, .notRoute31CaveArrival349
     ld a, [wXCoord]
@@ -2099,6 +2123,12 @@ JohtoPilotGateDoorApproachAllowed::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_27_LOCAL_ID
+    jp z, JohtoRoute27ApproachGateway380C
+    cp JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID
+    ret z
+    cp JOHTO_TOHJO_FALLS_LOCAL_ID
+    ret z
     cp JOHTO_BLACKTHORN_CITY_LOCAL_ID
     call z, JohtoDragonsDenTownApproach379B
     ld a, e
@@ -2439,6 +2469,12 @@ JohtoPilotGateDoorWarpMatched::
     cp MAP_REGION_JOHTO
     jp nz, .notMortarB1F374O
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_27_LOCAL_ID
+    jp z, JohtoRoute27ModeGateway380C
+    cp JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID
+    jp z, JohtoRoute27ModeGateway380C
+    cp JOHTO_TOHJO_FALLS_LOCAL_ID
+    jp z, JohtoRoute27ModeGateway380C
     cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
     jp z, JohtoDragonsDenWarpMode379B
     cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
@@ -2917,6 +2953,12 @@ JohtoPilotGateExteriorCollisionAllowed::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_27_LOCAL_ID
+    jp z, JohtoRoute27CarpetGateway380C
+    cp JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID
+    jp z, JohtoRoute27CarpetGateway380C
+    cp JOHTO_TOHJO_FALLS_LOCAL_ID
+    jp z, JohtoRoute27CarpetGateway380C
     cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
     jp z, JohtoDragonsDenDownCarpet379B
     cp JOHTO_DRAGON_SHRINE_LOCAL_ID
@@ -3152,6 +3194,12 @@ JohtoPilotGateCollisionExitAllowed::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_27_LOCAL_ID
+    jp z, JohtoRoute27CarpetGateway380C
+    cp JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID
+    jp z, JohtoRoute27CarpetGateway380C
+    cp JOHTO_TOHJO_FALLS_LOCAL_ID
+    jp z, JohtoRoute27CarpetGateway380C
     cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
     jp z, JohtoDragonsDenDownCarpet379B
     cp JOHTO_DRAGON_SHRINE_LOCAL_ID
@@ -3777,4 +3825,43 @@ JohtoDragonsDenWarpMode379B::
     and a
     ret nz
     ld e, 2 ; matched LADDER/CAVE step-on, including same-map ladder
+    ret
+
+; REF-380C: ROMX gateways, E-only results across Bankswitch. No roster/warp records yet.
+JohtoRoute27ArrivalGateway380C::
+    callab JohtoRoute27FamilyArrivalStep380B
+    ret
+JohtoRoute27ApproachGateway380C::
+    callab JohtoRoute27FamilyDoorBefore380B
+    ret
+JohtoRoute27ModeGateway380C::
+    callab JohtoRoute27FamilyWarpMode380C
+    ret
+JohtoRoute27CarpetGateway380C::
+    callab JohtoRoute27FamilyCarpetExit380B
+    ret
+JohtoRoute27EdgeGateway380C::
+    callab JohtoRoute27FamilyEdge380C
+    ret
+
+; Preserve all existing New Bark steps, except the newly connected east boundary.
+; Crossing is allowed only in Surf state on Crystal water rows 6..9.
+JohtoNewBarkEastEdge380D::
+    ld e, 0
+    ld a, [wPlayerDirection]
+    cp PLAYER_DIR_RIGHT
+    ret nz
+    ld a, [wXCoord]
+    cp 19
+    ret nz
+    ld e, 1
+    ld a, [wYCoord]
+    cp 6
+    ret c
+    cp 10
+    ret nc
+    ld a, [wWalkBikeSurfState]
+    cp 2
+    ret nz
+    ld e, 0
     ret

@@ -44,3 +44,5 @@ const_value = 0
 	const JOHTO_ICE_PATH ; 41 ; Gold ICE_PATH static art; 1F walk-only pilot
 	const JOHTO_DRAGONS_DEN_CRYSTAL ; 42 ; Crystal JOHTO, isolated high-tile remap
 	const JOHTO_DRAGON_SHRINE ; 43 ; Crystal LAB, compacted to 96 tiles
+	const JOHTO_TOHJO_FALLS ; 44 ; Crystal CAVE, fixed NITE
+	const JOHTO_ROUTE27_HOUSE ; 45 ; Crystal HOUSE, fixed DAY

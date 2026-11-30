@@ -121,6 +121,8 @@ JohtoMortarWaterfallTarget375B::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_TOHJO_FALLS_LOCAL_ID
+    jp z, .tohjo380C
     cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
     jr z, .map376J
     cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
@@ -144,6 +146,12 @@ JohtoMortarWaterfallTarget375B::
     ret nz
     ld e, 1
     ret
+.tohjo380C
+    callab JohtoTohjoFallsWaterfallTarget380B
+    ld e, 0
+    ret nc
+    ld e, 1
+    ret
 
 JohtoMortarWaterfallStart375B::
     ld a, JOHTO_MORTAR_WATERFALL_ARMED
@@ -162,28 +170,30 @@ JohtoMortarWaterfallInjectInput375B::
 .checkMap
     ld a, [wd730]
     bit 7, a ; never steal input from scripted movement
-    jr nz, .stop
+    jp nz, .stop
     ld a, [wd736]
     bit 6, a ; never override a ledge jump
-    jr nz, .stop
+    jp nz, .stop
     ld a, [wCurOpponent]
     and a ; no forced input during battle or pending trainer event
-    jr nz, .stop
+    jp nz, .stop
     ld a, [wCurMap]
     cp JOHTO_RUNTIME_MAP_HANDLE
-    jr nz, .stop
+    jp nz, .stop
     ld a, [wCurRegion]
     cp MAP_REGION_JOHTO
-    jr nz, .stop
+    jp nz, .stop
     ld a, [wCurLocalMapID]
+    cp JOHTO_TOHJO_FALLS_LOCAL_ID
+    jr z, .map376J
     cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
     jr z, .map376J
     cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
-    jr nz, .stop
+    jp nz, .stop
 .map376J
     ld a, [wWalkBikeSurfState]
     cp 2
-    jr nz, .stop
+    jp nz, .stop
     ld a, [wWaterfallClimbing]
     cp JOHTO_MORTAR_WATERFALL_ARMED
     jr z, .ascent
@@ -196,10 +206,15 @@ JohtoMortarWaterfallInjectInput375B::
     ld a, [wXCoord]
     ld c, a
     ld a, [wCurLocalMapID]
+    cp JOHTO_TOHJO_FALLS_LOCAL_ID
+    jr z, .tohjoCurrent380C
     cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
     jr z, .whirl376J
     call JohtoMtMortarOutsideRoleAt374L
     cp 9 ; Gold WATERFALL / CURRENT_DOWN
+    jr .role376J
+.tohjoCurrent380C
+    callab JohtoTohjoFallsWaterfallCurrent380C
     jr .role376J
 .whirl376J
     callab JohtoWhirlB2FWaterfallCurrent376J
@@ -235,28 +250,35 @@ JohtoMortarWaterfallAfterStep375B::
     push hl
     ld a, [wCurMap]
     cp JOHTO_RUNTIME_MAP_HANDLE
-    jr nz, .stop
+    jp nz, .stop
     ld a, [wCurRegion]
     cp MAP_REGION_JOHTO
-    jr nz, .stop
+    jp nz, .stop
     ld a, [wCurLocalMapID]
+    cp JOHTO_TOHJO_FALLS_LOCAL_ID
+    jr z, .map376J
     cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
     jr z, .map376J
     cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
-    jr nz, .stop
+    jp nz, .stop
 .map376J
     ld a, [wWalkBikeSurfState]
     cp 2
-    jr nz, .stop
+    jp nz, .stop
     ld a, [wYCoord]
     ld b, a
     ld a, [wXCoord]
     ld c, a
     ld a, [wCurLocalMapID]
+    cp JOHTO_TOHJO_FALLS_LOCAL_ID
+    jr z, .tohjoCurrent380C
     cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
     jr z, .whirl376J
     call JohtoMtMortarOutsideRoleAt374L
     cp 9
+    jr .role376J
+.tohjoCurrent380C
+    callab JohtoTohjoFallsWaterfallCurrent380C
     jr .role376J
 .whirl376J
     callab JohtoWhirlB2FWaterfallCurrent376J

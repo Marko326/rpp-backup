@@ -9,15 +9,17 @@
 JohtoWhirlpoolBlockAhead376A::
     ld a, [wCurMap]
     cp JOHTO_RUNTIME_MAP_HANDLE
-    jr nz, .no
+    jp nz, .no
     ld a, [wCurRegion]
     cp MAP_REGION_JOHTO
-    jr nz, .no
+    jp nz, .no
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_27_LOCAL_ID
+    jr z, .supported379B
     cp JOHTO_ROUTE_41_LOCAL_ID
     jr z, .supported379B
     cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
-    jr nz, .no
+    jp nz, .no
 .supported379B
     ld a, [wXCoord]
     ld b, a
@@ -31,7 +33,7 @@ JohtoWhirlpoolBlockAhead376A::
     cp PLAYER_DIR_LEFT
     jr z, .left
     cp PLAYER_DIR_RIGHT
-    jr nz, .no
+    jp nz, .no
     inc b
     jr .find
 .up
@@ -44,9 +46,15 @@ JohtoWhirlpoolBlockAhead376A::
     dec b
 .find
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_27_LOCAL_ID
+    jr z, .route27Target380C
     cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
     jr nz, .route41Targets379B
     ld hl, .dragonTarget379B
+    ld d, 1
+    jr .loop
+.route27Target380C
+    ld hl, .route27TargetData380C
     ld d, 1
     jr .loop
 .route41Targets379B
@@ -74,6 +82,9 @@ JohtoWhirlpoolBlockAhead376A::
 .no
     and a
     ret
+.route27TargetData380C
+    db 66, 14
+    dw wOverworldMap + (14 / 2 + 3) * (40 + 6) + 66 / 2 + 3
 .dragonTarget379B
     db 10, 20
     dw wOverworldMap + (20 / 2 + 3) * (20 + 6) + 10 / 2 + 3
@@ -243,6 +254,8 @@ JohtoWhirlpoolForceAfterStep376E::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_27_LOCAL_ID
+    jr z, .supported379B
     cp JOHTO_ROUTE_41_LOCAL_ID
     jr z, .supported379B
     cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
@@ -304,9 +317,14 @@ JohtoWhirlpoolForceAfterStep376E::
     push bc
     push de
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_27_LOCAL_ID
+    jr z, .route27Reverse380C
     cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
     jr nz, .westSeaReverse379B
     callab JohtoDragonsDenReverseRole379B
+    jr .reverseRole379B
+.route27Reverse380C
+    callab JohtoRoute27FamilyRoleAhead380B
     jr .reverseRole379B
 .westSeaReverse379B
     call JohtoWestSeaSpatialRoleAhead

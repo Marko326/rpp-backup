@@ -1051,6 +1051,12 @@ JohtoPilotTownMapEntries::
     dw JohtoPilotDragonsDenName
     db 52, 140 ; slot84 Crystal Dragon Shrine
     dw JohtoPilotDragonShrineName
+    db 116, 156 ; slot85 eastern edge proxy (Route27 is on Crystal Kanto art)
+    dw JohtoPilotRoute27Name
+    db 116, 156 ; slot86 house inherits Route27
+    dw JohtoPilotRoute27Name
+    db 108, 156 ; slot87 eastern edge proxy
+    dw JohtoPilotTohjoFallsName
 JohtoPilotTownMapEntriesEnd::
 ASSERT JohtoPilotTownMapEntriesEnd - JohtoPilotTownMapEntries == NUM_JOHTO_ACTIVE_MAPS * 4
 
@@ -1095,6 +1101,9 @@ JohtoPilotTownMapBrowseIndexBySlot:
     db 40 ; slot82 Dragon Den
     db 40 ; slot83 Dragon Den
     db 40 ; slot84 Crystal Dragon Shrine
+    db 45 ; slot85 Route27
+    db 45 ; slot86 Route27 house
+    db 46 ; slot87 Tohjo Falls
 JohtoPilotTownMapBrowseIndexBySlotEnd:
 ASSERT JohtoPilotTownMapBrowseIndexBySlotEnd - JohtoPilotTownMapBrowseIndexBySlot == NUM_JOHTO_ACTIVE_MAPS
 
@@ -1261,6 +1270,8 @@ JohtoPilotRoute41Name:: db "Route 41@"
 JohtoPilotCianwoodName:: db "Cianwood City@"
 JohtoPilotRoute42Name:: db "Route 42@"
 JohtoPilotWhirlIslandsName:: db "Whirl Islands@"
+JohtoPilotRoute27Name:: db "Route 27@"
+JohtoPilotTohjoFallsName:: db "Tohjo Falls@"
 JohtoPilotDragonsDenName:: db "Dragon's Den@"
 JohtoPilotDragonShrineName:: db "Dragon Shrine@"
 JohtoPilotMtMortarName:: db "Mt.Mortar@"

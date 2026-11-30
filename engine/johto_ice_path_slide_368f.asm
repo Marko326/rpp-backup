@@ -105,6 +105,8 @@ JohtoOverworldInjectSpecialMovement375B::
     cp MAP_REGION_JOHTO
     jr nz, .movement
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_27_LOCAL_ID
+    jr z, .whirlPending379B
     cp JOHTO_ROUTE_41_LOCAL_ID
     jr z, .whirlPending379B
     cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID

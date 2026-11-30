@@ -33,7 +33,7 @@ INCLUDE "constants/johto_fixed_map_ids.asm"
 ; source-audited outdoors through Violet City and Route32; other maps inactive.
 ; Raise this only alongside the complete header, bank, event, warp, connection,
 ; music, Town Map, and runtime identity records for each added map.
-DEF NUM_JOHTO_ACTIVE_MAPS EQU 85
+DEF NUM_JOHTO_ACTIVE_MAPS EQU 88
 DEF JOHTO_SOUTH_AZALEATOWN_WIDTH EQU 20
 DEF JOHTO_SOUTH_AZALEATOWN_HEIGHT EQU 9
 DEF JOHTO_SOUTH_ILEXFORESTAZALEAGATE_WIDTH EQU 5
@@ -112,7 +112,7 @@ ASSERT NUM_JOHTO_ACTIVE_MAPS < JOHTO_INVALID_ACTIVE_SLOT
 DEF JOHTO_RUNTIME_MAP_HANDLE EQU $fc
 ; Reserved destination selector for region-aware ferry warps. It is not a map ID.
 DEF JOHTO_PILOT_FLY_SELECTOR EQU $fd ; fly-only selector, NEVER a physical map ID
-DEF JOHTO_TOWNMAP_LANDMARK_COUNT EQU 45 ; original Gold browsing order
+DEF JOHTO_TOWNMAP_LANDMARK_COUNT EQU 47 ; original 45 + two eastern gateway landmarks
 ; Generic table-routed Warp destination selector; NOT a physical map ID.
 ; Existing $FC last-map and $FE ferry selectors keep their exact old semantics.
 DEF JOHTO_REGISTERED_WARP_SELECTOR EQU $fb

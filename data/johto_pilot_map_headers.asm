@@ -10,7 +10,7 @@ JohtoPilotNewBarkRuntimeHeader::
     dw JohtoPilotNewBarkRuntimeBlocks
     dw JohtoPilotNewBarkTextPointers
     dw JohtoPilotMapScript
-    db WEST
+    db WEST | EAST
     ; WEST connection record (11 bytes), target map handle is shared $FC.
     db JOHTO_RUNTIME_MAP_HANDLE
     dw JohtoPilotRoute29RuntimeBlocks + JOHTO_ROUTE_29_WIDTH - 3
@@ -20,10 +20,23 @@ JohtoPilotNewBarkRuntimeHeader::
     db 0
     db JOHTO_ROUTE_29_WIDTH * 2 - 1
     dw wOverworldMap + 6 + 2 * JOHTO_ROUTE_29_WIDTH
+    ; EAST: Crystal Route27 offset 0, same-bank visual mirror.
+    db JOHTO_RUNTIME_MAP_HANDLE
+    dw JohtoNewBarkRoute27Mirror380D
+    dw wOverworldMap - 3 + (JOHTO_NEW_BARK_WIDTH + 6) * 4
+    db 9
+    db 40
+    db 0
+    db 0
+    dw wOverworldMap + 7 + 40
     dw JohtoPilotNewBarkRuntimeObjects
 JohtoPilotNewBarkRuntimeHeaderEnd::
-ASSERT JohtoPilotNewBarkRuntimeHeaderEnd - JohtoPilotNewBarkRuntimeHeader == 23
+ASSERT JohtoPilotNewBarkRuntimeHeaderEnd - JohtoPilotNewBarkRuntimeHeader == 34
 ASSERT BANK(JohtoPilotNewBarkRuntimeHeader) == BANK(JohtoPilotNewBarkRuntimeBlocks)
+
+JohtoNewBarkRoute27Mirror380D:: INCBIN "data/johto_route27_stage/Route27.runtime.blk"
+ASSERT @ - JohtoNewBarkRoute27Mirror380D == 40 * 9
+ASSERT BANK(JohtoNewBarkRoute27Mirror380D) == BANK(JohtoPilotNewBarkRuntimeHeader)
 
 JohtoRoute46Route29NorthMirror:: INCBIN "maps/johto_pilot/Route46.north_route29_mirror.blk"
 ASSERT @ - JohtoRoute46Route29NorthMirror == JOHTO_ROUTE_46_WIDTH * JOHTO_ROUTE_46_HEIGHT

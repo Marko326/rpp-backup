@@ -1186,12 +1186,13 @@ LoadPlayerSpriteGraphics::
 	; Gold Dark Cave deliberately uses an INDOOR animation type to prevent
 	; the legacy CAVERN animator corrupting its graphics.  It is nevertheless
 	; a surfable cave: keep an already active mount rather than resetting it.
-	ld a, [wCurMapTileset]
-	cp JOHTO_DARK_CAVE
-	jr nz, .startWalking
-	ld a, [wWalkBikeSurfState]
-	cp 2
-	jr z, .determineGraphics
+	; Static-animation cave exception, shared by both sprite loaders.
+	push bc
+	push hl
+	callab JohtoStaticCaveSurfMount380E
+	pop hl
+	pop bc
+	jr c, .determineGraphics
 	jr .startWalking
 
 .ridingBike

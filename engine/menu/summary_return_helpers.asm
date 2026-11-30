@@ -286,12 +286,13 @@ Summary_LoadPlayerSpriteGraphicsLCDOff:
 	jr nz, .determineGraphics
 	; Match the ordinary overworld sprite loader: the static-animation
 	; Dark Cave is surfable even though its tileset type is INDOOR.
-	ld a, [wCurMapTileset]
-	cp JOHTO_DARK_CAVE
-	jr nz, .startWalking
-	ld a, [wWalkBikeSurfState]
-	cp 2
-	jr z, .determineGraphics
+	; Static-animation cave exception, shared by both sprite loaders.
+	push bc
+	push hl
+	callab JohtoStaticCaveSurfMount380E
+	pop hl
+	pop bc
+	jr c, .determineGraphics
 	jr .startWalking
 
 .ridingBike

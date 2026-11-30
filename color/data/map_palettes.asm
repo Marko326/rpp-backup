@@ -257,11 +257,11 @@ MapPalettes:
 	RGB 16,13,3
 	RGB 7,7,7
 
-; 0x2a: MAP_PALETTE_2A
-	RGB 0,0,0
-	RGB 0,0,0
-	RGB 0,0,0
-	RGB 0,0,0
+; 0x2a: JOHTO_CRYSTAL_HOUSE_GLASS -- Crystal gfx/tilesets/house.pal roof
+	RGB 30,28,26
+	RGB 31,19,24
+	RGB 16,13,3
+	RGB 7,7,7
 
 ; 0x2b: MAP_PALETTE_2B
 	RGB 0,0,0

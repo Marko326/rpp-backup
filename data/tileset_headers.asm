@@ -56,8 +56,10 @@ Tilesets:
 	tileset JohtoIcePath1FGoldBlocks367E, JohtoIcePath1FGoldGFX367E, JohtoIcePath_Coll, $FF,$FF,$FF,$FF, INDOOR
 	tileset JohtoDragonDenCrystal_Block, JohtoDragonDenCrystal_GFX, JohtoDarkCave_Coll, $FF,$FF,$FF, $FF, OUTDOOR
 	tileset JohtoDragonShrine_Block, JohtoDragonShrine_GFX, JohtoDarkCave_Coll, $FF,$FF,$FF, $FF, INDOOR
+    tileset JohtoTohjoFalls_Block380B, JohtoTohjoFalls_GFX380B, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
+    tileset JohtoRoute27House_Block380B, JohtoRoute27House_GFX380B, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
 TilesetsEnd::
-ASSERT TilesetsEnd - Tilesets == (JOHTO_DRAGON_SHRINE + 1) * 12
+ASSERT TilesetsEnd - Tilesets == (JOHTO_ROUTE27_HOUSE + 1) * 12
 ASSERT JOHTO_PILOT == 28
 ASSERT JOHTO_HOUSE == 29
 ASSERT JOHTO_GATE == 30

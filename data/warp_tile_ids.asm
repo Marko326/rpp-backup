@@ -43,8 +43,10 @@ WarpTileIDPointers:
 	dw JohtoIcePathWarpTileIDs ; ID41: DOWN collision carpets, not STEP_ON
 	dw JohtoDarkCaveWarpTileIDs ; ID42: coordinate-checked cave/door
 	dw JohtoHouseWarpTileIDs ; ID43: exact DOWN collision carpets
+    dw JohtoDarkCaveWarpTileIDs ; ID44: Tohjo Falls, coordinate-qualified carpets
+    dw JohtoHouseWarpTileIDs ; ID45: Route27 house, coordinate-qualified carpets
 WarpTileIDPointersEnd:
-ASSERT WarpTileIDPointersEnd - WarpTileIDPointers == (JOHTO_DRAGON_SHRINE + 1) * 2
+ASSERT WarpTileIDPointersEnd - WarpTileIDPointers == (JOHTO_ROUTE27_HOUSE + 1) * 2
 OverworldWarpTileIDs:
 	db 27,88,$FF
 ForestGateWarpTileIDs:

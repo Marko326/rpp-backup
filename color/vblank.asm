@@ -365,8 +365,8 @@ ENDR
 	ret
 
 
-; REF-374M: Mt. Mortar outside is the only live Gold cave currently using
-; the same $14-water / $40-waterfall 8x8 glyphs. Kanto's older animation
+; REF-374M / REF-376L / REF-380G: native Gold and Crystal caves use
+; $14-water / $40-waterfall 8x8 glyphs. Kanto's older animation
 ; targets $14 only and does not know the native Gold waterfall tile $40.
 ; hTilesetType remains INDOOR: never globally turn Dark Cave or Burned Tower
 ; back into CAVE, where tile $14 may hold rock/other static art.
@@ -379,6 +379,8 @@ JohtoMtMortarAnimateCaveWater374M:
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_TOHJO_FALLS_LOCAL_ID
+    jr z, .mortarWater374O
     cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
     jr z, .mortarWater374O
     cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
@@ -422,7 +424,16 @@ JohtoMtMortarAnimateCaveWater374M:
     push bc
     push de
     push hl
-    ; REF-375J: exact Gold 1.01 Dark Cave $40 tileframe positions:
+    ; REF-380G: select the expected glyph XOR while map WRAM is visible.
+    ; Gold $40 and Crystal $40 have identical tile IDs but different 2bpp.
+    ; D is preserved through phase selection and consumed only by .tileRead.
+    ld d, $66
+    ld a, [wCurLocalMapID]
+    cp JOHTO_TOHJO_FALLS_LOCAL_ID
+    jr nz, .waterfallChecksumReady380G
+    ld d, $81
+.waterfallChecksumReady380G
+    ; REF-375J: exact Gold/Crystal CAVE $40 tileframe positions:
     ; read on phase 8, scroll 2bpp buffer on 10,12,14, write on 16.
     ; Phase 18 is DoneTileAnimation: total 19 scheduled tileframes.
     ; 375H wrote each new row directly to visible VRAM; 375I stopped the
@@ -463,9 +474,9 @@ JohtoMtMortarAnimateCaveWater374M:
 
 .tileRead
     ld hl, vTileset + $40 * $10
+    ld c, d ; seed with the selected glyph XOR; all row phases preserve it
     ld de, W2_MortarWaterfallTileBuffer
     ld b, $10
-    ld c, 0 ; XOR of Gold's unmodified $40 tile is $66 in any row phase
 .readTileBytes
     ld a, [hli]
     ld [de], a
@@ -475,7 +486,7 @@ JohtoMtMortarAnimateCaveWater374M:
     dec b
     jr nz, .readTileBytes
     ld a, c
-    cp $66
+    and a ; zero iff the selected glyph XOR matched
     jr z, .tileFinished
     ; A bad (e.g. all-$ff mode-3) read must never be written back.
     ; Retry the read slot on the next safe VBlank instead of advancing.
@@ -532,6 +543,19 @@ JohtoMtMortarAnimateCaveWater374M:
     ld [hMovingBGTilesCounter1], a
     and 15
     jr nz, .done
+    ; REF-380G: the buffered $40 phase above may consume most of VBlank.
+    ; Recheck before a second VRAM transfer. Even at the end of LY=152
+    ; one full line remains for the 16-byte water rotation in CGB double speed.
+    ; On a late frame roll back only the due $14 tick and retry next VBlank.
+    ld a, [rLY]
+    cp $90
+    jr c, .deferWater380G
+    cp $99
+    jr nc, .deferWater380G
+    ld a, [rSTAT]
+    and %11
+    cp 1
+    jr nz, .deferWater380G
     ld a, [wMovingBGTilesCounter2]
     inc a
     and 7
@@ -553,6 +577,12 @@ JohtoMtMortarAnimateCaveWater374M:
     ld [hli], a
     dec c
     jr nz, .waterLeft
+    jr .done
+.deferWater380G
+    ld a, [hMovingBGTilesCounter1]
+    dec a
+    and 31
+    ld [hMovingBGTilesCounter1], a
 .done
     pop hl
     pop de
@@ -578,6 +608,8 @@ JohtoSeaAnimationMap376D:
     cp JOHTO_PILOT
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_27_LOCAL_ID
+    ret z
     cp JOHTO_ROUTE_41_LOCAL_ID
     ret z
     cp JOHTO_ROUTE_40_LOCAL_ID

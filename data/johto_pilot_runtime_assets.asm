@@ -7,7 +7,7 @@ ASSERT JOHTO_PILOT == 28
 ; P5-002 activates five source-audited outdoor maps; other stable IDs remain gated.
 ASSERT JOHTO_NEW_BARK_LOCAL_ID == 0
 ASSERT JOHTO_ROUTE_29_LOCAL_ID == 1
-ASSERT NUM_JOHTO_ACTIVE_MAPS == 85
+ASSERT NUM_JOHTO_ACTIVE_MAPS == 88
 
 JohtoPilot_GFX:: INCBIN "gfx/tilesets/johto.2bpp"
 JohtoPilot_Block:: INCBIN "gfx/blocksets/johto.bst"
@@ -33,6 +33,15 @@ JohtoPilotCutClearedBlock90::
 	db $05, $05, $05, $05, $05, $05, $05, $05
 JohtoPilot_BlockEnd::
 ASSERT JohtoPilot_BlockEnd - JohtoPilot_Block == 145 * 16
+
+; REF-380B: Crystal Route27 uses original $06 (four LADDER quadrants).
+; Existing RPP $06 is different art; append a new block and remap ONLY Route27.
+JohtoPilotRoute27OriginalLadderBlock380B::
+    db $07,$07,$07,$07,$07,$07,$07,$07
+    db $07,$07,$07,$07,$07,$07,$07,$07
+JohtoPilot_BlockEnd380B::
+ASSERT JohtoPilotRoute27OriginalLadderBlock380B - JohtoPilot_Block == $91 * 16
+ASSERT JohtoPilot_BlockEnd380B - JohtoPilot_Block == 146 * 16
 
 ; P6-INDOOR-005: JohtoPilot_Coll now lives in ROM0 (home.asm).
 ; Switchable-bank pointers were unsafe for unbanked collision readers.
@@ -416,6 +425,18 @@ JohtoDragonShrineRuntimeDescriptor379C::
     db JOHTO_DRAGON_SHRINE_LOCAL_ID, JOHTO_DRAGON_SHRINE, 5, 5
     dw JohtoDragonShrineRuntimeBlocks379C
     db BANK(JohtoDragonShrineRuntimeBlocks379C)
+JohtoRoute27RuntimeDescriptor380D::
+    db JOHTO_ROUTE_27_LOCAL_ID, JOHTO_PILOT, 40, 9
+    dw JohtoRoute27Blocks380B
+    db BANK(JohtoRoute27Blocks380B)
+JohtoRoute27HouseRuntimeDescriptor380D::
+    db JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID, JOHTO_ROUTE27_HOUSE, 4, 4
+    dw JohtoRoute27HouseBlocks380B
+    db BANK(JohtoRoute27HouseBlocks380B)
+JohtoTohjoFallsRuntimeDescriptor380D::
+    db JOHTO_TOHJO_FALLS_LOCAL_ID, JOHTO_TOHJO_FALLS, 15, 9
+    dw JohtoTohjoFallsBlocks380B
+    db BANK(JohtoTohjoFallsBlocks380B)
 JohtoPilotRuntimeResourceDescriptorsEnd::
 ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_PILOT_RUNTIME_RECORD_SIZE
 
@@ -424,6 +445,12 @@ ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescri
 ; A/flags are not outputs through callab; this does NOT activate a map.
 JohtoPilotGetRuntimeResourceDescriptor::
     ld a, e
+    cp JOHTO_ROUTE_27_LOCAL_ID
+    jp z, .route27Family0380D
+    cp JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID
+    jp z, .route27Family1380D
+    cp JOHTO_TOHJO_FALLS_LOCAL_ID
+    jp z, .route27Family2380D
     cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
     jp z, .dragonDen0379B
     cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
@@ -795,3 +822,12 @@ JohtoPilotGetRuntimeResourceDescriptor::
 .valid
     ld d, BANK(JohtoPilotRuntimeResourceDescriptors)
     ret
+.route27Family0380D
+    ld hl, JohtoRoute27RuntimeDescriptor380D
+    jp .valid
+.route27Family1380D
+    ld hl, JohtoRoute27HouseRuntimeDescriptor380D
+    jp .valid
+.route27Family2380D
+    ld hl, JohtoTohjoFallsRuntimeDescriptor380D
+    jp .valid

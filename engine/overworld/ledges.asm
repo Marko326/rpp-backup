@@ -141,6 +141,8 @@ HandleLedges:
 	cp MAP_REGION_JOHTO
 	ret nz
 	ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_27_LOCAL_ID
+    jp z, .route27Gold380C
 	cp JOHTO_ROUTE_29_LOCAL_ID
 	jp z, .supportedJohtoLedges
 	cp JOHTO_ROUTE_30_LOCAL_ID
@@ -178,6 +180,9 @@ HandleLedges:
 	cp JOHTO_RUINS_OF_ALPH_LOCAL_ID
 	jr z, .ruinsHopTable
 	ret nz
+.route27Gold380C
+    ld hl, JohtoRoute27GoldHops380C
+    jp .ruinsCoordinateHopLookup
 .route37Gold
 	ld hl, JohtoRoute37GoldHops
 	jp .ruinsCoordinateHopLookup
@@ -331,6 +336,8 @@ JohtoSouthHopLandingGuard::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_27_LOCAL_ID
+    jp z, .route27Guard380C
     cp JOHTO_ROUTE_33_LOCAL_ID
     jp z, .route33
     cp JOHTO_AZALEA_TOWN_LOCAL_ID
@@ -383,6 +390,9 @@ JohtoSouthHopLandingGuard::
     cp JOHTO_ILEX_FOREST_LOCAL_ID
     ret nz
     ld hl, JohtoIlexForestGoldHops
+    jp .scan
+.route27Guard380C
+    ld hl, JohtoRoute27GoldHops380C
     jp .scan
 .unionCaveB1F
     ld hl, JohtoUnionCaveB1FGoldHops
@@ -1172,4 +1182,20 @@ JohtoWhirlB1FGoldHops376I:
     db 17, 22, PLAYER_DIR_DOWN
     db 18, 22, PLAYER_DIR_DOWN
     db 18, 22, PLAYER_DIR_RIGHT
+    db $ff
+
+; REF-380C: same-bank copy of the frozen Crystal takeoff rows; audited against 380B.
+JohtoRoute27GoldHops380C::
+    db 70,4,PLAYER_DIR_DOWN
+    db 71,4,PLAYER_DIR_DOWN
+    db 72,4,PLAYER_DIR_DOWN
+    db 73,4,PLAYER_DIR_DOWN
+    db 74,4,PLAYER_DIR_DOWN
+    db 75,4,PLAYER_DIR_DOWN
+    db 31,8,PLAYER_DIR_DOWN
+    db 31,8,PLAYER_DIR_LEFT
+    db 32,8,PLAYER_DIR_DOWN
+    db 33,8,PLAYER_DIR_DOWN
+    db 34,8,PLAYER_DIR_DOWN
+    db 35,8,PLAYER_DIR_DOWN
     db $ff

@@ -377,6 +377,12 @@ UpdateMapNameSign::
 	jp z, .johtoOlivine
 	cp JOHTO_ROUTE_40_LOCAL_ID
 	jp z, .johtoRoute40
+    cp JOHTO_ROUTE_27_LOCAL_ID
+    jp z, .johtoRoute27380D
+    cp JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID
+    jp z, .johtoRoute27House380D
+    cp JOHTO_TOHJO_FALLS_LOCAL_ID
+    jp z, .johtoTohjoFalls380D
     cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
     jp z, .johtoDragonDen1F379B
     cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
@@ -553,6 +559,19 @@ UpdateMapNameSign::
 	jr .johtoResolved
 ; REF-376N: four surface caves share 1F; connecting cave and Lugia
 ; chamber inherit the adjacent B1F/B2F via their Gold cave-mouth links.
+.johtoRoute27380D
+    ld hl, .JohtoRoute27Name
+    ld b, 0
+    ret
+.johtoRoute27House380D
+    ld hl, .JohtoRoute27Name
+    ld b, 0
+    ret
+.johtoTohjoFalls380D
+    ld hl, .JohtoTohjoFallsName
+    ld b, 0
+    ret
+
 .johtoDragonDen1F379B
     ld hl, .JohtoDragonDenName
     ld b, 1
@@ -1380,6 +1399,8 @@ UpdateMapNameSign::
 .JohtoDarkCaveName: db "Dark Cave@"
 .JohtoIcePathName: db "Ice Path@"
 .JohtoWhirlIslandsName: db "Whirl Islands@"
+.JohtoRoute27Name: db "Route 27@"
+.JohtoTohjoFallsName: db "Tohjo Falls@"
 .JohtoDragonDenName: db "Dragon's Den@"
 .JohtoDragonShrineName: db "Dragon Shrine@"
 .JohtoMtMortarName: db "Mt.Mortar@" ; Gold landmark spelling
