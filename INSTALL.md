@@ -1,4 +1,17 @@
-# CLEAN REF-381@ 正式收口安装入口
+# CLEAN REF-382@ 正式收口安装入口（单笔提交）
+
+本轮以用户上传的 REF-382A Worktree 为当前状态，正式基线为分支 `常规功能备份`、HEAD `f0e46be893eb3c54dab8ee9dd3809a09dea99418`（REF-381）。用户明确要求将本轮功能、专项测试与配套清理文档合并为一笔提交，因此本轮按单提交例外执行，不制作工具反向隔离补丁。
+
+- `01_REF-382A_to_CLEAN_REF-382_INCREMENTAL.patch`：准确的 REF-382A 当前 Worktree → CLEAN REF-382@。
+- `02_HEAD_f0e46be8_to_CLEAN_REF-382_FULL.patch`：已核实 HEAD `f0e46be893eb3c54dab8ee9dd3809a09dea99418` → 同一 CLEAN REF-382@。
+- 两份补丁互斥，**只能选择其中一份**；不得叠加。应用前先核对 `git rev-parse HEAD`、`git status --short`，再执行 `git apply --check <patch>`。
+- 应用后检查完整 `git diff`，按 ZIP 内 `commit-message.txt` 一次性提交。无需执行工具反向隔离或第二次提交。
+- AI 不编译/链接 ROM，不执行 Git Commit/Push。用户需本机生成 REF-382@ 新 ROM/MAP；当前随包 MAP 对应 REF-382A，不能作为正式 REF-382@ 的新鲜构建证据。
+- 本轮未应用 REF-382B WRAM 候选补丁；Flash 误判已撤销，WRAM 生命周期疑点仍独立待审。详见 `docs/CLEAN_REF382_FINAL_ACCEPTANCE.md`。
+
+---
+
+## CLEAN REF-381@ — 历史正式收口安装入口
 
 - `01_REF-381G_to_CLEAN_REF-381_INCREMENTAL.patch`：本次上传的381G工作区（含旧白屏补丁）→完整清理状态；不要预先手动反向应用旧补丁。
 - `03_HEAD_35096bc5_to_CLEAN_REF-381_FULL.patch`：干净 REF-380 HEAD `35096bc5a7b6010649b5e722a06c93b78e8e5a4f` →同一完整清理状态。

@@ -67,6 +67,20 @@ GbcPrepareVBlank:
 	ld [H_AUTOBGTRANSFERPORTION], a
 .normalWindowTransfer
 	call RefreshWindowPalettesPreVBlank
+	; REF-382: a Window/menu reveal must not commit the old sea color 0.
+	; Release the sea staging ownership before generating the normal BG buffer,
+	; rather than spending the late VBlank palette budget on the restore call.
+	ld a,[W2_JohtoSeaPaletteActive]
+	and a
+	jr z,.preparePalettes382A
+	ldh a,[H_AUTOBGTRANSFERENABLED]
+	and a
+	jr z,.preparePalettes382A
+	xor a
+	ld [W2_JohtoSeaPaletteActive],a
+	inc a
+	ld [W2_ForceBGPUpdate],a
+.preparePalettes382A
 	call RefreshPalettesPreVBlank
 	xor a
 	ld [rSVBK],a
@@ -825,6 +839,24 @@ GbcVBlankHook:
 	ldh a,[hMapLoadVRAMSafeFlag]
 	and a
 	jr nz,.mapLoadMovingBg376D
+	; REF-382: the Window transfer has already spent much of this VBlank.
+	; When it has a pending BG/OBJ palette transaction, skip optional map
+	; animation dispatch for this frame. 376 added map lookups and a WRAM2
+	; sea restore even on ordinary Johto maps, before the $97 palette cutoff.
+	; Keep the existing row/column and scanline guards and real commit ACK.
+	; With no pending palette, preserve the original animation scheduling.
+	ldh a,[H_AUTOBGTRANSFERENABLED]
+	and a
+	jr z,.worldAnimation382A
+	ld a,2
+	ldh [rSVBK],a
+	ld hl,W2_BgPaletteDataModified
+	ld a,[hli]
+	or [hl] ; adjacent W2_SprPaletteDataModified
+	jr nz,.skipMovingBgTiles350B ; bank 2 remains selected for palette path
+	xor a
+	ldh [rSVBK],a ; restore map WRAM before calling animation code
+.worldAnimation382A
     call JohtoMtMortarAnimateCaveWater374M
     call JohtoSeaAnimationMap376D
     jr nz, .stockMovingBg376D

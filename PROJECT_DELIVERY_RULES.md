@@ -1,6 +1,14 @@
-# CLEAN REF-381@ — 当前正式清理交付
+# CLEAN REF-382@ — 当前正式清理交付
 
-正式基线 REF-380 `35096bc5a7b6010649b5e722a06c93b78e8e5a4f`，分支常规功能备份；来源为用户381G实际Worktree及导出current_worktree.patch，反向重建基线并验证重放。用户明确要求撤销最初381G白屏补丁且正式清理。模式A：单ZIP三份PATCH、两份中文日志；01/03互斥，02仅隔离离线工具、冻结JSON和维护文档。运行ASM、地图/图形、原版参考资源及正式版号保留。已知白屏及WRAM重叠风险未解决；不将用户反馈扩大为全部实机验收。AI不编译、不Commit/Push。以下为历史说明。
+正式 Git 基线：分支 `常规功能备份`，HEAD `f0e46be893eb3c54dab8ee9dd3809a09dea99418`（REF-381）。本轮上传的是该 HEAD 上的 REF-382A 实际 Worktree，累计未提交修改包括 `color/vblank.asm`、`data/game_version.asm`、`tools/tests/test_ref382a_menu_palette_priority.py`、`tools/validate_current_project.py` 与 `TODO.md`。正式版本按项目要求从 REF-382A 去候选字母，收口为 REF-382@。
+
+用户本轮明确要求将功能、专项测试和配套文档**放在一起单笔提交**，因此按本轮明确指令采用单笔提交例外：交付清理增量、HEAD 全量和一份中文提交日志；不制作工具反向隔离补丁、不拆第二笔提交。该例外只适用于本轮，不改变项目长期按累计差异判定模式 A/B 的规则。用户自行 Git Commit/Push，AI 不编译/链接 ROM。
+
+白屏回归范围：用户对照反馈 REF-375 正常、REF-376 开始出现；最早关联提交 `1110cc2a` 加入金版漩涡列岛及海水/漩涡/瀑布动画。REF-382A 在 VBlank 中优先处理 Window 期间待提交的 BG/OBJ 调色板事务，并在预 VBlank 调色板转换前释放海水暂存所有权。用户已确认白屏解决；REF-376 是高度可信的引入版本，VBlank 竞争是静态根因候选，未有 PPU trace/bisect 证明唯一根因。
+
+Flash 重复询问录像判断已撤回：原 MP4 内嵌 `GBPK-INPUT-LOG`，视频 17.261s 暂停，暂停期间 120 条按键事件，34.326s 后恢复；不能把恢复画面中的询问归因于菜单刚返回。本轮不改 Flash 逻辑。Party OAM `$CC5B-$CCBA` 与 `$CC95/$CC96` 的静态地址/复制范围重叠作为独立生命周期风险保留；未应用 REF-382B 候选补丁，不把它标记为已修复。
+
+审计：现行源码门禁 28/28 通过；REF-382 专项测试 11 通过；Flash 相关测试 90 通过。完整 70 文件 pytest 运行在本环境未能正常结束，不报告全套通过。随包 MAP 是 REF-382A，ROM0 显示 69 B 余量，但无正式构建指纹/版本说明，不作为 REF-382@ 新鲜 MAP；正式构建与 MAP 由用户本机完成。详见 `docs/CLEAN_REF382_FINAL_ACCEPTANCE.md`。以下 REF-381 及更早条目为历史记录。
 
 ---
 

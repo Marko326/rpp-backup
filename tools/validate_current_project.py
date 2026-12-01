@@ -341,6 +341,7 @@ def main(argv: list[str] | None = None) -> int:
             'test_ref381b_route26_runtime.py',
             'test_ref381c_route26_policy.py',
             'test_ref381e_route26_live.py',
+            'test_ref382a_menu_palette_priority.py',
             'test_johto_active_seam_coverage_gate_291.py',
             'test_johto_gold_outdoor_border_audit_339.py',
             'test_johto_mortar_fixed_column_374y.py',
