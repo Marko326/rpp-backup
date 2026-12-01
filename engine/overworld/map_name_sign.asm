@@ -377,6 +377,12 @@ UpdateMapNameSign::
 	jp z, .johtoOlivine
 	cp JOHTO_ROUTE_40_LOCAL_ID
 	jp z, .johtoRoute40
+    cp JOHTO_ROUTE_26_LOCAL_ID
+    jp z, .johtoRoute26381E
+    cp JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID
+    jp z, .johtoRoute26381E
+    cp JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID
+    jp z, .johtoRoute26381E
     cp JOHTO_ROUTE_27_LOCAL_ID
     jp z, .johtoRoute27380D
     cp JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID
@@ -559,6 +565,10 @@ UpdateMapNameSign::
 	jr .johtoResolved
 ; REF-376N: four surface caves share 1F; connecting cave and Lugia
 ; chamber inherit the adjacent B1F/B2F via their Gold cave-mouth links.
+.johtoRoute26381E
+    ld hl, .JohtoRoute26Name
+    ld b, 0
+    ret
 .johtoRoute27380D
     ld hl, .JohtoRoute27Name
     ld b, 0
@@ -993,6 +1003,8 @@ UpdateMapNameSign::
 	ret z
     cp JOHTO_ROUTE_29_ROUTE_46_GATE_LOCAL_ID
     ret z
+    cp JOHTO_VICTORY_ROAD_GATE_LOCAL_ID
+    ret z
 .legacyNeutralMap
 ; Z = set for maps that must not become a new effective map-sign landmark.
 ; Safari rest/secret houses inherit the outdoor Safari area. Once Center/East/North/West
@@ -1399,6 +1411,7 @@ UpdateMapNameSign::
 .JohtoDarkCaveName: db "Dark Cave@"
 .JohtoIcePathName: db "Ice Path@"
 .JohtoWhirlIslandsName: db "Whirl Islands@"
+.JohtoRoute26Name: db "Route 26@"
 .JohtoRoute27Name: db "Route 27@"
 .JohtoTohjoFallsName: db "Tohjo Falls@"
 .JohtoDragonDenName: db "Dragon's Den@"

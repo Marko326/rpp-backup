@@ -3608,3 +3608,23 @@ INCLUDE "data/johto_route27_stage/REF380B_runtime.asm"
 INCLUDE "data/johto_route27_stage/REF380B_roles.asm"
 INCLUDE "engine/overworld/clear_variables.asm"
 INCLUDE "data/johto_route27_stage/REF380C_dispatch.asm"
+JohtoRoute26ConnectionStart381D::
+INCLUDE "data/johto_route26_stage/REF381D_connections.asm"
+JohtoRoute26ConnectionEnd381D::
+ASSERT JohtoRoute26ConnectionEnd381D - JohtoRoute26ConnectionStart381D <= $600
+
+; REF-381B: runtime-format resources only; no active map/connection registration.
+SECTION "Johto Crystal Route26 family 381B", ROMX, BANK[$55]
+JohtoRoute26FamilyStart381B::
+INCLUDE "data/johto_route26_stage/REF381B_runtime.asm"
+INCLUDE "data/johto_route26_stage/REF381B_roles.asm"
+INCLUDE "data/johto_route26_stage/REF381C_policy.asm"
+INCLUDE "data/johto_route26_stage/REF381D_abi.asm"
+JohtoRoute26FamilyEnd381B::
+ASSERT JohtoRoute26FamilyEnd381B - JohtoRoute26FamilyStart381B <= $1000
+
+SECTION "Johto Route26 active adapters 381E", ROMX, BANK[$55]
+JohtoRoute26LiveStart381E::
+INCLUDE "data/johto_route26_stage/REF381E_live.asm"
+JohtoRoute26LiveEnd381E::
+ASSERT JohtoRoute26LiveEnd381E - JohtoRoute26LiveStart381E <= $400

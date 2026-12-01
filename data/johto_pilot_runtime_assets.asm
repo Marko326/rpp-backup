@@ -7,7 +7,7 @@ ASSERT JOHTO_PILOT == 28
 ; P5-002 activates five source-audited outdoor maps; other stable IDs remain gated.
 ASSERT JOHTO_NEW_BARK_LOCAL_ID == 0
 ASSERT JOHTO_ROUTE_29_LOCAL_ID == 1
-ASSERT NUM_JOHTO_ACTIVE_MAPS == 88
+ASSERT NUM_JOHTO_ACTIVE_MAPS == 92
 
 JohtoPilot_GFX:: INCBIN "gfx/tilesets/johto.2bpp"
 JohtoPilot_Block:: INCBIN "gfx/blocksets/johto.bst"
@@ -437,6 +437,22 @@ JohtoTohjoFallsRuntimeDescriptor380D::
     db JOHTO_TOHJO_FALLS_LOCAL_ID, JOHTO_TOHJO_FALLS, 15, 9
     dw JohtoTohjoFallsBlocks380B
     db BANK(JohtoTohjoFallsBlocks380B)
+JohtoRoute26ActiveDescriptor0381E::
+    db JOHTO_ROUTE_26_LOCAL_ID, JOHTO_PILOT, 10, 54
+    dw JohtoRoute26ConnectionMirror381D
+    db BANK(JohtoRoute26ConnectionMirror381D)
+JohtoRoute26ActiveDescriptor1381E::
+    db JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID, JOHTO_ROUTE27_HOUSE, 4, 4
+    dw JohtoRoute26HouseBlocks381B
+    db BANK(JohtoRoute26HouseBlocks381B)
+JohtoRoute26ActiveDescriptor2381E::
+    db JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID, JOHTO_ROUTE27_HOUSE, 4, 4
+    dw JohtoRoute26HouseBlocks381B
+    db BANK(JohtoRoute26HouseBlocks381B)
+JohtoRoute26ActiveDescriptor3381E::
+    db JOHTO_VICTORY_ROAD_GATE_LOCAL_ID, JOHTO_PARK_GATE, 10, 9
+    dw JohtoVictoryRoadGateBlocks381B
+    db BANK(JohtoVictoryRoadGateBlocks381B)
 JohtoPilotRuntimeResourceDescriptorsEnd::
 ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_PILOT_RUNTIME_RECORD_SIZE
 
@@ -445,6 +461,14 @@ ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescri
 ; A/flags are not outputs through callab; this does NOT activate a map.
 JohtoPilotGetRuntimeResourceDescriptor::
     ld a, e
+    cp JOHTO_ROUTE_26_LOCAL_ID
+    jp z, .route26Active0381E
+    cp JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID
+    jp z, .route26Active1381E
+    cp JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID
+    jp z, .route26Active2381E
+    cp JOHTO_VICTORY_ROAD_GATE_LOCAL_ID
+    jp z, .route26Active3381E
     cp JOHTO_ROUTE_27_LOCAL_ID
     jp z, .route27Family0380D
     cp JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID
@@ -830,4 +854,16 @@ JohtoPilotGetRuntimeResourceDescriptor::
     jp .valid
 .route27Family2380D
     ld hl, JohtoTohjoFallsRuntimeDescriptor380D
+    jp .valid
+.route26Active0381E
+    ld hl, JohtoRoute26ActiveDescriptor0381E
+    jp .valid
+.route26Active1381E
+    ld hl, JohtoRoute26ActiveDescriptor1381E
+    jp .valid
+.route26Active2381E
+    ld hl, JohtoRoute26ActiveDescriptor2381E
+    jp .valid
+.route26Active3381E
+    ld hl, JohtoRoute26ActiveDescriptor3381E
     jp .valid

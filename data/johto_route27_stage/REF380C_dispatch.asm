@@ -44,6 +44,25 @@ JohtoRoute27FamilyEdge380C::
     jr z, .left
     cp PLAYER_DIR_RIGHT
     jr nz, .done
+    ld a, h
+    cp JOHTO_ROUTE_27_LOCAL_ID
+    jr nz, .rightNormal
+    ld a, c
+    cp 79
+    jr nz, .rightNormal
+    ld a, h
+    call JohtoRoute27FamilyRoleAt380B
+    cp ROUTE27_ROLE_FLOOR
+    jr z, .allow
+    cp ROUTE27_ROLE_LADDER
+    jr z, .allow
+    cp ROUTE27_ROLE_WATER
+    jr nz, .done
+    ld a, [wWalkBikeSurfState]
+    cp 2
+    jr z, .allow
+    jr .done
+.rightNormal
     inc c
     jr .check
 .up
@@ -164,12 +183,18 @@ JohtoRoute27ManualShore380E::
     cp MAP_REGION_JOHTO
     jr nz, .legacy
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_26_LOCAL_ID
+    jr z, .route26
     cp JOHTO_ROUTE_27_LOCAL_ID
     jr z, .check
     cp JOHTO_TOHJO_FALLS_LOCAL_ID
     jr nz, .legacy
 .check
     call JohtoRoute27FamilySurfDecision380B
+    scf
+    ret
+.route26
+    callab JohtoRoute26StepFromState381D
     scf
     ret
 .legacy

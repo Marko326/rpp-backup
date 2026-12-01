@@ -38,6 +38,8 @@ JohtoOverworldSurfDecision::
 	cp MAP_REGION_JOHTO
 	jp nz, .legacy
 	ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_26_LOCAL_ID
+    jp z, .route26Family381E
     cp JOHTO_ROUTE_27_LOCAL_ID
     jp z, .route27Family380C
     cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
@@ -185,6 +187,9 @@ JohtoOverworldSurfDecision::
 .originalDarkCave374L
     callab JohtoDarkCaveSurfDecision
     jr .darkCaveDecision374L
+.route26Family381E
+    callab JohtoRoute26StepFromState381D
+    jr .darkCaveDecision374L
 .route27Family380C
     callab JohtoRoute27FamilySurfDecision380B
     jr .darkCaveDecision374L
@@ -268,6 +273,8 @@ JohtoVioletWaterAhead::
     cp MAP_REGION_JOHTO
     jr nz, .noMortarSurfAhead374L
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_26_LOCAL_ID
+    jp z, .route26Water381E
     cp JOHTO_ROUTE_27_LOCAL_ID
     jp z, .route27Water380C
     cp JOHTO_TOHJO_FALLS_LOCAL_ID
@@ -285,6 +292,13 @@ JohtoVioletWaterAhead::
     push bc
     push hl
     callab JohtoMtMortarOutsideWaterAhead374L
+    pop hl
+    pop bc
+    ret
+.route26Water381E
+    push bc
+    push hl
+    callab JohtoRoute26WaterAhead381E
     pop hl
     pop bc
     ret

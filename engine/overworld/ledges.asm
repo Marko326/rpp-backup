@@ -141,6 +141,8 @@ HandleLedges:
 	cp MAP_REGION_JOHTO
 	ret nz
 	ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_26_LOCAL_ID
+    jp z, .route26Gold381E
     cp JOHTO_ROUTE_27_LOCAL_ID
     jp z, .route27Gold380C
 	cp JOHTO_ROUTE_29_LOCAL_ID
@@ -180,6 +182,9 @@ HandleLedges:
 	cp JOHTO_RUINS_OF_ALPH_LOCAL_ID
 	jr z, .ruinsHopTable
 	ret nz
+.route26Gold381E
+    ld hl, JohtoRoute26GoldHops381E
+    jp .ruinsCoordinateHopLookup
 .route27Gold380C
     ld hl, JohtoRoute27GoldHops380C
     jp .ruinsCoordinateHopLookup
@@ -336,6 +341,8 @@ JohtoSouthHopLandingGuard::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_26_LOCAL_ID
+    jp z, .route26Guard381E
     cp JOHTO_ROUTE_27_LOCAL_ID
     jp z, .route27Guard380C
     cp JOHTO_ROUTE_33_LOCAL_ID
@@ -390,6 +397,9 @@ JohtoSouthHopLandingGuard::
     cp JOHTO_ILEX_FOREST_LOCAL_ID
     ret nz
     ld hl, JohtoIlexForestGoldHops
+    jp .scan
+.route26Guard381E
+    ld hl, JohtoRoute26GoldHops381E
     jp .scan
 .route27Guard380C
     ld hl, JohtoRoute27GoldHops380C
@@ -1198,4 +1208,55 @@ JohtoRoute27GoldHops380C::
     db 33,8,PLAYER_DIR_DOWN
     db 34,8,PLAYER_DIR_DOWN
     db 35,8,PLAYER_DIR_DOWN
+    db $ff
+
+JohtoRoute26GoldHops381E::
+    db 4, 10, PLAYER_DIR_DOWN
+    db 5, 10, PLAYER_DIR_DOWN
+    db 6, 10, PLAYER_DIR_DOWN
+    db 7, 10, PLAYER_DIR_DOWN
+    db 4, 12, PLAYER_DIR_DOWN
+    db 5, 12, PLAYER_DIR_DOWN
+    db 6, 12, PLAYER_DIR_DOWN
+    db 7, 12, PLAYER_DIR_DOWN
+    db 4, 16, PLAYER_DIR_DOWN
+    db 5, 16, PLAYER_DIR_DOWN
+    db 6, 16, PLAYER_DIR_DOWN
+    db 7, 16, PLAYER_DIR_DOWN
+    db 4, 18, PLAYER_DIR_DOWN
+    db 5, 18, PLAYER_DIR_DOWN
+    db 6, 18, PLAYER_DIR_DOWN
+    db 7, 18, PLAYER_DIR_DOWN
+    db 4, 22, PLAYER_DIR_DOWN
+    db 5, 22, PLAYER_DIR_DOWN
+    db 6, 22, PLAYER_DIR_DOWN
+    db 7, 22, PLAYER_DIR_DOWN
+    db 8, 22, PLAYER_DIR_DOWN
+    db 9, 22, PLAYER_DIR_DOWN
+    db 6, 58, PLAYER_DIR_DOWN
+    db 7, 58, PLAYER_DIR_DOWN
+    db 8, 58, PLAYER_DIR_DOWN
+    db 9, 58, PLAYER_DIR_DOWN
+    db 10, 58, PLAYER_DIR_DOWN
+    db 11, 58, PLAYER_DIR_DOWN
+    db 12, 58, PLAYER_DIR_DOWN
+    db 13, 58, PLAYER_DIR_DOWN
+    db 16, 58, PLAYER_DIR_DOWN
+    db 17, 58, PLAYER_DIR_DOWN
+    db 16, 70, PLAYER_DIR_DOWN
+    db 17, 70, PLAYER_DIR_DOWN
+    db 4, 76, PLAYER_DIR_DOWN
+    db 5, 76, PLAYER_DIR_DOWN
+    db 14, 76, PLAYER_DIR_DOWN
+    db 15, 76, PLAYER_DIR_DOWN
+    db 7, 80, PLAYER_DIR_DOWN
+    db 7, 80, PLAYER_DIR_LEFT
+    db 8, 80, PLAYER_DIR_DOWN
+    db 9, 80, PLAYER_DIR_DOWN
+    db 10, 80, PLAYER_DIR_DOWN
+    db 11, 80, PLAYER_DIR_DOWN
+    db 2, 84, PLAYER_DIR_DOWN
+    db 3, 84, PLAYER_DIR_DOWN
+    db 2, 90, PLAYER_DIR_DOWN
+    db 3, 90, PLAYER_DIR_DOWN
     db $ff

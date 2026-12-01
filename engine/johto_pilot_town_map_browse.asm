@@ -173,6 +173,8 @@ JohtoBrowseEntries:
     dw JohtoBrowseRoute27Name
     db 108, 156 ; Tohjo Falls: east-edge proxy
     dw JohtoBrowseTohjoFallsName
+    db 100, 156 ; Route26: east-edge proxy on Johto art
+    dw JohtoBrowseRoute26Name
 JohtoBrowseEntriesEnd:
 ASSERT JohtoBrowseEntriesEnd - JohtoBrowseEntries == 4 * JOHTO_TOWNMAP_LANDMARK_COUNT
 JohtoNewBarkName:        db "New Bark_Town@"
@@ -224,5 +226,6 @@ JohtoBrowseRoute46Name: db "Route 46@"
 JohtoBrowseSilverCaveName: db "Silver Cave@"
 
 
+JohtoBrowseRoute26Name: db "Route 26@"
 JohtoBrowseRoute27Name: db "Route 27@"
 JohtoBrowseTohjoFallsName: db "Tohjo Falls@"

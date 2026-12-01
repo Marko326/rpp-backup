@@ -443,6 +443,15 @@ JohtoRegisteredWarpRoutes::
     db MAP_REGION_JOHTO, JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ROUTE_27_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_TOHJO_FALLS_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_ROUTE_27_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_TOHJO_FALLS_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ROUTE_27_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_26_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_GATE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_26_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_26_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_ROUTE_26_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ROUTE_26_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_ROUTE_26_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ROUTE_26_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_GATE_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_ROUTE_26_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_GATE_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_ROUTE_26_LOCAL_ID
 JohtoRegisteredWarpRoutesEnd::
 DEF JOHTO_REGISTERED_WARP_COUNT EQU (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) / JOHTO_REGISTERED_WARP_RECORD_BYTES
 ASSERT (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) % JOHTO_REGISTERED_WARP_RECORD_BYTES == 0
@@ -792,6 +801,10 @@ JohtoPilotMapProfiles::
     johto_map_profile 1, 45, MUSIC_ROUTES3, 0 ; slot85 Route27
     johto_map_profile 0, 45, MUSIC_CITIES2, 0 ; slot86 house inherits Route27
     johto_map_profile 0, 46, MUSIC_DUNGEON2, 0 ; slot87 Tohjo Falls
+    johto_map_profile 1, 47, MUSIC_ROUTES3, 0 ; slot88 Route26
+    johto_map_profile 0, 47, MUSIC_CITIES2, 0 ; slot89 rest house
+    johto_map_profile 0, 47, MUSIC_CITIES2, 0 ; slot90 siblings house
+    johto_map_profile 0, 47, MUSIC_INDIGO_PLATEAU, 0 ; slot91 gate
 JohtoPilotMapProfilesEnd::
 ASSERT JohtoPilotMapProfilesEnd - JohtoPilotMapProfiles == NUM_JOHTO_ACTIVE_MAPS * JOHTO_MAP_PROFILE_BYTES
 
@@ -1059,6 +1072,14 @@ JohtoPilotIsClosedOutdoorEdge::
     cp JOHTO_NEW_BARK_LOCAL_ID
     jp z, JohtoNewBarkEastEdge380D
     ; Both shared Gold centers need the exact 10x8 interior bounds.
+    cp JOHTO_ROUTE_26_LOCAL_ID
+    jp z, JohtoRoute26EdgeGateway381E
+    cp JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID
+    jp z, JohtoRoute26EdgeGateway381E
+    cp JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID
+    jp z, JohtoRoute26EdgeGateway381E
+    cp JOHTO_VICTORY_ROAD_GATE_LOCAL_ID
+    jp z, JohtoRoute26EdgeGateway381E
     cp JOHTO_ROUTE_27_LOCAL_ID
     jp z, JohtoRoute27EdgeGateway380C
     cp JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID
@@ -1792,6 +1813,14 @@ JohtoPilotGateArrivalStep::
     ; Gold house DOOR $39; step out using the existing simulated DOWN step.
     ; Do not extend this to Route31's gate carpets or the cave interior.
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_26_LOCAL_ID
+    jp z, JohtoRoute26ArrivalGateway381E
+    cp JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID
+    jp z, JohtoRoute26ArrivalGateway381E
+    cp JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID
+    jp z, JohtoRoute26ArrivalGateway381E
+    cp JOHTO_VICTORY_ROAD_GATE_LOCAL_ID
+    jp z, JohtoRoute26ArrivalGateway381E
     cp JOHTO_ROUTE_27_LOCAL_ID
     jp z, JohtoRoute27ArrivalGateway380C
     cp JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID
@@ -2123,6 +2152,14 @@ JohtoPilotGateDoorApproachAllowed::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_26_LOCAL_ID
+    jp z, JohtoRoute26ApproachGateway381E
+    cp JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID
+    jp z, JohtoRoute26ApproachGateway381E
+    cp JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID
+    jp z, JohtoRoute26ApproachGateway381E
+    cp JOHTO_VICTORY_ROAD_GATE_LOCAL_ID
+    jp z, JohtoRoute26ApproachGateway381E
     cp JOHTO_ROUTE_27_LOCAL_ID
     jp z, JohtoRoute27ApproachGateway380C
     cp JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID
@@ -2469,6 +2506,14 @@ JohtoPilotGateDoorWarpMatched::
     cp MAP_REGION_JOHTO
     jp nz, .notMortarB1F374O
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_26_LOCAL_ID
+    jp z, JohtoRoute26ModeGateway381E
+    cp JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID
+    jp z, JohtoRoute26ModeGateway381E
+    cp JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID
+    jp z, JohtoRoute26ModeGateway381E
+    cp JOHTO_VICTORY_ROAD_GATE_LOCAL_ID
+    jp z, JohtoRoute26ModeGateway381E
     cp JOHTO_ROUTE_27_LOCAL_ID
     jp z, JohtoRoute27ModeGateway380C
     cp JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID
@@ -2953,6 +2998,14 @@ JohtoPilotGateExteriorCollisionAllowed::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_26_LOCAL_ID
+    jp z, JohtoRoute26CarpetGateway381E
+    cp JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID
+    jp z, JohtoRoute26CarpetGateway381E
+    cp JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID
+    jp z, JohtoRoute26CarpetGateway381E
+    cp JOHTO_VICTORY_ROAD_GATE_LOCAL_ID
+    jp z, JohtoRoute26CarpetGateway381E
     cp JOHTO_ROUTE_27_LOCAL_ID
     jp z, JohtoRoute27CarpetGateway380C
     cp JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID
@@ -3194,6 +3247,14 @@ JohtoPilotGateCollisionExitAllowed::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_26_LOCAL_ID
+    jp z, JohtoRoute26CarpetGateway381E
+    cp JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID
+    jp z, JohtoRoute26CarpetGateway381E
+    cp JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID
+    jp z, JohtoRoute26CarpetGateway381E
+    cp JOHTO_VICTORY_ROAD_GATE_LOCAL_ID
+    jp z, JohtoRoute26CarpetGateway381E
     cp JOHTO_ROUTE_27_LOCAL_ID
     jp z, JohtoRoute27CarpetGateway380C
     cp JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID
@@ -3864,4 +3925,21 @@ JohtoNewBarkEastEdge380D::
     cp 2
     ret nz
     ld e, 0
+    ret
+
+; REF-381E: native Route26 family public adapters.
+JohtoRoute26EdgeGateway381E::
+    callab JohtoRoute26Edge381E
+    ret
+JohtoRoute26ArrivalGateway381E::
+    callab JohtoRoute26Arrival381E
+    ret
+JohtoRoute26ApproachGateway381E::
+    callab JohtoRoute26Approach381E
+    ret
+JohtoRoute26ModeGateway381E::
+    callab JohtoRoute26WarpDispatch381E
+    ret
+JohtoRoute26CarpetGateway381E::
+    callab JohtoRoute26Carpet381E
     ret

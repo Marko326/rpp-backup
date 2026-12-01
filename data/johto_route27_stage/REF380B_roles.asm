@@ -154,6 +154,23 @@ JohtoRoute27FamilyTargetRole380B::
     ld c, 0
     jr .seam
 .right
+    ld a, h
+    cp JOHTO_ROUTE_27_LOCAL_ID
+    jr nz, .rightLocal
+    ld a, c
+    cp 79
+    jr nz, .rightLocal
+    ; Route26 original seam matches Route27 row by row. Only land/water/ladder.
+    ld a, h
+    call JohtoRoute27FamilyRoleAt380B
+    cp ROUTE27_ROLE_FLOOR
+    jr z, .done
+    cp ROUTE27_ROLE_LADDER
+    jr z, .done
+    cp ROUTE27_ROLE_WATER
+    jr z, .done
+    jr .wall
+.rightLocal
     inc c
     jr .read
 .left

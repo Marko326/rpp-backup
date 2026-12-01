@@ -1057,6 +1057,14 @@ JohtoPilotTownMapEntries::
     dw JohtoPilotRoute27Name
     db 108, 156 ; slot87 eastern edge proxy
     dw JohtoPilotTohjoFallsName
+    db 100, 156 ; slot88 Route26 east-edge proxy
+    dw JohtoPilotRoute26Name
+    db 100, 156 ; slot89 Route26 east-edge proxy
+    dw JohtoPilotRoute26Name
+    db 100, 156 ; slot90 Route26 east-edge proxy
+    dw JohtoPilotRoute26Name
+    db 100, 156 ; slot91 Route26 east-edge proxy
+    dw JohtoPilotRoute26Name
 JohtoPilotTownMapEntriesEnd::
 ASSERT JohtoPilotTownMapEntriesEnd - JohtoPilotTownMapEntries == NUM_JOHTO_ACTIVE_MAPS * 4
 
@@ -1104,6 +1112,7 @@ JohtoPilotTownMapBrowseIndexBySlot:
     db 45 ; slot85 Route27
     db 45 ; slot86 Route27 house
     db 46 ; slot87 Tohjo Falls
+    db 47, 47, 47, 47 ; slots88..91 Route26 landmark
 JohtoPilotTownMapBrowseIndexBySlotEnd:
 ASSERT JohtoPilotTownMapBrowseIndexBySlotEnd - JohtoPilotTownMapBrowseIndexBySlot == NUM_JOHTO_ACTIVE_MAPS
 
@@ -1270,6 +1279,7 @@ JohtoPilotRoute41Name:: db "Route 41@"
 JohtoPilotCianwoodName:: db "Cianwood City@"
 JohtoPilotRoute42Name:: db "Route 42@"
 JohtoPilotWhirlIslandsName:: db "Whirl Islands@"
+JohtoPilotRoute26Name:: db "Route 26@"
 JohtoPilotRoute27Name:: db "Route 27@"
 JohtoPilotTohjoFallsName:: db "Tohjo Falls@"
 JohtoPilotDragonsDenName:: db "Dragon's Den@"

@@ -232,6 +232,8 @@ DEF JOHTO_HALL_OF_FAME_LOCAL_ID EQU 221 ; HallOfFame | Gold 16:8
 
 ; Crystal-only additions use the append-only extension range.
 DEF JOHTO_DRAGON_SHRINE_LOCAL_ID EQU 222 ; Crystal DragonShrine
+DEF JOHTO_VICTORY_ROAD_GATE_LOCAL_ID EQU 223 ; Crystal VictoryRoadGate (active slot91)
+ASSERT JOHTO_VICTORY_ROAD_GATE_LOCAL_ID == JOHTO_DRAGON_SHRINE_LOCAL_ID + 1
 
 ; Guard key junctions against accidental ID shifting.
 ASSERT JOHTO_ROUTE_37_LOCAL_ID == 21

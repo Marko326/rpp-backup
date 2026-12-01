@@ -40,6 +40,10 @@ IsBikeRidingAllowed::
 	ld a, [wCurLocalMapID]
 	; Gold Dark Cave is CAVE (bike-eligible), despite using the RPP
 	; INDOOR animation flag. Restrict this exception to the two active Dark Cave regions.
+    cp JOHTO_ROUTE_26_LOCAL_ID
+    jp z, .route26Bike381E
+    cp JOHTO_VICTORY_ROAD_GATE_LOCAL_ID
+    jp z, .route26Bike381E
     cp JOHTO_ROUTE_27_LOCAL_ID
     jp z, .route27Bike380C
     cp JOHTO_TOHJO_FALLS_LOCAL_ID
@@ -140,6 +144,12 @@ IsBikeRidingAllowed::
 	jr z, .allowed
 	callab JohtoDarkCaveBikeFloorAllowed349
 	ret
+.route26Bike381E
+    ld a, [wWalkBikeSurfState]
+    cp 1
+    jp z, .allowed
+    callab JohtoRoute26Bike381E
+    ret
 .route27Bike380C
     ld a, [wWalkBikeSurfState]
     cp 1
@@ -189,7 +199,7 @@ IsBikeRidingAllowed::
 .icePathB1FBike
 	ld a, [wWalkBikeSurfState]
 	cp 1
-	jr z, .allowed
+	jp z, .allowed
 	callab JohtoIcePathB1FBikeFloorAllowed367K
 	ret
 .icePathB2FMahoganyBike

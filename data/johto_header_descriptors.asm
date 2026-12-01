@@ -189,12 +189,20 @@ JohtoHeaderDescriptors::
     db BANK(JohtoDragonsDenB1FRuntimeHeader379B)
     dw JohtoDragonShrineRuntimeHeader379C
     db BANK(JohtoDragonShrineRuntimeHeader379C)
-    dw JohtoRoute27RuntimeHeader380B
-    db BANK(JohtoRoute27RuntimeHeader380B)
+    dw JohtoRoute27ConnectedHeader381D
+    db BANK(JohtoRoute27ConnectedHeader381D)
     dw JohtoRoute27HouseRuntimeHeader380B
     db BANK(JohtoRoute27HouseRuntimeHeader380B)
     dw JohtoTohjoFallsRuntimeHeader380B
     db BANK(JohtoTohjoFallsRuntimeHeader380B)
+    dw JohtoRoute26ConnectedHeader381D
+    db BANK(JohtoRoute26ConnectedHeader381D)
+    dw JohtoRoute26HealHouseRuntimeHeader381B
+    db BANK(JohtoRoute26HealHouseRuntimeHeader381B)
+    dw JohtoRoute26SiblingsHouseRuntimeHeader381B
+    db BANK(JohtoRoute26SiblingsHouseRuntimeHeader381B)
+    dw JohtoVictoryRoadGateRuntimeHeader381B
+    db BANK(JohtoVictoryRoadGateRuntimeHeader381B)
 JohtoHeaderDescriptorsEnd::
 ASSERT JohtoHeaderDescriptorsEnd - JohtoHeaderDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_HEADER_DESCRIPTOR_BYTES
 ASSERT JOHTO_HEADER_DESCRIPTOR_BYTES == 3
