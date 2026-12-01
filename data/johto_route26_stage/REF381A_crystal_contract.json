@@ -1,0 +1,681 @@
+{
+  "assets": {
+    "DayOfWeekSiblingsHouse.crystal.blk": "341091faf66b7301a8e60a12ac119adcc2ae0919956156dfd7d5ef24b8bc89b3",
+    "DayOfWeekSiblingsHouse.crystal_roles.bin": "58ac2f7dfa715129f94fec0bba7cd1f47094d30f84ef4ebdce7185d217b5beb4",
+    "Route26.crystal.blk": "bcb48ed68c3e3768bc5f4075b8fc91243f50188dc3cd6d61e03c46d5127a8bbb",
+    "Route26.crystal_roles.bin": "db070d66cb87cbaad877434965e64eff609ea775138dd3a573a675779f470f7e",
+    "Route26HealHouse.crystal.blk": "341091faf66b7301a8e60a12ac119adcc2ae0919956156dfd7d5ef24b8bc89b3",
+    "Route26HealHouse.crystal_roles.bin": "58ac2f7dfa715129f94fec0bba7cd1f47094d30f84ef4ebdce7185d217b5beb4",
+    "VictoryRoadGate.crystal.blk": "55fcda492101dea6b53e451c3347ea26224ed4967c6ab19ea15949b3bfbffe93",
+    "VictoryRoadGate.crystal_roles.bin": "917bb817394c6c0debb1764371412fb8b2452f38758cca12c3ff814e2b637d69",
+    "gate.crystal_96tiles.png": "1c72331214592b2582706b684a9328e813f94f086a8e2e93bfa3f9bf2590d0e8",
+    "gate.crystal_collision.asm": "2495d4702b360e4c2341e05e3ae977f4db40e3b5b283903a73274508335bf9d4",
+    "gate.crystal_metatiles.bin": "d37be7f5b54915063fd48de900877f9278e2de539badb8d067c6104457ef56b9",
+    "gate.crystal_palette_map.asm": "8443c780d4f3a048717e065c382ce314bd616b682e36188781abb55d9bc23f5e"
+  },
+  "atlases": {
+    "gate": {
+      "encoded_2bpp_sha256": "142aca45bc041d048def67067146ad29e65270cd0c8085179d402aff9e8d363a",
+      "window_tiles": 96
+    },
+    "house": {
+      "encoded_2bpp_sha256": "64ecd6b274a2da0512ac959d981c9c5defeca5bf597af0e23c37b383c2a2b41b",
+      "window_tiles": 96
+    },
+    "johto": {
+      "encoded_2bpp_sha256": "5892783408ad3c51b2415ab33844d638cf1b42822843497c41b9f595a63d9b0f",
+      "window_tiles": 96
+    }
+  },
+  "connection_offsets": {
+    "Route26_WEST": 45,
+    "Route27_EAST": -45
+  },
+  "external_warps": {
+    "ROUTE_22": [
+      {
+        "target": "VICTORY_ROAD_GATE",
+        "target_ordinal": 1,
+        "x": 13,
+        "y": 5
+      }
+    ],
+    "ROUTE_28": [
+      {
+        "target": "ROUTE_28_STEEL_WING_HOUSE",
+        "target_ordinal": 1,
+        "x": 7,
+        "y": 3
+      },
+      {
+        "target": "VICTORY_ROAD_GATE",
+        "target_ordinal": 7,
+        "x": 33,
+        "y": 5
+      }
+    ],
+    "VICTORY_ROAD": [
+      {
+        "target": "VICTORY_ROAD_GATE",
+        "target_ordinal": 5,
+        "x": 9,
+        "y": 67
+      },
+      {
+        "target": "VICTORY_ROAD",
+        "target_ordinal": 3,
+        "x": 1,
+        "y": 49
+      },
+      {
+        "target": "VICTORY_ROAD",
+        "target_ordinal": 2,
+        "x": 1,
+        "y": 35
+      },
+      {
+        "target": "VICTORY_ROAD",
+        "target_ordinal": 5,
+        "x": 13,
+        "y": 31
+      },
+      {
+        "target": "VICTORY_ROAD",
+        "target_ordinal": 4,
+        "x": 13,
+        "y": 17
+      },
+      {
+        "target": "VICTORY_ROAD",
+        "target_ordinal": 7,
+        "x": 17,
+        "y": 33
+      },
+      {
+        "target": "VICTORY_ROAD",
+        "target_ordinal": 6,
+        "x": 17,
+        "y": 19
+      },
+      {
+        "target": "VICTORY_ROAD",
+        "target_ordinal": 9,
+        "x": 0,
+        "y": 11
+      },
+      {
+        "target": "VICTORY_ROAD",
+        "target_ordinal": 8,
+        "x": 0,
+        "y": 27
+      },
+      {
+        "target": "ROUTE_23",
+        "target_ordinal": 3,
+        "x": 13,
+        "y": 5
+      }
+    ]
+  },
+  "maps": {
+    "DAY_OF_WEEK_SIBLINGS_HOUSE": {
+      "border": 0,
+      "border_roles": [
+        "FLOOR",
+        "FLOOR",
+        "FLOOR",
+        "FLOOR"
+      ],
+      "connections": "0",
+      "counts": {
+        "BOOKSHELF": 2,
+        "FLOOR": 42,
+        "RADIO": 1,
+        "TOWN_MAP": 1,
+        "TV": 1,
+        "WALL": 14,
+        "WARP_CARPET_DOWN": 2,
+        "WINDOW": 1
+      },
+      "id": 195,
+      "name": "DayOfWeekSiblingsHouse",
+      "profile": "TILESET_HOUSE, INDOOR, LANDMARK_ROUTE_26, MUSIC_AZALEA_TOWN, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        4,
+        4
+      ],
+      "source": "maps/House1.blk",
+      "tileset": "house",
+      "used_tiles": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        36,
+        38,
+        39,
+        41,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        54,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        74
+      ],
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_26",
+          "target_ordinal": 3,
+          "x": 2,
+          "y": 7
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_26",
+          "target_ordinal": 3,
+          "x": 3,
+          "y": 7
+        }
+      ]
+    },
+    "ROUTE_26": {
+      "border": 5,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "WEST",
+      "counts": {
+        "BUOY": 30,
+        "DOOR": 3,
+        "FLOOR": 848,
+        "HEADBUTT_TREE": 2,
+        "HOP_DOWN": 46,
+        "HOP_DOWN_LEFT": 1,
+        "LADDER": 48,
+        "TALL_GRASS": 96,
+        "UP_WALL": 21,
+        "WALL": 767,
+        "WATER": 298
+      },
+      "id": 192,
+      "name": "Route26",
+      "profile": "TILESET_JOHTO, ROUTE, LANDMARK_ROUTE_26, MUSIC_ROUTE_26, FALSE, PALETTE_AUTO, FISHGROUP_OCEAN",
+      "size": [
+        10,
+        54
+      ],
+      "source": "maps/Route26.blk",
+      "tileset": "johto",
+      "used_tiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        20,
+        22,
+        26,
+        27,
+        28,
+        30,
+        31,
+        38,
+        43,
+        44,
+        45,
+        46,
+        47,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        73,
+        75,
+        76,
+        77,
+        78,
+        79,
+        88,
+        92,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "DOOR",
+          "target": "VICTORY_ROAD_GATE",
+          "target_ordinal": 3,
+          "x": 7,
+          "y": 5
+        },
+        {
+          "role": "DOOR",
+          "target": "ROUTE_26_HEAL_HOUSE",
+          "target_ordinal": 1,
+          "x": 15,
+          "y": 57
+        },
+        {
+          "role": "DOOR",
+          "target": "DAY_OF_WEEK_SIBLINGS_HOUSE",
+          "target_ordinal": 1,
+          "x": 5,
+          "y": 71
+        }
+      ]
+    },
+    "ROUTE_26_HEAL_HOUSE": {
+      "border": 0,
+      "border_roles": [
+        "FLOOR",
+        "FLOOR",
+        "FLOOR",
+        "FLOOR"
+      ],
+      "connections": "0",
+      "counts": {
+        "BOOKSHELF": 2,
+        "FLOOR": 42,
+        "RADIO": 1,
+        "TOWN_MAP": 1,
+        "TV": 1,
+        "WALL": 14,
+        "WARP_CARPET_DOWN": 2,
+        "WINDOW": 1
+      },
+      "id": 194,
+      "name": "Route26HealHouse",
+      "profile": "TILESET_HOUSE, INDOOR, LANDMARK_ROUTE_26, MUSIC_AZALEA_TOWN, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        4,
+        4
+      ],
+      "source": "maps/House1.blk",
+      "tileset": "house",
+      "used_tiles": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        36,
+        38,
+        39,
+        41,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        54,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        74
+      ],
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_26",
+          "target_ordinal": 2,
+          "x": 2,
+          "y": 7
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_26",
+          "target_ordinal": 2,
+          "x": 3,
+          "y": 7
+        }
+      ]
+    },
+    "VICTORY_ROAD_GATE": {
+      "border": 0,
+      "border_roles": [
+        "FLOOR",
+        "FLOOR",
+        "FLOOR",
+        "FLOOR"
+      ],
+      "connections": "0",
+      "counts": {
+        "COUNTER": 7,
+        "DOOR": 2,
+        "FLOOR": 87,
+        "WALL": 258,
+        "WARP_CARPET_DOWN": 6
+      },
+      "id": null,
+      "name": "VictoryRoadGate",
+      "profile": "TILESET_GATE, GATE, LANDMARK_ROUTE_26, MUSIC_INDIGO_PLATEAU, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/VictoryRoadGate.blk",
+      "tileset": "gate",
+      "used_tiles": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        24,
+        25,
+        32,
+        33,
+        36,
+        37,
+        92,
+        93
+      ],
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_22",
+          "target_ordinal": 1,
+          "x": 17,
+          "y": 7
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_22",
+          "target_ordinal": 1,
+          "x": 18,
+          "y": 7
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_26",
+          "target_ordinal": 1,
+          "x": 9,
+          "y": 17
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_26",
+          "target_ordinal": 1,
+          "x": 10,
+          "y": 17
+        },
+        {
+          "role": "DOOR",
+          "target": "VICTORY_ROAD",
+          "target_ordinal": 1,
+          "x": 9,
+          "y": 0
+        },
+        {
+          "role": "DOOR",
+          "target": "VICTORY_ROAD",
+          "target_ordinal": 1,
+          "x": 10,
+          "y": 0
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_28",
+          "target_ordinal": 2,
+          "x": 1,
+          "y": 7
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_28",
+          "target_ordinal": 2,
+          "x": 2,
+          "y": 7
+        }
+      ]
+    }
+  },
+  "role_encoding": [
+    "FLOOR",
+    "WALL",
+    "WATER",
+    "UP_WALL",
+    "LADDER",
+    "TALL_GRASS",
+    "BUOY",
+    "HEADBUTT_TREE",
+    "HOP_DOWN",
+    "HOP_DOWN_LEFT",
+    "CAVE",
+    "DOOR",
+    "WHIRLPOOL",
+    "WATERFALL",
+    "WARP_CARPET_DOWN",
+    "BOOKSHELF",
+    "TOWN_MAP",
+    "WINDOW",
+    "TV",
+    "RADIO",
+    "COUNTER"
+  ],
+  "seam_rows": [
+    {
+      "route26_role": "WALL",
+      "route26_y": 90,
+      "route27_role": "WALL",
+      "route27_y": 0
+    },
+    {
+      "route26_role": "WALL",
+      "route26_y": 91,
+      "route27_role": "WALL",
+      "route27_y": 1
+    },
+    {
+      "route26_role": "WALL",
+      "route26_y": 92,
+      "route27_role": "WALL",
+      "route27_y": 2
+    },
+    {
+      "route26_role": "WALL",
+      "route26_y": 93,
+      "route27_role": "WALL",
+      "route27_y": 3
+    },
+    {
+      "route26_role": "FLOOR",
+      "route26_y": 94,
+      "route27_role": "FLOOR",
+      "route27_y": 4
+    },
+    {
+      "route26_role": "HEADBUTT_TREE",
+      "route26_y": 95,
+      "route27_role": "HEADBUTT_TREE",
+      "route27_y": 5
+    },
+    {
+      "route26_role": "WALL",
+      "route26_y": 96,
+      "route27_role": "WALL",
+      "route27_y": 6
+    },
+    {
+      "route26_role": "WALL",
+      "route26_y": 97,
+      "route27_role": "WALL",
+      "route27_y": 7
+    },
+    {
+      "route26_role": "WATER",
+      "route26_y": 98,
+      "route27_role": "WATER",
+      "route27_y": 8
+    },
+    {
+      "route26_role": "WATER",
+      "route26_y": 99,
+      "route27_role": "WATER",
+      "route27_y": 9
+    },
+    {
+      "route26_role": "LADDER",
+      "route26_y": 100,
+      "route27_role": "LADDER",
+      "route27_y": 10
+    },
+    {
+      "route26_role": "LADDER",
+      "route26_y": 101,
+      "route27_role": "LADDER",
+      "route27_y": 11
+    },
+    {
+      "route26_role": "WATER",
+      "route26_y": 102,
+      "route27_role": "WATER",
+      "route27_y": 12
+    },
+    {
+      "route26_role": "WATER",
+      "route26_y": 103,
+      "route27_role": "WATER",
+      "route27_y": 13
+    },
+    {
+      "route26_role": "BUOY",
+      "route26_y": 104,
+      "route27_role": "BUOY",
+      "route27_y": 14
+    },
+    {
+      "route26_role": "WATER",
+      "route26_y": 105,
+      "route27_role": "WATER",
+      "route27_y": 15
+    },
+    {
+      "route26_role": "WATER",
+      "route26_y": 106,
+      "route27_role": "WATER",
+      "route27_y": 16
+    },
+    {
+      "route26_role": "WATER",
+      "route26_y": 107,
+      "route27_role": "WATER",
+      "route27_y": 17
+    }
+  ],
+  "shared_ref380_assets": {
+    "Route27.crystal.blk": "3cb0a49ff5ee3fc373f09902d51286b8e49eb3eafd4275af2abbf07a7c525c80",
+    "Route27.crystal_roles.bin": "8ec697329a2dd6a08fd72def9fd0307e5dd5991f5858e88c104ae71c2a939553",
+    "house.crystal_96tiles.png": "472c9d6145ae69076365c50612f203c7d7146a3c8cbe0d56217cfacc1348cc04",
+    "house.crystal_collision.asm": "ba33dd37f0c3a5699ef299017cfea76482b7606bc5baef1b09a6c6363ec8291d",
+    "house.crystal_metatiles.bin": "d78a6d4069db718796fac89ce4a3998c86291b7b1622e88ce3a393622e844720",
+    "house.crystal_palette_map.asm": "07946f6c7d82ab9f80dd601bbabdb0a382974b4c2737da276c4b6d2617727075",
+    "johto.crystal_96tiles.png": "686b7c886e3732a6cb46398541b4a1285adef868bd62ada87f536a26ecf3dbab",
+    "johto.crystal_collision.asm": "f01ad718e45160f52225973f146502d2df25b13862e671bb9a5f3bd82cb87c4f",
+    "johto.crystal_metatiles.bin": "4af44f22edf06b8c4dd949c0acfad0a74a05554d63278d8f5791ba0e7bf13017",
+    "johto.crystal_palette_map.asm": "4b5e03d4301233d180d1acca89808aefd9dfc7f44c01a1a9fff6319d8536427f"
+  },
+  "stage": "REF-381A_INACTIVE_RESOURCES"
+}

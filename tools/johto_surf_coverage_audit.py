@@ -72,6 +72,10 @@ def read_active_maps(root: Path) -> list[dict]:
     route27 = root/'data/johto_route27_stage/REF380B_runtime.asm'
     if route27.is_file():
         labels.update(dict(re.findall(r'(?m)^(JohtoRoute27OriginalCrystalBlocks380D|JohtoRoute27HouseBlocks380B|JohtoTohjoFallsBlocks380B)::\s*INCBIN\s+"(data/johto_route27_stage/\w+\.crystal\.blk)"',route27.read_text())))
+    for file in ('REF381B_runtime.asm','REF381D_connections.asm'):
+        path=root/'data/johto_route26_stage'/file
+        if path.is_file():
+            labels.update(dict(re.findall(r'(?m)^(JohtoRoute26OriginalBlocks381D|JohtoRoute26HouseBlocks381B|JohtoVictoryRoadGateBlocks381B)::\s*INCBIN\s+"(data/johto_route26_stage/\w+\.crystal\.blk)"',path.read_text())))
     section = src.split('JohtoPilotSourceRecords::', 1)[-1].split('JohtoPilotSourceRecordsEnd::', 1)[0]
     rows = re.findall(r'(?m)^\s*db\s+MAP_REGION_JOHTO\s*,\s*(JOHTO_\w+_LOCAL_ID)\s*,[^\n]*\n\s*dw\s+(\w+)', section)
     if len(rows) != count:
@@ -85,6 +89,10 @@ def read_active_maps(root: Path) -> list[dict]:
         if symbol not in id_defs or label not in labels:
             raise ValueError(f'unresolved stable ID or source .blk label: {symbol} / {label}')
         block_path = labels[label]
+        if symbol=='JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID' and label=='JohtoRoute26HouseBlocks381B':
+            sibling='data/johto_route26_stage/DayOfWeekSiblingsHouse.crystal.blk'
+            if (root/sibling).read_bytes()!=(root/block_path).read_bytes(): raise ValueError('shared house layout differs')
+            block_path=sibling
         name = Path(block_path).name
         if name.endswith('.gold.blk'):
             name = name.removesuffix('.gold.blk')
@@ -109,6 +117,8 @@ def reference_cells(root, item, gold):
         return gold.cells(item['map'])
     if item['source_asset'].startswith('data/johto_route27_stage/'):
         from johto_route27_380a_stage import crystal_cells
+    elif item['source_asset'].startswith('data/johto_route26_stage/'):
+        from johto_route26_381a_stage import crystal_cells
     else:
         from johto_dragons_den_379a_stage import crystal_cells
     return crystal_cells(root, item['map'])

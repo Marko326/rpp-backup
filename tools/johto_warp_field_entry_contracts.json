@@ -1726,6 +1726,46 @@
       "source_reference": "data/johto_route27_stage/REF380A_crystal_contract.json",
       "audit_test_file": "tools/tests/test_ref380a_route27_stage.py",
       "audit_test_function": "test_380d_live_routes_and_activation"
+    },
+    {
+      "stable_id": 195,
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Crystal exact source door and DOWN exit, stationary interior arrivals, all six external gate exits closed",
+      "source_reference": "data/johto_route26_stage/REF381A_crystal_contract.json",
+      "audit_test_file": "tools/tests/test_ref381e_route26_live.py",
+      "audit_test_function": "test_active_route26_family"
+    },
+    {
+      "stable_id": 192,
+      "bike_policy": "OUTDOOR",
+      "surf_policy": "GOLD_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Crystal exact source door and DOWN exit, stationary interior arrivals, all six external gate exits closed",
+      "source_reference": "data/johto_route26_stage/REF381A_crystal_contract.json",
+      "audit_test_file": "tools/tests/test_ref381e_route26_live.py",
+      "audit_test_function": "test_active_route26_family"
+    },
+    {
+      "stable_id": 194,
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Crystal exact source door and DOWN exit, stationary interior arrivals, all six external gate exits closed",
+      "source_reference": "data/johto_route26_stage/REF381A_crystal_contract.json",
+      "audit_test_file": "tools/tests/test_ref381e_route26_live.py",
+      "audit_test_function": "test_active_route26_family"
+    },
+    {
+      "stable_id": 223,
+      "bike_policy": "ALLOW_GATE",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Crystal exact source door and DOWN exit, stationary interior arrivals, all six external gate exits closed",
+      "source_reference": "data/johto_route26_stage/REF381A_crystal_contract.json",
+      "audit_test_file": "tools/tests/test_ref381e_route26_live.py",
+      "audit_test_function": "test_active_route26_family"
     }
   ],
   "approved_route_groups": [
@@ -1958,6 +1998,58 @@
           "from": "JOHTO_TOHJO_FALLS_LOCAL_ID",
           "ordinal": 1,
           "to": "JOHTO_ROUTE_27_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "Crystal Route26 family 381E",
+      "audit_test_file": "tools/tests/test_ref381e_route26_live.py",
+      "audit_test_function": "test_active_route26_family",
+      "rows": [
+        {
+          "from": "JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ROUTE_26_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_ROUTE_26_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ROUTE_26_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_VICTORY_ROAD_GATE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ROUTE_26_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ROUTE_26_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ROUTE_26_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_ROUTE_26_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_VICTORY_ROAD_GATE_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_ROUTE_26_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_VICTORY_ROAD_GATE_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_ROUTE_26_LOCAL_ID"
         }
       ]
     }

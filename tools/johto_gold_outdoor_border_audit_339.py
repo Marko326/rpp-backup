@@ -43,9 +43,27 @@ def audit(root: Path, gold_root: Path, overrides: dict[str, str] | None = None) 
     }
     maps = read_active_maps(root)
     descriptors = read('data/johto_header_descriptors.asm').split('JohtoHeaderDescriptors::', 1)[1].split('JohtoHeaderDescriptorsEnd::', 1)[0]
-    headers = re.findall(r'(?m)^\s*dw\s+(\w+RuntimeHeader\w*)\s*$', descriptors)
+    # The ABI is [dw pointer, db BANK(pointer)] per active slot. Do not
+    # filter by label spelling: connected headers are real runtime headers.
+    statements = [line.split(';', 1)[0].strip() for line in descriptors.splitlines()]
+    statements = [line for line in statements if line]
+    headers = []
+    if len(statements) != 2 * len(maps):
+        errors.append(f'header descriptor statements {len(statements)} != {2 * len(maps)} for {len(maps)} active maps')
+    else:
+        for slot, (pointer, bank) in enumerate(zip(statements[::2], statements[1::2])):
+            match = re.fullmatch(r'dw\s+(\w+)', pointer)
+            bank_match = re.fullmatch(r'db\s+BANK\(\s*(\w+)\s*\)', bank)
+            if not match or not bank_match or match[1] != bank_match[1]:
+                errors.append(f'{maps[slot]["map"]}: malformed header pointer/bank descriptor at slot {slot}')
+            else:
+                headers.append(match[1])
+        if len(set(headers)) != len(headers):
+            errors.append('duplicate active header pointer')
+    # Never zip a shortened list onto the original active slots.
     if len(headers) != len(maps):
         errors.append(f'header cardinality {len(headers)} != active maps {len(maps)}')
+        headers = []
 
     # Runtime headers and their object tables live in multiple source files.
     combined = '\n'.join(read(str(p.relative_to(root))) for p in sorted([*(root / 'data').rglob('*.asm'), *(root / 'engine').rglob('*.asm')]))

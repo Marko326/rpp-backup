@@ -21,10 +21,39 @@ class ActiveGoldBorders339(unittest.TestCase):
     def test_full_active_maps_and_all_shared_borders(self):
         r=self.clean
         self.assertEqual('PASS_STATIC_ONLY',r['status'],r['errors'])
-        self.assertEqual(88,r['active_maps'])
-        self.assertEqual(88,len(r['rows']))
+        self.assertEqual(92,r['active_maps'])
+        self.assertEqual(92,len(r['rows']))
+        self.assertEqual(list(range(92)), [row['slot'] for row in r['rows']])
         self.assertGreaterEqual(r['outdoor_shared_count'],25)
         self.assertTrue(all(row['verdict']=='PASS' for row in r['rows'] if row['tileset']=='JOHTO_PILOT'))
+    def test_connected_headers_keep_active_slot_identity_and_border(self):
+        rows = self.clean['rows']
+        self.assertEqual([(85, 'Route27', '$35'), (86, 'Route27SandstormHouse', '$00'),
+                          (87, 'TohjoFalls', '$09'), (88, 'Route26', '$05'),
+                          (89, 'Route26HealHouse', '$00'), (90, 'DayOfWeekSiblingsHouse', '$00'),
+                          (91, 'VictoryRoadGate', '$00')],
+                         [(r['slot'], r['map'], r['runtime_border']) for r in rows[85:]])
+        self.check_mutation('data/johto_route26_stage/REF381D_connections.asm',
+            'JohtoRoute26ConnectedObjects381D::\n    db $05',
+            'JohtoRoute26ConnectedObjects381D::\n    db $35', 'Route26')
+        self.check_mutation('data/johto_route27_stage/REF380B_runtime.asm',
+            'JohtoRoute27RuntimeObjects380B::\n    db $35',
+            'JohtoRoute27RuntimeObjects380B::\n    db $05', 'Route27')
+
+    def test_missing_or_mismatched_connected_descriptor_fails_without_slot_shift(self):
+        path = 'data/johto_header_descriptors.asm'
+        src = (ROOT/path).read_text()
+        pair = '    dw JohtoRoute26ConnectedHeader381D\n    db BANK(JohtoRoute26ConnectedHeader381D)\n'
+        self.assertIn(pair, src)
+        for changed, expected in [(src.replace(pair, '', 1), 'header descriptor statements'),
+                                  (src.replace('db BANK(JohtoRoute26ConnectedHeader381D)',
+                                               'db BANK(JohtoRoute27ConnectedHeader381D)', 1), 'Route26: malformed')]:
+            with self.subTest(expected=expected):
+                result = audit(ROOT, GOLD, {path: changed})
+                self.assertEqual('FAIL', result['status'])
+                self.assertTrue(any(expected in error for error in result['errors']), result['errors'])
+                self.assertEqual([], result['rows'])
+
     def test_cherrygrove_142_surf_viewports_in_block_buffer(self):
         r=self.clean
         self.assertEqual(142,r['water_viewports'])

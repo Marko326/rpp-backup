@@ -6,7 +6,7 @@ This catches accidental references such as `jr .rbyFamily` when the enclosing
 function only defines `.legacyStyle` (MUS-241 linker regression).
 
 It is deliberately NOT a replacement for RGBDS: macros, conditional assembly,
-link-time externals, relative branch reach, ROM bank placement and MAP layout
+link-time externals, general relative branch reach, ROM bank placement and MAP layout
 must be checked with the real toolchain on the user's device.
 
     python tools/asm_symbol_preflight.py
@@ -94,6 +94,80 @@ def check_text(text: str, filename: str = '<source>') -> list[str]:
     return errors
 
 
+# Exact straight-line source spans for the two ROMX dispatch routines. These
+# contain no conditional assembly, data, or variable-length macro expansions.
+# Reject unrecognized instructions rather than guessing their encoded length.
+DISPATCH_SPANS = {
+    'home/rom0_relief_349.asm': ('IsBikeRidingAllowed::', 'INCLUDE "data/bike_riding_tilesets.asm"'),
+    'engine/johto_land_collision_gateway_272.asm': ('JohtoOverworldSouthLandDecision::', None),
+}
+
+
+def dispatch_instruction_size(line: str) -> int:
+    op, _, operands = line.lower().partition(' ')
+    args = re.sub(r'\s+', '', operands)
+    if op in ('jr', 'bit'):
+        return 2
+    if op == 'jp':
+        return 3
+    if op == 'callab':  # ld hl,nn (3), ld b,n (2), rst $18 (1)
+        return 6
+    if op in ('ret', 'scf', 'inc', 'dec'):
+        return 1
+    if op in ('and', 'cp'):
+        return 1 if args in ('a', 'b', 'c', 'd', 'e', 'h', 'l') else 2
+    if op == 'ld':
+        dst, src = args.split(',')
+        if dst == 'hl':
+            return 3
+        if dst in ('a', 'b', 'c', 'd', 'e', 'h', 'l'):
+            if src in ('a', 'b', 'c', 'd', 'e', 'h', 'l', '[hli]', '[hld]', '[hl]'):
+                return 1
+            return 3 if src.startswith('[') else 2
+    raise ValueError(f'unsupported dispatch instruction: {line}')
+
+
+def check_dispatch_relative_branches(text: str, filename: str) -> list[str]:
+    """Exact JR displacement within the explicitly supported ROMX routines."""
+    if filename not in DISPATCH_SPANS:
+        return []
+    start, end = DISPATCH_SPANS[filename]
+    try:
+        prefix, span = text.split(start, 1)
+        if end is not None:
+            span, _ = span.split(end, 1)
+        base_line = prefix.count('\n') + 1
+        offset, labels, branches = 0, {}, []
+        for number, raw in enumerate(span.splitlines(), base_line):
+            line = ' '.join(without_comment(raw).split())
+            if not line:
+                continue
+            if re.fullmatch(r'\.[A-Za-z_]\w*:?', line):
+                label = line.rstrip(':')
+                if label in labels:
+                    raise ValueError(f'duplicate dispatch label {label}')
+                labels[label] = offset
+                continue
+            size = dispatch_instruction_size(line)
+            if line.lower().startswith('jr '):
+                match = re.fullmatch(r'jr\s+(?:(?:nz|z|nc|c)\s*,\s*)?(\.\w+)', line, re.I)
+                if not match:
+                    raise ValueError(f'unsupported relative branch: {line}')
+                branches.append((number, match[1], offset + size))
+            offset += size
+        errors = []
+        for number, target, after in branches:
+            if target not in labels:
+                errors.append(f'{filename}:{number}: missing dispatch target {target}')
+                continue
+            distance = labels[target] - after
+            if not -128 <= distance <= 127:
+                errors.append(f'{filename}:{number}: JR {target} displacement {distance} outside [-128,127]')
+        return errors
+    except ValueError as exc:
+        return [f'{filename}: cannot size dispatch: {exc}']
+
+
 def sources(root: Path, requested: list[str]) -> list[Path]:
     if requested:
         return [root / name for name in requested]
@@ -118,7 +192,10 @@ def main(argv: list[str] | None = None) -> int:
             errors.append(f'{f.relative_to(ROOT)}: file missing')
             continue
         try:
-            errors.extend(check_text(f.read_text(encoding='utf-8'), str(f.relative_to(ROOT))))
+            text = f.read_text(encoding='utf-8')
+            relative = f.relative_to(ROOT).as_posix()
+            errors.extend(check_text(text, relative))
+            errors.extend(check_dispatch_relative_branches(text, relative))
         except (OSError, UnicodeError) as exc:
             errors.append(f'{f}: {exc}')
     if errors:
@@ -127,6 +204,7 @@ def main(argv: list[str] | None = None) -> int:
             print('  ' + issue, file=sys.stderr)
         return 1
     print(f'PASS: {len(files)} ASM files checked for undefined local branch labels')
+    print('PASS: supported ROMX dispatch spans checked for local JR displacement')
     if args.build:
         required = ('make', 'rgbasm', 'rgblink', 'rgbfix')
         prefix = args.rgbds_prefix

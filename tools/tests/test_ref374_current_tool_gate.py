@@ -21,8 +21,11 @@ def test_current_gate_runs_real_source_checks_including_warp_and_waterfall(monke
 
     monkeypatch.setattr(gate, 'run_command', record)
     assert gate.main(['--skip-pytest']) == 0
-    assert len(observed) == 26
+    assert len(observed) == 28
     names = ' '.join(label for label, _ in observed)
+    assert 'Crystal Route26 family active source and original topology' in names
+    assert any('tools/johto_route26_381a_stage.py' in command for _, command in observed)
+    assert any('tools/johto_route26_381b_runtime.py' in command for _, command in observed)
     assert 'Crystal Route27 family active source resources / Bank $42 relocation' in names
     assert 'Dragon Den Gold physical resources and runtime activation' in names
     assert 'Whirl Islands cave-mouth arrival / waterfall animation stage' in names

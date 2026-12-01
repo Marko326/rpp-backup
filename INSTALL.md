@@ -1,3 +1,61 @@
+# CLEAN REF-381@ 正式收口安装入口
+
+- `01_REF-381G_to_CLEAN_REF-381_INCREMENTAL.patch`：本次上传的381G工作区（含旧白屏补丁）→完整清理状态；不要预先手动反向应用旧补丁。
+- `03_HEAD_35096bc5_to_CLEAN_REF-381_FULL.patch`：干净 REF-380 HEAD `35096bc5a7b6010649b5e722a06c93b78e8e5a4f` →同一完整清理状态。
+- 01/03互斥，先核对HEAD、状态，执行 `git apply --check` 再应用其一。
+- `02_CLEAN_REF-381_TOOL_REVERSE.patch`：完整清理状态→仅功能状态。应用02后按功能日志提交；执行 `git apply -R 02_CLEAN_REF-381_TOOL_REVERSE.patch` 恢复工具及文档，再按工具日志提交。两笔均保留REF-381@。
+- AI不编译、不Commit/Push。正式构建、MAP及白屏诊断后续由用户提供。详见 docs/CLEAN_REF381_ROUTE26_FINAL_ACCEPTANCE.md。以下均为历史安装入口。
+
+---
+
+## REF-381F@ 开发候选安装入口（当前）
+
+- `01_REF-381E_to_REF-381F_INCREMENTAL.patch`：准确已应用381E且无额外冲突的工作区。
+- `02_HEAD_35096bc5_to_REF-381F_FULL.patch`：干净正式380 HEAD `35096bc5a7b6010649b5e722a06c93b78e8e5a4f`，累计381A–F。
+- 两份互斥，核对实际HEAD及工作区后先 `git apply --check`；不得叠加或强行覆盖。AI不编译、不Commit/Push。实机以381F版号及新版MAP验收，其他验收要求见 docs/REF381E_ROUTE26_LIVE.md。
+
+---
+
+## REF-381E@ 开发候选安装入口（历史）
+
+- `01_REF-381D_to_REF-381E_INCREMENTAL.patch`：准确已应用381D且无冲突的工作区。
+- `02_HEAD_35096bc5_to_REF-381E_FULL.patch`：正式380干净HEAD `35096bc5a7b6010649b5e722a06c93b78e8e5a4f`，累计381A–E。
+- 两份互斥，先核对HEAD、工作区并 `git apply --check`；不叠加、不强制覆盖。未确认用户应用381D。AI不编译、不Commit/Push。用户构建后应提交新版MAP、按照 docs/REF381E_ROUTE26_LIVE.md 实机验收全部功能（包括旧地图与存档）。
+
+---
+
+## REF-381D@ 开发候选安装入口（历史）
+
+- `01_REF-381C_to_REF-381D_INCREMENTAL.patch`：准确已应用381C的工作区。
+- `02_HEAD_35096bc5_to_REF-381D_FULL.patch`：正式380干净HEAD，累计381A/B/C/D。
+- 两份互斥，先核对HEAD与当前工作区并 `git apply --check`；不叠加，不强制覆盖。未确认用户已应用381C。AI不编译、不Commit/Push。手机最小检查：381D版号、启动/旧存档、27东仍封闭、原有技能和地图正常；新MAP核对ROM0≥64 B、$54/$55。新图未激活。
+
+---
+
+## REF-381C@ 开发候选安装入口（历史）
+
+- `01_REF-381B_to_REF-381C_INCREMENTAL.patch`：准确已应用381B且无冲突的工作区。
+- `02_HEAD_35096bc5_to_REF-381C_FULL.patch`：正式380干净 HEAD `35096bc5a7b6010649b5e722a06c93b78e8e5a4f`，累计381A/B/C。
+- 二选一，先核对HEAD及工作区、`git apply --check`；不叠加，不强制覆盖。没有用户新工作区，未确认381B安装。AI不编译ROM、不Commit/Push。新策略仍未激活；最小设备检查：REF-381C@、启动/读档、27号道路东仍封闭、旧地图和原有技能正常。用户构建后提供实际MAP核对ROM0≥64 B及$55候选段。
+
+---
+
+## REF-381B@ 开发候选安装入口（历史）
+
+- `01_REF-381A_to_REF-381B_INCREMENTAL.patch`：准确已应用381A且无额外冲突的工作区。
+- `02_HEAD_35096bc5_to_REF-381B_FULL.patch`：正式380干净 HEAD `35096bc5a7b6010649b5e722a06c93b78e8e5a4f`，累计381A及381B。
+- 两者二选一，先核对 `git rev-parse HEAD`、`git status --short`、`git apply --check`；不叠加、不强制覆盖。不确认用户已应用381A。AI不编译ROM、不Commit/Push。本候选不激活四张地图，最小设备检查：REF-381B@、正常启动/读档、27号道路东仍封闭、原有地图/门房正常；提供真实新MAP核对ROM0≥64 B与$55段。以下为历史步骤。
+
+---
+
+## REF-381A@ 开发候选安装入口（历史）
+
+- `01_REF-380_to_REF-381A_INCREMENTAL.patch`：当前干净380工作区。
+- `02_HEAD_35096bc5_to_REF-381A_FULL.patch`：干净正式380 HEAD `35096bc5a7b6010649b5e722a06c93b78e8e5a4f`。
+- 本次两者基线相同，内容相同，只能任选一份。核对 `git rev-parse HEAD`、`git status --short`、`git apply --check` 后应用；勿叠加或强制覆盖。AI未编译ROM、未Commit/Push。用户最小复测为版号、启动/读档、27号道路原有边界及ROM0余量。以下为历史步骤。
+
+---
+
 ## CLEAN REF-380@ 正式收口安装入口（当前）
 
 - `01_REF-380G_to_CLEAN_REF-380_INCREMENTAL.patch`：已应用380G且无其他修改的工作区 → 正式380。380G基线由实际380F导出和已交付380G增量重放；若尚在380F，先应用此前380G开发增量，不能直接叠加正式全量。

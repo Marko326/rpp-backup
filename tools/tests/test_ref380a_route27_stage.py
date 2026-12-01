@@ -81,7 +81,7 @@ class Route27RoleSource:
     pairs = {'bc':'bc','de':'de','hl':'hl'}
     regs = set('abcdehl')
 
-    def __init__(self, root):
+    def __init__(self, root, source=None, extra_constants=None):
         self.root=root
         self.contract=json.loads((root/STAGE/'REF380A_crystal_contract.json').read_text())
         self.constants={f'ROUTE27_ROLE_{v}':i for i,v in enumerate(self.contract['role_encoding'])}
@@ -90,9 +90,14 @@ class Route27RoleSource:
         self.constants.update(JOHTO_RUNTIME_MAP_HANDLE=0xfc,MAP_REGION_JOHTO=1,
                               PLAYER_DIR_UP=8,PLAYER_DIR_DOWN=4,PLAYER_DIR_LEFT=2,PLAYER_DIR_RIGHT=1,D_DOWN=128,
                               JOHTO_DARK_CAVE=40,JOHTO_TOHJO_FALLS=44)
+        self.constants.update(extra_constants or {})
         self.grids={rec['id']:(rec['size'][0]*2,rec['size'][1]*2,(root/STAGE/f'{rec["name"]}.crystal_roles.bin').read_bytes()) for rec in self.contract['maps'].values()}
         self.labels={}; self.ops={}; self.mem={}; self.branch=[]; scope=''; pc=0x4000
-        for raw in ((root/STAGE/'REF380B_roles.asm').read_text()+'\n'+(root/STAGE/'REF380C_dispatch.asm').read_text()+'\nJohtoNewBarkEastEdge380D::'+(root/'engine/johto_pilot_runtime.asm').read_text().split('JohtoNewBarkEastEdge380D::',1)[1]).splitlines():
+        if source is None:
+            source=((root/STAGE/'REF380B_roles.asm').read_text()+'\n'+(root/STAGE/'REF380C_dispatch.asm').read_text()+'\nJohtoNewBarkEastEdge380D::'+(root/'engine/johto_pilot_runtime.asm').read_text() .split('JohtoNewBarkEastEdge380D::',1)[1].split('JohtoRoute26EdgeGateway381E::',1)[0])
+            source+='\n'+'\n'.join((root/'data/johto_route26_stage'/name).read_text() for name in ('REF381B_roles.asm','REF381C_policy.asm','REF381D_abi.asm','REF381E_live.asm'))
+            self.constants.update(ROUTE26_ROLE_COUNTER=20,JOHTO_ROUTE_26_LOCAL_ID=192,JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID=194,JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID=195,JOHTO_VICTORY_ROAD_GATE_LOCAL_ID=223)
+        for raw in source.splitlines():
             line=raw.partition(';')[0].strip()
             if not line or line.startswith(('DEF ','ASSERT ')): continue
             if line.endswith('::') or (line.startswith('.') and ' ' not in line):
@@ -110,12 +115,12 @@ class Route27RoleSource:
             args=[v.strip() for v in arg.split(',')] if arg else []
             if op=='ld':
                 dst,src=args
-                size=3 if dst in self.pairs or (src.startswith('[') and src!='[hl]') else (1 if src in self.regs or src=='[hl]' else 2)
-            elif op in ('jr','jp','call'): size=2 if op=='jr' else 3
-            elif op=='cp': size=1 if args[0] in self.regs else 2
+                size=3 if dst in self.pairs or (src.startswith('[') and src not in ('[hl]','[hli]')) else (1 if src in self.regs or src in ('[hl]','[hli]') else 2)
+            elif op in ('jr','jp','call','callab'): size=2 if op=='jr' else 8 if op=='callab' else 3
+            elif op in ('cp','sub'): size=1 if args[0] in self.regs else 2
             elif op in ('push','pop','and','add','inc','dec','ret','scf'): size=1
             else: raise AssertionError(f'unmodeled opcode {line}')
-            if op in ('jr','jp','call'):
+            if op in ('jr','jp','call','callab'):
                 target=args[-1]; target=scope+target if target.startswith('.') else target
                 args[-1]=target; self.branch.append((pc,size,op,target))
             self.ops[pc]=(op,args,pc+size);pc+=size
@@ -135,6 +140,8 @@ class Route27RoleSource:
             if v in r:return r[v]
             if v in self.pairs:return pair(v)
             if v=='[hl]':return self.mem[pair('hl')]
+            if v=='[hli]':
+                address=pair('hl'); setval('hl',address+1); return self.mem[address]
             if v.startswith('['):return m[v[1:-1]]
             if v in self.labels:return self.labels[v]
             return self.literal(v)
@@ -148,18 +155,23 @@ class Route27RoleSource:
             elif op=='push':stack.append((a[0],pair(a[0])))
             elif op=='pop':p,v=stack.pop();assert p==a[0];setval(p,v)
             elif op=='cp':v=val(a[0]);z=r['a']==v;carry=r['a']<v
+            elif op=='sub':v=val(a[0]);carry=r['a']<v;r['a']=(r['a']-v)&255;z=r['a']==0
             elif op=='and':r['a']&=val(a[0]);z=r['a']==0;carry=False
             elif op in ('inc','dec'):
                 setval(a[0],val(a[0])+(1 if op=='inc' else -1));z=val(a[0])==0
             elif op=='add':v=val(a[0])+val(a[1]);carry=v>65535;setval(a[0],v)
             elif op=='scf':carry=True
-            elif op in ('jr','jp','call'):
+            elif op in ('jr','jp','call','callab'):
                 if len(a)==1 or cond(a[0]):
-                    if op=='call':returns.append(pc)
+                    if op in ('call','callab'):returns.append((pc,op=='callab'))
+                    if op=='callab':
+                        r['b']=0x55;setval('hl',self.labels[a[-1]])
                     pc=self.labels[a[-1]]
             elif op=='ret':
                 if a and not cond(a[0]):continue
-                if returns:pc=returns.pop()
+                if returns:
+                    pc,far=returns.pop()
+                    if far: r['a']=0x54;r['b']=0x54;r['c']=0;setval('hl',0)
                 else:
                     assert not stack
                     return r,carry,z
@@ -173,6 +185,8 @@ class Route27RoleSource:
     def target(self,ident,x,y,direction):
         if ident==0 and x==19 and direction==1:return 2 if 6<=y<=9 else 1
         if ident==193 and x==0 and direction==2:return 2 if 6<=y<=9 else 1
+        if ident==193 and x==79 and direction==1:
+            role=self.raw(ident,x,y);return role if role in (0,2,4) else 1
         dx,dy={1:(1,0),2:(-1,0),4:(0,1),8:(0,-1)}[direction]
         return self.raw(ident,x+dx,y+dy)
 
@@ -284,6 +298,8 @@ def test_380c_edge_gate_every_boundary(role_source):
             for d,(dx,dy) in {1:(1,0),2:(-1,0),4:(0,1),8:(0,-1)}.items():
                 for mode in (0,2):
                     want=0<=x+dx<w and 0<=y+dy<h or ident==193 and x==0 and d==2 and 6<=y<=9 and mode==2
+                    if ident==193 and x==79 and d==1:
+                        role=s.raw(ident,x,y);want=role in (0,4) or role==2 and mode==2
                     r,_,_=s.run('JohtoRoute27FamilyEdge380C',memory=s.world(ident,x,y,d,mode))
                     assert r['e']==int(not want)
 

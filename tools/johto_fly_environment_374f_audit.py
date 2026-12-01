@@ -7,6 +7,9 @@ classified from their own runtime flags.
 """
 from __future__ import annotations
 import argparse
+import json
+import hashlib
+import os
 from pathlib import Path
 import re
 
@@ -22,10 +25,10 @@ MENU = 'engine/menu/start_sub_menus.asm'
 HELPER = 'home/rom0_relief_349.asm'
 RUNTIME = 'engine/johto_pilot_runtime.asm'
 VERSION = 'data/game_version.asm'
-ACCEPTED_SLOTS = 88
+ACCEPTED_SLOTS = 92
 OUTDOOR_SLOTS = frozenset((0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 15, 19, 20,
                            22, 23, 26, 27, 29, 30, 31, 32, 33, 34, 36,
-                           37, 39, 41, 42, 43, 44, 45, 85))
+                           37, 39, 41, 42, 43, 44, 45, 85, 88))
 
 
 def read(root: Path, rel: str, overrides: dict[str, str]):
@@ -100,6 +103,22 @@ def audit(root: Path = ROOT, overrides: dict[str, str] | None = None, gold: Path
     outdoor = frozenset(i for i, bit in enumerate(rows) if bit == '1')
     require(outdoor.intersection(range(ACCEPTED_SLOTS)) == OUTDOOR_SLOTS,
             'accepted Gold environment flags changed')
+    # REF-381E: four appended slots verified from frozen Crystal profiles,
+    # not inferred from the runtime flag. Preserve the independent Gold gate
+    # for any later activation. When Crystal supplied, compare original again.
+    contract_path=root/'data/johto_route26_stage/REF381A_crystal_contract.json'
+    raw=contract_path.read_bytes()
+    require(hashlib.sha256(raw).hexdigest()=='ca7f980fdf81e00e573ae6cf1e1983cebc3cbb98935281b8b48759779fdbf892','Crystal profile contract drift')
+    crystal_profiles={m['name']:m['profile'] for m in json.loads(raw)['maps'].values()}
+    require([(m['slot'],m['stable_id'],m['map']) for m in maps[88:92]]==[(88,192,'Route26'),(89,194,'Route26HealHouse'),(90,195,'DayOfWeekSiblingsHouse'),(91,223,'VictoryRoadGate')], 'Crystal slot identity drift')
+    crystal_path=os.environ.get('CRYSTAL_SOURCE_ROOT')
+    if crystal_path:
+        source=Path(crystal_path)/'data/maps/maps.asm'
+        if not source.is_file(): source=Path(crystal_path)/'pokecrystal-master/data/maps/maps.asm'
+        profiles=dict(re.findall(r'^\s*map\s+(\w+),\s*([^;\n]+)',source.read_text(),re.M))
+        for name,profile in crystal_profiles.items(): require(profiles.get(name,'').strip()==profile,f'{name}: Crystal profile differs')
+    for m,bit in zip(maps[88:92],rows[88:92]):
+        require((bit=='1')==(crystal_profiles[m['map']].split(', ')[1] in ('ROUTE','TOWN')),f'{m["map"]}: Fly differs from Crystal environment')
     require(gold is not None or len(rows) == ACCEPTED_SLOTS,
             'new active slots require independent Gold environment verification')
     if gold is not None:

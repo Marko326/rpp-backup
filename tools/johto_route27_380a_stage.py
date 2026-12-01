@@ -47,8 +47,8 @@ def one(pattern, text):
     return matches[0]
 
 
-def snapshot(crystal):
-    """Resolve real original aliases, not guessed map file names."""
+def extract_crystal_maps(crystal, specifications, role_encoding):
+    """Shared original-map reader; resolve aliases and preserve source ordinals."""
     crystal = Path(crystal)
     if not (crystal / 'data/maps/maps.asm').is_file():
         crystal = crystal / 'pokecrystal-master'
@@ -57,13 +57,16 @@ def snapshot(crystal):
     dims = (crystal / 'constants/map_constants.asm').read_text()
     blocks = (crystal / 'data/maps/blocks.asm').read_text()
     assets, maps, grids, atlases = {}, {}, {}, {}
-    for sym, name, ident, tileset, w, h, border in MAPS:
+    for sym, name, ident, tileset, w, h, border in specifications:
         dim = one(rf'^\s*map_const\s+{sym},\s*(\d+),\s*(\d+)', dims)
-        assert tuple(map(int, dim)) == (w, h), name
+        if tuple(map(int, dim)) != (w, h):
+            raise ValueError(f'{name}: original dimensions')
         attr = one(rf'^\s*map_attributes\s+{name},\s*{sym},\s*\$([0-9a-fA-F]+),\s*([^\n;]+)', attrs)
-        assert int(attr[0], 16) == border, name
+        if int(attr[0], 16) != border:
+            raise ValueError(f'{name}: original border')
         profile = one(rf'^\s*map\s+{name},\s*([^\n;]+)', profiles)
-        assert profile.split(',')[0].strip() == 'TILESET_' + tileset.upper(), name
+        if profile.split(',')[0].strip() != 'TILESET_' + tileset.upper():
+            raise ValueError(f'{name}: original tileset')
         # Original block labels can be consecutive aliases (House1.blk).
         source = one(rf'^{name}_Blocks:\s*\n(?:\w+_Blocks:\s*\n)*\s*INCBIN\s+"([^"]+)"', blocks)
         b = (crystal / source).read_bytes()
@@ -71,12 +74,14 @@ def snapshot(crystal):
         meta_path = f'data/tilesets/{tileset}_metatiles.bin'
         rows = [tuple(p.strip() for p in r.split(',')) for r in re.findall(r'^\s*tilecoll\s+([^;\n]+)', (crystal/coll_path).read_text(), re.M)]
         meta = (crystal / meta_path).read_bytes()
-        assert len(b) == w*h and all(len(r)==4 for r in rows), name
-        assert all(v < len(rows) and v*16+16 <= len(meta) for v in set(b)|{border}), name
+        if len(b) != w*h or any(len(r)!=4 for r in rows):
+            raise ValueError(f'{name}: layout or collision dimensions')
+        if not all(v < len(rows) and v*16+16 <= len(meta) for v in set(b)|{border}):
+            raise ValueError(f'{name}: missing metatile or collision')
         grid = [rows[b[y//2*w+x//2]][y%2*2+x%2] for y in range(2*h) for x in range(2*w)]
         # Unnamed source values on the border are retained in border_roles;
         # every in-map role must have an explicit offline encoding.
-        roles = bytes(ROLES.index(v) for v in grid)
+        roles = bytes(role_encoding.index(v) for v in grid)
         grids[sym] = grid
         def role(x,y):
             return grid[y*2*w+x] if 0 <= x < 2*w and 0 <= y < 2*h else 'OUTSIDE'
@@ -85,7 +90,8 @@ def snapshot(crystal):
             x,y,ordinal = int(x),int(y),int(ordinal)
             warps.append(dict(x=x,y=y,target=target,target_ordinal=ordinal,role=role(x,y)))
         used_tiles = sorted({tile for block in set(b)|{border} for tile in meta[block*16:block*16+16]})
-        assert max(used_tiles) < 96, (name, used_tiles)
+        if max(used_tiles) >= 96:
+            raise ValueError(f'{name}: exceeds 96-tile window')
         assets[f'{name}.crystal.blk'] = b
         assets[f'{name}.crystal_roles.bin'] = roles
         maps[sym] = dict(name=name,id=ident,source=source,size=[w,h],tileset=tileset,border=border,
@@ -93,7 +99,8 @@ def snapshot(crystal):
                          counts=dict(Counter(grid)),used_tiles=used_tiles,warps=warps)
         if tileset not in atlases:
             with Image.open(crystal / f'gfx/tilesets/{tileset}.png') as im:
-                assert im.width == 128 and im.height >= 48
+                if im.width != 128 or im.height < 48:
+                    raise ValueError(f'{name}: invalid atlas dimensions')
                 crop = im.crop((0,0,128,48)).convert('RGBA')
                 image_bytes = io.BytesIO()
                 crop.save(image_bytes, format='PNG')
@@ -104,6 +111,12 @@ def snapshot(crystal):
             assets[f'{tileset}.crystal_palette_map.asm'] = (crystal/f'gfx/tilesets/{tileset}_palette_map.asm').read_bytes()
             assets[f'{tileset}.crystal_collision.asm'] = (crystal/coll_path).read_bytes()
             atlases[tileset] = dict(window_tiles=96,encoded_2bpp_sha256=sha(encoded))
+    return maps, grids, atlases, assets, attrs
+
+
+def snapshot(crystal):
+    """Preserve the REF-380 frozen output byte-for-byte."""
+    maps, grids, atlases, assets, attrs = extract_crystal_maps(crystal, MAPS, ROLES)
     route = maps['ROUTE_27']
     assert route['connections'] == 'WEST | EAST'
     assert one(r'^\s*connection east, Route27, ROUTE_27, (-?\d+)\s*$', attrs) == '0'
@@ -145,14 +158,14 @@ def audit(root, crystal=None):
             if b != (stage/name).read_bytes():
                 raise ValueError(f'independent Crystal asset differs: {name}')
     ids = active_ids((root/'data/johto_stable_id_slots.asm').read_text())
-    if len(ids) != 88 or not {193,196,205} <= set(ids):
+    if any(ids.get(i)!=slot for i,slot in [(193,85),(196,86),(205,87)]):
         raise ValueError('Route27 family active roster mismatch')
     routes = registered_routes((root/'engine/johto_pilot_runtime.asm').read_text())
     expected = [f'MAP_REGION_JOHTO,JOHTO_{sym}_LOCAL_ID,{i},MAP_REGION_JOHTO,JOHTO_{warp["target"]}_LOCAL_ID'
                 for sym, rec in contract['maps'].items() if sym != 'NEW_BARK_TOWN'
                 for i,warp in enumerate(rec['warps'])]
     family = [row for row in routes if re.search(r'JOHTO_(?:ROUTE_27(?:_SANDSTORM_HOUSE)?|TOHJO_FALLS)_LOCAL_ID',row)]
-    if len(routes) != 264 or sorted(family) != sorted(expected):
+    if len(set(routes)) != len(routes) or sorted(family) != sorted(expected):
         raise ValueError('Route27 family Warp registration mismatch')
     header = (root/'data/johto_pilot_map_headers.asm').read_text().split('JohtoPilotNewBarkRuntimeHeader::',1)[1].split('JohtoPilotNewBarkRuntimeHeaderEnd::',1)[0]
     if not re.search(r'^\s*db WEST \| EAST\s*$', header, re.M):
@@ -230,7 +243,7 @@ def audit_runtime(root, contract):
     for filename, terminal in [('data/tileset_headers.asm','(JOHTO_ROUTE27_HOUSE + 1) * 12'),('color/data/map_palette_assignments.asm','(JOHTO_ROUTE27_HOUSE + 1) * $60'),('color/data/map_palette_sets.asm','(JOHTO_ROUTE27_HOUSE + 1) * 8'),('data/warp_tile_ids.asm','(JOHTO_ROUTE27_HOUSE + 1) * 2')]:
         check(terminal in (root/filename).read_text(),f'{filename} tileset cardinality')
     headers=(root/'data/johto_header_descriptors.asm').read_text()
-    for label in ('JohtoRoute27RuntimeHeader380B','JohtoTohjoFallsRuntimeHeader380B','JohtoRoute27HouseRuntimeHeader380B'):
+    for label in ('JohtoRoute27ConnectedHeader381D','JohtoTohjoFallsRuntimeHeader380B','JohtoRoute27HouseRuntimeHeader380B'):
         check(headers.count('dw '+label+'\n')==1,'missing/duplicate runtime header registration: '+label)
     check('db WEST ; Route26 east boundary intentionally closed' in asm,'Route26 prematurely open')
     src=(root/'data/johto_pilot_source_resources.asm').read_text()

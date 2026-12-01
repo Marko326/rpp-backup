@@ -15,6 +15,7 @@ from pathlib import Path
 # Separate from EXPECTED_CONNECTIONS in the migration audit on purpose.
 # Adding an edge to the registry or that list alone is NOT sufficient to pass.
 APPROVED = {
+    ('Route27','EAST','Route26'),('Route26','WEST','Route27'),
     ('NewBarkTown','EAST','Route27'),('Route27','WEST','NewBarkTown'),
     ('NewBarkTown','WEST','Route29'),('Route29','EAST','NewBarkTown'),
     ('Route29','WEST','CherrygroveCity'),('CherrygroveCity','EAST','Route29'),
@@ -111,6 +112,10 @@ NARROW_SEAM_CONTRACTS = {
 # taller than the current map. Review currently active edges explicitly;
 # future short-to-tall E/W edges must provide a contract before acceptance.
 SIDE_SEAM_CONTRACTS = {
+    ('Route27','EAST','Route26'): (
+        'data/johto_route26_stage/REF381D_connections.asm',
+        'JohtoRoute27ConnectedHeader381D::','JohtoRoute26ConnectedHeader381D::',
+        'db 12, 10, 90, 0','dw JohtoRoute26ConnectionMirror381D + 420'),
     ('Route46','EAST','Route45'): (
         'data/johto_south_chain_runtime_328.asm',
         'JohtoRoute46RuntimeHeader::','JohtoRoute46HeaderEnd::',
@@ -262,7 +267,7 @@ def audit_gold_geometry(project: Path, gold_root: Path | None = None, overrides=
     try:
         maps=read_active_maps(project)
         desc=read('data/johto_header_descriptors.asm')
-        headers=re.findall(r'^\s*dw\s+(\w+RuntimeHeader\w*)\s*$',desc,re.M)
+        headers=re.findall(r'^\s*dw\s+(\w+(?:Runtime|Connected)Header\w*)\s*$',desc,re.M)
         if len(headers)!=len(maps): raise ValueError('header cardinality')
         combined='\n'.join(read(p.relative_to(project)) for p in sorted([*(project/'data').rglob('*.asm'),*(project/'engine').rglob('*.asm')]))
         by_name={m['map']:label for m,label in zip(maps,headers)}
@@ -305,14 +310,15 @@ def audit_gold_geometry(project: Path, gold_root: Path | None = None, overrides=
             gd=(dst if d=='NORTH' else (w+6)*(h+3)+dst if d=='SOUTH' else (w+6)*dst if d=='WEST' else (w+6)*dst+w+3)
             expected=(gs,gd,length)
             dirs=[x.strip() for x in lines[5].split('|')]; i=dirs.index(d)
-            rec=lines[6+8*i:14+8*i]
+            flat=[v.strip() for line in lines[6:] for v in line.split(',')]
+            rec=flat[8*i:8*(i+1)]
             if rec[0]!='JOHTO_RUNTIME_MAP_HANDLE' or value(rec[4])!=tw: raise ValueError('connection ABI '+str(edge))
             live=(value(re.sub(r'^\w+','0',rec[1])),value(rec[2]),value(rec[3]))
             # Check unchanged crossing coordinates and window pointer separately.
             yy=th*2-1 if d=='NORTH' else 0 if d=='SOUTH' else -offset*2
             xx=-offset*2 if ns else tw*2-1 if d=='WEST' else 0
             win=(tw+6)*th+1 if d=='NORTH' else (tw+6)*2-6 if d=='WEST' else tw+7
-            if tuple(map(value,rec[5:8]))!=(yy,xx,win): errors.append(f'{edge}: crossing ABI differs from Gold')
+            if tuple(v%256 for v in map(value,rec[5:7]))!=(yy%256,xx%256) or value(rec[7])!=win: errors.append(f'{edge}: crossing ABI differs from Gold')
             if live!=LEGACY_CLIPPED.get(edge,expected): errors.append(f'{edge}: strip {live}, expected {LEGACY_CLIPPED.get(edge,expected)}')
             so,do,n=live; nr,nc=(3,n) if ns else (n,3)
             if not (n>0 and so>=0 and do>=0 and so%tw+nc<=tw and do%(w+6)+nc<=w+6 and so+(nr-1)*tw+nc<=tw*th and do+(nr-1)*(w+6)+nc<=min((w+6)*(h+6),1300)):

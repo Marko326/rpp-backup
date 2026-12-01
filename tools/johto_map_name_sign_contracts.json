@@ -590,6 +590,32 @@
       "name": "Tohjo Falls",
       "town_map_name": "Tohjo Falls",
       "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_ROUTE_26_LOCAL_ID",
+      "role": "named",
+      "name": "Route 26",
+      "town_map_name": "Route 26",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID",
+      "role": "named",
+      "name": "Route 26",
+      "town_map_name": "Route 26",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID",
+      "role": "named",
+      "name": "Route 26",
+      "town_map_name": "Route 26",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_VICTORY_ROAD_GATE_LOCAL_ID",
+      "role": "neutral",
+      "town_map_name": "Route 26"
     }
   ]
 }
