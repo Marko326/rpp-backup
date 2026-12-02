@@ -26,6 +26,15 @@ ClearVariablesOnEnterMap:
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurMapTileset]
+    cp JOHTO_ROUTE23
+    jr z, .arm380D
+    cp JOHTO_DARK_CAVE
+    jr nz, .other380D
+    ld a, [wCurLocalMapID]
+    cp JOHTO_VICTORY_ROAD_LOCAL_ID
+    ret nz
+    jr .arm380D
+.other380D
     cp JOHTO_TOHJO_FALLS
     jr z, .arm380D
     cp JOHTO_ROUTE27_HOUSE

@@ -3628,3 +3628,17 @@ JohtoRoute26LiveStart381E::
 INCLUDE "data/johto_route26_stage/REF381E_live.asm"
 JohtoRoute26LiveEnd381E::
 ASSERT JohtoRoute26LiveEnd381E - JohtoRoute26LiveStart381E <= $400
+
+; REF-383E: active cave including native Route23 exterior.
+SECTION "Johto Gold Victory Road candidate 383B", ROMX, BANK[$56]
+JohtoVictoryRoadCandidateStart383B::
+INCLUDE "data/johto_victory_road_stage/REF383B_runtime.asm"
+JohtoVictoryRoadCandidateEnd383B::
+ASSERT JohtoVictoryRoadCandidateEnd383B - JohtoVictoryRoadCandidateStart383B <= $1400
+
+; REF-383E isolated Gold KANTO art, 23号道路室外 only.
+SECTION "Johto Gold Route23 outdoor 383E", ROMX, BANK[$57]
+JohtoRoute23Start383E::
+INCLUDE "data/johto_route23_stage/REF383E_runtime.asm"
+JohtoRoute23End383E::
+ASSERT JohtoRoute23End383E - JohtoRoute23Start383E <= $1600

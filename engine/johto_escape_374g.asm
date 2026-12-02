@@ -34,6 +34,11 @@ DEF JOHTO_TOHJO_ESCAPE_BYTE EQU EVENT_JOHTO_TOHJO_ESCAPE_WEST / 8
 ASSERT EVENT_JOHTO_TOHJO_ESCAPE_WEST % 8 == 3
 ASSERT EVENT_JOHTO_TOHJO_ESCAPE_EAST == EVENT_JOHTO_TOHJO_ESCAPE_WEST + 1
 ASSERT EVENT_JOHTO_TOHJO_ESCAPE_MAGIC == EVENT_JOHTO_TOHJO_ESCAPE_WEST + 2
+; REF-383G: original outdoor -> gate source, including exact carpet lane.
+; D84B bits 2/3 formerly unused EVENT_8EA/8EB; no additional save bytes.
+DEF JOHTO_ILEX_ESCAPE_LANE_BYTE_383G EQU EVENT_JOHTO_ILEX_ESCAPE_LANE_383G / 8
+ASSERT EVENT_JOHTO_ILEX_ESCAPE_LANE_383G % 8 == 2
+ASSERT EVENT_JOHTO_ILEX_ESCAPE_VALID_383G == EVENT_JOHTO_ILEX_ESCAPE_LANE_383G + 1
 SECTION "REF374G Johto Eight-Map Escape", ROMX
 DEF JOHTO_ESCAPE_MAGIC_A_BYTE EQU EVENT_JOHTO_ESCAPE_MAGIC_A / 8
 DEF JOHTO_ESCAPE_MAGIC_B_BYTE EQU EVENT_JOHTO_ESCAPE_MAGIC_B / 8
@@ -52,6 +57,13 @@ ASSERT (EVENT_JOHTO_ESCAPE_TOWER % 8) == 7
 ; outdoor entries may update the appropriate group. Internal stairs preserve
 ; the exact entrance, including either of the two Ruins B1F side passages.
 JohtoEscapeRememberOutdoorSource374G::
+    ld a, e
+    cp JOHTO_ILEX_AZALEA_GATE_LOCAL_ID
+    jp z, .ilexOutdoorAzalea383G
+    cp JOHTO_ROUTE34_ILEX_GATE_LOCAL_ID
+    jp z, .ilexOutdoorRoute34383G
+    cp JOHTO_VICTORY_ROAD_LOCAL_ID
+    jp z, JohtoVictoryEscapeRemember383E
     ld a, e
     cp JOHTO_TOHJO_FALLS_LOCAL_ID
     jp z, JohtoTohjoEscapeRemember380C
@@ -104,6 +116,11 @@ JohtoEscapeRememberOutdoorSource374G::
     ld [hl], a
     ret
 .ilex
+    ; Once a real outdoor entry is recorded, indoor-to-indoor transfers
+    ; must not overwrite the original Dig Warp (even via the opposite gate).
+    ld a, [wEventFlags + JOHTO_ILEX_ESCAPE_LANE_BYTE_383G]
+    bit 3, a
+    ret nz
     ld a, d
     cp JOHTO_ILEX_AZALEA_GATE_LOCAL_ID
     jr z, .ilexAzalea
@@ -218,6 +235,33 @@ JohtoEscapeRememberOutdoorSource374G::
     set 0, [hl]
     ret
 
+; Real registered exterior source warps #0/#1 in the RPP compact tables.
+.ilexOutdoorAzalea383G
+    ld a, d
+    cp JOHTO_AZALEA_TOWN_LOCAL_ID
+    ret nz
+    ld b, $10
+    jr .ilexOutdoorSave383G
+.ilexOutdoorRoute34383G
+    ld a, d
+    cp JOHTO_ROUTE_34_LOCAL_ID
+    ret nz
+    ld b, $20
+.ilexOutdoorSave383G
+    ld a, [wWarpedFromWhichWarp]
+    cp 2
+    ret nc
+    add a, a
+    add a, a
+    or $08
+    ld c, a
+    ld hl, wEventFlags + JOHTO_ILEX_ESCAPE_LANE_BYTE_383G
+    ld a, [hl]
+    and $f3
+    or c
+    ld [hl], a
+    jp .storeIlexB
+
 ; Carry set iff this is one of the eight supported active Johto maps.
 JohtoEscapeIsTarget374G::
     ld a, [wCurMap]
@@ -227,6 +271,8 @@ JohtoEscapeIsTarget374G::
     cp MAP_REGION_JOHTO
     jp nz, .deny
     ld a, [wCurLocalMapID]
+    cp JOHTO_VICTORY_ROAD_LOCAL_ID
+    jp z, .allow
     cp JOHTO_TOHJO_FALLS_LOCAL_ID
     jp z, .allow
     cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
@@ -277,6 +323,8 @@ JohtoEscapeAllowed374G::
     jp nc, .deny
     ; Mortar has independent markers and a 2-bit Route42 origin.
     ld a, [wCurLocalMapID]
+    cp JOHTO_VICTORY_ROAD_LOCAL_ID
+    jp z, .allow
     cp JOHTO_TOHJO_FALLS_LOCAL_ID
     jp z, JohtoTohjoEscapeAllowed380C
     cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
@@ -359,11 +407,13 @@ JohtoEscapeAllowed374G::
 
 ; Entered from the current active map via Dig/Escape Rope. Must be called
 ; only on special-warp path after eligibility; also independently checks it.
-; All destinations are ordinary FLOOR just off the original outdoor mouths.
+; Original CAVE/DOOR: one tile DOWN; directional carpets: exact saved Warp.
 JohtoEscapeApply374G::
     call JohtoEscapeAllowed374G
     jp nc, SoftReset
     ld a, [wCurLocalMapID]
+    cp JOHTO_VICTORY_ROAD_LOCAL_ID
+    jp z, .victory383C
     cp JOHTO_TOHJO_FALLS_LOCAL_ID
     jp z, .tohjo380C
     cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
@@ -455,10 +505,20 @@ JohtoEscapeApply374G::
     jr z, .azaleaGate
     ld a, JOHTO_ROUTE_34_LOCAL_ID
     ld hl, .route34Data
-    jp .land
+    jr .ilexLane383G
 .azaleaGate
     ld a, JOHTO_AZALEA_TOWN_LOCAL_ID
     ld hl, .azaleaIlexData
+.ilexLane383G
+    ld b, a
+    ld a, [wEventFlags + JOHTO_ILEX_ESCAPE_LANE_BYTE_383G]
+    and $0c
+    cp $0c ; exact second lane; old saves default to primary
+    jr nz, .ilexLand383G
+    ld de, 6
+    add hl, de
+.ilexLand383G
+    ld a, b
     jp .land
 .tohjo380C
     ld a, [wEventFlags + JOHTO_TOHJO_ESCAPE_BYTE]
@@ -473,6 +533,25 @@ JohtoEscapeApply374G::
     ld hl, .tohjoWestData380C
 .tohjoLand380C
     ld a, JOHTO_ROUTE_27_LOCAL_ID
+    jp .land
+.victory383C
+    ; Existing saves (zero signature) and southern entry return to Route26.
+    ld a, [wEventFlags + EVENT_JOHTO_VICTORY_ESCAPE_NORTH_A / 8]
+    and $c0
+    cp $80 ; REF-383F: Route23 right mouth (#4)
+    jr z, .victoryNorthRight383F
+    cp $c0 ; REF-383E-compatible Route23 left mouth (#3)
+    jr nz, .victorySouth383E
+    ld hl, .victoryNorthData383E
+    jr .victoryNorthLand383F
+.victoryNorthRight383F
+    ld hl, .victoryNorthRightData383F
+.victoryNorthLand383F
+    ld a, JOHTO_ROUTE_23_LOCAL_ID
+    jp .land
+.victorySouth383E
+    ld a, JOHTO_ROUTE_26_LOCAL_ID
+    ld hl, .victoryData383C
     jp .land
 .dragon379B
     ld a, JOHTO_BLACKTHORN_CITY_LOCAL_ID
@@ -500,6 +579,12 @@ JohtoEscapeApply374G::
     FLYWARP_DATA 40, 6, 26
 .tohjoEastData380C
     FLYWARP_DATA 40, 6, 36
+.victoryData383C
+    FLYWARP_DATA 10, 6, 7
+.victoryNorthData383E
+    FLYWARP_DATA 10, 13, 9
+.victoryNorthRightData383F
+    FLYWARP_DATA 10, 13, 10
 .dragonData379B
     FLYWARP_DATA JOHTO_BLACKTHORN_CITY_WIDTH, 2, 20
 .mortarWestData
@@ -517,9 +602,11 @@ JohtoEscapeApply374G::
 .ruinsSouthData
     FLYWARP_DATA JOHTO_RUINS_OF_ALPH_WIDTH, 28, 6
 .azaleaIlexData
-    FLYWARP_DATA JOHTO_SOUTH_AZALEATOWN_WIDTH, 10, 3
+    FLYWARP_DATA JOHTO_SOUTH_AZALEATOWN_WIDTH, 10, 2
+    FLYWARP_DATA JOHTO_SOUTH_AZALEATOWN_WIDTH, 11, 2
 .route34Data
-    FLYWARP_DATA JOHTO_SOUTH_ROUTE34_WIDTH, 36, 13
+    FLYWARP_DATA JOHTO_SOUTH_ROUTE34_WIDTH, 37, 13
+    FLYWARP_DATA JOHTO_SOUTH_ROUTE34_WIDTH, 37, 14
 .azaleaWellData
     FLYWARP_DATA JOHTO_SOUTH_AZALEATOWN_WIDTH, 8, 31
 .ecruteakData
@@ -637,4 +724,41 @@ JohtoTohjoEscapeAllowed380C::
     ret
 .deny
     and a
+    ret
+
+; REF-383F: save exact Route23 lane, not just north/south.
+; $00 south (legacy default), $c0 north-left (compatible with 383E),
+; $80 north-right, $40 invalid -> south. Internal ladders/pit preserve source.
+ASSERT EVENT_JOHTO_VICTORY_ESCAPE_NORTH_A % 8 == 6
+ASSERT EVENT_JOHTO_VICTORY_ESCAPE_NORTH_B == EVENT_JOHTO_VICTORY_ESCAPE_NORTH_A + 1
+JohtoVictoryEscapeRemember383E::
+    ld a, d
+    cp JOHTO_ROUTE_23_LOCAL_ID
+    jr z, .north
+    cp JOHTO_VICTORY_ROAD_GATE_LOCAL_ID
+    ret nz
+    ld a, [wWarpedFromWhichWarp]
+    cp 4
+    jr z, .south
+    cp 5
+    ret nz
+.south
+    ld b, 0
+    jr .save
+.north
+    ld a, [wWarpedFromWhichWarp]
+    cp 2
+    jr z, .northLeft383F
+    cp 3
+    ret nz
+    ld b, $80
+    jr .save
+.northLeft383F
+    ld b, $c0
+.save
+    ld hl, wEventFlags + EVENT_JOHTO_VICTORY_ESCAPE_NORTH_A / 8
+    ld a, [hl]
+    and $3f
+    or b
+    ld [hl], a
     ret

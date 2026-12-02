@@ -7,7 +7,7 @@ ASSERT JOHTO_PILOT == 28
 ; P5-002 activates five source-audited outdoor maps; other stable IDs remain gated.
 ASSERT JOHTO_NEW_BARK_LOCAL_ID == 0
 ASSERT JOHTO_ROUTE_29_LOCAL_ID == 1
-ASSERT NUM_JOHTO_ACTIVE_MAPS == 92
+ASSERT NUM_JOHTO_ACTIVE_MAPS == 94
 
 JohtoPilot_GFX:: INCBIN "gfx/tilesets/johto.2bpp"
 JohtoPilot_Block:: INCBIN "gfx/blocksets/johto.bst"
@@ -453,6 +453,15 @@ JohtoRoute26ActiveDescriptor3381E::
     db JOHTO_VICTORY_ROAD_GATE_LOCAL_ID, JOHTO_PARK_GATE, 10, 9
     dw JohtoVictoryRoadGateBlocks381B
     db BANK(JohtoVictoryRoadGateBlocks381B)
+JohtoVictoryRoadActiveDescriptor383C::
+    db JOHTO_VICTORY_ROAD_LOCAL_ID, JOHTO_DARK_CAVE, 10, 36
+    dw JohtoVictoryRoadBlocks383B
+    db BANK(JohtoVictoryRoadBlocks383B)
+
+JohtoRoute23ActiveDescriptor383E::
+    db JOHTO_ROUTE_23_LOCAL_ID, JOHTO_ROUTE23, 10, 9
+    dw JohtoRoute23Blocks383E
+    db BANK(JohtoRoute23Blocks383E)
 JohtoPilotRuntimeResourceDescriptorsEnd::
 ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_PILOT_RUNTIME_RECORD_SIZE
 
@@ -461,6 +470,10 @@ ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescri
 ; A/flags are not outputs through callab; this does NOT activate a map.
 JohtoPilotGetRuntimeResourceDescriptor::
     ld a, e
+    cp JOHTO_ROUTE_23_LOCAL_ID
+    jp z, .route23383E
+    cp JOHTO_VICTORY_ROAD_LOCAL_ID
+    jp z, .victoryRoad383C
     cp JOHTO_ROUTE_26_LOCAL_ID
     jp z, .route26Active0381E
     cp JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID
@@ -854,6 +867,12 @@ JohtoPilotGetRuntimeResourceDescriptor::
     jp .valid
 .route27Family2380D
     ld hl, JohtoTohjoFallsRuntimeDescriptor380D
+    jp .valid
+.route23383E
+    ld hl, JohtoRoute23ActiveDescriptor383E
+    jp .valid
+.victoryRoad383C
+    ld hl, JohtoVictoryRoadActiveDescriptor383C
     jp .valid
 .route26Active0381E
     ld hl, JohtoRoute26ActiveDescriptor0381E

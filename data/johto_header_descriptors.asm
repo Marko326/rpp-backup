@@ -203,6 +203,10 @@ JohtoHeaderDescriptors::
     db BANK(JohtoRoute26SiblingsHouseRuntimeHeader381B)
     dw JohtoVictoryRoadGateRuntimeHeader381B
     db BANK(JohtoVictoryRoadGateRuntimeHeader381B)
+    dw JohtoVictoryRoadRuntimeHeader383B
+    db BANK(JohtoVictoryRoadRuntimeHeader383B)
+    dw JohtoRoute23RuntimeHeader383E
+    db BANK(JohtoRoute23RuntimeHeader383E)
 JohtoHeaderDescriptorsEnd::
 ASSERT JohtoHeaderDescriptorsEnd - JohtoHeaderDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_HEADER_DESCRIPTOR_BYTES
 ASSERT JOHTO_HEADER_DESCRIPTOR_BYTES == 3

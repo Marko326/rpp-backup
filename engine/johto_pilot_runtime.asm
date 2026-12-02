@@ -452,6 +452,20 @@ JohtoRegisteredWarpRoutes::
     db MAP_REGION_JOHTO, JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ROUTE_26_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_GATE_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_ROUTE_26_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_GATE_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_ROUTE_26_LOCAL_ID
+    ; REF-383C: eight cave sources and two north gate sources only.
+    db MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_GATE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_LOCAL_ID, 5, MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_LOCAL_ID, 6, MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_LOCAL_ID, 7, MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_GATE_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_GATE_LOCAL_ID, 5, MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_LOCAL_ID, 9, MAP_REGION_JOHTO, JOHTO_ROUTE_23_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_23_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_23_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_LOCAL_ID
 JohtoRegisteredWarpRoutesEnd::
 DEF JOHTO_REGISTERED_WARP_COUNT EQU (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) / JOHTO_REGISTERED_WARP_RECORD_BYTES
 ASSERT (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) % JOHTO_REGISTERED_WARP_RECORD_BYTES == 0
@@ -798,13 +812,15 @@ JohtoPilotMapProfiles::
     johto_map_profile 0, 40, MUSIC_DUNGEON2, 0 ; slot82 Dragon Den
     johto_map_profile 0, 40, MUSIC_DUNGEON2, 0 ; slot83 Dragon Den
     johto_map_profile 0, 40, MUSIC_DUNGEON2, 0 ; slot84 Crystal Dragon Shrine
-    johto_map_profile 1, 45, MUSIC_ROUTES3, 0 ; slot85 Route27
-    johto_map_profile 0, 45, MUSIC_CITIES2, 0 ; slot86 house inherits Route27
-    johto_map_profile 0, 46, MUSIC_DUNGEON2, 0 ; slot87 Tohjo Falls
-    johto_map_profile 1, 47, MUSIC_ROUTES3, 0 ; slot88 Route26
-    johto_map_profile 0, 47, MUSIC_CITIES2, 0 ; slot89 rest house
-    johto_map_profile 0, 47, MUSIC_CITIES2, 0 ; slot90 siblings house
-    johto_map_profile 0, 47, MUSIC_INDIGO_PLATEAU, 0 ; slot91 gate
+    johto_map_profile 1, 50, MUSIC_ROUTES3, 0 ; slot85 Route27
+    johto_map_profile 0, 50, MUSIC_CITIES2, 0 ; slot86 house inherits Route27
+    johto_map_profile 0, 49, MUSIC_DUNGEON2, 0 ; slot87 Tohjo Falls
+    johto_map_profile 1, 48, MUSIC_ROUTES3, 0 ; slot88 Route26
+    johto_map_profile 0, 48, MUSIC_CITIES2, 0 ; slot89 rest house
+    johto_map_profile 0, 48, MUSIC_CITIES2, 0 ; slot90 siblings house
+    johto_map_profile 0, 48, MUSIC_INDIGO_PLATEAU, 0 ; slot91 gate
+    johto_map_profile 0, 47, MUSIC_DUNGEON1, 0 ; slot92 Victory Road CAVE
+    johto_map_profile 1, 46, MUSIC_INDIGO_PLATEAU, 0 ; slot93 Route23 outdoor
 JohtoPilotMapProfilesEnd::
 ASSERT JohtoPilotMapProfilesEnd - JohtoPilotMapProfiles == NUM_JOHTO_ACTIVE_MAPS * JOHTO_MAP_PROFILE_BYTES
 
@@ -1078,6 +1094,10 @@ JohtoPilotIsClosedOutdoorEdge::
     jp z, JohtoRoute26EdgeGateway381E
     cp JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID
     jp z, JohtoRoute26EdgeGateway381E
+    cp JOHTO_ROUTE_23_LOCAL_ID
+    jp z, JohtoRoute23EdgeGateway383E
+    cp JOHTO_VICTORY_ROAD_LOCAL_ID
+    jp z, JohtoVictoryRoadEdgeGateway383C
     cp JOHTO_VICTORY_ROAD_GATE_LOCAL_ID
     jp z, JohtoRoute26EdgeGateway381E
     cp JOHTO_ROUTE_27_LOCAL_ID
@@ -1813,6 +1833,10 @@ JohtoPilotGateArrivalStep::
     ; Gold house DOOR $39; step out using the existing simulated DOWN step.
     ; Do not extend this to Route31's gate carpets or the cave interior.
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_23_LOCAL_ID
+    jp z, JohtoRoute23ArrivalGateway383E
+    cp JOHTO_VICTORY_ROAD_LOCAL_ID
+    jp z, JohtoVictoryRoadNorthArrival383E
     cp JOHTO_ROUTE_26_LOCAL_ID
     jp z, JohtoRoute26ArrivalGateway381E
     cp JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID
@@ -2512,6 +2536,10 @@ JohtoPilotGateDoorWarpMatched::
     jp z, JohtoRoute26ModeGateway381E
     cp JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID
     jp z, JohtoRoute26ModeGateway381E
+    cp JOHTO_ROUTE_23_LOCAL_ID
+    jp z, JohtoRoute23ModeGateway383E
+    cp JOHTO_VICTORY_ROAD_LOCAL_ID
+    jp z, JohtoVictoryRoadModeGateway383C
     cp JOHTO_VICTORY_ROAD_GATE_LOCAL_ID
     jp z, JohtoRoute26ModeGateway381E
     cp JOHTO_ROUTE_27_LOCAL_ID
@@ -3004,6 +3032,10 @@ JohtoPilotGateExteriorCollisionAllowed::
     jp z, JohtoRoute26CarpetGateway381E
     cp JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID
     jp z, JohtoRoute26CarpetGateway381E
+    cp JOHTO_ROUTE_23_LOCAL_ID
+    jp z, JohtoRoute23CarpetGateway383E
+    cp JOHTO_VICTORY_ROAD_LOCAL_ID
+    jp z, JohtoVictoryRoadCarpetGateway383C
     cp JOHTO_VICTORY_ROAD_GATE_LOCAL_ID
     jp z, JohtoRoute26CarpetGateway381E
     cp JOHTO_ROUTE_27_LOCAL_ID
@@ -3253,6 +3285,10 @@ JohtoPilotGateCollisionExitAllowed::
     jp z, JohtoRoute26CarpetGateway381E
     cp JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID
     jp z, JohtoRoute26CarpetGateway381E
+    cp JOHTO_ROUTE_23_LOCAL_ID
+    jp z, JohtoRoute23CarpetGateway383E
+    cp JOHTO_VICTORY_ROAD_LOCAL_ID
+    jp z, JohtoVictoryRoadCarpetGateway383C
     cp JOHTO_VICTORY_ROAD_GATE_LOCAL_ID
     jp z, JohtoRoute26CarpetGateway381E
     cp JOHTO_ROUTE_27_LOCAL_ID
@@ -3942,4 +3978,40 @@ JohtoRoute26ModeGateway381E::
     ret
 JohtoRoute26CarpetGateway381E::
     callab JohtoRoute26Carpet381E
+    ret
+
+JohtoVictoryRoadEdgeGateway383C::
+    callab JohtoVictoryRoadEdge383C
+    ret
+
+JohtoVictoryRoadModeGateway383C::
+    callab JohtoVictoryRoadMode383C
+    ret
+
+JohtoVictoryRoadCarpetGateway383C::
+    callab JohtoVictoryRoadCarpet383C
+    ret
+
+; REF-383E Route23 native adapters.
+JohtoRoute23EdgeGateway383E::
+    callab JohtoRoute23Edge383E
+    ret
+JohtoRoute23ModeGateway383E::
+    callab JohtoRoute23Mode383E
+    ret
+JohtoRoute23CarpetGateway383E::
+    callab JohtoRoute23Carpet383E
+    ret
+JohtoRoute23ArrivalGateway383E::
+    callab JohtoRoute23Arrival383E
+    ret
+JohtoVictoryRoadNorthArrival383E::
+    ld e, 0
+    ld a, [wYCoord]
+    cp 5
+    ret nz
+    ld a, [wXCoord]
+    cp 13
+    ret nz
+    ld e, D_DOWN
     ret

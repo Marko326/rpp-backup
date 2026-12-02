@@ -87,8 +87,8 @@ JohtoVictoryRoadGateRuntimeObjects381B::
     db 7, 18, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Crystal #2 external CLOSED
     db 17, 9, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Crystal #3
     db 17, 10, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Crystal #4
-    db 0, 9, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Crystal #5 external CLOSED
-    db 0, 10, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Crystal #6 external CLOSED
+    db 0, 9, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Crystal #5 Victory Road
+    db 0, 10, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Crystal #6 Victory Road
     db 7, 1, 1, JOHTO_REGISTERED_WARP_SELECTOR ; Crystal #7 external CLOSED
     db 7, 2, 1, JOHTO_REGISTERED_WARP_SELECTOR ; Crystal #8 external CLOSED
     db 0 ; no signs/items

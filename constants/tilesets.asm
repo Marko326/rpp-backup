@@ -46,3 +46,4 @@ const_value = 0
 	const JOHTO_DRAGON_SHRINE ; 43 ; Crystal LAB, compacted to 96 tiles
 	const JOHTO_TOHJO_FALLS ; 44 ; Crystal CAVE, fixed NITE
 	const JOHTO_ROUTE27_HOUSE ; 45 ; Crystal HOUSE, fixed DAY
+	const JOHTO_ROUTE23 ; 46 ; Gold KANTO outdoor Route23

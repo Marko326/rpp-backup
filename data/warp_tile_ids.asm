@@ -45,8 +45,9 @@ WarpTileIDPointers:
 	dw JohtoHouseWarpTileIDs ; ID43: exact DOWN collision carpets
     dw JohtoDarkCaveWarpTileIDs ; ID44: Tohjo Falls, coordinate-qualified carpets
     dw JohtoHouseWarpTileIDs ; ID45: Route27 house, coordinate-qualified carpets
+    dw JohtoRoute23WarpTileIDs383E
 WarpTileIDPointersEnd:
-ASSERT WarpTileIDPointersEnd - WarpTileIDPointers == (JOHTO_ROUTE27_HOUSE + 1) * 2
+ASSERT WarpTileIDPointersEnd - WarpTileIDPointers == (JOHTO_ROUTE23 + 1) * 2
 OverworldWarpTileIDs:
 	db 27,88,$FF
 ForestGateWarpTileIDs:
@@ -132,3 +133,6 @@ JohtoBurnedTowerB1FWarpTileIDs: db $ff
 JohtoDarkCaveWarpTileIDs: db $ff
 
 JohtoIcePathWarpTileIDs: db $ff ; use exact directional registered warp collision
+
+JohtoRoute23WarpTileIDs383E:
+    db $ff ; exact native coordinate policy owns both carpets

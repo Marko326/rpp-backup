@@ -1,4 +1,4 @@
-; P3-004 / TEST-230: Gold's 45-landmark read-only Johto Town Map browsing.
+; P3-004 / TEST-230: Gold-derived read-only Johto Town Map browsing.
 ; Current destination identity stays (region, stable local ID); these are NOT
 ; active map slot indexes. This bank also owns copied names for safe far reads.
 LoadJohtoBrowseEntry::
@@ -76,7 +76,10 @@ GetCurrentMapNameForSaveScreen::
 	callab GetMapNameForSaveScreen
 	ret
 
-; Gold original browse order (45 landmarks, independently of map unlocks). All Johto landmarks remain visible,
+; Gold original browse order (45 landmarks), followed by six eastern proxy landmarks.
+; REF-383M: Down decrements and wraps: New Bark -> Route27 -> Falls -> Route26
+; -> Victory Road -> Route23 -> Indigo Plateau -> Silver Cave. Up reverses it.
+; All Johto landmarks remain visible,
 ; independently of visited flags, Fly registrations, and unfinished maps.
 JohtoBrowseEntries:
 	db 116, 148 ; NewBarkTownName
@@ -167,14 +170,20 @@ JohtoBrowseEntries:
 	dw JohtoBrowseDarkCaveName
 	db 104, 132 ; Route46Name
 	dw JohtoBrowseRoute46Name
-	db  84, 156 ; SilverCaveName
+	db  36, 156 ; Silver Cave: original X, upper-right of Dragon's Den (index 44)
 	dw JohtoBrowseSilverCaveName
-    db 116, 156 ; Route27: east-edge proxy, not Crystal Kanto coordinate
-    dw JohtoBrowseRoute27Name
-    db 108, 156 ; Tohjo Falls: east-edge proxy
-    dw JohtoBrowseTohjoFallsName
-    db 100, 156 ; Route26: east-edge proxy on Johto art
+    db 60, 156 ; Indigo Plateau aligned with Blackthorn City (index 45; browse only)
+    dw JohtoBrowseIndigoPlateauName
+    db 72, 156 ; Route23 east-edge proxy (index 46)
+    dw JohtoBrowseRoute23Name
+    db 84, 156 ; Victory Road east-edge proxy (Johto map artwork)
+    dw JohtoBrowseVictoryRoadName
+    db 100, 156 ; Route26: north of Route27
     dw JohtoBrowseRoute26Name
+    db 108, 152 ; Tohjo Falls: above midpoint of New Bark Town and Route27
+    dw JohtoBrowseTohjoFallsName
+    db 116, 156 ; Route27: directly east of New Bark Town
+    dw JohtoBrowseRoute27Name
 JohtoBrowseEntriesEnd:
 ASSERT JohtoBrowseEntriesEnd - JohtoBrowseEntries == 4 * JOHTO_TOWNMAP_LANDMARK_COUNT
 JohtoNewBarkName:        db "New Bark_Town@"
@@ -227,5 +236,8 @@ JohtoBrowseSilverCaveName: db "Silver Cave@"
 
 
 JohtoBrowseRoute26Name: db "Route 26@"
+JohtoBrowseVictoryRoadName: db "Victory_Road@"
+JohtoBrowseRoute23Name: db "Route 23@"
+JohtoBrowseIndigoPlateauName: db "Indigo_Plateau@"
 JohtoBrowseRoute27Name: db "Route 27@"
 JohtoBrowseTohjoFallsName: db "Tohjo Falls@"

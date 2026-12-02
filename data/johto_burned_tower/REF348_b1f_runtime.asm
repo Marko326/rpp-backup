@@ -295,6 +295,8 @@ JohtoBurnedTowerMaybeFallWarp::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_VICTORY_ROAD_LOCAL_ID
+    jr z, .victoryPit383C
     cp JOHTO_ICE_PATH_B1F_LOCAL_ID
     jr z, .icePath369S
     cp JOHTO_BURNED_TOWER_1F_LOCAL_ID
@@ -307,6 +309,14 @@ JohtoBurnedTowerMaybeFallWarp::
     ld a, [wDestinationWarpID]
     cp 5
     ret nc
+    jr .fall
+.victoryPit383C
+    ld a, [wWarpedFromWhichWarp]
+    cp 7
+    ret nz
+    ld a, [wDestinationWarpID]
+    cp 8
+    ret nz
     jr .fall
 .icePath369S
     ; B1F Gold #3-#6: exact one-way PIT source ordinals 2..5.

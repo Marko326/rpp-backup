@@ -35,6 +35,8 @@ HandleLedges:
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_VICTORY_ROAD_LOCAL_ID
+    jp z, .victoryRoad383C
     cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
     jp z, .whirlNE376I
     cp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID
@@ -48,6 +50,9 @@ HandleLedges:
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
     ret nz
     ld hl, JohtoDarkCaveBlackthornGoldHops
+    jp .ruinsCoordinateHopLookup
+.victoryRoad383C
+    ld hl, JohtoVictoryRoadGoldHops383C
     jp .ruinsCoordinateHopLookup
 .whirlNE376I
     ; Two one-way hops require usable Surf for safe return through B2F.
@@ -341,6 +346,8 @@ JohtoSouthHopLandingGuard::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_VICTORY_ROAD_LOCAL_ID
+    jp z, .victoryRoadGuard383C
     cp JOHTO_ROUTE_26_LOCAL_ID
     jp z, .route26Guard381E
     cp JOHTO_ROUTE_27_LOCAL_ID
@@ -397,6 +404,9 @@ JohtoSouthHopLandingGuard::
     cp JOHTO_ILEX_FOREST_LOCAL_ID
     ret nz
     ld hl, JohtoIlexForestGoldHops
+    jp .scan
+.victoryRoadGuard383C
+    ld hl, JohtoVictoryRoadGoldHops383C
     jp .scan
 .route26Guard381E
     ld hl, JohtoRoute26GoldHops381E
@@ -1259,4 +1269,23 @@ JohtoRoute26GoldHops381E::
     db 3, 84, PLAYER_DIR_DOWN
     db 2, 90, PLAYER_DIR_DOWN
     db 3, 90, PLAYER_DIR_DOWN
+    db $ff
+
+JohtoVictoryRoadGoldHops383C::
+    db 8, 20, PLAYER_DIR_RIGHT
+    db 8, 21, PLAYER_DIR_RIGHT
+    db 8, 28, PLAYER_DIR_RIGHT
+    db 8, 29, PLAYER_DIR_RIGHT
+    db 2, 30, PLAYER_DIR_DOWN
+    db 3, 30, PLAYER_DIR_DOWN
+    db 16, 34, PLAYER_DIR_DOWN
+    db 17, 34, PLAYER_DIR_DOWN
+    db 18, 34, PLAYER_DIR_DOWN
+    db 19, 34, PLAYER_DIR_DOWN
+    db 7, 38, PLAYER_DIR_LEFT
+    db 7, 39, PLAYER_DIR_LEFT
+    db 7, 40, PLAYER_DIR_LEFT
+    db 7, 41, PLAYER_DIR_LEFT
+    db 2, 60, PLAYER_DIR_DOWN
+    db 3, 60, PLAYER_DIR_DOWN
     db $ff

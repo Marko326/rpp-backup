@@ -129,16 +129,20 @@ JohtoRoute26Approach381E::
     call JohtoRoute26ProfileFromState381D
     ld a, e
     and a
+    jr z, .check383C
+    cp 3
     jr nz, .no
+.check383C
     call JohtoRoute26StepFromState381D
     ld a, e
     and a
     jr nz, .no
+    call JohtoRoute26ProfileFromState381D
     push bc
     push de
     call JohtoRoute26LoadCoords381D
     dec b
-    ld a, 0
+    ld a, e
     call JohtoRoute26CandidateWarpMode381C
     ld a, e
     pop de
@@ -153,7 +157,7 @@ JohtoRoute26Approach381E::
 
 ; Called only after an exact matched Warp. 1 means arm collision-only and
 ; SKIP legacy tile matching; this is essential even for a denied Warp.
-; The separate collision guard below will deny all six external exits.
+; The separate collision guard below will deny the four closed external exits.
 JohtoRoute26WarpDispatch381E::
     call JohtoRoute26WarpFromState381D
     ld a, e
@@ -176,12 +180,15 @@ JohtoRoute26Arrival381E::
     call JohtoRoute26ProfileFromState381D
     ld a, e
     and a
+    jr z, .check383C
+    cp 3
     jr nz, .no
+.check383C
     push bc
     push de
     call JohtoRoute26LoadCoords381D
     ld d, PLAYER_DIR_UP
-    ld a, 0
+    ld a, e
     call JohtoRoute26CandidateWarpMode381C
     ld a, e
     pop de

@@ -1395,6 +1395,8 @@ JohtoActiveGSCMusic::
     db MUSIC_GBP_GSC_AZALEA_TOWN ; slot89
     db MUSIC_GBP_GSC_AZALEA_TOWN ; slot90
     db MUSIC_GBP_GSC_INDIGO_PLATEAU ; slot91
+    db MUSIC_GBP_GSC_VICTORY_ROAD ; slot92
+    db MUSIC_GBP_GSC_INDIGO_PLATEAU ; slot93
 JohtoActiveGSCMusicEnd::
 ASSERT JohtoActiveGSCMusicEnd - JohtoActiveGSCMusic == NUM_JOHTO_ACTIVE_MAPS
 

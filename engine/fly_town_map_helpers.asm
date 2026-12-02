@@ -1051,11 +1051,11 @@ JohtoPilotTownMapEntries::
     dw JohtoPilotDragonsDenName
     db 52, 140 ; slot84 Crystal Dragon Shrine
     dw JohtoPilotDragonShrineName
-    db 116, 156 ; slot85 eastern edge proxy (Route27 is on Crystal Kanto art)
+    db 116, 156 ; slot85 directly east of New Bark Town
     dw JohtoPilotRoute27Name
     db 116, 156 ; slot86 house inherits Route27
     dw JohtoPilotRoute27Name
-    db 108, 156 ; slot87 eastern edge proxy
+    db 108, 152 ; slot87 above New Bark Town / Route27 midpoint
     dw JohtoPilotTohjoFallsName
     db 100, 156 ; slot88 Route26 east-edge proxy
     dw JohtoPilotRoute26Name
@@ -1065,6 +1065,10 @@ JohtoPilotTownMapEntries::
     dw JohtoPilotRoute26Name
     db 100, 156 ; slot91 Route26 east-edge proxy
     dw JohtoPilotRoute26Name
+    db 84, 156 ; slot92 Victory Road east-edge proxy
+    dw JohtoPilotVictoryRoadName
+    db 72, 156 ; slot93 Route23 east-edge proxy
+    dw JohtoPilotRoute23Name
 JohtoPilotTownMapEntriesEnd::
 ASSERT JohtoPilotTownMapEntriesEnd - JohtoPilotTownMapEntries == NUM_JOHTO_ACTIVE_MAPS * 4
 
@@ -1109,10 +1113,12 @@ JohtoPilotTownMapBrowseIndexBySlot:
     db 40 ; slot82 Dragon Den
     db 40 ; slot83 Dragon Den
     db 40 ; slot84 Crystal Dragon Shrine
-    db 45 ; slot85 Route27
-    db 45 ; slot86 Route27 house
-    db 46 ; slot87 Tohjo Falls
-    db 47, 47, 47, 47 ; slots88..91 Route26 landmark
+    db 50 ; slot85 Route27
+    db 50 ; slot86 Route27 house
+    db 49 ; slot87 Tohjo Falls
+    db 48, 48, 48, 48 ; slots88..91 Route26 landmark
+    db 47 ; slot92 Victory Road
+    db 46 ; slot93 Route23
 JohtoPilotTownMapBrowseIndexBySlotEnd:
 ASSERT JohtoPilotTownMapBrowseIndexBySlotEnd - JohtoPilotTownMapBrowseIndexBySlot == NUM_JOHTO_ACTIVE_MAPS
 
@@ -1280,6 +1286,8 @@ JohtoPilotCianwoodName:: db "Cianwood City@"
 JohtoPilotRoute42Name:: db "Route 42@"
 JohtoPilotWhirlIslandsName:: db "Whirl Islands@"
 JohtoPilotRoute26Name:: db "Route 26@"
+JohtoPilotVictoryRoadName:: db "Victory_Road@"
+JohtoPilotRoute23Name:: db "Route 23@"
 JohtoPilotRoute27Name:: db "Route 27@"
 JohtoPilotTohjoFallsName:: db "Tohjo Falls@"
 JohtoPilotDragonsDenName:: db "Dragon's Den@"

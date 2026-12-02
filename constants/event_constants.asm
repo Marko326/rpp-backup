@@ -2073,8 +2073,8 @@ const_value = 0
 	const EVENT_JOHTO_TOHJO_ESCAPE_WEST                                  ; current 3DB, (D846, bit 3)
 	const EVENT_JOHTO_TOHJO_ESCAPE_EAST                                  ; current 3DC, (D846, bit 4)
 	const EVENT_JOHTO_TOHJO_ESCAPE_MAGIC                                  ; current 3DD, (D846, bit 5)
-	const EVENT_816                                  ; current 3DE, (D846, bit 6)
-	const EVENT_817                                  ; current 3DF, (D846, bit 7)
+	const EVENT_JOHTO_VICTORY_ESCAPE_NORTH_A                                  ; current 3DE, (D846, bit 6)
+	const EVENT_JOHTO_VICTORY_ESCAPE_NORTH_B                                  ; current 3DF, (D846, bit 7)
 	;const EVENT_818                                  ; inactive legacy 818; no current event slot
 	;const EVENT_819                                  ; inactive legacy 819; no current event slot
 	;const EVENT_81A                                  ; inactive legacy 81A; no current event slot
@@ -2285,8 +2285,8 @@ const_value = 0
 	const EVENT_8E7                                  ; current 3FF, (D84A, bit 7)
 	const EVENT_8E8                                  ; current 400, (D84B, bit 0)
 	const EVENT_BEAT_BRUNOS_ROOM_TRAINER_0           ; current 401, (D84B, bit 1)
-	const EVENT_8EA                                  ; current 402, (D84B, bit 2)
-	const EVENT_8EB                                  ; current 403, (D84B, bit 3)
+	const EVENT_JOHTO_ILEX_ESCAPE_LANE_383G                                  ; current 402, (D84B, bit 2)
+	const EVENT_JOHTO_ILEX_ESCAPE_VALID_383G                                  ; current 403, (D84B, bit 3)
 	const EVENT_8EC                                  ; current 404, (D84B, bit 4)
 	const EVENT_8ED                                  ; current 405, (D84B, bit 5)
 	const EVENT_AUTOWALKED_INTO_BRUNOS_ROOM          ; current 406, (D84B, bit 6)

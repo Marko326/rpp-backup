@@ -14,6 +14,8 @@
 ; All queried helpers preserve BC/DE/HL and return carry for Gold WATER.
 JohtoOverworldSurfDecision::
 	ld a, [wCurMapTileset]
+    cp JOHTO_ROUTE23
+    jp z, .shore
     cp JOHTO_MODERN
     jp z, .southModern
     cp JOHTO_ILEX_FOREST
@@ -114,6 +116,21 @@ JohtoOverworldSurfDecision::
 	jp c, .floorShore
 	jp .shore
 .route30
+    ld a, [wCurMap]
+    cp JOHTO_RUNTIME_MAP_HANDLE
+    jr nz, .originalWater383C
+    ld a, [wCurRegion]
+    cp MAP_REGION_JOHTO
+    jr nz, .originalWater383C
+    ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_23_LOCAL_ID
+    jr z, .noWater383E
+    cp JOHTO_VICTORY_ROAD_LOCAL_ID
+    jr nz, .originalWater383C
+.noWater383E
+    and a
+    ret
+.originalWater383C
 	call JohtoRoute30WaterAhead
 	jp .waterOrShore
 .route31
@@ -169,6 +186,8 @@ JohtoOverworldSurfDecision::
 
 .darkCave
     ld a, [wCurLocalMapID]
+    cp JOHTO_VICTORY_ROAD_LOCAL_ID
+    jp z, .victorySurf383C
     cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
     jp z, .dragonDen379B
     cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID
@@ -186,6 +205,9 @@ JohtoOverworldSurfDecision::
     jr .darkCaveDecision374L
 .originalDarkCave374L
     callab JohtoDarkCaveSurfDecision
+    jr .darkCaveDecision374L
+.victorySurf383C
+    callab JohtoVictoryRoadLand383C
     jr .darkCaveDecision374L
 .route26Family381E
     callab JohtoRoute26StepFromState381D

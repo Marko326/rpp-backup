@@ -77,7 +77,18 @@ JohtoRoute26CandidateStep381C::
     ; Only the three audited Route26 doors have a floor approach from south.
     ld a, h
     and a
+    jr z, .doorUp383C
+    cp 3
     jr nz, .blocked
+    ld a, b
+    and a
+    jr nz, .blocked
+    ld a, c
+    cp 9
+    jr z, .doorUp383C
+    cp 10
+    jr nz, .blocked
+.doorUp383C
     ld a, d
     cp PLAYER_DIR_UP
     jr nz, .blocked
@@ -183,6 +194,8 @@ JohtoRoute26CandidateWarpMode381C::
     cp 3
     ret nz
     ld a, b
+    and a
+    jr z, .gateNorth383C
     cp 17
     ret nz
     ld a, c
@@ -190,6 +203,18 @@ JohtoRoute26CandidateWarpMode381C::
     jr z, .down
     cp 10
     jr .downCheck
+.gateNorth383C
+    ld a, c
+    cp 9
+    jr z, .gateNorthDir383C
+    cp 10
+    ret nz
+.gateNorthDir383C
+    ld a, d
+    cp PLAYER_DIR_UP
+    ret nz
+    ld e, 2
+    ret
 .house
     ld a, b
     cp 7

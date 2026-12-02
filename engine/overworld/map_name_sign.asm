@@ -377,6 +377,10 @@ UpdateMapNameSign::
 	jp z, .johtoOlivine
 	cp JOHTO_ROUTE_40_LOCAL_ID
 	jp z, .johtoRoute40
+    cp JOHTO_ROUTE_23_LOCAL_ID
+    jp z, .johtoRoute23383E
+    cp JOHTO_VICTORY_ROAD_LOCAL_ID
+    jp z, .johtoVictoryRoad383C
     cp JOHTO_ROUTE_26_LOCAL_ID
     jp z, .johtoRoute26381E
     cp JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID
@@ -565,6 +569,14 @@ UpdateMapNameSign::
 	jr .johtoResolved
 ; REF-376N: four surface caves share 1F; connecting cave and Lugia
 ; chamber inherit the adjacent B1F/B2F via their Gold cave-mouth links.
+.johtoRoute23383E
+    ld hl, .JohtoRoute23Name
+    ld b, 0
+    ret
+.johtoVictoryRoad383C
+    ld hl, .JohtoVictoryRoadName
+    ld b, 0
+    ret
 .johtoRoute26381E
     ld hl, .JohtoRoute26Name
     ld b, 0
@@ -608,13 +620,13 @@ UpdateMapNameSign::
     ret
 .johtoRoute41
 	ld hl, .JohtoRoute41Name
-	jr .johtoResolved
+	jp .johtoResolved
 .johtoCianwood
 	ld hl, .JohtoCianwoodName
-	jr .johtoResolved
+	jp .johtoResolved
 .johtoRoute42
     ld hl, .JohtoRoute42Name
-    jr .johtoResolved
+    jp .johtoResolved
 .johtoMtMortar2F374O
     ld hl, .JohtoMtMortarName
     ld b, 2
@@ -1412,6 +1424,8 @@ UpdateMapNameSign::
 .JohtoIcePathName: db "Ice Path@"
 .JohtoWhirlIslandsName: db "Whirl Islands@"
 .JohtoRoute26Name: db "Route 26@"
+.JohtoVictoryRoadName: db "Victory Road@"
+.JohtoRoute23Name: db "Route 23@"
 .JohtoRoute27Name: db "Route 27@"
 .JohtoTohjoFallsName: db "Tohjo Falls@"
 .JohtoDragonDenName: db "Dragon's Den@"

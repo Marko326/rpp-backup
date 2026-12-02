@@ -59,5 +59,6 @@ INCLUDE "color/tilesets/johto_dragons_den_crystal.asm"
 INCLUDE "color/tilesets/johto_dragon_shrine.asm"
 INCLUDE "color/tilesets/johto_tohjo_falls.asm"
 INCLUDE "color/tilesets/johto_route27_house.asm"
+INCLUDE "color/tilesets/johto_route23.asm"
 MapPaletteAssignmentsEnd::
-ASSERT MapPaletteAssignmentsEnd - MapPaletteAssignments == (JOHTO_ROUTE27_HOUSE + 1) * $60
+ASSERT MapPaletteAssignmentsEnd - MapPaletteAssignments == (JOHTO_ROUTE23 + 1) * $60
