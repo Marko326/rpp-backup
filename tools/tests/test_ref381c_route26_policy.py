@@ -15,7 +15,7 @@ def model():
 C=json.loads((ROOT/STAGE/'REF381A_crystal_contract.json').read_text())
 STANDABLE={0,3,4,5,8,9,11,14}
 DIRS={8:(0,-1),4:(0,1),2:(-1,0),1:(1,0)}
-CLOSED={(v['x'],v['y']) for v in C['maps']['VICTORY_ROAD_GATE']['warps'] if v['target'] not in C['maps']}
+CLOSED={(v['x'],v['y']) for v in C['maps']['VICTORY_ROAD_GATE']['warps'] if v['target'] not in C['maps'] and v['target']!='VICTORY_ROAD'}
 
 def test_reciprocal_seam_all_byte_rows(model):
     for y in range(256):
@@ -41,7 +41,7 @@ def test_every_local_direction(model,profile):
         t=raw(nx,ny)
         if t==2:return 2
         if t==3 and d==4:return 1
-        if t==11 and (profile!=0 or d!=8):return 1
+        if t==11 and (d!=8 or not (profile==0 or profile==3 and (nx,ny) in {(9,0),(10,0)})):return 1
         return 0 if t in STANDABLE else 1
     for y in range(h):
         for x in range(w):
@@ -57,7 +57,7 @@ def test_warp_exact_cells_all_directions(model,profile):
     for y in range(h):
         for x in range(w):
             for d in DIRS:
-                e=(2 if profile==0 else 1) if (x,y) in active and d==(8 if profile==0 else 4) else 0
+                e=2 if profile==3 and (x,y) in {(9,0),(10,0)} and d==8 else (2 if profile==0 else 1) if (x,y) in active and d==(8 if profile==0 else 4) else 0
                 r,_,_=model.run('JohtoRoute26CandidateWarpMode381C',dict(a=profile,b=y,c=x,d=d));assert r['e']==e
 
 def test_bad_profile_direction(model):

@@ -1,3 +1,16 @@
+# CLEAN REF-383@ 正式收口安装入口
+
+实际用户 REF-383M.patch，分支 `常规功能备份`，正式 HEAD REF-382 `a192fdbd90ef7cd3a68c8672f21783f87a3bea7b`；88 个文件目标 blob 与已交付383M一致。正式目标 REF-383@；模式 A（3 PATCH + 2 TXT），不代编译、链接、Commit/Push。
+
+- `01_REF-383M_to_CLEAN_REF-383_INCREMENTAL.patch`：已应用383M的实际工作区→完整清理。
+- `03_HEAD_a192fdbd_to_CLEAN_REF-383_FULL.patch`：干净382 HEAD→同一完整清理。01/03互斥，先 `git apply --check` 再应用其一。
+- `02_CLEAN_REF-383_TOOL_REVERSE.patch`：完整清理→仅功能，暂撤离线审计、测试、参考资料与维护文档；按功能日志提交，再 `git apply -R 02_CLEAN_REF-383_TOOL_REVERSE.patch` 恢复工具，按工具日志提交。两笔均保留 REF-383@。
+- 用户自行核对 `git rev-parse HEAD`、`git status --short`、新 ROM/MAP、ROM0≥64B 和设备回归。
+
+详见 `docs/CLEAN_REF383_FINAL_ACCEPTANCE.md`。以下为历史安装入口。
+
+---
+
 # CLEAN REF-382@ 正式收口安装入口（单笔提交）
 
 本轮以用户上传的 REF-382A Worktree 为当前状态，正式基线为分支 `常规功能备份`、HEAD `f0e46be893eb3c54dab8ee9dd3809a09dea99418`（REF-381）。用户明确要求将本轮功能、专项测试与配套清理文档合并为一笔提交，因此本轮按单提交例外执行，不制作工具反向隔离补丁。

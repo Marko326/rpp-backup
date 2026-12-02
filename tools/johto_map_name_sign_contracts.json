@@ -616,6 +616,20 @@
       "id": "JOHTO_VICTORY_ROAD_GATE_LOCAL_ID",
       "role": "neutral",
       "town_map_name": "Route 26"
+    },
+    {
+      "id": "JOHTO_VICTORY_ROAD_LOCAL_ID",
+      "role": "named",
+      "name": "Victory Road",
+      "town_map_name": "Victory Road",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_ROUTE_23_LOCAL_ID",
+      "role": "named",
+      "name": "Route 23",
+      "town_map_name": "Route 23",
+      "floor_tag": "0"
     }
   ]
 }

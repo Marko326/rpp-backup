@@ -1,0 +1,419 @@
+{
+  "activation_policy": {
+    "arrival_only_ordinal": 9,
+    "gate_north": "closed until live integration",
+    "ladder_ordinals": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "north_exit": "closed until Route23 is active",
+    "north_exit_ordinal": 10,
+    "pit_source_ordinal": 8
+  },
+  "assets": {
+    "VictoryRoad.crystal.blk": "95c5e781219e04818c708561c9b53e596adae9a04ccad0b24b0e19bd6706e9da",
+    "VictoryRoad.crystal_roles.bin": "ef90641d98470393157e3273fa3c8767b4eb4fc53fc120ad24a0d958c51a4d19",
+    "VictoryRoad.gold.blk": "95c5e781219e04818c708561c9b53e596adae9a04ccad0b24b0e19bd6706e9da",
+    "VictoryRoad.gold_roles.bin": "ef90641d98470393157e3273fa3c8767b4eb4fc53fc120ad24a0d958c51a4d19"
+  },
+  "editions": {
+    "crystal": {
+      "atlas_sha256": "01b0d299482c98724420b4dc0642a20ac57c4b3662754325f098dceef4de391e",
+      "border": 29,
+      "counts": {
+        "CAVE": 1,
+        "FLOOR": 671,
+        "HOP_DOWN": 8,
+        "HOP_LEFT": 4,
+        "HOP_RIGHT": 4,
+        "LADDER": 6,
+        "PIT": 1,
+        "UP_WALL": 59,
+        "WALL": 685,
+        "WARP_CARPET_DOWN": 1
+      },
+      "gate_north": [
+        {
+          "ordinal": 1,
+          "target": "VICTORY_ROAD",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "ordinal": 1,
+          "target": "VICTORY_ROAD",
+          "x": 10,
+          "y": 0
+        }
+      ],
+      "gfx_sha256": "62cfddef2094a16f5003bc2ad0587ef96650cb033c97684c31e1a90656a8c570",
+      "layout_path": "maps/VictoryRoad.blk",
+      "palette_sha256": "afd03028313b538f890c261fa755ea2c8c1389d13394def30b74e6e3e40773a1",
+      "profile": "TILESET_CAVE, CAVE, LANDMARK_VICTORY_ROAD, MUSIC_VICTORY_ROAD, TRUE, PALETTE_NITE, FISHGROUP_SHORE",
+      "route23_return": {
+        "ordinal": 10,
+        "target": "VICTORY_ROAD",
+        "x": 9,
+        "y": 13
+      },
+      "size": [
+        10,
+        36
+      ],
+      "used_blocks": [
+        2,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        40,
+        41,
+        42,
+        43,
+        49,
+        54,
+        57,
+        59,
+        60,
+        63
+      ],
+      "used_tiles": [
+        1,
+        5,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        21,
+        22,
+        23,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        48,
+        49,
+        54,
+        55,
+        56,
+        57
+      ],
+      "warps": [
+        {
+          "ordinal": 5,
+          "role": "WARP_CARPET_DOWN",
+          "target": "VICTORY_ROAD_GATE",
+          "x": 9,
+          "y": 67
+        },
+        {
+          "ordinal": 3,
+          "role": "LADDER",
+          "target": "VICTORY_ROAD",
+          "x": 1,
+          "y": 49
+        },
+        {
+          "ordinal": 2,
+          "role": "LADDER",
+          "target": "VICTORY_ROAD",
+          "x": 1,
+          "y": 35
+        },
+        {
+          "ordinal": 5,
+          "role": "LADDER",
+          "target": "VICTORY_ROAD",
+          "x": 13,
+          "y": 31
+        },
+        {
+          "ordinal": 4,
+          "role": "LADDER",
+          "target": "VICTORY_ROAD",
+          "x": 13,
+          "y": 17
+        },
+        {
+          "ordinal": 7,
+          "role": "LADDER",
+          "target": "VICTORY_ROAD",
+          "x": 17,
+          "y": 33
+        },
+        {
+          "ordinal": 6,
+          "role": "LADDER",
+          "target": "VICTORY_ROAD",
+          "x": 17,
+          "y": 19
+        },
+        {
+          "ordinal": 9,
+          "role": "PIT",
+          "target": "VICTORY_ROAD",
+          "x": 0,
+          "y": 11
+        },
+        {
+          "ordinal": 8,
+          "role": "FLOOR",
+          "target": "VICTORY_ROAD",
+          "x": 0,
+          "y": 27
+        },
+        {
+          "ordinal": 3,
+          "role": "CAVE",
+          "target": "ROUTE_23",
+          "x": 13,
+          "y": 5
+        }
+      ]
+    },
+    "gold": {
+      "atlas_sha256": "170c22e8ce99451de10475d4bd284d3c0a01a8d53eb220baacefc013144e0e34",
+      "border": 29,
+      "counts": {
+        "CAVE": 1,
+        "FLOOR": 671,
+        "HOP_DOWN": 8,
+        "HOP_LEFT": 4,
+        "HOP_RIGHT": 4,
+        "LADDER": 6,
+        "PIT": 1,
+        "UP_WALL": 59,
+        "WALL": 685,
+        "WARP_CARPET_DOWN": 1
+      },
+      "gate_north": [
+        {
+          "ordinal": 1,
+          "target": "VICTORY_ROAD",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "ordinal": 1,
+          "target": "VICTORY_ROAD",
+          "x": 10,
+          "y": 0
+        }
+      ],
+      "gfx_sha256": "62cfddef2094a16f5003bc2ad0587ef96650cb033c97684c31e1a90656a8c570",
+      "layout_path": "maps/VictoryRoad.blk",
+      "palette_sha256": "e4ad85344f948e2747aec13d802ac638e55ed4c85e2a639378ae2baf95a7fbb5",
+      "profile": "TILESET_CAVE, CAVE, LANDMARK_VICTORY_ROAD, MUSIC_VICTORY_ROAD, TRUE, PALETTE_NITE, FISHGROUP_SHORE",
+      "route23_return": {
+        "ordinal": 10,
+        "target": "VICTORY_ROAD",
+        "x": 9,
+        "y": 13
+      },
+      "size": [
+        10,
+        36
+      ],
+      "used_blocks": [
+        2,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        40,
+        41,
+        42,
+        43,
+        49,
+        54,
+        57,
+        59,
+        60,
+        63
+      ],
+      "used_tiles": [
+        1,
+        5,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        21,
+        22,
+        23,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        48,
+        49,
+        54,
+        55,
+        56,
+        57
+      ],
+      "warps": [
+        {
+          "ordinal": 5,
+          "role": "WARP_CARPET_DOWN",
+          "target": "VICTORY_ROAD_GATE",
+          "x": 9,
+          "y": 67
+        },
+        {
+          "ordinal": 3,
+          "role": "LADDER",
+          "target": "VICTORY_ROAD",
+          "x": 1,
+          "y": 49
+        },
+        {
+          "ordinal": 2,
+          "role": "LADDER",
+          "target": "VICTORY_ROAD",
+          "x": 1,
+          "y": 35
+        },
+        {
+          "ordinal": 5,
+          "role": "LADDER",
+          "target": "VICTORY_ROAD",
+          "x": 13,
+          "y": 31
+        },
+        {
+          "ordinal": 4,
+          "role": "LADDER",
+          "target": "VICTORY_ROAD",
+          "x": 13,
+          "y": 17
+        },
+        {
+          "ordinal": 7,
+          "role": "LADDER",
+          "target": "VICTORY_ROAD",
+          "x": 17,
+          "y": 33
+        },
+        {
+          "ordinal": 6,
+          "role": "LADDER",
+          "target": "VICTORY_ROAD",
+          "x": 17,
+          "y": 19
+        },
+        {
+          "ordinal": 9,
+          "role": "PIT",
+          "target": "VICTORY_ROAD",
+          "x": 0,
+          "y": 11
+        },
+        {
+          "ordinal": 8,
+          "role": "FLOOR",
+          "target": "VICTORY_ROAD",
+          "x": 0,
+          "y": 27
+        },
+        {
+          "ordinal": 3,
+          "role": "CAVE",
+          "target": "ROUTE_23",
+          "x": 13,
+          "y": 5
+        }
+      ]
+    }
+  },
+  "fixed_id": 206,
+  "role_encoding": [
+    "WALL",
+    "FLOOR",
+    "UP_WALL",
+    "HOP_DOWN",
+    "HOP_LEFT",
+    "HOP_RIGHT",
+    "LADDER",
+    "PIT",
+    "WARP_CARPET_DOWN",
+    "CAVE"
+  ],
+  "stage": "REF-383A_INACTIVE"
+}

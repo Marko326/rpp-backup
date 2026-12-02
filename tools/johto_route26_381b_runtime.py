@@ -181,7 +181,7 @@ ret'''),'role lookup control flow/bounds')
                 require(at(x+dx,y+dy)=='WALL' and at(x+dx*2,y+dy*2) in ('FLOOR','TALL_GRASS','HOP_DOWN','HOP_DOWN_LEFT','LADDER'),'hop landing unsafe')
                 hops.append(f'db {x}, {y}, PLAYER_DIR_{d}')
     require(body(roles_asm,'JohtoRoute26Hops381B')==hops+['db $ff'],'ledge table mismatch')
-    gate=maps['VICTORY_ROAD_GATE']; closed=[f'db {v["y"]}, {v["x"]}' for v in gate['warps'] if v['target'] not in maps]
+    gate=maps['VICTORY_ROAD_GATE']; closed=[f'db {v["y"]}, {v["x"]}' for v in gate['warps'] if v['target'] not in maps and v['target'] != 'VICTORY_ROAD']
     require(body(roles_asm,'JohtoRoute26GateClosedExits381B')==closed+['db $ff'],'external gate exit closure mismatch')
     require(body(roles_asm,'JohtoRoute26GateExternalExit381B')==instructions('''push hl
 ld hl, JohtoRoute26GateClosedExits381B
@@ -265,6 +265,6 @@ def main():
     if not __debug__:p.exit(1,'[FAIL] optimized Python not supported\n')
     try: result=audit(a.root)
     except (OSError,ValueError,KeyError,IndexError) as exc:p.exit(1,f'[FAIL] {exc}\n')
-    print(f'[PASS] 4 active headers, 15 original Warp records, raw roles, 48 directed hops, 6 closed gate exits; {result}')
+    print(f'[PASS] 4 active headers, 15 original Warp records, raw roles, 48 directed hops, 4 closed gate exits; {result}')
 
 if __name__=='__main__':main()

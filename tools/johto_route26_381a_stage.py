@@ -96,6 +96,7 @@ def audit(root, crystal=None):
     routes=registered_routes((root/'engine/johto_pilot_runtime.asm').read_text())
     pattern=r'JOHTO_(?:ROUTE_26(?:_HEAL_HOUSE)?|DAY_OF_WEEK_SIBLINGS_HOUSE|VICTORY_ROAD_GATE)_LOCAL_ID'
     expected=[f'MAP_REGION_JOHTO,JOHTO_{sym}_LOCAL_ID,{i},MAP_REGION_JOHTO,JOHTO_{w["target"]}_LOCAL_ID' for sym,m in contract['maps'].items() for i,w in enumerate(m['warps']) if w['target'] in contract['maps']]
+    expected += [f'MAP_REGION_JOHTO,JOHTO_VICTORY_ROAD_GATE_LOCAL_ID,{i},MAP_REGION_JOHTO,JOHTO_VICTORY_ROAD_LOCAL_ID' for i in (4,5)] + ['MAP_REGION_JOHTO,JOHTO_VICTORY_ROAD_LOCAL_ID,0,MAP_REGION_JOHTO,JOHTO_VICTORY_ROAD_GATE_LOCAL_ID']
     require(sorted(r for r in routes if re.search(pattern,r))==sorted(expected),'family Warp registration mismatch')
     source=(root/'data/johto_pilot_source_resources.asm').read_text()
     rows=source.split('JohtoPilotSourceRecords::',1)[1].split('JohtoPilotSourceRecordsEnd::',1)[0]

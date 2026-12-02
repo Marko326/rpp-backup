@@ -57,7 +57,7 @@ def audit(root: Path = ROOT, *, overrides: dict[str, str] | None = None, gold: P
           'cp JOHTO_ICE_PATH_1F_LOCAL_ID' in dispatch,
           'other cave / Ice Path bike paths must survive')
     branch = section.split('\n.burnedTowerBike\n', 1)[1].split('\n.icePathBike\n', 1)[0]
-    check(bool(re.search(r'ld a, \[wWalkBikeSurfState\]\s+cp 1\s+jr z, \.allowed\s+callab JohtoBurnedTowerB1FBikeFloorAllowed374D\s+ret', branch)),
+    check(bool(re.search(r'ld a, \[wWalkBikeSurfState\]\s+cp 1\s+(?:jr|jp) z, \.allowed\s+callab JohtoBurnedTowerB1FBikeFloorAllowed374D\s+ret', branch)),
           'mounted cave transfer preserved; new mount calls B1F floor guard')
     check('johtoBurnedTower' not in section.split('\n.darkCaveBike\n',1)[1].split('\n.burnedTowerBike\n',1)[0],
           'dark-cave logic must remain independent')
@@ -91,8 +91,7 @@ def test_negative_injections(root: Path = ROOT, gold: Path | None = None) -> int
     injections = [
         ({BIKE: bike.replace('cp JOHTO_BURNED_TOWER_B1F_LOCAL_ID\n\tjp z, .burnedTowerBike',
                                    'cp JOHTO_BURNED_TOWER_1F_LOCAL_ID\n\tjp z, .burnedTowerBike', 1)}, '1F wrongly allowed'),
-        ({BIKE: bike.replace('cp 1\n\tjr z, .allowed\n\tcallab JohtoBurnedTowerB1FBikeFloorAllowed374D',
-                                   'cp 1\n\tjr z, .allowed\n\tjr .allowed\n\tcallab JohtoBurnedTowerB1FBikeFloorAllowed374D', 1)}, 'new mount bypasses floor'),
+        ({BIKE: re.sub(r'(cp 1\n\t(?:jr|jp) z, \.allowed\n)(\tcallab JohtoBurnedTowerB1FBikeFloorAllowed374D)', r'\1\tjp .allowed\n\2', bike, count=1)}, 'new mount bypasses floor'),
         ({B1F: below.replace('call JohtoBurnedTowerB1FGetRoleAtBC\n    pop hl\n    pop bc\n    and a ; zero only for Gold FLOOR role',
                                    'ld a, 0 ; forged floor\n    pop hl\n    pop bc\n    and a ; zero only for Gold FLOOR role', 1)}, 'wrong role lookup'),
         ({B1F: below.replace('and a ; zero only for Gold FLOOR role\n    jr z, .allowed',

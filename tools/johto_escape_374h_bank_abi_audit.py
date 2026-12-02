@@ -45,7 +45,7 @@ def audit(root: Path) -> list[str]:
     test(re.search(pattern,call) is not None, 'wrong source/target register ABI or unbalanced DE/BC/HL saves')
     func=helper.split('JohtoEscapeRememberOutdoorSource374G::',1)[-1].split('JohtoEscapeIsTarget374G::',1)[0]
     test('In: D=stable source ID, E=stable destination ID' in helper, 'source-register contract documentation missing')
-    test(func.count('ld a, d') == 6 and 'ld a, c' not in func, 'source resolver reads the Bankswitch-clobbered C')
+    test(func.count('ld a, d') == 8 and 'ld a, c' not in func, 'source resolver reads the Bankswitch-clobbered C')
     test('ld a, e' in func, 'destination is no longer read from preserved E')
     test('callab JohtoEscapeAllowed374G' in item and 'ItemUseEscapeRope:' in item and
          'call CanUseEscapeRope' in item, 'Escape Rope and Dig no longer share gate')

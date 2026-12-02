@@ -21,7 +21,11 @@ def test_current_gate_runs_real_source_checks_including_warp_and_waterfall(monke
 
     monkeypatch.setattr(gate, 'run_command', record)
     assert gate.main(['--skip-pytest']) == 0
-    assert len(observed) == 28
+    assert len(observed) == 32
+    assert any("--town-map-only" in command and "tools/johto_pilot_migration_audit.py" in command for _, command in observed)
+    assert any("tools/johto_burned_tower_bike_374d_audit.py" in command for _, command in observed)
+    assert any("tools/johto_victory_road_383a_stage.py" in command for _, command in observed)
+    assert any("tools/johto_victory_road_383b_runtime.py" in command for _, command in observed)
     names = ' '.join(label for label, _ in observed)
     assert 'Crystal Route26 family active source and original topology' in names
     assert any('tools/johto_route26_381a_stage.py' in command for _, command in observed)

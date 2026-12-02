@@ -16,9 +16,9 @@ def live():
 
 def test_active_route26_family(live):
     audit(ROOT)
-    ids=active_ids((ROOT/'data/johto_stable_id_slots.asm').read_text());assert len(ids)==92
+    ids=active_ids((ROOT/'data/johto_stable_id_slots.asm').read_text());assert len(ids)==94
     assert [ids[i] for i in (192,194,195,223)]==[88,89,90,91]
-    assert len(registered_routes((ROOT/'engine/johto_pilot_runtime.asm').read_text()))==273
+    assert len(registered_routes((ROOT/'engine/johto_pilot_runtime.asm').read_text()))==286
     headers=(ROOT/'data/johto_header_descriptors.asm').read_text()
     for label in ('JohtoRoute27ConnectedHeader381D','JohtoRoute26ConnectedHeader381D','JohtoRoute26HealHouseRuntimeHeader381B','JohtoRoute26SiblingsHouseRuntimeHeader381B','JohtoVictoryRoadGateRuntimeHeader381B'):
         assert headers.count('dw '+label+'\n')==1 and headers.count('db BANK('+label+')')==1
@@ -40,9 +40,9 @@ def test_live_edge_land_warp_and_bike(live,profile,ident):
             role=raw[y*w+x]
             state=s.world(ident,x,y)
             assert s.run('JohtoRoute26Bike381E',memory=state)[1]==(profile in (0,3) and role in STANDABLE and not (profile==3 and (x,y) in CLOSED))
-            assert s.run('JohtoRoute26Arrival381E',memory=state)[0]['e']==(128 if profile==0 and (x,y) in active else 0)
+            assert s.run('JohtoRoute26Arrival381E',memory=state)[0]['e']==(128 if (profile==0 and (x,y) in active or profile==3 and (x,y) in {(9,0),(10,0)}) else 0)
             for d,(dx,dy) in DIRS.items():
-                warp=(2 if profile==0 else 1) if (x,y) in active and d==(8 if profile==0 else 4) else 0
+                warp=2 if profile==3 and (x,y) in {(9,0),(10,0)} and d==8 else (2 if profile==0 else 1) if (x,y) in active and d==(8 if profile==0 else 4) else 0
                 ref=s.run('JohtoRoute26CandidateStep381C',dict(a=profile,b=y,c=x,d=d))[0]['e']
                 for mode in (0,2):
                     state=s.world(ident,x,y,d,mode)
@@ -54,7 +54,7 @@ def test_live_edge_land_warp_and_bike(live,profile,ident):
                     assert s.run('JohtoRoute26WaterAhead381E',memory=state)[1]==(ref==2)
                     assert s.run('JohtoRoute26WarpDispatch381E',memory=state)[0]['e']==(2 if warp==2 else 1)
                     assert s.run('JohtoRoute26Carpet381E',memory=state)[0]['e']==(1 if warp==1 else 0)
-                    assert s.run('JohtoRoute26Approach381E',memory=state)[0]['e']==int(profile==0 and d==8 and ref==0 and (x,y-1) in active)
+                    assert s.run('JohtoRoute26Approach381E',memory=state)[0]['e']==int(d==8 and ref==0 and (profile==0 and (x,y-1) in active or profile==3 and (x,y-1) in {(9,0),(10,0)}))
 
 @pytest.mark.parametrize('ident,region,handle',[(192,0,0xfc),(194,1,1),(0,1,0xfc),(224,1,0xfc)])
 def test_wrong_map_identity(live,ident,region,handle):
@@ -68,9 +68,9 @@ def test_wrong_map_identity(live,ident,region,handle):
 
 
 @pytest.mark.parametrize('path,label,old,new,expected', [
-    ('home/rom0_relief_349.asm', '.icePathB1FBike', 'jp z, .allowed', 'jr z, .allowed', -138),
+    ('home/rom0_relief_349.asm', '.icePathB1FBike', 'jp z, .allowed', 'jr z, .allowed', -170),
     ('engine/johto_land_collision_gateway_272.asm', '.icePathB2FBlackthorn',
-     'jp nz, .allowJump', 'jr nz, .allowJump', 143),
+     'jp nz, .allowJump', 'jr nz, .allowJump', 173),
 ])
 def test_romx_dispatch_jr_reach_rejects_original_381e_regression(path,label,old,new,expected):
     from asm_symbol_preflight import check_dispatch_relative_branches

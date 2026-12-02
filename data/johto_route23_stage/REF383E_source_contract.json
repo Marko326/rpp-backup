@@ -1,0 +1,100 @@
+{
+  "fixed_id": 214,
+  "slot": 93,
+  "size": [
+    10,
+    9
+  ],
+  "border": 15,
+  "role_encoding": [
+    "WALL",
+    "FLOOR",
+    "UP_WALL",
+    "WARP_CARPET_DOWN",
+    "DOOR"
+  ],
+  "editions": {
+    "gold": {
+      "profile": "TILESET_KANTO, TOWN, LANDMARK_ROUTE_23, MUSIC_INDIGO_PLATEAU, FALSE, PALETTE_AUTO, FISHGROUP_SHORE",
+      "warps": [
+        {
+          "x": 9,
+          "y": 5,
+          "target": "INDIGO_PLATEAU_POKECENTER_1F",
+          "ordinal": 1
+        },
+        {
+          "x": 10,
+          "y": 5,
+          "target": "INDIGO_PLATEAU_POKECENTER_1F",
+          "ordinal": 2
+        },
+        {
+          "x": 9,
+          "y": 13,
+          "target": "VICTORY_ROAD",
+          "ordinal": 10
+        },
+        {
+          "x": 10,
+          "y": 13,
+          "target": "VICTORY_ROAD",
+          "ordinal": 10
+        }
+      ],
+      "sha256": {
+        "maps/Route23.blk": "75e6959ce93fcf4f073a1a15aaeaf72a02eb15af81c7f59a9516cbb7e82ba26a",
+        "maps/Route23.asm": "bbc210a1d37a5071e64ca889f108bd2b579903acad3d7e078fd0f4d85e306c18",
+        "data/tilesets/kanto_metatiles.bin": "6971a03dd9a91ebc54e69482bb87b11e58c635100dd556413b5fba67c36a835a",
+        "data/tilesets/kanto_collision.asm": "b144ec627ee1aa2a45565ee19614bc3c879bdc94b037e74b3bb4032778ef66f0",
+        "gfx/tilesets/kanto.png": "e40c749b64654a78559221008f245731456fec00665fa2c48324aabfe5176033",
+        "gfx/tilesets/kanto_palette_map.asm": "fbb8247368ab91908524df46ed9e6172b6284a368894693ba5bfe5ce193548e2"
+      }
+    },
+    "crystal": {
+      "profile": "TILESET_KANTO, TOWN, LANDMARK_ROUTE_23, MUSIC_INDIGO_PLATEAU, FALSE, PALETTE_AUTO, FISHGROUP_SHORE",
+      "warps": [
+        {
+          "x": 9,
+          "y": 5,
+          "target": "INDIGO_PLATEAU_POKECENTER_1F",
+          "ordinal": 1
+        },
+        {
+          "x": 10,
+          "y": 5,
+          "target": "INDIGO_PLATEAU_POKECENTER_1F",
+          "ordinal": 2
+        },
+        {
+          "x": 9,
+          "y": 13,
+          "target": "VICTORY_ROAD",
+          "ordinal": 10
+        },
+        {
+          "x": 10,
+          "y": 13,
+          "target": "VICTORY_ROAD",
+          "ordinal": 10
+        }
+      ],
+      "sha256": {
+        "maps/Route23.blk": "75e6959ce93fcf4f073a1a15aaeaf72a02eb15af81c7f59a9516cbb7e82ba26a",
+        "maps/Route23.asm": "bbc210a1d37a5071e64ca889f108bd2b579903acad3d7e078fd0f4d85e306c18",
+        "data/tilesets/kanto_metatiles.bin": "6971a03dd9a91ebc54e69482bb87b11e58c635100dd556413b5fba67c36a835a",
+        "data/tilesets/kanto_collision.asm": "b144ec627ee1aa2a45565ee19614bc3c879bdc94b037e74b3bb4032778ef66f0",
+        "gfx/tilesets/kanto.png": "e40c749b64654a78559221008f245731456fec00665fa2c48324aabfe5176033",
+        "gfx/tilesets/kanto_palette_map.asm": "26c202ebebbf38f6ee0b4fae8022a4c71b2595fc710171b891fb58fc33cb42b9"
+      }
+    }
+  },
+  "assets": {
+    "data/johto_route23_stage/Route23.gold.blk": "75e6959ce93fcf4f073a1a15aaeaf72a02eb15af81c7f59a9516cbb7e82ba26a",
+    "data/johto_route23_stage/Route23.gold_roles.bin": "0c611d4595449ca85b7546a9a8463a8d501f7808ed21a913353136f2afa69851",
+    "data/johto_route23_stage/Route23.move_masks.bin": "0eac418594f6e2c0e7bfbf8f0fb5044746b8fb21152a329f0eeee74870096e39",
+    "gfx/tilesets/johto_route23.bin": "d5895a7512b287e149d49282d49ffdd70b805f0b6cf6a22deb7cbeb05e4cdd1b",
+    "gfx/blocksets/johto_route23.bst": "6971a03dd9a91ebc54e69482bb87b11e58c635100dd556413b5fba67c36a835a",
+    "color/tilesets/johto_route23.asm": "59acbc900873f5688a59a5cc765688b33aa55fefd153de9fb849ec97b3988630"
+  }
+}

@@ -528,6 +528,148 @@ def check_johto_gate_name_sign(source: str) -> bool:
     return bool(neutral_ok and resolve_ok and copy_ok and names_ok)
 
 
+def town_map_legend_issues(landmarks, defined_names):
+    """Return overflow labels and duplicate (Y,X) browse anchors."""
+    overflow = []
+    for _, _, label in landmarks:
+        value = defined_names.get(label, "")
+        lines = value.removesuffix("@").split("_")
+        if len(lines) > 2 or any(not line or len(line) > 11 for line in lines):
+            overflow.append(label)
+    coords = [(y, x) for y, x, _ in landmarks]
+    duplicates = sorted({point for point in coords if coords.count(point) > 1})
+    return overflow, duplicates
+
+
+def audit_town_map_tables(project: Path, errors: list[str], checks: list[dict]) -> None:
+    """Current Town Map contract, also used by the historical migration audit."""
+    # A new active slot must be reflected in *all* Town Map tables, not only
+    # headers, music, and runtime profiles. This was missed for Route32 in 245
+    # and rgbasm later failed both length ASSERTs before linking a ROM.
+    try:
+        constants = _equates(project)
+        active_count = constants.get("NUM_JOHTO_ACTIVE_MAPS")
+        runtime = _read(project, "engine/johto_pilot_runtime.asm")
+        fly = _read(project, "engine/fly_town_map_helpers.asm")
+        browse = _read(project, "engine/johto_pilot_town_map_browse.asm")
+        map_names = _read(project, "text/map_names.asm")
+
+        def parse_map_pairs(source: str, first: str, last: str) -> list[tuple[int, int, str]]:
+            body = _section(source, first, last)
+            lines = [line.split(";", 1)[0].strip() for line in body.splitlines()]
+            lines = [line for line in lines if line]
+            if len(lines) % 2:
+                raise ValueError(f"{first}: uneven db/dw table rows")
+            rows = []
+            for position in range(0, len(lines), 2):
+                xy = re.fullmatch(r"db\s+(\d+)\s*,\s*(\d+)", lines[position])
+                name = re.fullmatch(r"dw\s+([A-Za-z_][A-Za-z_0-9]*)", lines[position + 1])
+                if not xy or not name:
+                    raise ValueError(f"{first}: bad map entry near row {position // 2}: {lines[position:position+2]}")
+                rows.append((int(xy.group(1)), int(xy.group(2)), name.group(1)))
+            return rows
+
+        displayed = parse_map_pairs(fly, "JohtoPilotTownMapEntries", "JohtoPilotTownMapEntriesEnd")
+        landmarks = parse_map_pairs(browse, "JohtoBrowseEntries", "JohtoBrowseEntriesEnd")
+        browse_index_body = _section(fly, "JohtoPilotTownMapBrowseIndexBySlot", "JohtoPilotTownMapBrowseIndexBySlotEnd")
+        browse_indices = []
+        for line in browse_index_body.splitlines():
+            code = line.split(";", 1)[0].strip()
+            if not code:
+                continue
+            if not code.startswith("db "):
+                raise ValueError(f"browse index: non-db row: {code}")
+            browse_indices.extend(int(token.strip(), 0) for token in code[3:].split(","))
+
+        profiles = _section(runtime, "JohtoPilotMapProfiles", "JohtoPilotMapProfilesEnd")
+        profile_indices = []
+        for line in profiles.splitlines():
+            code = line.split(";", 1)[0].strip()
+            if not code:
+                continue
+            match = re.fullmatch(r"johto_map_profile\s+[01]\s*,\s*(\d+)\s*,\s*[^,]+\s*,\s*[^,]+", code)
+            if not match:
+                raise ValueError(f"unexpected johto_map_profile row: {code}")
+            profile_indices.append(int(match.group(1)))
+
+        # Copy of all names used by the two tables, including expansion-bank
+        # labels. Compare the actual name bytes and coordinates, not only count.
+        defined_names = {}
+        for source in (map_names, fly, browse):
+            for label, value in re.findall(
+                r'(?m)^([A-Za-z_][A-Za-z_0-9]*)::?\s*\n?\s*db\s+"([^"]*)"', source
+            ):
+                defined_names[label] = value
+        good = (active_count is not None and len(displayed) == active_count and
+                len(browse_indices) == active_count and len(profile_indices) == active_count and
+                len(landmarks) == constants.get("JOHTO_TOWNMAP_LANDMARK_COUNT", 45))
+        mismatches = []
+        for slot, (coord_y, coord_x, name) in enumerate(displayed):
+            if slot >= len(profile_indices) or slot >= len(browse_indices):
+                good = False
+                mismatches.append(slot)
+                continue
+            landmark = browse_indices[slot]
+            if not (0 <= landmark < len(landmarks)) or landmark != profile_indices[slot]:
+                good = False
+                mismatches.append(slot)
+                continue
+            expected_y, expected_x, expected_name = landmarks[landmark]
+            # REF-379 deliberately gives Crystal Dragon Shrine its own physical
+            # name but uses Gold Dragon's Den as the public geographic landmark.
+            # Only this exact slot/index/name pair is exempt from name equality.
+            shrine_alias = (slot == 84 and landmark == 40 and
+                            name == "JohtoPilotDragonShrineName" and
+                            expected_name == "JohtoBrowseDragonsDenName" and
+                            defined_names.get(name) == "Dragon Shrine@" and
+                            defined_names.get(expected_name) == "Dragon's_Den@")
+            same_name = (name in defined_names and expected_name in defined_names and
+                         defined_names[name].replace("_", " ") == defined_names[expected_name].replace("_", " "))
+            if (coord_y, coord_x) != (expected_y, expected_x) or not (same_name or shrine_alias):
+                good = False
+                mismatches.append(slot)
+        _check(errors, checks, "active_slot_town_map_tables", good,
+               f"active={active_count}, town entries={len(displayed)}, browse indices={len(browse_indices)}, "
+               f"profiles={len(profile_indices)}, landmarks={len(landmarks)}, mismatched slots={mismatches}; "
+               "each slot must match geographic landmark, coordinates, and name (exact REF-379 shrine alias only)")
+        # A safe buffer is not enough: the actual legend is only 11 columns x 2 rows.
+        # Preserve the original close-but-distinct Gold landmarks; reject exact duplicate anchors.
+        overflow, duplicates = town_map_legend_issues(landmarks, defined_names)
+        _check(errors, checks, "johto_town_map_legend_dimensions", not overflow,
+               f"11 columns x 2 rows; overflowing/empty landmarks={overflow}")
+        _check(errors, checks, "johto_town_map_unique_anchors", not duplicates,
+               f"duplicate browse anchors (Y,X)={duplicates}")
+        # Town Map's Johto loader must preserve the shared 30-byte wBuffer
+        # (wram.asm) even for a malformed pointer/string.  At most 29 visible
+        # characters may be copied before the guaranteed in-bounds '@'.
+        # Keep the separate static check on the actual landmark literals:
+        # truncating a shipping name would otherwise be a hidden regression.
+        browse_loader = _section(browse, "LoadJohtoBrowseEntry", "GetCurrentMapNameForSaveScreen")
+        invalid_names = [label for _, _, label in landmarks
+                         if label not in defined_names or
+                         not defined_names[label].endswith("@") or
+                         defined_names[label].count("@") != 1 or
+                         len(defined_names[label]) > 30]
+        # Strip comments, not instructions: assembly annotations may be inserted
+        # between instructions without changing the safety contract.
+        browse_loader_instructions = re.sub(r"(?m);[^\n]*$", "", browse_loader)
+        bounded_copy = re.search(
+            r'(?s)ld de, wBuffer\s+push bc\s+ld b, 29\s+'
+            r'\.copyName\s+ld a, \[hli\]\s+cp "@"\s+'
+            r'jr z, \.terminateName\s+ld \[de\], a\s+inc de\s+'
+            r'dec b\s+jr nz, \.copyName\s+'
+            r'\.terminateName\s+ld a, "@"\s+ld \[de\], a\s+'
+            r'pop bc\s+pop de\s+ret\b',
+            browse_loader_instructions,
+        )
+        name_copy_safe = not invalid_names and bool(bounded_copy)
+        _check(errors, checks, "johto_town_map_name_buffer_capacity", name_copy_safe,
+               f"wBuffer capacity=30 bytes including '@'; bad landmarks={invalid_names}; "
+               "LoadJohtoBrowseEntry must cap visible data at 29 bytes, "
+               "terminate inside wBuffer, and preserve BC/DE")
+    except (ValueError, OSError) as exc:
+        _check(errors, checks, "active_slot_town_map_tables", False, str(exc))
+
 def audit_project(project: Path, gold_root: Path | None = None, reference_root: Path | None = None,
                   gold_profile: str = "auto") -> dict:
     project = Path(project).resolve()
@@ -960,111 +1102,7 @@ def audit_project(project: Path, gold_root: Path | None = None, reference_root: 
            active_count is not None and all(value == active_count for _, _, value in count_asserts),
            f"NUM_JOHTO_ACTIVE_MAPS={active_count}; literal ASM ASSERTs={count_asserts}; "
            "stable-slot-router equality must be present")
-    # A new active slot must be reflected in *all* Town Map tables, not only
-    # headers, music, and runtime profiles. This was missed for Route32 in 245
-    # and rgbasm later failed both length ASSERTs before linking a ROM.
-    try:
-        fly = _read(project, "engine/fly_town_map_helpers.asm")
-        browse = _read(project, "engine/johto_pilot_town_map_browse.asm")
-        map_names = _read(project, "text/map_names.asm")
-
-        def parse_map_pairs(source: str, first: str, last: str) -> list[tuple[int, int, str]]:
-            body = _section(source, first, last)
-            lines = [line.split(";", 1)[0].strip() for line in body.splitlines()]
-            lines = [line for line in lines if line]
-            if len(lines) % 2:
-                raise ValueError(f"{first}: uneven db/dw table rows")
-            rows = []
-            for position in range(0, len(lines), 2):
-                xy = re.fullmatch(r"db\s+(\d+)\s*,\s*(\d+)", lines[position])
-                name = re.fullmatch(r"dw\s+([A-Za-z_][A-Za-z_0-9]*)", lines[position + 1])
-                if not xy or not name:
-                    raise ValueError(f"{first}: bad map entry near row {position // 2}: {lines[position:position+2]}")
-                rows.append((int(xy.group(1)), int(xy.group(2)), name.group(1)))
-            return rows
-
-        displayed = parse_map_pairs(fly, "JohtoPilotTownMapEntries", "JohtoPilotTownMapEntriesEnd")
-        landmarks = parse_map_pairs(browse, "JohtoBrowseEntries", "JohtoBrowseEntriesEnd")
-        browse_index_body = _section(fly, "JohtoPilotTownMapBrowseIndexBySlot", "JohtoPilotTownMapBrowseIndexBySlotEnd")
-        browse_indices = []
-        for line in browse_index_body.splitlines():
-            code = line.split(";", 1)[0].strip()
-            if not code:
-                continue
-            if not code.startswith("db "):
-                raise ValueError(f"browse index: non-db row: {code}")
-            browse_indices.extend(int(token.strip(), 0) for token in code[3:].split(","))
-
-        profiles = _section(runtime, "JohtoPilotMapProfiles", "JohtoPilotMapProfilesEnd")
-        profile_indices = []
-        for line in profiles.splitlines():
-            code = line.split(";", 1)[0].strip()
-            if not code:
-                continue
-            match = re.fullmatch(r"johto_map_profile\s+[01]\s*,\s*(\d+)\s*,\s*[^,]+\s*,\s*[^,]+", code)
-            if not match:
-                raise ValueError(f"unexpected johto_map_profile row: {code}")
-            profile_indices.append(int(match.group(1)))
-
-        # Copy of all names used by the two tables, including expansion-bank
-        # labels. Compare the actual name bytes and coordinates, not only count.
-        defined_names = {}
-        for source in (map_names, fly, browse):
-            for label, value in re.findall(
-                r'(?m)^([A-Za-z_][A-Za-z_0-9]*)::?\s*\n?\s*db\s+"([^"]*)"', source
-            ):
-                defined_names[label] = value
-        good = (active_count is not None and len(displayed) == active_count and
-                len(browse_indices) == active_count and len(profile_indices) == active_count and
-                len(landmarks) == constants.get("JOHTO_TOWNMAP_LANDMARK_COUNT", 45))
-        for slot, (coord_y, coord_x, name) in enumerate(displayed):
-            if slot >= len(profile_indices) or slot >= len(browse_indices):
-                good = False
-                continue
-            landmark = browse_indices[slot]
-            if not (0 <= landmark < len(landmarks)) or landmark != profile_indices[slot]:
-                good = False
-                continue
-            expected_y, expected_x, expected_name = landmarks[landmark]
-            if (coord_y, coord_x) != (expected_y, expected_x) or not (
-                name in defined_names and expected_name in defined_names and
-                defined_names[name].replace("_", " ") == defined_names[expected_name].replace("_", " ")
-            ):
-                good = False
-        _check(errors, checks, "active_slot_town_map_tables", good,
-               f"active={active_count}, town entries={len(displayed)}, browse indices={len(browse_indices)}, "
-               f"profiles={len(profile_indices)}, landmarks={len(landmarks)}; "
-               "each slot must have matching Gold landmark, coordinates, and name")
-        # Town Map's Johto loader must preserve the shared 30-byte wBuffer
-        # (wram.asm) even for a malformed pointer/string.  At most 29 visible
-        # characters may be copied before the guaranteed in-bounds '@'.
-        # Keep the separate static check on the actual landmark literals:
-        # truncating a shipping name would otherwise be a hidden regression.
-        browse_loader = _section(browse, "LoadJohtoBrowseEntry", "GetCurrentMapNameForSaveScreen")
-        invalid_names = [label for _, _, label in landmarks
-                         if label not in defined_names or
-                         not defined_names[label].endswith("@") or
-                         defined_names[label].count("@") != 1 or
-                         len(defined_names[label]) > 30]
-        # Strip comments, not instructions: assembly annotations may be inserted
-        # between instructions without changing the safety contract.
-        browse_loader_instructions = re.sub(r"(?m);[^\n]*$", "", browse_loader)
-        bounded_copy = re.search(
-            r'(?s)ld de, wBuffer\s+push bc\s+ld b, 29\s+'
-            r'\.copyName\s+ld a, \[hli\]\s+cp "@"\s+'
-            r'jr z, \.terminateName\s+ld \[de\], a\s+inc de\s+'
-            r'dec b\s+jr nz, \.copyName\s+'
-            r'\.terminateName\s+ld a, "@"\s+ld \[de\], a\s+'
-            r'pop bc\s+pop de\s+ret\b',
-            browse_loader_instructions,
-        )
-        name_copy_safe = not invalid_names and bool(bounded_copy)
-        _check(errors, checks, "johto_town_map_name_buffer_capacity", name_copy_safe,
-               f"wBuffer capacity=30 bytes including '@'; bad landmarks={invalid_names}; "
-               "LoadJohtoBrowseEntry must cap visible data at 29 bytes, "
-               "terminate inside wBuffer, and preserve BC/DE")
-    except (ValueError, OSError) as exc:
-        _check(errors, checks, "active_slot_town_map_tables", False, str(exc))
+    audit_town_map_tables(project, errors, checks)
 
     # DEV-332: constrain all three Town Map menu entry paths at their current
     # verified-policy boundary (ordinary map, Fly, and Kanto-only Nest).  This
@@ -1874,7 +1912,14 @@ def main() -> int:
     parser.add_argument("--reference-root", type=Path, default=None,
                         help="optional NPC-5.62.243 RPP reference source tree")
     parser.add_argument("--json-out", type=Path, default=None)
+    parser.add_argument("--town-map-only", action="store_true", help="run current Town Map table and legend contracts without historical migration checks")
     args = parser.parse_args()
+    if args.town_map_only:
+        errors, checks = [], []
+        audit_town_map_tables(args.project, errors, checks)
+        report = {"status": "FAIL" if errors else "PASS_STATIC_ONLY", "errors": errors, "checks": checks}
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return int(bool(errors))
     report = audit_project(args.project, args.gold_root, args.reference_root, args.gold_profile)
     payload = json.dumps(report, ensure_ascii=False, indent=2)
     if args.json_out:

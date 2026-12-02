@@ -18,7 +18,7 @@ class TestEscape374G(unittest.TestCase):
             ('engine/johto_escape_374g.asm','and $f1','and $00'),
             ('engine/johto_escape_374g.asm','cp 4 ; Ruins outside south','cp 5 ; Ruins outside south'),
             ('engine/johto_escape_374g.asm','FLYWARP_DATA JOHTO_ROUTE_32_WIDTH, 80, 6','FLYWARP_DATA JOHTO_ROUTE_32_WIDTH, 79, 6'),
-            ('engine/johto_escape_374g.asm','cp JOHTO_BURNED_TOWER_B1F_LOCAL_ID\n    jr nz, .deny','cp JOHTO_BURNED_TOWER_1F_LOCAL_ID\n    jr nz, .deny'),
+            ('engine/johto_escape_374g.asm','cp JOHTO_BURNED_TOWER_B1F_LOCAL_ID\n    jp nz, .deny','cp JOHTO_BURNED_TOWER_1F_LOCAL_ID\n    jp nz, .deny'),
             ('engine/johto_pilot_runtime.asm','callab JohtoEscapeRememberOutdoorSource374G','callab JohtoEscapeAllowed374G'),
             ('engine/johto_escape_374g.asm','cp $20\n    jp nz, .deny','cp $30\n    jp nz, .deny'),
             ('engine/johto_escape_374g.asm','ret z ; the old exterior is authoritative on return stairs','nop ; mutated source overwrite'),

@@ -29,7 +29,8 @@ EVENTS = ['MAGIC_A','MAGIC_B','UNION_A','UNION_B','UNION_C','ILEX_A','ILEX_B','W
 COORDS = [
     'JOHTO_ROUTE_32_WIDTH, 80, 6', 'JOHTO_ROUTE_33_WIDTH, 10, 11',
     'JOHTO_RUINS_OF_ALPH_WIDTH, 20, 6', 'JOHTO_RUINS_OF_ALPH_WIDTH, 28, 6',
-    'JOHTO_SOUTH_AZALEATOWN_WIDTH, 10, 3', 'JOHTO_SOUTH_ROUTE34_WIDTH, 36, 13',
+    'JOHTO_SOUTH_AZALEATOWN_WIDTH, 10, 2', 'JOHTO_SOUTH_AZALEATOWN_WIDTH, 11, 2',
+    'JOHTO_SOUTH_ROUTE34_WIDTH, 37, 13', 'JOHTO_SOUTH_ROUTE34_WIDTH, 37, 14',
     'JOHTO_SOUTH_AZALEATOWN_WIDTH, 8, 31', 'JOHTO_ECRUTEAK_WIDTH, 6, 5'
 ]
 
@@ -72,7 +73,7 @@ def audit(root: Path) -> list[str]:
     ck('cp JOHTO_RUNTIME_MAP_HANDLE' in ismap and 'cp MAP_REGION_JOHTO' in ismap,
        'Kanto / bad-map isolation missing')
     remember=code.split('JohtoEscapeRememberOutdoorSource374G::',1)[-1].split('JohtoEscapeIsTarget374G::',1)[0]
-    ck('ld a, c' not in remember and remember.count('ld a, d') == 6,
+    ck('ld a, c' not in remember and remember.count('ld a, d') == 8,
        'entry helper reads volatile C instead of Bankswitch-safe D')
     for src, dst in ENTRIES:
         ck('cp '+src in remember and 'cp '+dst in remember,'outdoor origin missing: '+src)
@@ -100,7 +101,8 @@ def audit(root: Path) -> list[str]:
     apply=code.split('JohtoEscapeApply374G::',1)[-1]
     ck('call JohtoEscapeAllowed374G' in apply and 'jp nc, SoftReset' in apply,
        'invalid midway state falls to last center')
-    ck(apply.count('FLYWARP_DATA ') == len(COORDS) + 3 + 4 + 1 + 2,'wrong landing count')
+    ck(apply.count('FLYWARP_DATA ') == len(COORDS) + 3 + 4 + 1 + 2 + 3,'wrong landing count')
+    ck('FLYWARP_DATA 10, 6, 7' in apply and 'FLYWARP_DATA 10, 13, 9' in apply and 'FLYWARP_DATA 10, 13, 10' in apply and 'ld a, JOHTO_ROUTE_26_LOCAL_ID' in apply and 'ld a, JOHTO_ROUTE_23_LOCAL_ID' in apply and 'and $3f\n    or b\n    ld [hl], a' in code, 'Victory Road three outdoor landings and save-bit isolation')
     ck('FLYWARP_DATA JOHTO_BLACKTHORN_CITY_WIDTH, 2, 20' in apply, 'Dragon Den safe landing')
     for coord in ('40, 6, 26', '40, 6, 36'):
         ck('FLYWARP_DATA '+coord in apply, 'Tohjo exact landing '+coord)
@@ -111,8 +113,8 @@ def audit(root: Path) -> list[str]:
        'ld [wCurRegion], a' in apply and 'ld c, 6' in apply,
        'special warp region/local/position payload incomplete')
     # Verify all user-specified role-grid landings actually are FLOOR (0).
-    for map_name,width,x,y in [('AzaleaTown',40,3,10),('AzaleaTown',40,31,8),
-                               ('Route34',20,13,36),('Route33',20,11,10),('EcruteakCity',40,5,6),
+    for map_name,width,x,y in [('AzaleaTown',40,2,10),('AzaleaTown',40,2,11),('AzaleaTown',40,31,8),
+                               ('Route34',20,13,37),('Route34',20,14,37),('Route33',20,11,10),('EcruteakCity',40,5,6),
                                ('BlackthornCity',40,20,2)]:
         fp=root/f'maps/johto_pilot/{map_name}.roles.bin'
         if not fp.exists():fp=root/f'maps/johto_pilot/{map_name}.blocked_mask.bin'
@@ -125,4 +127,4 @@ if __name__=='__main__':
     a=p.parse_args();errors=audit(Path(a.root))
     for e in errors: print('FAIL',e)
     if errors:raise SystemExit(1)
-    print('PASS REF-374G ESCAPE-01: 8 maps, 8 safe landings, 9 reserved flags, 2 signatures, correct special warp')
+    print('PASS REF-374G ESCAPE-01: 8 maps, 10 safe landings, 9 reserved flags, 2 signatures, correct special warp')

@@ -25,10 +25,10 @@ MENU = 'engine/menu/start_sub_menus.asm'
 HELPER = 'home/rom0_relief_349.asm'
 RUNTIME = 'engine/johto_pilot_runtime.asm'
 VERSION = 'data/game_version.asm'
-ACCEPTED_SLOTS = 92
+ACCEPTED_SLOTS = 94
 OUTDOOR_SLOTS = frozenset((0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 15, 19, 20,
                            22, 23, 26, 27, 29, 30, 31, 32, 33, 34, 36,
-                           37, 39, 41, 42, 43, 44, 45, 85, 88))
+                           37, 39, 41, 42, 43, 44, 45, 85, 88, 93))
 
 
 def read(root: Path, rel: str, overrides: dict[str, str]):
@@ -119,6 +119,14 @@ def audit(root: Path = ROOT, overrides: dict[str, str] | None = None, gold: Path
         for name,profile in crystal_profiles.items(): require(profiles.get(name,'').strip()==profile,f'{name}: Crystal profile differs')
     for m,bit in zip(maps[88:92],rows[88:92]):
         require((bit=='1')==(crystal_profiles[m['map']].split(', ')[1] in ('ROUTE','TOWN')),f'{m["map"]}: Fly differs from Crystal environment')
+    vr=root/'data/johto_victory_road_stage/REF383A_source_contract.json'
+    from johto_victory_road_383a_stage import CONTRACT_SHA
+    raw=vr.read_bytes()
+    require(hashlib.sha256(raw).hexdigest()==CONTRACT_SHA,'Victory Road frozen profile drift')
+    require((maps[92]['slot'],maps[92]['stable_id'],maps[92]['map'])==(92,206,'VictoryRoad') and json.loads(raw)['editions']['gold']['profile'].split(', ')[1]=='CAVE' and rows[92]=='0','Victory Road cave Fly policy')
+    raw=(root/'data/johto_route23_stage/REF383E_source_contract.json').read_bytes()
+    require(hashlib.sha256(raw).hexdigest()=='cc9e98b2f77f55005745d979cdb5da4d38a3d46ce293114c7dcdf44ce8eec5e2','Route23 frozen profile drift')
+    require((maps[93]['slot'],maps[93]['stable_id'],maps[93]['map'])==(93,214,'Route23') and json.loads(raw)['editions']['gold']['profile'].split(', ')[1]=='TOWN' and rows[93]=='1','Route23 outdoor Fly policy')
     require(gold is not None or len(rows) == ACCEPTED_SLOTS,
             'new active slots require independent Gold environment verification')
     if gold is not None:

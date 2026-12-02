@@ -15,7 +15,7 @@ from test_ref380a_route27_stage import Route27RoleSource
 
 def test_runtime_assets_and_full_strip():
     r=audit(ROOT)
-    assert (r['remapped'],r['hops'],r['closed'])==(12,48,6)
+    assert (r['remapped'],r['hops'],r['closed'])==(12,48,4)
     assert r['east']==((420,43,12),27,771)
     assert r['west']==((37,768,9),18,1358)
 
@@ -42,7 +42,7 @@ def test_actual_asm_all_profile_cells(role_source):
 
 
 def test_actual_gate_external_exit_helper(role_source):
-    closed={(17,7),(18,7),(9,0),(10,0),(1,7),(2,7)}
+    closed={(17,7),(18,7),(1,7),(2,7)}
     for x,y in [(x,y) for x in range(20) for y in range(18)]+[(255,0),(0,255),(255,255)]:
         r,carry,_=role_source.run('JohtoRoute26GateExternalExit381B',dict(b=y,c=x))
         assert carry==((x,y) in closed)

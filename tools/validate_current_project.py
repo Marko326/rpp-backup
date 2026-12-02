@@ -249,6 +249,15 @@ def main(argv: list[str] | None = None) -> int:
     # not let contradictory staged/disabled-feature expectations block current
     # geometry, Field Move and data audits.
     active_checks = [
+        ('Johto Town Map slot mapping / legend dimensions / unique anchors',
+         [sys.executable, 'tools/johto_pilot_migration_audit.py', '--project', '.', '--town-map-only']),
+        ('Burned Tower B1F bike guard / negative mutations',
+         [sys.executable, 'tools/johto_burned_tower_bike_374d_audit.py', '--root', '.'] +
+         (['--gold-root', str(args.gold_root.resolve())] if args.gold_root else [])),
+        ('Victory Road active runtime and closed Kanto exits',
+         [sys.executable, 'tools/johto_victory_road_383b_runtime.py', '--root', '.']),
+        ('Victory Road Gold/Crystal physical source stage',
+         [sys.executable, 'tools/johto_victory_road_383a_stage.py', '--root', '.']),
         ('Crystal Route26 family active source and original topology',
          [sys.executable, 'tools/johto_route26_381a_stage.py', '--root', '.']),
         ('Crystal Route26 family runtime format, collision and connected seam geometry',
@@ -342,6 +351,13 @@ def main(argv: list[str] | None = None) -> int:
             'test_ref381c_route26_policy.py',
             'test_ref381e_route26_live.py',
             'test_ref382a_menu_palette_priority.py',
+            'test_ref383a_victory_road_stage.py',
+            'test_ref383b_victory_road_runtime.py',
+            'test_ref383c_victory_road_live.py',
+            'test_ref383e_route23_live.py',
+            'test_ref383f_escape_landings.py',
+            'test_ref383h_town_map.py',
+            'test_ref383i_town_map_art.py',
             'test_johto_active_seam_coverage_gate_291.py',
             'test_johto_gold_outdoor_border_audit_339.py',
             'test_johto_mortar_fixed_column_374y.py',

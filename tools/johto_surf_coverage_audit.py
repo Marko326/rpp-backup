@@ -76,6 +76,12 @@ def read_active_maps(root: Path) -> list[dict]:
         path=root/'data/johto_route26_stage'/file
         if path.is_file():
             labels.update(dict(re.findall(r'(?m)^(JohtoRoute26OriginalBlocks381D|JohtoRoute26HouseBlocks381B|JohtoVictoryRoadGateBlocks381B)::\s*INCBIN\s+"(data/johto_route26_stage/\w+\.crystal\.blk)"',path.read_text())))
+    victory = root/'data/johto_victory_road_stage/REF383B_runtime.asm'
+    if victory.is_file():
+        labels.update(dict(re.findall(r'(?m)^(JohtoVictoryRoadOriginal383C)::\s*INCBIN\s+"(data/johto_victory_road_stage/VictoryRoad\.gold\.blk)"', victory.read_text())))
+    route23 = root/'data/johto_route23_stage/REF383E_runtime.asm'
+    if route23.is_file():
+        labels.update(dict(re.findall(r'(?m)^(JohtoRoute23Blocks383E)::\s*INCBIN\s+"(data/johto_route23_stage/Route23\.gold\.blk)"', route23.read_text())))
     section = src.split('JohtoPilotSourceRecords::', 1)[-1].split('JohtoPilotSourceRecordsEnd::', 1)[0]
     rows = re.findall(r'(?m)^\s*db\s+MAP_REGION_JOHTO\s*,\s*(JOHTO_\w+_LOCAL_ID)\s*,[^\n]*\n\s*dw\s+(\w+)', section)
     if len(rows) != count:
