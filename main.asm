@@ -3662,7 +3662,21 @@ INCLUDE "data/johto_silver_cave_stage/REF385B_runtime.asm"
 JohtoSilverApproachEnd385B::
 ASSERT JohtoSilverApproachEnd385B - JohtoSilverApproachStart385B <= $3000
 
-SECTION "Johto Silver house palette 385C", ROMX, BANK[$5C]
+SECTION "Johto Silver cave rooms 385C", ROMX, BANK[$5B]
+JohtoSilverCavesStart385C::
+INCLUDE "data/johto_silver_cave_stage/REF385C_caves.asm"
+JohtoSilverCavesEnd385C::
+ASSERT JohtoSilverCavesEnd385C - JohtoSilverCavesStart385C <= $4000
+
+SECTION "Johto Silver cave art 385C", ROMX, BANK[$5C]
+JohtoSilverCaveGFX385C:: INCBIN "data/johto_silver_cave_stage/cave.gold_96tiles.bin"
+ASSERT @ - JohtoSilverCaveGFX385C == 96 * 16
+JohtoSilverCaveMeta385C:: INCBIN "data/johto_silver_cave_stage/cave.gold_metatiles.bin"
+ASSERT BANK(JohtoSilverCaveGFX385C) == BANK(JohtoSilverCaveMeta385C)
+
 JohtoSilverHousePalette385C::
 INCLUDE "data/johto_silver_cave_stage/house.gold_palette_map.asm"
 ASSERT @ - JohtoSilverHousePalette385C == $60
+JohtoSilverCavePalette385C::
+INCLUDE "data/johto_silver_cave_stage/cave.gold_palette_map.asm"
+ASSERT @ - JohtoSilverCavePalette385C == $60

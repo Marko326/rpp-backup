@@ -501,6 +501,16 @@ JohtoRegisteredWarpRoutes::
     db MAP_REGION_JOHTO, JOHTO_ROUTE_28_STEEL_WING_HOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ROUTE_28_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_GATE_LOCAL_ID, 6, MAP_REGION_JOHTO, JOHTO_ROUTE_28_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_GATE_LOCAL_ID, 7, MAP_REGION_JOHTO, JOHTO_ROUTE_28_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ROOM_3_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ROOM_3_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID
 JohtoRegisteredWarpRoutesEnd::
 DEF JOHTO_REGISTERED_WARP_COUNT EQU (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) / JOHTO_REGISTERED_WARP_RECORD_BYTES
 ASSERT (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) % JOHTO_REGISTERED_WARP_RECORD_BYTES == 0
@@ -649,6 +659,8 @@ JohtoPilotResolveRegisteredWarp::
     ; from an unlit cave (exit). Preserve offset 12 through the shared fade;
     ; the pre-LCD palette helper clears it only after the new map is staged.
     ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jp z, .silverDark385C
     cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
     jr z, .arriveDark365
     cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
@@ -679,6 +691,8 @@ JohtoPilotResolveRegisteredWarp::
     jr z, .arriveDark365
     ; Leaving either dark-cave family: preserve dark fade until safe LCD load.
     ld a, c
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jp z, .leaveSilver385D
     cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
     jr z, .carryDark365
     cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
@@ -750,6 +764,40 @@ JohtoPilotResolveRegisteredWarp::
     inc hl ; dest region
     inc hl ; dest ID
     jp .loop
+
+.leaveSilver385D
+    ; Room1 -> Room2: remember the lighting before changing to fixed NITE.
+    ; Outside entry always clears this bit; no new save bytes.
+    ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID
+    jr nz, .clearSilver385D
+    ld a, [wMapPalOffset]
+    and a
+    jr nz, .clearSilver385D
+    ld a, [wEventFlags + EVENT_JOHTO_SILVER_FLASH_LIT / 8]
+    set EVENT_JOHTO_SILVER_FLASH_LIT % 8, a
+    ld [wEventFlags + EVENT_JOHTO_SILVER_FLASH_LIT / 8], a
+    jp .carryDark365
+.clearSilver385D
+    ld a, [wEventFlags + EVENT_JOHTO_SILVER_FLASH_LIT / 8]
+    res EVENT_JOHTO_SILVER_FLASH_LIT % 8, a
+    ld [wEventFlags + EVENT_JOHTO_SILVER_FLASH_LIT / 8], a
+    jp .carryDark365
+.silverDark385C
+    ld a, c
+    cp JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID
+    jr nz, .freshSilver385D
+    ld a, [wEventFlags + EVENT_JOHTO_SILVER_FLASH_LIT / 8]
+    bit EVENT_JOHTO_SILVER_FLASH_LIT % 8, a
+    jr z, .unlitSilver385D
+    jp .normalPalette349
+.freshSilver385D
+    ld a, [wEventFlags + EVENT_JOHTO_SILVER_FLASH_LIT / 8]
+    res EVENT_JOHTO_SILVER_FLASH_LIT % 8, a
+    ld [wEventFlags + EVENT_JOHTO_SILVER_FLASH_LIT / 8], a
+.unlitSilver385D
+    ld a, 12
+    jp .storePalette349
 
 ; Physical region identity is resolved by the active stable-ID gate. Each
 ; active slot has ONE type/landmark/music descriptor: no ID-range guesses.
@@ -867,6 +915,10 @@ JohtoPilotMapProfiles::
     johto_map_profile 1, 44, MUSIC_INDIGO_PLATEAU, 0 ; slot102 SILVER_CAVE_OUTSIDE
     johto_map_profile 0, 44, MUSIC_POKECENTER, 0 ; slot103 SILVER_CAVE_POKECENTER_1F
     johto_map_profile 0, 44, MUSIC_CITIES2, 0 ; slot104 ROUTE_28_STEEL_WING_HOUSE
+    johto_map_profile 0, 44, MUSIC_DUNGEON2, 0 ; slot105 SILVER_CAVE_ROOM_1
+    johto_map_profile 0, 44, MUSIC_DUNGEON2, 0 ; slot106 SILVER_CAVE_ROOM_2
+    johto_map_profile 0, 44, MUSIC_DUNGEON2, 0 ; slot107 SILVER_CAVE_ROOM_3
+    johto_map_profile 0, 44, MUSIC_DUNGEON2, 0 ; slot108 SILVER_CAVE_ITEM_ROOMS
 JohtoPilotMapProfilesEnd::
 ASSERT JohtoPilotMapProfilesEnd - JohtoPilotMapProfiles == NUM_JOHTO_ACTIVE_MAPS * JOHTO_MAP_PROFILE_BYTES
 
@@ -1133,7 +1185,7 @@ JohtoPilotIsClosedOutdoorEdge::
     ld a, [wCurLocalMapID]
     cp JOHTO_ROUTE_28_LOCAL_ID
     jr c, .notSilver385B
-    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID + 1
     jp c, JohtoSilverEdgeGateway385B
 .notSilver385B
     cp JOHTO_NEW_BARK_LOCAL_ID
@@ -1893,7 +1945,7 @@ JohtoPilotGateArrivalStep::
     ld a, [wCurLocalMapID]
     cp JOHTO_ROUTE_28_LOCAL_ID
     jr c, .notSilver385B
-    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID + 1
     jp c, JohtoSilverArrivalGateway385B
 .notSilver385B
     cp JOHTO_WILLS_ROOM_LOCAL_ID
@@ -2248,7 +2300,7 @@ JohtoPilotGateDoorApproachAllowed::
     ld a, [wCurLocalMapID]
     cp JOHTO_ROUTE_28_LOCAL_ID
     jr c, .notSilver385B
-    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID + 1
     ret c
 .notSilver385B
     cp JOHTO_WILLS_ROOM_LOCAL_ID
@@ -2616,7 +2668,7 @@ JohtoPilotGateDoorWarpMatched::
     ld a, [wCurLocalMapID]
     cp JOHTO_ROUTE_28_LOCAL_ID
     jr c, .notSilver385B
-    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID + 1
     jp c, JohtoSilverModeGateway385B
 .notSilver385B
     cp JOHTO_ROUTE_26_LOCAL_ID
@@ -3124,7 +3176,7 @@ JohtoPilotGateExteriorCollisionAllowed::
     ld a, [wCurLocalMapID]
     cp JOHTO_ROUTE_28_LOCAL_ID
     jr c, .notSilver385B
-    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID + 1
     jp c, JohtoSilverCarpetGateway385B
 .notSilver385B
     cp JOHTO_ROUTE_26_LOCAL_ID
@@ -3389,7 +3441,7 @@ JohtoPilotGateCollisionExitAllowed::
     ld a, [wCurLocalMapID]
     cp JOHTO_ROUTE_28_LOCAL_ID
     jr c, .notSilver385B
-    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID + 1
     jp c, JohtoSilverCarpetGateway385B
 .notSilver385B
     cp JOHTO_ROUTE_26_LOCAL_ID

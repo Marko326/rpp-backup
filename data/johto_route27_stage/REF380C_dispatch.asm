@@ -160,6 +160,8 @@ JohtoStaticCaveSurfMount380E::
     ld a, [wCurMapTileset]
     cp JOHTO_DARK_CAVE
     jr z, .state
+    cp JOHTO_SILVER_CAVE_NITE
+    jr z, .state
     cp JOHTO_TOHJO_FALLS
     jr nz, .no
 .state
@@ -185,7 +187,7 @@ JohtoRoute27ManualShore380E::
     ld a, [wCurLocalMapID]
     cp JOHTO_ROUTE_28_LOCAL_ID
     jr c, .notSilver385B
-    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID + 1
     jr c, .silver385B
 .notSilver385B
     cp JOHTO_ROUTE_26_LOCAL_ID

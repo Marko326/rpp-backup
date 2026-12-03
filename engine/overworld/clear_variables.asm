@@ -28,7 +28,7 @@ ClearVariablesOnEnterMap:
     ld a, [wCurLocalMapID]
     cp JOHTO_ROUTE_28_LOCAL_ID
     jr c, .ordinary385C
-    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID + 1
     jr c, .arm380D
 .ordinary385C
     ld a, [wCurMapTileset]

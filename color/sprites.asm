@@ -32,6 +32,8 @@ LoadOverworldSpritePalettes:
 	; Gold Dark Cave: shared night OBJ colors, with a separately darkened ROCK.
 	cp JOHTO_DARK_CAVE
 	jr z, .gotPaletteList
+	cp JOHTO_SILVER_CAVE_NITE
+	jr z, .gotPaletteList
 	cp JOHTO_TOHJO_FALLS
 	jr z, .gotPaletteList
 	cp CAVERN
@@ -78,6 +80,8 @@ ApplyJohtoUnlitDarkCaveRockPalette374E:
 	cp JOHTO_DARK_CAVE
 	jr nz, .done
 	ld a, [wCurLocalMapID]
+	cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+	jr z, .checkDark
 	cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
 	jr z, .checkDark
 	cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID

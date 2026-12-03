@@ -42,7 +42,7 @@ IsBikeRidingAllowed::
 	; INDOOR animation flag. Restrict this exception to the two active Dark Cave regions.
     cp JOHTO_ROUTE_28_LOCAL_ID
     jr c, .notSilverBike385B
-    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID + 1
     jp c, .silverBike385B
 .notSilverBike385B
     cp JOHTO_ROUTE_23_LOCAL_ID

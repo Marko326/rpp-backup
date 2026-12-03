@@ -4,7 +4,7 @@
 ; dispatcher (the Route31/Violet outdoor seam is preview-only; the gate uses
 ; registered Warps). Runtime blocks and headers remain separate in bank $43.
 ; Format: region (1), stable ID (1), width (1), height (1), source .blk ptr (2), ROM bank (1).
-DEF JOHTO_PILOT_SOURCE_COUNT EQU 105
+DEF JOHTO_PILOT_SOURCE_COUNT EQU 109
 DEF JOHTO_PILOT_SOURCE_RECORD_BYTES EQU 7
 DEF JOHTO_PILOT_SOURCE_CONNECTION_COUNT EQU 58
 DEF JOHTO_PILOT_CONNECTION_BYTES EQU 5
@@ -456,6 +456,18 @@ JohtoPilotSourceRecords::
     db MAP_REGION_JOHTO, JOHTO_ROUTE_28_STEEL_WING_HOUSE_LOCAL_ID, 4, 4
     dw JohtoRoute28SteelWingHouse385BBlocks
     db BANK(JohtoRoute28SteelWingHouse385BBlocks)
+    db MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID, 10, 18
+    dw JohtoSilverCaveRoom1385BBlocks
+    db BANK(JohtoSilverCaveRoom1385BBlocks)
+    db MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID, 15, 18
+    dw JohtoSilverCaveRoom2385BBlocks
+    db BANK(JohtoSilverCaveRoom2385BBlocks)
+    db MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ROOM_3_LOCAL_ID, 10, 18
+    dw JohtoSilverCaveRoom3385BBlocks
+    db BANK(JohtoSilverCaveRoom3385BBlocks)
+    db MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID, 10, 9
+    dw JohtoSilverCaveItemRooms385BBlocks
+    db BANK(JohtoSilverCaveItemRooms385BBlocks)
 JohtoPilotSourceRecordsEnd::
 ASSERT JohtoPilotSourceRecordsEnd - JohtoPilotSourceRecords == JOHTO_PILOT_SOURCE_COUNT * JOHTO_PILOT_SOURCE_RECORD_BYTES
 

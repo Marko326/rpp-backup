@@ -7,7 +7,7 @@ ASSERT JOHTO_PILOT == 28
 ; P5-002 activates five source-audited outdoor maps; other stable IDs remain gated.
 ASSERT JOHTO_NEW_BARK_LOCAL_ID == 0
 ASSERT JOHTO_ROUTE_29_LOCAL_ID == 1
-ASSERT NUM_JOHTO_ACTIVE_MAPS == 105
+ASSERT NUM_JOHTO_ACTIVE_MAPS == 109
 
 JohtoPilot_GFX:: INCBIN "gfx/tilesets/johto.2bpp"
 JohtoPilot_Block:: INCBIN "gfx/blocksets/johto.bst"
@@ -506,6 +506,22 @@ JohtoRoute28SteelWingHouse385BDescriptor::
     db JOHTO_ROUTE_28_STEEL_WING_HOUSE_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
     dw JohtoRoute28SteelWingHouse385BBlocks
     db BANK(JohtoRoute28SteelWingHouse385BBlocks)
+JohtoSilverCaveRoom1385BDescriptor::
+    db JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID, JOHTO_DARK_CAVE, 10, 18
+    dw JohtoSilverCaveRoom1385BBlocks
+    db BANK(JohtoSilverCaveRoom1385BBlocks)
+JohtoSilverCaveRoom2385BDescriptor::
+    db JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID, JOHTO_SILVER_CAVE_NITE, 15, 18
+    dw JohtoSilverCaveRoom2385BBlocks
+    db BANK(JohtoSilverCaveRoom2385BBlocks)
+JohtoSilverCaveRoom3385BDescriptor::
+    db JOHTO_SILVER_CAVE_ROOM_3_LOCAL_ID, JOHTO_SILVER_CAVE_DAY, 10, 18
+    dw JohtoSilverCaveRoom3385BBlocks
+    db BANK(JohtoSilverCaveRoom3385BBlocks)
+JohtoSilverCaveItemRooms385BDescriptor::
+    db JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID, JOHTO_SILVER_CAVE_NITE, 10, 9
+    dw JohtoSilverCaveItemRooms385BBlocks
+    db BANK(JohtoSilverCaveItemRooms385BBlocks)
 JohtoPilotRuntimeResourceDescriptorsEnd::
 ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_PILOT_RUNTIME_RECORD_SIZE
 
@@ -514,6 +530,14 @@ ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescri
 ; A/flags are not outputs through callab; this does NOT activate a map.
 JohtoPilotGetRuntimeResourceDescriptor::
     ld a, e
+    cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID
+    jp z, .silver7385B
+    cp JOHTO_SILVER_CAVE_ROOM_3_LOCAL_ID
+    jp z, .silver6385B
+    cp JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID
+    jp z, .silver5385B
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jp z, .silver4385B
     cp JOHTO_ROUTE_28_STEEL_WING_HOUSE_LOCAL_ID
     jp z, .silver3385B
     cp JOHTO_SILVER_CAVE_POKECENTER_1F_LOCAL_ID
@@ -945,6 +969,18 @@ JohtoPilotGetRuntimeResourceDescriptor::
     jp .valid
 .silver3385B
     ld hl, JohtoRoute28SteelWingHouse385BDescriptor
+    jp .valid
+.silver4385B
+    ld hl, JohtoSilverCaveRoom1385BDescriptor
+    jp .valid
+.silver5385B
+    ld hl, JohtoSilverCaveRoom2385BDescriptor
+    jp .valid
+.silver6385B
+    ld hl, JohtoSilverCaveRoom3385BDescriptor
+    jp .valid
+.silver7385B
+    ld hl, JohtoSilverCaveItemRooms385BDescriptor
     jp .valid
 .league95
     ld hl, JohtoWillsRoom384EDescriptor

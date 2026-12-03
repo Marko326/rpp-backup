@@ -51,8 +51,10 @@ WarpTileIDPointers:
     dw JohtoRoute23WarpTileIDs383E ; exact spatial Warp policy
     dw JohtoRoute23WarpTileIDs383E ; exact spatial Warp policy
 	dw JohtoHouseWarpTileIDs ; Silver house
+	dw JohtoDarkCaveWarpTileIDs ; Silver cave NITE
+	dw JohtoDarkCaveWarpTileIDs ; Silver cave DAY
 WarpTileIDPointersEnd:
-ASSERT WarpTileIDPointersEnd - WarpTileIDPointers == (JOHTO_SILVER_HOUSE + 1) * 2
+ASSERT WarpTileIDPointersEnd - WarpTileIDPointers == (JOHTO_SILVER_CAVE_DAY + 1) * 2
 OverworldWarpTileIDs:
 	db 27,88,$FF
 ForestGateWarpTileIDs:

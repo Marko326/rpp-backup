@@ -121,6 +121,8 @@ JohtoMortarWaterfallTarget375B::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID
+    jp z, .silver385C
     cp JOHTO_TOHJO_FALLS_LOCAL_ID
     jp z, .tohjo380C
     cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
@@ -145,6 +147,9 @@ JohtoMortarWaterfallTarget375B::
 .role376J
     ret nz
     ld e, 1
+    ret
+.silver385C
+    callab JohtoSilverWaterfallTarget385C
     ret
 .tohjo380C
     callab JohtoTohjoFallsWaterfallTarget380B
@@ -184,6 +189,8 @@ JohtoMortarWaterfallInjectInput375B::
     cp MAP_REGION_JOHTO
     jp nz, .stop
     ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID
+    jr z, .map376J
     cp JOHTO_TOHJO_FALLS_LOCAL_ID
     jr z, .map376J
     cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
@@ -206,12 +213,17 @@ JohtoMortarWaterfallInjectInput375B::
     ld a, [wXCoord]
     ld c, a
     ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID
+    jr z, .silverCurrent385C
     cp JOHTO_TOHJO_FALLS_LOCAL_ID
     jr z, .tohjoCurrent380C
     cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
     jr z, .whirl376J
     call JohtoMtMortarOutsideRoleAt374L
     cp 9 ; Gold WATERFALL / CURRENT_DOWN
+    jr .role376J
+.silverCurrent385C
+    callab JohtoSilverWaterfallCurrent385C
     jr .role376J
 .tohjoCurrent380C
     callab JohtoTohjoFallsWaterfallCurrent380C
@@ -255,6 +267,8 @@ JohtoMortarWaterfallAfterStep375B::
     cp MAP_REGION_JOHTO
     jp nz, .stop
     ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID
+    jr z, .map376J
     cp JOHTO_TOHJO_FALLS_LOCAL_ID
     jr z, .map376J
     cp JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID
@@ -270,12 +284,17 @@ JohtoMortarWaterfallAfterStep375B::
     ld a, [wXCoord]
     ld c, a
     ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID
+    jr z, .silverCurrent385C
     cp JOHTO_TOHJO_FALLS_LOCAL_ID
     jr z, .tohjoCurrent380C
     cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
     jr z, .whirl376J
     call JohtoMtMortarOutsideRoleAt374L
     cp 9
+    jr .role376J
+.silverCurrent385C
+    callab JohtoSilverWaterfallCurrent385C
     jr .role376J
 .tohjoCurrent380C
     callab JohtoTohjoFallsWaterfallCurrent380C

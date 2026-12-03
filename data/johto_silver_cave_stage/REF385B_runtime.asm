@@ -42,11 +42,12 @@ JohtoSilverCaveOutside385BHeader::
 ASSERT @ - JohtoSilverCaveOutside385BHeader == 23
 JohtoSilverCaveOutside385BObjects::
     db $2c
-    db 1
+    db 2
     db 19, 23, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 11, 18, 0, JOHTO_REGISTERED_WARP_SELECTOR
     db 0, 0
 JohtoSilverCaveOutside385BRoles:: INCBIN "data/johto_silver_cave_stage/SilverCaveOutside.gold_roles.bin"
-JohtoSilverCaveOutside385BLand:: INCBIN "data/johto_silver_cave_stage/SilverCaveOutside.385.road_land.bin"
+JohtoSilverCaveOutside385BLand:: INCBIN "data/johto_silver_cave_stage/SilverCaveOutside.385b_land.bin"
 JohtoSilverCaveOutside385BWater:: INCBIN "data/johto_silver_cave_stage/SilverCaveOutside.385b_surf.bin"
 JohtoSilverCavePokecenter1F385BBlocks:: INCBIN "data/johto_silver_cave_stage/SilverCavePokecenter1F.gold.blk"
 ASSERT @ - JohtoSilverCavePokecenter1F385BBlocks == 20
@@ -458,25 +459,57 @@ JohtoSilverCutSteps385C:
     db $ff
 
 JohtoSilver385BStep::
-    jp JohtoSilverOutside385CStep
+    ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jp c, JohtoSilverOutside385CStep
+    callab JohtoSilverCave385CStep
+    ret
 
 JohtoSilver385BLand::
-    jp JohtoSilverOutside385CLand
+    ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jp c, JohtoSilverOutside385CLand
+    callab JohtoSilverCave385CLand
+    ret
 
 JohtoSilver385BWaterAhead::
-    jp JohtoSilverOutside385CWaterAhead
+    ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jp c, JohtoSilverOutside385CWaterAhead
+    callab JohtoSilverCave385CWaterAhead
+    ret
 
 JohtoSilver385BEdge::
-    jp JohtoSilverOutside385CEdge
+    ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jp c, JohtoSilverOutside385CEdge
+    callab JohtoSilverCave385CEdge
+    ret
 
 JohtoSilver385BMode::
-    jp JohtoSilverOutside385CMode
+    ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jp c, JohtoSilverOutside385CMode
+    callab JohtoSilverCave385CMode
+    ret
 
 JohtoSilver385BCarpet::
-    jp JohtoSilverOutside385CCarpet
+    ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jp c, JohtoSilverOutside385CCarpet
+    callab JohtoSilverCave385CCarpet
+    ret
 
 JohtoSilver385BArrival::
-    jp JohtoSilverOutside385CArrival
+    ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jp c, JohtoSilverOutside385CArrival
+    callab JohtoSilverCave385CArrival
+    ret
 
 JohtoSilver385BBike::
-    jp JohtoSilverOutside385CBike
+    ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jp c, JohtoSilverOutside385CBike
+    callab JohtoSilverCave385CBike
+    ret

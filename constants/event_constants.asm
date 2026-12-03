@@ -17,7 +17,7 @@ const_value = 0
 	const EVENT_JOHTO_LEAGUE_KAREN_ENTRY_DONE                                  ; current 00B, (D7CC, bit 3)
 	const EVENT_JOHTO_LEAGUE_LANCE_ENTRY_DONE                                  ; current 00C, (D7CC, bit 4)
 	const EVENT_JOHTO_LEAGUE_HALL_ENTRY_DONE                                  ; current 00D, (D7CC, bit 5)
-	const EVENT_00E                                  ; current 00E, (D7CC, bit 6)
+	const EVENT_JOHTO_SILVER_FLASH_LIT                 ; current 00E, (D7CC, bit 6): Silver cave internal lighting
 	const EVENT_00F                                  ; current 00F, (D7CC, bit 7)
 	const EVENT_010                                  ; current 010, (D7CD, bit 0)
 	const EVENT_011                                  ; current 011, (D7CD, bit 1)

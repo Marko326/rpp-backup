@@ -393,6 +393,8 @@ JohtoMtMortarAnimateCaveWater374M:
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID
+    jr z, .mortarWater374O
     cp JOHTO_TOHJO_FALLS_LOCAL_ID
     jr z, .mortarWater374O
     cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
@@ -438,13 +440,16 @@ JohtoMtMortarAnimateCaveWater374M:
     push bc
     push de
     push hl
-    ; REF-380G: select the expected glyph XOR while map WRAM is visible.
-    ; Gold $40 and Crystal $40 have identical tile IDs but different 2bpp.
+    ; REF-380G / REF-385E: select the expected glyph XOR while map WRAM is visible.
+    ; Dark Cave Gold $40 = $66; native CAVE $40 (Crystal Tohjo, Gold Silver) = $81.
     ; D is preserved through phase selection and consumed only by .tileRead.
     ld d, $66
     ld a, [wCurLocalMapID]
     cp JOHTO_TOHJO_FALLS_LOCAL_ID
+    jr z, .nativeCaveChecksum385E
+    cp JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID
     jr nz, .waterfallChecksumReady380G
+.nativeCaveChecksum385E
     ld d, $81
 .waterfallChecksumReady380G
     ; REF-375J: exact Gold/Crystal CAVE $40 tileframe positions:

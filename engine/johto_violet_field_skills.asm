@@ -22,7 +22,7 @@ JohtoOverworldSurfDecision::
     ld a, [wCurLocalMapID]
     cp JOHTO_ROUTE_28_LOCAL_ID
     jr c, .original385B
-    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID + 1
     jp c, .silverSurf385B
 .original385B
 	ld a, [wCurMapTileset]
@@ -320,7 +320,7 @@ JohtoVioletWaterAhead::
     ld a, [wCurLocalMapID]
     cp JOHTO_ROUTE_28_LOCAL_ID
     jr c, .notSilverWater385B
-    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID + 1
     jp c, .silverWater385B
 .notSilverWater385B
     cp JOHTO_ROUTE_26_LOCAL_ID

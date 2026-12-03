@@ -271,6 +271,11 @@ JohtoEscapeIsTarget374G::
     cp MAP_REGION_JOHTO
     jp nz, .deny
     ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jr c, .notSilver385C
+    cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID + 1
+    jp c, .allow
+.notSilver385C
     cp JOHTO_VICTORY_ROAD_LOCAL_ID
     jp z, .allow
     cp JOHTO_TOHJO_FALLS_LOCAL_ID
@@ -323,6 +328,11 @@ JohtoEscapeAllowed374G::
     jp nc, .deny
     ; Mortar has independent markers and a 2-bit Route42 origin.
     ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jr c, .notSilver385C
+    cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID + 1
+    jp c, .allow
+.notSilver385C
     cp JOHTO_VICTORY_ROAD_LOCAL_ID
     jp z, .allow
     cp JOHTO_TOHJO_FALLS_LOCAL_ID
@@ -412,6 +422,11 @@ JohtoEscapeApply374G::
     call JohtoEscapeAllowed374G
     jp nc, SoftReset
     ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jr c, .notSilver385C
+    cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID + 1
+    jp c, .silver385C
+.notSilver385C
     cp JOHTO_VICTORY_ROAD_LOCAL_ID
     jp z, .victory383C
     cp JOHTO_TOHJO_FALLS_LOCAL_ID
@@ -534,6 +549,10 @@ JohtoEscapeApply374G::
 .tohjoLand380C
     ld a, JOHTO_ROUTE_27_LOCAL_ID
     jp .land
+.silver385C
+    ld a, JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID
+    ld hl, .silverData385C
+    jp .land
 .victory383C
     ; Existing saves (zero signature) and southern entry return to Route26.
     ld a, [wEventFlags + EVENT_JOHTO_VICTORY_ESCAPE_NORTH_A / 8]
@@ -579,6 +598,8 @@ JohtoEscapeApply374G::
     FLYWARP_DATA 40, 6, 26
 .tohjoEastData380C
     FLYWARP_DATA 40, 6, 36
+.silverData385C
+    FLYWARP_DATA 20, 12, 18
 .victoryData383C
     FLYWARP_DATA 10, 6, 7
 .victoryNorthData383E

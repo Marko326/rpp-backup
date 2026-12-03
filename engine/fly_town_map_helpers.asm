@@ -1091,6 +1091,14 @@ JohtoPilotTownMapEntries::
     dw JohtoPilotSilverCave385BName
     db 36, 156 ; slot104 Silver Cave proxy
     dw JohtoPilotSilverCave385BName
+    db 36, 156 ; slot105 Silver Cave proxy
+    dw JohtoPilotSilverCave385BName
+    db 36, 156 ; slot106 Silver Cave proxy
+    dw JohtoPilotSilverCave385BName
+    db 36, 156 ; slot107 Silver Cave proxy
+    dw JohtoPilotSilverCave385BName
+    db 36, 156 ; slot108 Silver Cave proxy
+    dw JohtoPilotSilverCave385BName
 JohtoPilotTownMapEntriesEnd::
 ASSERT JohtoPilotTownMapEntriesEnd - JohtoPilotTownMapEntries == NUM_JOHTO_ACTIVE_MAPS * 4
 
@@ -1152,6 +1160,10 @@ JohtoPilotTownMapBrowseIndexBySlot:
     db 44 ; slot102
     db 44 ; slot103
     db 44 ; slot104
+    db 44 ; slot105
+    db 44 ; slot106
+    db 44 ; slot107
+    db 44 ; slot108
 JohtoPilotTownMapBrowseIndexBySlotEnd:
 ASSERT JohtoPilotTownMapBrowseIndexBySlotEnd - JohtoPilotTownMapBrowseIndexBySlot == NUM_JOHTO_ACTIVE_MAPS
 

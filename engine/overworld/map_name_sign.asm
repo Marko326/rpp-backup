@@ -391,6 +391,14 @@ UpdateMapNameSign::
     jp z, .johtoLeagueHall384G
     cp JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID
     jp z, .johtoIndigo384C
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jp z, .johtoSilver385B
+    cp JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID
+    jp z, .johtoSilver385B
+    cp JOHTO_SILVER_CAVE_ROOM_3_LOCAL_ID
+    jp z, .johtoSilver385B
+    cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID
+    jp z, .johtoSilver385B
     cp JOHTO_ROUTE_28_LOCAL_ID
     jp z, .johtoRoute28385B
     cp JOHTO_ROUTE_28_STEEL_WING_HOUSE_LOCAL_ID

@@ -6,6 +6,8 @@ HandleLedges:
     cp MAP_REGION_JOHTO
     jr nz, .original385B
     ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jp z, .silverRoom1385C
     cp JOHTO_ROUTE_28_LOCAL_ID
     jp z, .silverRoute385B
     cp JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID
@@ -59,6 +61,9 @@ HandleLedges:
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
     ret nz
     ld hl, JohtoDarkCaveBlackthornGoldHops
+    jp .ruinsCoordinateHopLookup
+.silverRoom1385C
+    ld hl, JohtoSilverCaveRoom1Hops385C
     jp .ruinsCoordinateHopLookup
 .silverRoute385B
     ld hl, JohtoRoute28Hops385B
@@ -361,6 +366,8 @@ JohtoSouthHopLandingGuard::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jp z, .silverRoom1Guard385C
     cp JOHTO_ROUTE_28_LOCAL_ID
     jp z, .silverRouteGuard385B
     cp JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID
@@ -423,6 +430,9 @@ JohtoSouthHopLandingGuard::
     cp JOHTO_ILEX_FOREST_LOCAL_ID
     ret nz
     ld hl, JohtoIlexForestGoldHops
+    jp .scan
+.silverRoom1Guard385C
+    ld hl, JohtoSilverCaveRoom1Hops385C
     jp .scan
 .silverRouteGuard385B
     ld hl, JohtoRoute28Hops385B
@@ -1375,4 +1385,35 @@ JohtoSilverCaveOutsideHops385B::
     db 33, 30, PLAYER_DIR_DOWN
     db 34, 30, PLAYER_DIR_RIGHT
     db 34, 30, PLAYER_DIR_DOWN
+    db $ff
+
+JohtoSilverCaveRoom1Hops385C::
+    db 2, 6, PLAYER_DIR_DOWN
+    db 3, 6, PLAYER_DIR_DOWN
+    db 4, 6, PLAYER_DIR_DOWN
+    db 5, 6, PLAYER_DIR_DOWN
+    db 2, 10, PLAYER_DIR_DOWN
+    db 3, 10, PLAYER_DIR_DOWN
+    db 4, 10, PLAYER_DIR_DOWN
+    db 5, 10, PLAYER_DIR_DOWN
+    db 10, 14, PLAYER_DIR_DOWN
+    db 11, 14, PLAYER_DIR_DOWN
+    db 10, 16, PLAYER_DIR_DOWN
+    db 11, 16, PLAYER_DIR_DOWN
+    db 14, 20, PLAYER_DIR_DOWN
+    db 15, 20, PLAYER_DIR_DOWN
+    db 16, 20, PLAYER_DIR_DOWN
+    db 17, 20, PLAYER_DIR_DOWN
+    db 14, 24, PLAYER_DIR_DOWN
+    db 15, 24, PLAYER_DIR_DOWN
+    db 16, 24, PLAYER_DIR_DOWN
+    db 17, 24, PLAYER_DIR_DOWN
+    db 2, 26, PLAYER_DIR_DOWN
+    db 3, 26, PLAYER_DIR_DOWN
+    db 2, 30, PLAYER_DIR_DOWN
+    db 3, 30, PLAYER_DIR_DOWN
+    db 4, 30, PLAYER_DIR_DOWN
+    db 5, 30, PLAYER_DIR_DOWN
+    db 6, 30, PLAYER_DIR_RIGHT
+    db 6, 30, PLAYER_DIR_DOWN
     db $ff

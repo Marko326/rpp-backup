@@ -362,6 +362,12 @@ JohtoSurfBadgeAllowed349::
     ; Union/Slowpoke and Dark Cave/Mount Mortar. Do not require a Kanto
     ; Soul Badge on these caves. Other maps keep the existing legacy gate.
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_28_LOCAL_ID
+    jr z, .johtoCave
+    cp JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID
+    jr z, .johtoCave
+    cp JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID
+    jr z, .johtoCave
     cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
     jr z, .johtoCave
     ld a, [wCurMapTileset]
@@ -433,6 +439,11 @@ GetFlashCaveGroup375N::
     cp MAP_REGION_JOHTO
     jr nz, .none
     ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jr c, .notSilver385D
+    cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID + 1
+    jr c, .silver385C
+.notSilver385D
     cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
     jr z, .whirl376G
     cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
@@ -463,6 +474,9 @@ GetFlashCaveGroup375N::
     jr z, .mortar
 .none
     xor a
+    ret
+.silver385C
+    ld a, 5
     ret
 .darkCave
     ld a, 2
@@ -589,6 +603,8 @@ JohtoFlashEligibility349::
     cp MAP_REGION_JOHTO
     jr nz, .checkKantoCave
     ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jr z, .supported365
     cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID
     jr z, .supported365
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
@@ -702,6 +718,8 @@ JohtoDarkCavePreLCDPalette349::
     cp 12 ; FadePalJohtoDark349
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jr z, .apply
     cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
     jr z, .apply
     cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID

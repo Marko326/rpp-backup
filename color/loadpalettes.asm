@@ -88,6 +88,9 @@ LoadTilesetPalette:
     cp JOHTO_SILVER_HOUSE
     jr c, .legacyAssignments385C
     ld hl, JohtoSilverHousePalette385C
+    jr z, .silverAssignments385C
+    ld hl, JohtoSilverCavePalette385C
+.silverAssignments385C
     ld de, W2_TilesetPaletteMap
     ld bc, $60
     ld a, BANK(JohtoSilverHousePalette385C)
@@ -290,7 +293,7 @@ ApplyJohtoUnlitDarkCaveBGP374E:
 	ld [rSVBK], a
 	ld a, [wCurMap]
 	cp JOHTO_RUNTIME_MAP_HANDLE
-	jr nz, .done
+	jp nz, .done
 	ld a, [wCurRegion]
 	cp MAP_REGION_JOHTO
 	jr nz, .done
@@ -298,6 +301,8 @@ ApplyJohtoUnlitDarkCaveBGP374E:
 	cp JOHTO_DARK_CAVE
 	jr nz, .done
 	ld a, [wCurLocalMapID]
+	cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+	jr z, .checkDark
 	cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID
 	jr z, .checkDark
 	cp JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID
