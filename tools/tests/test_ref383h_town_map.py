@@ -42,18 +42,18 @@ def test_eastern_anchors_and_stable_indices():
 def test_active_marker_and_browse_only_alliance():
     fly = (ROOT / "engine/fly_town_map_helpers.asm").read_text()
     entries = rows(fly, "JohtoPilotTownMapEntries::", "JohtoPilotTownMapEntriesEnd::")
-    assert len(entries) == 94
-    assert entries[85:] == [(116, 156, "JohtoPilotRoute27Name")] * 2 + [
+    assert len(entries) == 101
+    assert entries[85:94] == [(116, 156, "JohtoPilotRoute27Name")] * 2 + [
         (108, 152, "JohtoPilotTohjoFallsName")] + [(100, 156, "JohtoPilotRoute26Name")] * 4 + [
         (84, 156, "JohtoPilotVictoryRoadName"), (72, 156, "JohtoPilotRoute23Name")]
     runtime = (ROOT / "engine/johto_pilot_runtime.asm").read_text()
     profiles = runtime.split("JohtoPilotMapProfiles::", 1)[1].split("JohtoPilotMapProfilesEnd::", 1)[0]
     ids = [int(v) for v in re.findall(r"johto_map_profile\s+[01],\s*(\d+),", profiles)]
-    assert len(ids) == 94 and ids[-9:] == [50, 50, 49, 48, 48, 48, 48, 47, 46]
-    assert 44 not in ids and 45 not in ids
+    assert len(ids) == 101 and ids[85:94] == [50, 50, 49, 48, 48, 48, 48, 47, 46]
+    assert 44 not in ids and ids[-1] == 45 and entries[-1] == (60, 156, "JohtoPilotIndigoPlateauName")
     constants = (ROOT / "constants/region_map_constants.asm").read_text()
     assert re.search(r"DEF JOHTO_TOWNMAP_LANDMARK_COUNT EQU 51\b", constants)
-    assert re.search(r"DEF NUM_JOHTO_ACTIVE_MAPS EQU 94\b", constants)
+    assert re.search(r"DEF NUM_JOHTO_ACTIVE_MAPS EQU 101\b", constants)
 
 
 def test_browse_legend_fits_and_save_name_stays_flat():
@@ -108,7 +108,7 @@ def test_ref383m_eastern_browse_cycle_both_directions():
     runtime = (ROOT / 'engine/johto_pilot_runtime.asm').read_text()
     profiles = runtime.split('JohtoPilotMapProfiles::', 1)[1].split('JohtoPilotMapProfilesEnd::', 1)[0]
     assert indexes == [int(v) for v in re.findall(r'johto_map_profile\s+[01],\s*(\d+),', profiles)]
-    assert [names[i] for i in indexes[85:]] == [expected[1]]*2 + [expected[2]] + [expected[3]]*4 + [expected[4], expected[5]]
+    assert [names[i] for i in indexes[85:94]] == [expected[1]]*2 + [expected[2]] + [expected[3]]*4 + [expected[4], expected[5]]
 
 
 def test_current_town_map_audit_real_source_and_faults(tmp_path):

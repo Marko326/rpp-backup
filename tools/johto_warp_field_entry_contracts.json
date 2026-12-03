@@ -1782,10 +1782,80 @@
       "bike_policy": "OUTDOOR",
       "surf_policy": "NO_WATER",
       "flash_policy": "NOT_APPLICABLE",
-      "warp_arrival_review": "Gold #3/#4 DOWN carpet to Victory Road; #1/#2 room doors inert; outdoor safe landing",
+      "warp_arrival_review": "Gold #3/#4 DOWN carpet to Victory Road; #1/#2 UP doors to lobby and exact south auto-step on return",
       "source_reference": "data/johto_route23_stage/REF383E_source_contract.json",
       "audit_test_file": "tools/tests/test_ref383e_route23_live.py",
       "audit_test_function": "test_route23_live"
+    },
+    {
+      "stable_id": 215,
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold paired south doors, #4 step-on ladder; #3 closed; stationary arrival; outdoor door steps south",
+      "source_reference": "data/johto_indigo_plateau_stage/REF384A_source_contract.json",
+      "audit_test_file": "tools/tests/test_ref384c_indigo_plateau_live.py",
+      "audit_test_function": "test_live_lobby"
+    },
+    {
+      "stable_id": 216,
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold reciprocal ladder or DOWN carpet; stationary arrival; both ends open until battle scripts implemented",
+      "source_reference": "data/johto_league_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref384e_league_live.py",
+      "audit_test_function": "test_live_league"
+    },
+    {
+      "stable_id": 217,
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold reciprocal ladder or DOWN carpet; stationary arrival; both ends open until battle scripts implemented",
+      "source_reference": "data/johto_league_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref384e_league_live.py",
+      "audit_test_function": "test_live_league"
+    },
+    {
+      "stable_id": 218,
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold reciprocal ladder or DOWN carpet; stationary arrival; both ends open until battle scripts implemented",
+      "source_reference": "data/johto_league_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref384e_league_live.py",
+      "audit_test_function": "test_live_league"
+    },
+    {
+      "stable_id": 219,
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold reciprocal ladder or DOWN carpet; stationary arrival; both ends open until battle scripts implemented",
+      "source_reference": "data/johto_league_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref384e_league_live.py",
+      "audit_test_function": "test_live_league"
+    },
+    {
+      "stable_id": 220,
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold reciprocal ladder or DOWN carpet; stationary arrival; both ends open until battle scripts implemented",
+      "source_reference": "data/johto_league_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref384e_league_live.py",
+      "audit_test_function": "test_live_league"
+    },
+    {
+      "stable_id": 221,
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold reciprocal ladder or DOWN carpet; stationary arrival; both ends open until battle scripts implemented",
+      "source_reference": "data/johto_league_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref384e_league_live.py",
+      "audit_test_function": "test_live_league"
     }
   ],
   "approved_route_groups": [
@@ -2149,6 +2219,150 @@
           "from": "JOHTO_ROUTE_23_LOCAL_ID",
           "ordinal": 3,
           "to": "JOHTO_VICTORY_ROAD_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "REF384C_INDIGO_PLATEAU_LOBBY",
+      "audit_test_file": "tools/tests/test_ref384c_indigo_plateau_live.py",
+      "audit_test_function": "test_live_lobby",
+      "rows": [
+        {
+          "from": "JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ROUTE_23_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_ROUTE_23_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ROUTE_23_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ROUTE_23_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "REF384E_LEAGUE_PHYSICAL",
+      "audit_test_file": "tools/tests/test_ref384e_league_live.py",
+      "audit_test_function": "test_live_league",
+      "rows": [
+        {
+          "from": "JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_WILLS_ROOM_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_WILLS_ROOM_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_WILLS_ROOM_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_KOGAS_ROOM_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_WILLS_ROOM_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_KOGAS_ROOM_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_KOGAS_ROOM_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_WILLS_ROOM_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_KOGAS_ROOM_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_WILLS_ROOM_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_KOGAS_ROOM_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_BRUNOS_ROOM_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_KOGAS_ROOM_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_BRUNOS_ROOM_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_BRUNOS_ROOM_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_KOGAS_ROOM_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_BRUNOS_ROOM_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_KOGAS_ROOM_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_BRUNOS_ROOM_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_KARENS_ROOM_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_BRUNOS_ROOM_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_KARENS_ROOM_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_KARENS_ROOM_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_BRUNOS_ROOM_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_KARENS_ROOM_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_BRUNOS_ROOM_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_KARENS_ROOM_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_LANCES_ROOM_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_KARENS_ROOM_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_LANCES_ROOM_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_LANCES_ROOM_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_KARENS_ROOM_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_LANCES_ROOM_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_KARENS_ROOM_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_LANCES_ROOM_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_HALL_OF_FAME_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_LANCES_ROOM_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_HALL_OF_FAME_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_HALL_OF_FAME_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_LANCES_ROOM_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_HALL_OF_FAME_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_LANCES_ROOM_LOCAL_ID"
         }
       ]
     }

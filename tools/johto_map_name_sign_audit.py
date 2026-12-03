@@ -22,6 +22,12 @@ TOWN_MAP_HOST_EXCEPTIONS = {
     'JOHTO_BURNED_TOWER_B1F_LOCAL_ID': ('Burned Tower', 'Ecruteak City'),
     'JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID': ('Dark Cave', 'Route 31'),
     'JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID': ('Dark Cave', 'Route 45'),
+    'JOHTO_WILLS_ROOM_LOCAL_ID': ("Will's Room", 'Indigo Plateau'),
+    'JOHTO_KOGAS_ROOM_LOCAL_ID': ("Koga's Room", 'Indigo Plateau'),
+    'JOHTO_BRUNOS_ROOM_LOCAL_ID': ("Bruno's Room", 'Indigo Plateau'),
+    'JOHTO_KARENS_ROOM_LOCAL_ID': ("Karen's Room", 'Indigo Plateau'),
+    'JOHTO_LANCES_ROOM_LOCAL_ID': ("Lance's Room", 'Indigo Plateau'),
+    'JOHTO_HALL_OF_FAME_LOCAL_ID': ("Hall of Fame", 'Indigo Plateau'),
 }
 
 

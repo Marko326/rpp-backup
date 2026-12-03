@@ -1,0 +1,181 @@
+{
+  "activation_policy": {
+    "door_events": "offline only; do not trap player before battle system",
+    "koga": "closed",
+    "lobby_stair": "closed",
+    "npc_battle": "deferred"
+  },
+  "assets": {
+    "WillsRoom.crystal.entry.blk": "49f2dd0b6a83c03340665714eb30dbd643e4a9024184ddc9e66b723e24cbfd90",
+    "WillsRoom.crystal.entry_move_masks.bin": "b48a76d2eeb44db374d9ab7d482966a68349039d7b0bed06f8748835246634db",
+    "WillsRoom.crystal.entry_roles.bin": "c6b144cba40274d286cc088d5ef59db6aa192c92e1c08ea9d1f3071f7b3e1caa",
+    "WillsRoom.crystal.locked.blk": "7e338906dc03205cf950ae4d5f366f30e44101cb64de3c6d7eec473ffbf38706",
+    "WillsRoom.crystal.locked_move_masks.bin": "b8d05d74ef2c5d2d58b60ec41c7eeb550ee9b11e35e552e800969a0274056100",
+    "WillsRoom.crystal.locked_roles.bin": "ae42c8f85f959a4c5475cd5cb6171f21a13ce2137d2bbdff468f3b13d3b64c29",
+    "WillsRoom.crystal.victory.blk": "5db4766257e5716a39eb456f97ffb215f4763310780d2286c36a86c483e5c870",
+    "WillsRoom.crystal.victory_move_masks.bin": "b6e275c9c57b0b8e69746ff5824bed6a82900dbf363944ebd1eb4268750a8b63",
+    "WillsRoom.crystal.victory_roles.bin": "1726599fa91cd05562af83ba975b29ecae48ef920b1a3be47c7c1837b052b31d",
+    "WillsRoom.gold.entry.blk": "49f2dd0b6a83c03340665714eb30dbd643e4a9024184ddc9e66b723e24cbfd90",
+    "WillsRoom.gold.entry_move_masks.bin": "b48a76d2eeb44db374d9ab7d482966a68349039d7b0bed06f8748835246634db",
+    "WillsRoom.gold.entry_roles.bin": "c6b144cba40274d286cc088d5ef59db6aa192c92e1c08ea9d1f3071f7b3e1caa",
+    "WillsRoom.gold.locked.blk": "7e338906dc03205cf950ae4d5f366f30e44101cb64de3c6d7eec473ffbf38706",
+    "WillsRoom.gold.locked_move_masks.bin": "b8d05d74ef2c5d2d58b60ec41c7eeb550ee9b11e35e552e800969a0274056100",
+    "WillsRoom.gold.locked_roles.bin": "ae42c8f85f959a4c5475cd5cb6171f21a13ce2137d2bbdff468f3b13d3b64c29",
+    "WillsRoom.gold.victory.blk": "5db4766257e5716a39eb456f97ffb215f4763310780d2286c36a86c483e5c870",
+    "WillsRoom.gold.victory_move_masks.bin": "b6e275c9c57b0b8e69746ff5824bed6a82900dbf363944ebd1eb4268750a8b63",
+    "WillsRoom.gold.victory_roles.bin": "1726599fa91cd05562af83ba975b29ecae48ef920b1a3be47c7c1837b052b31d",
+    "elite_four_room.crystal_96tiles.bin": "72187554a9a022378287fc3df8962df55eb60b3facb39f805b575b24717a1940",
+    "elite_four_room.crystal_collision.asm": "d8a0df4892df0b3ecc6d5ca0f2ebcc442e6c7e2a2a3d149a7489721ee8ff4372",
+    "elite_four_room.crystal_metatiles.bin": "96ad56095184b15521283a50f8922ae911ac15c9df181017e419e96a14975772",
+    "elite_four_room.crystal_palette_map.asm": "2fe6437bf5d71b544ebca145e6f9151df89502a9a716bdef8531f4fd5ec67ec4",
+    "elite_four_room.gold_96tiles.bin": "72187554a9a022378287fc3df8962df55eb60b3facb39f805b575b24717a1940",
+    "elite_four_room.gold_collision.asm": "d8a0df4892df0b3ecc6d5ca0f2ebcc442e6c7e2a2a3d149a7489721ee8ff4372",
+    "elite_four_room.gold_metatiles.bin": "96ad56095184b15521283a50f8922ae911ac15c9df181017e419e96a14975772",
+    "elite_four_room.gold_palette_map.asm": "53d7d06f41fd6dff2ace27eb17851b326269229774cee8a5d1ab38abe4078679"
+  },
+  "border": 0,
+  "editions": {
+    "crystal": {
+      "door_block_indices": {
+        "north": 7,
+        "south": 37
+      },
+      "layout_path": "maps/WillsRoom.blk",
+      "profile": "TILESET_ELITE_FOUR_ROOM, INDOOR, LANDMARK_INDIGO_PLATEAU, MUSIC_INDIGO_PLATEAU, TRUE, PALETTE_DAY, FISHGROUP_SHORE",
+      "script_sha256": "10811c80b98dd417b8fc3323282496bb6e9c177dc8bf23d7448422d569947027",
+      "source_entry_steps": 4,
+      "states": {
+        "entry": {
+          "counts": {
+            "FLOOR": 73,
+            "LADDER": 1,
+            "WALL": 106
+          },
+          "directed_steps": 210,
+          "north_reachable": false,
+          "reachable_cells": 66,
+          "south_reachable": true
+        },
+        "locked": {
+          "counts": {
+            "FLOOR": 69,
+            "LADDER": 1,
+            "WALL": 110
+          },
+          "directed_steps": 194,
+          "north_reachable": false,
+          "reachable_cells": 54,
+          "south_reachable": false
+        },
+        "victory": {
+          "counts": {
+            "FLOOR": 69,
+            "LADDER": 3,
+            "WALL": 108
+          },
+          "directed_steps": 200,
+          "north_reachable": true,
+          "reachable_cells": 56,
+          "south_reachable": false
+        }
+      },
+      "warps": [
+        {
+          "ordinal": 4,
+          "target": "INDIGO_PLATEAU_POKECENTER_1F",
+          "x": 5,
+          "y": 17
+        },
+        {
+          "ordinal": 1,
+          "target": "KOGAS_ROOM",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "ordinal": 2,
+          "target": "KOGAS_ROOM",
+          "x": 5,
+          "y": 2
+        }
+      ]
+    },
+    "gold": {
+      "door_block_indices": {
+        "north": 7,
+        "south": 37
+      },
+      "layout_path": "maps/WillsRoom.blk",
+      "profile": "TILESET_ELITE_FOUR_ROOM, INDOOR, LANDMARK_INDIGO_PLATEAU, MUSIC_INDIGO_PLATEAU, TRUE, PALETTE_DAY, FISHGROUP_SHORE",
+      "script_sha256": "feca5a51b4114c996581ef369a2ea2def716519b93ebb15eaf9da588bac4ebb6",
+      "source_entry_steps": 4,
+      "states": {
+        "entry": {
+          "counts": {
+            "FLOOR": 73,
+            "LADDER": 1,
+            "WALL": 106
+          },
+          "directed_steps": 210,
+          "north_reachable": false,
+          "reachable_cells": 66,
+          "south_reachable": true
+        },
+        "locked": {
+          "counts": {
+            "FLOOR": 69,
+            "LADDER": 1,
+            "WALL": 110
+          },
+          "directed_steps": 194,
+          "north_reachable": false,
+          "reachable_cells": 54,
+          "south_reachable": false
+        },
+        "victory": {
+          "counts": {
+            "FLOOR": 69,
+            "LADDER": 3,
+            "WALL": 108
+          },
+          "directed_steps": 200,
+          "north_reachable": true,
+          "reachable_cells": 56,
+          "south_reachable": false
+        }
+      },
+      "warps": [
+        {
+          "ordinal": 4,
+          "target": "INDIGO_PLATEAU_POKECENTER_1F",
+          "x": 5,
+          "y": 17
+        },
+        {
+          "ordinal": 1,
+          "target": "KOGAS_ROOM",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "ordinal": 2,
+          "target": "KOGAS_ROOM",
+          "x": 5,
+          "y": 2
+        }
+      ]
+    }
+  },
+  "fixed_id": 216,
+  "proposed_slot": 95,
+  "role_encoding": [
+    "WALL",
+    "FLOOR",
+    "LADDER"
+  ],
+  "size": [
+    5,
+    9
+  ],
+  "stage": "REF-384D_INACTIVE_RESOURCES"
+}

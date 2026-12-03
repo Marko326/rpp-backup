@@ -27,7 +27,10 @@ def check_masks(g,m):
 def check_routes(rows):
     route='JOHTO_ROUTE_23_LOCAL_ID';cave='JOHTO_VICTORY_ROAD_LOCAL_ID'
     expected={f'MAP_REGION_JOHTO,{route},{i},MAP_REGION_JOHTO,{cave}' for i in (2,3)}|{f'MAP_REGION_JOHTO,{cave},9,MAP_REGION_JOHTO,{route}'}
-    assert {r for r in rows if route in r.split(',')}==expected
+    lobby='JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID'
+    expected|={f'MAP_REGION_JOHTO,{src},{i},MAP_REGION_JOHTO,{dst}' for src,dst in ((lobby,route),(route,lobby)) for i in (0,1)}
+    actual=[r for r in rows if route in r.split(',')]
+    assert len(actual)==len(expected) and set(actual)==expected
 
 def test_route23_live():
     for path,digest in CONTRACT['assets'].items():assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==digest

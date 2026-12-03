@@ -630,6 +630,55 @@
       "name": "Route 23",
       "town_map_name": "Route 23",
       "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID",
+      "role": "named",
+      "name": "Indigo Plateau",
+      "town_map_name": "Indigo Plateau",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_WILLS_ROOM_LOCAL_ID",
+      "role": "named",
+      "name": "Will's Room",
+      "town_map_name": "Indigo Plateau",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_KOGAS_ROOM_LOCAL_ID",
+      "role": "named",
+      "name": "Koga's Room",
+      "town_map_name": "Indigo Plateau",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_BRUNOS_ROOM_LOCAL_ID",
+      "role": "named",
+      "name": "Bruno's Room",
+      "town_map_name": "Indigo Plateau",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_KARENS_ROOM_LOCAL_ID",
+      "role": "named",
+      "name": "Karen's Room",
+      "town_map_name": "Indigo Plateau",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_LANCES_ROOM_LOCAL_ID",
+      "role": "named",
+      "name": "Lance's Room",
+      "town_map_name": "Indigo Plateau",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_HALL_OF_FAME_LOCAL_ID",
+      "role": "named",
+      "name": "Hall of Fame",
+      "town_map_name": "Indigo Plateau",
+      "floor_tag": "0"
     }
   ]
 }

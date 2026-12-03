@@ -1,0 +1,428 @@
+{
+  "rooms": [
+    {
+      "name": "WillsRoom",
+      "key": "WILLS_ROOM",
+      "id": 216,
+      "slot": 95,
+      "tileset": "elite_four_room",
+      "height": 9,
+      "width": 5,
+      "profile": "TILESET_ELITE_FOUR_ROOM, INDOOR, LANDMARK_INDIGO_PLATEAU, MUSIC_INDIGO_PLATEAU, TRUE, PALETTE_DAY, FISHGROUP_SHORE",
+      "warps": [
+        {
+          "x": 5,
+          "y": 17,
+          "target": "INDIGO_PLATEAU_POKECENTER_1F",
+          "ordinal": 4
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "target": "KOGAS_ROOM",
+          "ordinal": 1
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "target": "KOGAS_ROOM",
+          "ordinal": 2
+        }
+      ],
+      "crystal_warps": [
+        {
+          "x": 5,
+          "y": 17,
+          "target": "INDIGO_PLATEAU_POKECENTER_1F",
+          "ordinal": 4
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "target": "KOGAS_ROOM",
+          "ordinal": 1
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "target": "KOGAS_ROOM",
+          "ordinal": 2
+        }
+      ],
+      "reachable": 68
+    },
+    {
+      "name": "KogasRoom",
+      "key": "KOGAS_ROOM",
+      "id": 217,
+      "slot": 96,
+      "tileset": "elite_four_room",
+      "height": 9,
+      "width": 5,
+      "profile": "TILESET_ELITE_FOUR_ROOM, INDOOR, LANDMARK_INDIGO_PLATEAU, MUSIC_INDIGO_PLATEAU, TRUE, PALETTE_DAY, FISHGROUP_SHORE",
+      "warps": [
+        {
+          "x": 4,
+          "y": 17,
+          "target": "WILLS_ROOM",
+          "ordinal": 2
+        },
+        {
+          "x": 5,
+          "y": 17,
+          "target": "WILLS_ROOM",
+          "ordinal": 3
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "target": "BRUNOS_ROOM",
+          "ordinal": 1
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "target": "BRUNOS_ROOM",
+          "ordinal": 2
+        }
+      ],
+      "crystal_warps": [
+        {
+          "x": 4,
+          "y": 17,
+          "target": "WILLS_ROOM",
+          "ordinal": 2
+        },
+        {
+          "x": 5,
+          "y": 17,
+          "target": "WILLS_ROOM",
+          "ordinal": 3
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "target": "BRUNOS_ROOM",
+          "ordinal": 1
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "target": "BRUNOS_ROOM",
+          "ordinal": 2
+        }
+      ],
+      "reachable": 104
+    },
+    {
+      "name": "BrunosRoom",
+      "key": "BRUNOS_ROOM",
+      "id": 218,
+      "slot": 97,
+      "tileset": "elite_four_room",
+      "height": 9,
+      "width": 5,
+      "profile": "TILESET_ELITE_FOUR_ROOM, INDOOR, LANDMARK_INDIGO_PLATEAU, MUSIC_INDIGO_PLATEAU, TRUE, PALETTE_DAY, FISHGROUP_SHORE",
+      "warps": [
+        {
+          "x": 4,
+          "y": 17,
+          "target": "KOGAS_ROOM",
+          "ordinal": 3
+        },
+        {
+          "x": 5,
+          "y": 17,
+          "target": "KOGAS_ROOM",
+          "ordinal": 4
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "target": "KARENS_ROOM",
+          "ordinal": 1
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "target": "KARENS_ROOM",
+          "ordinal": 2
+        }
+      ],
+      "crystal_warps": [
+        {
+          "x": 4,
+          "y": 17,
+          "target": "KOGAS_ROOM",
+          "ordinal": 3
+        },
+        {
+          "x": 5,
+          "y": 17,
+          "target": "KOGAS_ROOM",
+          "ordinal": 4
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "target": "KARENS_ROOM",
+          "ordinal": 1
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "target": "KARENS_ROOM",
+          "ordinal": 2
+        }
+      ],
+      "reachable": 68
+    },
+    {
+      "name": "KarensRoom",
+      "key": "KARENS_ROOM",
+      "id": 219,
+      "slot": 98,
+      "tileset": "elite_four_room",
+      "height": 9,
+      "width": 5,
+      "profile": "TILESET_ELITE_FOUR_ROOM, INDOOR, LANDMARK_INDIGO_PLATEAU, MUSIC_INDIGO_PLATEAU, TRUE, PALETTE_DAY, FISHGROUP_SHORE",
+      "warps": [
+        {
+          "x": 4,
+          "y": 17,
+          "target": "BRUNOS_ROOM",
+          "ordinal": 3
+        },
+        {
+          "x": 5,
+          "y": 17,
+          "target": "BRUNOS_ROOM",
+          "ordinal": 4
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "target": "LANCES_ROOM",
+          "ordinal": 1
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "target": "LANCES_ROOM",
+          "ordinal": 2
+        }
+      ],
+      "crystal_warps": [
+        {
+          "x": 4,
+          "y": 17,
+          "target": "BRUNOS_ROOM",
+          "ordinal": 3
+        },
+        {
+          "x": 5,
+          "y": 17,
+          "target": "BRUNOS_ROOM",
+          "ordinal": 4
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "target": "LANCES_ROOM",
+          "ordinal": 1
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "target": "LANCES_ROOM",
+          "ordinal": 2
+        }
+      ],
+      "reachable": 76
+    },
+    {
+      "name": "LancesRoom",
+      "key": "LANCES_ROOM",
+      "id": 220,
+      "slot": 99,
+      "tileset": "champions_room",
+      "height": 12,
+      "width": 5,
+      "profile": "TILESET_CHAMPIONS_ROOM, INDOOR, LANDMARK_INDIGO_PLATEAU, MUSIC_INDIGO_PLATEAU, TRUE, PALETTE_DAY, FISHGROUP_SHORE",
+      "warps": [
+        {
+          "x": 4,
+          "y": 23,
+          "target": "KARENS_ROOM",
+          "ordinal": 3
+        },
+        {
+          "x": 5,
+          "y": 23,
+          "target": "KARENS_ROOM",
+          "ordinal": 4
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "target": "HALL_OF_FAME",
+          "ordinal": 1
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "target": "HALL_OF_FAME",
+          "ordinal": 2
+        }
+      ],
+      "crystal_warps": [
+        {
+          "x": 4,
+          "y": 23,
+          "target": "KARENS_ROOM",
+          "ordinal": 3
+        },
+        {
+          "x": 5,
+          "y": 23,
+          "target": "KARENS_ROOM",
+          "ordinal": 4
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "target": "HALL_OF_FAME",
+          "ordinal": 1
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "target": "HALL_OF_FAME",
+          "ordinal": 2
+        }
+      ],
+      "reachable": 194
+    },
+    {
+      "name": "HallOfFame",
+      "key": "HALL_OF_FAME",
+      "id": 221,
+      "slot": 100,
+      "tileset": "ice_path",
+      "height": 7,
+      "width": 5,
+      "profile": "TILESET_ICE_PATH, INDOOR, LANDMARK_INDIGO_PLATEAU, MUSIC_NEW_BARK_TOWN, TRUE, PALETTE_DAY, FISHGROUP_SHORE",
+      "warps": [
+        {
+          "x": 4,
+          "y": 13,
+          "target": "LANCES_ROOM",
+          "ordinal": 3
+        },
+        {
+          "x": 5,
+          "y": 13,
+          "target": "LANCES_ROOM",
+          "ordinal": 4
+        }
+      ],
+      "crystal_warps": [
+        {
+          "x": 4,
+          "y": 13,
+          "target": "LANCES_ROOM",
+          "ordinal": 3
+        },
+        {
+          "x": 5,
+          "y": 13,
+          "target": "LANCES_ROOM",
+          "ordinal": 4
+        }
+      ],
+      "reachable": 123
+    }
+  ],
+  "assets": {
+    "elite_four_room.gold_96tiles.bin": "72187554a9a022378287fc3df8962df55eb60b3facb39f805b575b24717a1940",
+    "elite_four_room.gold_metatiles.bin": "96ad56095184b15521283a50f8922ae911ac15c9df181017e419e96a14975772",
+    "elite_four_room.gold_collision.asm": "d8a0df4892df0b3ecc6d5ca0f2ebcc442e6c7e2a2a3d149a7489721ee8ff4372",
+    "elite_four_room.gold_palette_map.asm": "53d7d06f41fd6dff2ace27eb17851b326269229774cee8a5d1ab38abe4078679",
+    "elite_four_room.crystal_96tiles.bin": "72187554a9a022378287fc3df8962df55eb60b3facb39f805b575b24717a1940",
+    "elite_four_room.crystal_metatiles.bin": "96ad56095184b15521283a50f8922ae911ac15c9df181017e419e96a14975772",
+    "elite_four_room.crystal_collision.asm": "d8a0df4892df0b3ecc6d5ca0f2ebcc442e6c7e2a2a3d149a7489721ee8ff4372",
+    "elite_four_room.crystal_palette_map.asm": "2fe6437bf5d71b544ebca145e6f9151df89502a9a716bdef8531f4fd5ec67ec4",
+    "champions_room.gold_96tiles.bin": "3c8cfe3bbfc4cb32468fd8d9de2dad6c14cb991e0a313cd86fe562dac8a5a390",
+    "champions_room.gold_metatiles.bin": "d55288aa89a701e9e2ca480189d813ab2e6f65112196270d6a21d7d5cc399ea6",
+    "champions_room.gold_collision.asm": "552ff1917492042cde7c74a1fe9bff3cd0cdcfd40712d7fcb7df5f13760f814b",
+    "champions_room.gold_palette_map.asm": "f28102ac2867ad447d3eaee106eb8f7e085efaaa4d57cb137b87cb95ff914f15",
+    "champions_room.crystal_96tiles.bin": "f1a076d386ca718286f30a440ef6e95f5f839748573891c4c78fd3b0a69702de",
+    "champions_room.crystal_metatiles.bin": "4ca770c2fed2d6a2e1c0113281e988ef77bba9abd549e274b1f3b7de6f7fe642",
+    "champions_room.crystal_collision.asm": "6390d2609c300a8182f457ddd6f9b7e0a01e48ebe192c30433ea5080644fccd6",
+    "champions_room.crystal_palette_map.asm": "b2478e2f979d57774759e9223e4eb782f5ab0b8ad015771d079ab60a4f247213",
+    "ice_path.gold_96tiles.bin": "7037aa7097b5ebb92976b308a1c08b49248050524603708472d074fa549d8043",
+    "ice_path.gold_metatiles.bin": "73ea15c6c4c12ccd9fa7d0d7a9cfa811e7d1639065cd83ed70ef2861772f4f36",
+    "ice_path.gold_collision.asm": "a31b9becc01c4657157b7032d64b21e4643782d2a6e93df480ef6bca65666732",
+    "ice_path.gold_palette_map.asm": "7e8a0ba4b52b1a7865a77dcfbab8e03d34435d56cd4d336468c28fb8fe52e07b",
+    "ice_path.crystal_96tiles.bin": "7037aa7097b5ebb92976b308a1c08b49248050524603708472d074fa549d8043",
+    "ice_path.crystal_metatiles.bin": "18a78a0d41e46445d7214445275995017233dfdd5d7e551c3c80a37817cc73d2",
+    "ice_path.crystal_collision.asm": "53c65d3788f8f2574ff58aa1a8a8737119bec80288a7b576800e4e7d5d61fa95",
+    "ice_path.crystal_palette_map.asm": "5e45d1bfc03cfe0cb5e2b674819ee89f5c5ab16ebac332c1e3bbe8eb9e5350c3",
+    "WillsRoom.gold.original.blk": "49f2dd0b6a83c03340665714eb30dbd643e4a9024184ddc9e66b723e24cbfd90",
+    "WillsRoom.gold.runtime.blk": "29fa8655e7f5d2105df7923e182769fa14950a9f5a4af30425fa62dc08693769",
+    "WillsRoom.gold.roles.bin": "ce204cf9c717ab93ee4861ad4c0cfffde4cd30510c71df612281b98f4442a0d8",
+    "WillsRoom.gold.masks.bin": "61f20abe3473d356afcab8912aff260c564db6662111c92563d2f9820c3aae8c",
+    "WillsRoom.crystal.original.blk": "49f2dd0b6a83c03340665714eb30dbd643e4a9024184ddc9e66b723e24cbfd90",
+    "WillsRoom.crystal.runtime.blk": "29fa8655e7f5d2105df7923e182769fa14950a9f5a4af30425fa62dc08693769",
+    "WillsRoom.crystal.roles.bin": "ce204cf9c717ab93ee4861ad4c0cfffde4cd30510c71df612281b98f4442a0d8",
+    "WillsRoom.crystal.masks.bin": "61f20abe3473d356afcab8912aff260c564db6662111c92563d2f9820c3aae8c",
+    "KogasRoom.gold.original.blk": "ba8347c487cf51e7a38f7ecce48c34396d9d29ead76484807d1cf2f07925ee5f",
+    "KogasRoom.gold.runtime.blk": "621cf260573b8401644e99ba76eb8573e5659646e46a8eccbd9cc2e2ab565667",
+    "KogasRoom.gold.roles.bin": "7906b36c1623d0670bc22cde7a741fce17cb8d657929572a6dc9e06e9b3c0325",
+    "KogasRoom.gold.masks.bin": "71968ced792651be797ccd10cb47d796f3e175f31877c7ee7559dcd4535d6cd0",
+    "KogasRoom.crystal.original.blk": "ba8347c487cf51e7a38f7ecce48c34396d9d29ead76484807d1cf2f07925ee5f",
+    "KogasRoom.crystal.runtime.blk": "621cf260573b8401644e99ba76eb8573e5659646e46a8eccbd9cc2e2ab565667",
+    "KogasRoom.crystal.roles.bin": "7906b36c1623d0670bc22cde7a741fce17cb8d657929572a6dc9e06e9b3c0325",
+    "KogasRoom.crystal.masks.bin": "71968ced792651be797ccd10cb47d796f3e175f31877c7ee7559dcd4535d6cd0",
+    "BrunosRoom.gold.original.blk": "eb217657cb8fe4bd06e9f27a828388b654ed9b21c333bbdcccbf017e66b7e26e",
+    "BrunosRoom.gold.runtime.blk": "8199b9e60e109a43779c53b47d50315314b2c9afbca0950ee752398f52f69813",
+    "BrunosRoom.gold.roles.bin": "3dbea3abcfd1551fae8d3b04bac72883dbaa9a935966dca11869b31d0fa91ad8",
+    "BrunosRoom.gold.masks.bin": "61f20abe3473d356afcab8912aff260c564db6662111c92563d2f9820c3aae8c",
+    "BrunosRoom.crystal.original.blk": "eb217657cb8fe4bd06e9f27a828388b654ed9b21c333bbdcccbf017e66b7e26e",
+    "BrunosRoom.crystal.runtime.blk": "8199b9e60e109a43779c53b47d50315314b2c9afbca0950ee752398f52f69813",
+    "BrunosRoom.crystal.roles.bin": "3dbea3abcfd1551fae8d3b04bac72883dbaa9a935966dca11869b31d0fa91ad8",
+    "BrunosRoom.crystal.masks.bin": "61f20abe3473d356afcab8912aff260c564db6662111c92563d2f9820c3aae8c",
+    "KarensRoom.gold.original.blk": "53079fc55aa21bf08f4f5a45e75cf5604aa37848db526f53d103f18d963abaf2",
+    "KarensRoom.gold.runtime.blk": "f716ccd58167210fb56f97a20048179041877f86845853b80841a2101155cb1d",
+    "KarensRoom.gold.roles.bin": "805b8336605cad3e325ec3e81810e7f566648fb376e2da64260421f142c02a0c",
+    "KarensRoom.gold.masks.bin": "7e0e9d8393fb3a14e460cd9279ce5a8e8c2cb5306bcd09e40615baada977129e",
+    "KarensRoom.crystal.original.blk": "53079fc55aa21bf08f4f5a45e75cf5604aa37848db526f53d103f18d963abaf2",
+    "KarensRoom.crystal.runtime.blk": "f716ccd58167210fb56f97a20048179041877f86845853b80841a2101155cb1d",
+    "KarensRoom.crystal.roles.bin": "805b8336605cad3e325ec3e81810e7f566648fb376e2da64260421f142c02a0c",
+    "KarensRoom.crystal.masks.bin": "7e0e9d8393fb3a14e460cd9279ce5a8e8c2cb5306bcd09e40615baada977129e",
+    "LancesRoom.gold.original.blk": "2a979ecb2ceeb24bdacbbb8284c2d50791733dc41a3eb77c0694406710665237",
+    "LancesRoom.gold.runtime.blk": "0f295bc49b405ac774581083f2c7f7f1e541293cc3258905c341108a2d25d8de",
+    "LancesRoom.gold.roles.bin": "39efd328cb659b5955d4b8af11630368deee092b0ca37f9e18b0da5a44f544d6",
+    "LancesRoom.gold.masks.bin": "d23f571393525d28b31ff7bac0b613ce9779018aae33e935c4347bd4dbde1282",
+    "LancesRoom.crystal.original.blk": "bc14f71fbbec4f6aca8c39c0b674f851fe18c0d82084573ba5f8ea78df3217aa",
+    "LancesRoom.crystal.runtime.blk": "cfddf8a2b8d544acbabf72619b7c954dcab3b6dfea6aa6b417f9e61cca334ec5",
+    "LancesRoom.crystal.roles.bin": "eecdc7cc5975f0dde1a4ac03a1425ac375c5276c5ef99166c56d9154f161d1e8",
+    "LancesRoom.crystal.masks.bin": "454db153c24744aef8f7281625e2232ac4ce4cf73b5aa18b3445f82496e4bae0",
+    "HallOfFame.gold.original.blk": "23b8036a0b34a099f028850240aa7600f1acc467cbecefe18b29d7f08533689e",
+    "HallOfFame.gold.runtime.blk": "23b8036a0b34a099f028850240aa7600f1acc467cbecefe18b29d7f08533689e",
+    "HallOfFame.gold.roles.bin": "c1d4a167e958ea0327e5d353b32d3c7f25cca3faad8957810fb4cf8afa6cef06",
+    "HallOfFame.gold.masks.bin": "f22063943bd991c8ac99b07cd97b7e2308fe4db602b3c9ab38c5e92ecdf45415",
+    "HallOfFame.crystal.original.blk": "23b8036a0b34a099f028850240aa7600f1acc467cbecefe18b29d7f08533689e",
+    "HallOfFame.crystal.runtime.blk": "23b8036a0b34a099f028850240aa7600f1acc467cbecefe18b29d7f08533689e",
+    "HallOfFame.crystal.roles.bin": "c1d4a167e958ea0327e5d353b32d3c7f25cca3faad8957810fb4cf8afa6cef06",
+    "HallOfFame.crystal.masks.bin": "f22063943bd991c8ac99b07cd97b7e2308fe4db602b3c9ab38c5e92ecdf45415",
+    "Lobby.live_masks.bin": "754fc8e9385bc67b8d913c7cd75e1de14177e3e0c10dee7d12941800abf4a83a"
+  },
+  "roles": [
+    "WALL",
+    "FLOOR",
+    "LADDER",
+    "WARP_CARPET_DOWN"
+  ],
+  "policy": "physical preview: both ends open, no battle/door locks, lobby 2F closed"
+}

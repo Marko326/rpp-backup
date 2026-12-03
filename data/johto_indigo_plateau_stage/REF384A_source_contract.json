@@ -1,0 +1,328 @@
+{
+  "activation_policy": {
+    "2f": "closed",
+    "npc_and_services": "deferred",
+    "south_doors": "closed until runtime review",
+    "will_room": "closed"
+  },
+  "assets": {
+    "IndigoPlateauPokecenter1F.crystal.blk": "b4c85baed54e5423037eb28e0bdbc8a0d6b9ca7dba94e0db4ca1a3bc5de0201f",
+    "IndigoPlateauPokecenter1F.crystal_roles.bin": "a3ab24442a065057663770661b8cb00782ccfbfd2aeeda9117da6b752f5d2080",
+    "IndigoPlateauPokecenter1F.gold.blk": "b4c85baed54e5423037eb28e0bdbc8a0d6b9ca7dba94e0db4ca1a3bc5de0201f",
+    "IndigoPlateauPokecenter1F.gold_roles.bin": "a3ab24442a065057663770661b8cb00782ccfbfd2aeeda9117da6b752f5d2080",
+    "pokecenter.gold_96tiles.bin": "519d6505cbfa79549237c677d9beeb619f0d2e1e1012f5129927f73e8e0d6df4",
+    "pokecenter.gold_collision.asm": "f356015cbe1a81c82441be0e47a09f5e3965c1885879049a24780a3b0c314d30",
+    "pokecenter.gold_metatiles.bin": "2b31867d91ac56068ce0da909d5bea93ee52b9cfdb7f57aac966f7bd8a8db490",
+    "pokecenter.gold_palette_map.asm": "396500a7203fb68eddca3b6ddbf6aea2ee6c75795f217fab49723fe24d18168b"
+  },
+  "border": 0,
+  "editions": {
+    "crystal": {
+      "collision_sha256": "bf503cdbce4dc76073bd9852c0689066857a5603850da1fee520b67f94e36bbe",
+      "counts": {
+        "COUNTER": 10,
+        "FLOOR": 120,
+        "LADDER": 2,
+        "PC": 1,
+        "WALL": 117,
+        "WARP_CARPET_DOWN": 2
+      },
+      "graphics_sha256": "519d6505cbfa79549237c677d9beeb619f0d2e1e1012f5129927f73e8e0d6df4",
+      "isolated_staff_floor": [
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          13,
+          7
+        ]
+      ],
+      "layout_path": "maps/IndigoPlateauPokecenter1F.blk",
+      "metatiles_sha256": "9ade211c7f8cd0f0925836139cdfa0161e97cdd36010a5fa989409582a4e61e5",
+      "palette_sha256": "504e5b12ea4500c54cd5a5fdd315fa58c2f4374879530cac4d1c678664a2abe6",
+      "profile": "TILESET_POKECENTER, INDOOR, LANDMARK_INDIGO_PLATEAU, MUSIC_INDIGO_PLATEAU, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "reachable_cells": 117,
+      "route23_doors": [
+        {
+          "ordinal": 1,
+          "target": "INDIGO_PLATEAU_POKECENTER_1F",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "ordinal": 2,
+          "target": "INDIGO_PLATEAU_POKECENTER_1F",
+          "x": 10,
+          "y": 5
+        }
+      ],
+      "second_floor_return": "dynamic -1",
+      "used_tiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10,
+        11,
+        12,
+        15,
+        17,
+        19,
+        20,
+        21,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        36,
+        37,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        52,
+        53,
+        60,
+        61,
+        63,
+        64,
+        65,
+        68,
+        69,
+        70,
+        71,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        84,
+        85,
+        92,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "ordinal": 1,
+          "role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_23",
+          "x": 5,
+          "y": 13
+        },
+        {
+          "ordinal": 2,
+          "role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_23",
+          "x": 6,
+          "y": 13
+        },
+        {
+          "ordinal": 1,
+          "role": "LADDER",
+          "target": "POKECENTER_2F",
+          "x": 0,
+          "y": 13
+        },
+        {
+          "ordinal": 1,
+          "role": "LADDER",
+          "target": "WILLS_ROOM",
+          "x": 14,
+          "y": 3
+        }
+      ],
+      "will_return": {
+        "ordinal": 4,
+        "target": "INDIGO_PLATEAU_POKECENTER_1F",
+        "x": 5,
+        "y": 17
+      }
+    },
+    "gold": {
+      "collision_sha256": "f356015cbe1a81c82441be0e47a09f5e3965c1885879049a24780a3b0c314d30",
+      "counts": {
+        "COUNTER": 10,
+        "FLOOR": 120,
+        "LADDER": 2,
+        "PC": 1,
+        "WALL": 117,
+        "WARP_CARPET_DOWN": 2
+      },
+      "graphics_sha256": "519d6505cbfa79549237c677d9beeb619f0d2e1e1012f5129927f73e8e0d6df4",
+      "isolated_staff_floor": [
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          13,
+          7
+        ]
+      ],
+      "layout_path": "maps/IndigoPlateauPokecenter1F.blk",
+      "metatiles_sha256": "2b31867d91ac56068ce0da909d5bea93ee52b9cfdb7f57aac966f7bd8a8db490",
+      "palette_sha256": "396500a7203fb68eddca3b6ddbf6aea2ee6c75795f217fab49723fe24d18168b",
+      "profile": "TILESET_POKECENTER, INDOOR, LANDMARK_INDIGO_PLATEAU, MUSIC_INDIGO_PLATEAU, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "reachable_cells": 117,
+      "route23_doors": [
+        {
+          "ordinal": 1,
+          "target": "INDIGO_PLATEAU_POKECENTER_1F",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "ordinal": 2,
+          "target": "INDIGO_PLATEAU_POKECENTER_1F",
+          "x": 10,
+          "y": 5
+        }
+      ],
+      "second_floor_return": "dynamic -1",
+      "used_tiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10,
+        11,
+        12,
+        15,
+        17,
+        19,
+        20,
+        21,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        36,
+        37,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        52,
+        53,
+        60,
+        61,
+        63,
+        64,
+        65,
+        68,
+        69,
+        70,
+        71,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        84,
+        85,
+        92,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "ordinal": 1,
+          "role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_23",
+          "x": 5,
+          "y": 13
+        },
+        {
+          "ordinal": 2,
+          "role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_23",
+          "x": 6,
+          "y": 13
+        },
+        {
+          "ordinal": 1,
+          "role": "LADDER",
+          "target": "POKECENTER_2F",
+          "x": 0,
+          "y": 13
+        },
+        {
+          "ordinal": 1,
+          "role": "LADDER",
+          "target": "WILLS_ROOM",
+          "x": 14,
+          "y": 3
+        }
+      ],
+      "will_return": {
+        "ordinal": 4,
+        "target": "INDIGO_PLATEAU_POKECENTER_1F",
+        "x": 5,
+        "y": 17
+      }
+    }
+  },
+  "fixed_id": 215,
+  "proposed_slot": 94,
+  "role_encoding": [
+    "WALL",
+    "FLOOR",
+    "COUNTER",
+    "PC",
+    "LADDER",
+    "WARP_CARPET_DOWN"
+  ],
+  "size": [
+    9,
+    7
+  ],
+  "stage": "REF-384A_INACTIVE_RESOURCES"
+}

@@ -249,6 +249,14 @@ def main(argv: list[str] | None = None) -> int:
     # not let contradictory staged/disabled-feature expectations block current
     # geometry, Field Move and data audits.
     active_checks = [
+        ('League entry scenes / shutters / room signs', [sys.executable, 'tools/johto_league_384g_entry_audit.py', '--root', '.']),
+        ('League physical rooms and reciprocal exits', [sys.executable, 'tools/johto_league_384e_audit.py', '--root', '.']),
+        ('Will room Gold/Crystal door-state source stage',
+         [sys.executable, 'tools/johto_wills_room_384d_stage.py', '--root', '.']),
+        ('Indigo Plateau active runtime and closed stairs',
+         [sys.executable, 'tools/johto_indigo_plateau_384b_runtime.py', '--root', '.']),
+        ('Indigo Plateau Gold/Crystal lobby source stage',
+         [sys.executable, 'tools/johto_indigo_plateau_384a_stage.py', '--root', '.']),
         ('Johto Town Map slot mapping / legend dimensions / unique anchors',
          [sys.executable, 'tools/johto_pilot_migration_audit.py', '--project', '.', '--town-map-only']),
         ('Burned Tower B1F bike guard / negative mutations',
@@ -358,6 +366,12 @@ def main(argv: list[str] | None = None) -> int:
             'test_ref383f_escape_landings.py',
             'test_ref383h_town_map.py',
             'test_ref383i_town_map_art.py',
+            'test_ref384a_indigo_plateau_stage.py',
+            'test_ref384b_indigo_plateau_runtime.py',
+            'test_ref384c_indigo_plateau_live.py',
+            'test_ref384d_wills_room_stage.py',
+            'test_ref384e_league_live.py',
+            'test_ref384g_league_entry.py',
             'test_johto_active_seam_coverage_gate_291.py',
             'test_johto_gold_outdoor_border_audit_339.py',
             'test_johto_mortar_fixed_column_374y.py',

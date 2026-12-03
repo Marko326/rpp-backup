@@ -1,3 +1,16 @@
+# CLEAN REF-384@ 正式收口安装入口
+
+正式基线为用户上传的干净 REF-383.zip，分支 `常规功能备份`，HEAD `2b4dce31a30ea29b2c96472bd6ca6a6aff3bfbf7`。增量基线由全量与B–H逐次增量两种方式重建并核对192个累计文件字节/权限；未取得手机最新384H工作区导出，不假定无其它本地变更。用户确认一树的关闭出口符合预期并要求正式收口，后续房间未能实机进入。模式A（3 PATCH + 2 TXT），不代编译/链接/生成MAP/Commit/Push。
+
+- `01_REF-384H_to_CLEAN_REF-384_INCREMENTAL.patch`：已应用384H且无冲突的工作区→正式清理。
+- `03_HEAD_2b4dce31_to_CLEAN_REF-384_FULL.patch`：干净383 HEAD→同一清理态。01/03互斥，先 `git apply --check`。
+- `02_CLEAN_REF-384_TOOL_REVERSE.patch`：清理态→仅功能。应用后按功能日志提交，再 `git apply -R 02_CLEAN_REF-384_TOOL_REVERSE.patch` 恢复离线工具、参考合同和维护文档，按工具日志提交；两笔均保留REF-384@。
+- 用户自行核对HEAD、工作区和新ROM/MAP（ROM0≥64B），执行Commit/Push。
+
+详见 `docs/CLEAN_REF384_FINAL_ACCEPTANCE.md`。以下为历史安装入口。
+
+---
+
 # CLEAN REF-383@ 正式收口安装入口
 
 实际用户 REF-383M.patch，分支 `常规功能备份`，正式 HEAD REF-382 `a192fdbd90ef7cd3a68c8672f21783f87a3bea7b`；88 个文件目标 blob 与已交付383M一致。正式目标 REF-383@；模式 A（3 PATCH + 2 TXT），不代编译、链接、Commit/Push。

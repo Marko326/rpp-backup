@@ -82,7 +82,13 @@ def read_active_maps(root: Path) -> list[dict]:
     route23 = root/'data/johto_route23_stage/REF383E_runtime.asm'
     if route23.is_file():
         labels.update(dict(re.findall(r'(?m)^(JohtoRoute23Blocks383E)::\s*INCBIN\s+"(data/johto_route23_stage/Route23\.gold\.blk)"', route23.read_text())))
-    section = src.split('JohtoPilotSourceRecords::', 1)[-1].split('JohtoPilotSourceRecordsEnd::', 1)[0]
+    lobby = root/'data/johto_indigo_plateau_stage/REF384B_runtime.asm'
+    if lobby.is_file():
+        labels.update(dict(re.findall(r'(?m)^(JohtoIndigoPlateauBlocks384B)::\s*INCBIN\s+"(data/johto_indigo_plateau_stage/IndigoPlateauPokecenter1F\.gold\.blk)"', lobby.read_text())))
+    league=root/'data/johto_league_stage/runtime.asm'
+    if league.is_file():
+        labels.update(dict(re.findall(r'(?m)^(Johto\w+384EOriginal)::\s*INCBIN\s+"(data/johto_league_stage/\w+\.gold\.original\.blk)"', league.read_text())))
+    section = src.split('JohtoPilotSourceRecords::' , 1)[-1].split('JohtoPilotSourceRecordsEnd::', 1)[0]
     rows = re.findall(r'(?m)^\s*db\s+MAP_REGION_JOHTO\s*,\s*(JOHTO_\w+_LOCAL_ID)\s*,[^\n]*\n\s*dw\s+(\w+)', section)
     if len(rows) != count:
         raise ValueError(f'active source descriptor count {len(rows)} != {count}')
@@ -100,7 +106,10 @@ def read_active_maps(root: Path) -> list[dict]:
             if (root/sibling).read_bytes()!=(root/block_path).read_bytes(): raise ValueError('shared house layout differs')
             block_path=sibling
         name = Path(block_path).name
-        if name.endswith('.gold.blk'):
+        if name.endswith('.gold.original.blk'):
+            name = name.removesuffix('.gold.original.blk')
+            exact_gold = True
+        elif name.endswith('.gold.blk'):
             name = name.removesuffix('.gold.blk')
             exact_gold = True
         elif name.endswith('.crystal.blk'):

@@ -25,7 +25,7 @@ MENU = 'engine/menu/start_sub_menus.asm'
 HELPER = 'home/rom0_relief_349.asm'
 RUNTIME = 'engine/johto_pilot_runtime.asm'
 VERSION = 'data/game_version.asm'
-ACCEPTED_SLOTS = 94
+ACCEPTED_SLOTS = 101
 OUTDOOR_SLOTS = frozenset((0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 15, 19, 20,
                            22, 23, 26, 27, 29, 30, 31, 32, 33, 34, 36,
                            37, 39, 41, 42, 43, 44, 45, 85, 88, 93))
@@ -127,6 +127,11 @@ def audit(root: Path = ROOT, overrides: dict[str, str] | None = None, gold: Path
     raw=(root/'data/johto_route23_stage/REF383E_source_contract.json').read_bytes()
     require(hashlib.sha256(raw).hexdigest()=='cc9e98b2f77f55005745d979cdb5da4d38a3d46ce293114c7dcdf44ce8eec5e2','Route23 frozen profile drift')
     require((maps[93]['slot'],maps[93]['stable_id'],maps[93]['map'])==(93,214,'Route23') and json.loads(raw)['editions']['gold']['profile'].split(', ')[1]=='TOWN' and rows[93]=='1','Route23 outdoor Fly policy')
+    from johto_indigo_plateau_384a_stage import CONTRACT_SHA
+    raw=(root/'data/johto_indigo_plateau_stage/REF384A_source_contract.json').read_bytes()
+    require(hashlib.sha256(raw).hexdigest()==CONTRACT_SHA,'lobby frozen profile drift')
+    require((maps[94]['slot'],maps[94]['stable_id'],maps[94]['map'])==(94,215,'IndigoPlateauPokecenter1F') and json.loads(raw)['editions']['gold']['profile'].split(', ')[1]=='INDOOR' and rows[94]=='0','Indigo Plateau indoor Fly policy')
+    require(all(rows[i]=='0' for i in range(95,101)), 'league rooms must reject Fly')
     require(gold is not None or len(rows) == ACCEPTED_SLOTS,
             'new active slots require independent Gold environment verification')
     if gold is not None:
