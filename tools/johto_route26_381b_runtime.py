@@ -181,7 +181,7 @@ ret'''),'role lookup control flow/bounds')
                 require(at(x+dx,y+dy)=='WALL' and at(x+dx*2,y+dy*2) in ('FLOOR','TALL_GRASS','HOP_DOWN','HOP_DOWN_LEFT','LADDER'),'hop landing unsafe')
                 hops.append(f'db {x}, {y}, PLAYER_DIR_{d}')
     require(body(roles_asm,'JohtoRoute26Hops381B')==hops+['db $ff'],'ledge table mismatch')
-    gate=maps['VICTORY_ROAD_GATE']; closed=[f'db {v["y"]}, {v["x"]}' for v in gate['warps'] if v['target'] not in maps and v['target'] != 'VICTORY_ROAD']
+    gate=maps['VICTORY_ROAD_GATE']; closed=[f'db {v["y"]}, {v["x"]}' for v in gate['warps'] if v['target'] not in maps and v['target'] not in ('VICTORY_ROAD','ROUTE_28')]
     require(body(roles_asm,'JohtoRoute26GateClosedExits381B')==closed+['db $ff'],'external gate exit closure mismatch')
     require(body(roles_asm,'JohtoRoute26GateExternalExit381B')==instructions('''push hl
 ld hl, JohtoRoute26GateClosedExits381B
@@ -204,7 +204,7 @@ ret'''),'gate closure helper control flow')
     require('DEF ROUTE26_ROLE_COUNTER EQU 20' in roles_asm and names[20]=='COUNTER','role encoding')
     main=(root/'main.asm').read_text()
     policy=(root/POLICY).read_text()
-    section='SECTION "Johto Crystal Route26 family 381B", ROMX, BANK[$55]\nJohtoRoute26FamilyStart381B::\nINCLUDE "data/johto_route26_stage/REF381B_runtime.asm"\nINCLUDE "data/johto_route26_stage/REF381B_roles.asm"\nINCLUDE "data/johto_route26_stage/REF381C_policy.asm"\nINCLUDE "data/johto_route26_stage/REF381D_abi.asm"\nJohtoRoute26FamilyEnd381B::\nASSERT JohtoRoute26FamilyEnd381B - JohtoRoute26FamilyStart381B <= $1000'
+    section='SECTION "Johto Crystal Route26 family 381B", ROMX, BANK[$55]\nJohtoRoute26FamilyStart381B::\nINCLUDE "data/johto_route26_stage/REF381B_runtime.asm"\nINCLUDE "data/johto_route26_stage/REF381B_roles.asm"\nINCLUDE "data/johto_route26_stage/REF381C_policy.asm"\nINCLUDE "data/johto_route26_stage/REF381D_abi.asm"\nJohtoRoute26FamilyEnd381B::\nASSERT JohtoRoute26FamilyEnd381B - JohtoRoute26FamilyStart381B <= $1100'
     require(main.count(section)==1,'runtime ROMX section or budget changed')
     # Explicit live ABI/descriptor references; arbitrary candidate calls remain forbidden.
     connections=(root/CONNECTIONS).read_text(); abi=(root/ABI).read_text()
@@ -265,6 +265,6 @@ def main():
     if not __debug__:p.exit(1,'[FAIL] optimized Python not supported\n')
     try: result=audit(a.root)
     except (OSError,ValueError,KeyError,IndexError) as exc:p.exit(1,f'[FAIL] {exc}\n')
-    print(f'[PASS] 4 active headers, 15 original Warp records, raw roles, 48 directed hops, 4 closed gate exits; {result}')
+    print(f'[PASS] 4 active headers, 15 original Warp records, raw roles, 48 directed hops, 2 closed gate exits; {result}')
 
 if __name__=='__main__':main()

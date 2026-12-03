@@ -16,9 +16,9 @@ def live():
 
 def test_active_route26_family(live):
     audit(ROOT)
-    ids=active_ids((ROOT/'data/johto_stable_id_slots.asm').read_text());assert len(ids)==101
+    ids=active_ids((ROOT/'data/johto_stable_id_slots.asm').read_text());assert len(ids)==105
     assert [ids[i] for i in (192,194,195,223)]==[88,89,90,91]
-    assert len(registered_routes((ROOT/'engine/johto_pilot_runtime.asm').read_text()))==312
+    assert len(registered_routes((ROOT/'engine/johto_pilot_runtime.asm').read_text()))==321
     headers=(ROOT/'data/johto_header_descriptors.asm').read_text()
     for label in ('JohtoRoute27ConnectedHeader381D','JohtoRoute26ConnectedHeader381D','JohtoRoute26HealHouseRuntimeHeader381B','JohtoRoute26SiblingsHouseRuntimeHeader381B','JohtoVictoryRoadGateRuntimeHeader381B'):
         assert headers.count('dw '+label+'\n')==1 and headers.count('db BANK('+label+')')==1
@@ -34,7 +34,7 @@ def test_active_route26_family(live):
 @pytest.mark.parametrize('profile,ident',enumerate((192,194,195,223)))
 def test_live_edge_land_warp_and_bike(live,profile,ident):
     s=live;m=C['maps'][PROFILES[profile][0]];w,h=[v*2 for v in m['size']];raw=(ROOT/STAGE/f'{m["name"]}.crystal_roles.bin').read_bytes()
-    active={(v['x'],v['y']) for v in m['warps'] if v['target'] in C['maps']}
+    active={(v['x'],v['y']) for v in m['warps'] if v['target'] in C['maps'] or profile==3 and v['target']=='ROUTE_28'}
     for y in range(h):
         for x in range(w):
             role=raw[y*w+x]
@@ -68,9 +68,9 @@ def test_wrong_map_identity(live,ident,region,handle):
 
 
 @pytest.mark.parametrize('path,label,old,new,expected', [
-    ('home/rom0_relief_349.asm', '.icePathB1FBike', 'jp z, .allowed', 'jr z, .allowed', -170),
+    ('home/rom0_relief_349.asm', '.icePathB1FBike', 'jp z, .allowed', 'jr z, .allowed', -181),
     ('engine/johto_land_collision_gateway_272.asm', '.icePathB2FBlackthorn',
-     'jp nz, .allowJump', 'jr nz, .allowJump', 187),
+     'jp nz, .allowJump', 'jr nz, .allowJump', 210),
 ])
 def test_romx_dispatch_jr_reach_rejects_original_381e_regression(path,label,old,new,expected):
     from asm_symbol_preflight import check_dispatch_relative_branches

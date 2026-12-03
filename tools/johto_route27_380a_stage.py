@@ -47,8 +47,13 @@ def one(pattern, text):
     return matches[0]
 
 
-def extract_crystal_maps(crystal, specifications, role_encoding):
-    """Shared original-map reader; resolve aliases and preserve source ordinals."""
+def extract_crystal_maps(crystal, specifications, role_encoding, *, edition="crystal"):
+    """Shared original-map reader; preserve the historical Crystal output by default.
+
+    Gold mode resolves actual tileset aliases and connection directives.
+    """
+    if edition not in ("gold", "crystal"):
+        raise ValueError("unsupported source edition")
     crystal = Path(crystal)
     if not (crystal / 'data/maps/maps.asm').is_file():
         crystal = crystal / 'pokecrystal-master'
@@ -61,7 +66,13 @@ def extract_crystal_maps(crystal, specifications, role_encoding):
         dim = one(rf'^\s*map_const\s+{sym},\s*(\d+),\s*(\d+)', dims)
         if tuple(map(int, dim)) != (w, h):
             raise ValueError(f'{name}: original dimensions')
-        attr = one(rf'^\s*map_attributes\s+{name},\s*{sym},\s*\$([0-9a-fA-F]+),\s*([^\n;]+)', attrs)
+        if edition == 'gold':
+            border_hex = one(rf'^\s*map_attributes\s+{name},\s*{sym},\s*\$([0-9a-fA-F]+)\s*$', attrs)
+            section = re.split(r'^\s*map_attributes\s+', attrs.split(f'map_attributes {name}, {sym},', 1)[1], maxsplit=1, flags=re.M)[0]
+            directions = re.findall(r'^\s*connection\s+(north|south|west|east),', section, re.M)
+            attr = (border_hex, ' | '.join(d.upper() for d in directions) or '0')
+        else:
+            attr = one(rf'^\s*map_attributes\s+{name},\s*{sym},\s*\$([0-9a-fA-F]+),\s*([^\n;]+)', attrs)
         if int(attr[0], 16) != border:
             raise ValueError(f'{name}: original border')
         profile = one(rf'^\s*map\s+{name},\s*([^\n;]+)', profiles)
@@ -72,6 +83,12 @@ def extract_crystal_maps(crystal, specifications, role_encoding):
         b = (crystal / source).read_bytes()
         coll_path = f'data/tilesets/{tileset}_collision.asm'
         meta_path = f'data/tilesets/{tileset}_metatiles.bin'
+        palette_path = f'gfx/tilesets/{tileset}_palette_map.asm'
+        if edition == 'gold':
+            from johto_gold_tileset_semantics import resolve_tileset_resources, _resolve_after_label
+            resolved = resolve_tileset_resources(crystal, 'TILESET_' + tileset.upper())
+            coll_path, meta_path = resolved['collision'], resolved['metatiles']
+            palette_path = _resolve_after_label((crystal/'gfx/tileset_palette_maps.asm').read_text(), resolved['symbol'] + 'PalMap', 'INCLUDE')
         rows = [tuple(p.strip() for p in r.split(',')) for r in re.findall(r'^\s*tilecoll\s+([^;\n]+)', (crystal/coll_path).read_text(), re.M)]
         meta = (crystal / meta_path).read_bytes()
         if len(b) != w*h or any(len(r)!=4 for r in rows):
@@ -92,8 +109,8 @@ def extract_crystal_maps(crystal, specifications, role_encoding):
         used_tiles = sorted({tile for block in set(b)|{border} for tile in meta[block*16:block*16+16]})
         if max(used_tiles) >= 96:
             raise ValueError(f'{name}: exceeds 96-tile window')
-        assets[f'{name}.crystal.blk'] = b
-        assets[f'{name}.crystal_roles.bin'] = roles
+        assets[f'{name}.{edition}.blk'] = b
+        assets[f'{name}.{edition}_roles.bin'] = roles
         maps[sym] = dict(name=name,id=ident,source=source,size=[w,h],tileset=tileset,border=border,
                          border_roles=rows[border],connections=attr[1].strip(),profile=profile.strip(),
                          counts=dict(Counter(grid)),used_tiles=used_tiles,warps=warps)
@@ -106,10 +123,10 @@ def extract_crystal_maps(crystal, specifications, role_encoding):
                 crop.save(image_bytes, format='PNG')
                 # Audit exact pixel conversion, but do not add ignored generated .2bpp files.
                 encoded = strict_2bpp(crop, 96)
-            assets[f'{tileset}.crystal_96tiles.png'] = image_bytes.getvalue()
-            assets[f'{tileset}.crystal_metatiles.bin'] = meta
-            assets[f'{tileset}.crystal_palette_map.asm'] = (crystal/f'gfx/tilesets/{tileset}_palette_map.asm').read_bytes()
-            assets[f'{tileset}.crystal_collision.asm'] = (crystal/coll_path).read_bytes()
+            assets[f'{tileset}.{edition}_96tiles.png'] = image_bytes.getvalue()
+            assets[f'{tileset}.{edition}_metatiles.bin'] = meta
+            assets[f'{tileset}.{edition}_palette_map.asm'] = (crystal/palette_path).read_bytes()
+            assets[f'{tileset}.{edition}_collision.asm'] = (crystal/coll_path).read_bytes()
             atlases[tileset] = dict(window_tiles=96,encoded_2bpp_sha256=sha(encoded))
     return maps, grids, atlases, assets, attrs
 
@@ -240,7 +257,7 @@ def audit_runtime(root, contract):
         check(lines[2+len(m['warps']):]==['db 0','db 0'],f'{label} unexpected event')
     main=(root/'main.asm').read_text()
     check('SECTION "Johto Crystal Route27 family 380B", ROMX, BANK[$54]\nINCLUDE "data/johto_route27_stage/REF380B_runtime.asm"\nINCLUDE "data/johto_route27_stage/REF380B_roles.asm"' in main,'runtime section not linked')
-    for filename, terminal in [('data/tileset_headers.asm','(JOHTO_HALL_OF_FAME + 1) * 12'),('color/data/map_palette_assignments.asm','(JOHTO_HALL_OF_FAME + 1) * $60'),('color/data/map_palette_sets.asm','(JOHTO_HALL_OF_FAME + 1) * 8'),('data/warp_tile_ids.asm','(JOHTO_HALL_OF_FAME + 1) * 2')]:
+    for filename, terminal in [('data/tileset_headers.asm','(JOHTO_SILVER_HOUSE + 1) * 12'),('color/data/map_palette_assignments.asm','(JOHTO_HALL_OF_FAME + 1) * $60'),('color/data/map_palette_sets.asm','(JOHTO_SILVER_HOUSE + 1) * 8'),('data/warp_tile_ids.asm','(JOHTO_SILVER_HOUSE + 1) * 2')]:
         check(terminal in (root/filename).read_text(),f'{filename} tileset cardinality')
     headers=(root/'data/johto_header_descriptors.asm').read_text()
     for label in ('JohtoRoute27ConnectedHeader381D','JohtoTohjoFallsRuntimeHeader380B','JohtoRoute27HouseRuntimeHeader380B'):

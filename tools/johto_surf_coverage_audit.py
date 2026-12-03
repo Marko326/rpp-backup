@@ -88,6 +88,10 @@ def read_active_maps(root: Path) -> list[dict]:
     league=root/'data/johto_league_stage/runtime.asm'
     if league.is_file():
         labels.update(dict(re.findall(r'(?m)^(Johto\w+384EOriginal)::\s*INCBIN\s+"(data/johto_league_stage/\w+\.gold\.original\.blk)"', league.read_text())))
+    for file in ('REF385B_runtime.asm','REF385C_caves.asm'):
+        path=root/'data/johto_silver_cave_stage'/file
+        if path.is_file():
+            labels.update(dict(re.findall(r'(?m)^(Johto\w+385BBlocks)::\s*INCBIN\s+"(data/johto_silver_cave_stage/\w+\.gold\.blk)"',path.read_text())))
     section = src.split('JohtoPilotSourceRecords::' , 1)[-1].split('JohtoPilotSourceRecordsEnd::', 1)[0]
     rows = re.findall(r'(?m)^\s*db\s+MAP_REGION_JOHTO\s*,\s*(JOHTO_\w+_LOCAL_ID)\s*,[^\n]*\n\s*dw\s+(\w+)', section)
     if len(rows) != count:

@@ -15,7 +15,7 @@ def model():
 C=json.loads((ROOT/STAGE/'REF381A_crystal_contract.json').read_text())
 STANDABLE={0,3,4,5,8,9,11,14}
 DIRS={8:(0,-1),4:(0,1),2:(-1,0),1:(1,0)}
-CLOSED={(v['x'],v['y']) for v in C['maps']['VICTORY_ROAD_GATE']['warps'] if v['target'] not in C['maps'] and v['target']!='VICTORY_ROAD'}
+CLOSED={(v['x'],v['y']) for v in C['maps']['VICTORY_ROAD_GATE']['warps'] if v['target'] not in C['maps'] and v['target'] not in ('VICTORY_ROAD','ROUTE_28')}
 
 def test_reciprocal_seam_all_byte_rows(model):
     for y in range(256):
@@ -53,7 +53,7 @@ def test_every_local_direction(model,profile):
 
 @pytest.mark.parametrize('profile',range(4))
 def test_warp_exact_cells_all_directions(model,profile):
-    m=C['maps'][PROFILES[profile][0]];w,h=[v*2 for v in m['size']];active={(v['x'],v['y']) for v in m['warps'] if v['target'] in C['maps']}
+    m=C['maps'][PROFILES[profile][0]];w,h=[v*2 for v in m['size']];active={(v['x'],v['y']) for v in m['warps'] if v['target'] in C['maps'] or profile==3 and v['target']=='ROUTE_28'}
     for y in range(h):
         for x in range(w):
             for d in DIRS:
@@ -115,4 +115,4 @@ def test_state_candidate_bank55_size(state_model):
     # Model covers actual instruction and data sizes, including branch ranges.
     end=max([a+1 for a in state_model.mem]+[v[2] for v in state_model.ops.values()])
     # Layout 646, four 12B headers, objects 76, 4B script (call+ret).
-    assert end-0x4000+646+48+76+4 <= 0x1000
+    assert end-0x4000+646+48+76+4 <= 0x1100

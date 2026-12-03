@@ -15,6 +15,7 @@ from pathlib import Path
 # Separate from EXPECTED_CONNECTIONS in the migration audit on purpose.
 # Adding an edge to the registry or that list alone is NOT sufficient to pass.
 APPROVED = {
+    ('Route28','WEST','SilverCaveOutside'),('SilverCaveOutside','EAST','Route28'),
     ('Route27','EAST','Route26'),('Route26','WEST','Route27'),
     ('NewBarkTown','EAST','Route27'),('Route27','WEST','NewBarkTown'),
     ('NewBarkTown','WEST','Route29'),('Route29','EAST','NewBarkTown'),
@@ -112,6 +113,10 @@ NARROW_SEAM_CONTRACTS = {
 # taller than the current map. Review currently active edges explicitly;
 # future short-to-tall E/W edges must provide a contract before acceptance.
 SIDE_SEAM_CONTRACTS = {
+    ('Route28','WEST','SilverCaveOutside'): (
+        'data/johto_silver_cave_stage/REF385B_runtime.asm',
+        'JohtoRoute28385BHeader::','JohtoRoute28385BObjects::',
+        'db 12, 20, 18, 39','dw JohtoSilverCaveOutside385BBlocks + 137'),
     ('Route27','EAST','Route26'): (
         'data/johto_route26_stage/REF381D_connections.asm',
         'JohtoRoute27ConnectedHeader381D::','JohtoRoute26ConnectedHeader381D::',
@@ -267,7 +272,7 @@ def audit_gold_geometry(project: Path, gold_root: Path | None = None, overrides=
     try:
         maps=read_active_maps(project)
         desc=read('data/johto_header_descriptors.asm')
-        headers=re.findall(r'^\s*dw\s+(\w+(?:Runtime|Connected)Header\w*)\s*$',desc,re.M)
+        headers=re.findall(r'^\s*dw\s+(\w+(?:(?:Runtime|Connected)Header\w*|385BHeader))\s*$',desc,re.M)
         if len(headers)!=len(maps): raise ValueError('header cardinality')
         combined='\n'.join(read(p.relative_to(project)) for p in sorted([*(project/'data').rglob('*.asm'),*(project/'engine').rglob('*.asm')]))
         by_name={m['map']:label for m,label in zip(maps,headers)}

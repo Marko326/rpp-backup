@@ -137,7 +137,8 @@ def audit(root:Path,gold_root:Path|None=None)->dict:
   bike=load('home/rom0_relief_349.asm').split('IsBikeRidingAllowed::',1)[1].split('INCLUDE "data/bike_riding_tilesets.asm"',1)[0]
   bike_dispatch=bike.split('\n.legacyBike\n',1)[0]
   ck('bike_dispatched_for_both_dark_cave_ids',all(re.search(r'cp\s+'+x+r'\s+jp z, \.darkCaveBike',bike_dispatch) for x in ('JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID','JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID')))
-  ck('bike_checks_Gold_floor_only','callab JohtoDarkCaveBikeFloorAllowed349' in bike and 'cp 1\n\tjr z, .allowed' in bike)
+  dark_bike=re.split(r'\n\.\w+\n',bike.split('\n.darkCaveBike\n',1)[1],maxsplit=1)[0]
+  ck('bike_checks_Gold_floor_only',bool(re.search(r'ld a, \[wWalkBikeSurfState\]\s+cp 1\s+j[pr] z, \.allowed\s+callab JohtoDarkCaveBikeFloorAllowed349\s+ret',dark_bike)))
   # Match the actual arrival hook, not the portal table: a returned internal
   # CAVE cell must step onto Violet floor (17,2), while three outdoor carpets
   # and Blackthorn's (3,25) carpet remain stationary.

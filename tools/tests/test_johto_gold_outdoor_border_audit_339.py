@@ -21,9 +21,9 @@ class ActiveGoldBorders339(unittest.TestCase):
     def test_full_active_maps_and_all_shared_borders(self):
         r=self.clean
         self.assertEqual('PASS_STATIC_ONLY',r['status'],r['errors'])
-        self.assertEqual(101,r['active_maps'])
-        self.assertEqual(101,len(r['rows']))
-        self.assertEqual(list(range(101)), [row['slot'] for row in r['rows']])
+        self.assertEqual(105,r['active_maps'])
+        self.assertEqual(105,len(r['rows']))
+        self.assertEqual(list(range(105)), [row['slot'] for row in r['rows']])
         self.assertGreaterEqual(r['outdoor_shared_count'],25)
         self.assertTrue(all(row['verdict']=='PASS' for row in r['rows'] if row['tileset']=='JOHTO_PILOT'))
     def test_connected_headers_keep_active_slot_identity_and_border(self):
@@ -33,7 +33,8 @@ class ActiveGoldBorders339(unittest.TestCase):
                           (89, 'Route26HealHouse', '$00'), (90, 'DayOfWeekSiblingsHouse', '$00'),
                           (91, 'VictoryRoadGate', '$00'), (92, 'VictoryRoad', '$1d'), (93, 'Route23', '$0f'), (94, 'IndigoPlateauPokecenter1F', '$00')],
                          [(r['slot'], r['map'], r['runtime_border']) for r in rows[85:95]])
-        self.assertEqual([(95,'WillsRoom','$00'),(96,'KogasRoom','$00'),(97,'BrunosRoom','$00'),(98,'KarensRoom','$00'),(99,'LancesRoom','$00'),(100,'HallOfFame','$00')], [(r['slot'],r['map'],r['runtime_border']) for r in rows[95:]])
+        self.assertEqual([(95,'WillsRoom','$00'),(96,'KogasRoom','$00'),(97,'BrunosRoom','$00'),(98,'KarensRoom','$00'),(99,'LancesRoom','$00'),(100,'HallOfFame','$00')], [(r['slot'],r['map'],r['runtime_border']) for r in rows[95:101]])
+        self.assertEqual([(101,'Route28','$2c'),(102,'SilverCaveOutside','$2c'),(103,'SilverCavePokecenter1F','$00'),(104,'Route28SteelWingHouse','$00')], [(r['slot'],r['map'],r['runtime_border']) for r in rows[101:]])
         self.check_mutation('data/johto_route26_stage/REF381D_connections.asm',
             'JohtoRoute26ConnectedObjects381D::\n    db $05',
             'JohtoRoute26ConnectedObjects381D::\n    db $35', 'Route26')

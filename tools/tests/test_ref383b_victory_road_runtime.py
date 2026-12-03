@@ -19,7 +19,7 @@ def test_reject_unseal(staged,file,index,new,match):
     p=staged/STAGE/file; b=bytearray(p.read_bytes());b[index]=new;p.write_bytes(b)
     with pytest.raises(ValueError,match=match):audit(staged)
 
-@pytest.mark.parametrize('path,old,new,match',[(str(STAGE/'REF383B_runtime.asm'),'db 10 ; #9 arrival','db 9 ; #9 arrival','runtime objects'),(str(STAGE/'REF383B_runtime.asm'),'    db $ff\n; Reference','    db 27, 0, 2\n    db $ff\n; Reference','warp policy'),('data/johto_route26_stage/REF381B_roles.asm','db 7, 17 ; #1','db 7, 16 ; #1','gate closure'),('data/johto_route26_stage/REF381C_policy.asm','call JohtoRoute26GateExternalExit381B','nop','collision guard'),('engine/johto_pilot_runtime.asm','JohtoRegisteredWarpRoutesEnd::','db MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_GATE_LOCAL_ID, 0, MAP_REGION_KANTO, 1\nJohtoRegisteredWarpRoutesEnd::','live gate external')])
+@pytest.mark.parametrize('path,old,new,match',[(str(STAGE/'REF383B_runtime.asm'),'db 10 ; #9 arrival','db 9 ; #9 arrival','runtime objects'),(str(STAGE/'REF383B_runtime.asm'),'    db $ff\n; Reference','    db 27, 0, 2\n    db $ff\n; Reference','warp policy'),('data/johto_route26_stage/REF381B_roles.asm','db 7, 17 ; #1','db 7, 16 ; #1','gate closure'),('data/johto_route26_stage/REF381C_policy.asm','call JohtoRoute26GateExternalExit381B','nop','collision guard'),('engine/johto_pilot_runtime.asm','JohtoRegisteredWarpRoutesEnd::','db MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_GATE_LOCAL_ID, 0, MAP_REGION_KANTO, 1\nJohtoRegisteredWarpRoutesEnd::','live gate routing mismatch')])
 def test_reject_unsafe_change(staged,path,old,new,match):
     p=staged/path;s=p.read_text();assert old in s;p.write_text(s.replace(old,new,1))
     with pytest.raises(ValueError,match=match):audit(staged)

@@ -94,8 +94,8 @@ def audit(root=ROOT,reference=None):
     root=Path(root);stage=root/STAGE;raw=(stage/'source_contract.json').read_bytes()
     req(hashlib.sha256(raw).hexdigest()==CONTRACT_SHA,'league contract drift'); c=json.loads(raw)
     for name,digest in c['assets'].items():req(hashlib.sha256((stage/name).read_bytes()).hexdigest()==digest,'league resource drift '+name)
-    roster=active_ids((root/'data/johto_stable_id_slots.asm').read_text());req(len(roster)==101,'league active count')
-    runtime=(stage/'runtime.asm').read_text();pilot=(root/'engine/johto_pilot_runtime.asm').read_text();routes=registered_routes(pilot);req(len(routes)==len(set(routes))==312,'league Warp count or duplicate')
+    roster=active_ids((root/'data/johto_stable_id_slots.asm').read_text());req(len(roster)==105,'league active count')
+    runtime=(stage/'runtime.asm').read_text();pilot=(root/'engine/johto_pilot_runtime.asm').read_text();routes=registered_routes(pilot);req(len(routes)==len(set(routes))==321,'league Warp count or duplicate')
     names={m['key']:m for m in c['rooms']};expected={f'MAP_REGION_JOHTO,{LOBBY},3,MAP_REGION_JOHTO,JOHTO_WILLS_ROOM_LOCAL_ID'}
     symbols=set()
     for m in c['rooms']:
@@ -132,7 +132,7 @@ def audit(root=ROOT,reference=None):
     actual={v for v in routes if symbols.intersection(v.split(','))};req(actual==expected,'league registered route mismatch')
     req(not any(v.split(',')[1:3]==[LOBBY,'2'] for v in routes),'lobby second floor incorrectly open')
     g=bytearray((root/'data/johto_indigo_plateau_stage/IndigoPlateauPokecenter1F.gold_roles.bin').read_bytes());g[3*18+14]=1;mask=(stage/'Lobby.live_masks.bin').read_bytes();req(mask==masks(g,18,14,{1,5}) and (14,3) in reach(mask,18,(5,13)) and mask[13*18]==0,'lobby stair policy')
-    req([v['map'] for v in read_active_maps(root)[95:]]==[m['name'] for m in c['rooms']],'league source registration')
+    req([v['map'] for v in read_active_maps(root)[95:101]]==[m['name'] for m in c['rooms']],'league source registration')
     req('BANK[$59]' in (root/'main.asm').read_text(),'league bank registration')
     audit_arrivals(root,c,reference)
     return c

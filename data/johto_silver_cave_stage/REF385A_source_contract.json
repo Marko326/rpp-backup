@@ -1,0 +1,1578 @@
+{
+  "activation_policy": {
+    "cave_mouth": "closed",
+    "center_2f": "closed",
+    "gate_east_route22": "closed",
+    "gate_west": "open",
+    "gold_priority": true,
+    "npc_events": "deferred",
+    "outer_maps": "active"
+  },
+  "assets": {
+    "Route28.crystal.blk": "1dd0fddbca39ce33cc9435d05213ea6fbd43bf2bf644f69bda188f6cf33f7f20",
+    "Route28.crystal_roles.bin": "dfb8dfe06bd6262b43bf58c5b3d53c5d06499b8773428df2c8bf57021d33b390",
+    "Route28.gold.blk": "1dd0fddbca39ce33cc9435d05213ea6fbd43bf2bf644f69bda188f6cf33f7f20",
+    "Route28.gold_roles.bin": "dfb8dfe06bd6262b43bf58c5b3d53c5d06499b8773428df2c8bf57021d33b390",
+    "Route28SteelWingHouse.crystal.blk": "341091faf66b7301a8e60a12ac119adcc2ae0919956156dfd7d5ef24b8bc89b3",
+    "Route28SteelWingHouse.crystal_roles.bin": "58ac2f7dfa715129f94fec0bba7cd1f47094d30f84ef4ebdce7185d217b5beb4",
+    "Route28SteelWingHouse.gold.blk": "341091faf66b7301a8e60a12ac119adcc2ae0919956156dfd7d5ef24b8bc89b3",
+    "Route28SteelWingHouse.gold_roles.bin": "58ac2f7dfa715129f94fec0bba7cd1f47094d30f84ef4ebdce7185d217b5beb4",
+    "SilverCaveOutside.crystal.blk": "e048bf9a07b01ad6bfed63ddf68c9ed78fd0187f77c3aa31e9b0fa20d898ffbf",
+    "SilverCaveOutside.crystal_roles.bin": "1b64d101fcd887908c2c6a1cfefc2a754b3c31a447eedd8620a8a57966cd8fd3",
+    "SilverCaveOutside.gold.blk": "e048bf9a07b01ad6bfed63ddf68c9ed78fd0187f77c3aa31e9b0fa20d898ffbf",
+    "SilverCaveOutside.gold_roles.bin": "1b64d101fcd887908c2c6a1cfefc2a754b3c31a447eedd8620a8a57966cd8fd3",
+    "SilverCavePokecenter1F.crystal.blk": "119bb73684e043cec6b2dd95be8a9cdabd1cd42e5e138089c865dfff8460b70b",
+    "SilverCavePokecenter1F.crystal_roles.bin": "1e11c527d1c78e570d3ac39d62965815bc83135ef5a8da133fd5308befc6770a",
+    "SilverCavePokecenter1F.gold.blk": "119bb73684e043cec6b2dd95be8a9cdabd1cd42e5e138089c865dfff8460b70b",
+    "SilverCavePokecenter1F.gold_roles.bin": "1e11c527d1c78e570d3ac39d62965815bc83135ef5a8da133fd5308befc6770a",
+    "house.crystal_96tiles.png": "472c9d6145ae69076365c50612f203c7d7146a3c8cbe0d56217cfacc1348cc04",
+    "house.crystal_collision.asm": "ba33dd37f0c3a5699ef299017cfea76482b7606bc5baef1b09a6c6363ec8291d",
+    "house.crystal_metatiles.bin": "d78a6d4069db718796fac89ce4a3998c86291b7b1622e88ce3a393622e844720",
+    "house.crystal_palette_map.asm": "07946f6c7d82ab9f80dd601bbabdb0a382974b4c2737da276c4b6d2617727075",
+    "house.gold_96tiles.png": "53d72749361c9680100fda2593bc2a666a02e6148125c0fd4c03651ff1eb47ad",
+    "house.gold_collision.asm": "ba33dd37f0c3a5699ef299017cfea76482b7606bc5baef1b09a6c6363ec8291d",
+    "house.gold_metatiles.bin": "d78a6d4069db718796fac89ce4a3998c86291b7b1622e88ce3a393622e844720",
+    "house.gold_palette_map.asm": "ffaa2f73292de4df12d3693915251092be573c229c45b59c6e6fcd3fa87f73f0",
+    "kanto.crystal_96tiles.png": "07b11aa9e793c0406c06bb67da585bf0eae1e58b95755942fd73dbe6f1f829db",
+    "kanto.crystal_collision.asm": "b144ec627ee1aa2a45565ee19614bc3c879bdc94b037e74b3bb4032778ef66f0",
+    "kanto.crystal_metatiles.bin": "6971a03dd9a91ebc54e69482bb87b11e58c635100dd556413b5fba67c36a835a",
+    "kanto.crystal_palette_map.asm": "26c202ebebbf38f6ee0b4fae8022a4c71b2595fc710171b891fb58fc33cb42b9",
+    "kanto.gold_96tiles.png": "07b11aa9e793c0406c06bb67da585bf0eae1e58b95755942fd73dbe6f1f829db",
+    "kanto.gold_collision.asm": "b144ec627ee1aa2a45565ee19614bc3c879bdc94b037e74b3bb4032778ef66f0",
+    "kanto.gold_metatiles.bin": "6971a03dd9a91ebc54e69482bb87b11e58c635100dd556413b5fba67c36a835a",
+    "kanto.gold_palette_map.asm": "fbb8247368ab91908524df46ed9e6172b6284a368894693ba5bfe5ce193548e2",
+    "pokecenter.crystal_96tiles.png": "ffb87671559e2a767ed4d8ed6b5b574e9d8132aeeba20620b0947211228f87de",
+    "pokecenter.crystal_collision.asm": "bf503cdbce4dc76073bd9852c0689066857a5603850da1fee520b67f94e36bbe",
+    "pokecenter.crystal_metatiles.bin": "9ade211c7f8cd0f0925836139cdfa0161e97cdd36010a5fa989409582a4e61e5",
+    "pokecenter.crystal_palette_map.asm": "504e5b12ea4500c54cd5a5fdd315fa58c2f4374879530cac4d1c678664a2abe6",
+    "pokecenter.gold_96tiles.png": "ffb87671559e2a767ed4d8ed6b5b574e9d8132aeeba20620b0947211228f87de",
+    "pokecenter.gold_collision.asm": "f356015cbe1a81c82441be0e47a09f5e3965c1885879049a24780a3b0c314d30",
+    "pokecenter.gold_metatiles.bin": "2b31867d91ac56068ce0da909d5bea93ee52b9cfdb7f57aac966f7bd8a8db490",
+    "pokecenter.gold_palette_map.asm": "396500a7203fb68eddca3b6ddbf6aea2ee6c75795f217fab49723fe24d18168b"
+  },
+  "edition_differences": {
+    "ROUTE_28": {
+      "block_cells": 0,
+      "role_cells": 0
+    },
+    "ROUTE_28_STEEL_WING_HOUSE": {
+      "block_cells": 0,
+      "role_cells": 0
+    },
+    "SILVER_CAVE_OUTSIDE": {
+      "block_cells": 0,
+      "role_cells": 0
+    },
+    "SILVER_CAVE_POKECENTER_1F": {
+      "block_cells": 0,
+      "role_cells": 0
+    }
+  },
+  "editions": {
+    "crystal": {
+      "atlases": {
+        "house": {
+          "encoded_2bpp_sha256": "64ecd6b274a2da0512ac959d981c9c5defeca5bf597af0e23c37b383c2a2b41b",
+          "window_tiles": 96
+        },
+        "kanto": {
+          "encoded_2bpp_sha256": "d5895a7512b287e149d49282d49ffdd70b805f0b6cf6a22deb7cbeb05e4cdd1b",
+          "window_tiles": 96
+        },
+        "pokecenter": {
+          "encoded_2bpp_sha256": "519d6505cbfa79549237c677d9beeb619f0d2e1e1012f5129927f73e8e0d6df4",
+          "window_tiles": 96
+        }
+      },
+      "candidate_strips": [
+        {
+          "buffer_bytes": 390,
+          "crossing_x": 39,
+          "crossing_y_adjust": 18,
+          "destination_index": 0,
+          "direction": "WEST",
+          "offset_blocks": -9,
+          "potential_poses": 466,
+          "rows": 12,
+          "source": "ROUTE_28",
+          "source_index": 137,
+          "target": "SILVER_CAVE_OUTSIDE",
+          "visible_neighbor_blocks": 22,
+          "width": 3,
+          "window_offset": 46
+        },
+        {
+          "buffer_bytes": 624,
+          "crossing_x": 0,
+          "crossing_y_adjust": 238,
+          "destination_index": 335,
+          "direction": "EAST",
+          "offset_blocks": 9,
+          "potential_poses": 1035,
+          "rows": 9,
+          "source": "SILVER_CAVE_OUTSIDE",
+          "source_index": 0,
+          "target": "ROUTE_28",
+          "visible_neighbor_blocks": 27,
+          "width": 3,
+          "window_offset": 27
+        }
+      ],
+      "family_warps": [
+        {
+          "ordinal": 1,
+          "role": "DOOR",
+          "source": "ROUTE_28",
+          "target": "ROUTE_28_STEEL_WING_HOUSE",
+          "target_ordinal": 1,
+          "target_xy": [
+            2,
+            7
+          ],
+          "xy": [
+            7,
+            3
+          ]
+        },
+        {
+          "ordinal": 2,
+          "role": "DOOR",
+          "source": "ROUTE_28",
+          "target": "VICTORY_ROAD_GATE",
+          "target_ordinal": 7,
+          "target_xy": [
+            1,
+            7
+          ],
+          "xy": [
+            33,
+            5
+          ]
+        },
+        {
+          "ordinal": 1,
+          "role": "DOOR",
+          "source": "SILVER_CAVE_OUTSIDE",
+          "target": "SILVER_CAVE_POKECENTER_1F",
+          "target_ordinal": 1,
+          "target_xy": [
+            3,
+            7
+          ],
+          "xy": [
+            23,
+            19
+          ]
+        },
+        {
+          "ordinal": 1,
+          "role": "WARP_CARPET_DOWN",
+          "source": "SILVER_CAVE_POKECENTER_1F",
+          "target": "SILVER_CAVE_OUTSIDE",
+          "target_ordinal": 1,
+          "target_xy": [
+            23,
+            19
+          ],
+          "xy": [
+            3,
+            7
+          ]
+        },
+        {
+          "ordinal": 2,
+          "role": "WARP_CARPET_DOWN",
+          "source": "SILVER_CAVE_POKECENTER_1F",
+          "target": "SILVER_CAVE_OUTSIDE",
+          "target_ordinal": 1,
+          "target_xy": [
+            23,
+            19
+          ],
+          "xy": [
+            4,
+            7
+          ]
+        },
+        {
+          "ordinal": 1,
+          "role": "WARP_CARPET_DOWN",
+          "source": "ROUTE_28_STEEL_WING_HOUSE",
+          "target": "ROUTE_28",
+          "target_ordinal": 1,
+          "target_xy": [
+            7,
+            3
+          ],
+          "xy": [
+            2,
+            7
+          ]
+        },
+        {
+          "ordinal": 2,
+          "role": "WARP_CARPET_DOWN",
+          "source": "ROUTE_28_STEEL_WING_HOUSE",
+          "target": "ROUTE_28",
+          "target_ordinal": 1,
+          "target_xy": [
+            7,
+            3
+          ],
+          "xy": [
+            3,
+            7
+          ]
+        }
+      ],
+      "foot_route_preview": {
+        "after_auto_down": [
+          33,
+          6
+        ],
+        "cave_approach": [
+          18,
+          12
+        ],
+        "center_approach": [
+          23,
+          20
+        ],
+        "excludes": "water, ledges, UP_WALL, Cut, NPCs and runtime transition",
+        "gate_arrival": [
+          33,
+          5
+        ],
+        "outside_rows": [
+          30,
+          31
+        ],
+        "reachable_seam_rows": [
+          12,
+          13
+        ]
+      },
+      "gate_west": [
+        {
+          "ordinal": 2,
+          "target": "ROUTE_28",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "ordinal": 2,
+          "target": "ROUTE_28",
+          "x": 2,
+          "y": 7
+        }
+      ],
+      "maps": {
+        "ROUTE_28": {
+          "border": 44,
+          "border_roles": [
+            "FLOOR",
+            "FLOOR",
+            "FLOOR",
+            "FLOOR"
+          ],
+          "connections": "WEST",
+          "counts": {
+            "DOOR": 2,
+            "FLOOR": 296,
+            "HOP_DOWN": 16,
+            "HOP_DOWN_LEFT": 2,
+            "TALL_GRASS": 80,
+            "UP_WALL": 34,
+            "WALL": 254,
+            "WATER": 36
+          },
+          "id": 197,
+          "name": "Route28",
+          "object_events": 0,
+          "profile": "TILESET_KANTO, ROUTE, LANDMARK_ROUTE_28, MUSIC_INDIGO_PLATEAU, FALSE, PALETTE_AUTO, FISHGROUP_POND",
+          "size": [
+            20,
+            9
+          ],
+          "source": "maps/Route28.blk",
+          "source_script_sha256": "ce103b0ab11da5ed48286b509e5579ca1d9da37ff491bbfa1508ffa1c8a4abb8",
+          "tileset": "kanto",
+          "used_tiles": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            15,
+            17,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            44,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            57,
+            60,
+            64,
+            65,
+            70,
+            71,
+            75,
+            76,
+            77,
+            78,
+            80,
+            81,
+            82,
+            84,
+            86,
+            87,
+            90,
+            92,
+            93,
+            94,
+            95
+          ],
+          "warps": [
+            {
+              "role": "DOOR",
+              "target": "ROUTE_28_STEEL_WING_HOUSE",
+              "target_ordinal": 1,
+              "x": 7,
+              "y": 3
+            },
+            {
+              "role": "DOOR",
+              "target": "VICTORY_ROAD_GATE",
+              "target_ordinal": 7,
+              "x": 33,
+              "y": 5
+            }
+          ]
+        },
+        "ROUTE_28_STEEL_WING_HOUSE": {
+          "border": 0,
+          "border_roles": [
+            "FLOOR",
+            "FLOOR",
+            "FLOOR",
+            "FLOOR"
+          ],
+          "connections": "0",
+          "counts": {
+            "BOOKSHELF": 2,
+            "FLOOR": 42,
+            "RADIO": 1,
+            "TOWN_MAP": 1,
+            "TV": 1,
+            "WALL": 14,
+            "WARP_CARPET_DOWN": 2,
+            "WINDOW": 1
+          },
+          "id": 200,
+          "name": "Route28SteelWingHouse",
+          "object_events": 2,
+          "profile": "TILESET_HOUSE, INDOOR, LANDMARK_ROUTE_28, MUSIC_AZALEA_TOWN, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+          "size": [
+            4,
+            4
+          ],
+          "source": "maps/House1.blk",
+          "source_script_sha256": "08ef54d88795f91d800cd0371edd9ad2eba47526d6ded0571e21912b01a8f123",
+          "tileset": "house",
+          "used_tiles": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            36,
+            38,
+            39,
+            41,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            54,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            74
+          ],
+          "warps": [
+            {
+              "role": "WARP_CARPET_DOWN",
+              "target": "ROUTE_28",
+              "target_ordinal": 1,
+              "x": 2,
+              "y": 7
+            },
+            {
+              "role": "WARP_CARPET_DOWN",
+              "target": "ROUTE_28",
+              "target_ordinal": 1,
+              "x": 3,
+              "y": 7
+            }
+          ]
+        },
+        "SILVER_CAVE_OUTSIDE": {
+          "border": 44,
+          "border_roles": [
+            "FLOOR",
+            "FLOOR",
+            "FLOOR",
+            "FLOOR"
+          ],
+          "connections": "EAST",
+          "counts": {
+            "CAVE": 1,
+            "CUT_TREE": 2,
+            "DOOR": 1,
+            "FLOOR": 827,
+            "HOP_DOWN": 20,
+            "HOP_DOWN_LEFT": 3,
+            "HOP_DOWN_RIGHT": 2,
+            "HOP_LEFT": 4,
+            "HOP_RIGHT": 2,
+            "TALL_GRASS": 84,
+            "UP_WALL": 53,
+            "WALL": 405,
+            "WATER": 36
+          },
+          "id": 198,
+          "name": "SilverCaveOutside",
+          "object_events": 0,
+          "profile": "TILESET_KANTO, TOWN, LANDMARK_SILVER_CAVE, MUSIC_INDIGO_PLATEAU, FALSE, PALETTE_AUTO, FISHGROUP_POND",
+          "size": [
+            20,
+            18
+          ],
+          "source": "maps/SilverCaveOutside.blk",
+          "source_script_sha256": "f50614a49799da871763ac9e7751977d390e36bfc5de2853a6bcf5af5656b2f3",
+          "tileset": "kanto",
+          "used_tiles": [
+            1,
+            2,
+            4,
+            10,
+            11,
+            12,
+            15,
+            17,
+            19,
+            20,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            36,
+            39,
+            44,
+            45,
+            46,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            57,
+            60,
+            61,
+            62,
+            64,
+            65,
+            66,
+            67,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            80,
+            81,
+            82,
+            84,
+            86,
+            87,
+            88,
+            89,
+            90,
+            92,
+            93,
+            94,
+            95
+          ],
+          "warps": [
+            {
+              "role": "DOOR",
+              "target": "SILVER_CAVE_POKECENTER_1F",
+              "target_ordinal": 1,
+              "x": 23,
+              "y": 19
+            },
+            {
+              "role": "CAVE",
+              "target": "SILVER_CAVE_ROOM_1",
+              "target_ordinal": 1,
+              "x": 18,
+              "y": 11
+            }
+          ]
+        },
+        "SILVER_CAVE_POKECENTER_1F": {
+          "border": 0,
+          "border_roles": [
+            "WALL",
+            "WALL",
+            "WALL",
+            "WALL"
+          ],
+          "connections": "0",
+          "counts": {
+            "COUNTER": 4,
+            "FLOOR": 52,
+            "LADDER": 1,
+            "PC": 1,
+            "WALL": 20,
+            "WARP_CARPET_DOWN": 2
+          },
+          "id": 199,
+          "name": "SilverCavePokecenter1F",
+          "object_events": 2,
+          "profile": "TILESET_POKECENTER, INDOOR, LANDMARK_SILVER_CAVE, MUSIC_POKEMON_CENTER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+          "size": [
+            5,
+            4
+          ],
+          "source": "maps/Pokecenter1F.blk",
+          "source_script_sha256": "31fc008499366e2c3b12894e126beded958cdf2b187f6735134f5552e00104ba",
+          "tileset": "pokecenter",
+          "used_tiles": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            10,
+            11,
+            12,
+            15,
+            17,
+            19,
+            20,
+            21,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            36,
+            37,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            52,
+            53,
+            60,
+            61,
+            63,
+            64,
+            65,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            84,
+            85,
+            88,
+            89
+          ],
+          "warps": [
+            {
+              "role": "WARP_CARPET_DOWN",
+              "target": "SILVER_CAVE_OUTSIDE",
+              "target_ordinal": 1,
+              "x": 3,
+              "y": 7
+            },
+            {
+              "role": "WARP_CARPET_DOWN",
+              "target": "SILVER_CAVE_OUTSIDE",
+              "target_ordinal": 1,
+              "x": 4,
+              "y": 7
+            },
+            {
+              "role": "LADDER",
+              "target": "POKECENTER_2F",
+              "target_ordinal": 1,
+              "x": 0,
+              "y": 7
+            }
+          ]
+        }
+      },
+      "seam_rows": [
+        {
+          "outside_role": "FLOOR",
+          "outside_y": 18,
+          "route28_role": "FLOOR",
+          "route28_y": 0
+        },
+        {
+          "outside_role": "WALL",
+          "outside_y": 19,
+          "route28_role": "WALL",
+          "route28_y": 1
+        },
+        {
+          "outside_role": "WALL",
+          "outside_y": 20,
+          "route28_role": "WALL",
+          "route28_y": 2
+        },
+        {
+          "outside_role": "FLOOR",
+          "outside_y": 21,
+          "route28_role": "FLOOR",
+          "route28_y": 3
+        },
+        {
+          "outside_role": "WALL",
+          "outside_y": 22,
+          "route28_role": "WALL",
+          "route28_y": 4
+        },
+        {
+          "outside_role": "WALL",
+          "outside_y": 23,
+          "route28_role": "WALL",
+          "route28_y": 5
+        },
+        {
+          "outside_role": "WALL",
+          "outside_y": 24,
+          "route28_role": "WALL",
+          "route28_y": 6
+        },
+        {
+          "outside_role": "WALL",
+          "outside_y": 25,
+          "route28_role": "WALL",
+          "route28_y": 7
+        },
+        {
+          "outside_role": "WALL",
+          "outside_y": 26,
+          "route28_role": "WALL",
+          "route28_y": 8
+        },
+        {
+          "outside_role": "WALL",
+          "outside_y": 27,
+          "route28_role": "WALL",
+          "route28_y": 9
+        },
+        {
+          "outside_role": "WALL",
+          "outside_y": 28,
+          "route28_role": "WALL",
+          "route28_y": 10
+        },
+        {
+          "outside_role": "WALL",
+          "outside_y": 29,
+          "route28_role": "WALL",
+          "route28_y": 11
+        },
+        {
+          "outside_role": "TALL_GRASS",
+          "outside_y": 30,
+          "route28_role": "TALL_GRASS",
+          "route28_y": 12
+        },
+        {
+          "outside_role": "TALL_GRASS",
+          "outside_y": 31,
+          "route28_role": "TALL_GRASS",
+          "route28_y": 13
+        },
+        {
+          "outside_role": "UP_WALL",
+          "outside_y": 32,
+          "route28_role": "UP_WALL",
+          "route28_y": 14
+        },
+        {
+          "outside_role": "FLOOR",
+          "outside_y": 33,
+          "route28_role": "FLOOR",
+          "route28_y": 15
+        },
+        {
+          "outside_role": "FLOOR",
+          "outside_y": 34,
+          "route28_role": "FLOOR",
+          "route28_y": 16
+        },
+        {
+          "outside_role": "FLOOR",
+          "outside_y": 35,
+          "route28_role": "FLOOR",
+          "route28_y": 17
+        }
+      ],
+      "second_floor": "dynamic -1; not activated"
+    },
+    "gold": {
+      "atlases": {
+        "house": {
+          "encoded_2bpp_sha256": "7ac3aa372af26f907d1bc9f4304533d9b6ffc622436743c6aaa1d230a67e768f",
+          "window_tiles": 96
+        },
+        "kanto": {
+          "encoded_2bpp_sha256": "d5895a7512b287e149d49282d49ffdd70b805f0b6cf6a22deb7cbeb05e4cdd1b",
+          "window_tiles": 96
+        },
+        "pokecenter": {
+          "encoded_2bpp_sha256": "519d6505cbfa79549237c677d9beeb619f0d2e1e1012f5129927f73e8e0d6df4",
+          "window_tiles": 96
+        }
+      },
+      "candidate_strips": [
+        {
+          "buffer_bytes": 390,
+          "crossing_x": 39,
+          "crossing_y_adjust": 18,
+          "destination_index": 0,
+          "direction": "WEST",
+          "offset_blocks": -9,
+          "potential_poses": 466,
+          "rows": 12,
+          "source": "ROUTE_28",
+          "source_index": 137,
+          "target": "SILVER_CAVE_OUTSIDE",
+          "visible_neighbor_blocks": 22,
+          "width": 3,
+          "window_offset": 46
+        },
+        {
+          "buffer_bytes": 624,
+          "crossing_x": 0,
+          "crossing_y_adjust": 238,
+          "destination_index": 335,
+          "direction": "EAST",
+          "offset_blocks": 9,
+          "potential_poses": 1035,
+          "rows": 9,
+          "source": "SILVER_CAVE_OUTSIDE",
+          "source_index": 0,
+          "target": "ROUTE_28",
+          "visible_neighbor_blocks": 27,
+          "width": 3,
+          "window_offset": 27
+        }
+      ],
+      "family_warps": [
+        {
+          "ordinal": 1,
+          "role": "DOOR",
+          "source": "ROUTE_28",
+          "target": "ROUTE_28_STEEL_WING_HOUSE",
+          "target_ordinal": 1,
+          "target_xy": [
+            2,
+            7
+          ],
+          "xy": [
+            7,
+            3
+          ]
+        },
+        {
+          "ordinal": 2,
+          "role": "DOOR",
+          "source": "ROUTE_28",
+          "target": "VICTORY_ROAD_GATE",
+          "target_ordinal": 7,
+          "target_xy": [
+            1,
+            7
+          ],
+          "xy": [
+            33,
+            5
+          ]
+        },
+        {
+          "ordinal": 1,
+          "role": "DOOR",
+          "source": "SILVER_CAVE_OUTSIDE",
+          "target": "SILVER_CAVE_POKECENTER_1F",
+          "target_ordinal": 1,
+          "target_xy": [
+            3,
+            7
+          ],
+          "xy": [
+            23,
+            19
+          ]
+        },
+        {
+          "ordinal": 1,
+          "role": "WARP_CARPET_DOWN",
+          "source": "SILVER_CAVE_POKECENTER_1F",
+          "target": "SILVER_CAVE_OUTSIDE",
+          "target_ordinal": 1,
+          "target_xy": [
+            23,
+            19
+          ],
+          "xy": [
+            3,
+            7
+          ]
+        },
+        {
+          "ordinal": 2,
+          "role": "WARP_CARPET_DOWN",
+          "source": "SILVER_CAVE_POKECENTER_1F",
+          "target": "SILVER_CAVE_OUTSIDE",
+          "target_ordinal": 1,
+          "target_xy": [
+            23,
+            19
+          ],
+          "xy": [
+            4,
+            7
+          ]
+        },
+        {
+          "ordinal": 1,
+          "role": "WARP_CARPET_DOWN",
+          "source": "ROUTE_28_STEEL_WING_HOUSE",
+          "target": "ROUTE_28",
+          "target_ordinal": 1,
+          "target_xy": [
+            7,
+            3
+          ],
+          "xy": [
+            2,
+            7
+          ]
+        },
+        {
+          "ordinal": 2,
+          "role": "WARP_CARPET_DOWN",
+          "source": "ROUTE_28_STEEL_WING_HOUSE",
+          "target": "ROUTE_28",
+          "target_ordinal": 1,
+          "target_xy": [
+            7,
+            3
+          ],
+          "xy": [
+            3,
+            7
+          ]
+        }
+      ],
+      "foot_route_preview": {
+        "after_auto_down": [
+          33,
+          6
+        ],
+        "cave_approach": [
+          18,
+          12
+        ],
+        "center_approach": [
+          23,
+          20
+        ],
+        "excludes": "water, ledges, UP_WALL, Cut, NPCs and runtime transition",
+        "gate_arrival": [
+          33,
+          5
+        ],
+        "outside_rows": [
+          30,
+          31
+        ],
+        "reachable_seam_rows": [
+          12,
+          13
+        ]
+      },
+      "gate_west": [
+        {
+          "ordinal": 2,
+          "target": "ROUTE_28",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "ordinal": 2,
+          "target": "ROUTE_28",
+          "x": 2,
+          "y": 7
+        }
+      ],
+      "maps": {
+        "ROUTE_28": {
+          "border": 44,
+          "border_roles": [
+            "FLOOR",
+            "FLOOR",
+            "FLOOR",
+            "FLOOR"
+          ],
+          "connections": "WEST",
+          "counts": {
+            "DOOR": 2,
+            "FLOOR": 296,
+            "HOP_DOWN": 16,
+            "HOP_DOWN_LEFT": 2,
+            "TALL_GRASS": 80,
+            "UP_WALL": 34,
+            "WALL": 254,
+            "WATER": 36
+          },
+          "id": 197,
+          "name": "Route28",
+          "object_events": 0,
+          "profile": "TILESET_KANTO, ROUTE, LANDMARK_ROUTE_28, MUSIC_INDIGO_PLATEAU, FALSE, PALETTE_AUTO, FISHGROUP_POND",
+          "size": [
+            20,
+            9
+          ],
+          "source": "maps/Route28.blk",
+          "source_script_sha256": "ce103b0ab11da5ed48286b509e5579ca1d9da37ff491bbfa1508ffa1c8a4abb8",
+          "tileset": "kanto",
+          "used_tiles": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            15,
+            17,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            44,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            57,
+            60,
+            64,
+            65,
+            70,
+            71,
+            75,
+            76,
+            77,
+            78,
+            80,
+            81,
+            82,
+            84,
+            86,
+            87,
+            90,
+            92,
+            93,
+            94,
+            95
+          ],
+          "warps": [
+            {
+              "role": "DOOR",
+              "target": "ROUTE_28_STEEL_WING_HOUSE",
+              "target_ordinal": 1,
+              "x": 7,
+              "y": 3
+            },
+            {
+              "role": "DOOR",
+              "target": "VICTORY_ROAD_GATE",
+              "target_ordinal": 7,
+              "x": 33,
+              "y": 5
+            }
+          ]
+        },
+        "ROUTE_28_STEEL_WING_HOUSE": {
+          "border": 0,
+          "border_roles": [
+            "FLOOR",
+            "FLOOR",
+            "FLOOR",
+            "FLOOR"
+          ],
+          "connections": "0",
+          "counts": {
+            "BOOKSHELF": 2,
+            "FLOOR": 42,
+            "RADIO": 1,
+            "TOWN_MAP": 1,
+            "TV": 1,
+            "WALL": 14,
+            "WARP_CARPET_DOWN": 2,
+            "WINDOW": 1
+          },
+          "id": 200,
+          "name": "Route28SteelWingHouse",
+          "object_events": 2,
+          "profile": "TILESET_HOUSE, INDOOR, LANDMARK_ROUTE_28, MUSIC_AZALEA_TOWN, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+          "size": [
+            4,
+            4
+          ],
+          "source": "maps/House1.blk",
+          "source_script_sha256": "08ef54d88795f91d800cd0371edd9ad2eba47526d6ded0571e21912b01a8f123",
+          "tileset": "house",
+          "used_tiles": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            36,
+            38,
+            39,
+            41,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            54,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            74
+          ],
+          "warps": [
+            {
+              "role": "WARP_CARPET_DOWN",
+              "target": "ROUTE_28",
+              "target_ordinal": 1,
+              "x": 2,
+              "y": 7
+            },
+            {
+              "role": "WARP_CARPET_DOWN",
+              "target": "ROUTE_28",
+              "target_ordinal": 1,
+              "x": 3,
+              "y": 7
+            }
+          ]
+        },
+        "SILVER_CAVE_OUTSIDE": {
+          "border": 44,
+          "border_roles": [
+            "FLOOR",
+            "FLOOR",
+            "FLOOR",
+            "FLOOR"
+          ],
+          "connections": "EAST",
+          "counts": {
+            "CAVE": 1,
+            "CUT_TREE": 2,
+            "DOOR": 1,
+            "FLOOR": 827,
+            "HOP_DOWN": 20,
+            "HOP_DOWN_LEFT": 3,
+            "HOP_DOWN_RIGHT": 2,
+            "HOP_LEFT": 4,
+            "HOP_RIGHT": 2,
+            "TALL_GRASS": 84,
+            "UP_WALL": 53,
+            "WALL": 405,
+            "WATER": 36
+          },
+          "id": 198,
+          "name": "SilverCaveOutside",
+          "object_events": 0,
+          "profile": "TILESET_KANTO, TOWN, LANDMARK_SILVER_CAVE, MUSIC_INDIGO_PLATEAU, FALSE, PALETTE_AUTO, FISHGROUP_POND",
+          "size": [
+            20,
+            18
+          ],
+          "source": "maps/SilverCaveOutside.blk",
+          "source_script_sha256": "f50614a49799da871763ac9e7751977d390e36bfc5de2853a6bcf5af5656b2f3",
+          "tileset": "kanto",
+          "used_tiles": [
+            1,
+            2,
+            4,
+            10,
+            11,
+            12,
+            15,
+            17,
+            19,
+            20,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            36,
+            39,
+            44,
+            45,
+            46,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            57,
+            60,
+            61,
+            62,
+            64,
+            65,
+            66,
+            67,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            80,
+            81,
+            82,
+            84,
+            86,
+            87,
+            88,
+            89,
+            90,
+            92,
+            93,
+            94,
+            95
+          ],
+          "warps": [
+            {
+              "role": "DOOR",
+              "target": "SILVER_CAVE_POKECENTER_1F",
+              "target_ordinal": 1,
+              "x": 23,
+              "y": 19
+            },
+            {
+              "role": "CAVE",
+              "target": "SILVER_CAVE_ROOM_1",
+              "target_ordinal": 1,
+              "x": 18,
+              "y": 11
+            }
+          ]
+        },
+        "SILVER_CAVE_POKECENTER_1F": {
+          "border": 0,
+          "border_roles": [
+            "WALL",
+            "WALL",
+            "WALL",
+            "WALL"
+          ],
+          "connections": "0",
+          "counts": {
+            "COUNTER": 4,
+            "FLOOR": 52,
+            "LADDER": 1,
+            "PC": 1,
+            "WALL": 20,
+            "WARP_CARPET_DOWN": 2
+          },
+          "id": 199,
+          "name": "SilverCavePokecenter1F",
+          "object_events": 2,
+          "profile": "TILESET_POKECENTER, INDOOR, LANDMARK_SILVER_CAVE, MUSIC_POKEMON_CENTER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+          "size": [
+            5,
+            4
+          ],
+          "source": "maps/Pokecenter1F.blk",
+          "source_script_sha256": "31fc008499366e2c3b12894e126beded958cdf2b187f6735134f5552e00104ba",
+          "tileset": "pokecenter",
+          "used_tiles": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            10,
+            11,
+            12,
+            15,
+            17,
+            19,
+            20,
+            21,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            36,
+            37,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            52,
+            53,
+            60,
+            61,
+            63,
+            64,
+            65,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            84,
+            85,
+            88,
+            89
+          ],
+          "warps": [
+            {
+              "role": "WARP_CARPET_DOWN",
+              "target": "SILVER_CAVE_OUTSIDE",
+              "target_ordinal": 1,
+              "x": 3,
+              "y": 7
+            },
+            {
+              "role": "WARP_CARPET_DOWN",
+              "target": "SILVER_CAVE_OUTSIDE",
+              "target_ordinal": 1,
+              "x": 4,
+              "y": 7
+            },
+            {
+              "role": "LADDER",
+              "target": "POKECENTER_2F",
+              "target_ordinal": 1,
+              "x": 0,
+              "y": 7
+            }
+          ]
+        }
+      },
+      "seam_rows": [
+        {
+          "outside_role": "FLOOR",
+          "outside_y": 18,
+          "route28_role": "FLOOR",
+          "route28_y": 0
+        },
+        {
+          "outside_role": "WALL",
+          "outside_y": 19,
+          "route28_role": "WALL",
+          "route28_y": 1
+        },
+        {
+          "outside_role": "WALL",
+          "outside_y": 20,
+          "route28_role": "WALL",
+          "route28_y": 2
+        },
+        {
+          "outside_role": "FLOOR",
+          "outside_y": 21,
+          "route28_role": "FLOOR",
+          "route28_y": 3
+        },
+        {
+          "outside_role": "WALL",
+          "outside_y": 22,
+          "route28_role": "WALL",
+          "route28_y": 4
+        },
+        {
+          "outside_role": "WALL",
+          "outside_y": 23,
+          "route28_role": "WALL",
+          "route28_y": 5
+        },
+        {
+          "outside_role": "WALL",
+          "outside_y": 24,
+          "route28_role": "WALL",
+          "route28_y": 6
+        },
+        {
+          "outside_role": "WALL",
+          "outside_y": 25,
+          "route28_role": "WALL",
+          "route28_y": 7
+        },
+        {
+          "outside_role": "WALL",
+          "outside_y": 26,
+          "route28_role": "WALL",
+          "route28_y": 8
+        },
+        {
+          "outside_role": "WALL",
+          "outside_y": 27,
+          "route28_role": "WALL",
+          "route28_y": 9
+        },
+        {
+          "outside_role": "WALL",
+          "outside_y": 28,
+          "route28_role": "WALL",
+          "route28_y": 10
+        },
+        {
+          "outside_role": "WALL",
+          "outside_y": 29,
+          "route28_role": "WALL",
+          "route28_y": 11
+        },
+        {
+          "outside_role": "TALL_GRASS",
+          "outside_y": 30,
+          "route28_role": "TALL_GRASS",
+          "route28_y": 12
+        },
+        {
+          "outside_role": "TALL_GRASS",
+          "outside_y": 31,
+          "route28_role": "TALL_GRASS",
+          "route28_y": 13
+        },
+        {
+          "outside_role": "UP_WALL",
+          "outside_y": 32,
+          "route28_role": "UP_WALL",
+          "route28_y": 14
+        },
+        {
+          "outside_role": "FLOOR",
+          "outside_y": 33,
+          "route28_role": "FLOOR",
+          "route28_y": 15
+        },
+        {
+          "outside_role": "FLOOR",
+          "outside_y": 34,
+          "route28_role": "FLOOR",
+          "route28_y": 16
+        },
+        {
+          "outside_role": "FLOOR",
+          "outside_y": 35,
+          "route28_role": "FLOOR",
+          "route28_y": 17
+        }
+      ],
+      "second_floor": "dynamic -1; not activated"
+    }
+  },
+  "role_encoding": [
+    "FLOOR",
+    "WALL",
+    "WATER",
+    "UP_WALL",
+    "LADDER",
+    "TALL_GRASS",
+    "BUOY",
+    "HEADBUTT_TREE",
+    "HOP_DOWN",
+    "HOP_DOWN_LEFT",
+    "CAVE",
+    "DOOR",
+    "WHIRLPOOL",
+    "WATERFALL",
+    "WARP_CARPET_DOWN",
+    "BOOKSHELF",
+    "TOWN_MAP",
+    "WINDOW",
+    "TV",
+    "RADIO",
+    "COUNTER",
+    "PC",
+    "HOP_LEFT",
+    "HOP_RIGHT",
+    "HOP_DOWN_RIGHT",
+    "CUT_TREE"
+  ],
+  "stage": "REF-385_OUTER_SOURCE_AND_SEAM"
+}

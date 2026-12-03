@@ -11,7 +11,7 @@ SRC='data/johto_pilot_source_resources.asm'
 
 class ActiveSeamCoverage291(unittest.TestCase):
     def run_audit(self, **kw):
-        return audit(ROOT,EXPECTED_ACTIVE_IDS+[193,192],{**MAP_LAYOUTS,"Route27":(40,9),"Route26":(10,54)},**kw)
+        return audit(ROOT,EXPECTED_ACTIVE_IDS+[193,192,197,198],{**MAP_LAYOUTS,"Route27":(40,9),"Route26":(10,54),"Route28":(20,9),"SilverCaveOutside":(20,18)},**kw)
 
     def test_all_current_connections_covered(self):
         result=self.run_audit()

@@ -679,6 +679,34 @@
       "name": "Hall of Fame",
       "town_map_name": "Indigo Plateau",
       "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_ROUTE_28_LOCAL_ID",
+      "role": "named",
+      "name": "Route 28",
+      "town_map_name": "Silver Cave",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID",
+      "role": "named",
+      "name": "Silver Cave",
+      "town_map_name": "Silver Cave",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_SILVER_CAVE_POKECENTER_1F_LOCAL_ID",
+      "role": "named",
+      "name": "Silver Cave",
+      "town_map_name": "Silver Cave",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_ROUTE_28_STEEL_WING_HOUSE_LOCAL_ID",
+      "role": "named",
+      "name": "Route 28",
+      "town_map_name": "Silver Cave",
+      "floor_tag": "0"
     }
   ]
 }

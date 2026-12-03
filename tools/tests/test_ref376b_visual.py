@@ -9,15 +9,17 @@ from johto_active_seam_coverage_gate_291 import audit_gold_geometry
 from johto_whirlpool_376a_audit import audit
 
 
-def test_all_56_registered_seams():
+def test_all_58_registered_seams():
     gold=os.environ.get('GOLD_SOURCE_ROOT')
     result=audit_gold_geometry(ROOT,Path(gold) if gold else None)
     assert result['errors']==[]
-    assert result['count']==56 and result['legacy']==11
+    assert result['count']==58 and result['legacy']==11
     if gold: assert all(row['missing_visible']==0 for row in result['rows'])
 
 
 @pytest.mark.parametrize('file,old,new',[
+    ('data/johto_silver_cave_stage/REF385B_runtime.asm','dw JohtoSilverCaveOutside385BBlocks + 137','dw JohtoSilverCaveOutside385BBlocks + 117'),
+    ('data/johto_silver_cave_stage/REF385B_runtime.asm','db 12, 20, 18, 39','db 9, 20, 18, 39'),
     ('data/johto_west_sea_runtime_299.asm','dw JohtoRoute41Blocks + 12','dw JohtoRoute41Blocks + 15'),
     ('data/johto_west_sea_runtime_299.asm','db JOHTO_ROUTE_40_WIDTH + MAP_BORDER','db JOHTO_ROUTE_40_WIDTH'),
     ('data/johto_west_sea_runtime_299.asm','dw JohtoRoute40EastOlivineMirror + JOHTO_OLIVINE_CITY_WIDTH * 6','dw JohtoRoute40EastOlivineMirror + JOHTO_OLIVINE_CITY_WIDTH * 9'),

@@ -240,19 +240,19 @@ def bike_entry(bike: str, cave_id: str) -> bool:
             return False
         helper = part.split('\n.mountMortarDeepBike374O\n', 1)[1] if '\n.mountMortarDeepBike374O\n' in part else ''
         return ('callab JohtoMtMortarDeepBikeFloor374O' in helper and
-                'cp 1' in helper and 'jr z, .allowed' in helper and 'ret' in helper)
+                'cp 1' in helper and re.search(r'j[pr] z, \.allowed', helper) is not None and 'ret' in helper)
     if cave_id == 'JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID':
         if branch is None or branch[1] != '.mountMortarInsideBike374N':
             return False
         helper = part.split('\n.mountMortarInsideBike374N\n', 1)[1] if '\n.mountMortarInsideBike374N\n' in part else ''
         return ('callab JohtoMtMortarInsideBikeFloor374N' in helper and
-                'cp 1' in helper and 'jr z, .allowed' in helper and 'ret' in helper)
+                'cp 1' in helper and re.search(r'j[pr] z, \.allowed', helper) is not None and 'ret' in helper)
     if cave_id == 'JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID':
         if branch is None or branch[1] != '.mountMortarBike374L':
             return False
         helper = part.split('\n.mountMortarBike374L\n', 1)[1] if '\n.mountMortarBike374L\n' in part else ''
         return ('callab JohtoMtMortarOutsideBikeFloor374L' in helper and
-                'cp 1' in helper and 'jr z, .allowed' in helper and 'ret' in helper)
+                'cp 1' in helper and re.search(r'j[pr] z, \.allowed', helper) is not None and 'ret' in helper)
     if cave_id in {'JOHTO_WHIRL_ISLAND_'+name+'_LOCAL_ID' for name in ('NW','NE','SW','CAVE','SE','B1F','B2F','LUGIA_CHAMBER')}:
         range_code = r'cp JOHTO_WHIRL_ISLAND_NW_LOCAL_ID\s+jr c, \.notWhirlBike376K\s+cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID \+ 1\s+jp c, \.darkCaveBike\s+\.notWhirlBike376K'
         if not re.search(range_code, pre): return False
@@ -260,7 +260,7 @@ def bike_entry(bike: str, cave_id: str) -> bool:
         return False
     helper = part.split('\n.darkCaveBike\n', 1)[1] if '\n.darkCaveBike\n' in part else ''
     return ('callab JohtoDarkCaveBikeFloorAllowed349' in helper and
-            'cp 1' in helper and 'jr z, .allowed' in helper and 'ret' in helper)
+            'cp 1' in helper and re.search(r'j[pr] z, \.allowed', helper) is not None and 'ret' in helper)
 
 
 def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> dict:

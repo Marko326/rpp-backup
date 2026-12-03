@@ -92,10 +92,14 @@ class Route27RoleSource:
                               JOHTO_DARK_CAVE=40,JOHTO_TOHJO_FALLS=44)
         self.constants.update(extra_constants or {})
         self.grids={rec['id']:(rec['size'][0]*2,rec['size'][1]*2,(root/STAGE/f'{rec["name"]}.crystal_roles.bin').read_bytes()) for rec in self.contract['maps'].values()}
-        self.labels={}; self.ops={}; self.mem={}; self.branch=[]; scope=''; pc=0x4000
+        self.external=set(); self.labels={}; self.ops={}; self.mem={}; self.branch=[]; scope=''; pc=0x4000
         if source is None:
             source=((root/STAGE/'REF380B_roles.asm').read_text()+'\n'+(root/STAGE/'REF380C_dispatch.asm').read_text()+'\nJohtoNewBarkEastEdge380D::'+(root/'engine/johto_pilot_runtime.asm').read_text() .split('JohtoNewBarkEastEdge380D::',1)[1].split('JohtoRoute26EdgeGateway381E::',1)[0])
             source+='\n'+'\n'.join((root/'data/johto_route26_stage'/name).read_text() for name in ('REF381B_roles.asm','REF381C_policy.asm','REF381D_abi.asm','REF381E_live.asm'))
+            # Silver family is audited independently; a foreign call here must
+            # never execute in the old Route27/Tohjo cases.
+            self.external.add('JohtoSilver385BStep')
+            self.constants.update(JOHTO_ROUTE_28_LOCAL_ID=197, JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID=201)
             self.constants.update(ROUTE26_ROLE_COUNTER=20,JOHTO_ROUTE_26_LOCAL_ID=192,JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID=194,JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID=195,JOHTO_VICTORY_ROAD_GATE_LOCAL_ID=223)
         for raw in source.splitlines():
             line=raw.partition(';')[0].strip()
@@ -125,11 +129,13 @@ class Route27RoleSource:
                 args[-1]=target; self.branch.append((pc,size,op,target))
             self.ops[pc]=(op,args,pc+size);pc+=size
         for pc,size,op,target in self.branch:
-            assert target in self.labels,target
+            assert target in self.labels or (op=='callab' and target in self.external),target
             if op=='jr': assert -128<=self.labels[target]-(pc+size)<=127,(pc,target,self.labels[target]-(pc+size))
 
     def literal(self,x):
         if x in self.constants:return self.constants[x]
+        if ' + ' in x:
+            left,right=x.split(' + ',1); return self.literal(left)+self.literal(right)
         return int(x.replace('$','0x'),0)
 
     def run(self,name, regs=None, memory=None):
@@ -165,6 +171,7 @@ class Route27RoleSource:
                 if len(a)==1 or cond(a[0]):
                     if op in ('call','callab'):returns.append((pc,op=='callab'))
                     if op=='callab':
+                        assert a[-1] not in self.external, 'unexpected foreign dispatch '+a[-1]
                         r['b']=0x55;setval('hl',self.labels[a[-1]])
                     pc=self.labels[a[-1]]
             elif op=='ret':
@@ -356,7 +363,7 @@ def test_380d_live_routes_and_activation(role_source):
 
 # REF-380E: exercise the actual ASM helper for all tileset/state combinations.
 def test_380e_static_cave_mount_state(role_source):
-    for tileset in range(46):
+    for tileset in range(54):
         for state in range(4):
             _,carry,_=role_source.run('JohtoStaticCaveSurfMount380E', memory={
                 'wCurMapTileset':tileset,'wWalkBikeSurfState':state})

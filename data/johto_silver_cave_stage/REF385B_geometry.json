@@ -1,0 +1,614 @@
+{
+  "status": "OUTER_NATIVE_GEOMETRY_REFERENCE",
+  "maps": {
+    "ROUTE_28": {
+      "size_cells": [
+        40,
+        18
+      ],
+      "native_role_counts": {
+        "DOOR": 2,
+        "FLOOR": 296,
+        "HOP_DOWN": 16,
+        "HOP_DOWN_LEFT": 2,
+        "TALL_GRASS": 80,
+        "UP_WALL": 34,
+        "WALL": 254,
+        "WATER": 36
+      },
+      "land_directions": 1312,
+      "surf_directions": 128,
+      "waterfall_directions": 0,
+      "hops": [
+        [
+          4,
+          4,
+          4,
+          4,
+          6
+        ],
+        [
+          5,
+          4,
+          4,
+          5,
+          6
+        ],
+        [
+          6,
+          4,
+          4,
+          6,
+          6
+        ],
+        [
+          7,
+          4,
+          4,
+          7,
+          6
+        ],
+        [
+          8,
+          4,
+          4,
+          8,
+          6
+        ],
+        [
+          9,
+          4,
+          4,
+          9,
+          6
+        ],
+        [
+          15,
+          6,
+          2,
+          13,
+          6
+        ],
+        [
+          15,
+          6,
+          4,
+          15,
+          8
+        ],
+        [
+          16,
+          6,
+          4,
+          16,
+          8
+        ],
+        [
+          18,
+          6,
+          4,
+          18,
+          8
+        ],
+        [
+          19,
+          6,
+          4,
+          19,
+          8
+        ],
+        [
+          27,
+          8,
+          2,
+          25,
+          8
+        ],
+        [
+          27,
+          8,
+          4,
+          27,
+          10
+        ],
+        [
+          28,
+          8,
+          4,
+          28,
+          10
+        ],
+        [
+          29,
+          8,
+          4,
+          29,
+          10
+        ],
+        [
+          31,
+          8,
+          4,
+          31,
+          10
+        ],
+        [
+          8,
+          10,
+          4,
+          8,
+          12
+        ],
+        [
+          9,
+          10,
+          4,
+          9,
+          12
+        ],
+        [
+          10,
+          10,
+          4,
+          10,
+          12
+        ],
+        [
+          11,
+          10,
+          4,
+          11,
+          12
+        ]
+      ],
+      "cut_tree_cells": [],
+      "warps": [
+        {
+          "role": "DOOR",
+          "target": "ROUTE_28_STEEL_WING_HOUSE",
+          "target_ordinal": 1,
+          "x": 7,
+          "y": 3
+        },
+        {
+          "role": "DOOR",
+          "target": "VICTORY_ROAD_GATE",
+          "target_ordinal": 7,
+          "x": 33,
+          "y": 5
+        }
+      ]
+    },
+    "ROUTE_28_STEEL_WING_HOUSE": {
+      "size_cells": [
+        8,
+        8
+      ],
+      "native_role_counts": {
+        "BOOKSHELF": 2,
+        "FLOOR": 42,
+        "RADIO": 1,
+        "TOWN_MAP": 1,
+        "TV": 1,
+        "WALL": 14,
+        "WARP_CARPET_DOWN": 2,
+        "WINDOW": 1
+      },
+      "land_directions": 138,
+      "surf_directions": 0,
+      "waterfall_directions": 0,
+      "hops": [],
+      "cut_tree_cells": [],
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_28",
+          "target_ordinal": 1,
+          "x": 2,
+          "y": 7
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_28",
+          "target_ordinal": 1,
+          "x": 3,
+          "y": 7
+        }
+      ]
+    },
+    "SILVER_CAVE_OUTSIDE": {
+      "size_cells": [
+        40,
+        36
+      ],
+      "native_role_counts": {
+        "CAVE": 1,
+        "CUT_TREE": 2,
+        "DOOR": 1,
+        "FLOOR": 827,
+        "HOP_DOWN": 20,
+        "HOP_DOWN_LEFT": 3,
+        "HOP_DOWN_RIGHT": 2,
+        "HOP_LEFT": 4,
+        "HOP_RIGHT": 2,
+        "TALL_GRASS": 84,
+        "UP_WALL": 53,
+        "WALL": 405,
+        "WATER": 36
+      },
+      "land_directions": 3215,
+      "surf_directions": 126,
+      "waterfall_directions": 0,
+      "hops": [
+        [
+          21,
+          20,
+          2,
+          19,
+          20
+        ],
+        [
+          27,
+          20,
+          2,
+          25,
+          20
+        ],
+        [
+          27,
+          20,
+          4,
+          27,
+          22
+        ],
+        [
+          28,
+          20,
+          4,
+          28,
+          22
+        ],
+        [
+          30,
+          20,
+          4,
+          30,
+          22
+        ],
+        [
+          31,
+          20,
+          4,
+          31,
+          22
+        ],
+        [
+          21,
+          21,
+          2,
+          19,
+          21
+        ],
+        [
+          21,
+          22,
+          2,
+          19,
+          22
+        ],
+        [
+          21,
+          22,
+          4,
+          21,
+          24
+        ],
+        [
+          22,
+          22,
+          4,
+          22,
+          24
+        ],
+        [
+          24,
+          22,
+          4,
+          24,
+          24
+        ],
+        [
+          25,
+          22,
+          4,
+          25,
+          24
+        ],
+        [
+          26,
+          22,
+          4,
+          26,
+          24
+        ],
+        [
+          27,
+          22,
+          4,
+          27,
+          24
+        ],
+        [
+          10,
+          24,
+          1,
+          12,
+          24
+        ],
+        [
+          10,
+          25,
+          1,
+          12,
+          25
+        ],
+        [
+          4,
+          26,
+          4,
+          4,
+          28
+        ],
+        [
+          6,
+          26,
+          4,
+          6,
+          28
+        ],
+        [
+          7,
+          26,
+          4,
+          7,
+          28
+        ],
+        [
+          8,
+          26,
+          4,
+          8,
+          28
+        ],
+        [
+          9,
+          26,
+          4,
+          9,
+          28
+        ],
+        [
+          10,
+          26,
+          1,
+          12,
+          26
+        ],
+        [
+          10,
+          26,
+          4,
+          10,
+          28
+        ],
+        [
+          24,
+          26,
+          4,
+          24,
+          28
+        ],
+        [
+          26,
+          26,
+          4,
+          26,
+          28
+        ],
+        [
+          27,
+          26,
+          4,
+          27,
+          28
+        ],
+        [
+          32,
+          26,
+          4,
+          32,
+          28
+        ],
+        [
+          33,
+          26,
+          4,
+          33,
+          28
+        ],
+        [
+          31,
+          28,
+          2,
+          29,
+          28
+        ],
+        [
+          31,
+          29,
+          2,
+          29,
+          29
+        ],
+        [
+          31,
+          30,
+          2,
+          29,
+          30
+        ],
+        [
+          31,
+          30,
+          4,
+          31,
+          32
+        ],
+        [
+          32,
+          30,
+          4,
+          32,
+          32
+        ],
+        [
+          33,
+          30,
+          4,
+          33,
+          32
+        ],
+        [
+          34,
+          30,
+          1,
+          36,
+          30
+        ],
+        [
+          34,
+          30,
+          4,
+          34,
+          32
+        ]
+      ],
+      "cut_tree_cells": [
+        [
+          34,
+          23
+        ],
+        [
+          31,
+          24
+        ]
+      ],
+      "warps": [
+        {
+          "role": "DOOR",
+          "target": "SILVER_CAVE_POKECENTER_1F",
+          "target_ordinal": 1,
+          "x": 23,
+          "y": 19
+        },
+        {
+          "role": "CAVE",
+          "target": "SILVER_CAVE_ROOM_1",
+          "target_ordinal": 1,
+          "x": 18,
+          "y": 11
+        }
+      ]
+    },
+    "SILVER_CAVE_POKECENTER_1F": {
+      "size_cells": [
+        10,
+        8
+      ],
+      "native_role_counts": {
+        "COUNTER": 4,
+        "FLOOR": 52,
+        "LADDER": 1,
+        "PC": 1,
+        "WALL": 20,
+        "WARP_CARPET_DOWN": 2
+      },
+      "land_directions": 168,
+      "surf_directions": 0,
+      "waterfall_directions": 0,
+      "hops": [],
+      "cut_tree_cells": [],
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "SILVER_CAVE_OUTSIDE",
+          "target_ordinal": 1,
+          "x": 3,
+          "y": 7
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "SILVER_CAVE_OUTSIDE",
+          "target_ordinal": 1,
+          "x": 4,
+          "y": 7
+        },
+        {
+          "role": "LADDER",
+          "target": "POKECENTER_2F",
+          "target_ordinal": 1,
+          "x": 0,
+          "y": 7
+        }
+      ]
+    }
+  },
+  "direct_connections": [
+    {
+      "buffer_bytes": 390,
+      "crossing_x": 39,
+      "crossing_y_adjust": 18,
+      "destination_index": 0,
+      "direction": "WEST",
+      "offset_blocks": -9,
+      "potential_poses": 466,
+      "rows": 12,
+      "source": "ROUTE_28",
+      "source_index": 137,
+      "target": "SILVER_CAVE_OUTSIDE",
+      "visible_neighbor_blocks": 22,
+      "width": 3,
+      "window_offset": 46
+    },
+    {
+      "buffer_bytes": 624,
+      "crossing_x": 0,
+      "crossing_y_adjust": 238,
+      "destination_index": 335,
+      "direction": "EAST",
+      "offset_blocks": 9,
+      "potential_poses": 1035,
+      "rows": 9,
+      "source": "SILVER_CAVE_OUTSIDE",
+      "source_index": 0,
+      "target": "ROUTE_28",
+      "visible_neighbor_blocks": 27,
+      "width": 3,
+      "window_offset": 27
+    }
+  ],
+  "gate_west": [
+    {
+      "ordinal": 2,
+      "target": "ROUTE_28",
+      "x": 1,
+      "y": 7
+    },
+    {
+      "ordinal": 2,
+      "target": "ROUTE_28",
+      "x": 2,
+      "y": 7
+    }
+  ]
+}
