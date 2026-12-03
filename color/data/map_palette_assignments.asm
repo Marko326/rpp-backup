@@ -60,5 +60,9 @@ INCLUDE "color/tilesets/johto_dragon_shrine.asm"
 INCLUDE "color/tilesets/johto_tohjo_falls.asm"
 INCLUDE "color/tilesets/johto_route27_house.asm"
 INCLUDE "color/tilesets/johto_route23.asm"
+INCLUDE "data/johto_indigo_plateau_stage/pokecenter.gold_palette_map.asm"
+INCLUDE "data/johto_league_stage/elite_four_room.gold_palette_map.asm"
+INCLUDE "data/johto_league_stage/champions_room.gold_palette_map.asm"
+INCLUDE "data/johto_league_stage/ice_path.gold_palette_map.asm"
 MapPaletteAssignmentsEnd::
-ASSERT MapPaletteAssignmentsEnd - MapPaletteAssignments == (JOHTO_ROUTE23 + 1) * $60
+ASSERT MapPaletteAssignmentsEnd - MapPaletteAssignments == (JOHTO_HALL_OF_FAME + 1) * $60

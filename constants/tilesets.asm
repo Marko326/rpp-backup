@@ -47,3 +47,7 @@ const_value = 0
 	const JOHTO_TOHJO_FALLS ; 44 ; Crystal CAVE, fixed NITE
 	const JOHTO_ROUTE27_HOUSE ; 45 ; Crystal HOUSE, fixed DAY
 	const JOHTO_ROUTE23 ; 46 ; Gold KANTO outdoor Route23
+	const JOHTO_INDIGO_PLATEAU ; 47 ; native Gold lobby, fixed DAY
+	const JOHTO_ELITE_FOUR_ROOM ; 48 ; native Gold league indoor
+	const JOHTO_CHAMPIONS_ROOM ; 49 ; native Gold league indoor
+	const JOHTO_HALL_OF_FAME ; 50 ; native Gold league indoor

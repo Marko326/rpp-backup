@@ -1069,6 +1069,20 @@ JohtoPilotTownMapEntries::
     dw JohtoPilotVictoryRoadName
     db 72, 156 ; slot93 Route23 east-edge proxy
     dw JohtoPilotRoute23Name
+    db 60, 156 ; slot94 Indigo Plateau
+    dw JohtoPilotIndigoPlateauName
+    db 60, 156 ; slot95 WillsRoom
+    dw JohtoPilotIndigoPlateauName
+    db 60, 156 ; slot96 KogasRoom
+    dw JohtoPilotIndigoPlateauName
+    db 60, 156 ; slot97 BrunosRoom
+    dw JohtoPilotIndigoPlateauName
+    db 60, 156 ; slot98 KarensRoom
+    dw JohtoPilotIndigoPlateauName
+    db 60, 156 ; slot99 LancesRoom
+    dw JohtoPilotIndigoPlateauName
+    db 60, 156 ; slot100 HallOfFame
+    dw JohtoPilotIndigoPlateauName
 JohtoPilotTownMapEntriesEnd::
 ASSERT JohtoPilotTownMapEntriesEnd - JohtoPilotTownMapEntries == NUM_JOHTO_ACTIVE_MAPS * 4
 
@@ -1119,6 +1133,13 @@ JohtoPilotTownMapBrowseIndexBySlot:
     db 48, 48, 48, 48 ; slots88..91 Route26 landmark
     db 47 ; slot92 Victory Road
     db 46 ; slot93 Route23
+    db 45 ; slot94 Indigo Plateau
+    db 45 ; slot95 WillsRoom
+    db 45 ; slot96 KogasRoom
+    db 45 ; slot97 BrunosRoom
+    db 45 ; slot98 KarensRoom
+    db 45 ; slot99 LancesRoom
+    db 45 ; slot100 HallOfFame
 JohtoPilotTownMapBrowseIndexBySlotEnd:
 ASSERT JohtoPilotTownMapBrowseIndexBySlotEnd - JohtoPilotTownMapBrowseIndexBySlot == NUM_JOHTO_ACTIVE_MAPS
 
@@ -1288,6 +1309,7 @@ JohtoPilotWhirlIslandsName:: db "Whirl Islands@"
 JohtoPilotRoute26Name:: db "Route 26@"
 JohtoPilotVictoryRoadName:: db "Victory_Road@"
 JohtoPilotRoute23Name:: db "Route 23@"
+JohtoPilotIndigoPlateauName:: db "Indigo_Plateau@"
 JohtoPilotRoute27Name:: db "Route 27@"
 JohtoPilotTohjoFallsName:: db "Tohjo Falls@"
 JohtoPilotDragonsDenName:: db "Dragon's Den@"

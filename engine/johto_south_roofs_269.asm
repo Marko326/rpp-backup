@@ -34,6 +34,7 @@ JohtoSouthTilesetGfxFinalizer270::
 .skipWhirlpoolReset
     ld a, e
     ld [rSVBK], a
+    callab JohtoLeagueRestoreGates384H
     jp JohtoSouthRoofAfterTilesetLoad
 
  ; The seamless path already called InitMapSprites via callba.  Keep the

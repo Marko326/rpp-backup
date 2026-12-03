@@ -1397,6 +1397,13 @@ JohtoActiveGSCMusic::
     db MUSIC_GBP_GSC_INDIGO_PLATEAU ; slot91
     db MUSIC_GBP_GSC_VICTORY_ROAD ; slot92
     db MUSIC_GBP_GSC_INDIGO_PLATEAU ; slot93
+    db MUSIC_GBP_GSC_INDIGO_PLATEAU ; slot94 Indigo Plateau lobby
+    db MUSIC_GBP_GSC_INDIGO_PLATEAU ; slot95 WillsRoom
+    db MUSIC_GBP_GSC_INDIGO_PLATEAU ; slot96 KogasRoom
+    db MUSIC_GBP_GSC_INDIGO_PLATEAU ; slot97 BrunosRoom
+    db MUSIC_GBP_GSC_INDIGO_PLATEAU ; slot98 KarensRoom
+    db MUSIC_GBP_GSC_INDIGO_PLATEAU ; slot99 LancesRoom
+    db MUSIC_GBP_GSC_NEW_BARK_TOWN ; slot100 HallOfFame
 JohtoActiveGSCMusicEnd::
 ASSERT JohtoActiveGSCMusicEnd - JohtoActiveGSCMusic == NUM_JOHTO_ACTIVE_MAPS
 

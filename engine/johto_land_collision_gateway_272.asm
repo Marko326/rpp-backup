@@ -8,6 +8,13 @@ JohtoOverworldSouthLandDecision::
     ; DEV-337: Gold Center is an indoor Kanto-style collision tileset.
     ; Skip the long outdoor Gold-role dispatch on every interior step.
     ld a, [wCurLocalMapID]
+    cp JOHTO_WILLS_ROOM_LOCAL_ID
+    jr c, .notLeague384E
+    cp JOHTO_HALL_OF_FAME_LOCAL_ID + 1
+    jp c, .league384E
+.notLeague384E
+    cp JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID
+    jp z, .indigo384C
     cp JOHTO_ROUTE_23_LOCAL_ID
     jp z, .route23383E
     cp JOHTO_VICTORY_ROAD_LOCAL_ID
@@ -286,6 +293,14 @@ JohtoOverworldSouthLandDecision::
     jr nz, .allowJump
     callab JohtoMtMortarInsideLandDecision374N
     ret
+.league384E
+    callab JohtoLeagueLand384E
+    ret
+
+.indigo384C
+    callab JohtoIndigoPlateauLandState384C
+    ret
+
 .route23383E
     callab JohtoRoute23Land383E
     ret

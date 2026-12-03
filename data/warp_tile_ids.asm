@@ -46,8 +46,12 @@ WarpTileIDPointers:
     dw JohtoDarkCaveWarpTileIDs ; ID44: Tohjo Falls, coordinate-qualified carpets
     dw JohtoHouseWarpTileIDs ; ID45: Route27 house, coordinate-qualified carpets
     dw JohtoRoute23WarpTileIDs383E
+    dw JohtoRoute23WarpTileIDs383E ; exact lobby carpet policy
+    dw JohtoRoute23WarpTileIDs383E ; exact spatial Warp policy
+    dw JohtoRoute23WarpTileIDs383E ; exact spatial Warp policy
+    dw JohtoRoute23WarpTileIDs383E ; exact spatial Warp policy
 WarpTileIDPointersEnd:
-ASSERT WarpTileIDPointersEnd - WarpTileIDPointers == (JOHTO_ROUTE23 + 1) * 2
+ASSERT WarpTileIDPointersEnd - WarpTileIDPointers == (JOHTO_HALL_OF_FAME + 1) * 2
 OverworldWarpTileIDs:
 	db 27,88,$FF
 ForestGateWarpTileIDs:

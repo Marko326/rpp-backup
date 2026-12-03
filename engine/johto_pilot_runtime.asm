@@ -466,6 +466,32 @@ JohtoRegisteredWarpRoutes::
     db MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_LOCAL_ID, 9, MAP_REGION_JOHTO, JOHTO_ROUTE_23_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_ROUTE_23_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_ROUTE_23_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_ROUTE_23_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ROUTE_23_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_23_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_23_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_WILLS_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WILLS_ROOM_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WILLS_ROOM_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_KOGAS_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_WILLS_ROOM_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_KOGAS_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_KOGAS_ROOM_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_WILLS_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_KOGAS_ROOM_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_WILLS_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_KOGAS_ROOM_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_BRUNOS_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_KOGAS_ROOM_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_BRUNOS_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BRUNOS_ROOM_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_KOGAS_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BRUNOS_ROOM_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_KOGAS_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BRUNOS_ROOM_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_KARENS_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BRUNOS_ROOM_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_KARENS_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_KARENS_ROOM_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_BRUNOS_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_KARENS_ROOM_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_BRUNOS_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_KARENS_ROOM_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_LANCES_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_KARENS_ROOM_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_LANCES_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_LANCES_ROOM_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_KARENS_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_LANCES_ROOM_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_KARENS_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_LANCES_ROOM_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_HALL_OF_FAME_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_LANCES_ROOM_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_HALL_OF_FAME_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_HALL_OF_FAME_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_LANCES_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_HALL_OF_FAME_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_LANCES_ROOM_LOCAL_ID
 JohtoRegisteredWarpRoutesEnd::
 DEF JOHTO_REGISTERED_WARP_COUNT EQU (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) / JOHTO_REGISTERED_WARP_RECORD_BYTES
 ASSERT (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) % JOHTO_REGISTERED_WARP_RECORD_BYTES == 0
@@ -821,6 +847,13 @@ JohtoPilotMapProfiles::
     johto_map_profile 0, 48, MUSIC_INDIGO_PLATEAU, 0 ; slot91 gate
     johto_map_profile 0, 47, MUSIC_DUNGEON1, 0 ; slot92 Victory Road CAVE
     johto_map_profile 1, 46, MUSIC_INDIGO_PLATEAU, 0 ; slot93 Route23 outdoor
+    johto_map_profile 0, 45, MUSIC_INDIGO_PLATEAU, 0 ; slot94 lobby indoor
+    johto_map_profile 0, 45, MUSIC_INDIGO_PLATEAU, 0 ; slot95 WillsRoom
+    johto_map_profile 0, 45, MUSIC_INDIGO_PLATEAU, 0 ; slot96 KogasRoom
+    johto_map_profile 0, 45, MUSIC_INDIGO_PLATEAU, 0 ; slot97 BrunosRoom
+    johto_map_profile 0, 45, MUSIC_INDIGO_PLATEAU, 0 ; slot98 KarensRoom
+    johto_map_profile 0, 45, MUSIC_INDIGO_PLATEAU, 0 ; slot99 LancesRoom
+    johto_map_profile 0, 45, MUSIC_PALLET_TOWN, 0 ; slot100 HallOfFame
 JohtoPilotMapProfilesEnd::
 ASSERT JohtoPilotMapProfilesEnd - JohtoPilotMapProfiles == NUM_JOHTO_ACTIVE_MAPS * JOHTO_MAP_PROFILE_BYTES
 
@@ -1094,6 +1127,13 @@ JohtoPilotIsClosedOutdoorEdge::
     jp z, JohtoRoute26EdgeGateway381E
     cp JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID
     jp z, JohtoRoute26EdgeGateway381E
+    cp JOHTO_WILLS_ROOM_LOCAL_ID
+    jr c, .notLeague384E
+    cp JOHTO_HALL_OF_FAME_LOCAL_ID + 1
+    jp c, JohtoLeagueEdge384E
+.notLeague384E
+    cp JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID
+    jp z, JohtoIndigoPlateauEdgeGateway384C
     cp JOHTO_ROUTE_23_LOCAL_ID
     jp z, JohtoRoute23EdgeGateway383E
     cp JOHTO_VICTORY_ROAD_LOCAL_ID
@@ -1833,6 +1873,13 @@ JohtoPilotGateArrivalStep::
     ; Gold house DOOR $39; step out using the existing simulated DOWN step.
     ; Do not extend this to Route31's gate carpets or the cave interior.
     ld a, [wCurLocalMapID]
+    cp JOHTO_WILLS_ROOM_LOCAL_ID
+    jr c, .notLeague384E
+    cp JOHTO_HALL_OF_FAME_LOCAL_ID + 1
+    ret c
+.notLeague384E
+    cp JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID
+    ret z
     cp JOHTO_ROUTE_23_LOCAL_ID
     jp z, JohtoRoute23ArrivalGateway383E
     cp JOHTO_VICTORY_ROAD_LOCAL_ID
@@ -2176,6 +2223,15 @@ JohtoPilotGateDoorApproachAllowed::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_WILLS_ROOM_LOCAL_ID
+    jr c, .notLeague384E
+    cp JOHTO_HALL_OF_FAME_LOCAL_ID + 1
+    ret c
+.notLeague384E
+    cp JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID
+    ret z
+    cp JOHTO_ROUTE_23_LOCAL_ID
+    ret z
     cp JOHTO_ROUTE_26_LOCAL_ID
     jp z, JohtoRoute26ApproachGateway381E
     cp JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID
@@ -2536,6 +2592,13 @@ JohtoPilotGateDoorWarpMatched::
     jp z, JohtoRoute26ModeGateway381E
     cp JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID
     jp z, JohtoRoute26ModeGateway381E
+    cp JOHTO_WILLS_ROOM_LOCAL_ID
+    jr c, .notLeague384E
+    cp JOHTO_HALL_OF_FAME_LOCAL_ID + 1
+    jp c, JohtoLeagueMode384E
+.notLeague384E
+    cp JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID
+    jp z, JohtoIndigoPlateauModeGateway384C
     cp JOHTO_ROUTE_23_LOCAL_ID
     jp z, JohtoRoute23ModeGateway383E
     cp JOHTO_VICTORY_ROAD_LOCAL_ID
@@ -3032,6 +3095,13 @@ JohtoPilotGateExteriorCollisionAllowed::
     jp z, JohtoRoute26CarpetGateway381E
     cp JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID
     jp z, JohtoRoute26CarpetGateway381E
+    cp JOHTO_WILLS_ROOM_LOCAL_ID
+    jr c, .notLeague384E
+    cp JOHTO_HALL_OF_FAME_LOCAL_ID + 1
+    jp c, JohtoLeagueCarpet384E
+.notLeague384E
+    cp JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID
+    jp z, JohtoIndigoPlateauCarpetGateway384C
     cp JOHTO_ROUTE_23_LOCAL_ID
     jp z, JohtoRoute23CarpetGateway383E
     cp JOHTO_VICTORY_ROAD_LOCAL_ID
@@ -3285,6 +3355,13 @@ JohtoPilotGateCollisionExitAllowed::
     jp z, JohtoRoute26CarpetGateway381E
     cp JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID
     jp z, JohtoRoute26CarpetGateway381E
+    cp JOHTO_WILLS_ROOM_LOCAL_ID
+    jr c, .notLeague384E
+    cp JOHTO_HALL_OF_FAME_LOCAL_ID + 1
+    jp c, JohtoLeagueCarpet384E
+.notLeague384E
+    cp JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID
+    jp z, JohtoIndigoPlateauCarpetGateway384C
     cp JOHTO_ROUTE_23_LOCAL_ID
     jp z, JohtoRoute23CarpetGateway383E
     cp JOHTO_VICTORY_ROAD_LOCAL_ID
@@ -4014,4 +4091,32 @@ JohtoVictoryRoadNorthArrival383E::
     cp 13
     ret nz
     ld e, D_DOWN
+    ret
+
+; Lobby #4 is a STEP_ON ladder; #3 stays closed, south carpets collision-only.
+JohtoIndigoPlateauModeGateway384C::
+    ld e, 1
+    ld a, [wYCoord]
+    cp 3
+    ret nz
+    ld a, [wXCoord]
+    cp 14
+    ret nz
+    ld e, 2
+    ret
+JohtoIndigoPlateauEdgeGateway384C::
+    callab JohtoIndigoPlateauEdgeState384C
+    ret
+JohtoIndigoPlateauCarpetGateway384C::
+    callab JohtoIndigoPlateauCarpetState384C
+    ret
+
+JohtoLeagueMode384E::
+    callab JohtoLeagueModeState384E
+    ret
+JohtoLeagueCarpet384E::
+    callab JohtoLeagueCarpetState384E
+    ret
+JohtoLeagueEdge384E::
+    callab JohtoLeagueEdgeState384E
     ret

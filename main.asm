@@ -3642,3 +3642,16 @@ JohtoRoute23Start383E::
 INCLUDE "data/johto_route23_stage/REF383E_runtime.asm"
 JohtoRoute23End383E::
 ASSERT JohtoRoute23End383E - JohtoRoute23Start383E <= $1600
+
+; REF-384C: active native lobby resources in dedicated BANK $58.
+SECTION "Johto Gold Indigo Plateau lobby candidate 384B", ROMX, BANK[$58]
+JohtoIndigoPlateauCandidateStart384B::
+INCLUDE "data/johto_indigo_plateau_stage/REF384B_runtime.asm"
+JohtoIndigoPlateauCandidateEnd384B::
+ASSERT JohtoIndigoPlateauCandidateEnd384B - JohtoIndigoPlateauCandidateStart384B <= $1000
+
+SECTION "Johto Gold league physical rooms 384E", ROMX, BANK[$59]
+JohtoLeagueStart384E::
+INCLUDE "data/johto_league_stage/runtime.asm"
+JohtoLeagueEnd384E::
+ASSERT JohtoLeagueEnd384E - JohtoLeagueStart384E <= $3000

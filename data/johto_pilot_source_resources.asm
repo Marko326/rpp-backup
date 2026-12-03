@@ -4,7 +4,7 @@
 ; dispatcher (the Route31/Violet outdoor seam is preview-only; the gate uses
 ; registered Warps). Runtime blocks and headers remain separate in bank $43.
 ; Format: region (1), stable ID (1), width (1), height (1), source .blk ptr (2), ROM bank (1).
-DEF JOHTO_PILOT_SOURCE_COUNT EQU 94
+DEF JOHTO_PILOT_SOURCE_COUNT EQU 101
 DEF JOHTO_PILOT_SOURCE_RECORD_BYTES EQU 7
 DEF JOHTO_PILOT_SOURCE_CONNECTION_COUNT EQU 56
 DEF JOHTO_PILOT_CONNECTION_BYTES EQU 5
@@ -423,6 +423,27 @@ JohtoPilotSourceRecords::
     db MAP_REGION_JOHTO, JOHTO_ROUTE_23_LOCAL_ID, 10, 9
     dw JohtoRoute23Blocks383E
     db BANK(JohtoRoute23Blocks383E)
+    db MAP_REGION_JOHTO, JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID, 9, 7
+    dw JohtoIndigoPlateauBlocks384B
+    db BANK(JohtoIndigoPlateauBlocks384B)
+    db MAP_REGION_JOHTO, JOHTO_WILLS_ROOM_LOCAL_ID, 5, 9
+    dw JohtoWillsRoom384EOriginal
+    db BANK(JohtoWillsRoom384EOriginal)
+    db MAP_REGION_JOHTO, JOHTO_KOGAS_ROOM_LOCAL_ID, 5, 9
+    dw JohtoKogasRoom384EOriginal
+    db BANK(JohtoKogasRoom384EOriginal)
+    db MAP_REGION_JOHTO, JOHTO_BRUNOS_ROOM_LOCAL_ID, 5, 9
+    dw JohtoBrunosRoom384EOriginal
+    db BANK(JohtoBrunosRoom384EOriginal)
+    db MAP_REGION_JOHTO, JOHTO_KARENS_ROOM_LOCAL_ID, 5, 9
+    dw JohtoKarensRoom384EOriginal
+    db BANK(JohtoKarensRoom384EOriginal)
+    db MAP_REGION_JOHTO, JOHTO_LANCES_ROOM_LOCAL_ID, 5, 12
+    dw JohtoLancesRoom384EOriginal
+    db BANK(JohtoLancesRoom384EOriginal)
+    db MAP_REGION_JOHTO, JOHTO_HALL_OF_FAME_LOCAL_ID, 5, 7
+    dw JohtoHallOfFame384EOriginal
+    db BANK(JohtoHallOfFame384EOriginal)
 JohtoPilotSourceRecordsEnd::
 ASSERT JohtoPilotSourceRecordsEnd - JohtoPilotSourceRecords == JOHTO_PILOT_SOURCE_COUNT * JOHTO_PILOT_SOURCE_RECORD_BYTES
 

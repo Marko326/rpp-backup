@@ -14,6 +14,14 @@
 ; All queried helpers preserve BC/DE/HL and return carry for Gold WATER.
 JohtoOverworldSurfDecision::
 	ld a, [wCurMapTileset]
+    cp JOHTO_ELITE_FOUR_ROOM
+    jp z, .shore
+    cp JOHTO_CHAMPIONS_ROOM
+    jp z, .shore
+    cp JOHTO_HALL_OF_FAME
+    jp z, .shore
+    cp JOHTO_INDIGO_PLATEAU
+    jp z, .shore
     cp JOHTO_ROUTE23
     jp z, .shore
     cp JOHTO_MODERN

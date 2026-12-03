@@ -7,7 +7,7 @@ ASSERT JOHTO_PILOT == 28
 ; P5-002 activates five source-audited outdoor maps; other stable IDs remain gated.
 ASSERT JOHTO_NEW_BARK_LOCAL_ID == 0
 ASSERT JOHTO_ROUTE_29_LOCAL_ID == 1
-ASSERT NUM_JOHTO_ACTIVE_MAPS == 94
+ASSERT NUM_JOHTO_ACTIVE_MAPS == 101
 
 JohtoPilot_GFX:: INCBIN "gfx/tilesets/johto.2bpp"
 JohtoPilot_Block:: INCBIN "gfx/blocksets/johto.bst"
@@ -462,6 +462,34 @@ JohtoRoute23ActiveDescriptor383E::
     db JOHTO_ROUTE_23_LOCAL_ID, JOHTO_ROUTE23, 10, 9
     dw JohtoRoute23Blocks383E
     db BANK(JohtoRoute23Blocks383E)
+JohtoIndigoPlateauActiveDescriptor384C::
+    db JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID, JOHTO_INDIGO_PLATEAU, 9, 7
+    dw JohtoIndigoPlateauBlocks384B
+    db BANK(JohtoIndigoPlateauBlocks384B)
+JohtoWillsRoom384EDescriptor::
+    db JOHTO_WILLS_ROOM_LOCAL_ID, JOHTO_ELITE_FOUR_ROOM, 5, 9
+    dw JohtoWillsRoom384EBlocks
+    db BANK(JohtoWillsRoom384EBlocks)
+JohtoKogasRoom384EDescriptor::
+    db JOHTO_KOGAS_ROOM_LOCAL_ID, JOHTO_ELITE_FOUR_ROOM, 5, 9
+    dw JohtoKogasRoom384EBlocks
+    db BANK(JohtoKogasRoom384EBlocks)
+JohtoBrunosRoom384EDescriptor::
+    db JOHTO_BRUNOS_ROOM_LOCAL_ID, JOHTO_ELITE_FOUR_ROOM, 5, 9
+    dw JohtoBrunosRoom384EBlocks
+    db BANK(JohtoBrunosRoom384EBlocks)
+JohtoKarensRoom384EDescriptor::
+    db JOHTO_KARENS_ROOM_LOCAL_ID, JOHTO_ELITE_FOUR_ROOM, 5, 9
+    dw JohtoKarensRoom384EBlocks
+    db BANK(JohtoKarensRoom384EBlocks)
+JohtoLancesRoom384EDescriptor::
+    db JOHTO_LANCES_ROOM_LOCAL_ID, JOHTO_CHAMPIONS_ROOM, 5, 12
+    dw JohtoLancesRoom384EBlocks
+    db BANK(JohtoLancesRoom384EBlocks)
+JohtoHallOfFame384EDescriptor::
+    db JOHTO_HALL_OF_FAME_LOCAL_ID, JOHTO_HALL_OF_FAME, 5, 7
+    dw JohtoHallOfFame384EBlocks
+    db BANK(JohtoHallOfFame384EBlocks)
 JohtoPilotRuntimeResourceDescriptorsEnd::
 ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_PILOT_RUNTIME_RECORD_SIZE
 
@@ -470,6 +498,20 @@ ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescri
 ; A/flags are not outputs through callab; this does NOT activate a map.
 JohtoPilotGetRuntimeResourceDescriptor::
     ld a, e
+    cp JOHTO_WILLS_ROOM_LOCAL_ID
+    jp z, .league95
+    cp JOHTO_KOGAS_ROOM_LOCAL_ID
+    jp z, .league96
+    cp JOHTO_BRUNOS_ROOM_LOCAL_ID
+    jp z, .league97
+    cp JOHTO_KARENS_ROOM_LOCAL_ID
+    jp z, .league98
+    cp JOHTO_LANCES_ROOM_LOCAL_ID
+    jp z, .league99
+    cp JOHTO_HALL_OF_FAME_LOCAL_ID
+    jp z, .league100
+    cp JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID
+    jp z, .indigo384C
     cp JOHTO_ROUTE_23_LOCAL_ID
     jp z, .route23383E
     cp JOHTO_VICTORY_ROAD_LOCAL_ID
@@ -868,6 +910,34 @@ JohtoPilotGetRuntimeResourceDescriptor::
 .route27Family2380D
     ld hl, JohtoTohjoFallsRuntimeDescriptor380D
     jp .valid
+.league95
+    ld hl, JohtoWillsRoom384EDescriptor
+    jp .valid
+
+.league96
+    ld hl, JohtoKogasRoom384EDescriptor
+    jp .valid
+
+.league97
+    ld hl, JohtoBrunosRoom384EDescriptor
+    jp .valid
+
+.league98
+    ld hl, JohtoKarensRoom384EDescriptor
+    jp .valid
+
+.league99
+    ld hl, JohtoLancesRoom384EDescriptor
+    jp .valid
+
+.league100
+    ld hl, JohtoHallOfFame384EDescriptor
+    jp .valid
+
+.indigo384C
+    ld hl, JohtoIndigoPlateauActiveDescriptor384C
+    jp .valid
+
 .route23383E
     ld hl, JohtoRoute23ActiveDescriptor383E
     jp .valid

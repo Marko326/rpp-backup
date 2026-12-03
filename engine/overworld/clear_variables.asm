@@ -26,6 +26,14 @@ ClearVariablesOnEnterMap:
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurMapTileset]
+    cp JOHTO_ELITE_FOUR_ROOM
+    jr z, .armLeague384G
+    cp JOHTO_CHAMPIONS_ROOM
+    jr z, .armLeague384G
+    cp JOHTO_HALL_OF_FAME
+    jr z, .armLeague384G
+    cp JOHTO_INDIGO_PLATEAU
+    jr z, .resetLeague384H
     cp JOHTO_ROUTE23
     jr z, .arm380D
     cp JOHTO_DARK_CAVE
@@ -44,3 +52,11 @@ ClearVariablesOnEnterMap:
     res 2, [hl]
     callba IsPlayerStandingOnWarp
 	ret
+
+.armLeague384G
+    callab JohtoLeagueArmEntry384G
+    jr .arm380D
+
+.resetLeague384H
+    callab JohtoLeagueReset384H
+    jr .arm380D

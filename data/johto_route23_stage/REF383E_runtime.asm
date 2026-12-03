@@ -21,8 +21,7 @@ JohtoRoute23Text383E:
 JohtoRoute23Objects383E::
     db $0f
     db 4
-    ; Preserve Gold ordinals #1/#2 but deny both building doors at the
-    ; spatial gate and in the registered Warp table (no target map).
+    ; Gold #1/#2 enter the active lobby; #3/#4 still return to Victory Road.
     db 5, 9, 0, JOHTO_REGISTERED_WARP_SELECTOR
     db 5, 10, 1, JOHTO_REGISTERED_WARP_SELECTOR
     db 13, 9, 9, JOHTO_REGISTERED_WARP_SELECTOR
@@ -33,7 +32,7 @@ ASSERT @ - JohtoRoute23Objects383E == 20
 ASSERT BANK(JohtoRoute23RuntimeHeader383E) == BANK(JohtoRoute23Blocks383E)
 JohtoRoute23Roles383E:: INCBIN "data/johto_route23_stage/Route23.gold_roles.bin"
 ASSERT @ - JohtoRoute23Roles383E == 360
-JohtoRoute23MoveMasks383E:: INCBIN "data/johto_route23_stage/Route23.move_masks.bin"
+JohtoRoute23MoveMasks383E:: INCBIN "data/johto_indigo_plateau_stage/Route23.lobby_candidate_move_masks.bin"
 ASSERT @ - JohtoRoute23MoveMasks383E == 360
 ; Coordinate -> HL index, D direction, carry for in-bounds.
 JohtoRoute23Index383E:
@@ -113,9 +112,23 @@ JohtoRoute23Edge383E::
     ret z
     ld e, 0
     ret
-; No matched object auto-transfers. The cave carpets require DOWN collision.
+; Only exact north-facing building door step transfers; all other matched
+; objects arm collision-only and skip generic door tile detection.
 JohtoRoute23Mode383E::
     ld e, 1
+    ld a, [wYCoord]
+    cp 5
+    ret nz
+    ld a, [wXCoord]
+    cp 9
+    jr z, .door
+    cp 10
+    ret nz
+.door
+    ld a, [wPlayerDirection]
+    cp PLAYER_DIR_UP
+    ret nz
+    ld e, 2
     ret
 JohtoRoute23Carpet383E::
     ld e, 0
@@ -146,8 +159,17 @@ JohtoRoute23Bike383E::
 .yes
     scf
     ret
-; Arrival remains on its safe carpet, facing north into the outdoor route.
-; No forced move into a building; the shared standing flag is rebuilt on entry.
+; Only the two building doors auto-step south. Cave carpets stay stationary.
 JohtoRoute23Arrival383E::
     ld e, 0
+    ld a, [wYCoord]
+    cp 5
+    ret nz
+    ld a, [wXCoord]
+    cp 9
+    jr z, .door
+    cp 10
+    ret nz
+.door
+    ld e, D_DOWN
     ret

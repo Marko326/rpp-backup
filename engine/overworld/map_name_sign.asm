@@ -377,6 +377,20 @@ UpdateMapNameSign::
 	jp z, .johtoOlivine
 	cp JOHTO_ROUTE_40_LOCAL_ID
 	jp z, .johtoRoute40
+    cp JOHTO_WILLS_ROOM_LOCAL_ID
+    jp z, .johtoLeagueWill384G
+    cp JOHTO_KOGAS_ROOM_LOCAL_ID
+    jp z, .johtoLeagueKoga384G
+    cp JOHTO_BRUNOS_ROOM_LOCAL_ID
+    jp z, .johtoLeagueBruno384G
+    cp JOHTO_KARENS_ROOM_LOCAL_ID
+    jp z, .johtoLeagueKaren384G
+    cp JOHTO_LANCES_ROOM_LOCAL_ID
+    jp z, .johtoLeagueLance384G
+    cp JOHTO_HALL_OF_FAME_LOCAL_ID
+    jp z, .johtoLeagueHall384G
+    cp JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID
+    jp z, .johtoIndigo384C
     cp JOHTO_ROUTE_23_LOCAL_ID
     jp z, .johtoRoute23383E
     cp JOHTO_VICTORY_ROAD_LOCAL_ID
@@ -569,6 +583,35 @@ UpdateMapNameSign::
 	jr .johtoResolved
 ; REF-376N: four surface caves share 1F; connecting cave and Lugia
 ; chamber inherit the adjacent B1F/B2F via their Gold cave-mouth links.
+.johtoLeagueWill384G
+    ld hl, .JohtoLeagueWill384GName
+    ld b, 0
+    ret
+.johtoLeagueKoga384G
+    ld hl, .JohtoLeagueKoga384GName
+    ld b, 0
+    ret
+.johtoLeagueBruno384G
+    ld hl, .JohtoLeagueBruno384GName
+    ld b, 0
+    ret
+.johtoLeagueKaren384G
+    ld hl, .JohtoLeagueKaren384GName
+    ld b, 0
+    ret
+.johtoLeagueLance384G
+    ld hl, .JohtoLeagueLance384GName
+    ld b, 0
+    ret
+.johtoLeagueHall384G
+    ld hl, .JohtoLeagueHall384GName
+    ld b, 0
+    ret
+.johtoIndigo384C
+    ld hl, .JohtoIndigoPlateauName
+    ld b, 0
+    ret
+
 .johtoRoute23383E
     ld hl, .JohtoRoute23Name
     ld b, 0
@@ -1425,6 +1468,13 @@ UpdateMapNameSign::
 .JohtoWhirlIslandsName: db "Whirl Islands@"
 .JohtoRoute26Name: db "Route 26@"
 .JohtoVictoryRoadName: db "Victory Road@"
+.JohtoIndigoPlateauName: db "Indigo Plateau@"
+.JohtoLeagueWill384GName: db "Will's Room@"
+.JohtoLeagueKoga384GName: db "Koga's Room@"
+.JohtoLeagueBruno384GName: db "Bruno's Room@"
+.JohtoLeagueKaren384GName: db "Karen's Room@"
+.JohtoLeagueLance384GName: db "Lance's Room@"
+.JohtoLeagueHall384GName: db "Hall of Fame@"
 .JohtoRoute23Name: db "Route 23@"
 .JohtoRoute27Name: db "Route 27@"
 .JohtoTohjoFallsName: db "Tohjo Falls@"

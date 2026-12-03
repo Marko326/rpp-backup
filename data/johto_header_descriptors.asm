@@ -207,6 +207,20 @@ JohtoHeaderDescriptors::
     db BANK(JohtoVictoryRoadRuntimeHeader383B)
     dw JohtoRoute23RuntimeHeader383E
     db BANK(JohtoRoute23RuntimeHeader383E)
+    dw JohtoIndigoPlateauRuntimeHeader384B
+    db BANK(JohtoIndigoPlateauRuntimeHeader384B)
+    dw JohtoWillsRoom384ERuntimeHeader
+    db BANK(JohtoWillsRoom384ERuntimeHeader)
+    dw JohtoKogasRoom384ERuntimeHeader
+    db BANK(JohtoKogasRoom384ERuntimeHeader)
+    dw JohtoBrunosRoom384ERuntimeHeader
+    db BANK(JohtoBrunosRoom384ERuntimeHeader)
+    dw JohtoKarensRoom384ERuntimeHeader
+    db BANK(JohtoKarensRoom384ERuntimeHeader)
+    dw JohtoLancesRoom384ERuntimeHeader
+    db BANK(JohtoLancesRoom384ERuntimeHeader)
+    dw JohtoHallOfFame384ERuntimeHeader
+    db BANK(JohtoHallOfFame384ERuntimeHeader)
 JohtoHeaderDescriptorsEnd::
 ASSERT JohtoHeaderDescriptorsEnd - JohtoHeaderDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_HEADER_DESCRIPTOR_BYTES
 ASSERT JOHTO_HEADER_DESCRIPTOR_BYTES == 3
