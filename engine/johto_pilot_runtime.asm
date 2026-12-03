@@ -511,6 +511,17 @@ JohtoRegisteredWarpRoutes::
     db MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ROOM_3_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_VIOLET_CITY_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_SPROUT_TOWER_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_SPROUT_TOWER_1F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_VIOLET_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_SPROUT_TOWER_1F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_VIOLET_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_SPROUT_TOWER_1F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_SPROUT_TOWER_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_SPROUT_TOWER_1F_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_SPROUT_TOWER_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_SPROUT_TOWER_1F_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_SPROUT_TOWER_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_SPROUT_TOWER_2F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_SPROUT_TOWER_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_SPROUT_TOWER_2F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_SPROUT_TOWER_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_SPROUT_TOWER_2F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_SPROUT_TOWER_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_SPROUT_TOWER_2F_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_SPROUT_TOWER_3F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_SPROUT_TOWER_3F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_SPROUT_TOWER_2F_LOCAL_ID
 JohtoRegisteredWarpRoutesEnd::
 DEF JOHTO_REGISTERED_WARP_COUNT EQU (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) / JOHTO_REGISTERED_WARP_RECORD_BYTES
 ASSERT (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) % JOHTO_REGISTERED_WARP_RECORD_BYTES == 0
@@ -919,6 +930,9 @@ JohtoPilotMapProfiles::
     johto_map_profile 0, 44, MUSIC_DUNGEON2, 0 ; slot106 SILVER_CAVE_ROOM_2
     johto_map_profile 0, 44, MUSIC_DUNGEON2, 0 ; slot107 SILVER_CAVE_ROOM_3
     johto_map_profile 0, 44, MUSIC_DUNGEON2, 0 ; slot108 SILVER_CAVE_ITEM_ROOMS
+    johto_map_profile 0, 6, MUSIC_POKEMON_TOWER, 0 ; slot109 SPROUT_TOWER_1F
+    johto_map_profile 0, 6, MUSIC_POKEMON_TOWER, 0 ; slot110 SPROUT_TOWER_2F
+    johto_map_profile 0, 6, MUSIC_POKEMON_TOWER, 0 ; slot111 SPROUT_TOWER_3F
 JohtoPilotMapProfilesEnd::
 ASSERT JohtoPilotMapProfilesEnd - JohtoPilotMapProfiles == NUM_JOHTO_ACTIVE_MAPS * JOHTO_MAP_PROFILE_BYTES
 
@@ -1183,6 +1197,12 @@ JohtoPilotIsClosedOutdoorEdge::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_SPROUT_TOWER_1F_LOCAL_ID
+    jp z, JohtoSproutEdgeGateway387A
+    cp JOHTO_SPROUT_TOWER_2F_LOCAL_ID
+    jp z, JohtoSproutEdgeGateway387A
+    cp JOHTO_SPROUT_TOWER_3F_LOCAL_ID
+    jp z, JohtoSproutEdgeGateway387A
     cp JOHTO_ROUTE_28_LOCAL_ID
     jr c, .notSilver385B
     cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID + 1
@@ -1943,6 +1963,22 @@ JohtoPilotGateArrivalStep::
     ; Gold house DOOR $39; step out using the existing simulated DOWN step.
     ; Do not extend this to Route31's gate carpets or the cave interior.
     ld a, [wCurLocalMapID]
+    cp JOHTO_SPROUT_TOWER_1F_LOCAL_ID
+    ret z
+    cp JOHTO_SPROUT_TOWER_2F_LOCAL_ID
+    ret z
+    cp JOHTO_SPROUT_TOWER_3F_LOCAL_ID
+    ret z
+    cp JOHTO_VIOLET_CITY_LOCAL_ID
+    jr nz, .notSproutCity387A
+    ld a, [wXCoord]
+    cp 23
+    jr nz, .notSproutCity387A
+    ld a, [wYCoord]
+    cp 5
+    jp z, .down
+.notSproutCity387A
+    ld a, [wCurLocalMapID]
     cp JOHTO_ROUTE_28_LOCAL_ID
     jr c, .notSilver385B
     cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID + 1
@@ -2490,6 +2526,13 @@ JohtoPilotGateDoorApproachAllowed::
     jp .allow
 .violetCenterBefore
     ld a, [wXCoord]
+    cp 23
+    jr nz, .oldvioletCenterBefore387A
+    ld a, [wYCoord]
+    cp 6
+    jp z, .allow
+    ret
+.oldvioletCenterBefore387A
     cp 31
     ret nz
     ld a, [wYCoord]
@@ -2666,6 +2709,12 @@ JohtoPilotGateDoorWarpMatched::
     cp MAP_REGION_JOHTO
     jp nz, .notMortarB1F374O
     ld a, [wCurLocalMapID]
+    cp JOHTO_SPROUT_TOWER_1F_LOCAL_ID
+    jp z, JohtoSproutModeGateway387A
+    cp JOHTO_SPROUT_TOWER_2F_LOCAL_ID
+    jp z, JohtoSproutModeGateway387A
+    cp JOHTO_SPROUT_TOWER_3F_LOCAL_ID
+    jp z, JohtoSproutModeGateway387A
     cp JOHTO_ROUTE_28_LOCAL_ID
     jr c, .notSilver385B
     cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID + 1
@@ -2920,7 +2969,7 @@ JohtoPilotGateDoorWarpMatched::
     cp JOHTO_ROUTE36_RUINS_GATE_LOCAL_ID
     jp z, .northGateTopDoor
     cp JOHTO_ROUTE_31_LOCAL_ID
-    jr z, .route31
+    jp z, .route31
     cp JOHTO_VIOLET_CITY_LOCAL_ID
     ret nz
     ld a, [wPlayerDirection]
@@ -2939,6 +2988,13 @@ JohtoPilotGateDoorWarpMatched::
     jp .allow
 .violetCenterMatched
     ld a, [wXCoord]
+    cp 23
+    jr nz, .oldvioletCenterMatched387A
+    ld a, [wYCoord]
+    cp 5
+    jp z, .yesDoor
+    ret
+.oldvioletCenterMatched387A
     cp 31
     ret nz
     ld a, [wYCoord]
@@ -3174,6 +3230,12 @@ JohtoPilotGateExteriorCollisionAllowed::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_SPROUT_TOWER_1F_LOCAL_ID
+    jp z, JohtoSproutCarpetGateway387A
+    cp JOHTO_SPROUT_TOWER_2F_LOCAL_ID
+    jp z, JohtoSproutCarpetGateway387A
+    cp JOHTO_SPROUT_TOWER_3F_LOCAL_ID
+    jp z, JohtoSproutCarpetGateway387A
     cp JOHTO_ROUTE_28_LOCAL_ID
     jr c, .notSilver385B
     cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID + 1
@@ -3439,6 +3501,12 @@ JohtoPilotGateCollisionExitAllowed::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_SPROUT_TOWER_1F_LOCAL_ID
+    jp z, JohtoSproutCarpetGateway387A
+    cp JOHTO_SPROUT_TOWER_2F_LOCAL_ID
+    jp z, JohtoSproutCarpetGateway387A
+    cp JOHTO_SPROUT_TOWER_3F_LOCAL_ID
+    jp z, JohtoSproutCarpetGateway387A
     cp JOHTO_ROUTE_28_LOCAL_ID
     jr c, .notSilver385B
     cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID + 1
@@ -4230,4 +4298,16 @@ JohtoSilverModeGateway385B::
 
 JohtoSilverCarpetGateway385B::
     callab JohtoSilver385BCarpet
+    ret
+
+JohtoSproutEdgeGateway387A::
+    callab JohtoSproutEdge387A
+    ret
+
+JohtoSproutCarpetGateway387A::
+    callab JohtoSproutCarpet387A
+    ret
+
+JohtoSproutModeGateway387A::
+    callab JohtoSproutMode387A
     ret

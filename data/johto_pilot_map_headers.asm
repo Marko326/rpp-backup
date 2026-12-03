@@ -547,10 +547,11 @@ JohtoPilotVioletMartSignText:
 
 JohtoPilotVioletRuntimeObjects::
     db $05 ; original Gold city border metatile
-    db 3 ; original Gate pair, plus Gold Violet center door
+    db 4 ; original Gate pair, center and Sprout Tower door
     db 24, 39, 0, JOHTO_REGISTERED_WARP_SELECTOR
     db 25, 39, 1, JOHTO_REGISTERED_WARP_SELECTOR
     db 25, 31, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold Violet #5 -> Pokecenter #1
+    db 5, 23, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold Violet #7 -> Sprout Tower #1
     db 6 ; original exterior signs; no Gold item events or NPC stories
     db 20, 24, 1
     db 17, 15, 2

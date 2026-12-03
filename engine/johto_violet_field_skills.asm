@@ -26,6 +26,8 @@ JohtoOverworldSurfDecision::
     jp c, .silverSurf385B
 .original385B
 	ld a, [wCurMapTileset]
+    cp JOHTO_TOWER
+    jp z, .shore
     cp JOHTO_ELITE_FOUR_ROOM
     jp z, .shore
     cp JOHTO_CHAMPIONS_ROOM

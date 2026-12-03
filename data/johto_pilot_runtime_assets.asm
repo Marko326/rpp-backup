@@ -7,7 +7,7 @@ ASSERT JOHTO_PILOT == 28
 ; P5-002 activates five source-audited outdoor maps; other stable IDs remain gated.
 ASSERT JOHTO_NEW_BARK_LOCAL_ID == 0
 ASSERT JOHTO_ROUTE_29_LOCAL_ID == 1
-ASSERT NUM_JOHTO_ACTIVE_MAPS == 109
+ASSERT NUM_JOHTO_ACTIVE_MAPS == 112
 
 JohtoPilot_GFX:: INCBIN "gfx/tilesets/johto.2bpp"
 JohtoPilot_Block:: INCBIN "gfx/blocksets/johto.bst"
@@ -522,6 +522,18 @@ JohtoSilverCaveItemRooms385BDescriptor::
     db JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID, JOHTO_SILVER_CAVE_NITE, 10, 9
     dw JohtoSilverCaveItemRooms385BBlocks
     db BANK(JohtoSilverCaveItemRooms385BBlocks)
+JohtoSproutTower1FRuntimeDescriptor::
+    db JOHTO_SPROUT_TOWER_1F_LOCAL_ID, JOHTO_TOWER, 10, 8
+    dw JohtoSproutTower1FRuntimeBlocks
+    db BANK(JohtoSproutTower1FRuntimeBlocks)
+JohtoSproutTower2FRuntimeDescriptor::
+    db JOHTO_SPROUT_TOWER_2F_LOCAL_ID, JOHTO_TOWER, 10, 8
+    dw JohtoSproutTower2FRuntimeBlocks
+    db BANK(JohtoSproutTower2FRuntimeBlocks)
+JohtoSproutTower3FRuntimeDescriptor::
+    db JOHTO_SPROUT_TOWER_3F_LOCAL_ID, JOHTO_TOWER, 10, 8
+    dw JohtoSproutTower3FRuntimeBlocks
+    db BANK(JohtoSproutTower3FRuntimeBlocks)
 JohtoPilotRuntimeResourceDescriptorsEnd::
 ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_PILOT_RUNTIME_RECORD_SIZE
 
@@ -530,6 +542,12 @@ ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescri
 ; A/flags are not outputs through callab; this does NOT activate a map.
 JohtoPilotGetRuntimeResourceDescriptor::
     ld a, e
+    cp JOHTO_SPROUT_TOWER_1F_LOCAL_ID
+    jp z, .sprout0387A
+    cp JOHTO_SPROUT_TOWER_2F_LOCAL_ID
+    jp z, .sprout1387A
+    cp JOHTO_SPROUT_TOWER_3F_LOCAL_ID
+    jp z, .sprout2387A
     cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID
     jp z, .silver7385B
     cp JOHTO_SILVER_CAVE_ROOM_3_LOCAL_ID
@@ -957,6 +975,15 @@ JohtoPilotGetRuntimeResourceDescriptor::
     jp .valid
 .route27Family2380D
     ld hl, JohtoTohjoFallsRuntimeDescriptor380D
+    jp .valid
+.sprout0387A
+    ld hl, JohtoSproutTower1FRuntimeDescriptor
+    jp .valid
+.sprout1387A
+    ld hl, JohtoSproutTower2FRuntimeDescriptor
+    jp .valid
+.sprout2387A
+    ld hl, JohtoSproutTower3FRuntimeDescriptor
     jp .valid
 .silver0385B
     ld hl, JohtoRoute28385BDescriptor

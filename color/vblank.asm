@@ -869,6 +869,12 @@ GbcVBlankHook:
     jr .afterSea376D
 .stockMovingBg376D
     call JohtoSeaRestorePalette376D
+    ld a, [wCurMapTileset]
+    cp JOHTO_TOWER
+    jr nz, .stockTiles387A
+    callab JohtoTowerAnimate387A
+    jr .afterSea376D
+.stockTiles387A
     call UpdateMovingBgTiles ; keep stock animation on all non-sea maps
 .afterSea376D
     jr .skipMovingBgTiles350B

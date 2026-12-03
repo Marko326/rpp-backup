@@ -1099,6 +1099,12 @@ JohtoPilotTownMapEntries::
     dw JohtoPilotSilverCave385BName
     db 36, 156 ; slot108 Silver Cave proxy
     dw JohtoPilotSilverCave385BName
+    db 74, 93 ; slot109 Sprout Tower
+    dw JohtoPilotSproutTower387AName
+    db 74, 93 ; slot110 Sprout Tower
+    dw JohtoPilotSproutTower387AName
+    db 74, 93 ; slot111 Sprout Tower
+    dw JohtoPilotSproutTower387AName
 JohtoPilotTownMapEntriesEnd::
 ASSERT JohtoPilotTownMapEntriesEnd - JohtoPilotTownMapEntries == NUM_JOHTO_ACTIVE_MAPS * 4
 
@@ -1164,6 +1170,9 @@ JohtoPilotTownMapBrowseIndexBySlot:
     db 44 ; slot106
     db 44 ; slot107
     db 44 ; slot108
+    db 6 ; slot109
+    db 6 ; slot110
+    db 6 ; slot111
 JohtoPilotTownMapBrowseIndexBySlotEnd:
 ASSERT JohtoPilotTownMapBrowseIndexBySlotEnd - JohtoPilotTownMapBrowseIndexBySlot == NUM_JOHTO_ACTIVE_MAPS
 
@@ -1349,3 +1358,4 @@ JohtoPilotRoute45Name:: db "Route 45@"
 JohtoPilotRoute46Name:: db "Route 46@"
 
 JohtoPilotSilverCave385BName:: db "Silver Cave@"
+JohtoPilotSproutTower387AName:: db "Sprout Tower@"

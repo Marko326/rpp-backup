@@ -90,6 +90,9 @@ LoadTilesetPalette:
     ld hl, JohtoSilverHousePalette385C
     jr z, .silverAssignments385C
     ld hl, JohtoSilverCavePalette385C
+    cp JOHTO_TOWER
+    jr nz, .silverAssignments385C
+    ld hl, JohtoTowerPalette387A
 .silverAssignments385C
     ld de, W2_TilesetPaletteMap
     ld bc, $60

@@ -53,8 +53,9 @@ WarpTileIDPointers:
 	dw JohtoHouseWarpTileIDs ; Silver house
 	dw JohtoDarkCaveWarpTileIDs ; Silver cave NITE
 	dw JohtoDarkCaveWarpTileIDs ; Silver cave DAY
+    dw JohtoHouseWarpTileIDs ; TOWER: exact ladder and carpet coordinates
 WarpTileIDPointersEnd:
-ASSERT WarpTileIDPointersEnd - WarpTileIDPointers == (JOHTO_SILVER_CAVE_DAY + 1) * 2
+ASSERT WarpTileIDPointersEnd - WarpTileIDPointers == (JOHTO_TOWER + 1) * 2
 OverworldWarpTileIDs:
 	db 27,88,$FF
 ForestGateWarpTileIDs:

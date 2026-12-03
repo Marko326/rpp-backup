@@ -66,8 +66,9 @@ Tilesets:
     tileset JohtoSilverHouse385BMeta, JohtoSilverHouse385BGFX, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
     tileset JohtoSilverCaveMeta385C, JohtoSilverCaveGFX385C, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
     tileset JohtoSilverCaveMeta385C, JohtoSilverCaveGFX385C, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
+    tileset JohtoTowerMeta387A, JohtoTowerGFX387A, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
 TilesetsEnd::
-ASSERT TilesetsEnd - Tilesets == (JOHTO_SILVER_CAVE_DAY + 1) * 12
+ASSERT TilesetsEnd - Tilesets == (JOHTO_TOWER + 1) * 12
 ASSERT JOHTO_PILOT == 28
 ASSERT JOHTO_HOUSE == 29
 ASSERT JOHTO_GATE == 30

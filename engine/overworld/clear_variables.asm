@@ -42,6 +42,8 @@ ClearVariablesOnEnterMap:
     jr z, .resetLeague384H
     cp JOHTO_SILVER_HOUSE
     jr z, .arm380D
+    cp JOHTO_TOWER
+    jr z, .arm380D
     cp JOHTO_ROUTE23
     jr z, .arm380D
     cp JOHTO_DARK_CAVE

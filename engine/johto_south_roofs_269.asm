@@ -34,6 +34,12 @@ JohtoSouthTilesetGfxFinalizer270::
 .skipWhirlpoolReset
     ld a, e
     ld [rSVBK], a
+    ld a, [wCurMapTileset]
+    cp JOHTO_TOWER
+    jr nz, .notTower387A
+    xor a
+    ldh [hMovingBGTilesCounter1], a
+.notTower387A
     callab JohtoLeagueRestoreGates384H
     jp JohtoSouthRoofAfterTilesetLoad
 

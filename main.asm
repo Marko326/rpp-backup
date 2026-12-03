@@ -3065,8 +3065,11 @@ INCLUDE "engine/johto_pilot_fly_map.asm"
 SECTION "Fly Town Map Teleport Shortcut", ROMX
 INCLUDE "engine/fly_town_map_shortcut.asm"
 
-SECTION "Warp Destination Helpers", ROMX, BANK[$35]
+; REF-387B: $35 had only 8 bytes free; tower Town Map records add 28.
+; The sole entry is ROM0 jpba (BANK(label)); this WRAM-only leaf is relocatable.
+SECTION "Warp Destination Helpers", ROMX, BANK[$5C]
 INCLUDE "engine/overworld/warp_destination.asm"
+ASSERT @ - ReconstructDestinationWarpPosition == $37
 
 ; P4-005: the Options UI outgrew crowded Bank $35 (26B slack in the last submitted MAP).
 ; Keep Snowy data readers pinned to $35 in their own section, but allow the
@@ -3680,3 +3683,13 @@ ASSERT @ - JohtoSilverHousePalette385C == $60
 JohtoSilverCavePalette385C::
 INCLUDE "data/johto_silver_cave_stage/cave.gold_palette_map.asm"
 ASSERT @ - JohtoSilverCavePalette385C == $60
+
+JohtoTowerPalette387A::
+INCLUDE "data/johto_sprout_tower_stage/tower.gold_palette_map.asm"
+ASSERT @ - JohtoTowerPalette387A == $60
+
+SECTION "Johto native tower 387A", ROMX, BANK[$5D]
+JohtoTowerRuntimeStart387A::
+INCLUDE "data/johto_sprout_tower_stage/runtime.asm"
+JohtoTowerRuntimeEnd387A::
+ASSERT JohtoTowerRuntimeEnd387A - JohtoTowerRuntimeStart387A <= $2000
