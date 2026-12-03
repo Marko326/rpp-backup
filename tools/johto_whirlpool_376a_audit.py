@@ -63,7 +63,7 @@ def audit(root: Path, gold: Path | None = None, overrides=None) -> list[str]:
                   'ld a, [rSTAT]\n    and %11\n    cp 1\n    ret nz', 'ld a, [rVBK]\n    and 1\n    ret nz'):
         need(token in guard, 'Whirlpool missing pre-write guard: '+token)
     need('call JohtoSeaAnimationMap376D\n    jr nz, .stockMovingBg376D\n    call JohtoAnimateWhirlpool376B\n    jr .afterSea376D' in vb and
-         '.stockMovingBg376D\n    call JohtoSeaRestorePalette376D\n    call UpdateMovingBgTiles' in vb and
+         '.stockMovingBg376D\n    call JohtoSeaRestorePalette376D\n    ld a, [wCurMapTileset]\n    cp JOHTO_TOWER\n    jr nz, .stockTiles387A\n    callab JohtoTowerAnimate387A\n    jr .afterSea376D\n.stockTiles387A\n    call UpdateMovingBgTiles' in vb and
          'jr nz,.mapLoadMovingBg376D' in vb, 'Whirlpool outside protected VBlank hook')
     for token in ('cp 104', 'cp 13', 'sub 13', 'sub 6', 'cp 4', 'rrca\n    rrca\n    and $c0',
                   'and 3 ; Whirlpool repeats every four Gold ticks\n    swap a\n    add b', 'ld b, $10', 'ld [de], a',

@@ -81,7 +81,7 @@ def audit(root: Path = ROOT, overrides: dict[str, str | bytes] | None = None) ->
           blocks[44*16:45*16] == bytes([0x40])*16,
           'Gold tile $14 water / $40 waterfall art contract changed')
     check('call UpdateMovingBgTiles ; keep stock Kanto OUTDOOR/CAVE animation' in vb or
-          '.stockMovingBg376D\n    call JohtoSeaRestorePalette376D\n    call UpdateMovingBgTiles' in vb,
+          '.stockMovingBg376D\n    call JohtoSeaRestorePalette376D\n    ld a, [wCurMapTileset]\n    cp JOHTO_TOWER\n    jr nz, .stockTiles387A\n    callab JohtoTowerAnimate387A\n    jr .afterSea376D\n.stockTiles387A\n    call UpdateMovingBgTiles' in vb,
           'stock Kanto water animation must stay active')
     hook = '\n'.join(line.split(';',1)[0].strip() for line in vb.split('GbcVBlankHook:', 1)[1].split('; If necessary, copy palettes', 1)[0].splitlines() if line.split(';',1)[0].strip())
     check('call JohtoMtMortarAnimateCaveWater374M\ncall JohtoSeaAnimationMap376D' in hook and

@@ -1,3 +1,17 @@
+# CLEAN REF-387@ 正式收口安装入口
+
+正式基线：用户上传干净REF-386.zip，分支 `常规功能备份`，HEAD `e8d320ad656ed2f359dc33b4278a8ccc5363a8a4`，含386 MAP。清理增量使用用户实际选定导出 `REF-387B.patch`（110文件），保留用户本地Route31门分派JP修正。正式目标REF-387@，模式A（3 PATCH + 2 TXT）。
+
+- `01_REF-387B_to_CLEAN_REF-387_INCREMENTAL.patch`：当前387B→完整387；`03_HEAD_e8d320ad_to_CLEAN_REF-387_FULL.patch`：干净386 HEAD→同一完整387。两份互斥，不能叠加。
+- `02_CLEAN_REF-387_TOOL_REVERSE.patch`：完整387→仅功能，保留全部运行资源和正式版号；功能Commit后 `git apply -R 02_CLEAN_REF-387_TOOL_REVERSE.patch` 恢复工具，进行第二笔工具Commit。
+- 先核对HEAD、`git status --short`及 `git apply --check`；保护选定导出之外的本地差异。用户自行构建、链接、新MAP、设备验收和Commit/Push；新MAP须确认ROM0≥64B。
+
+详见 `docs/CLEAN_REF387_FINAL_ACCEPTANCE.md`。
+
+以下为历史记录。
+
+---
+
 # CLEAN REF-386@ 正式收口安装入口
 
 正式基线：用户已完成385两笔提交，分支 `常规功能备份`，HEAD `15f7a28b5c9952ec859a13b07b260925b770e72a`。以原384及实际385提交对应补丁重建树，使用最新用户选定导出 `REF-385(2).patch`（60文件）作为增量起点。恢复原始用户385F运行内容，不将撤销01恢复的旧维护说明作为现行规范。正式386，模式A。

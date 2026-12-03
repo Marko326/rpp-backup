@@ -16,9 +16,9 @@ def live():
 
 def test_active_route26_family(live):
     audit(ROOT)
-    ids=active_ids((ROOT/'data/johto_stable_id_slots.asm').read_text());assert len(ids)==109
+    ids=active_ids((ROOT/'data/johto_stable_id_slots.asm').read_text());assert len(ids)==112
     assert [ids[i] for i in (192,194,195,223)]==[88,89,90,91]
-    assert len(registered_routes((ROOT/'engine/johto_pilot_runtime.asm').read_text()))==331
+    assert len(registered_routes((ROOT/'engine/johto_pilot_runtime.asm').read_text()))==342
     headers=(ROOT/'data/johto_header_descriptors.asm').read_text()
     for label in ('JohtoRoute27ConnectedHeader381D','JohtoRoute26ConnectedHeader381D','JohtoRoute26HealHouseRuntimeHeader381B','JohtoRoute26SiblingsHouseRuntimeHeader381B','JohtoVictoryRoadGateRuntimeHeader381B'):
         assert headers.count('dw '+label+'\n')==1 and headers.count('db BANK('+label+')')==1
@@ -70,7 +70,7 @@ def test_wrong_map_identity(live,ident,region,handle):
 @pytest.mark.parametrize('path,label,old,new,expected', [
     ('home/rom0_relief_349.asm', '.icePathB1FBike', 'jp z, .allowed', 'jr z, .allowed', -181),
     ('engine/johto_land_collision_gateway_272.asm', '.icePathB2FBlackthorn',
-     'jp nz, .allowJump', 'jr nz, .allowJump', 210),
+     'jp nz, .allowJump', 'jr nz, .allowJump', 217),
 ])
 def test_romx_dispatch_jr_reach_rejects_original_381e_regression(path,label,old,new,expected):
     from asm_symbol_preflight import check_dispatch_relative_branches

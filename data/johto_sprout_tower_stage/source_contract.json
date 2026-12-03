@@ -1,0 +1,701 @@
+{
+  "assets": {
+    "SproutTower1F.crystal.blk": "4d5ca15ee5658ec183a3204acdfdcd68923baf9271f79d269da733ce890b7f9e",
+    "SproutTower1F.crystal_roles.bin": "a5a1a558d1a99b6169ee42f2e2b36c500823d950cf670695afb01dfd4d491d08",
+    "SproutTower1F.gold.blk": "4d5ca15ee5658ec183a3204acdfdcd68923baf9271f79d269da733ce890b7f9e",
+    "SproutTower1F.gold_roles.bin": "a5a1a558d1a99b6169ee42f2e2b36c500823d950cf670695afb01dfd4d491d08",
+    "SproutTower2F.crystal.blk": "07f7a3cbb6a0cf5c8b99904a58954100dda16bf463b3a66354105e8fb26698f2",
+    "SproutTower2F.crystal_roles.bin": "162f5692b55c58387f6b79957738cb938f57ff9684cc3a75fe6898a3deb56156",
+    "SproutTower2F.gold.blk": "07f7a3cbb6a0cf5c8b99904a58954100dda16bf463b3a66354105e8fb26698f2",
+    "SproutTower2F.gold_roles.bin": "162f5692b55c58387f6b79957738cb938f57ff9684cc3a75fe6898a3deb56156",
+    "SproutTower3F.crystal.blk": "fcb1c4b7164331e5f50e8cd8a89b8a438846d12c12c5cf9b613d525f6d68291f",
+    "SproutTower3F.crystal_roles.bin": "9c4e3d9b9afd4ab9721dcbe2f18e14dd9c9b6ae96bd72dd7efd92d3d62f7dcd1",
+    "SproutTower3F.gold.blk": "fcb1c4b7164331e5f50e8cd8a89b8a438846d12c12c5cf9b613d525f6d68291f",
+    "SproutTower3F.gold_roles.bin": "9c4e3d9b9afd4ab9721dcbe2f18e14dd9c9b6ae96bd72dd7efd92d3d62f7dcd1",
+    "pillar1.crystal.png": "6e97fc576e21ea82dee5e926de83d728c629f1cf674a029b12a874eeb11dd52a",
+    "pillar1.gold.bin": "73ad41b84e0b5295f3a0be8a4d99a29fe9fdf06e236ef361645a906ad63f25da",
+    "pillar1.gold.png": "6e97fc576e21ea82dee5e926de83d728c629f1cf674a029b12a874eeb11dd52a",
+    "pillar10.crystal.png": "2d777859f38150def3d622424261491257117a56d5c9b1cb3e0722f0c381c3ee",
+    "pillar10.gold.bin": "99eb5acbf3980ab7735024fd854c0f3b0e397742b02e4097ddf15620cbe70638",
+    "pillar10.gold.png": "2d777859f38150def3d622424261491257117a56d5c9b1cb3e0722f0c381c3ee",
+    "pillar2.crystal.png": "882ad148a500be0f094e245ddc3a2b5011141dc5fe9f1314437307a8335b6ba2",
+    "pillar2.gold.bin": "d6a3d7d6b1d352db5c76e068288b500f81bb49128ca699357aa12b779604dd13",
+    "pillar2.gold.png": "882ad148a500be0f094e245ddc3a2b5011141dc5fe9f1314437307a8335b6ba2",
+    "pillar3.crystal.png": "cca80f4890dda1884df80c8639ea70fcef820d76823aa018b2c581983d0dd57b",
+    "pillar3.gold.bin": "51f068bb1da491a9053a78377d376ec81120b24a92122294e1154d97d4a25734",
+    "pillar3.gold.png": "cca80f4890dda1884df80c8639ea70fcef820d76823aa018b2c581983d0dd57b",
+    "pillar4.crystal.png": "cb5fb1c781ca9eea74cbd087c8b257239520089aa0dc7c36f88e41751975742b",
+    "pillar4.gold.bin": "3e54a95696ff583e6438f7b28b8f2a149c744b7be3690e977e113af5de0f155f",
+    "pillar4.gold.png": "cb5fb1c781ca9eea74cbd087c8b257239520089aa0dc7c36f88e41751975742b",
+    "pillar5.crystal.png": "31883aa60b2df2d3994a918765f31f505c1c33536bfb744eafa0b40aedc9c59b",
+    "pillar5.gold.bin": "1d886be6de2a6d12953205b1a8967dc6357e99eac07789ffc7650b7544dca268",
+    "pillar5.gold.png": "31883aa60b2df2d3994a918765f31f505c1c33536bfb744eafa0b40aedc9c59b",
+    "pillar6.crystal.png": "7ea21d0172cbbc4cf9e3be3a467a0555446770fa55e54203fff0b46f373d814a",
+    "pillar6.gold.bin": "148e49b4f702f4bbf7c32f6b5f1981a5bcae75f963715b48cf13478346e10786",
+    "pillar6.gold.png": "7ea21d0172cbbc4cf9e3be3a467a0555446770fa55e54203fff0b46f373d814a",
+    "pillar7.crystal.png": "eef92e51b3b66ce1a7a6a498df42b9a2add061c9b30fd948a82b5c0a98bd108a",
+    "pillar7.gold.bin": "ccadc573a28e22b030ddf846b12d6c0c2c3804ae3733a93e046cd8eb0798490f",
+    "pillar7.gold.png": "eef92e51b3b66ce1a7a6a498df42b9a2add061c9b30fd948a82b5c0a98bd108a",
+    "pillar8.crystal.png": "c02390e3b10fb72cee1113db5ffc90b690118135818a120682f20cf36b01e792",
+    "pillar8.gold.bin": "5deb31b138bf5748a69756e422cfe14574e97f09e0e88771875312ef1748b819",
+    "pillar8.gold.png": "c02390e3b10fb72cee1113db5ffc90b690118135818a120682f20cf36b01e792",
+    "pillar9.crystal.png": "8f84879d69dfb79f866ea3053d2f4d9e6a826e6b578b24995f9966c72c5dbdf3",
+    "pillar9.gold.bin": "27cc67378e953d806743e031797e4c68fdf7df32182ea10d89f9a0aeaf81a2d7",
+    "pillar9.gold.png": "8f84879d69dfb79f866ea3053d2f4d9e6a826e6b578b24995f9966c72c5dbdf3",
+    "tower.crystal_96tiles.png": "33fd362578f1af96952649da50bc809128ef7459248aaab38bd9575f9b5b370b",
+    "tower.crystal_collision.asm": "4e9fa5b33a42362e0241af0ff84f1465ebf5f8fedd04b499e5e1139553087d76",
+    "tower.crystal_metatiles.bin": "2d0b9ed3a93bf6a37d3b1e19e8bcd96277c3e6a3142aa44e47a410f209adc8e3",
+    "tower.crystal_palette_map.asm": "688a0e96d6f5a8b37e7177cc10013cdd42bea5a787e60b122015dfff5860a803",
+    "tower.gold_96tiles.bin": "50568fa75ee464a3bf003fabdb2b06b418efd70b301b74e3792c27818962f853",
+    "tower.gold_96tiles.png": "1e77a488b7bcc38892b32e394398e964e568e468037c8b40fcb80a312f0c914c",
+    "tower.gold_collision.asm": "b381314ce5bb7f0cf61cab47cde1177913651306a81eb715ade3026f012b2f9f",
+    "tower.gold_metatiles.bin": "6919e06474e21772b13f454ee623dea6aa839957894879e7c298bc6a5983f80f",
+    "tower.gold_palette_map.asm": "ba99c7d945d758b21f18c0cf3afcec0545551b21e58d752df7b710a4c829f2de"
+  },
+  "city_door": [
+    23,
+    5
+  ],
+  "city_gold_ordinal": 7,
+  "city_runtime_ordinal": 3,
+  "editions": {
+    "crystal": {
+      "atlases": {
+        "tower": {
+          "encoded_2bpp_sha256": "04567306364cd10c5568d87487b1092cf21c35302f8094431550380b125f8a3f",
+          "window_tiles": 96
+        }
+      },
+      "maps": {
+        "SPROUT_TOWER_1F": {
+          "border": 0,
+          "border_roles": [
+            "WALL",
+            "WALL",
+            "WALL",
+            "WALL"
+          ],
+          "connections": "0",
+          "counts": {
+            "FLOOR": 181,
+            "LADDER": 3,
+            "WALL": 134,
+            "WARP_CARPET_DOWN": 2
+          },
+          "id": 116,
+          "name": "SproutTower1F",
+          "profile": "TILESET_TOWER, DUNGEON, LANDMARK_SPROUT_TOWER, MUSIC_SPROUT_TOWER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+          "size": [
+            10,
+            8
+          ],
+          "source": "maps/SproutTower1F.blk",
+          "tileset": "tower",
+          "used_tiles": [
+            1,
+            2,
+            7,
+            8,
+            9,
+            12,
+            13,
+            17,
+            23,
+            24,
+            25,
+            28,
+            29,
+            32,
+            33,
+            44,
+            45,
+            46,
+            47,
+            49,
+            54,
+            55,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95
+          ],
+          "warps": [
+            {
+              "role": "WARP_CARPET_DOWN",
+              "target": "VIOLET_CITY",
+              "target_ordinal": 7,
+              "x": 9,
+              "y": 15
+            },
+            {
+              "role": "WARP_CARPET_DOWN",
+              "target": "VIOLET_CITY",
+              "target_ordinal": 7,
+              "x": 10,
+              "y": 15
+            },
+            {
+              "role": "LADDER",
+              "target": "SPROUT_TOWER_2F",
+              "target_ordinal": 1,
+              "x": 6,
+              "y": 4
+            },
+            {
+              "role": "LADDER",
+              "target": "SPROUT_TOWER_2F",
+              "target_ordinal": 2,
+              "x": 2,
+              "y": 6
+            },
+            {
+              "role": "LADDER",
+              "target": "SPROUT_TOWER_2F",
+              "target_ordinal": 3,
+              "x": 17,
+              "y": 3
+            }
+          ]
+        },
+        "SPROUT_TOWER_2F": {
+          "border": 0,
+          "border_roles": [
+            "WALL",
+            "WALL",
+            "WALL",
+            "WALL"
+          ],
+          "connections": "0",
+          "counts": {
+            "FLOOR": 160,
+            "LADDER": 4,
+            "WALL": 156
+          },
+          "id": 166,
+          "name": "SproutTower2F",
+          "profile": "TILESET_TOWER, DUNGEON, LANDMARK_SPROUT_TOWER, MUSIC_SPROUT_TOWER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+          "size": [
+            10,
+            8
+          ],
+          "source": "maps/SproutTower2F.blk",
+          "tileset": "tower",
+          "used_tiles": [
+            1,
+            2,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            17,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            44,
+            45,
+            46,
+            47,
+            49,
+            54,
+            55,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95
+          ],
+          "warps": [
+            {
+              "role": "LADDER",
+              "target": "SPROUT_TOWER_1F",
+              "target_ordinal": 3,
+              "x": 6,
+              "y": 4
+            },
+            {
+              "role": "LADDER",
+              "target": "SPROUT_TOWER_1F",
+              "target_ordinal": 4,
+              "x": 2,
+              "y": 6
+            },
+            {
+              "role": "LADDER",
+              "target": "SPROUT_TOWER_1F",
+              "target_ordinal": 5,
+              "x": 17,
+              "y": 3
+            },
+            {
+              "role": "LADDER",
+              "target": "SPROUT_TOWER_3F",
+              "target_ordinal": 1,
+              "x": 10,
+              "y": 14
+            }
+          ]
+        },
+        "SPROUT_TOWER_3F": {
+          "border": 0,
+          "border_roles": [
+            "WALL",
+            "WALL",
+            "WALL",
+            "WALL"
+          ],
+          "connections": "0",
+          "counts": {
+            "FLOOR": 113,
+            "LADDER": 1,
+            "WALL": 206
+          },
+          "id": 167,
+          "name": "SproutTower3F",
+          "profile": "TILESET_TOWER, DUNGEON, LANDMARK_SPROUT_TOWER, MUSIC_SPROUT_TOWER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+          "size": [
+            10,
+            8
+          ],
+          "source": "maps/SproutTower3F.blk",
+          "tileset": "tower",
+          "used_tiles": [
+            1,
+            2,
+            10,
+            11,
+            14,
+            15,
+            17,
+            26,
+            27,
+            30,
+            31,
+            32,
+            33,
+            44,
+            45,
+            46,
+            47,
+            49,
+            54,
+            55,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95
+          ],
+          "warps": [
+            {
+              "role": "LADDER",
+              "target": "SPROUT_TOWER_2F",
+              "target_ordinal": 4,
+              "x": 10,
+              "y": 14
+            }
+          ]
+        }
+      }
+    },
+    "gold": {
+      "atlases": {
+        "tower": {
+          "encoded_2bpp_sha256": "50568fa75ee464a3bf003fabdb2b06b418efd70b301b74e3792c27818962f853",
+          "window_tiles": 96
+        }
+      },
+      "maps": {
+        "SPROUT_TOWER_1F": {
+          "border": 0,
+          "border_roles": [
+            "WALL",
+            "WALL",
+            "WALL",
+            "WALL"
+          ],
+          "connections": "0",
+          "counts": {
+            "FLOOR": 181,
+            "LADDER": 3,
+            "WALL": 134,
+            "WARP_CARPET_DOWN": 2
+          },
+          "id": 116,
+          "name": "SproutTower1F",
+          "profile": "TILESET_TOWER, DUNGEON, LANDMARK_SPROUT_TOWER, MUSIC_SPROUT_TOWER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+          "size": [
+            10,
+            8
+          ],
+          "source": "maps/SproutTower1F.blk",
+          "tileset": "tower",
+          "used_tiles": [
+            1,
+            2,
+            7,
+            8,
+            9,
+            12,
+            13,
+            17,
+            23,
+            24,
+            25,
+            28,
+            29,
+            32,
+            33,
+            44,
+            45,
+            46,
+            47,
+            49,
+            54,
+            55,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95
+          ],
+          "warps": [
+            {
+              "role": "WARP_CARPET_DOWN",
+              "target": "VIOLET_CITY",
+              "target_ordinal": 7,
+              "x": 9,
+              "y": 15
+            },
+            {
+              "role": "WARP_CARPET_DOWN",
+              "target": "VIOLET_CITY",
+              "target_ordinal": 7,
+              "x": 10,
+              "y": 15
+            },
+            {
+              "role": "LADDER",
+              "target": "SPROUT_TOWER_2F",
+              "target_ordinal": 1,
+              "x": 6,
+              "y": 4
+            },
+            {
+              "role": "LADDER",
+              "target": "SPROUT_TOWER_2F",
+              "target_ordinal": 2,
+              "x": 2,
+              "y": 6
+            },
+            {
+              "role": "LADDER",
+              "target": "SPROUT_TOWER_2F",
+              "target_ordinal": 3,
+              "x": 17,
+              "y": 3
+            }
+          ]
+        },
+        "SPROUT_TOWER_2F": {
+          "border": 0,
+          "border_roles": [
+            "WALL",
+            "WALL",
+            "WALL",
+            "WALL"
+          ],
+          "connections": "0",
+          "counts": {
+            "FLOOR": 160,
+            "LADDER": 4,
+            "WALL": 156
+          },
+          "id": 166,
+          "name": "SproutTower2F",
+          "profile": "TILESET_TOWER, DUNGEON, LANDMARK_SPROUT_TOWER, MUSIC_SPROUT_TOWER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+          "size": [
+            10,
+            8
+          ],
+          "source": "maps/SproutTower2F.blk",
+          "tileset": "tower",
+          "used_tiles": [
+            1,
+            2,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            17,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            44,
+            45,
+            46,
+            47,
+            49,
+            54,
+            55,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95
+          ],
+          "warps": [
+            {
+              "role": "LADDER",
+              "target": "SPROUT_TOWER_1F",
+              "target_ordinal": 3,
+              "x": 6,
+              "y": 4
+            },
+            {
+              "role": "LADDER",
+              "target": "SPROUT_TOWER_1F",
+              "target_ordinal": 4,
+              "x": 2,
+              "y": 6
+            },
+            {
+              "role": "LADDER",
+              "target": "SPROUT_TOWER_1F",
+              "target_ordinal": 5,
+              "x": 17,
+              "y": 3
+            },
+            {
+              "role": "LADDER",
+              "target": "SPROUT_TOWER_3F",
+              "target_ordinal": 1,
+              "x": 10,
+              "y": 14
+            }
+          ]
+        },
+        "SPROUT_TOWER_3F": {
+          "border": 0,
+          "border_roles": [
+            "WALL",
+            "WALL",
+            "WALL",
+            "WALL"
+          ],
+          "connections": "0",
+          "counts": {
+            "FLOOR": 113,
+            "LADDER": 1,
+            "WALL": 206
+          },
+          "id": 167,
+          "name": "SproutTower3F",
+          "profile": "TILESET_TOWER, DUNGEON, LANDMARK_SPROUT_TOWER, MUSIC_SPROUT_TOWER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+          "size": [
+            10,
+            8
+          ],
+          "source": "maps/SproutTower3F.blk",
+          "tileset": "tower",
+          "used_tiles": [
+            1,
+            2,
+            10,
+            11,
+            14,
+            15,
+            17,
+            26,
+            27,
+            30,
+            31,
+            32,
+            33,
+            44,
+            45,
+            46,
+            47,
+            49,
+            54,
+            55,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95
+          ],
+          "warps": [
+            {
+              "role": "LADDER",
+              "target": "SPROUT_TOWER_2F",
+              "target_ordinal": 4,
+              "x": 10,
+              "y": 14
+            }
+          ]
+        }
+      }
+    }
+  },
+  "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    3,
+    2,
+    1
+  ],
+  "pillar_order": [
+    9,
+    10,
+    7,
+    8,
+    5,
+    6,
+    3,
+    4,
+    1,
+    2
+  ],
+  "pillar_tiles": [
+    45,
+    47,
+    61,
+    63,
+    60,
+    44,
+    77,
+    79,
+    93,
+    95
+  ],
+  "role_encoding": [
+    "FLOOR",
+    "WALL",
+    "WATER",
+    "UP_WALL",
+    "LADDER",
+    "TALL_GRASS",
+    "BUOY",
+    "HEADBUTT_TREE",
+    "HOP_DOWN",
+    "HOP_DOWN_LEFT",
+    "CAVE",
+    "DOOR",
+    "WHIRLPOOL",
+    "WATERFALL",
+    "WARP_CARPET_DOWN",
+    "BOOKSHELF",
+    "TOWN_MAP",
+    "WINDOW",
+    "TV",
+    "RADIO"
+  ]
+}

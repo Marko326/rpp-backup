@@ -1936,6 +1936,39 @@
       "source_reference": "data/johto_silver_cave_stage/REF385A_source_contract.json",
       "audit_test_file": "tools/tests/test_ref385c_silver_live.py",
       "audit_test_function": "test_live_silver"
+    },
+    {
+      "stable_id": 116,
+      "map": "JOHTO_SPROUT_TOWER_1F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Native ladder step-in, stationary arrival; first floor carpets DOWN only",
+      "source_reference": "Gold maps/SproutTower1F.asm",
+      "audit_test_file": "tools/tests/test_ref387a_sprout_tower.py",
+      "audit_test_function": "test_live_tower"
+    },
+    {
+      "stable_id": 166,
+      "map": "JOHTO_SPROUT_TOWER_2F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Native ladder step-in, stationary arrival; first floor carpets DOWN only",
+      "source_reference": "Gold maps/SproutTower2F.asm",
+      "audit_test_file": "tools/tests/test_ref387a_sprout_tower.py",
+      "audit_test_function": "test_live_tower"
+    },
+    {
+      "stable_id": 167,
+      "map": "JOHTO_SPROUT_TOWER_3F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Native ladder step-in, stationary arrival; first floor carpets DOWN only",
+      "source_reference": "Gold maps/SproutTower3F.asm",
+      "audit_test_file": "tools/tests/test_ref387a_sprout_tower.py",
+      "audit_test_function": "test_live_tower"
     }
   ],
   "approved_route_groups": [
@@ -2545,6 +2578,68 @@
           "from": "JOHTO_VICTORY_ROAD_GATE_LOCAL_ID",
           "ordinal": 7,
           "to": "JOHTO_ROUTE_28_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "sprout_tower_387a",
+      "audit_test_file": "tools/tests/test_ref387a_sprout_tower.py",
+      "audit_test_function": "test_live_tower",
+      "rows": [
+        {
+          "from": "JOHTO_VIOLET_CITY_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_SPROUT_TOWER_1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_SPROUT_TOWER_1F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_VIOLET_CITY_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_SPROUT_TOWER_1F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_VIOLET_CITY_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_SPROUT_TOWER_1F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_SPROUT_TOWER_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_SPROUT_TOWER_1F_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_SPROUT_TOWER_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_SPROUT_TOWER_1F_LOCAL_ID",
+          "ordinal": 4,
+          "to": "JOHTO_SPROUT_TOWER_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_SPROUT_TOWER_2F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_SPROUT_TOWER_1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_SPROUT_TOWER_2F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_SPROUT_TOWER_1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_SPROUT_TOWER_2F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_SPROUT_TOWER_1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_SPROUT_TOWER_2F_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_SPROUT_TOWER_3F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_SPROUT_TOWER_3F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_SPROUT_TOWER_2F_LOCAL_ID"
         }
       ]
     }

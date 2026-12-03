@@ -249,6 +249,7 @@ def main(argv: list[str] | None = None) -> int:
     # not let contradictory staged/disabled-feature expectations block current
     # geometry, Field Move and data audits.
     active_checks = [
+        ('Sprout Tower native geometry, Warp and animation', [sys.executable, 'tools/johto_sprout_tower_387a.py']),
         ('Silver Cave shared grass / bike / Flash alignment', [sys.executable, 'tools/johto_silver_cave_385d_alignment.py']),
         ('Silver Cave live activation / registered arrivals / Field Moves', [sys.executable, 'tools/johto_silver_cave_385c_live.py']),
         ('Silver Cave native field geometry (frozen)', [sys.executable, 'tools/johto_silver_cave_385b_geometry.py', '--root', '.']),
@@ -377,6 +378,7 @@ def main(argv: list[str] | None = None) -> int:
             'test_ref384d_wills_room_stage.py',
             'test_ref384e_league_live.py',
             'test_ref384g_league_entry.py',
+            'test_ref387a_sprout_tower.py',
             'test_ref385a_silver_cave_stage.py',
             'test_ref385b_silver_geometry.py',
             'test_ref385c_silver_live.py',

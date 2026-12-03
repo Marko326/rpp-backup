@@ -735,6 +735,27 @@
       "name": "Silver Cave",
       "town_map_name": "Silver Cave",
       "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_SPROUT_TOWER_1F_LOCAL_ID",
+      "role": "named",
+      "name": "Sprout Tower",
+      "town_map_name": "Sprout Tower",
+      "floor_tag": "1"
+    },
+    {
+      "id": "JOHTO_SPROUT_TOWER_2F_LOCAL_ID",
+      "role": "named",
+      "name": "Sprout Tower",
+      "town_map_name": "Sprout Tower",
+      "floor_tag": "2"
+    },
+    {
+      "id": "JOHTO_SPROUT_TOWER_3F_LOCAL_ID",
+      "role": "named",
+      "name": "Sprout Tower",
+      "town_map_name": "Sprout Tower",
+      "floor_tag": "3"
     }
   ]
 }
