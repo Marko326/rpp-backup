@@ -196,12 +196,21 @@ JohtoRoute26CandidateWarpMode381C::
     ld a, b
     and a
     jr z, .gateNorth383C
+    cp 7
+    jr z, .west385B
     cp 17
     ret nz
     ld a, c
     cp 9
     jr z, .down
     cp 10
+    jr .downCheck
+    ; West carpets use DOWN, same as the south exit.
+.west385B
+    ld a, c
+    cp 1
+    jr z, .down
+    cp 2
     jr .downCheck
 .gateNorth383C
     ld a, c

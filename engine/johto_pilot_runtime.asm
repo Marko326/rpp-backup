@@ -492,6 +492,15 @@ JohtoRegisteredWarpRoutes::
     db MAP_REGION_JOHTO, JOHTO_LANCES_ROOM_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_HALL_OF_FAME_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_HALL_OF_FAME_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_LANCES_ROOM_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_HALL_OF_FAME_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_LANCES_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_28_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_ROUTE_28_STEEL_WING_HOUSE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_28_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_GATE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_POKECENTER_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_POKECENTER_1F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_POKECENTER_1F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_28_STEEL_WING_HOUSE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_ROUTE_28_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_28_STEEL_WING_HOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ROUTE_28_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_GATE_LOCAL_ID, 6, MAP_REGION_JOHTO, JOHTO_ROUTE_28_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_VICTORY_ROAD_GATE_LOCAL_ID, 7, MAP_REGION_JOHTO, JOHTO_ROUTE_28_LOCAL_ID
 JohtoRegisteredWarpRoutesEnd::
 DEF JOHTO_REGISTERED_WARP_COUNT EQU (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) / JOHTO_REGISTERED_WARP_RECORD_BYTES
 ASSERT (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) % JOHTO_REGISTERED_WARP_RECORD_BYTES == 0
@@ -854,6 +863,10 @@ JohtoPilotMapProfiles::
     johto_map_profile 0, 45, MUSIC_INDIGO_PLATEAU, 0 ; slot98 KarensRoom
     johto_map_profile 0, 45, MUSIC_INDIGO_PLATEAU, 0 ; slot99 LancesRoom
     johto_map_profile 0, 45, MUSIC_PALLET_TOWN, 0 ; slot100 HallOfFame
+    johto_map_profile 1, 44, MUSIC_INDIGO_PLATEAU, 0 ; slot101 ROUTE_28
+    johto_map_profile 1, 44, MUSIC_INDIGO_PLATEAU, 0 ; slot102 SILVER_CAVE_OUTSIDE
+    johto_map_profile 0, 44, MUSIC_POKECENTER, 0 ; slot103 SILVER_CAVE_POKECENTER_1F
+    johto_map_profile 0, 44, MUSIC_CITIES2, 0 ; slot104 ROUTE_28_STEEL_WING_HOUSE
 JohtoPilotMapProfilesEnd::
 ASSERT JohtoPilotMapProfilesEnd - JohtoPilotMapProfiles == NUM_JOHTO_ACTIVE_MAPS * JOHTO_MAP_PROFILE_BYTES
 
@@ -1118,6 +1131,11 @@ JohtoPilotIsClosedOutdoorEdge::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_28_LOCAL_ID
+    jr c, .notSilver385B
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jp c, JohtoSilverEdgeGateway385B
+.notSilver385B
     cp JOHTO_NEW_BARK_LOCAL_ID
     jp z, JohtoNewBarkEastEdge380D
     ; Both shared Gold centers need the exact 10x8 interior bounds.
@@ -1873,6 +1891,11 @@ JohtoPilotGateArrivalStep::
     ; Gold house DOOR $39; step out using the existing simulated DOWN step.
     ; Do not extend this to Route31's gate carpets or the cave interior.
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_28_LOCAL_ID
+    jr c, .notSilver385B
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jp c, JohtoSilverArrivalGateway385B
+.notSilver385B
     cp JOHTO_WILLS_ROOM_LOCAL_ID
     jr c, .notLeague384E
     cp JOHTO_HALL_OF_FAME_LOCAL_ID + 1
@@ -2223,6 +2246,11 @@ JohtoPilotGateDoorApproachAllowed::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_28_LOCAL_ID
+    jr c, .notSilver385B
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    ret c
+.notSilver385B
     cp JOHTO_WILLS_ROOM_LOCAL_ID
     jr c, .notLeague384E
     cp JOHTO_HALL_OF_FAME_LOCAL_ID + 1
@@ -2586,6 +2614,11 @@ JohtoPilotGateDoorWarpMatched::
     cp MAP_REGION_JOHTO
     jp nz, .notMortarB1F374O
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_28_LOCAL_ID
+    jr c, .notSilver385B
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jp c, JohtoSilverModeGateway385B
+.notSilver385B
     cp JOHTO_ROUTE_26_LOCAL_ID
     jp z, JohtoRoute26ModeGateway381E
     cp JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID
@@ -3089,6 +3122,11 @@ JohtoPilotGateExteriorCollisionAllowed::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_28_LOCAL_ID
+    jr c, .notSilver385B
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jp c, JohtoSilverCarpetGateway385B
+.notSilver385B
     cp JOHTO_ROUTE_26_LOCAL_ID
     jp z, JohtoRoute26CarpetGateway381E
     cp JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID
@@ -3349,6 +3387,11 @@ JohtoPilotGateCollisionExitAllowed::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_28_LOCAL_ID
+    jr c, .notSilver385B
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jp c, JohtoSilverCarpetGateway385B
+.notSilver385B
     cp JOHTO_ROUTE_26_LOCAL_ID
     jp z, JohtoRoute26CarpetGateway381E
     cp JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID
@@ -4119,4 +4162,20 @@ JohtoLeagueCarpet384E::
     ret
 JohtoLeagueEdge384E::
     callab JohtoLeagueEdgeState384E
+    ret
+
+JohtoSilverEdgeGateway385B::
+    callab JohtoSilver385BEdge
+    ret
+
+JohtoSilverArrivalGateway385B::
+    callab JohtoSilver385BArrival
+    ret
+
+JohtoSilverModeGateway385B::
+    callab JohtoSilver385BMode
+    ret
+
+JohtoSilverCarpetGateway385B::
+    callab JohtoSilver385BCarpet
     ret

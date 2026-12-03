@@ -2,6 +2,15 @@ HandleLedges:
 	ld a, [wd736]
 	bit 6, a ; already jumping down ledge
 	ret nz
+    ld a, [wCurRegion]
+    cp MAP_REGION_JOHTO
+    jr nz, .original385B
+    ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_28_LOCAL_ID
+    jp z, .silverRoute385B
+    cp JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID
+    jp z, .silverOutside385B
+.original385B
 	ld a, [wCurMapTileset]
 	cp JOHTO_MODERN
 	jp z, .route33Modern
@@ -50,6 +59,12 @@ HandleLedges:
     cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID
     ret nz
     ld hl, JohtoDarkCaveBlackthornGoldHops
+    jp .ruinsCoordinateHopLookup
+.silverRoute385B
+    ld hl, JohtoRoute28Hops385B
+    jp .ruinsCoordinateHopLookup
+.silverOutside385B
+    ld hl, JohtoSilverCaveOutsideHops385B
     jp .ruinsCoordinateHopLookup
 .victoryRoad383C
     ld hl, JohtoVictoryRoadGoldHops383C
@@ -346,6 +361,10 @@ JohtoSouthHopLandingGuard::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_28_LOCAL_ID
+    jp z, .silverRouteGuard385B
+    cp JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID
+    jp z, .silverOutsideGuard385B
     cp JOHTO_VICTORY_ROAD_LOCAL_ID
     jp z, .victoryRoadGuard383C
     cp JOHTO_ROUTE_26_LOCAL_ID
@@ -404,6 +423,12 @@ JohtoSouthHopLandingGuard::
     cp JOHTO_ILEX_FOREST_LOCAL_ID
     ret nz
     ld hl, JohtoIlexForestGoldHops
+    jp .scan
+.silverRouteGuard385B
+    ld hl, JohtoRoute28Hops385B
+    jp .scan
+.silverOutsideGuard385B
+    ld hl, JohtoSilverCaveOutsideHops385B
     jp .scan
 .victoryRoadGuard383C
     ld hl, JohtoVictoryRoadGoldHops383C
@@ -1288,4 +1313,66 @@ JohtoVictoryRoadGoldHops383C::
     db 7, 41, PLAYER_DIR_LEFT
     db 2, 60, PLAYER_DIR_DOWN
     db 3, 60, PLAYER_DIR_DOWN
+    db $ff
+
+JohtoRoute28Hops385B::
+    db 4, 4, PLAYER_DIR_DOWN
+    db 5, 4, PLAYER_DIR_DOWN
+    db 6, 4, PLAYER_DIR_DOWN
+    db 7, 4, PLAYER_DIR_DOWN
+    db 8, 4, PLAYER_DIR_DOWN
+    db 9, 4, PLAYER_DIR_DOWN
+    db 15, 6, PLAYER_DIR_LEFT
+    db 15, 6, PLAYER_DIR_DOWN
+    db 16, 6, PLAYER_DIR_DOWN
+    db 18, 6, PLAYER_DIR_DOWN
+    db 19, 6, PLAYER_DIR_DOWN
+    db 27, 8, PLAYER_DIR_LEFT
+    db 27, 8, PLAYER_DIR_DOWN
+    db 28, 8, PLAYER_DIR_DOWN
+    db 29, 8, PLAYER_DIR_DOWN
+    db 31, 8, PLAYER_DIR_DOWN
+    db 8, 10, PLAYER_DIR_DOWN
+    db 9, 10, PLAYER_DIR_DOWN
+    db 10, 10, PLAYER_DIR_DOWN
+    db 11, 10, PLAYER_DIR_DOWN
+    db $ff
+
+JohtoSilverCaveOutsideHops385B::
+    db 21, 20, PLAYER_DIR_LEFT
+    db 27, 20, PLAYER_DIR_LEFT
+    db 27, 20, PLAYER_DIR_DOWN
+    db 28, 20, PLAYER_DIR_DOWN
+    db 30, 20, PLAYER_DIR_DOWN
+    db 31, 20, PLAYER_DIR_DOWN
+    db 21, 21, PLAYER_DIR_LEFT
+    db 21, 22, PLAYER_DIR_LEFT
+    db 21, 22, PLAYER_DIR_DOWN
+    db 22, 22, PLAYER_DIR_DOWN
+    db 24, 22, PLAYER_DIR_DOWN
+    db 25, 22, PLAYER_DIR_DOWN
+    db 26, 22, PLAYER_DIR_DOWN
+    db 27, 22, PLAYER_DIR_DOWN
+    db 10, 24, PLAYER_DIR_RIGHT
+    db 10, 25, PLAYER_DIR_RIGHT
+    db 4, 26, PLAYER_DIR_DOWN
+    db 6, 26, PLAYER_DIR_DOWN
+    db 7, 26, PLAYER_DIR_DOWN
+    db 8, 26, PLAYER_DIR_DOWN
+    db 9, 26, PLAYER_DIR_DOWN
+    db 10, 26, PLAYER_DIR_RIGHT
+    db 10, 26, PLAYER_DIR_DOWN
+    db 24, 26, PLAYER_DIR_DOWN
+    db 26, 26, PLAYER_DIR_DOWN
+    db 27, 26, PLAYER_DIR_DOWN
+    db 32, 26, PLAYER_DIR_DOWN
+    db 33, 26, PLAYER_DIR_DOWN
+    db 31, 28, PLAYER_DIR_LEFT
+    db 31, 29, PLAYER_DIR_LEFT
+    db 31, 30, PLAYER_DIR_LEFT
+    db 31, 30, PLAYER_DIR_DOWN
+    db 32, 30, PLAYER_DIR_DOWN
+    db 33, 30, PLAYER_DIR_DOWN
+    db 34, 30, PLAYER_DIR_RIGHT
+    db 34, 30, PLAYER_DIR_DOWN
     db $ff

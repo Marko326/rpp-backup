@@ -391,6 +391,14 @@ UpdateMapNameSign::
     jp z, .johtoLeagueHall384G
     cp JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID
     jp z, .johtoIndigo384C
+    cp JOHTO_ROUTE_28_LOCAL_ID
+    jp z, .johtoRoute28385B
+    cp JOHTO_ROUTE_28_STEEL_WING_HOUSE_LOCAL_ID
+    jp z, .johtoRoute28385B
+    cp JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID
+    jp z, .johtoSilver385B
+    cp JOHTO_SILVER_CAVE_POKECENTER_1F_LOCAL_ID
+    jp z, .johtoSilver385B
     cp JOHTO_ROUTE_23_LOCAL_ID
     jp z, .johtoRoute23383E
     cp JOHTO_VICTORY_ROAD_LOCAL_ID
@@ -612,6 +620,14 @@ UpdateMapNameSign::
     ld b, 0
     ret
 
+.johtoRoute28385B
+    ld hl, .JohtoRoute28Name
+    ld b, 0
+    ret
+.johtoSilver385B
+    ld hl, .JohtoSilverName
+    ld b, 0
+    ret
 .johtoRoute23383E
     ld hl, .JohtoRoute23Name
     ld b, 0
@@ -1475,6 +1491,8 @@ UpdateMapNameSign::
 .JohtoLeagueKaren384GName: db "Karen's Room@"
 .JohtoLeagueLance384GName: db "Lance's Room@"
 .JohtoLeagueHall384GName: db "Hall of Fame@"
+.JohtoRoute28Name: db "Route 28@"
+.JohtoSilverName: db "Silver Cave@"
 .JohtoRoute23Name: db "Route 23@"
 .JohtoRoute27Name: db "Route 27@"
 .JohtoTohjoFallsName: db "Tohjo Falls@"

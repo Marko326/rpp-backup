@@ -85,6 +85,16 @@ LoadTilesetPalette:
 
 	; Start copying palette assignments
 	pop af	; Retrieve wCurMapTileset
+    cp JOHTO_SILVER_HOUSE
+    jr c, .legacyAssignments385C
+    ld hl, JohtoSilverHousePalette385C
+    ld de, W2_TilesetPaletteMap
+    ld bc, $60
+    ld a, BANK(JohtoSilverHousePalette385C)
+    call FarCopyData2
+    ld hl, W2_TilesetPaletteMap + $60
+    jr .assignmentsDone385C
+.legacyAssignments385C
 	ld hl,$0000
 	cp $00
 	jr z,.doneMultiplication
@@ -108,6 +118,7 @@ LoadTilesetPalette:
 	dec b
 	jr nz,.copyLoop
 
+.assignmentsDone385C
 	; HAX: set route gate roofs (outside the tileset) to GRAY
 	xor a ; GRAY
 	rept 8

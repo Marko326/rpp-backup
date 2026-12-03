@@ -3621,7 +3621,7 @@ INCLUDE "data/johto_route26_stage/REF381B_roles.asm"
 INCLUDE "data/johto_route26_stage/REF381C_policy.asm"
 INCLUDE "data/johto_route26_stage/REF381D_abi.asm"
 JohtoRoute26FamilyEnd381B::
-ASSERT JohtoRoute26FamilyEnd381B - JohtoRoute26FamilyStart381B <= $1000
+ASSERT JohtoRoute26FamilyEnd381B - JohtoRoute26FamilyStart381B <= $1100
 
 SECTION "Johto Route26 active adapters 381E", ROMX, BANK[$55]
 JohtoRoute26LiveStart381E::
@@ -3655,3 +3655,14 @@ JohtoLeagueStart384E::
 INCLUDE "data/johto_league_stage/runtime.asm"
 JohtoLeagueEnd384E::
 ASSERT JohtoLeagueEnd384E - JohtoLeagueStart384E <= $3000
+
+SECTION "Johto Silver approach 385B", ROMX, BANK[$5A]
+JohtoSilverApproachStart385B::
+INCLUDE "data/johto_silver_cave_stage/REF385B_runtime.asm"
+JohtoSilverApproachEnd385B::
+ASSERT JohtoSilverApproachEnd385B - JohtoSilverApproachStart385B <= $3000
+
+SECTION "Johto Silver house palette 385C", ROMX, BANK[$5C]
+JohtoSilverHousePalette385C::
+INCLUDE "data/johto_silver_cave_stage/house.gold_palette_map.asm"
+ASSERT @ - JohtoSilverHousePalette385C == $60

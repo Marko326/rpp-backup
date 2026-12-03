@@ -51,3 +51,5 @@ const_value = 0
 	const JOHTO_ELITE_FOUR_ROOM ; 48 ; native Gold league indoor
 	const JOHTO_CHAMPIONS_ROOM ; 49 ; native Gold league indoor
 	const JOHTO_HALL_OF_FAME ; 50 ; native Gold league indoor
+
+	const JOHTO_SILVER_HOUSE ; 51 ; Gold native Route28 house

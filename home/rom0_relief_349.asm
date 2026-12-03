@@ -40,6 +40,11 @@ IsBikeRidingAllowed::
 	ld a, [wCurLocalMapID]
 	; Gold Dark Cave is CAVE (bike-eligible), despite using the RPP
 	; INDOOR animation flag. Restrict this exception to the two active Dark Cave regions.
+    cp JOHTO_ROUTE_28_LOCAL_ID
+    jr c, .notSilverBike385B
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jp c, .silverBike385B
+.notSilverBike385B
     cp JOHTO_ROUTE_23_LOCAL_ID
     jp z, .route23Bike383E
     cp JOHTO_VICTORY_ROAD_LOCAL_ID
@@ -87,21 +92,21 @@ IsBikeRidingAllowed::
 	cp JOHTO_BURNED_TOWER_B1F_LOCAL_ID
 	jp z, .burnedTowerBike
 	cp JOHTO_ROUTE31_VIOLET_GATE_LOCAL_ID
-	jr z, .allowed
+	jp z, .allowed
 	cp JOHTO_ROUTE_32_RUINS_OF_ALPH_GATE_LOCAL_ID
-	jr z, .allowed
+	jp z, .allowed
 	cp JOHTO_ROUTE36_RUINS_GATE_LOCAL_ID
-	jr z, .allowed
+	jp z, .allowed
 	cp JOHTO_ILEX_AZALEA_GATE_LOCAL_ID
-	jr z, .allowed
+	jp z, .allowed
 	cp JOHTO_ROUTE34_ILEX_GATE_LOCAL_ID
-	jr z, .allowed
+	jp z, .allowed
     cp JOHTO_ROUTE35_GOLDENROD_GATE_LOCAL_ID
-    jr z, .allowed
+    jp z, .allowed
     cp JOHTO_ROUTE_38_ECRUTEAK_GATE_LOCAL_ID
-    jr z, .allowed
+    jp z, .allowed
     cp JOHTO_ROUTE_42_ECRUTEAK_GATE_LOCAL_ID
-    jr z, .allowed
+    jp z, .allowed
     ; REF-367J: Ice Path 1F is Gold CAVE; mounting needs Gold FLOOR permission.
 	cp JOHTO_ICE_PATH_1F_LOCAL_ID
 	jp z, .icePathBike
@@ -118,20 +123,20 @@ IsBikeRidingAllowed::
     ; 74 is Route29/46 Gold gate, 75 is inactive. Re-review before ID75 activation.
     and $f4
     cp JOHTO_MAHOGANY_TOWN_LOCAL_ID
-    jr z, .allowed
+    jp z, .allowed
 .legacyBike
 	ld a, [wCurMap]
 	cp ROUTE_23
-	jr z, .allowed
+	jp z, .allowed
 	cp INDIGO_PLATEAU
-	jr z, .allowed
+	jp z, .allowed
 	ld a, [wCurMapTileset]
 	ld b, a
 	ld hl, BikeRidingTilesets
 .loop
 	ld a, [hli]
 	cp b
-	jr z, .allowed
+	jp z, .allowed
 	inc a
 	jr nz, .loop
 	and a
@@ -145,9 +150,12 @@ IsBikeRidingAllowed::
 	; even on a carpet. Only mounting anew must require Gold FLOOR_TILE.
 	ld a, [wWalkBikeSurfState]
 	cp 1
-	jr z, .allowed
+	jp z, .allowed
 	callab JohtoDarkCaveBikeFloorAllowed349
 	ret
+.silverBike385B
+    callab JohtoSilver385BBike
+    ret
 .route23Bike383E
     ld a, [wWalkBikeSurfState]
     cp 1
@@ -181,20 +189,20 @@ IsBikeRidingAllowed::
 .mountMortarBike374L
     ld a, [wWalkBikeSurfState]
     cp 1
-    jr z, .allowed
+    jp z, .allowed
     callab JohtoMtMortarOutsideBikeFloor374L
     ret
 
 .mountMortarDeepBike374O
     ld a, [wWalkBikeSurfState]
     cp 1
-    jr z, .allowed
+    jp z, .allowed
     callab JohtoMtMortarDeepBikeFloor374O
     ret
 .mountMortarInsideBike374N
     ld a, [wWalkBikeSurfState]
     cp 1
-    jr z, .allowed
+    jp z, .allowed
     callab JohtoMtMortarInsideBikeFloor374N
     ret
 .burnedTowerBike

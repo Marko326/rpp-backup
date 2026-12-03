@@ -148,6 +148,4 @@ JohtoRoute26GateExternalExit381B::
 JohtoRoute26GateClosedExits381B::
     db 7, 17 ; #1 Route22
     db 7, 18 ; #2 Route22
-    db 7, 1 ; #7 Route28
-    db 7, 2 ; #8 Route28
     db $ff

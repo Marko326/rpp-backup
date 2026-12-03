@@ -7,7 +7,7 @@ ASSERT JOHTO_PILOT == 28
 ; P5-002 activates five source-audited outdoor maps; other stable IDs remain gated.
 ASSERT JOHTO_NEW_BARK_LOCAL_ID == 0
 ASSERT JOHTO_ROUTE_29_LOCAL_ID == 1
-ASSERT NUM_JOHTO_ACTIVE_MAPS == 101
+ASSERT NUM_JOHTO_ACTIVE_MAPS == 105
 
 JohtoPilot_GFX:: INCBIN "gfx/tilesets/johto.2bpp"
 JohtoPilot_Block:: INCBIN "gfx/blocksets/johto.bst"
@@ -490,6 +490,22 @@ JohtoHallOfFame384EDescriptor::
     db JOHTO_HALL_OF_FAME_LOCAL_ID, JOHTO_HALL_OF_FAME, 5, 7
     dw JohtoHallOfFame384EBlocks
     db BANK(JohtoHallOfFame384EBlocks)
+JohtoRoute28385BDescriptor::
+    db JOHTO_ROUTE_28_LOCAL_ID, JOHTO_ROUTE23, 20, 9
+    dw JohtoRoute28385BBlocks
+    db BANK(JohtoRoute28385BBlocks)
+JohtoSilverCaveOutside385BDescriptor::
+    db JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID, JOHTO_ROUTE23, 20, 18
+    dw JohtoSilverCaveOutside385BBlocks
+    db BANK(JohtoSilverCaveOutside385BBlocks)
+JohtoSilverCavePokecenter1F385BDescriptor::
+    db JOHTO_SILVER_CAVE_POKECENTER_1F_LOCAL_ID, JOHTO_INDIGO_PLATEAU, 5, 4
+    dw JohtoSilverCavePokecenter1F385BBlocks
+    db BANK(JohtoSilverCavePokecenter1F385BBlocks)
+JohtoRoute28SteelWingHouse385BDescriptor::
+    db JOHTO_ROUTE_28_STEEL_WING_HOUSE_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoRoute28SteelWingHouse385BBlocks
+    db BANK(JohtoRoute28SteelWingHouse385BBlocks)
 JohtoPilotRuntimeResourceDescriptorsEnd::
 ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_PILOT_RUNTIME_RECORD_SIZE
 
@@ -498,6 +514,14 @@ ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescri
 ; A/flags are not outputs through callab; this does NOT activate a map.
 JohtoPilotGetRuntimeResourceDescriptor::
     ld a, e
+    cp JOHTO_ROUTE_28_STEEL_WING_HOUSE_LOCAL_ID
+    jp z, .silver3385B
+    cp JOHTO_SILVER_CAVE_POKECENTER_1F_LOCAL_ID
+    jp z, .silver2385B
+    cp JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID
+    jp z, .silver1385B
+    cp JOHTO_ROUTE_28_LOCAL_ID
+    jp z, .silver0385B
     cp JOHTO_WILLS_ROOM_LOCAL_ID
     jp z, .league95
     cp JOHTO_KOGAS_ROOM_LOCAL_ID
@@ -909,6 +933,18 @@ JohtoPilotGetRuntimeResourceDescriptor::
     jp .valid
 .route27Family2380D
     ld hl, JohtoTohjoFallsRuntimeDescriptor380D
+    jp .valid
+.silver0385B
+    ld hl, JohtoRoute28385BDescriptor
+    jp .valid
+.silver1385B
+    ld hl, JohtoSilverCaveOutside385BDescriptor
+    jp .valid
+.silver2385B
+    ld hl, JohtoSilverCavePokecenter1F385BDescriptor
+    jp .valid
+.silver3385B
+    ld hl, JohtoRoute28SteelWingHouse385BDescriptor
     jp .valid
 .league95
     ld hl, JohtoWillsRoom384EDescriptor

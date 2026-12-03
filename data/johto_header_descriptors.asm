@@ -221,6 +221,14 @@ JohtoHeaderDescriptors::
     db BANK(JohtoLancesRoom384ERuntimeHeader)
     dw JohtoHallOfFame384ERuntimeHeader
     db BANK(JohtoHallOfFame384ERuntimeHeader)
+    dw JohtoRoute28385BHeader
+    db BANK(JohtoRoute28385BHeader)
+    dw JohtoSilverCaveOutside385BHeader
+    db BANK(JohtoSilverCaveOutside385BHeader)
+    dw JohtoSilverCavePokecenter1F385BHeader
+    db BANK(JohtoSilverCavePokecenter1F385BHeader)
+    dw JohtoRoute28SteelWingHouse385BHeader
+    db BANK(JohtoRoute28SteelWingHouse385BHeader)
 JohtoHeaderDescriptorsEnd::
 ASSERT JohtoHeaderDescriptorsEnd - JohtoHeaderDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_HEADER_DESCRIPTOR_BYTES
 ASSERT JOHTO_HEADER_DESCRIPTOR_BYTES == 3

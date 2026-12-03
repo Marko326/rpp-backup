@@ -183,6 +183,11 @@ JohtoRoute27ManualShore380E::
     cp MAP_REGION_JOHTO
     jr nz, .legacy
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_28_LOCAL_ID
+    jr c, .notSilver385B
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jr c, .silver385B
+.notSilver385B
     cp JOHTO_ROUTE_26_LOCAL_ID
     jr z, .route26
     cp JOHTO_ROUTE_27_LOCAL_ID
@@ -191,6 +196,10 @@ JohtoRoute27ManualShore380E::
     jr nz, .legacy
 .check
     call JohtoRoute27FamilySurfDecision380B
+    scf
+    ret
+.silver385B
+    callab JohtoSilver385BStep
     scf
     ret
 .route26

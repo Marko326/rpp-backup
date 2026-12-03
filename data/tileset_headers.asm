@@ -58,13 +58,14 @@ Tilesets:
 	tileset JohtoDragonShrine_Block, JohtoDragonShrine_GFX, JohtoDarkCave_Coll, $FF,$FF,$FF, $FF, INDOOR
     tileset JohtoTohjoFalls_Block380B, JohtoTohjoFalls_GFX380B, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
     tileset JohtoRoute27House_Block380B, JohtoRoute27House_GFX380B, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
-    tileset JohtoRoute23Metatiles383E, JohtoRoute23GFX383E, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, OUTDOOR
+    tileset JohtoRoute23Metatiles383E, JohtoRoute23GFX383E, JohtoDarkCave_Coll, $FF,$FF,$FF,$52, OUTDOOR ; Gold KANTO tall grass (Route23/28/Silver outside)
     tileset JohtoIndigoPlateauMetatiles384B, JohtoIndigoPlateauGFX384B, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
     tileset JohtoLeagueEliteFourMetatiles384E, JohtoLeagueEliteFourGFX384E, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
     tileset JohtoLeagueChampionMetatiles384E, JohtoLeagueChampionGFX384E, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
     tileset JohtoLeagueHallOfFameMetatiles384E, JohtoLeagueHallOfFameGFX384E, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
+    tileset JohtoSilverHouse385BMeta, JohtoSilverHouse385BGFX, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
 TilesetsEnd::
-ASSERT TilesetsEnd - Tilesets == (JOHTO_HALL_OF_FAME + 1) * 12
+ASSERT TilesetsEnd - Tilesets == (JOHTO_SILVER_HOUSE + 1) * 12
 ASSERT JOHTO_PILOT == 28
 ASSERT JOHTO_HOUSE == 29
 ASSERT JOHTO_GATE == 30

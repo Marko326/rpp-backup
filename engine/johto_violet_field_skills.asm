@@ -13,6 +13,18 @@
 ;   C=0,Z=0 -> not one of these active maps: legacy Kanto tile check
 ; All queried helpers preserve BC/DE/HL and return carry for Gold WATER.
 JohtoOverworldSurfDecision::
+    ld a, [wCurMap]
+    cp JOHTO_RUNTIME_MAP_HANDLE
+    jr nz, .original385B
+    ld a, [wCurRegion]
+    cp MAP_REGION_JOHTO
+    jr nz, .original385B
+    ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_28_LOCAL_ID
+    jr c, .original385B
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jp c, .silverSurf385B
+.original385B
 	ld a, [wCurMapTileset]
     cp JOHTO_ELITE_FOUR_ROOM
     jp z, .shore
@@ -217,6 +229,9 @@ JohtoOverworldSurfDecision::
 .victorySurf383C
     callab JohtoVictoryRoadLand383C
     jr .darkCaveDecision374L
+.silverSurf385B
+    callab JohtoSilver385BStep
+    jp .darkCaveDecision374L
 .route26Family381E
     callab JohtoRoute26StepFromState381D
     jr .darkCaveDecision374L
@@ -303,6 +318,11 @@ JohtoVioletWaterAhead::
     cp MAP_REGION_JOHTO
     jr nz, .noMortarSurfAhead374L
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_28_LOCAL_ID
+    jr c, .notSilverWater385B
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jp c, .silverWater385B
+.notSilverWater385B
     cp JOHTO_ROUTE_26_LOCAL_ID
     jp z, .route26Water381E
     cp JOHTO_ROUTE_27_LOCAL_ID
@@ -322,6 +342,13 @@ JohtoVioletWaterAhead::
     push bc
     push hl
     callab JohtoMtMortarOutsideWaterAhead374L
+    pop hl
+    pop bc
+    ret
+.silverWater385B
+    push bc
+    push hl
+    callab JohtoSilver385BWaterAhead
     pop hl
     pop bc
     ret
@@ -1741,9 +1768,11 @@ JohtoRoutesGoldCutCells::
     db JOHTO_LAKE_OF_RAGE_LOCAL_ID, 12, 11, $5b
     db JOHTO_LAKE_OF_RAGE_LOCAL_ID, 14, 5, $5b
     db JOHTO_LAKE_OF_RAGE_LOCAL_ID, 21, 6, $63
+    db JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID, 23, 34, $60
+    db JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID, 24, 31, $35
 	db $ff
 JohtoRoutesGoldCutCellsEnd::
-ASSERT JohtoRoutesGoldCutCellsEnd - JohtoRoutesGoldCutCells == 15 * 4 + 1
+ASSERT JohtoRoutesGoldCutCellsEnd - JohtoRoutesGoldCutCells == 17 * 4 + 1
 
 JohtoRoutesCutTreeAhead::
 	push bc
@@ -1756,6 +1785,8 @@ JohtoRoutesCutTreeAhead::
 	cp MAP_REGION_JOHTO
 	jp nz, .no
 	ld a, [wCurLocalMapID]
+    cp JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID
+    jr z, .validMap
 	cp JOHTO_ROUTE_29_LOCAL_ID
 	jr z, .validMap
 	cp JOHTO_ROUTE_30_LOCAL_ID

@@ -1083,6 +1083,14 @@ JohtoPilotTownMapEntries::
     dw JohtoPilotIndigoPlateauName
     db 60, 156 ; slot100 HallOfFame
     dw JohtoPilotIndigoPlateauName
+    db 36, 156 ; slot101 Silver Cave proxy
+    dw JohtoPilotSilverCave385BName
+    db 36, 156 ; slot102 Silver Cave proxy
+    dw JohtoPilotSilverCave385BName
+    db 36, 156 ; slot103 Silver Cave proxy
+    dw JohtoPilotSilverCave385BName
+    db 36, 156 ; slot104 Silver Cave proxy
+    dw JohtoPilotSilverCave385BName
 JohtoPilotTownMapEntriesEnd::
 ASSERT JohtoPilotTownMapEntriesEnd - JohtoPilotTownMapEntries == NUM_JOHTO_ACTIVE_MAPS * 4
 
@@ -1140,6 +1148,10 @@ JohtoPilotTownMapBrowseIndexBySlot:
     db 45 ; slot98 KarensRoom
     db 45 ; slot99 LancesRoom
     db 45 ; slot100 HallOfFame
+    db 44 ; slot101
+    db 44 ; slot102
+    db 44 ; slot103
+    db 44 ; slot104
 JohtoPilotTownMapBrowseIndexBySlotEnd:
 ASSERT JohtoPilotTownMapBrowseIndexBySlotEnd - JohtoPilotTownMapBrowseIndexBySlot == NUM_JOHTO_ACTIVE_MAPS
 
@@ -1323,3 +1335,5 @@ JohtoPilotIcePathName:: db "Ice Path@"
 JohtoPilotBlackthornName:: db "Blackthorn City@"
 JohtoPilotRoute45Name:: db "Route 45@"
 JohtoPilotRoute46Name:: db "Route 46@"
+
+JohtoPilotSilverCave385BName:: db "Silver Cave@"

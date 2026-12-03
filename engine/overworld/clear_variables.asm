@@ -25,6 +25,12 @@ ClearVariablesOnEnterMap:
     ld a, [wCurRegion]
     cp MAP_REGION_JOHTO
     ret nz
+    ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_28_LOCAL_ID
+    jr c, .ordinary385C
+    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
+    jr c, .arm380D
+.ordinary385C
     ld a, [wCurMapTileset]
     cp JOHTO_ELITE_FOUR_ROOM
     jr z, .armLeague384G
@@ -34,6 +40,8 @@ ClearVariablesOnEnterMap:
     jr z, .armLeague384G
     cp JOHTO_INDIGO_PLATEAU
     jr z, .resetLeague384H
+    cp JOHTO_SILVER_HOUSE
+    jr z, .arm380D
     cp JOHTO_ROUTE23
     jr z, .arm380D
     cp JOHTO_DARK_CAVE
