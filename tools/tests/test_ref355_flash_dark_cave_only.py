@@ -14,6 +14,7 @@ SYMBOLS = {
     'JOHTO_RUNTIME_MAP_HANDLE': 'J', 'MAP_REGION_JOHTO': 'JOHTO',
     'JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID': 'VIOLET',
     'JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID': 'BLACKTHORN',
+    **{f'JOHTO_{name}_LOCAL_ID':name for name in ('SILVER_CAVE_ROOM_1','MOUNT_MORTAR_1F_OUTSIDE','MOUNT_MORTAR_1F_INSIDE','MOUNT_MORTAR_2F_INSIDE','MOUNT_MORTAR_B1F','WHIRL_ISLAND_NW','WHIRL_ISLAND_CAVE','WHIRL_ISLAND_B1F','WHIRL_ISLAND_B2F','WHIRL_ISLAND_LUGIA_CHAMBER','WHIRL_ISLAND_NE','WHIRL_ISLAND_SW','WHIRL_ISLAND_SE')},
     'ROCK_TUNNEL_1': 'ROCK1', 'ROCK_TUNNEL_2': 'ROCK2',
 }
 
@@ -96,6 +97,10 @@ def run_asm_gate(cur_map, region='KANTO', local='NONE', offset=0,
     ('J', 'JOHTO', 'VIOLET', 0, 1, 1, (1, '.notDarkText')),
     ('J', 'JOHTO', 'VIOLET', 6, 1, 1, (1, '.notDarkText')),
     ('J', 'JOHTO', 'OTHER_CAVE', 12, 1, 1, (1, '.notDarkText')),
+    ('J', 'JOHTO', 'SILVER_CAVE_ROOM_1', 12, 0, 1, (0, None)),
+    ('J', 'JOHTO', 'SILVER_CAVE_ROOM_1', 12, 0, 0, (1, '.badgeText')),
+    ('J', 'JOHTO', 'SILVER_CAVE_ROOM_1', 0, 1, 1, (1, '.notDarkText')),
+    ('J', 'JOHTO', 'SILVER_CAVE_ROOM_2', 12, 1, 1, (1, '.notDarkText')),
     ('J', 'KANTO', 'VIOLET', 12, 1, 1, (1, '.notDarkText')),
 ])
 def test_asm_cave_darkness_and_badge_decisions(cur_map, region, local, offset, kbadge, jbadge, expected):

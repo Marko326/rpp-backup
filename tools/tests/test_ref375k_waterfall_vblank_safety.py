@@ -46,7 +46,8 @@ def inspect(source):
     if not re.search(r'\.tileRead\s*\n\s*ld hl, vTileset \+ \$40 \* \$10[\s\S]*?ld c, d[\s\S]*?\.readTileBytes[\s\S]*?xor c[\s\S]*?ld a, c\s*\n\s*and a[\s\S]*?jr z, \.tileFinished[\s\S]*?ld a, 8[\s\S]*?ld \[W2_MortarWaterfallAnimPhase\], a', s):
         issues.append('Gold glyph XOR invariant must reject bad VRAM reads and retry the tile read')
     selector = ('ld d, $66\n    ld a, [wCurLocalMapID]\n    cp JOHTO_TOHJO_FALLS_LOCAL_ID\n'
-                '    jr nz, .waterfallChecksumReady380G\n    ld d, $81\n.waterfallChecksumReady380G')
+                '    jr z, .nativeCaveChecksum385E\n    cp JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID\n'
+                '    jr nz, .waterfallChecksumReady380G\n.nativeCaveChecksum385E\n    ld d, $81\n.waterfallChecksumReady380G')
     if selector not in s or s.index(selector) > s.index('ld [rSVBK], a'):
         issues.append('Map-specific glyph checksum must be selected before WRAM2 switch')
     water = s.split('.tileFinished\n    ld a, [W2_MortarWaterfallSavedSVBK]', 1)[1]
@@ -100,6 +101,7 @@ def test_375j_bad_vram_read_is_never_buffered_in_illegal_mode():
     ('    ret nz ; graphics use VRAM bank 0, not CGB attribute bank 1', '    nop ; unguarded VRAM bank'),
     ('    ld d, $66\n', '    ld d, $00\n'),
     ('    ld d, $81\n', '    ld d, $66\n'),
+    ('    cp JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID\n    jr nz, .waterfallChecksumReady380G', '    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID\n    jr nz, .waterfallChecksumReady380G'),
     ('    jr nz, .waterfallChecksumReady380G', '    jr z, .waterfallChecksumReady380G'),
     ('    ld c, d ; seed', '    ld c, 0 ; seed'),
     ('    and a ; zero iff', '    cp $66 ; zero iff'),
@@ -291,10 +293,16 @@ def waterfall_glyphs():
     return gold, crystal
 
 
-@pytest.mark.parametrize('ident', [58, 91, 93, 94, 205])
+def glyph_for_map(ident):
+    if ident == 202:
+        return (ROOT/'data/johto_silver_cave_stage/cave.gold_96tiles.bin').read_bytes()[0x400:0x410]
+    return waterfall_glyphs()[ident == 205]
+
+
+@pytest.mark.parametrize('ident', [58, 91, 93, 94, 202, 205])
 def test_380g_actual_glyph_rotates_eight_cycles(ident):
     model = WaterfallSource(src())
-    original = waterfall_glyphs()[ident == 205]
+    original = glyph_for_map(ident)
     mem = model.memory(ident, original)
     tile = lambda: bytes(mem[0x9400+i] for i in range(16))
     for n in range(8):
@@ -310,7 +318,7 @@ def test_380g_actual_glyph_rotates_eight_cycles(ident):
     assert tile() == original
 
 
-@pytest.mark.parametrize('ident', [91, 205])
+@pytest.mark.parametrize('ident', [91, 202, 205])
 def test_380g_bad_glyph_retries_without_vram_corruption(ident):
     gold, crystal = waterfall_glyphs()
     model = WaterfallSource(src())
@@ -321,18 +329,19 @@ def test_380g_bad_glyph_retries_without_vram_corruption(ident):
             assert mem['W2_MortarWaterfallAnimPhase'] == 8
             assert bytes(mem[0x9400+i] for i in range(16)) == bad
         # A subsequent healthy read must recover; never leave a stale phase.
-        good = gold if ident == 91 else crystal
+        good = glyph_for_map(ident)
         mem.update({0x9400+i: v for i,v in enumerate(good)})
         for _ in range(9): model.frame(mem)
         assert bytes(mem[0x9400+i] for i in range(16)) == good[-6:] + good[:-6]
 
 
+@pytest.mark.parametrize('ident', [202,205])
 @pytest.mark.parametrize('overrides', [dict(wCurMap=0), dict(wCurRegion=0),
     dict(wCurLocalMapID=100), dict(wIsInBattle=1), dict(H_AUTOBGTRANSFERENABLED=1),
     dict(hTilesetType=1), dict(rLY=143), dict(rLY=152), dict(rSTAT=3), dict(rVBK=1)])
-def test_380g_actual_guards_leave_phase_and_memory_untouched(overrides):
+def test_380g_actual_guards_leave_phase_and_memory_untouched(ident, overrides):
     model = WaterfallSource(src())
-    mem = model.memory(205, waterfall_glyphs()[1], W2_MortarWaterfallAnimPhase=16, **overrides)
+    mem = model.memory(ident, glyph_for_map(ident), W2_MortarWaterfallAnimPhase=16, **overrides)
     before = mem.copy(); assert model.frame(mem) is None and mem == before
 
 
@@ -341,10 +350,10 @@ def test_380g_late_safe_scanline_transfer_budget():
     # Conservative CPU instruction count through the final VRAM write, including
     # simultaneous ordinary water updates. Not a real PPU/interrupt timing test.
     model = WaterfallSource(src())
-    for ident in (91, 205):
+    for ident in (91, 202, 205):
         for phase in range(19):
             for counter in (3, 7):
-                mem = model.memory(ident, waterfall_glyphs()[ident == 205],
+                mem = model.memory(ident, glyph_for_map(ident),
                     W2_MortarWaterfallAnimPhase=phase, hMovingBGTilesCounter1=15,
                     wMovingBGTilesCounter2=counter)
                 ticks = model.frame(mem)
@@ -404,3 +413,45 @@ def test_380g_independent_crystal_cave_animation_schedule():
         'vTiles2 tile $40, ReadTileToAnimBuffer',
         'wTileAnimBuffer, ScrollTileDown', 'wTileAnimBuffer, ScrollTileDown',
         'wTileAnimBuffer, ScrollTileDown', 'vTiles2 tile $40, WriteTileFromAnimBuffer']
+
+
+def test_385e_native_silver_glyph_and_all_four_room_roles():
+    stage = ROOT/'data/johto_silver_cave_stage'
+    gfx = (stage/'cave.gold_96tiles.bin').read_bytes()
+    assert gfx == strict_2bpp(Image.open(stage/'cave.gold_96tiles.png'), 96)
+    assert reduce(xor, gfx[0x400:0x410]) == 0x81
+    assert glyph_for_map(202) == gfx[0x400:0x410]
+    metatiles = (stage/'cave.gold_metatiles.bin').read_bytes()
+    for name, width in [('SilverCaveRoom1',10), ('SilverCaveRoom2',15),
+                        ('SilverCaveRoom3',10), ('SilverCaveItemRooms',10)]:
+        blocks = (stage/f'{name}.gold.blk').read_bytes()
+        roles = (stage/f'{name}.gold_roles.bin').read_bytes()
+        counts = {0x14: 0, 0x40: 0}
+        for i, role in enumerate(roles):
+            y, x = divmod(i,width*2)
+            off = blocks[y//2*width+x//2]*16+(y%2)*8+(x%2)*2
+            tiles = tuple(metatiles[off+j] for j in (0,1,4,5))
+            for tile, expected_role in ((0x14,2),(0x40,13)):
+                assert (tile in tiles) == (role == expected_role)
+                counts[tile] += tile in tiles
+        assert counts == ({0x14:88,0x40:52} if name == 'SilverCaveRoom2' else {0x14:0,0x40:0})
+
+
+def test_385e_missing_silver_selector_reproduces_static_waterfall():
+    broken = src().replace('    cp JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID\n    jr nz, .waterfallChecksumReady380G',
+                           '    jr nz, .waterfallChecksumReady380G',1)
+    assert broken != src() and inspect(broken)
+    model = WaterfallSource(broken)
+    glyph = glyph_for_map(202)
+    mem = model.memory(202,glyph)
+    for _ in range(57): model.frame(mem)
+    assert mem['W2_MortarWaterfallAnimPhase'] == 8
+    assert bytes(mem[0x9400+i] for i in range(16)) == glyph
+
+
+@pytest.mark.parametrize('ident', [197,198,199,200,201,203,204])
+def test_385e_other_silver_maps_do_not_run_cave_animator(ident):
+    model = WaterfallSource(src())
+    mem = model.memory(ident,glyph_for_map(202),W2_MortarWaterfallAnimPhase=16)
+    before = mem.copy()
+    assert model.frame(mem) is None and mem == before

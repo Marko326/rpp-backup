@@ -101,7 +101,7 @@ def audit(root: Path) -> list[str]:
     apply=code.split('JohtoEscapeApply374G::',1)[-1]
     ck('call JohtoEscapeAllowed374G' in apply and 'jp nc, SoftReset' in apply,
        'invalid midway state falls to last center')
-    ck(apply.count('FLYWARP_DATA ') == len(COORDS) + 3 + 4 + 1 + 2 + 3,'wrong landing count')
+    ck(apply.count('FLYWARP_DATA ') == len(COORDS) + 3 + 4 + 1 + 2 + 3 + 1,'wrong landing count')
     ck('FLYWARP_DATA 10, 6, 7' in apply and 'FLYWARP_DATA 10, 13, 9' in apply and 'FLYWARP_DATA 10, 13, 10' in apply and 'ld a, JOHTO_ROUTE_26_LOCAL_ID' in apply and 'ld a, JOHTO_ROUTE_23_LOCAL_ID' in apply and 'and $3f\n    or b\n    ld [hl], a' in code, 'Victory Road three outdoor landings and save-bit isolation')
     ck('FLYWARP_DATA JOHTO_BLACKTHORN_CITY_WIDTH, 2, 20' in apply, 'Dragon Den safe landing')
     for coord in ('40, 6, 26', '40, 6, 36'):

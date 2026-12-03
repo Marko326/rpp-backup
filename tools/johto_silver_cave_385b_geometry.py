@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Native Gold approach geometry; separate source masks from live authorization."""
+"""Native Gold geometry reference; runtime authorization separately audited."""
 from pathlib import Path
 import argparse, json, os
 from collections import Counter, deque
@@ -51,7 +51,7 @@ def derive(root, c):
                      'cut_tree_cells':[[i%w,i//w] for i,v in enumerate(r) if v=='CUT_TREE'],
                      'warps':m['warps']}
     with Image.open(stage/'house.gold_96tiles.png') as im: files['house.gold_96tiles.bin']=strict_2bpp(im,96)
-    files['REF385B_geometry.json']=(json.dumps({'status':'OUTER_NATIVE_GEOMETRY_REFERENCE','maps':record,'direct_connections':g['candidate_strips'],'gate_west':g['gate_west']},indent=2,ensure_ascii=False)+'\n').encode()
+    files['REF385B_geometry.json']=(json.dumps({'status':'NATIVE_GEOMETRY_REFERENCE','maps':record,'direct_connections':g['candidate_strips'],'gate_west':g['gate_west']},indent=2,ensure_ascii=False)+'\n').encode()
     return files,record
 
 def audit(root=ROOT, reference=None):
@@ -66,6 +66,6 @@ def main():
         c=source_audit(a.root,a.reference_root);files,rec=derive(a.root,c)
         for n,b in files.items():(a.root/STAGE/n).write_bytes(b)
     rec=audit(a.root,a.reference_root)
-    print('PASS: 4 frozen native geometry tables; land/Surf/Waterfall masks, exact ledge and Cut locations.')
+    print('PASS: 8 frozen native geometry tables; land/Surf/Waterfall masks, exact ledge and Cut locations.')
     for k,r in rec.items():print(k,r['land_directions'],r['surf_directions'],r['waterfall_directions'],len(r['hops']),r['cut_tree_cells'])
 if __name__=='__main__':main()

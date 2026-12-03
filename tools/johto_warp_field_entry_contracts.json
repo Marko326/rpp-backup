@@ -1896,6 +1896,46 @@
       "source_reference": "data/johto_silver_cave_stage/REF385A_source_contract.json",
       "audit_test_file": "tools/tests/test_ref385c_silver_live.py",
       "audit_test_function": "test_live_silver"
+    },
+    {
+      "stable_id": 201,
+      "bike_policy": "FLOOR_ONLY_CAVE",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "DARK_CAVE",
+      "warp_arrival_review": "Gold exact target ordinals; cave/door DOWN, directional carpets stationary; center 2F closed",
+      "source_reference": "data/johto_silver_cave_stage/REF385A_source_contract.json",
+      "audit_test_file": "tools/tests/test_ref385c_silver_live.py",
+      "audit_test_function": "test_live_silver"
+    },
+    {
+      "stable_id": 202,
+      "bike_policy": "FLOOR_ONLY_CAVE",
+      "surf_policy": "GOLD_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold exact target ordinals; cave/door DOWN, directional carpets stationary; center 2F closed",
+      "source_reference": "data/johto_silver_cave_stage/REF385A_source_contract.json",
+      "audit_test_file": "tools/tests/test_ref385c_silver_live.py",
+      "audit_test_function": "test_live_silver"
+    },
+    {
+      "stable_id": 203,
+      "bike_policy": "FLOOR_ONLY_CAVE",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold exact target ordinals; cave/door DOWN, directional carpets stationary; center 2F closed",
+      "source_reference": "data/johto_silver_cave_stage/REF385A_source_contract.json",
+      "audit_test_file": "tools/tests/test_ref385c_silver_live.py",
+      "audit_test_function": "test_live_silver"
+    },
+    {
+      "stable_id": 204,
+      "bike_policy": "FLOOR_ONLY_CAVE",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold exact target ordinals; cave/door DOWN, directional carpets stationary; center 2F closed",
+      "source_reference": "data/johto_silver_cave_stage/REF385A_source_contract.json",
+      "audit_test_file": "tools/tests/test_ref385c_silver_live.py",
+      "audit_test_function": "test_live_silver"
     }
   ],
   "approved_route_groups": [
@@ -2427,6 +2467,11 @@
           "to": "JOHTO_SILVER_CAVE_POKECENTER_1F_LOCAL_ID"
         },
         {
+          "from": "JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID"
+        },
+        {
           "from": "JOHTO_SILVER_CAVE_POKECENTER_1F_LOCAL_ID",
           "ordinal": 0,
           "to": "JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID"
@@ -2445,6 +2490,51 @@
           "from": "JOHTO_ROUTE_28_STEEL_WING_HOUSE_LOCAL_ID",
           "ordinal": 1,
           "to": "JOHTO_ROUTE_28_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_SILVER_CAVE_ROOM_3_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_SILVER_CAVE_ROOM_3_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID"
         },
         {
           "from": "JOHTO_VICTORY_ROAD_GATE_LOCAL_ID",

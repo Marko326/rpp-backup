@@ -249,10 +249,10 @@ def main(argv: list[str] | None = None) -> int:
     # not let contradictory staged/disabled-feature expectations block current
     # geometry, Field Move and data audits.
     active_checks = [
-        ('Silver approach shared grass / bike alignment', [sys.executable, 'tools/johto_silver_cave_385d_alignment.py']),
-        ('Silver approach live activation / registered arrivals / Field Moves', [sys.executable, 'tools/johto_silver_cave_385c_live.py']),
-        ('Silver approach native field geometry (frozen)', [sys.executable, 'tools/johto_silver_cave_385b_geometry.py', '--root', '.']),
-        ('Silver approach Gold/Crystal source and seam geometry',
+        ('Silver Cave shared grass / bike / Flash alignment', [sys.executable, 'tools/johto_silver_cave_385d_alignment.py']),
+        ('Silver Cave live activation / registered arrivals / Field Moves', [sys.executable, 'tools/johto_silver_cave_385c_live.py']),
+        ('Silver Cave native field geometry (frozen)', [sys.executable, 'tools/johto_silver_cave_385b_geometry.py', '--root', '.']),
+        ('Silver Cave family Gold/Crystal source and candidate seam geometry',
          [sys.executable, 'tools/johto_silver_cave_385a_stage.py', '--root', '.']),
         ('League entry scenes / shutters / room signs', [sys.executable, 'tools/johto_league_384g_entry_audit.py', '--root', '.']),
         ('League physical rooms and reciprocal exits', [sys.executable, 'tools/johto_league_384e_audit.py', '--root', '.']),
@@ -381,6 +381,7 @@ def main(argv: list[str] | None = None) -> int:
             'test_ref385b_silver_geometry.py',
             'test_ref385c_silver_live.py',
             'test_ref385d_silver_alignment.py',
+            'test_ref385f_silver_waterfall_current.py',
             'test_johto_active_seam_coverage_gate_291.py',
             'test_johto_gold_outdoor_border_audit_339.py',
             'test_johto_mortar_fixed_column_374y.py',

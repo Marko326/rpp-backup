@@ -1,3 +1,17 @@
+# CLEAN REF-386@ 正式收口安装入口
+
+正式基线：用户已完成385两笔提交，分支 `常规功能备份`，HEAD `15f7a28b5c9952ec859a13b07b260925b770e72a`。以原384及实际385提交对应补丁重建树，使用最新用户选定导出 `REF-385(2).patch`（60文件）作为增量起点。恢复原始用户385F运行内容，不将撤销01恢复的旧维护说明作为现行规范。正式386，模式A。
+
+- `01_REF-385_WORKTREE_to_CLEAN_REF-386_INCREMENTAL.patch`：当前60文件工作区→完整386；`03_HEAD_15f7a28b_to_CLEAN_REF-386_FULL.patch`：干净385 HEAD→同一状态。两者互斥。
+- `02_CLEAN_REF-386_TOOL_REVERSE.patch`：完整386→仅洞内功能；应用后第一笔功能Commit，再 `git apply -R 02_CLEAN_REF-386_TOOL_REVERSE.patch` 恢复工具，第二笔工具Commit。均为REF-386@。已提交的385外围不重复提交。
+- 核对HEAD、`git status --short`及 `git apply --check`。用户自行构建、链接、新MAP（ROM0≥64B）、设备复测、Commit/Push。选定导出无法证明没有未选中的本地差异。
+
+详见 `docs/CLEAN_REF386_FINAL_ACCEPTANCE.md`。
+
+以下为历史记录。
+
+---
+
 # CLEAN REF-385@ 正式收口安装入口
 
 本次仅完成已经开始的模式A第二笔工具提交，不重做第一笔功能。实际第一笔功能提交 HEAD `fbe6e992e39947d534fa2375c3e4db91f093f07f`，分支 `常规功能备份`，版号保持REF-385@；当前未提交基线为用户选择导出的 `REF-385.patch`。第一阶段仅外围四图；洞内专属原版参考、运行和工具归入后续386两笔提交。

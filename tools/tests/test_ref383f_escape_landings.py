@@ -1,4 +1,4 @@
-"""All 28 explicit Johto Dig/Rope payloads; independent reference + runtime assets.
+"""All 29 explicit Johto Dig/Rope payloads; independent reference + runtime assets.
 Static contracts, not execution of a Game Boy ROM.
 """
 from pathlib import Path
@@ -10,6 +10,7 @@ DARK='engine/johto_dark_cave_stage2.asm'
 ICE='engine/johto_ice_path_escape_368d.asm'
 # payload label, original map, map constant, entrance x/y, landing x/y, original target
 ROWS=[
+(COMMON,'silverData385C','SilverCaveOutside','SILVER_CAVE_OUTSIDE',18,11,18,12,'SILVER_CAVE_ROOM_1'),
 (COMMON,'tohjoWestData380C','Route27','ROUTE_27',26,5,26,6,'TOHJO_FALLS'),
 (COMMON,'tohjoEastData380C','Route27','ROUTE_27',36,5,36,6,'TOHJO_FALLS'),
 (COMMON,'victoryData383C','Route26','ROUTE_26',7,5,7,6,'VICTORY_ROAD_GATE'),
@@ -49,7 +50,7 @@ def get_payloads(file,label):
 
 def test_every_explicit_payload_covered():
     expected={(f,l) for f,l,*_ in ROWS}
-    assert sum(len(get_payloads(f,l)) for f,l in expected)==len(ROWS)==28
+    assert sum(len(get_payloads(f,l)) for f,l in expected)==len(ROWS)==29
     for f in (COMMON,DARK,ICE):
         assert len(re.findall(r'^\s*FLYWARP_DATA\s+', (ROOT/f).read_text(),re.M))==sum(r[0]==f for r in ROWS)
 
@@ -63,7 +64,12 @@ def test_reference_and_runtime_landing(file,label,name,const,ix,iy,x,y,target):
     assert len(widths)==1
     w=widths.pop()
     # Inspect actual runtime floor representations, not just hard-coded points.
-    if name in ('Route23','Route26','Route27'):
+    if name == 'SilverCaveOutside':
+        d=ROOT/'data/johto_silver_cave_stage'
+        g=(d/f'{name}.gold_roles.bin').read_bytes()
+        assert g[y*2*w+x]==0
+        runtime=(d/f'{name}.gold.blk').read_bytes()
+    elif name in ('Route23','Route26','Route27'):
         d=ROOT/f'data/johto_{name.lower()}_stage'
         if name=='Route23':
             g=(d/'Route23.gold_roles.bin').read_bytes();mask=(d/'Route23.move_masks.bin').read_bytes()

@@ -99,7 +99,7 @@ class Route27RoleSource:
             # Silver family is audited independently; a foreign call here must
             # never execute in the old Route27/Tohjo cases.
             self.external.add('JohtoSilver385BStep')
-            self.constants.update(JOHTO_ROUTE_28_LOCAL_ID=197, JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID=201)
+            self.constants.update(JOHTO_ROUTE_28_LOCAL_ID=197, JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID=204, JOHTO_SILVER_CAVE_NITE=52)
             self.constants.update(ROUTE26_ROLE_COUNTER=20,JOHTO_ROUTE_26_LOCAL_ID=192,JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID=194,JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID=195,JOHTO_VICTORY_ROAD_GATE_LOCAL_ID=223)
         for raw in source.splitlines():
             line=raw.partition(';')[0].strip()
@@ -367,7 +367,7 @@ def test_380e_static_cave_mount_state(role_source):
         for state in range(4):
             _,carry,_=role_source.run('JohtoStaticCaveSurfMount380E', memory={
                 'wCurMapTileset':tileset,'wWalkBikeSurfState':state})
-            assert carry == (tileset in (40,44) and state==2)
+            assert carry == (tileset in (40,44,52) and state==2)
     for path,label in (('home/overworld.asm','LoadPlayerSpriteGraphics::'),
                        ('engine/menu/summary_return_helpers.asm','Summary_LoadPlayerSpriteGraphicsLCDOff:')):
         routine=(ROOT/path).read_text().split(label,1)[1].split('\n.ridingBike\n',1)[0]

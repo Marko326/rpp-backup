@@ -707,6 +707,34 @@
       "name": "Route 28",
       "town_map_name": "Silver Cave",
       "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID",
+      "role": "named",
+      "name": "Silver Cave",
+      "town_map_name": "Silver Cave",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID",
+      "role": "named",
+      "name": "Silver Cave",
+      "town_map_name": "Silver Cave",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_SILVER_CAVE_ROOM_3_LOCAL_ID",
+      "role": "named",
+      "name": "Silver Cave",
+      "town_map_name": "Silver Cave",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID",
+      "role": "named",
+      "name": "Silver Cave",
+      "town_map_name": "Silver Cave",
+      "floor_tag": "0"
     }
   ]
 }

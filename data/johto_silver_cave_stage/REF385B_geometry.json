@@ -1,5 +1,5 @@
 {
-  "status": "OUTER_NATIVE_GEOMETRY_REFERENCE",
+  "status": "NATIVE_GEOMETRY_REFERENCE",
   "maps": {
     "ROUTE_28": {
       "size_cells": [
@@ -213,6 +213,39 @@
           "target_ordinal": 1,
           "x": 3,
           "y": 7
+        }
+      ]
+    },
+    "SILVER_CAVE_ITEM_ROOMS": {
+      "size_cells": [
+        20,
+        18
+      ],
+      "native_role_counts": {
+        "FLOOR": 287,
+        "UP_WALL": 23,
+        "WALL": 48,
+        "WARP_CARPET_DOWN": 2
+      },
+      "land_directions": 1020,
+      "surf_directions": 0,
+      "waterfall_directions": 0,
+      "hops": [],
+      "cut_tree_cells": [],
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "SILVER_CAVE_ROOM_2",
+          "target_ordinal": 3,
+          "x": 13,
+          "y": 3
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "SILVER_CAVE_ROOM_2",
+          "target_ordinal": 4,
+          "x": 7,
+          "y": 15
         }
       ]
     },
@@ -559,6 +592,315 @@
           "target_ordinal": 1,
           "x": 0,
           "y": 7
+        }
+      ]
+    },
+    "SILVER_CAVE_ROOM_1": {
+      "size_cells": [
+        20,
+        36
+      ],
+      "native_role_counts": {
+        "CAVE": 1,
+        "FLOOR": 365,
+        "HOP_DOWN": 26,
+        "HOP_DOWN_RIGHT": 1,
+        "UP_WALL": 52,
+        "WALL": 272,
+        "WARP_CARPET_DOWN": 3
+      },
+      "land_directions": 1189,
+      "surf_directions": 0,
+      "waterfall_directions": 0,
+      "hops": [
+        [
+          2,
+          6,
+          4,
+          2,
+          8
+        ],
+        [
+          3,
+          6,
+          4,
+          3,
+          8
+        ],
+        [
+          4,
+          6,
+          4,
+          4,
+          8
+        ],
+        [
+          5,
+          6,
+          4,
+          5,
+          8
+        ],
+        [
+          2,
+          10,
+          4,
+          2,
+          12
+        ],
+        [
+          3,
+          10,
+          4,
+          3,
+          12
+        ],
+        [
+          4,
+          10,
+          4,
+          4,
+          12
+        ],
+        [
+          5,
+          10,
+          4,
+          5,
+          12
+        ],
+        [
+          10,
+          14,
+          4,
+          10,
+          16
+        ],
+        [
+          11,
+          14,
+          4,
+          11,
+          16
+        ],
+        [
+          10,
+          16,
+          4,
+          10,
+          18
+        ],
+        [
+          11,
+          16,
+          4,
+          11,
+          18
+        ],
+        [
+          14,
+          20,
+          4,
+          14,
+          22
+        ],
+        [
+          15,
+          20,
+          4,
+          15,
+          22
+        ],
+        [
+          16,
+          20,
+          4,
+          16,
+          22
+        ],
+        [
+          17,
+          20,
+          4,
+          17,
+          22
+        ],
+        [
+          14,
+          24,
+          4,
+          14,
+          26
+        ],
+        [
+          15,
+          24,
+          4,
+          15,
+          26
+        ],
+        [
+          16,
+          24,
+          4,
+          16,
+          26
+        ],
+        [
+          17,
+          24,
+          4,
+          17,
+          26
+        ],
+        [
+          2,
+          26,
+          4,
+          2,
+          28
+        ],
+        [
+          3,
+          26,
+          4,
+          3,
+          28
+        ],
+        [
+          2,
+          30,
+          4,
+          2,
+          32
+        ],
+        [
+          3,
+          30,
+          4,
+          3,
+          32
+        ],
+        [
+          4,
+          30,
+          4,
+          4,
+          32
+        ],
+        [
+          5,
+          30,
+          4,
+          5,
+          32
+        ],
+        [
+          6,
+          30,
+          1,
+          8,
+          30
+        ],
+        [
+          6,
+          30,
+          4,
+          6,
+          32
+        ]
+      ],
+      "cut_tree_cells": [],
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "SILVER_CAVE_OUTSIDE",
+          "target_ordinal": 2,
+          "x": 9,
+          "y": 33
+        },
+        {
+          "role": "CAVE",
+          "target": "SILVER_CAVE_ROOM_2",
+          "target_ordinal": 1,
+          "x": 15,
+          "y": 1
+        }
+      ]
+    },
+    "SILVER_CAVE_ROOM_2": {
+      "size_cells": [
+        30,
+        36
+      ],
+      "native_role_counts": {
+        "CAVE": 3,
+        "FLOOR": 407,
+        "UP_WALL": 52,
+        "WALL": 470,
+        "WARP_CARPET_DOWN": 8,
+        "WATER": 88,
+        "WATERFALL": 52
+      },
+      "land_directions": 1470,
+      "surf_directions": 248,
+      "waterfall_directions": 124,
+      "hops": [],
+      "cut_tree_cells": [],
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "SILVER_CAVE_ROOM_1",
+          "target_ordinal": 2,
+          "x": 17,
+          "y": 31
+        },
+        {
+          "role": "CAVE",
+          "target": "SILVER_CAVE_ROOM_3",
+          "target_ordinal": 1,
+          "x": 11,
+          "y": 5
+        },
+        {
+          "role": "CAVE",
+          "target": "SILVER_CAVE_ITEM_ROOMS",
+          "target_ordinal": 1,
+          "x": 13,
+          "y": 21
+        },
+        {
+          "role": "CAVE",
+          "target": "SILVER_CAVE_ITEM_ROOMS",
+          "target_ordinal": 2,
+          "x": 23,
+          "y": 3
+        }
+      ]
+    },
+    "SILVER_CAVE_ROOM_3": {
+      "size_cells": [
+        20,
+        36
+      ],
+      "native_role_counts": {
+        "FLOOR": 242,
+        "UP_WALL": 39,
+        "WALL": 437,
+        "WARP_CARPET_DOWN": 2
+      },
+      "land_directions": 892,
+      "surf_directions": 0,
+      "waterfall_directions": 0,
+      "hops": [],
+      "cut_tree_cells": [],
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "SILVER_CAVE_ROOM_2",
+          "target_ordinal": 2,
+          "x": 9,
+          "y": 33
         }
       ]
     }

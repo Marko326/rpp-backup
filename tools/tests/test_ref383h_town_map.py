@@ -42,19 +42,19 @@ def test_eastern_anchors_and_stable_indices():
 def test_active_marker_and_browse_only_alliance():
     fly = (ROOT / "engine/fly_town_map_helpers.asm").read_text()
     entries = rows(fly, "JohtoPilotTownMapEntries::", "JohtoPilotTownMapEntriesEnd::")
-    assert len(entries) == 105
+    assert len(entries) == 109
     assert entries[85:94] == [(116, 156, "JohtoPilotRoute27Name")] * 2 + [
         (108, 152, "JohtoPilotTohjoFallsName")] + [(100, 156, "JohtoPilotRoute26Name")] * 4 + [
         (84, 156, "JohtoPilotVictoryRoadName"), (72, 156, "JohtoPilotRoute23Name")]
     runtime = (ROOT / "engine/johto_pilot_runtime.asm").read_text()
     profiles = runtime.split("JohtoPilotMapProfiles::", 1)[1].split("JohtoPilotMapProfilesEnd::", 1)[0]
     ids = [int(v) for v in re.findall(r"johto_map_profile\s+[01],\s*(\d+),", profiles)]
-    assert len(ids) == 105 and ids[85:94] == [50, 50, 49, 48, 48, 48, 48, 47, 46]
+    assert len(ids) == 109 and ids[85:94] == [50, 50, 49, 48, 48, 48, 48, 47, 46]
     assert 44 not in ids[:101] and ids[94:101] == [45]*7 and entries[94:101] == [(60, 156, "JohtoPilotIndigoPlateauName")]*7
-    assert ids[101:] == [44]*4 and entries[101:] == [(36, 156, "JohtoPilotSilverCave385BName")]*4
+    assert ids[101:] == [44]*8 and entries[101:] == [(36, 156, "JohtoPilotSilverCave385BName")]*8
     constants = (ROOT / "constants/region_map_constants.asm").read_text()
     assert re.search(r"DEF JOHTO_TOWNMAP_LANDMARK_COUNT EQU 51\b", constants)
-    assert re.search(r"DEF NUM_JOHTO_ACTIVE_MAPS EQU 105\b", constants)
+    assert re.search(r"DEF NUM_JOHTO_ACTIVE_MAPS EQU 109\b", constants)
 
 
 def test_browse_legend_fits_and_save_name_stays_flat():

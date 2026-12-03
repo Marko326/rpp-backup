@@ -13,16 +13,18 @@ from johto_route26_381a_stage import audit as audit_381
 
 def test_source_and_seams():
     c=audit(ROOT); g=c['editions']['gold']; m=g['maps']
-    assert [v[2] for v in MAPS]==list(range(197,201))
-    assert sum(len(v['warps']) for v in m.values())==9
-    assert len(g['family_warps'])==7 and len(g['gate_west'])==2
+    assert [v[2] for v in MAPS]==list(range(197,205))
+    assert sum(len(v['warps']) for v in m.values())==18
+    assert len(g['family_warps'])==17 and len(g['gate_west'])==2
     assert [(v['offset_blocks'],v['source_index'],v['destination_index'],v['rows'],v['buffer_bytes']) for v in g['candidate_strips']]==[(-9,137,0,12,390),(9,0,335,9,624)]
     assert g['foot_route_preview']['reachable_seam_rows']==[12,13]
     assert g['foot_route_preview']['outside_rows']==[30,31]
-    assert all(v=={'block_cells':0,'role_cells':0} for v in c['edition_differences'].values())
-    assert c['activation_policy']['cave_mouth']=='closed'
-    assert set(m)=={v[0] for v in MAPS}
-    assert not any(n.startswith(('SilverCaveRoom','SilverCaveItemRooms','cave.','dark_cave.')) for n in c['assets'])
+    assert m['SILVER_CAVE_ROOM_2']['counts']['WATERFALL']==52
+    assert m['SILVER_CAVE_ROOM_2']['counts']['WATER']==88
+    assert c['edition_differences']['SILVER_CAVE_ROOM_1']==c['edition_differences']['SILVER_CAVE_ROOM_2']=={'block_cells':3,'role_cells':3}
+    assert c['activation_policy']['all_eight_maps']=='active'
+    assert c['activation_policy']['cave_mouth']=='open'
+    assert c['activation_policy']['center_2f']=='closed'
 
 
 def test_independent_reference_and_historical_extractor():
@@ -45,7 +47,7 @@ def staged(tmp_path):
     return tmp_path
 
 
-@pytest.mark.parametrize('name',[CONTRACT,'Route28.gold.blk','SilverCaveOutside.gold_roles.bin','Route28.crystal.blk','SilverCavePokecenter1F.gold_roles.bin','house.gold_96tiles.png','kanto.gold_palette_map.asm'])
+@pytest.mark.parametrize('name',[CONTRACT,'Route28.gold.blk','SilverCaveOutside.gold_roles.bin','SilverCaveRoom1.crystal.blk','SilverCaveRoom2.gold_roles.bin','dark_cave.gold_96tiles.png','kanto.gold_palette_map.asm'])
 def test_resource_corruption(staged,name):
     p=staged/STAGE/name;b=p.read_bytes();p.write_bytes(bytes([b[0]^1])+b[1:]);assert p.read_bytes()!=b
     with pytest.raises(ValueError,match='drift'):audit(staged)
@@ -92,8 +94,3 @@ def test_seam_mismatched_row_is_rejected():
     f={f"{v['name']}.gold.blk":(ROOT/STAGE/f"{v['name']}.gold.blk").read_bytes() for v in m.values()}
     g['ROUTE_28'][12*40]='WALL'
     with pytest.raises(ValueError,match='mismatched seam collision'):seam_contract(m,g,f,'gold')
-
-
-def test_cave_reference_cannot_enter_385(staged):
-    p=staged/STAGE/'SilverCaveRoom1.gold.blk'; p.write_bytes(b"deferred")
-    with pytest.raises(ValueError,match='cave-only reference leaked'):audit(staged)
