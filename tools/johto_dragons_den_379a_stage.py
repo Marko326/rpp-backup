@@ -251,7 +251,8 @@ def audit(root, gold=None, overrides=None):
                 'home/rom0_relief_349.asm':['callab JohtoDragonsDenBike379B'],
                 'engine/overworld/johto_whirlpool_376a.asm':['db 10, 20','callab JohtoDragonsDenReverseRole379B'],
                 'engine/johto_ice_path_slide_368f.asm':['cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID','callab JohtoWhirlpoolResume376D'],
-                'color/loadpalettes.asm':['cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID','ld a, JOHTO_DARK_CAVE ; Gold NITE'],
+                'color/loadpalettes.asm':['callab JohtoBGFamily393B'],
+                'color/johto_bg_family_393b.asm':['cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID','ld a, JOHTO_DARK_CAVE ; Gold NITE'],
                 'color/vblank.asm':['cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID'],
                 'engine/johto_escape_374g.asm':['FLYWARP_DATA JOHTO_BLACKTHORN_CITY_WIDTH, 2, 20'],
             }

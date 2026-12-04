@@ -1,3 +1,48 @@
+# CLEAN REF-393@ — 四组地图及楼梯、配色、地点牌正式收口
+
+用户反馈393C看过、无太大问题，并明确要求累计正式收口为两笔提交，不逐版本提交。当前基线为用户上传393A.patch（BASE `b36277e49a0b651101ba37b0aa67f13b13e9bdb6`）加已交付393C累计修正；由388A导出与388/389清理重建正式389源码。未取得手机端Git对象、393C最新完整工作区导出或新MAP；不推定逐项实机测试均通过。
+
+- `01_REF-393C_to_CLEAN_REF-393_INCREMENTAL.patch`：当前393C工作区→完整正式393。
+- `02_CLEAN_REF-393_TOOL_REVERSE.patch`：完整393→仅功能；第一笔功能提交后 `git apply -R 02_CLEAN_REF-393_TOOL_REVERSE.patch` 恢复脚本、测试、离线资料及维护文档，再执行 `chmod +x tools/johto_radio_392a.py`（Git反向恢复新建可执行脚本可能丢失权限），进行第二笔脚本提交。两笔版号均为REF-393@。
+- `03_HEAD_b36277e4_RECONSTRUCTED_to_CLEAN_REF-393_FULL.patch`：重建正式389→完整393；01/03互斥，不能叠加。先核对实际HEAD、工作区及 `git apply --check`；保护未导出的本地修改。
+- 用户自行构建、核对新MAP（ROM0≥64B）及Commit/Push；不使用旧MAP证明新链接余量。
+
+详见 [正式收口记录](docs/CLEAN_REF393_FINAL_ACCEPTANCE.md) 与 [长期开发计划](docs/JOHTO_CONTENT_BACKLOG.md)。
+
+以下开发候选及更早记录为历史。
+
+---
+
+# REF-393C@ — 全活动地图地点牌补漏
+
+01_REF-393B_to_REF-393C_INCREMENTAL.patch用于已应用393B工作区；02_REF-393A_to_REF-393C_FULL_FIX.patch用于仍为393A的工作区（包含393B配色与楼梯修正），二选一，先git apply --check。源自用户393A导出及已交付393B补丁重建，未持有手机端Git对象，不提前清理。
+
+---
+
+# REF-393B@ — 广播塔楼梯与城都背景配色复核
+
+01_REF-393A_to_REF-393B_INCREMENTAL.patch仅用于用户本次导出的393A工作区。先git apply --check，不重复叠加旧累计包，不清理或提交。实际导出BASE b36277e49a0b651101ba37b0aa67f13b13e9bdb6；本地按原导出和清理包重建，未持有该Git对象/新MAP。
+
+---
+
+# REF-393A@ — 连续开发交付
+
+01_REF-392A_to_REF-393A_INCREMENTAL.patch用于已应用392A的工作区；02_REF-389_RECONSTRUCTED_to_REF-393A_FULL.patch用于正式389工作区（包含390A–393A）。两份互斥，先git apply --check。逐批应用验收，不提前清理。最新手机端HEAD及MAP未取得，用户自行编译和验收。详见docs/REF393A_UNDERGROUND.md。
+
+---
+
+# REF-392A@ — 连续开发交付
+
+390A/391A/392A共同验收，不提前清理。01_REF-391A_to_REF-392A_INCREMENTAL.patch用于已应用391A的工作区；02_REF-389_RECONSTRUCTED_to_REF-392A_FULL.patch用于正式389工作区（包含390A+391A+392A）。两份互斥，先git apply --check。未取得手机端最新HEAD/MAP，用户自行编译和验收。详见docs/REF392A_RADIO.md。
+
+---
+
+# REF-391A@ — 连续开发交付
+
+390A与391A共同验收，不提前清理。01_REF-390A_to_REF-391A_INCREMENTAL.patch用于已应用390A的工作区；02_REF-389_RECONSTRUCTED_to_REF-391A_FULL.patch用于重建正式389的工作区（包含390A+391A）。二选一，先git apply --check。未取得手机端最新HEAD及MAP；不冒用重建仓库提交号，用户自行编译和验收。详见docs/REF391A_ROCKET.md。
+
+---
+
 # CLEAN REF-389@ — 浅葱灯塔六层正式收口
 
 用户确认已提交REF-388；使用原388A导出及388清理增量重建正式388源码，未获得实际新HEAD哈希/MAP或389A手机端导出。清理前置为已交付389A源码，用户反馈没问题。模式A双提交。先核对实际HEAD、工作区及 `git apply --check`，保护本地额外差异。

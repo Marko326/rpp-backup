@@ -1,0 +1,709 @@
+{
+  "assets": {
+    "RuinsOfAlphAerodactylChamber.gold.blk": "1338f5c6dfabcc994aced7a749a429383ba89902fcfa6798383c3b40330c0ecb",
+    "RuinsOfAlphAerodactylChamber.gold_roles.bin": "cf85f3803f59ee964965c69aae46ca16a8d3e712b7b955038725ce4a86208041",
+    "RuinsOfAlphAerodactylChamber.runtime.blk": "765149db593c30431fd8950a2a0001d8b906c3ba73b9ff42af553b9b30e4c737",
+    "RuinsOfAlphAerodactylChamber.runtime_roles.bin": "da94bedff905e3ecccaad3c379a96272441fd9d9971b4ed364c311aeca0d38c3",
+    "RuinsOfAlphHoOhChamber.gold.blk": "1338f5c6dfabcc994aced7a749a429383ba89902fcfa6798383c3b40330c0ecb",
+    "RuinsOfAlphHoOhChamber.gold_roles.bin": "cf85f3803f59ee964965c69aae46ca16a8d3e712b7b955038725ce4a86208041",
+    "RuinsOfAlphHoOhChamber.runtime.blk": "765149db593c30431fd8950a2a0001d8b906c3ba73b9ff42af553b9b30e4c737",
+    "RuinsOfAlphHoOhChamber.runtime_roles.bin": "da94bedff905e3ecccaad3c379a96272441fd9d9971b4ed364c311aeca0d38c3",
+    "RuinsOfAlphInnerChamber.gold.blk": "b5dc01fc3a4045443e8993a34ec5b434a576d5a09770fe63006763cc032e3930",
+    "RuinsOfAlphInnerChamber.gold_roles.bin": "19ef9e88d7c1f9d65e99c0212cf35ba9b12952d8df8d77f28176b90d5d561334",
+    "RuinsOfAlphKabutoChamber.gold.blk": "1338f5c6dfabcc994aced7a749a429383ba89902fcfa6798383c3b40330c0ecb",
+    "RuinsOfAlphKabutoChamber.gold_roles.bin": "cf85f3803f59ee964965c69aae46ca16a8d3e712b7b955038725ce4a86208041",
+    "RuinsOfAlphKabutoChamber.runtime.blk": "765149db593c30431fd8950a2a0001d8b906c3ba73b9ff42af553b9b30e4c737",
+    "RuinsOfAlphKabutoChamber.runtime_roles.bin": "da94bedff905e3ecccaad3c379a96272441fd9d9971b4ed364c311aeca0d38c3",
+    "RuinsOfAlphOmanyteChamber.gold.blk": "1338f5c6dfabcc994aced7a749a429383ba89902fcfa6798383c3b40330c0ecb",
+    "RuinsOfAlphOmanyteChamber.gold_roles.bin": "cf85f3803f59ee964965c69aae46ca16a8d3e712b7b955038725ce4a86208041",
+    "RuinsOfAlphOmanyteChamber.runtime.blk": "765149db593c30431fd8950a2a0001d8b906c3ba73b9ff42af553b9b30e4c737",
+    "RuinsOfAlphOmanyteChamber.runtime_roles.bin": "da94bedff905e3ecccaad3c379a96272441fd9d9971b4ed364c311aeca0d38c3",
+    "RuinsOfAlphResearchCenter.gold.blk": "6a9af100a9dd1a2fb9215b4c92ac7ad971699142a563d6393f47a435908df236",
+    "RuinsOfAlphResearchCenter.gold_roles.bin": "34a0a191407553d6984b71507e884117d85a1aa764cfca4a139a539395bb6251",
+    "facility.gold_96tiles.bin": "d9d7d16ad52440a6d370234517032e8f2e792058b90e251bcc3d1e4fddc10413",
+    "facility.gold_96tiles.png": "320f46a3ca1ed1effdb3aba30cefea4965c9cbccca130d4c7ac61d259ffef464",
+    "facility.gold_collision.asm": "86348f98d244304e92989db183e02591c65def27f5b80f07e17e54cc454443bb",
+    "facility.gold_metatiles.bin": "ecfca5f95c5b05a807858a110a71a05f7f648582febc8dd2398f5359b4d8569e",
+    "facility.gold_palette_map.asm": "ab6cc12598a19bebb274d506900cac1f4c129544fc5683033c0fc5cc44961454",
+    "ruins_of_alph.gold_96tiles.bin": "e19a9a55e509a78ba1d725bd5f0727aebeab03eab052d1bfaf8c75251ede04e3",
+    "ruins_of_alph.gold_96tiles.png": "f5620e3116b3c5bafa6347fddab22562a30cd56704439135d534fdb9dae7a1b0",
+    "ruins_of_alph.gold_collision.asm": "ae5ab2a705554af33f00507e0eb972e6555e018e21ab97e53a643568b71ccde8",
+    "ruins_of_alph.gold_metatiles.bin": "2d021dd2aa63afff546904786c7fcccff38f795fd6d0ea6bb757cab889e8c9c4",
+    "ruins_of_alph.gold_palette_map.asm": "36fea9a56cacc12993f6ff20517415257eb7d629f28e80e3e3478042b465e342"
+  },
+  "maps": {
+    "RUINS_OF_ALPH_AERODACTYL_CHAMBER": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 40,
+        "PIT": 2,
+        "WALL": 36,
+        "WARP_CARPET_DOWN": 2
+      },
+      "id": 111,
+      "name": "RuinsOfAlphAerodactylChamber",
+      "profile": "TILESET_RUINS_OF_ALPH, DUNGEON, LANDMARK_RUINS_OF_ALPH, MUSIC_UNION_CAVE, TRUE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        4,
+        5
+      ],
+      "source": "maps/RuinsOfAlphPuzzleChamber.blk",
+      "tileset": "ruins_of_alph",
+      "used_tiles": [
+        1,
+        2,
+        3,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        20,
+        22,
+        23,
+        26,
+        29,
+        30,
+        31,
+        32,
+        33,
+        35,
+        46,
+        47,
+        49,
+        50,
+        51,
+        56,
+        57,
+        62,
+        63,
+        66,
+        71,
+        72,
+        73,
+        74
+      ],
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "RUINS_OF_ALPH_OUTSIDE",
+          "target_ordinal": 4,
+          "x": 3,
+          "y": 9
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "RUINS_OF_ALPH_OUTSIDE",
+          "target_ordinal": 4,
+          "x": 4,
+          "y": 9
+        },
+        {
+          "role": "PIT",
+          "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+          "target_ordinal": 8,
+          "x": 3,
+          "y": 3
+        },
+        {
+          "role": "PIT",
+          "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+          "target_ordinal": 9,
+          "x": 4,
+          "y": 3
+        }
+      ]
+    },
+    "RUINS_OF_ALPH_HO_OH_CHAMBER": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 40,
+        "PIT": 2,
+        "WALL": 36,
+        "WARP_CARPET_DOWN": 2
+      },
+      "id": 112,
+      "name": "RuinsOfAlphHoOhChamber",
+      "profile": "TILESET_RUINS_OF_ALPH, DUNGEON, LANDMARK_RUINS_OF_ALPH, MUSIC_UNION_CAVE, TRUE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        4,
+        5
+      ],
+      "source": "maps/RuinsOfAlphPuzzleChamber.blk",
+      "tileset": "ruins_of_alph",
+      "used_tiles": [
+        1,
+        2,
+        3,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        20,
+        22,
+        23,
+        26,
+        29,
+        30,
+        31,
+        32,
+        33,
+        35,
+        46,
+        47,
+        49,
+        50,
+        51,
+        56,
+        57,
+        62,
+        63,
+        66,
+        71,
+        72,
+        73,
+        74
+      ],
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "RUINS_OF_ALPH_OUTSIDE",
+          "target_ordinal": 1,
+          "x": 3,
+          "y": 9
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "RUINS_OF_ALPH_OUTSIDE",
+          "target_ordinal": 1,
+          "x": 4,
+          "y": 9
+        },
+        {
+          "role": "PIT",
+          "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+          "target_ordinal": 2,
+          "x": 3,
+          "y": 3
+        },
+        {
+          "role": "PIT",
+          "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+          "target_ordinal": 3,
+          "x": 4,
+          "y": 3
+        }
+      ]
+    },
+    "RUINS_OF_ALPH_INNER_CHAMBER": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 333,
+        "LADDER": 1,
+        "WALL": 226
+      },
+      "id": 113,
+      "name": "RuinsOfAlphInnerChamber",
+      "profile": "TILESET_RUINS_OF_ALPH, DUNGEON, LANDMARK_RUINS_OF_ALPH, MUSIC_RUINS_OF_ALPH_INTERIOR, TRUE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        14
+      ],
+      "source": "maps/RuinsOfAlphInnerChamber.blk",
+      "tileset": "ruins_of_alph",
+      "used_tiles": [
+        1,
+        2,
+        3,
+        6,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        20,
+        22,
+        23,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        38,
+        39,
+        40,
+        41,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        54,
+        55,
+        56,
+        57,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67
+      ],
+      "warps": [
+        {
+          "role": "LADDER",
+          "target": "RUINS_OF_ALPH_OUTSIDE",
+          "target_ordinal": 5,
+          "x": 10,
+          "y": 13
+        },
+        {
+          "role": "FLOOR",
+          "target": "RUINS_OF_ALPH_HO_OH_CHAMBER",
+          "target_ordinal": 3,
+          "x": 3,
+          "y": 15
+        },
+        {
+          "role": "FLOOR",
+          "target": "RUINS_OF_ALPH_HO_OH_CHAMBER",
+          "target_ordinal": 4,
+          "x": 4,
+          "y": 15
+        },
+        {
+          "role": "FLOOR",
+          "target": "RUINS_OF_ALPH_KABUTO_CHAMBER",
+          "target_ordinal": 3,
+          "x": 15,
+          "y": 3
+        },
+        {
+          "role": "FLOOR",
+          "target": "RUINS_OF_ALPH_KABUTO_CHAMBER",
+          "target_ordinal": 4,
+          "x": 16,
+          "y": 3
+        },
+        {
+          "role": "FLOOR",
+          "target": "RUINS_OF_ALPH_OMANYTE_CHAMBER",
+          "target_ordinal": 3,
+          "x": 3,
+          "y": 21
+        },
+        {
+          "role": "FLOOR",
+          "target": "RUINS_OF_ALPH_OMANYTE_CHAMBER",
+          "target_ordinal": 4,
+          "x": 4,
+          "y": 21
+        },
+        {
+          "role": "FLOOR",
+          "target": "RUINS_OF_ALPH_AERODACTYL_CHAMBER",
+          "target_ordinal": 3,
+          "x": 15,
+          "y": 24
+        },
+        {
+          "role": "FLOOR",
+          "target": "RUINS_OF_ALPH_AERODACTYL_CHAMBER",
+          "target_ordinal": 4,
+          "x": 16,
+          "y": 24
+        }
+      ]
+    },
+    "RUINS_OF_ALPH_KABUTO_CHAMBER": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 40,
+        "PIT": 2,
+        "WALL": 36,
+        "WARP_CARPET_DOWN": 2
+      },
+      "id": 109,
+      "name": "RuinsOfAlphKabutoChamber",
+      "profile": "TILESET_RUINS_OF_ALPH, DUNGEON, LANDMARK_RUINS_OF_ALPH, MUSIC_UNION_CAVE, TRUE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        4,
+        5
+      ],
+      "source": "maps/RuinsOfAlphPuzzleChamber.blk",
+      "tileset": "ruins_of_alph",
+      "used_tiles": [
+        1,
+        2,
+        3,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        20,
+        22,
+        23,
+        26,
+        29,
+        30,
+        31,
+        32,
+        33,
+        35,
+        46,
+        47,
+        49,
+        50,
+        51,
+        56,
+        57,
+        62,
+        63,
+        66,
+        71,
+        72,
+        73,
+        74
+      ],
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "RUINS_OF_ALPH_OUTSIDE",
+          "target_ordinal": 2,
+          "x": 3,
+          "y": 9
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "RUINS_OF_ALPH_OUTSIDE",
+          "target_ordinal": 2,
+          "x": 4,
+          "y": 9
+        },
+        {
+          "role": "PIT",
+          "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+          "target_ordinal": 4,
+          "x": 3,
+          "y": 3
+        },
+        {
+          "role": "PIT",
+          "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+          "target_ordinal": 5,
+          "x": 4,
+          "y": 3
+        }
+      ]
+    },
+    "RUINS_OF_ALPH_OMANYTE_CHAMBER": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 40,
+        "PIT": 2,
+        "WALL": 36,
+        "WARP_CARPET_DOWN": 2
+      },
+      "id": 110,
+      "name": "RuinsOfAlphOmanyteChamber",
+      "profile": "TILESET_RUINS_OF_ALPH, DUNGEON, LANDMARK_RUINS_OF_ALPH, MUSIC_UNION_CAVE, TRUE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        4,
+        5
+      ],
+      "source": "maps/RuinsOfAlphPuzzleChamber.blk",
+      "tileset": "ruins_of_alph",
+      "used_tiles": [
+        1,
+        2,
+        3,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        20,
+        22,
+        23,
+        26,
+        29,
+        30,
+        31,
+        32,
+        33,
+        35,
+        46,
+        47,
+        49,
+        50,
+        51,
+        56,
+        57,
+        62,
+        63,
+        66,
+        71,
+        72,
+        73,
+        74
+      ],
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "RUINS_OF_ALPH_OUTSIDE",
+          "target_ordinal": 3,
+          "x": 3,
+          "y": 9
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "RUINS_OF_ALPH_OUTSIDE",
+          "target_ordinal": 3,
+          "x": 4,
+          "y": 9
+        },
+        {
+          "role": "PIT",
+          "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+          "target_ordinal": 6,
+          "x": 3,
+          "y": 3
+        },
+        {
+          "role": "PIT",
+          "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+          "target_ordinal": 7,
+          "x": 4,
+          "y": 3
+        }
+      ]
+    },
+    "RUINS_OF_ALPH_RESEARCH_CENTER": {
+      "border": 0,
+      "border_roles": [
+        "FLOOR",
+        "FLOOR",
+        "FLOOR",
+        "FLOOR"
+      ],
+      "connections": "0",
+      "counts": {
+        "BOOKSHELF": 2,
+        "FLOOR": 37,
+        "WALL": 23,
+        "WARP_CARPET_DOWN": 2
+      },
+      "id": 108,
+      "name": "RuinsOfAlphResearchCenter",
+      "profile": "TILESET_FACILITY, INDOOR, LANDMARK_RUINS_OF_ALPH, MUSIC_UNION_CAVE, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        4,
+        4
+      ],
+      "source": "maps/RuinsOfAlphResearchCenter.blk",
+      "tileset": "facility",
+      "used_tiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        26,
+        27,
+        34,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        54,
+        55,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        72,
+        73,
+        80,
+        82,
+        92,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "RUINS_OF_ALPH_OUTSIDE",
+          "target_ordinal": 6,
+          "x": 2,
+          "y": 7
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "RUINS_OF_ALPH_OUTSIDE",
+          "target_ordinal": 6,
+          "x": 3,
+          "y": 7
+        }
+      ]
+    }
+  },
+  "outside": [
+    [
+      2,
+      17,
+      "RUINS_OF_ALPH_HO_OH_CHAMBER",
+      1
+    ],
+    [
+      14,
+      7,
+      "RUINS_OF_ALPH_KABUTO_CHAMBER",
+      1
+    ],
+    [
+      2,
+      29,
+      "RUINS_OF_ALPH_OMANYTE_CHAMBER",
+      1
+    ],
+    [
+      16,
+      33,
+      "RUINS_OF_ALPH_AERODACTYL_CHAMBER",
+      1
+    ],
+    [
+      10,
+      13,
+      "RUINS_OF_ALPH_INNER_CHAMBER",
+      1
+    ],
+    [
+      17,
+      11,
+      "RUINS_OF_ALPH_RESEARCH_CENTER",
+      1
+    ]
+  ],
+  "roles": [
+    "FLOOR",
+    "WALL",
+    "WATER",
+    "UP_WALL",
+    "LADDER",
+    "TALL_GRASS",
+    "BUOY",
+    "HEADBUTT_TREE",
+    "HOP_DOWN",
+    "HOP_DOWN_LEFT",
+    "CAVE",
+    "DOOR",
+    "WHIRLPOOL",
+    "WATERFALL",
+    "WARP_CARPET_DOWN",
+    "BOOKSHELF",
+    "TOWN_MAP",
+    "WINDOW",
+    "TV",
+    "RADIO",
+    "COUNTER",
+    "PC",
+    "HOP_LEFT",
+    "HOP_RIGHT",
+    "HOP_DOWN_RIGHT",
+    "CUT_TREE",
+    "STAIRCASE",
+    "PIT",
+    "9C"
+  ]
+}

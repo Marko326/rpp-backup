@@ -94,8 +94,8 @@ def audit(root=ROOT,reference=None):
     root=Path(root);stage=root/STAGE;raw=(stage/'source_contract.json').read_bytes()
     req(hashlib.sha256(raw).hexdigest()==CONTRACT_SHA,'league contract drift'); c=json.loads(raw)
     for name,digest in c['assets'].items():req(hashlib.sha256((stage/name).read_bytes()).hexdigest()==digest,'league resource drift '+name)
-    roster=active_ids((root/'data/johto_stable_id_slots.asm').read_text());req(len(roster)==130,'league active count')
-    runtime=(stage/'runtime.asm').read_text();pilot=(root/'engine/johto_pilot_runtime.asm').read_text();routes=registered_routes(pilot);req(len(routes)==len(set(routes))==419,'league Warp count or duplicate')
+    roster=active_ids((root/'data/johto_stable_id_slots.asm').read_text());req(len(roster)==149,'league active count')
+    runtime=(stage/'runtime.asm').read_text();pilot=(root/'engine/johto_pilot_runtime.asm').read_text();routes=registered_routes(pilot);req(len(routes)==len(set(routes))==488,'league Warp count or duplicate')
     names={m['key']:m for m in c['rooms']};expected={f'MAP_REGION_JOHTO,{LOBBY},3,MAP_REGION_JOHTO,JOHTO_WILLS_ROOM_LOCAL_ID'}
     symbols=set()
     for m in c['rooms']:

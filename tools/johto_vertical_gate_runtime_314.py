@@ -72,6 +72,7 @@ EXPECTED = {
         ('JOHTO_ROUTE_43_LOCAL_ID', 'PLAYER_DIR_LEFT', '17', '31', '3'),
     ],
     'JohtoVerticalGateArrivalProfiles314': [
+        ('JOHTO_MAHOGANY_TOWN_LOCAL_ID', '11', '7', 'D_DOWN'),
         ('JOHTO_MAHOGANY_TOWN_LOCAL_ID', '9', '1', 'D_DOWN'),
         ('JOHTO_ROUTE_43_MAHOGANY_GATE_LOCAL_ID', '4', '0', 'D_DOWN'),
         ('JOHTO_ROUTE_43_MAHOGANY_GATE_LOCAL_ID', '5', '0', 'D_DOWN'),

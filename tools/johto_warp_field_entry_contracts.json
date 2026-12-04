@@ -2167,6 +2167,215 @@
       "source_reference": "Gold maps/OlivineLighthouse6F.asm",
       "audit_test_file": "tools/tests/test_ref389a_lighthouse.py",
       "audit_test_function": "test_live_lighthouse"
+    },
+    {
+      "stable_id": 108,
+      "map": "JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Stationary carpet/ladder, puzzle branches dormant; exterior down step.",
+      "source_reference": "Gold maps/RuinsOfAlphResearchCenter.asm",
+      "audit_test_file": "tools/tests/test_ref390a_alph.py",
+      "audit_test_function": "test_live_alph"
+    },
+    {
+      "stable_id": 109,
+      "map": "JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Stationary carpet/ladder, puzzle branches dormant; exterior down step.",
+      "source_reference": "Gold maps/RuinsOfAlphKabutoChamber.asm",
+      "audit_test_file": "tools/tests/test_ref390a_alph.py",
+      "audit_test_function": "test_live_alph"
+    },
+    {
+      "stable_id": 110,
+      "map": "JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Stationary carpet/ladder, puzzle branches dormant; exterior down step.",
+      "source_reference": "Gold maps/RuinsOfAlphOmanyteChamber.asm",
+      "audit_test_file": "tools/tests/test_ref390a_alph.py",
+      "audit_test_function": "test_live_alph"
+    },
+    {
+      "stable_id": 111,
+      "map": "JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Stationary carpet/ladder, puzzle branches dormant; exterior down step.",
+      "source_reference": "Gold maps/RuinsOfAlphAerodactylChamber.asm",
+      "audit_test_file": "tools/tests/test_ref390a_alph.py",
+      "audit_test_function": "test_live_alph"
+    },
+    {
+      "stable_id": 112,
+      "map": "JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Stationary carpet/ladder, puzzle branches dormant; exterior down step.",
+      "source_reference": "Gold maps/RuinsOfAlphHoOhChamber.asm",
+      "audit_test_file": "tools/tests/test_ref390a_alph.py",
+      "audit_test_function": "test_live_alph"
+    },
+    {
+      "stable_id": 113,
+      "map": "JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Stationary carpet/ladder, puzzle branches dormant; exterior down step.",
+      "source_reference": "Gold maps/RuinsOfAlphInnerChamber.asm",
+      "audit_test_file": "tools/tests/test_ref390a_alph.py",
+      "audit_test_function": "test_live_alph"
+    },
+    {
+      "stable_id": 87,
+      "map": "JOHTO_MAHOGANY_MART_1F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Stationary carpet/ladder/panel floor; exterior down step.",
+      "source_reference": "Gold maps/MahoganyMart1F.asm",
+      "audit_test_file": "tools/tests/test_ref391a_rocket.py",
+      "audit_test_function": "test_live_rocket"
+    },
+    {
+      "stable_id": 88,
+      "map": "JOHTO_TEAM_ROCKET_BASE_B1F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Stationary carpet/ladder/panel floor; exterior down step.",
+      "source_reference": "Gold maps/TeamRocketBaseB1F.asm",
+      "audit_test_file": "tools/tests/test_ref391a_rocket.py",
+      "audit_test_function": "test_live_rocket"
+    },
+    {
+      "stable_id": 89,
+      "map": "JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Stationary carpet/ladder/panel floor; exterior down step.",
+      "source_reference": "Gold maps/TeamRocketBaseB2F.asm",
+      "audit_test_file": "tools/tests/test_ref391a_rocket.py",
+      "audit_test_function": "test_live_rocket"
+    },
+    {
+      "stable_id": 90,
+      "map": "JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Stationary carpet/ladder/panel floor; exterior down step.",
+      "source_reference": "Gold maps/TeamRocketBaseB3F.asm",
+      "audit_test_file": "tools/tests/test_ref391a_rocket.py",
+      "audit_test_function": "test_live_rocket"
+    },
+    {
+      "stable_id": 179,
+      "map": "JOHTO_RADIO_TOWER_1F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "STAIRCASE destination steps south once; down carpet stationary; city door steps south.",
+      "source_reference": "Gold maps/RadioTower1F.asm",
+      "audit_test_file": "tools/tests/test_ref392a_radio.py",
+      "audit_test_function": "test_live_radio"
+    },
+    {
+      "stable_id": 180,
+      "map": "JOHTO_RADIO_TOWER_2F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "STAIRCASE destination steps south once; down carpet stationary; city door steps south.",
+      "source_reference": "Gold maps/RadioTower2F.asm",
+      "audit_test_file": "tools/tests/test_ref392a_radio.py",
+      "audit_test_function": "test_live_radio"
+    },
+    {
+      "stable_id": 181,
+      "map": "JOHTO_RADIO_TOWER_3F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "STAIRCASE destination steps south once; down carpet stationary; city door steps south.",
+      "source_reference": "Gold maps/RadioTower3F.asm",
+      "audit_test_file": "tools/tests/test_ref392a_radio.py",
+      "audit_test_function": "test_live_radio"
+    },
+    {
+      "stable_id": 182,
+      "map": "JOHTO_RADIO_TOWER_4F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "STAIRCASE destination steps south once; down carpet stationary; city door steps south.",
+      "source_reference": "Gold maps/RadioTower4F.asm",
+      "audit_test_file": "tools/tests/test_ref392a_radio.py",
+      "audit_test_function": "test_live_radio"
+    },
+    {
+      "stable_id": 183,
+      "map": "JOHTO_RADIO_TOWER_5F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "STAIRCASE destination steps south once; down carpet stationary; city door steps south.",
+      "source_reference": "Gold maps/RadioTower5F.asm",
+      "audit_test_file": "tools/tests/test_ref392a_radio.py",
+      "audit_test_function": "test_live_radio"
+    },
+    {
+      "stable_id": 186,
+      "map": "JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Ladders and carpets stationary; north doors step south; elevator closed.",
+      "source_reference": "Gold maps/GoldenrodUnderground.asm",
+      "audit_test_file": "tools/tests/test_ref393a_underground.py",
+      "audit_test_function": "test_live_underground"
+    },
+    {
+      "stable_id": 187,
+      "map": "JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Ladders and carpets stationary; north doors step south; elevator closed.",
+      "source_reference": "Gold maps/GoldenrodUndergroundSwitchRoomEntrances.asm",
+      "audit_test_file": "tools/tests/test_ref393a_underground.py",
+      "audit_test_function": "test_live_underground"
+    },
+    {
+      "stable_id": 188,
+      "map": "JOHTO_GOLDENROD_DEPT_STORE_B1F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Ladders and carpets stationary; north doors step south; elevator closed.",
+      "source_reference": "Gold maps/GoldenrodDeptStoreB1F.asm",
+      "audit_test_file": "tools/tests/test_ref393a_underground.py",
+      "audit_test_function": "test_live_underground"
+    },
+    {
+      "stable_id": 189,
+      "map": "JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Ladders and carpets stationary; north doors step south; elevator closed.",
+      "source_reference": "Gold maps/GoldenrodUndergroundWarehouse.asm",
+      "audit_test_file": "tools/tests/test_ref393a_underground.py",
+      "audit_test_function": "test_live_underground"
     }
   ],
   "approved_route_groups": [
@@ -3237,6 +3446,379 @@
           "from": "JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID",
           "ordinal": 2,
           "to": "JOHTO_OLIVINE_LIGHTHOUSE_5F_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "ref390a_alph",
+      "audit_test_file": "tools/tests/test_ref390a_alph.py",
+      "audit_test_function": "test_live_alph",
+      "rows": [
+        {
+          "from": "JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RUINS_OF_ALPH_LOCAL_ID",
+          "ordinal": 5,
+          "to": "JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RUINS_OF_ALPH_LOCAL_ID",
+          "ordinal": 6,
+          "to": "JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RUINS_OF_ALPH_LOCAL_ID",
+          "ordinal": 7,
+          "to": "JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RUINS_OF_ALPH_LOCAL_ID",
+          "ordinal": 8,
+          "to": "JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RUINS_OF_ALPH_LOCAL_ID",
+          "ordinal": 9,
+          "to": "JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RUINS_OF_ALPH_LOCAL_ID",
+          "ordinal": 10,
+          "to": "JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "ref391a_rocket",
+      "audit_test_file": "tools/tests/test_ref391a_rocket.py",
+      "audit_test_function": "test_live_rocket",
+      "rows": [
+        {
+          "from": "JOHTO_MAHOGANY_TOWN_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_MAHOGANY_MART_1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_MAHOGANY_MART_1F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_MAHOGANY_TOWN_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_MAHOGANY_MART_1F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_MAHOGANY_TOWN_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_MAHOGANY_MART_1F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_TEAM_ROCKET_BASE_B1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TEAM_ROCKET_BASE_B1F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_MAHOGANY_MART_1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TEAM_ROCKET_BASE_B1F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TEAM_ROCKET_BASE_B1F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_TEAM_ROCKET_BASE_B1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_TEAM_ROCKET_BASE_B1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID",
+          "ordinal": 4,
+          "to": "JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "ref392a_radio",
+      "audit_test_file": "tools/tests/test_ref392a_radio.py",
+      "audit_test_function": "test_live_radio",
+      "rows": [
+        {
+          "from": "JOHTO_GOLDENROD_CITY_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_RADIO_TOWER_1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RADIO_TOWER_1F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RADIO_TOWER_1F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RADIO_TOWER_1F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_RADIO_TOWER_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RADIO_TOWER_2F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_RADIO_TOWER_3F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RADIO_TOWER_2F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_RADIO_TOWER_1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RADIO_TOWER_3F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_RADIO_TOWER_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RADIO_TOWER_3F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_RADIO_TOWER_4F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RADIO_TOWER_3F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_RADIO_TOWER_4F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RADIO_TOWER_4F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_RADIO_TOWER_5F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RADIO_TOWER_4F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_RADIO_TOWER_3F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RADIO_TOWER_4F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_RADIO_TOWER_5F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RADIO_TOWER_4F_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_RADIO_TOWER_3F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RADIO_TOWER_5F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_RADIO_TOWER_4F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_RADIO_TOWER_5F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_RADIO_TOWER_4F_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "ref393a_underground",
+      "audit_test_file": "tools/tests/test_ref393a_underground.py",
+      "audit_test_function": "test_live_underground",
+      "rows": [
+        {
+          "from": "JOHTO_GOLDENROD_CITY_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_GOLDENROD_CITY_LOCAL_ID",
+          "ordinal": 4,
+          "to": "JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID",
+          "ordinal": 4,
+          "to": "JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID",
+          "ordinal": 5,
+          "to": "JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID",
+          "ordinal": 4,
+          "to": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID",
+          "ordinal": 5,
+          "to": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID",
+          "ordinal": 6,
+          "to": "JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID",
+          "ordinal": 7,
+          "to": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID",
+          "ordinal": 8,
+          "to": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_GOLDENROD_DEPT_STORE_B1F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_GOLDENROD_DEPT_STORE_B1F_LOCAL_ID"
         }
       ]
     }

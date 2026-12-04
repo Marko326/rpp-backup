@@ -1,0 +1,7 @@
+import os,sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from johto_alph_390a import audit
+
+def test_live_alph():
+    assert len(audit(reference=os.environ.get('RPP_MAP_REFERENCE_ROOT')))==6

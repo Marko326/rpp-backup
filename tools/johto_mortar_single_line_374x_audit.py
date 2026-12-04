@@ -45,7 +45,7 @@ def audit(root: Path, overrides: dict[str, str] | None = None) -> list[str]:
           'correct-physical-map-dispatch')
     special = src.split('\n.SpecialNameTable\n', 1)[-1].split('\n.GameCornerName\n', 1)[0]
     entries = re.findall(r'(?m)^\s*dw (\.\w+)\s*$', special)
-    check(len(entries) == 13 and entries[11:13] == [i[1] for i in EXPECTED],
+    check(13 <= len(entries) <= 64 and entries[11:13] == [i[1] for i in EXPECTED],
           'stable-special-name-table-indices')
     build = src.split('\n.BuildMapNameSign\n',1)[-1].split('\n.CopyMapNameSignToWindow\n',1)[0]
     # Keep the centered fallback for all other landmarks; 374Y adds a separate

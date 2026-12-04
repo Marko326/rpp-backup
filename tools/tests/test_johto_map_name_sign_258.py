@@ -137,7 +137,7 @@ class MapNameSign258Tests(unittest.TestCase):
 
     def test_chamber_routed_to_wrong_floor_fails(self):
         self.mutate('engine/overworld/map_name_sign.asm',
-                    'cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID\n    jp z, .johtoWhirlB2F376M',
+                    'cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID\n    jp z, .johtoWhirlLugia393C',
                     'cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID\n    jp z, .johtoWhirlB1F376M')
         self.expect_fails('popup_floor_JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID')
 
@@ -212,6 +212,29 @@ class MapNameSign258Tests(unittest.TestCase):
         del entry['floor_tag']
         path.write_text(json.dumps(data), encoding='utf-8')
         self.expect_fails('contract_policy_JOHTO_WHIRL_ISLAND_SE_LOCAL_ID')
+
+    def test_alph_chamber_cannot_collapse_to_outdoor_identity(self):
+        self.mutate('engine/overworld/map_name_sign.asm',
+                    'cp JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID\n    jp z, .johtoAlphKabuto393C',
+                    'cp JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID\n    jp z, .johtoRuins')
+        self.expect_fails('distinct_popup_JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID')
+
+    def test_silver_room_cannot_collapse_to_outside(self):
+        self.mutate('engine/overworld/map_name_sign.asm',
+                    'cp JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID\n    jp z, .johtoSilverRoom2393C',
+                    'cp JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID\n    jp z, .johtoSilver385B')
+        self.expect_fails('distinct_popup_JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID')
+
+    def test_long_popup_is_rejected(self):
+        self.mutate('engine/overworld/map_name_sign.asm',
+                    '.JohtoSilverRoom1393CName: db "Silver Cave Room 1@"',
+                    '.JohtoSilverRoom1393CName: db "Silver Cave Room One@"')
+        self.expect_fails('popup_width_JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID')
+
+    def test_legacy_league_special_index_is_checked(self):
+        self.mutate('engine/overworld/map_name_sign.asm',
+                    'dw .KantoLeagueBRUNO393CName', 'dw .KantoLeagueAGATHA393CName')
+        self.expect_fails('kanto_league_popup_BRUNOS_ROOM')
 
     def test_integrated_migration_report_contains_sign_check(self):
         # Check the main audit has been wired up: use full project rather than

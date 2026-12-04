@@ -1,0 +1,547 @@
+{
+  "assets": {
+    "GoldenrodDeptStoreB1F.gold.blk": "b034a7862d9df80d1a84fd8a0aecce0f98ab4fce96bf0857282d7c1ea51b2d5a",
+    "GoldenrodDeptStoreB1F.gold_roles.bin": "f3e2062d641d3ea7d8627b9a1d0da56ef19f2b8d6ef3fee4d7e77af7a2374c9e",
+    "GoldenrodDeptStoreB1F.runtime.blk": "0a9f65422ece8b7f74a4dcbe691b34938f17ce0fddfca246a2f05079d9a3e1f4",
+    "GoldenrodDeptStoreB1F.runtime_roles.bin": "9b015cf8351f241e387b031b93db82ec092d7168aaf4727cc3877b72fd991b9a",
+    "GoldenrodUnderground.gold.blk": "0db6e87fa45884815d5d0b6120e075e35ac79e3bcceb7aba8a821206942520ff",
+    "GoldenrodUnderground.gold_roles.bin": "b92aca1e5bac87c84ac7249fffa3ff4b0a3f35f996ca320e8e34940a3d62596e",
+    "GoldenrodUndergroundSwitchRoomEntrances.gold.blk": "98a04c7e058c911640634485607b2f58a158642307e664390ee2ae4a1fc6b29d",
+    "GoldenrodUndergroundSwitchRoomEntrances.gold_roles.bin": "a5da23141c75388d2904ad71b9478bbc86bdff93b59552b35b018c99aa3c2a73",
+    "GoldenrodUndergroundSwitchRoomEntrances.runtime.blk": "bcda241640ec1ea744c6bd4452b7a7698770cb3b20a0d8c75bc2d2bdaf2bdbfd",
+    "GoldenrodUndergroundSwitchRoomEntrances.runtime_roles.bin": "d165faa21730d1c7608706abf10fb5dbccff86dae2e82114ed47391466bb2abe",
+    "GoldenrodUndergroundWarehouse.gold.blk": "7ff2a934e6d876cf4f18abc7cfcbcb3a7544b51b58dac549a8e9038b16b31d4f",
+    "GoldenrodUndergroundWarehouse.gold_roles.bin": "d32b33724996f611c495bf7b52448eb3b30c16ddf5289134a7647bb2bea9e38f",
+    "elite_four_room.gold_96tiles.bin": "72187554a9a022378287fc3df8962df55eb60b3facb39f805b575b24717a1940",
+    "elite_four_room.gold_96tiles.png": "122af0a00267ee449e2fe32135ee0e85d5c8f1f4f333991b0095941e40a0163d",
+    "elite_four_room.gold_collision.asm": "d8a0df4892df0b3ecc6d5ca0f2ebcc442e6c7e2a2a3d149a7489721ee8ff4372",
+    "elite_four_room.gold_metatiles.bin": "96ad56095184b15521283a50f8922ae911ac15c9df181017e419e96a14975772",
+    "elite_four_room.gold_palette_map.asm": "53d7d06f41fd6dff2ace27eb17851b326269229774cee8a5d1ab38abe4078679",
+    "gate.gold_96tiles.bin": "142aca45bc041d048def67067146ad29e65270cd0c8085179d402aff9e8d363a",
+    "gate.gold_96tiles.png": "1c72331214592b2582706b684a9328e813f94f086a8e2e93bfa3f9bf2590d0e8",
+    "gate.gold_collision.asm": "e956a27025aba2b7207afd4235e26f754b3d0511973a3f994fa39cf68e51b3af",
+    "gate.gold_metatiles.bin": "5a80d288f7bbddf7939e61ba2f29ed2cdd5b5def30feb1ff557585dd099a40ad",
+    "gate.gold_palette_map.asm": "20f08e5d018e4778fda69bea1382eeb0347fdd92747a1367075478aba329eeba",
+    "underground.gold_96tiles.bin": "9ecd12dd79a0c21a40d9aba27341530ccf0d08b43be4c51213a5df7cad11635a",
+    "underground.gold_96tiles.png": "9e92a97bbdf9d50f24676fa21d344e512c3061e561a8b221ac1afcebb99b196c",
+    "underground.gold_collision.asm": "b0fc5e4f921a79de4651ad2b6b333596b45fe5163c1dc9ad68b137fc6d650680",
+    "underground.gold_metatiles.bin": "bbb7b696b35e31131ae61348874fe8082a1980d10db9d052e16180ce45a5ec48",
+    "underground.gold_palette_map.asm": "9580b36c5d774d306c5b4358741c1f837b97f443fd6c6ca9ab6ca194ca7f5177"
+  },
+  "changes": {
+    "187": [
+      [
+        16,
+        6,
+        45
+      ],
+      [
+        10,
+        6,
+        45
+      ],
+      [
+        2,
+        6,
+        45
+      ],
+      [
+        2,
+        10,
+        45
+      ],
+      [
+        10,
+        10,
+        45
+      ],
+      [
+        16,
+        10,
+        45
+      ],
+      [
+        12,
+        6,
+        42
+      ],
+      [
+        12,
+        8,
+        45
+      ],
+      [
+        6,
+        6,
+        42
+      ],
+      [
+        6,
+        8,
+        45
+      ],
+      [
+        12,
+        10,
+        42
+      ],
+      [
+        12,
+        12,
+        45
+      ],
+      [
+        6,
+        10,
+        42
+      ],
+      [
+        6,
+        12,
+        45
+      ],
+      [
+        18,
+        10,
+        42
+      ],
+      [
+        18,
+        12,
+        45
+      ]
+    ],
+    "188": [
+      [
+        16,
+        4,
+        13
+      ],
+      [
+        10,
+        8,
+        13
+      ]
+    ]
+  },
+  "maps": {
+    "GOLDENROD_DEPT_STORE_B1F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 186,
+        "LADDER": 1,
+        "WALL": 171,
+        "WARP_CARPET_UP": 2
+      },
+      "id": 188,
+      "name": "GoldenrodDeptStoreB1F",
+      "profile": "TILESET_UNDERGROUND, DUNGEON, LANDMARK_GOLDENROD_CITY, MUSIC_GOLDENROD_CITY, TRUE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/GoldenrodDeptStoreB1F.blk",
+      "tileset": "underground",
+      "used_tiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        16,
+        18,
+        19,
+        20,
+        21,
+        44,
+        45,
+        60,
+        61,
+        67,
+        68,
+        83,
+        84
+      ],
+      "warps": [
+        {
+          "role": "LADDER",
+          "target": "GOLDENROD_UNDERGROUND_WAREHOUSE",
+          "target_ordinal": 3,
+          "x": 17,
+          "y": 2
+        },
+        {
+          "role": "WARP_CARPET_UP",
+          "target": "GOLDENROD_DEPT_STORE_ELEVATOR",
+          "target_ordinal": 1,
+          "x": 9,
+          "y": 4
+        },
+        {
+          "role": "WARP_CARPET_UP",
+          "target": "GOLDENROD_DEPT_STORE_ELEVATOR",
+          "target_ordinal": 2,
+          "x": 10,
+          "y": 4
+        }
+      ]
+    },
+    "GOLDENROD_UNDERGROUND": {
+      "border": 0,
+      "border_roles": [
+        "FLOOR",
+        "FLOOR",
+        "FLOOR",
+        "FLOOR"
+      ],
+      "connections": "0",
+      "counts": {
+        "COUNTER": 23,
+        "DOOR": 1,
+        "FLOOR": 205,
+        "LADDER": 3,
+        "WALL": 846,
+        "WARP_CARPET_DOWN": 2
+      },
+      "id": 186,
+      "name": "GoldenrodUnderground",
+      "profile": "TILESET_GATE, DUNGEON, LANDMARK_GOLDENROD_CITY, MUSIC_UNION_CAVE, TRUE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        15,
+        18
+      ],
+      "source": "maps/GoldenrodUnderground.blk",
+      "tileset": "gate",
+      "used_tiles": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        36,
+        37,
+        53,
+        56,
+        57,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93
+      ],
+      "warps": [
+        {
+          "role": "LADDER",
+          "target": "GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES",
+          "target_ordinal": 7,
+          "x": 3,
+          "y": 2
+        },
+        {
+          "role": "LADDER",
+          "target": "GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES",
+          "target_ordinal": 4,
+          "x": 3,
+          "y": 34
+        },
+        {
+          "role": "DOOR",
+          "target": "GOLDENROD_UNDERGROUND",
+          "target_ordinal": 4,
+          "x": 18,
+          "y": 6
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "GOLDENROD_UNDERGROUND",
+          "target_ordinal": 3,
+          "x": 21,
+          "y": 31
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "GOLDENROD_UNDERGROUND",
+          "target_ordinal": 3,
+          "x": 22,
+          "y": 31
+        },
+        {
+          "role": "LADDER",
+          "target": "GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES",
+          "target_ordinal": 1,
+          "x": 22,
+          "y": 27
+        }
+      ]
+    },
+    "GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "DOOR": 2,
+        "FLOOR": 293,
+        "LADDER": 3,
+        "WALL": 778,
+        "WARP_CARPET_DOWN": 4
+      },
+      "id": 187,
+      "name": "GoldenrodUndergroundSwitchRoomEntrances",
+      "profile": "TILESET_ELITE_FOUR_ROOM, DUNGEON, LANDMARK_GOLDENROD_CITY, MUSIC_UNION_CAVE, TRUE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        15,
+        18
+      ],
+      "source": "maps/GoldenrodUndergroundSwitchRoomEntrances.blk",
+      "tileset": "elite_four_room",
+      "used_tiles": [
+        0,
+        1,
+        3,
+        4,
+        7,
+        8,
+        16,
+        17,
+        20,
+        23,
+        24,
+        26,
+        37,
+        38,
+        39,
+        42,
+        43,
+        44,
+        45,
+        53,
+        54,
+        55,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "warps": [
+        {
+          "role": "LADDER",
+          "target": "GOLDENROD_UNDERGROUND",
+          "target_ordinal": 6,
+          "x": 23,
+          "y": 3
+        },
+        {
+          "role": "DOOR",
+          "target": "GOLDENROD_UNDERGROUND_WAREHOUSE",
+          "target_ordinal": 1,
+          "x": 22,
+          "y": 10
+        },
+        {
+          "role": "DOOR",
+          "target": "GOLDENROD_UNDERGROUND_WAREHOUSE",
+          "target_ordinal": 2,
+          "x": 23,
+          "y": 10
+        },
+        {
+          "role": "LADDER",
+          "target": "GOLDENROD_UNDERGROUND",
+          "target_ordinal": 2,
+          "x": 5,
+          "y": 25
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "GOLDENROD_CITY",
+          "target_ordinal": 15,
+          "x": 4,
+          "y": 29
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "GOLDENROD_CITY",
+          "target_ordinal": 15,
+          "x": 5,
+          "y": 29
+        },
+        {
+          "role": "LADDER",
+          "target": "GOLDENROD_UNDERGROUND",
+          "target_ordinal": 1,
+          "x": 21,
+          "y": 25
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "GOLDENROD_CITY",
+          "target_ordinal": 14,
+          "x": 20,
+          "y": 29
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "GOLDENROD_CITY",
+          "target_ordinal": 14,
+          "x": 21,
+          "y": 29
+        }
+      ]
+    },
+    "GOLDENROD_UNDERGROUND_WAREHOUSE": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 167,
+        "LADDER": 1,
+        "WALL": 190,
+        "WARP_CARPET_DOWN": 2
+      },
+      "id": 189,
+      "name": "GoldenrodUndergroundWarehouse",
+      "profile": "TILESET_UNDERGROUND, DUNGEON, LANDMARK_GOLDENROD_CITY, MUSIC_UNION_CAVE, TRUE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/GoldenrodUndergroundWarehouse.blk",
+      "tileset": "underground",
+      "used_tiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        16,
+        18,
+        19,
+        20,
+        21,
+        42,
+        43,
+        58,
+        59,
+        67,
+        68,
+        83,
+        84
+      ],
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES",
+          "target_ordinal": 2,
+          "x": 2,
+          "y": 12
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES",
+          "target_ordinal": 3,
+          "x": 3,
+          "y": 12
+        },
+        {
+          "role": "LADDER",
+          "target": "GOLDENROD_DEPT_STORE_B1F",
+          "target_ordinal": 1,
+          "x": 17,
+          "y": 2
+        }
+      ]
+    }
+  },
+  "roles": [
+    "FLOOR",
+    "WALL",
+    "WATER",
+    "UP_WALL",
+    "LADDER",
+    "TALL_GRASS",
+    "BUOY",
+    "HEADBUTT_TREE",
+    "HOP_DOWN",
+    "HOP_DOWN_LEFT",
+    "CAVE",
+    "DOOR",
+    "WHIRLPOOL",
+    "WATERFALL",
+    "WARP_CARPET_DOWN",
+    "BOOKSHELF",
+    "TOWN_MAP",
+    "WINDOW",
+    "TV",
+    "RADIO",
+    "COUNTER",
+    "PC",
+    "HOP_LEFT",
+    "HOP_RIGHT",
+    "HOP_DOWN_RIGHT",
+    "CUT_TREE",
+    "STAIRCASE",
+    "PIT",
+    "9C",
+    "MART_SHELF",
+    "INCENSE_BURNER",
+    "WARP_PANEL",
+    "WARP_CARPET_UP"
+  ]
+}

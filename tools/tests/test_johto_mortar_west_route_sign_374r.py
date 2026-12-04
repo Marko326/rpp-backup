@@ -54,7 +54,7 @@ def test_all_active_map_sign_policies_registered():
     result=audit(ROOT)
     assert result['status']=='PASS_STATIC_ONLY', result['errors']
     contract=json.loads((ROOT/'tools/johto_map_name_sign_contracts.json').read_text())
-    assert len(contract['active_maps'])==130
+    assert len(contract['active_maps'])==149
     assert [row['id'] for row in contract['active_maps'][70:]]==[
         'JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID',
         'JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID',
@@ -100,4 +100,4 @@ def test_all_active_map_sign_policies_registered():
         'JOHTO_SPROUT_TOWER_3F_LOCAL_ID',
         'JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID',
         'JOHTO_ECRUTEAK_TIN_TOWER_BACK_ENTRANCE_LOCAL_ID',
-    ] + [f'JOHTO_TIN_TOWER_{i}F_LOCAL_ID' for i in range(1,10)] + ['JOHTO_TIN_TOWER_ROOF_LOCAL_ID']
+    ] + [f'JOHTO_TIN_TOWER_{i}F_LOCAL_ID' for i in range(1,10)] + ['JOHTO_TIN_TOWER_ROOF_LOCAL_ID'] + [f'JOHTO_OLIVINE_LIGHTHOUSE_{i}F_LOCAL_ID' for i in range(1,7)] + [f'JOHTO_RUINS_OF_ALPH_{k}_LOCAL_ID' for k in ('RESEARCH_CENTER','KABUTO_CHAMBER','OMANYTE_CHAMBER','AERODACTYL_CHAMBER','HO_OH_CHAMBER','INNER_CHAMBER')] + ['JOHTO_MAHOGANY_MART_1F_LOCAL_ID'] + [f'JOHTO_TEAM_ROCKET_BASE_B{i}F_LOCAL_ID' for i in range(1,4)]

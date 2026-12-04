@@ -545,7 +545,7 @@
     {
       "id": "JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID",
       "role": "named",
-      "name": "Whirl Islands",
+      "name": "Lugia Chamber",
       "town_map_name": "Whirl Islands",
       "floor_tag": "MAP_NAME_SIGN_BASEMENT | 2"
     },
@@ -711,28 +711,28 @@
     {
       "id": "JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID",
       "role": "named",
-      "name": "Silver Cave",
+      "name": "Silver Cave Room 1",
       "town_map_name": "Silver Cave",
       "floor_tag": "0"
     },
     {
       "id": "JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID",
       "role": "named",
-      "name": "Silver Cave",
+      "name": "Silver Cave Room 2",
       "town_map_name": "Silver Cave",
       "floor_tag": "0"
     },
     {
       "id": "JOHTO_SILVER_CAVE_ROOM_3_LOCAL_ID",
       "role": "named",
-      "name": "Silver Cave",
+      "name": "Silver Cave Room 3",
       "town_map_name": "Silver Cave",
       "floor_tag": "0"
     },
     {
       "id": "JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID",
       "role": "named",
-      "name": "Silver Cave",
+      "name": "Silver Cave Annex",
       "town_map_name": "Silver Cave",
       "floor_tag": "0"
     },
@@ -760,14 +760,14 @@
     {
       "id": "JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID",
       "role": "named",
-      "name": "Ecruteak City",
+      "name": "Tin Tower Entry",
       "town_map_name": "Ecruteak City",
       "floor_tag": "0"
     },
     {
       "id": "JOHTO_ECRUTEAK_TIN_TOWER_BACK_ENTRANCE_LOCAL_ID",
       "role": "named",
-      "name": "Ecruteak City",
+      "name": "Tin Tower Back",
       "town_map_name": "Ecruteak City",
       "floor_tag": "0"
     },
@@ -882,6 +882,139 @@
       "name": "Lighthouse",
       "town_map_name": "Lighthouse",
       "floor_tag": "6"
+    },
+    {
+      "id": "JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID",
+      "role": "named",
+      "name": "Alph Research Ctr",
+      "town_map_name": "Ruins Of Alph",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID",
+      "role": "named",
+      "name": "Kabuto Chamber",
+      "town_map_name": "Ruins Of Alph",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID",
+      "role": "named",
+      "name": "Omanyte Chamber",
+      "town_map_name": "Ruins Of Alph",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID",
+      "role": "named",
+      "name": "Aerodactyl Chamber",
+      "town_map_name": "Ruins Of Alph",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID",
+      "role": "named",
+      "name": "Ho-Oh Chamber",
+      "town_map_name": "Ruins Of Alph",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID",
+      "role": "named",
+      "name": "Alph Inner Chamber",
+      "town_map_name": "Ruins Of Alph",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_MAHOGANY_MART_1F_LOCAL_ID",
+      "role": "named",
+      "name": "Mahogany Mart",
+      "town_map_name": "Mahogany Town",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_TEAM_ROCKET_BASE_B1F_LOCAL_ID",
+      "role": "named",
+      "name": "Rocket Base",
+      "town_map_name": "Mahogany Town",
+      "floor_tag": "MAP_NAME_SIGN_BASEMENT | 1"
+    },
+    {
+      "id": "JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID",
+      "role": "named",
+      "name": "Rocket Base",
+      "town_map_name": "Mahogany Town",
+      "floor_tag": "MAP_NAME_SIGN_BASEMENT | 2"
+    },
+    {
+      "id": "JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID",
+      "role": "named",
+      "name": "Rocket Base",
+      "town_map_name": "Mahogany Town",
+      "floor_tag": "MAP_NAME_SIGN_BASEMENT | 3"
+    },
+    {
+      "id": "JOHTO_RADIO_TOWER_1F_LOCAL_ID",
+      "role": "named",
+      "name": "Radio Tower",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "1"
+    },
+    {
+      "id": "JOHTO_RADIO_TOWER_2F_LOCAL_ID",
+      "role": "named",
+      "name": "Radio Tower",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "2"
+    },
+    {
+      "id": "JOHTO_RADIO_TOWER_3F_LOCAL_ID",
+      "role": "named",
+      "name": "Radio Tower",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "3"
+    },
+    {
+      "id": "JOHTO_RADIO_TOWER_4F_LOCAL_ID",
+      "role": "named",
+      "name": "Radio Tower",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "4"
+    },
+    {
+      "id": "JOHTO_RADIO_TOWER_5F_LOCAL_ID",
+      "role": "named",
+      "name": "Radio Tower",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "5"
+    },
+    {
+      "id": "JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID",
+      "role": "named",
+      "name": "Underground",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID",
+      "role": "named",
+      "name": "Switch Room",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_GOLDENROD_DEPT_STORE_B1F_LOCAL_ID",
+      "role": "named",
+      "name": "Dept Store",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "$81"
+    },
+    {
+      "id": "JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID",
+      "role": "named",
+      "name": "Warehouse",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "0"
     }
   ]
 }

@@ -101,6 +101,18 @@ def read_active_maps(root: Path) -> list[dict]:
     lighthouse = root/'data/johto_lighthouse_stage/runtime.asm'
     if lighthouse.is_file():
         labels.update(dict(re.findall(r'(?m)^(JohtoOlivineLighthouse[1-6]FRuntimeBlocks)::\s*INCBIN\s+"(data/johto_lighthouse_stage/OlivineLighthouse[1-6]F\.gold\.blk)"', lighthouse.read_text())))
+    alph = root/'data/johto_alph_stage/runtime.asm'
+    if alph.is_file():
+        labels.update(dict(re.findall(r'(?m)^(JohtoRuinsOfAlph\w+(?:Original|Runtime)Blocks)::\s*INCBIN\s+"(data/johto_alph_stage/\w+\.gold\.blk)"', alph.read_text())))
+    rocket = root/'data/johto_rocket_stage/runtime.asm'
+    if rocket.is_file():
+        labels.update(dict(re.findall(r'(?m)^(Johto(?:MahoganyMart1F|TeamRocketBaseB[123]F)(?:Original|Runtime)Blocks)::\s*INCBIN\s+"(data/johto_rocket_stage/\w+\.gold\.blk)"', rocket.read_text())))
+    radio = root/'data/johto_radio_stage/runtime.asm'
+    if radio.is_file():
+        labels.update(dict(re.findall(r'(?m)^(JohtoRadioTower[1-5]F(?:Original|Runtime)Blocks)::\s*INCBIN\s+"(data/johto_radio_stage/\w+\.gold\.blk)"', radio.read_text())))
+    underground = root/'data/johto_goldenrod_underground_stage/runtime.asm'
+    if underground.is_file():
+        labels.update(dict(re.findall(r'(?m)^(JohtoGoldenrod\w+(?:Original|Runtime)Blocks)::\s*INCBIN\s+"(data/johto_goldenrod_underground_stage/\w+\.gold\.blk)"', underground.read_text())))
     section = src.split('JohtoPilotSourceRecords::' , 1)[-1].split('JohtoPilotSourceRecordsEnd::', 1)[0]
     rows = re.findall(r'(?m)^\s*db\s+MAP_REGION_JOHTO\s*,\s*(JOHTO_\w+_LOCAL_ID)\s*,[^\n]*\n\s*dw\s+(\w+)', section)
     if len(rows) != count:

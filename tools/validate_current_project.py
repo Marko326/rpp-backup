@@ -249,6 +249,11 @@ def main(argv: list[str] | None = None) -> int:
     # not let contradictory staged/disabled-feature expectations block current
     # geometry, Field Move and data audits.
     active_checks = [
+        ('Gold/Crystal map BG palette families and live selection', [sys.executable, 'tools/johto_palette_393b.py']),
+        ('Rocket original geometry and one-way panel', [sys.executable, 'tools/johto_rocket_391a.py']),
+        ('Goldenrod Underground original geometry and door policies', [sys.executable, 'tools/johto_underground_393a.py']),
+        ('Radio Tower original geometry and shutter', [sys.executable, 'tools/johto_radio_392a.py']),
+        ('Alph original geometry and unsolved puzzle routing', [sys.executable, 'tools/johto_alph_390a.py']),
         ('Lighthouse original geometry and runtime inventory', [sys.executable, 'tools/johto_lighthouse_389a.py']),
         ('Tin Tower original geometry and runtime inventory', [sys.executable, 'tools/johto_tin_tower_388_source.py']),
         ('Sprout Tower native geometry, Warp and animation', [sys.executable, 'tools/johto_sprout_tower_387a.py']),
@@ -383,6 +388,11 @@ def main(argv: list[str] | None = None) -> int:
             'test_ref387a_sprout_tower.py',
             'test_ref388_tin_tower_source.py',
             'test_ref389a_lighthouse.py',
+            'test_ref390a_alph.py',
+            'test_ref391a_rocket.py',
+            'test_ref392a_radio.py',
+            'test_ref393a_underground.py',
+            'test_ref393b_palette.py',
             'test_ref385a_silver_cave_stage.py',
             'test_ref385b_silver_geometry.py',
             'test_ref385c_silver_live.py',

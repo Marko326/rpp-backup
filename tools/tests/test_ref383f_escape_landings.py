@@ -1,4 +1,4 @@
-"""All 32 explicit Johto Dig/Rope payloads; independent reference + runtime assets.
+"""All 38 explicit Johto Dig/Rope payloads; independent reference + runtime assets.
 Static contracts, not execution of a Game Boy ROM.
 """
 from pathlib import Path
@@ -10,6 +10,12 @@ DARK='engine/johto_dark_cave_stage2.asm'
 ICE='engine/johto_ice_path_escape_368d.asm'
 # payload label, original map, map constant, entrance x/y, landing x/y, original target
 ROWS=[
+(COMMON,'rocketData391A','MahoganyTown','MAHOGANY_TOWN',11,7,11,8,'MAHOGANY_MART_1F'),
+(COMMON,'alphData109390A','RuinsOfAlphOutside','RUINS_OF_ALPH_OUTSIDE',14,7,14,8,'RUINS_OF_ALPH_KABUTO_CHAMBER'),
+(COMMON,'alphData110390A','RuinsOfAlphOutside','RUINS_OF_ALPH_OUTSIDE',2,29,2,30,'RUINS_OF_ALPH_OMANYTE_CHAMBER'),
+(COMMON,'alphData111390A','RuinsOfAlphOutside','RUINS_OF_ALPH_OUTSIDE',16,33,16,34,'RUINS_OF_ALPH_AERODACTYL_CHAMBER'),
+(COMMON,'alphData112390A','RuinsOfAlphOutside','RUINS_OF_ALPH_OUTSIDE',2,17,3,18,'RUINS_OF_ALPH_HO_OH_CHAMBER'),
+(COMMON,'alphData113390A','RuinsOfAlphOutside','RUINS_OF_ALPH_OUTSIDE',10,13,10,14,'RUINS_OF_ALPH_INNER_CHAMBER'),
 (COMMON,'lighthouseData389A','OlivineCity','OLIVINE_CITY',29,27,29,28,'OLIVINE_LIGHTHOUSE_1F'),
 (COMMON,'tinData388A','EcruteakCity','ECRUTEAK_CITY',37,7,37,8,'TIN_TOWER_1F'),
 (COMMON,'sproutData387A','VioletCity','VIOLET_CITY',23,5,23,6,'SPROUT_TOWER_1F'),
@@ -53,7 +59,7 @@ def get_payloads(file,label):
 
 def test_every_explicit_payload_covered():
     expected={(f,l) for f,l,*_ in ROWS}
-    assert sum(len(get_payloads(f,l)) for f,l in expected)==len(ROWS)==32
+    assert sum(len(get_payloads(f,l)) for f,l in expected)==len(ROWS)==38
     for f in (COMMON,DARK,ICE):
         assert len(re.findall(r'^\s*FLYWARP_DATA\s+', (ROOT/f).read_text(),re.M))==sum(r[0]==f for r in ROWS)
 
@@ -62,7 +68,11 @@ def test_reference_and_runtime_landing(file,label,name,const,ix,iy,x,y,target):
     vals=get_payloads(file,label)
     payloads=[(int(WIDTHS.get(w,w)),int(px),int(py)) for w,py,px in vals]
     carpet = name in ('Route23', 'Route34') or (name=='AzaleaTown' and ix==2)
-    assert (x,y)==((ix,iy) if carpet else (ix,iy+1))
+    if label == "alphData112390A":
+        # Ho-Oh door opens onto a south ledge; fixed escape uses adjacent floor.
+        assert (ix,iy,x,y)==(2,17,3,18)
+    else:
+        assert (x,y)==((ix,iy) if carpet else (ix,iy+1))
     widths={w for w,px,py in payloads if (px,py)==(x,y)}
     assert len(widths)==1
     w=widths.pop()

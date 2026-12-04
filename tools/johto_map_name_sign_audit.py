@@ -18,6 +18,34 @@ CONTRACT = 'tools/johto_map_name_sign_contracts.json'
 # A location card can use the host city while the physical room popup uses its
 # own name. Keep these exceptions explicit: never permit an arbitrary mismatch.
 TOWN_MAP_HOST_EXCEPTIONS = {
+    "JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID": ('Alph Research Ctr', 'Ruins Of Alph'),
+    "JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID": ('Kabuto Chamber', 'Ruins Of Alph'),
+    "JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID": ('Omanyte Chamber', 'Ruins Of Alph'),
+    "JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID": ('Aerodactyl Chamber', 'Ruins Of Alph'),
+    "JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID": ('Ho-Oh Chamber', 'Ruins Of Alph'),
+    "JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID": ('Alph Inner Chamber', 'Ruins Of Alph'),
+    "JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID": ('Silver Cave Room 1', 'Silver Cave'),
+    "JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID": ('Silver Cave Room 2', 'Silver Cave'),
+    "JOHTO_SILVER_CAVE_ROOM_3_LOCAL_ID": ('Silver Cave Room 3', 'Silver Cave'),
+    "JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID": ('Silver Cave Annex', 'Silver Cave'),
+    "JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID": ('Tin Tower Entry', 'Ecruteak City'),
+    "JOHTO_ECRUTEAK_TIN_TOWER_BACK_ENTRANCE_LOCAL_ID": ('Tin Tower Back', 'Ecruteak City'),
+    "JOHTO_MAHOGANY_MART_1F_LOCAL_ID": ('Mahogany Mart', 'Mahogany Town'),
+    "JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID": ('Lugia Chamber', 'Whirl Islands'),
+    "JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID": ("Underground", "Goldenrod City"),
+    "JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID": ('Switch Room', 'Goldenrod City'),
+    "JOHTO_GOLDENROD_DEPT_STORE_B1F_LOCAL_ID": ("Dept Store", "Goldenrod City"),
+    "JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID": ("Warehouse", "Goldenrod City"),
+    "JOHTO_RADIO_TOWER_1F_LOCAL_ID": ("Radio Tower", "Goldenrod City"),
+    "JOHTO_RADIO_TOWER_2F_LOCAL_ID": ("Radio Tower", "Goldenrod City"),
+    "JOHTO_RADIO_TOWER_3F_LOCAL_ID": ("Radio Tower", "Goldenrod City"),
+    "JOHTO_RADIO_TOWER_4F_LOCAL_ID": ("Radio Tower", "Goldenrod City"),
+    "JOHTO_RADIO_TOWER_5F_LOCAL_ID": ("Radio Tower", "Goldenrod City"),
+
+    "JOHTO_TEAM_ROCKET_BASE_B1F_LOCAL_ID": ("Rocket Base", "Mahogany Town"),
+    "JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID": ("Rocket Base", "Mahogany Town"),
+    "JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID": ("Rocket Base", "Mahogany Town"),
+
     "JOHTO_TIN_TOWER_ROOF_LOCAL_ID": ("Tin Tower Roof", "Tin Tower"),
     # The existing Silver Cave proxy remains the browse/save anchor.
     'JOHTO_ROUTE_28_LOCAL_ID': ('Route 28', 'Silver Cave'),
@@ -34,6 +62,43 @@ TOWN_MAP_HOST_EXCEPTIONS = {
     'JOHTO_HALL_OF_FAME_LOCAL_ID': ("Hall of Fame", 'Indigo Plateau'),
 }
 
+
+
+
+# These physical landmarks were reviewed independently of the old shared-name
+# roster. Do not allow changing both the dispatch and JSON back to the host name.
+REQUIRED_DISTINCT_393C = {
+    'JOHTO_' + suffix + '_LOCAL_ID' for suffix in (
+        'RUINS_OF_ALPH_RESEARCH_CENTER', 'RUINS_OF_ALPH_KABUTO_CHAMBER',
+        'RUINS_OF_ALPH_OMANYTE_CHAMBER', 'RUINS_OF_ALPH_AERODACTYL_CHAMBER',
+        'RUINS_OF_ALPH_HO_OH_CHAMBER', 'RUINS_OF_ALPH_INNER_CHAMBER',
+        'SILVER_CAVE_ROOM_1', 'SILVER_CAVE_ROOM_2', 'SILVER_CAVE_ROOM_3',
+        'SILVER_CAVE_ITEM_ROOMS', 'ECRUTEAK_TIN_TOWER_ENTRANCE',
+        'ECRUTEAK_TIN_TOWER_BACK_ENTRANCE', 'MAHOGANY_MART_1F',
+        'GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES', 'WHIRL_ISLAND_LUGIA_CHAMBER',
+    )
+}
+KANTO_LEAGUE_393C = (
+    ('LORELEIS_ROOM', 'LORELEI', "Lorelei's Room"),
+    ('BRUNOS_ROOM', 'BRUNO', "Bruno's Room"),
+    ('AGATHAS_ROOM', 'AGATHA', "Agatha's Room"),
+    ('LANCES_ROOM', 'LANCE', "Lance's Room"),
+    ('CHAMPIONS_ROOM', 'CHAMPION', "Champion's Room"),
+    ('HALL_OF_FAME', 'HALL_OF_FAME', 'Hall of Fame'),
+)
+
+
+def rendered_johto_name(name: str, tag: str) -> str:
+    if tag == 'MAP_NAME_SIGN_MORTAR_OUTSIDE':
+        return 'Mt.Mortar Outside'
+    if tag == 'MAP_NAME_SIGN_MORTAR_INSIDE':
+        return 'Mt.Mortar Inside'
+    if tag.startswith('MAP_NAME_SIGN_BASEMENT | '):
+        return f"{name} B{tag.split('|')[1].strip()}F"
+    floor = int(tag[1:], 16) if tag.startswith('$') else int(tag)
+    if not floor:
+        return name
+    return f"{name} {'B' if floor & 0x80 else ''}{floor & 0x7f}F"
 
 
 def section(source: str, label: str, end: str) -> str:
@@ -221,6 +286,47 @@ def audit(root: Path) -> dict:
             else:
                 check('neutral_has_no_named_dispatch_' + ident, ident not in dispatch,
                       f'gate {ident} must inherit previous landmark, not display fallback Johto')
+
+        # Check actual pointer identity, not just the displayed name or a dispatch count.
+        for ident in sorted(REQUIRED_DISTINCT_393C):
+            label = label_targets.get(dispatch.get(ident, ''))
+            name = sign_texts.get(label, '')
+            expected, host = TOWN_MAP_HOST_EXCEPTIONS[ident]
+            check('distinct_popup_' + ident,
+                  label is not None and name_text(name) == name_text(expected) and
+                  sum(label_targets.get(target) == label for target in dispatch.values()) == 1,
+                  'reviewed physical location must own a distinct name pointer, not the host landmark')
+        for entry in maps:
+            if entry['role'] != 'named':
+                continue
+            ident = entry['id']
+            label = label_targets.get(dispatch.get(ident, ''))
+            actual_name = sign_texts.get(label, '').removesuffix('@')
+            tag = returned_floor(dispatch.get(ident, ''))
+            if actual_name and tag is not None:
+                try:
+                    rendered = rendered_johto_name(actual_name, tag)
+                    fits = len(rendered) <= 18
+                except ValueError:
+                    rendered, fits = tag, False
+                check('popup_width_' + ident, fits, f'{rendered!r} must fit 18 interior columns')
+
+        # Legacy Kanto rooms use the established special-name namespace. Verify
+        # the actual map-to-tag lookup and the numeric index-to-string lookup.
+        floor_table = section(sign, '.KnownFloorMapList', '.IsNeutralMap')
+        special_table = section(sign, '.SpecialNameTable', '.GameCornerName')
+        special_labels = re.findall(r'(?m)^\s*dw\s+(\.\w+)\s*$', special_table)
+        for index, (ident, key, name) in enumerate(KANTO_LEAGUE_393C, 13):
+            tag = 'MAP_NAME_SIGN_LEAGUE_' + key
+            label = '.KantoLeague' + key + '393CName'
+            check('kanto_league_popup_' + ident,
+                  re.search(rf'(?m)^DEF {tag} EQU MAP_NAME_SIGN_SPECIAL \| {index}$', sign) is not None and
+                  re.search(rf'(?m)^\s*db {ident}, {tag}\s*\n\s*dw PokemonLeagueName\s*$', floor_table) is not None and
+                  len(re.findall(rf'(?m)^\s*db {ident},', floor_table)) == 1 and
+                  len(special_labels) > index and special_labels[index] == label and
+                  re.search(rf'(?m)^{re.escape(label)}\s*\n\s*db "{re.escape(name)}@"$', sign) is not None and
+                  len(name) <= 18,
+                  f'{ident} must resolve to private tag {index} and render {name!r}')
 
         init = section(sign, '.mapChanged', '.resolveLandmark')
         check('neutral_popup_inherits_previous',
