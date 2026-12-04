@@ -6,6 +6,43 @@ HandleLedges:
     cp MAP_REGION_JOHTO
     jr nz, .original385B
     ld a, [wCurLocalMapID]
+    cp JOHTO_TIN_TOWER_3F_LOCAL_ID
+    jp z, .tinTakeoff0388A
+    cp JOHTO_TIN_TOWER_4F_LOCAL_ID
+    jp z, .tinTakeoff1388A
+    cp JOHTO_TIN_TOWER_5F_LOCAL_ID
+    jp z, .tinTakeoff2388A
+    cp JOHTO_TIN_TOWER_6F_LOCAL_ID
+    jp z, .tinTakeoff3388A
+    cp JOHTO_TIN_TOWER_7F_LOCAL_ID
+    jp z, .tinTakeoff4388A
+    cp JOHTO_TIN_TOWER_8F_LOCAL_ID
+    jp z, .tinTakeoff5388A
+    cp JOHTO_TIN_TOWER_9F_LOCAL_ID
+    jp z, .tinTakeoff6388A
+    jp .notTinTakeoff388A
+.tinTakeoff0388A
+    ld hl, JohtoTinHops0388A
+    jp .ruinsCoordinateHopLookup
+.tinTakeoff1388A
+    ld hl, JohtoTinHops1388A
+    jp .ruinsCoordinateHopLookup
+.tinTakeoff2388A
+    ld hl, JohtoTinHops2388A
+    jp .ruinsCoordinateHopLookup
+.tinTakeoff3388A
+    ld hl, JohtoTinHops3388A
+    jp .ruinsCoordinateHopLookup
+.tinTakeoff4388A
+    ld hl, JohtoTinHops4388A
+    jp .ruinsCoordinateHopLookup
+.tinTakeoff5388A
+    ld hl, JohtoTinHops5388A
+    jp .ruinsCoordinateHopLookup
+.tinTakeoff6388A
+    ld hl, JohtoTinHops6388A
+    jp .ruinsCoordinateHopLookup
+.notTinTakeoff388A
     cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
     jp z, .silverRoom1385C
     cp JOHTO_ROUTE_28_LOCAL_ID
@@ -366,6 +403,43 @@ JohtoSouthHopLandingGuard::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_TIN_TOWER_3F_LOCAL_ID
+    jp z, .tinLanding0388A
+    cp JOHTO_TIN_TOWER_4F_LOCAL_ID
+    jp z, .tinLanding1388A
+    cp JOHTO_TIN_TOWER_5F_LOCAL_ID
+    jp z, .tinLanding2388A
+    cp JOHTO_TIN_TOWER_6F_LOCAL_ID
+    jp z, .tinLanding3388A
+    cp JOHTO_TIN_TOWER_7F_LOCAL_ID
+    jp z, .tinLanding4388A
+    cp JOHTO_TIN_TOWER_8F_LOCAL_ID
+    jp z, .tinLanding5388A
+    cp JOHTO_TIN_TOWER_9F_LOCAL_ID
+    jp z, .tinLanding6388A
+    jp .notTinLanding388A
+.tinLanding0388A
+    ld hl, JohtoTinHops0388A
+    jp .scan
+.tinLanding1388A
+    ld hl, JohtoTinHops1388A
+    jp .scan
+.tinLanding2388A
+    ld hl, JohtoTinHops2388A
+    jp .scan
+.tinLanding3388A
+    ld hl, JohtoTinHops3388A
+    jp .scan
+.tinLanding4388A
+    ld hl, JohtoTinHops4388A
+    jp .scan
+.tinLanding5388A
+    ld hl, JohtoTinHops5388A
+    jp .scan
+.tinLanding6388A
+    ld hl, JohtoTinHops6388A
+    jp .scan
+.notTinLanding388A
     cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
     jp z, .silverRoom1Guard385C
     cp JOHTO_ROUTE_28_LOCAL_ID
@@ -1416,4 +1490,140 @@ JohtoSilverCaveRoom1Hops385C::
     db 5, 30, PLAYER_DIR_DOWN
     db 6, 30, PLAYER_DIR_RIGHT
     db 6, 30, PLAYER_DIR_DOWN
+    db $ff
+
+; REF-388A: only original valid two-cell hop edges.
+JohtoTinHops0388A:
+    db 5, 2, PLAYER_DIR_LEFT
+    db 7, 2, PLAYER_DIR_LEFT
+    db 9, 2, PLAYER_DIR_LEFT
+    db 11, 2, PLAYER_DIR_LEFT
+    db 13, 2, PLAYER_DIR_LEFT
+    db 4, 4, PLAYER_DIR_RIGHT
+    db 6, 4, PLAYER_DIR_RIGHT
+    db 8, 4, PLAYER_DIR_RIGHT
+    db 10, 4, PLAYER_DIR_RIGHT
+    db 12, 4, PLAYER_DIR_RIGHT
+    db 16, 6, PLAYER_DIR_DOWN
+    db 5, 8, PLAYER_DIR_LEFT
+    db 7, 8, PLAYER_DIR_LEFT
+    db 13, 8, PLAYER_DIR_LEFT
+    db 15, 8, PLAYER_DIR_LEFT
+    db 2, 10, PLAYER_DIR_DOWN
+    db 6, 12, PLAYER_DIR_RIGHT
+    db 12, 12, PLAYER_DIR_RIGHT
+    db 7, 14, PLAYER_DIR_LEFT
+    db 13, 14, PLAYER_DIR_LEFT
+    db $ff
+JohtoTinHops1388A:
+    db 8, 2, PLAYER_DIR_RIGHT
+    db 10, 2, PLAYER_DIR_RIGHT
+    db 11, 4, PLAYER_DIR_DOWN
+    db 13, 4, PLAYER_DIR_LEFT
+    db 15, 4, PLAYER_DIR_LEFT
+    db 16, 4, PLAYER_DIR_DOWN
+    db 5, 6, PLAYER_DIR_LEFT
+    db 7, 6, PLAYER_DIR_LEFT
+    db 13, 6, PLAYER_DIR_DOWN
+    db 15, 6, PLAYER_DIR_LEFT
+    db 16, 6, PLAYER_DIR_DOWN
+    db 13, 8, PLAYER_DIR_DOWN
+    db 16, 8, PLAYER_DIR_DOWN
+    db 4, 10, PLAYER_DIR_RIGHT
+    db 6, 10, PLAYER_DIR_RIGHT
+    db 13, 10, PLAYER_DIR_DOWN
+    db 14, 10, PLAYER_DIR_RIGHT
+    db 16, 10, PLAYER_DIR_DOWN
+    db 9, 12, PLAYER_DIR_DOWN
+    db 11, 12, PLAYER_DIR_LEFT
+    db 13, 12, PLAYER_DIR_LEFT
+    db 16, 12, PLAYER_DIR_DOWN
+    db 5, 14, PLAYER_DIR_LEFT
+    db 7, 14, PLAYER_DIR_LEFT
+    db 9, 14, PLAYER_DIR_LEFT
+    db 11, 14, PLAYER_DIR_LEFT
+    db 13, 14, PLAYER_DIR_LEFT
+    db 15, 14, PLAYER_DIR_LEFT
+    db $ff
+JohtoTinHops2388A:
+    db 6, 0, PLAYER_DIR_RIGHT
+    db 8, 0, PLAYER_DIR_RIGHT
+    db 10, 0, PLAYER_DIR_RIGHT
+    db 10, 0, PLAYER_DIR_DOWN
+    db 12, 0, PLAYER_DIR_RIGHT
+    db 14, 0, PLAYER_DIR_RIGHT
+    db 5, 2, PLAYER_DIR_LEFT
+    db 5, 2, PLAYER_DIR_DOWN
+    db 7, 2, PLAYER_DIR_LEFT
+    db 9, 2, PLAYER_DIR_LEFT
+    db 13, 2, PLAYER_DIR_DOWN
+    db 15, 2, PLAYER_DIR_LEFT
+    db 17, 2, PLAYER_DIR_LEFT
+    db 17, 2, PLAYER_DIR_DOWN
+    db 5, 4, PLAYER_DIR_DOWN
+    db 6, 4, PLAYER_DIR_RIGHT
+    db 8, 4, PLAYER_DIR_DOWN
+    db 11, 4, PLAYER_DIR_DOWN
+    db 13, 4, PLAYER_DIR_LEFT
+    db 17, 4, PLAYER_DIR_DOWN
+    db 5, 6, PLAYER_DIR_DOWN
+    db 17, 6, PLAYER_DIR_DOWN
+    db 3, 8, PLAYER_DIR_DOWN
+    db 5, 8, PLAYER_DIR_LEFT
+    db 6, 8, PLAYER_DIR_DOWN
+    db 15, 8, PLAYER_DIR_LEFT
+    db 17, 8, PLAYER_DIR_LEFT
+    db 3, 10, PLAYER_DIR_DOWN
+    db 5, 10, PLAYER_DIR_LEFT
+    db 6, 10, PLAYER_DIR_RIGHT
+    db 6, 10, PLAYER_DIR_DOWN
+    db 10, 10, PLAYER_DIR_RIGHT
+    db 12, 10, PLAYER_DIR_RIGHT
+    db 14, 10, PLAYER_DIR_RIGHT
+    db 16, 10, PLAYER_DIR_DOWN
+    db 3, 12, PLAYER_DIR_DOWN
+    db 6, 12, PLAYER_DIR_RIGHT
+    db 8, 12, PLAYER_DIR_RIGHT
+    db 10, 12, PLAYER_DIR_DOWN
+    db 16, 12, PLAYER_DIR_DOWN
+    db 5, 14, PLAYER_DIR_LEFT
+    db 7, 14, PLAYER_DIR_LEFT
+    db 9, 14, PLAYER_DIR_LEFT
+    db $ff
+JohtoTinHops3388A:
+    db 2, 4, PLAYER_DIR_DOWN
+    db 2, 6, PLAYER_DIR_DOWN
+    db 2, 12, PLAYER_DIR_RIGHT
+    db 4, 12, PLAYER_DIR_RIGHT
+    db 6, 12, PLAYER_DIR_RIGHT
+    db 8, 12, PLAYER_DIR_RIGHT
+    db $ff
+JohtoTinHops4388A:
+    db 11, 0, PLAYER_DIR_LEFT
+    db 13, 0, PLAYER_DIR_LEFT
+    db 10, 2, PLAYER_DIR_RIGHT
+    db 12, 2, PLAYER_DIR_RIGHT
+    db 15, 4, PLAYER_DIR_DOWN
+    db 16, 4, PLAYER_DIR_DOWN
+    db 15, 6, PLAYER_DIR_DOWN
+    db 16, 6, PLAYER_DIR_DOWN
+    db 15, 8, PLAYER_DIR_DOWN
+    db 16, 8, PLAYER_DIR_DOWN
+    db 15, 10, PLAYER_DIR_DOWN
+    db 16, 10, PLAYER_DIR_DOWN
+    db 5, 12, PLAYER_DIR_LEFT
+    db 7, 12, PLAYER_DIR_LEFT
+    db 9, 12, PLAYER_DIR_LEFT
+    db $ff
+JohtoTinHops5388A:
+    db 11, 12, PLAYER_DIR_LEFT
+    db 10, 14, PLAYER_DIR_RIGHT
+    db $ff
+JohtoTinHops6388A:
+    db 11, 12, PLAYER_DIR_LEFT
+    db 13, 12, PLAYER_DIR_LEFT
+    db 15, 12, PLAYER_DIR_LEFT
+    db 10, 14, PLAYER_DIR_RIGHT
+    db 12, 14, PLAYER_DIR_RIGHT
+    db 14, 14, PLAYER_DIR_RIGHT
     db $ff

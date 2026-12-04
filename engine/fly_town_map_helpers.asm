@@ -1,4 +1,4 @@
-; Fly-only helpers kept in expansion bank $35 so the capacity-constrained
+; REF-388A: Fly-only helpers kept in expansion bank $5F so the capacity-constrained
 ; overworld/Town Map/special-warp banks do not need to grow.
 
 
@@ -1105,6 +1105,30 @@ JohtoPilotTownMapEntries::
     dw JohtoPilotSproutTower387AName
     db 74, 93 ; slot111 Sprout Tower
     dw JohtoPilotSproutTower387AName
+    db 60, 76 ; slot112 ECRUTEAK_TIN_TOWER_ENTRANCE
+    dw JohtoPilotEcruteakName
+    db 60, 76 ; slot113 ECRUTEAK_TIN_TOWER_BACK_ENTRANCE
+    dw JohtoPilotEcruteakName
+    db 58, 78 ; slot114 TIN_TOWER_1F
+    dw JohtoPilotTinTower388AName
+    db 58, 78 ; slot115 TIN_TOWER_2F
+    dw JohtoPilotTinTower388AName
+    db 58, 78 ; slot116 TIN_TOWER_3F
+    dw JohtoPilotTinTower388AName
+    db 58, 78 ; slot117 TIN_TOWER_4F
+    dw JohtoPilotTinTower388AName
+    db 58, 78 ; slot118 TIN_TOWER_5F
+    dw JohtoPilotTinTower388AName
+    db 58, 78 ; slot119 TIN_TOWER_6F
+    dw JohtoPilotTinTower388AName
+    db 58, 78 ; slot120 TIN_TOWER_7F
+    dw JohtoPilotTinTower388AName
+    db 58, 78 ; slot121 TIN_TOWER_8F
+    dw JohtoPilotTinTower388AName
+    db 58, 78 ; slot122 TIN_TOWER_9F
+    dw JohtoPilotTinTower388AName
+    db 58, 78 ; slot123 TIN_TOWER_ROOF
+    dw JohtoPilotTinTower388AName
 JohtoPilotTownMapEntriesEnd::
 ASSERT JohtoPilotTownMapEntriesEnd - JohtoPilotTownMapEntries == NUM_JOHTO_ACTIVE_MAPS * 4
 
@@ -1173,6 +1197,18 @@ JohtoPilotTownMapBrowseIndexBySlot:
     db 6 ; slot109
     db 6 ; slot110
     db 6 ; slot111
+    db 21 ; slot112
+    db 21 ; slot113
+    db 22 ; slot114
+    db 22 ; slot115
+    db 22 ; slot116
+    db 22 ; slot117
+    db 22 ; slot118
+    db 22 ; slot119
+    db 22 ; slot120
+    db 22 ; slot121
+    db 22 ; slot122
+    db 22 ; slot123
 JohtoPilotTownMapBrowseIndexBySlotEnd:
 ASSERT JohtoPilotTownMapBrowseIndexBySlotEnd - JohtoPilotTownMapBrowseIndexBySlot == NUM_JOHTO_ACTIVE_MAPS
 
@@ -1359,3 +1395,4 @@ JohtoPilotRoute46Name:: db "Route 46@"
 
 JohtoPilotSilverCave385BName:: db "Silver Cave@"
 JohtoPilotSproutTower387AName:: db "Sprout Tower@"
+JohtoPilotTinTower388AName:: db "Tin Tower@"

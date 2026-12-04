@@ -3049,7 +3049,7 @@ INCLUDE "engine/battle/pay_day_animation.asm"
 SECTION "Bag Pockets", ROMX, BANK[$35]
 INCLUDE "engine/menu/bag_pockets.asm"
 
-SECTION "Fly Town Map Helpers", ROMX, BANK[$35]
+SECTION "Fly Town Map Helpers", ROMX, BANK[$5F]
 INCLUDE "engine/fly_town_map_helpers.asm"
 
 ; FLY-5.62.79: keep Teleport shortcut lookup outside the nearly full Fly Map bank.
@@ -3688,8 +3688,18 @@ JohtoTowerPalette387A::
 INCLUDE "data/johto_sprout_tower_stage/tower.gold_palette_map.asm"
 ASSERT @ - JohtoTowerPalette387A == $60
 
+JohtoTinTraditionalPalette388A::
+INCLUDE "data/johto_tin_tower_stage/traditional_house.gold_palette_map.asm"
+ASSERT @ - JohtoTinTraditionalPalette388A == $60
+
 SECTION "Johto native tower 387A", ROMX, BANK[$5D]
 JohtoTowerRuntimeStart387A::
 INCLUDE "data/johto_sprout_tower_stage/runtime.asm"
 JohtoTowerRuntimeEnd387A::
 ASSERT JohtoTowerRuntimeEnd387A - JohtoTowerRuntimeStart387A <= $2000
+
+SECTION "Johto native Tin Tower 388A", ROMX, BANK[$5E]
+JohtoTinRuntimeStart388A::
+INCLUDE "data/johto_tin_tower_stage/runtime.asm"
+JohtoTinRuntimeEnd388A::
+ASSERT JohtoTinRuntimeEnd388A - JohtoTinRuntimeStart388A <= $3000

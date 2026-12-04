@@ -7,7 +7,7 @@ ASSERT JOHTO_PILOT == 28
 ; P5-002 activates five source-audited outdoor maps; other stable IDs remain gated.
 ASSERT JOHTO_NEW_BARK_LOCAL_ID == 0
 ASSERT JOHTO_ROUTE_29_LOCAL_ID == 1
-ASSERT NUM_JOHTO_ACTIVE_MAPS == 112
+ASSERT NUM_JOHTO_ACTIVE_MAPS == 124
 
 JohtoPilot_GFX:: INCBIN "gfx/tilesets/johto.2bpp"
 JohtoPilot_Block:: INCBIN "gfx/blocksets/johto.bst"
@@ -534,6 +534,54 @@ JohtoSproutTower3FRuntimeDescriptor::
     db JOHTO_SPROUT_TOWER_3F_LOCAL_ID, JOHTO_TOWER, 10, 8
     dw JohtoSproutTower3FRuntimeBlocks
     db BANK(JohtoSproutTower3FRuntimeBlocks)
+JohtoEcruteakTinTowerEntranceRuntimeDescriptor::
+    db JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID, JOHTO_TOWER, 10, 9
+    dw JohtoEcruteakTinTowerEntranceRuntimeBlocks
+    db BANK(JohtoEcruteakTinTowerEntranceRuntimeBlocks)
+JohtoEcruteakTinTowerBackEntranceRuntimeDescriptor::
+    db JOHTO_ECRUTEAK_TIN_TOWER_BACK_ENTRANCE_LOCAL_ID, JOHTO_TRADITIONAL_HOUSE, 4, 4
+    dw JohtoEcruteakTinTowerBackEntranceRuntimeBlocks
+    db BANK(JohtoEcruteakTinTowerBackEntranceRuntimeBlocks)
+JohtoTinTower1FRuntimeDescriptor::
+    db JOHTO_TIN_TOWER_1F_LOCAL_ID, JOHTO_TOWER, 10, 9
+    dw JohtoTinTower1FRuntimeBlocks
+    db BANK(JohtoTinTower1FRuntimeBlocks)
+JohtoTinTower2FRuntimeDescriptor::
+    db JOHTO_TIN_TOWER_2F_LOCAL_ID, JOHTO_TOWER, 10, 9
+    dw JohtoTinTower2FRuntimeBlocks
+    db BANK(JohtoTinTower2FRuntimeBlocks)
+JohtoTinTower3FRuntimeDescriptor::
+    db JOHTO_TIN_TOWER_3F_LOCAL_ID, JOHTO_TOWER, 10, 9
+    dw JohtoTinTower3FRuntimeBlocks
+    db BANK(JohtoTinTower3FRuntimeBlocks)
+JohtoTinTower4FRuntimeDescriptor::
+    db JOHTO_TIN_TOWER_4F_LOCAL_ID, JOHTO_TOWER, 10, 9
+    dw JohtoTinTower4FRuntimeBlocks
+    db BANK(JohtoTinTower4FRuntimeBlocks)
+JohtoTinTower5FRuntimeDescriptor::
+    db JOHTO_TIN_TOWER_5F_LOCAL_ID, JOHTO_TOWER, 10, 9
+    dw JohtoTinTower5FRuntimeBlocks
+    db BANK(JohtoTinTower5FRuntimeBlocks)
+JohtoTinTower6FRuntimeDescriptor::
+    db JOHTO_TIN_TOWER_6F_LOCAL_ID, JOHTO_TOWER, 10, 9
+    dw JohtoTinTower6FRuntimeBlocks
+    db BANK(JohtoTinTower6FRuntimeBlocks)
+JohtoTinTower7FRuntimeDescriptor::
+    db JOHTO_TIN_TOWER_7F_LOCAL_ID, JOHTO_TOWER, 10, 9
+    dw JohtoTinTower7FRuntimeBlocks
+    db BANK(JohtoTinTower7FRuntimeBlocks)
+JohtoTinTower8FRuntimeDescriptor::
+    db JOHTO_TIN_TOWER_8F_LOCAL_ID, JOHTO_TOWER, 10, 9
+    dw JohtoTinTower8FRuntimeBlocks
+    db BANK(JohtoTinTower8FRuntimeBlocks)
+JohtoTinTower9FRuntimeDescriptor::
+    db JOHTO_TIN_TOWER_9F_LOCAL_ID, JOHTO_TOWER, 10, 9
+    dw JohtoTinTower9FRuntimeBlocks
+    db BANK(JohtoTinTower9FRuntimeBlocks)
+JohtoTinTowerRoofRuntimeDescriptor::
+    db JOHTO_TIN_TOWER_ROOF_LOCAL_ID, JOHTO_TOWER, 10, 9
+    dw JohtoTinTowerRoofRuntimeBlocks
+    db BANK(JohtoTinTowerRoofRuntimeBlocks)
 JohtoPilotRuntimeResourceDescriptorsEnd::
 ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_PILOT_RUNTIME_RECORD_SIZE
 
@@ -542,6 +590,30 @@ ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescri
 ; A/flags are not outputs through callab; this does NOT activate a map.
 JohtoPilotGetRuntimeResourceDescriptor::
     ld a, e
+    cp JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID
+    jp z, .tin0388A
+    cp JOHTO_ECRUTEAK_TIN_TOWER_BACK_ENTRANCE_LOCAL_ID
+    jp z, .tin1388A
+    cp JOHTO_TIN_TOWER_1F_LOCAL_ID
+    jp z, .tin2388A
+    cp JOHTO_TIN_TOWER_2F_LOCAL_ID
+    jp z, .tin3388A
+    cp JOHTO_TIN_TOWER_3F_LOCAL_ID
+    jp z, .tin4388A
+    cp JOHTO_TIN_TOWER_4F_LOCAL_ID
+    jp z, .tin5388A
+    cp JOHTO_TIN_TOWER_5F_LOCAL_ID
+    jp z, .tin6388A
+    cp JOHTO_TIN_TOWER_6F_LOCAL_ID
+    jp z, .tin7388A
+    cp JOHTO_TIN_TOWER_7F_LOCAL_ID
+    jp z, .tin8388A
+    cp JOHTO_TIN_TOWER_8F_LOCAL_ID
+    jp z, .tin9388A
+    cp JOHTO_TIN_TOWER_9F_LOCAL_ID
+    jp z, .tin10388A
+    cp JOHTO_TIN_TOWER_ROOF_LOCAL_ID
+    jp z, .tin11388A
     cp JOHTO_SPROUT_TOWER_1F_LOCAL_ID
     jp z, .sprout0387A
     cp JOHTO_SPROUT_TOWER_2F_LOCAL_ID
@@ -975,6 +1047,42 @@ JohtoPilotGetRuntimeResourceDescriptor::
     jp .valid
 .route27Family2380D
     ld hl, JohtoTohjoFallsRuntimeDescriptor380D
+    jp .valid
+.tin0388A
+    ld hl, JohtoEcruteakTinTowerEntranceRuntimeDescriptor
+    jp .valid
+.tin1388A
+    ld hl, JohtoEcruteakTinTowerBackEntranceRuntimeDescriptor
+    jp .valid
+.tin2388A
+    ld hl, JohtoTinTower1FRuntimeDescriptor
+    jp .valid
+.tin3388A
+    ld hl, JohtoTinTower2FRuntimeDescriptor
+    jp .valid
+.tin4388A
+    ld hl, JohtoTinTower3FRuntimeDescriptor
+    jp .valid
+.tin5388A
+    ld hl, JohtoTinTower4FRuntimeDescriptor
+    jp .valid
+.tin6388A
+    ld hl, JohtoTinTower5FRuntimeDescriptor
+    jp .valid
+.tin7388A
+    ld hl, JohtoTinTower6FRuntimeDescriptor
+    jp .valid
+.tin8388A
+    ld hl, JohtoTinTower7FRuntimeDescriptor
+    jp .valid
+.tin9388A
+    ld hl, JohtoTinTower8FRuntimeDescriptor
+    jp .valid
+.tin10388A
+    ld hl, JohtoTinTower9FRuntimeDescriptor
+    jp .valid
+.tin11388A
+    ld hl, JohtoTinTowerRoofRuntimeDescriptor
     jp .valid
 .sprout0387A
     ld hl, JohtoSproutTower1FRuntimeDescriptor

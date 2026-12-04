@@ -4,7 +4,7 @@
 ; dispatcher (the Route31/Violet outdoor seam is preview-only; the gate uses
 ; registered Warps). Runtime blocks and headers remain separate in bank $43.
 ; Format: region (1), stable ID (1), width (1), height (1), source .blk ptr (2), ROM bank (1).
-DEF JOHTO_PILOT_SOURCE_COUNT EQU 112
+DEF JOHTO_PILOT_SOURCE_COUNT EQU 124
 DEF JOHTO_PILOT_SOURCE_RECORD_BYTES EQU 7
 DEF JOHTO_PILOT_SOURCE_CONNECTION_COUNT EQU 58
 DEF JOHTO_PILOT_CONNECTION_BYTES EQU 5
@@ -477,6 +477,42 @@ JohtoPilotSourceRecords::
     db MAP_REGION_JOHTO, JOHTO_SPROUT_TOWER_3F_LOCAL_ID, 10, 8
     dw JohtoSproutTower3FRuntimeBlocks
     db BANK(JohtoSproutTower3FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID, 10, 9
+    dw JohtoEcruteakTinTowerEntranceRuntimeBlocks
+    db BANK(JohtoEcruteakTinTowerEntranceRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_TIN_TOWER_BACK_ENTRANCE_LOCAL_ID, 4, 4
+    dw JohtoEcruteakTinTowerBackEntranceRuntimeBlocks
+    db BANK(JohtoEcruteakTinTowerBackEntranceRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_TIN_TOWER_1F_LOCAL_ID, 10, 9
+    dw JohtoTinTower1FRuntimeBlocks
+    db BANK(JohtoTinTower1FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_TIN_TOWER_2F_LOCAL_ID, 10, 9
+    dw JohtoTinTower2FRuntimeBlocks
+    db BANK(JohtoTinTower2FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_TIN_TOWER_3F_LOCAL_ID, 10, 9
+    dw JohtoTinTower3FRuntimeBlocks
+    db BANK(JohtoTinTower3FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_TIN_TOWER_4F_LOCAL_ID, 10, 9
+    dw JohtoTinTower4FRuntimeBlocks
+    db BANK(JohtoTinTower4FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_TIN_TOWER_5F_LOCAL_ID, 10, 9
+    dw JohtoTinTower5FRuntimeBlocks
+    db BANK(JohtoTinTower5FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_TIN_TOWER_6F_LOCAL_ID, 10, 9
+    dw JohtoTinTower6FRuntimeBlocks
+    db BANK(JohtoTinTower6FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_TIN_TOWER_7F_LOCAL_ID, 10, 9
+    dw JohtoTinTower7FRuntimeBlocks
+    db BANK(JohtoTinTower7FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_TIN_TOWER_8F_LOCAL_ID, 10, 9
+    dw JohtoTinTower8FRuntimeBlocks
+    db BANK(JohtoTinTower8FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_TIN_TOWER_9F_LOCAL_ID, 10, 9
+    dw JohtoTinTower9FRuntimeBlocks
+    db BANK(JohtoTinTower9FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_TIN_TOWER_ROOF_LOCAL_ID, 10, 9
+    dw JohtoTinTowerRoofRuntimeBlocks
+    db BANK(JohtoTinTowerRoofRuntimeBlocks)
 JohtoPilotSourceRecordsEnd::
 ASSERT JohtoPilotSourceRecordsEnd - JohtoPilotSourceRecords == JOHTO_PILOT_SOURCE_COUNT * JOHTO_PILOT_SOURCE_RECORD_BYTES
 

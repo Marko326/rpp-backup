@@ -89,6 +89,9 @@ LoadTilesetPalette:
     jr c, .legacyAssignments385C
     ld hl, JohtoSilverHousePalette385C
     jr z, .silverAssignments385C
+    ld hl, JohtoTinTraditionalPalette388A
+    cp JOHTO_TRADITIONAL_HOUSE
+    jr z, .silverAssignments385C
     ld hl, JohtoSilverCavePalette385C
     cp JOHTO_TOWER
     jr nz, .silverAssignments385C

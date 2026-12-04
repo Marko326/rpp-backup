@@ -243,6 +243,30 @@ JohtoHeaderDescriptors::
     db BANK(JohtoSproutTower2FRuntimeHeader)
     dw JohtoSproutTower3FRuntimeHeader
     db BANK(JohtoSproutTower3FRuntimeHeader)
+    dw JohtoEcruteakTinTowerEntranceRuntimeHeader
+    db BANK(JohtoEcruteakTinTowerEntranceRuntimeHeader)
+    dw JohtoEcruteakTinTowerBackEntranceRuntimeHeader
+    db BANK(JohtoEcruteakTinTowerBackEntranceRuntimeHeader)
+    dw JohtoTinTower1FRuntimeHeader
+    db BANK(JohtoTinTower1FRuntimeHeader)
+    dw JohtoTinTower2FRuntimeHeader
+    db BANK(JohtoTinTower2FRuntimeHeader)
+    dw JohtoTinTower3FRuntimeHeader
+    db BANK(JohtoTinTower3FRuntimeHeader)
+    dw JohtoTinTower4FRuntimeHeader
+    db BANK(JohtoTinTower4FRuntimeHeader)
+    dw JohtoTinTower5FRuntimeHeader
+    db BANK(JohtoTinTower5FRuntimeHeader)
+    dw JohtoTinTower6FRuntimeHeader
+    db BANK(JohtoTinTower6FRuntimeHeader)
+    dw JohtoTinTower7FRuntimeHeader
+    db BANK(JohtoTinTower7FRuntimeHeader)
+    dw JohtoTinTower8FRuntimeHeader
+    db BANK(JohtoTinTower8FRuntimeHeader)
+    dw JohtoTinTower9FRuntimeHeader
+    db BANK(JohtoTinTower9FRuntimeHeader)
+    dw JohtoTinTowerRoofRuntimeHeader
+    db BANK(JohtoTinTowerRoofRuntimeHeader)
 JohtoHeaderDescriptorsEnd::
 ASSERT JohtoHeaderDescriptorsEnd - JohtoHeaderDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_HEADER_DESCRIPTOR_BYTES
 ASSERT JOHTO_HEADER_DESCRIPTOR_BYTES == 3

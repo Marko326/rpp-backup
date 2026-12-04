@@ -391,6 +391,30 @@ UpdateMapNameSign::
     jp z, .johtoLeagueHall384G
     cp JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID
     jp z, .johtoIndigo384C
+    cp JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID
+    jp z, .johtoTinEntrance388A
+    cp JOHTO_ECRUTEAK_TIN_TOWER_BACK_ENTRANCE_LOCAL_ID
+    jp z, .johtoTinEntrance388A
+    cp JOHTO_TIN_TOWER_ROOF_LOCAL_ID
+    jp z, .johtoTinRoof388A
+    cp JOHTO_TIN_TOWER_1F_LOCAL_ID
+    jp z, .johtoTin1F388A
+    cp JOHTO_TIN_TOWER_2F_LOCAL_ID
+    jp z, .johtoTin2F388A
+    cp JOHTO_TIN_TOWER_3F_LOCAL_ID
+    jp z, .johtoTin3F388A
+    cp JOHTO_TIN_TOWER_4F_LOCAL_ID
+    jp z, .johtoTin4F388A
+    cp JOHTO_TIN_TOWER_5F_LOCAL_ID
+    jp z, .johtoTin5F388A
+    cp JOHTO_TIN_TOWER_6F_LOCAL_ID
+    jp z, .johtoTin6F388A
+    cp JOHTO_TIN_TOWER_7F_LOCAL_ID
+    jp z, .johtoTin7F388A
+    cp JOHTO_TIN_TOWER_8F_LOCAL_ID
+    jp z, .johtoTin8F388A
+    cp JOHTO_TIN_TOWER_9F_LOCAL_ID
+    jp z, .johtoTin9F388A
     cp JOHTO_SPROUT_TOWER_1F_LOCAL_ID
     jp z, .johtoSprout1F387A
     cp JOHTO_SPROUT_TOWER_2F_LOCAL_ID
@@ -637,6 +661,50 @@ UpdateMapNameSign::
 .johtoRoute28385B
     ld hl, .JohtoRoute28Name
     ld b, 0
+    ret
+.johtoTinEntrance388A
+    ld hl, .JohtoEcruteakName
+    ld b, 0
+    ret
+.johtoTinRoof388A
+    ld hl, .JohtoTinRoof388AName
+    ld b, 0
+    ret
+.johtoTin1F388A
+    ld hl, .JohtoTinTower388AName
+    ld b, 1
+    ret
+.johtoTin2F388A
+    ld hl, .JohtoTinTower388AName
+    ld b, 2
+    ret
+.johtoTin3F388A
+    ld hl, .JohtoTinTower388AName
+    ld b, 3
+    ret
+.johtoTin4F388A
+    ld hl, .JohtoTinTower388AName
+    ld b, 4
+    ret
+.johtoTin5F388A
+    ld hl, .JohtoTinTower388AName
+    ld b, 5
+    ret
+.johtoTin6F388A
+    ld hl, .JohtoTinTower388AName
+    ld b, 6
+    ret
+.johtoTin7F388A
+    ld hl, .JohtoTinTower388AName
+    ld b, 7
+    ret
+.johtoTin8F388A
+    ld hl, .JohtoTinTower388AName
+    ld b, 8
+    ret
+.johtoTin9F388A
+    ld hl, .JohtoTinTower388AName
+    ld b, 9
     ret
 .johtoSprout1F387A
     ld hl, .JohtoSproutTowerName
@@ -1519,6 +1587,8 @@ UpdateMapNameSign::
 .JohtoLeagueHall384GName: db "Hall of Fame@"
 .JohtoRoute28Name: db "Route 28@"
 .JohtoSilverName: db "Silver Cave@"
+.JohtoTinTower388AName: db "Tin Tower@"
+.JohtoTinRoof388AName: db "Tin Tower Roof@"
 .JohtoSproutTowerName: db "Sprout Tower@"
 .JohtoRoute23Name: db "Route 23@"
 .JohtoRoute27Name: db "Route 27@"

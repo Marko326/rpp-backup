@@ -26,6 +26,8 @@ ClearVariablesOnEnterMap:
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_ECRUTEAK_CITY_LOCAL_ID
+    jr z, .arm380D
     cp JOHTO_ROUTE_28_LOCAL_ID
     jr c, .ordinary385C
     cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID + 1
@@ -43,6 +45,8 @@ ClearVariablesOnEnterMap:
     cp JOHTO_SILVER_HOUSE
     jr z, .arm380D
     cp JOHTO_TOWER
+    jr z, .arm380D
+    cp JOHTO_TRADITIONAL_HOUSE
     jr z, .arm380D
     cp JOHTO_ROUTE23
     jr z, .arm380D

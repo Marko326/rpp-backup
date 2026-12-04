@@ -38,6 +38,8 @@ IsBikeRidingAllowed::
 	dec a ; Johto region=1; same Z flag as cp 1, saving one ROM0 byte
 	jp nz, .legacyBike
 	ld a, [wCurLocalMapID]
+    cp JOHTO_TIN_TOWER_ROOF_LOCAL_ID
+    jp z, .allowed
 	; Gold Dark Cave is CAVE (bike-eligible), despite using the RPP
 	; INDOOR animation flag. Restrict this exception to the two active Dark Cave regions.
     cp JOHTO_ROUTE_28_LOCAL_ID
