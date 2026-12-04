@@ -16,6 +16,20 @@ JohtoBGFamily393B::
     jr .done
 .checkIndoor393B
     ; Same graphics do not imply the same original map environment.
+    cp JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID
+    jr z, .indoor393B
+    cp JOHTO_FAST_SHIP_1F_LOCAL_ID
+    jr z, .indoor393B
+    cp JOHTO_FAST_SHIP_CABINS_NNW_NNE_NE_LOCAL_ID
+    jr z, .indoor393B
+    cp JOHTO_FAST_SHIP_CABINS_SW_SSW_NW_LOCAL_ID
+    jr z, .indoor393B
+    cp JOHTO_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_LOCAL_ID
+    jr z, .indoor393B
+    cp JOHTO_FAST_SHIP_B1F_LOCAL_ID
+    jr z, .indoor393B
+    cp JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID
+    jr z, .indoor393B
     cp JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID
     jr z, .indoor393B
     cp JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID

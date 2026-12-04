@@ -61,8 +61,10 @@ WarpTileIDPointers:
     dw JohtoHouseWarpTileIDs ; JOHTO_ROCKET_UNDERGROUND
     dw JohtoHouseWarpTileIDs ; JOHTO_RADIO_TOWER
     dw JohtoHouseWarpTileIDs ; JOHTO_GOLDENROD_UNDERGROUND_GATE
+    dw JohtoHouseWarpTileIDs ; JOHTO_DEPT_STORE
+    dw JohtoHouseWarpTileIDs ; JOHTO_PORT
 WarpTileIDPointersEnd:
-ASSERT WarpTileIDPointersEnd - WarpTileIDPointers == (JOHTO_GOLDENROD_UNDERGROUND_GATE + 1) * 2
+ASSERT WarpTileIDPointersEnd - WarpTileIDPointers == (JOHTO_PORT + 1) * 2
 OverworldWarpTileIDs:
 	db 27,88,$FF
 ForestGateWarpTileIDs:

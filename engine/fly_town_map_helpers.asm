@@ -1179,6 +1179,38 @@ JohtoPilotTownMapEntries::
     dw JohtoPilotSouthGoldenrodName
     db 108, 60 ; slot148 GOLDENROD_UNDERGROUND_WAREHOUSE
     dw JohtoPilotSouthGoldenrodName
+    db 108, 60 ; slot149 GOLDENROD_DEPT_STORE_1F
+    dw JohtoPilotSouthGoldenrodName
+    db 108, 60 ; slot150 GOLDENROD_DEPT_STORE_2F
+    dw JohtoPilotSouthGoldenrodName
+    db 108, 60 ; slot151 GOLDENROD_DEPT_STORE_3F
+    dw JohtoPilotSouthGoldenrodName
+    db 108, 60 ; slot152 GOLDENROD_DEPT_STORE_4F
+    dw JohtoPilotSouthGoldenrodName
+    db 108, 60 ; slot153 GOLDENROD_DEPT_STORE_5F
+    dw JohtoPilotSouthGoldenrodName
+    db 108, 60 ; slot154 GOLDENROD_DEPT_STORE_6F
+    dw JohtoPilotSouthGoldenrodName
+    db 108, 60 ; slot155 GOLDENROD_DEPT_STORE_ELEVATOR
+    dw JohtoPilotSouthGoldenrodName
+    db 76, 44 ; slot156 OLIVINE_PORT; Johto browse transit anchor
+    dw JohtoPilotOlivineName
+    db 76, 44 ; slot157 OLIVINE_PORT_PASSAGE; Johto browse transit anchor
+    dw JohtoPilotOlivineName
+    db 76, 44 ; slot158 VERMILION_PORT; Johto browse transit anchor
+    dw JohtoPilotVermilionPort395AName
+    db 76, 44 ; slot159 FAST_SHIP_1F; Johto browse transit anchor
+    dw JohtoPilotAqua395AName
+    db 76, 44 ; slot160 FAST_SHIP_CABINS_NNW_NNE_NE; Johto browse transit anchor
+    dw JohtoPilotAqua395AName
+    db 76, 44 ; slot161 FAST_SHIP_CABINS_SW_SSW_NW; Johto browse transit anchor
+    dw JohtoPilotAqua395AName
+    db 76, 44 ; slot162 FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN; Johto browse transit anchor
+    dw JohtoPilotAqua395AName
+    db 76, 44 ; slot163 FAST_SHIP_B1F; Johto browse transit anchor
+    dw JohtoPilotAqua395AName
+    db 76, 44 ; slot164 VERMILION_PORT_PASSAGE; Johto browse transit anchor
+    dw JohtoPilotVermilionPort395AName
 JohtoPilotTownMapEntriesEnd::
 ASSERT JohtoPilotTownMapEntriesEnd - JohtoPilotTownMapEntries == NUM_JOHTO_ACTIVE_MAPS * 4
 
@@ -1284,6 +1316,22 @@ JohtoPilotTownMapBrowseIndexBySlot:
     db 15 ; slot146
     db 15 ; slot147
     db 15 ; slot148
+    db 15 ; slot149
+    db 15 ; slot150
+    db 15 ; slot151
+    db 15 ; slot152
+    db 15 ; slot153
+    db 15 ; slot154
+    db 15 ; slot155
+    db 26 ; slot156
+    db 26 ; slot157
+    db 26 ; slot158
+    db 26 ; slot159
+    db 26 ; slot160
+    db 26 ; slot161
+    db 26 ; slot162
+    db 26 ; slot163
+    db 26 ; slot164
 JohtoPilotTownMapBrowseIndexBySlotEnd:
 ASSERT JohtoPilotTownMapBrowseIndexBySlotEnd - JohtoPilotTownMapBrowseIndexBySlot == NUM_JOHTO_ACTIVE_MAPS
 
@@ -1472,3 +1520,6 @@ JohtoPilotSilverCave385BName:: db "Silver Cave@"
 JohtoPilotSproutTower387AName:: db "Sprout Tower@"
 JohtoPilotTinTower388AName:: db "Tin Tower@"
 JohtoPilotLighthouse389AName:: db "Lighthouse@"
+
+JohtoPilotAqua395AName:: db "S.S. Aqua@"
+JohtoPilotVermilionPort395AName:: db "Vermilion Port@"

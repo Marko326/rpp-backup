@@ -161,9 +161,11 @@ JohtoRoute39RuntimeObjects::
 
 JohtoOlivineRuntimeObjects::
     db $35 ; Gold ocean border, not inland forest
-    db 2 ; Center and Lighthouse
+    db 4 ; Center, Lighthouse, two port passage carpets
     db 21, 13, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold Olivine #1 Center
     db 27, 29, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold Olivine #9 Lighthouse
+    db 27, 19, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #10
+    db 27, 20, 1, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #11
     db 6
     db 11, 17, 1
     db 24, 20, 2

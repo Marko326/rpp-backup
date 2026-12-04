@@ -4,7 +4,7 @@
 ; dispatcher (the Route31/Violet outdoor seam is preview-only; the gate uses
 ; registered Warps). Runtime blocks and headers remain separate in bank $43.
 ; Format: region (1), stable ID (1), width (1), height (1), source .blk ptr (2), ROM bank (1).
-DEF JOHTO_PILOT_SOURCE_COUNT EQU 149
+DEF JOHTO_PILOT_SOURCE_COUNT EQU 165
 DEF JOHTO_PILOT_SOURCE_RECORD_BYTES EQU 7
 DEF JOHTO_PILOT_SOURCE_CONNECTION_COUNT EQU 58
 DEF JOHTO_PILOT_CONNECTION_BYTES EQU 5
@@ -117,12 +117,15 @@ JohtoMtMortarInsideSourceGoldBlocks374N::
 ASSERT @ - JohtoMtMortarInsideSourceGoldBlocks374N == 20 * 27
 ASSERT BANK(JohtoMtMortarInsideSourceGoldBlocks374N) == $54
 POPS
+PUSHS
+SECTION "Johto Mt Mortar source blocks 395A", ROMX, BANK[$64]
 JohtoMtMortar2FSourceGoldBlocks374O::
     INCBIN "data/johto_mount_mortar_stage/MountMortar2FInside.gold.blk"
 ASSERT @ - JohtoMtMortar2FSourceGoldBlocks374O == 20 * 18
 JohtoMtMortarB1FSourceGoldBlocks374O::
     INCBIN "data/johto_mount_mortar_stage/MountMortarB1F.gold.blk"
 ASSERT @ - JohtoMtMortarB1FSourceGoldBlocks374O == 20 * 18
+POPS
 JohtoPilotSourceRecords::
     db MAP_REGION_JOHTO, JOHTO_NEW_BARK_LOCAL_ID, 10, 9
     dw JohtoPilotNewBarkGoldBlocks
@@ -588,6 +591,54 @@ JohtoPilotSourceRecords::
     db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID, 10, 9
     dw JohtoGoldenrodUndergroundWarehouseRuntimeBlocks
     db BANK(JohtoGoldenrodUndergroundWarehouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID, 8, 4
+    dw JohtoGoldenrodDeptStore1FRuntimeBlocks
+    db BANK(JohtoGoldenrodDeptStore1FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_2F_LOCAL_ID, 8, 4
+    dw JohtoGoldenrodDeptStore2FRuntimeBlocks
+    db BANK(JohtoGoldenrodDeptStore2FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_3F_LOCAL_ID, 8, 4
+    dw JohtoGoldenrodDeptStore3FRuntimeBlocks
+    db BANK(JohtoGoldenrodDeptStore3FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_4F_LOCAL_ID, 8, 4
+    dw JohtoGoldenrodDeptStore4FRuntimeBlocks
+    db BANK(JohtoGoldenrodDeptStore4FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_5F_LOCAL_ID, 8, 4
+    dw JohtoGoldenrodDeptStore5FRuntimeBlocks
+    db BANK(JohtoGoldenrodDeptStore5FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_6F_LOCAL_ID, 8, 4
+    dw JohtoGoldenrodDeptStore6FRuntimeBlocks
+    db BANK(JohtoGoldenrodDeptStore6FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID, 2, 2
+    dw JohtoGoldenrodDeptStoreElevatorRuntimeBlocks
+    db BANK(JohtoGoldenrodDeptStoreElevatorRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_PORT_LOCAL_ID, 10, 18
+    dw JohtoOlivinePortRuntimeBlocks
+    db BANK(JohtoOlivinePortRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID, 10, 9
+    dw JohtoOlivinePortPassageRuntimeBlocks
+    db BANK(JohtoOlivinePortPassageRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_VERMILION_PORT_LOCAL_ID, 10, 18
+    dw JohtoVermilionPortRuntimeBlocks
+    db BANK(JohtoVermilionPortRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID, 16, 9
+    dw JohtoFastShip1FRuntimeBlocks
+    db BANK(JohtoFastShip1FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_NNW_NNE_NE_LOCAL_ID, 4, 16
+    dw JohtoFastShipCabins_NNW_NNE_NERuntimeBlocks
+    db BANK(JohtoFastShipCabins_NNW_NNE_NERuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_SW_SSW_NW_LOCAL_ID, 4, 16
+    dw JohtoFastShipCabins_SW_SSW_NWRuntimeBlocks
+    db BANK(JohtoFastShipCabins_SW_SSW_NWRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_LOCAL_ID, 5, 17
+    dw JohtoFastShipCabins_SE_SSE_CaptainsCabinRuntimeBlocks
+    db BANK(JohtoFastShipCabins_SE_SSE_CaptainsCabinRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_B1F_LOCAL_ID, 16, 8
+    dw JohtoFastShipB1FRuntimeBlocks
+    db BANK(JohtoFastShipB1FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID, 10, 9
+    dw JohtoVermilionPortPassageRuntimeBlocks
+    db BANK(JohtoVermilionPortPassageRuntimeBlocks)
 JohtoPilotSourceRecordsEnd::
 ASSERT JohtoPilotSourceRecordsEnd - JohtoPilotSourceRecords == JOHTO_PILOT_SOURCE_COUNT * JOHTO_PILOT_SOURCE_RECORD_BYTES
 

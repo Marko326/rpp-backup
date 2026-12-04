@@ -3022,7 +3022,7 @@ wCurrentBoxNum:: ; d679
 ; bit 7: whether the player has changed boxes before
 	ds 1
 
-; unused 
+; unused
 	ds 1
 
 wNumHoFTeams:: ; d67b
@@ -3462,7 +3462,8 @@ wJohtoLastHealMagic:: ; d795
 wJohtoLastHealLocalID:: ; d796
     ds 1
 
-; unused, originally wEnemyMonOrTrainerClass
+; REF-394A: selected Goldenrod elevator stable floor ID (old unused enemy class byte).
+wJohtoDeptElevatorFloor394A::
 	ds 1
 
 wPlayerJumpingYScreenCoordsIndex:: ; d798

@@ -3716,6 +3716,14 @@ JohtoUndergroundGatePalette393A::
 INCLUDE "data/johto_goldenrod_underground_stage/gate.gold_palette_map.asm"
 ASSERT @ - JohtoUndergroundGatePalette393A == $60
 
+JohtoDeptPalette394A::
+INCLUDE "data/johto_dept_store_stage/mart.gold_palette_map.asm"
+ASSERT @ - JohtoDeptPalette394A == $60
+
+JohtoPortPalette395A::
+INCLUDE "data/johto_fast_ship_stage/port.gold_palette_map.asm"
+ASSERT @ - JohtoPortPalette395A == $60
+
 SECTION "Johto native tower 387A", ROMX, BANK[$5D]
 JohtoTowerRuntimeStart387A::
 INCLUDE "data/johto_sprout_tower_stage/runtime.asm"
@@ -3758,3 +3766,15 @@ JohtoUndergroundRuntimeStart393A::
 INCLUDE "data/johto_goldenrod_underground_stage/runtime.asm"
 JohtoUndergroundRuntimeEnd393A::
 ASSERT JohtoUndergroundRuntimeEnd393A - JohtoUndergroundRuntimeStart393A <= $2000
+
+SECTION "Johto native Goldenrod Dept Store 394A", ROMX, BANK[$62]
+JohtoDeptRuntimeStart394A::
+INCLUDE "data/johto_dept_store_stage/runtime.asm"
+JohtoDeptRuntimeEnd394A::
+ASSERT JohtoDeptRuntimeEnd394A - JohtoDeptRuntimeStart394A <= $2000
+
+SECTION "Johto ports and Fast Ship 395A", ROMX, BANK[$63]
+JohtoShipRuntimeStart395A::
+INCLUDE "data/johto_fast_ship_stage/runtime.asm"
+JohtoShipRuntimeEnd395A::
+ASSERT JohtoShipRuntimeEnd395A - JohtoShipRuntimeStart395A <= $4000

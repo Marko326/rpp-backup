@@ -1,4 +1,4 @@
-; REF-393A Gold underground: key door open, all 11 switch doors open; elevator dormant.
+; REF-393A Gold underground: key door open, all 11 switch doors open; REF-394A elevator enabled.
 JohtoGoldenrodUndergroundRuntimeBlocks:: INCBIN "data/johto_goldenrod_underground_stage/GoldenrodUnderground.gold.blk"
 ASSERT @ - JohtoGoldenrodUndergroundRuntimeBlocks == 270
 JohtoGoldenrodUndergroundRuntimeHeader::
@@ -65,8 +65,8 @@ JohtoGoldenrodDeptStoreB1FRuntimeObjects::
     db $00
     db 3
     db 2, 17, 2, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #1 LADDER
-    db 4, 9, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #2 WARP_CARPET_UP (inactive elevator)
-    db 4, 10, 1, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #3 WARP_CARPET_UP (inactive elevator)
+    db 4, 9, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #2 WARP_CARPET_UP (active elevator)
+    db 4, 10, 1, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #3 WARP_CARPET_UP (active elevator)
     db 0, 0
 JohtoGoldenrodDeptStoreB1FRuntimeRoles:: INCBIN "data/johto_goldenrod_underground_stage/GoldenrodDeptStoreB1F.runtime_roles.bin"
 ASSERT @ - JohtoGoldenrodDeptStoreB1FRuntimeRoles == 360
@@ -201,6 +201,8 @@ JohtoUndergroundLand393A::
     jr z, .allowed
     cp 14 ; DOWN carpet
     jr z, .allowed
+    cp 32 ; UP carpet at B1F elevator
+    jr z, .allowed
     cp 11 ; DOOR, only from south
     jr nz, .blocked
     ld a, [wPlayerDirection]
@@ -318,6 +320,24 @@ JohtoUndergroundMode393A::
     ret
 JohtoUndergroundCarpet393A::
     ld e, 0
+    ld a, [wCurLocalMapID]
+    cp JOHTO_GOLDENROD_DEPT_STORE_B1F_LOCAL_ID
+    jr nz, .oldCarpet394A
+    ld a, [wPlayerDirection]
+    cp PLAYER_DIR_UP
+    ret nz
+    ld a, [wYCoord]
+    cp 4
+    ret nz
+    ld a, [wXCoord]
+    cp 9
+    jr z, .yesB1394A
+    cp 10
+    ret nz
+.yesB1394A
+    ld e, 1
+    ret
+.oldCarpet394A
     ld a, [wPlayerDirection]
     cp PLAYER_DIR_DOWN
     ret nz

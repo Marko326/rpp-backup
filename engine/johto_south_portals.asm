@@ -167,6 +167,13 @@ JohtoSouthPortalAfterStep::
     jp z, .door
     ret
 .notRadio15392A
+    cp 24
+    jr nz, .notDept394A
+    ld a, [wYCoord]
+    cp 27
+    jp z, .door
+    ret
+.notDept394A
     cp 15
     jr z, .goldenrodCenter
     cp 19
@@ -545,6 +552,13 @@ JohtoSouthPortalBeforeStep::
     jp z, .allow
     ret
 .notRadio16392A
+    cp 24
+    jr nz, .notDept394A
+    ld a, [wYCoord]
+    cp 28
+    jp z, .allow
+    ret
+.notDept394A
     cp 15
     jr z, .goldenrodCenter
     cp 19

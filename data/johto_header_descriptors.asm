@@ -317,6 +317,38 @@ JohtoHeaderDescriptors::
     db BANK(JohtoGoldenrodDeptStoreB1FRuntimeHeader)
     dw JohtoGoldenrodUndergroundWarehouseRuntimeHeader
     db BANK(JohtoGoldenrodUndergroundWarehouseRuntimeHeader)
+    dw JohtoGoldenrodDeptStore1FRuntimeHeader
+    db BANK(JohtoGoldenrodDeptStore1FRuntimeHeader)
+    dw JohtoGoldenrodDeptStore2FRuntimeHeader
+    db BANK(JohtoGoldenrodDeptStore2FRuntimeHeader)
+    dw JohtoGoldenrodDeptStore3FRuntimeHeader
+    db BANK(JohtoGoldenrodDeptStore3FRuntimeHeader)
+    dw JohtoGoldenrodDeptStore4FRuntimeHeader
+    db BANK(JohtoGoldenrodDeptStore4FRuntimeHeader)
+    dw JohtoGoldenrodDeptStore5FRuntimeHeader
+    db BANK(JohtoGoldenrodDeptStore5FRuntimeHeader)
+    dw JohtoGoldenrodDeptStore6FRuntimeHeader
+    db BANK(JohtoGoldenrodDeptStore6FRuntimeHeader)
+    dw JohtoGoldenrodDeptStoreElevatorRuntimeHeader
+    db BANK(JohtoGoldenrodDeptStoreElevatorRuntimeHeader)
+    dw JohtoOlivinePortRuntimeHeader
+    db BANK(JohtoOlivinePortRuntimeHeader)
+    dw JohtoOlivinePortPassageRuntimeHeader
+    db BANK(JohtoOlivinePortPassageRuntimeHeader)
+    dw JohtoVermilionPortRuntimeHeader
+    db BANK(JohtoVermilionPortRuntimeHeader)
+    dw JohtoFastShip1FRuntimeHeader
+    db BANK(JohtoFastShip1FRuntimeHeader)
+    dw JohtoFastShipCabins_NNW_NNE_NERuntimeHeader
+    db BANK(JohtoFastShipCabins_NNW_NNE_NERuntimeHeader)
+    dw JohtoFastShipCabins_SW_SSW_NWRuntimeHeader
+    db BANK(JohtoFastShipCabins_SW_SSW_NWRuntimeHeader)
+    dw JohtoFastShipCabins_SE_SSE_CaptainsCabinRuntimeHeader
+    db BANK(JohtoFastShipCabins_SE_SSE_CaptainsCabinRuntimeHeader)
+    dw JohtoFastShipB1FRuntimeHeader
+    db BANK(JohtoFastShipB1FRuntimeHeader)
+    dw JohtoVermilionPortPassageRuntimeHeader
+    db BANK(JohtoVermilionPortPassageRuntimeHeader)
 JohtoHeaderDescriptorsEnd::
 ASSERT JohtoHeaderDescriptorsEnd - JohtoHeaderDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_HEADER_DESCRIPTOR_BYTES
 ASSERT JOHTO_HEADER_DESCRIPTOR_BYTES == 3

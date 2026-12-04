@@ -74,8 +74,10 @@ Tilesets:
     tileset JohtoRocketUndergroundMeta391A, JohtoRocketUndergroundGFX391A, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
     tileset JohtoRadioMeta392A, JohtoRadioGFX392A, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
     tileset JohtoUndergroundGateMeta393A, JohtoUndergroundGateGFX393A, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
+    tileset JohtoDeptMeta394A, JohtoDeptGFX394A, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
+    tileset JohtoPortMeta395A, JohtoPortGFX395A, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
 TilesetsEnd::
-ASSERT TilesetsEnd - Tilesets == (JOHTO_GOLDENROD_UNDERGROUND_GATE + 1) * 12
+ASSERT TilesetsEnd - Tilesets == (JOHTO_PORT + 1) * 12
 ASSERT JOHTO_PILOT == 28
 ASSERT JOHTO_HOUSE == 29
 ASSERT JOHTO_GATE == 30

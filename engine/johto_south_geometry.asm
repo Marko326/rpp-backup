@@ -682,11 +682,21 @@ JohtoSouthMatureDoorFence::
     jp z, .open
     jp .blocked
 .notRadioDoor392A
+    cp 24
+    jr nz, .notDept394A
+    ld a, d
+    cp 27
+    jp nz, .scanOther
+    ld a, [wPlayerDirection]
+    cp PLAYER_DIR_UP
+    jp z, .open
+    jp .blocked
+.notDept394A
     cp 15
     jr nz, .scanOther
     ld a, d
     cp 27
-    jr nz, .scanOther
+    jp nz, .scanOther
     ld a, [wPlayerDirection]
     cp PLAYER_DIR_UP
     jp z, .open
@@ -696,7 +706,7 @@ JohtoSouthMatureDoorFence::
     ; true DOOR and may be entered solely from (15,10) facing UP.
     ld a, e
     cp 15
-    jr nz, .scanOther
+    jp nz, .scanOther
     ld a, d
     cp 9
     jp nz, .scanOther
@@ -781,7 +791,6 @@ JohtoSouthMatureDoorFence::
     db JOHTO_GOLDENROD_CITY_LOCAL_ID, 14, 21
     db JOHTO_GOLDENROD_CITY_LOCAL_ID, 31, 21
     db JOHTO_GOLDENROD_CITY_LOCAL_ID, 5, 25
-    db JOHTO_GOLDENROD_CITY_LOCAL_ID, 24, 27
     db JOHTO_GOLDENROD_CITY_LOCAL_ID, 29, 29
     db $ff
 

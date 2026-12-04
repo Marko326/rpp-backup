@@ -275,11 +275,11 @@ MapPalettes:
 	RGB 5,17,31
 	RGB 7,7,7
 
-; 0x2d: MAP_PALETTE_2D
-	RGB 0,0,0
-	RGB 0,0,0
-	RGB 0,0,0
-	RGB 0,0,0
+; 0x2d: JOHTO_PORT_WATER395A -- Gold outdoor water, morn/day
+	RGB 23,23,31
+	RGB 18,19,31
+	RGB 13,12,31
+	RGB 7,7,7
 
 ; 0x2e: MAP_PALETTE_2E
 	RGB 0,0,0

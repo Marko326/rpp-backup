@@ -669,6 +669,70 @@ JohtoRegisteredWarpRoutes::
     db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_B1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_CITY_LOCAL_ID, 5, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_B1F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_B1F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_GOLDENROD_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_GOLDENROD_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_2F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_3F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_2F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_2F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_3F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_3F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_4F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_3F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_4F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_5F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_4F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_3F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_4F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_5F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_4F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_5F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_6F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_5F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_6F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_5F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_6F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_CITY_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_CITY_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_PORT_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_PORT_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_OLIVINE_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_OLIVINE_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_OLIVINE_PORT_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_VERMILION_PORT_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_OLIVINE_PORT_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_NNW_NNE_NE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_NNW_NNE_NE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_NNW_NNE_NE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_SW_SSW_NW_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID, 5, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_SW_SSW_NW_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID, 6, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_SW_SSW_NW_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID, 7, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID, 8, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID, 9, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID, 10, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_B1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID, 11, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_B1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_NNW_NNE_NE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_NNW_NNE_NE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_NNW_NNE_NE_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_SW_SSW_NW_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_SW_SSW_NW_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_SW_SSW_NW_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_SW_SSW_NW_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_SW_SSW_NW_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_LOCAL_ID, 5, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_B1F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_FAST_SHIP_B1F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_FAST_SHIP_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_VERMILION_PORT_LOCAL_ID
 JohtoRegisteredWarpRoutesEnd::
 DEF JOHTO_REGISTERED_WARP_COUNT EQU (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) / JOHTO_REGISTERED_WARP_RECORD_BYTES
 ASSERT (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) % JOHTO_REGISTERED_WARP_RECORD_BYTES == 0
@@ -804,11 +868,25 @@ JohtoPilotResolveRegisteredWarp::
     pop hl
 .afterDarkOrigin365
     ld e, [hl] ; target stable ID
+    ld a, c
+    cp JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID
+    jr z, .deptDynamic394A
+    ld a, e
+    cp JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID
+    jr nz, .deptResolved394A
+.deptDynamic394A
+    push bc
+    ld d, c
+    callab JohtoDeptResolve394A ; E = actual target; destination ordinal updated on exit
+    pop bc
+.deptResolved394A
+    push de
     call GetJohtoActiveSlot
     ld a, e
     cp JOHTO_INVALID_ACTIVE_SLOT
     jp z, SoftReset
-    ld a, [hl]
+    pop de
+    ld a, e
     ld [wCurLocalMapID], a
     ld a, MAP_REGION_JOHTO
     ld [wCurRegion], a
@@ -1117,6 +1195,22 @@ JohtoPilotMapProfiles::
     johto_map_profile 0, 15, MUSIC_DUNGEON2, 0 ; slot146 GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES
     johto_map_profile 0, 15, MUSIC_CITIES1, 0 ; slot147 GOLDENROD_DEPT_STORE_B1F
     johto_map_profile 0, 15, MUSIC_DUNGEON2, 0 ; slot148 GOLDENROD_UNDERGROUND_WAREHOUSE
+    johto_map_profile 0, 15, MUSIC_CITIES1, 0 ; slot149 GOLDENROD_DEPT_STORE_1F
+    johto_map_profile 0, 15, MUSIC_CITIES1, 0 ; slot150 GOLDENROD_DEPT_STORE_2F
+    johto_map_profile 0, 15, MUSIC_CITIES1, 0 ; slot151 GOLDENROD_DEPT_STORE_3F
+    johto_map_profile 0, 15, MUSIC_CITIES1, 0 ; slot152 GOLDENROD_DEPT_STORE_4F
+    johto_map_profile 0, 15, MUSIC_CITIES1, 0 ; slot153 GOLDENROD_DEPT_STORE_5F
+    johto_map_profile 0, 15, MUSIC_CITIES1, 0 ; slot154 GOLDENROD_DEPT_STORE_6F
+    johto_map_profile 0, 15, MUSIC_CITIES1, 0 ; slot155 GOLDENROD_DEPT_STORE_ELEVATOR
+    johto_map_profile 0, 26, MUSIC_CITIES1, 0 ; slot156 OLIVINE_PORT
+    johto_map_profile 0, 26, MUSIC_CITIES1, 0 ; slot157 OLIVINE_PORT_PASSAGE
+    johto_map_profile 0, 26, MUSIC_VERMILION, 0 ; slot158 VERMILION_PORT
+    johto_map_profile 0, 26, MUSIC_SS_ANNE, 0 ; slot159 FAST_SHIP_1F
+    johto_map_profile 0, 26, MUSIC_SS_ANNE, 0 ; slot160 FAST_SHIP_CABINS_NNW_NNE_NE
+    johto_map_profile 0, 26, MUSIC_SS_ANNE, 0 ; slot161 FAST_SHIP_CABINS_SW_SSW_NW
+    johto_map_profile 0, 26, MUSIC_SS_ANNE, 0 ; slot162 FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN
+    johto_map_profile 0, 26, MUSIC_SS_ANNE, 0 ; slot163 FAST_SHIP_B1F
+    johto_map_profile 0, 26, MUSIC_VERMILION, 0 ; slot164 VERMILION_PORT_PASSAGE
 JohtoPilotMapProfilesEnd::
 ASSERT JohtoPilotMapProfilesEnd - JohtoPilotMapProfiles == NUM_JOHTO_ACTIVE_MAPS * JOHTO_MAP_PROFILE_BYTES
 
@@ -1381,6 +1475,20 @@ JohtoPilotIsClosedOutdoorEdge::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_OLIVINE_PORT_LOCAL_ID
+    jp z, JohtoShipEdgeGateway395A
+    cp JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID
+    jp z, JohtoShipEdgeGateway395A
+    cp JOHTO_VERMILION_PORT_LOCAL_ID
+    jr c, .notShip395A
+    cp JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID + 1
+    jp c, JohtoShipEdgeGateway395A
+.notShip395A
+    cp JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID
+    jr c, .notDept394A
+    cp JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID + 1
+    jp c, JohtoDeptEdgeGateway394A
+.notDept394A
     cp JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
     jr c, .notUnderground393A
     cp JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID + 1
@@ -2183,6 +2291,32 @@ JohtoPilotGateArrivalStep::
     ; Gold house DOOR $39; step out using the existing simulated DOWN step.
     ; Do not extend this to Route31's gate carpets or the cave interior.
     ld a, [wCurLocalMapID]
+    cp JOHTO_OLIVINE_PORT_LOCAL_ID
+    jp z, .shipArrival395A
+    cp JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID
+    jp z, .shipArrival395A
+    cp JOHTO_VERMILION_PORT_LOCAL_ID
+    jr c, .notShip395A
+    cp JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID + 1
+    jp c, .shipArrival395A
+.notShip395A
+    cp JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID
+    jr c, .notDept394A
+    cp JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID
+    jp c, .deptStairs394A
+    ret z
+.notDept394A
+    cp JOHTO_GOLDENROD_CITY_LOCAL_ID
+    jr nz, .notDeptCity394A
+    ld a, [wXCoord]
+    cp 24
+    jr nz, .reloadDeptCity394A
+    ld a, [wYCoord]
+    cp 27
+    jp z, .down
+.reloadDeptCity394A
+    ld a, [wCurLocalMapID]
+.notDeptCity394A
     cp JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
     jr nz, .notUnderMain393A
     ld a, [wXCoord]
@@ -2777,12 +2911,169 @@ JohtoPilotGateArrivalStep::
 ; In: player coordinate BEFORE step. Out: E=1 bypass normal tile collision.
 ; Reused by the Warp executor with matching target coordinate AFTER step.
 ; Never weakens neighbouring scenery or Kanto collision.
+
+.deptStairs394A
+    ld a, [wYCoord]
+    and a
+    ret nz
+    ld a, [wXCoord]
+    cp 2
+    jp z, .down
+    cp 15
+    jp z, .down
+    cp 12
+    ret nz
+    ld a, [wCurLocalMapID]
+    cp JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID
+    ret z
+    cp JOHTO_GOLDENROD_DEPT_STORE_6F_LOCAL_ID
+    ret z
+    jp .down
+
+
+.shipArrival395A
+    cp JOHTO_OLIVINE_PORT_LOCAL_ID
+    jp z, .shipArrival60395A
+    cp JOHTO_VERMILION_PORT_LOCAL_ID
+    jp z, .shipArrival207395A
+    cp JOHTO_FAST_SHIP_1F_LOCAL_ID
+    jp z, .shipArrival208395A
+    cp JOHTO_FAST_SHIP_CABINS_NNW_NNE_NE_LOCAL_ID
+    jp z, .shipArrival209395A
+    cp JOHTO_FAST_SHIP_CABINS_SW_SSW_NW_LOCAL_ID
+    jp z, .shipArrival210395A
+    ret
+.shipArrival60395A
+    ld a, [wYCoord]
+    cp 23
+    jr nz, .shipNext60_0395A
+    ld a, [wXCoord]
+    cp 7
+    jp z, .shipUp395A
+.shipNext60_0395A
+    ret
+.shipArrival207395A
+    ld a, [wYCoord]
+    cp 17
+    jr nz, .shipNext207_0395A
+    ld a, [wXCoord]
+    cp 7
+    jp z, .shipUp395A
+.shipNext207_0395A
+    ret
+.shipArrival208395A
+    ld a, [wYCoord]
+    cp 1
+    jr nz, .shipNext208_0395A
+    ld a, [wXCoord]
+    cp 25
+    jp z, .down
+.shipNext208_0395A
+    ld a, [wYCoord]
+    cp 15
+    jr nz, .shipNext208_1395A
+    ld a, [wXCoord]
+    cp 15
+    jp z, .down
+.shipNext208_1395A
+    ld a, [wYCoord]
+    cp 15
+    jr nz, .shipNext208_2395A
+    ld a, [wXCoord]
+    cp 19
+    jp z, .down
+.shipNext208_2395A
+    ld a, [wYCoord]
+    cp 15
+    jr nz, .shipNext208_3395A
+    ld a, [wXCoord]
+    cp 23
+    jp z, .down
+.shipNext208_3395A
+    ld a, [wYCoord]
+    cp 15
+    jr nz, .shipNext208_4395A
+    ld a, [wXCoord]
+    cp 27
+    jp z, .down
+.shipNext208_4395A
+    ld a, [wYCoord]
+    cp 13
+    jr nz, .shipNext208_5395A
+    ld a, [wXCoord]
+    cp 3
+    jp z, .down
+.shipNext208_5395A
+    ret
+.shipArrival209395A
+    ld a, [wYCoord]
+    cp 0
+    jr nz, .shipNext209_0395A
+    ld a, [wXCoord]
+    cp 2
+    jp z, .down
+.shipNext209_0395A
+    ld a, [wYCoord]
+    cp 12
+    jr nz, .shipNext209_1395A
+    ld a, [wXCoord]
+    cp 2
+    jp z, .down
+.shipNext209_1395A
+    ld a, [wYCoord]
+    cp 24
+    jr nz, .shipNext209_2395A
+    ld a, [wXCoord]
+    cp 2
+    jp z, .down
+.shipNext209_2395A
+    ret
+.shipArrival210395A
+    ld a, [wYCoord]
+    cp 0
+    jr nz, .shipNext210_0395A
+    ld a, [wXCoord]
+    cp 2
+    jp z, .down
+.shipNext210_0395A
+    ret
+.shipUp395A
+    ld e, D_UP
+    ret
+
 JohtoPilotGateDoorApproachAllowed::
     ld e, 0
     ld a, [wCurRegion]
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_OLIVINE_CITY_LOCAL_ID
+    jr nz, .notShipCity395A
+    ld a, [wYCoord]
+    cp 26
+    jr nz, .reloadShipCity395A
+    ld a, [wXCoord]
+    cp 19
+    jp z, JohtoShipCityCarpetGateway395A
+    cp 20
+    jp z, JohtoShipCityCarpetGateway395A
+.reloadShipCity395A
+    ld a, [wCurLocalMapID]
+.notShipCity395A
+    cp JOHTO_OLIVINE_PORT_LOCAL_ID
+    jp z, .shipNoApproach395A
+    cp JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID
+    jp z, .shipNoApproach395A
+    cp JOHTO_VERMILION_PORT_LOCAL_ID
+    jr c, .notShip395A
+    cp JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID + 1
+    jp c, .shipNoApproach395A
+.notShip395A
+    cp JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID
+    jr c, .notDept394A
+    cp JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID + 1
+    ret c
+.notDept394A
     cp JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
     jr c, .notUnderground393A
     cp JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID + 1
@@ -3156,6 +3447,10 @@ JohtoPilotGateDoorApproachAllowed::
     ld e, 1
     ret
 
+.shipNoApproach395A
+    ld e, 0
+    ret
+
 JohtoPilotGateDoorWarpMatched::
     ld e, 0
     ld a, [wCurMap]
@@ -3181,6 +3476,33 @@ JohtoPilotGateDoorWarpMatched::
     cp MAP_REGION_JOHTO
     jp nz, .notMortarB1F374O
     ld a, [wCurLocalMapID]
+    cp JOHTO_OLIVINE_CITY_LOCAL_ID
+    jr nz, .notShipCity395A
+    ld a, [wYCoord]
+    cp 27
+    jr nz, .reloadShipCity395A
+    ld a, [wXCoord]
+    cp 19
+    jp z, JohtoShipCityModeGateway395A
+    cp 20
+    jp z, JohtoShipCityModeGateway395A
+.reloadShipCity395A
+    ld a, [wCurLocalMapID]
+.notShipCity395A
+    cp JOHTO_OLIVINE_PORT_LOCAL_ID
+    jp z, JohtoShipModeGateway395A
+    cp JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID
+    jp z, JohtoShipModeGateway395A
+    cp JOHTO_VERMILION_PORT_LOCAL_ID
+    jr c, .notShip395A
+    cp JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID + 1
+    jp c, JohtoShipModeGateway395A
+.notShip395A
+    cp JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID
+    jr c, .notDept394A
+    cp JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID + 1
+    jp c, JohtoDeptModeGateway394A
+.notDept394A
     cp JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
     jr c, .notUnderground393A
     cp JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID + 1
@@ -3755,6 +4077,33 @@ JohtoPilotGateExteriorCollisionAllowed::
     ld e, 0
     ld a, [wCurLocalMapID]
 .notTinCity388A
+    cp JOHTO_OLIVINE_CITY_LOCAL_ID
+    jr nz, .notShipCity395A
+    ld a, [wYCoord]
+    cp 27
+    jr nz, .reloadShipCity395A
+    ld a, [wXCoord]
+    cp 19
+    jp z, JohtoShipCityCarpetGateway395A
+    cp 20
+    jp z, JohtoShipCityCarpetGateway395A
+.reloadShipCity395A
+    ld a, [wCurLocalMapID]
+.notShipCity395A
+    cp JOHTO_OLIVINE_PORT_LOCAL_ID
+    jp z, JohtoShipCarpetGateway395A
+    cp JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID
+    jp z, JohtoShipCarpetGateway395A
+    cp JOHTO_VERMILION_PORT_LOCAL_ID
+    jr c, .notShip395A
+    cp JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID + 1
+    jp c, JohtoShipCarpetGateway395A
+.notShip395A
+    cp JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID
+    jr c, .notDept394A
+    cp JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID + 1
+    jp c, JohtoDeptCarpetGateway394A
+.notDept394A
     cp JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
     jr c, .notUnderground393A
     cp JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID + 1
@@ -3976,7 +4325,7 @@ JohtoPilotGateExteriorCollisionAllowed::
     jp z, .yes
     cp 25
     ret nz
-    jr .yes
+    jp .yes
 .route31
     ld a, [wPlayerDirection]
     cp PLAYER_DIR_LEFT
@@ -4071,6 +4420,33 @@ JohtoPilotGateCollisionExitAllowed::
     ld e, 1
     ld a, [wCurLocalMapID]
 .notTinCity388A
+    cp JOHTO_OLIVINE_CITY_LOCAL_ID
+    jr nz, .notShipCity395A
+    ld a, [wYCoord]
+    cp 27
+    jr nz, .reloadShipCity395A
+    ld a, [wXCoord]
+    cp 19
+    jp z, JohtoShipCityCarpetGateway395A
+    cp 20
+    jp z, JohtoShipCityCarpetGateway395A
+.reloadShipCity395A
+    ld a, [wCurLocalMapID]
+.notShipCity395A
+    cp JOHTO_OLIVINE_PORT_LOCAL_ID
+    jp z, JohtoShipCarpetGateway395A
+    cp JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID
+    jp z, JohtoShipCarpetGateway395A
+    cp JOHTO_VERMILION_PORT_LOCAL_ID
+    jr c, .notShip395A
+    cp JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID + 1
+    jp c, JohtoShipCarpetGateway395A
+.notShip395A
+    cp JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID
+    jr c, .notDept394A
+    cp JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID + 1
+    jp c, JohtoDeptCarpetGateway394A
+.notDept394A
     cp JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
     jr c, .notUnderground393A
     cp JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID + 1
@@ -4306,7 +4682,7 @@ JohtoPilotGateCollisionExitAllowed::
     ret nz
     ld a, [wXCoord]
     cp 47
-    jr z, .yes
+    jp z, .yes
     cp 48
     ret nz
     jr .yes
@@ -5012,4 +5388,36 @@ JohtoUndergroundModeGateway393A::
 
 JohtoUndergroundCarpetGateway393A::
     callab JohtoUndergroundCarpet393A
+    ret
+
+JohtoDeptEdgeGateway394A::
+    callab JohtoDeptEdge394A
+    ret
+
+JohtoDeptModeGateway394A::
+    callab JohtoDeptMode394A
+    ret
+
+JohtoDeptCarpetGateway394A::
+    callab JohtoDeptCarpet394A
+    ret
+
+JohtoShipEdgeGateway395A::
+    callab JohtoShipEdge395A
+    ret
+
+JohtoShipModeGateway395A::
+    callab JohtoShipMode395A
+    ret
+
+JohtoShipCarpetGateway395A::
+    callab JohtoShipCarpet395A
+    ret
+
+JohtoShipCityCarpetGateway395A::
+    callab JohtoShipCityCarpet395A
+    ret
+
+JohtoShipCityModeGateway395A::
+    callab JohtoShipCityMode395A
     ret

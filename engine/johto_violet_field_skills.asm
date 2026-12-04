@@ -26,6 +26,10 @@ JohtoOverworldSurfDecision::
     jp c, .silverSurf385B
 .original385B
 	ld a, [wCurMapTileset]
+    cp JOHTO_PORT
+    jp z, .shore
+    cp JOHTO_DEPT_STORE
+    jp z, .shore
     cp JOHTO_GOLDENROD_UNDERGROUND_GATE
     jp z, .shore
     cp JOHTO_RADIO_TOWER
@@ -329,10 +333,10 @@ JohtoVioletWaterAhead::
     ; A stale local ID must never route Kanto Surf into Mt Mortar roles.
     ld a, [wCurMap]
     cp JOHTO_RUNTIME_MAP_HANDLE
-    jr nz, .noMortarSurfAhead374L
+    jp nz, .noMortarSurfAhead374L
     ld a, [wCurRegion]
     cp MAP_REGION_JOHTO
-    jr nz, .noMortarSurfAhead374L
+    jp nz, .noMortarSurfAhead374L
     ld a, [wCurLocalMapID]
     cp JOHTO_ROUTE_28_LOCAL_ID
     jr c, .notSilverWater385B

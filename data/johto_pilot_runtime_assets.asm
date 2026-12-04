@@ -7,7 +7,7 @@ ASSERT JOHTO_PILOT == 28
 ; P5-002 activates five source-audited outdoor maps; other stable IDs remain gated.
 ASSERT JOHTO_NEW_BARK_LOCAL_ID == 0
 ASSERT JOHTO_ROUTE_29_LOCAL_ID == 1
-ASSERT NUM_JOHTO_ACTIVE_MAPS == 149
+ASSERT NUM_JOHTO_ACTIVE_MAPS == 165
 
 JohtoPilot_GFX:: INCBIN "gfx/tilesets/johto.2bpp"
 JohtoPilot_Block:: INCBIN "gfx/blocksets/johto.bst"
@@ -682,6 +682,70 @@ JohtoGoldenrodUndergroundWarehouseRuntimeDescriptor::
     db JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID, JOHTO_ROCKET_UNDERGROUND, 10, 9
     dw JohtoGoldenrodUndergroundWarehouseRuntimeBlocks
     db BANK(JohtoGoldenrodUndergroundWarehouseRuntimeBlocks)
+JohtoGoldenrodDeptStore1FRuntimeDescriptor::
+    db JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID, JOHTO_DEPT_STORE, 8, 4
+    dw JohtoGoldenrodDeptStore1FRuntimeBlocks
+    db BANK(JohtoGoldenrodDeptStore1FRuntimeBlocks)
+JohtoGoldenrodDeptStore2FRuntimeDescriptor::
+    db JOHTO_GOLDENROD_DEPT_STORE_2F_LOCAL_ID, JOHTO_DEPT_STORE, 8, 4
+    dw JohtoGoldenrodDeptStore2FRuntimeBlocks
+    db BANK(JohtoGoldenrodDeptStore2FRuntimeBlocks)
+JohtoGoldenrodDeptStore3FRuntimeDescriptor::
+    db JOHTO_GOLDENROD_DEPT_STORE_3F_LOCAL_ID, JOHTO_DEPT_STORE, 8, 4
+    dw JohtoGoldenrodDeptStore3FRuntimeBlocks
+    db BANK(JohtoGoldenrodDeptStore3FRuntimeBlocks)
+JohtoGoldenrodDeptStore4FRuntimeDescriptor::
+    db JOHTO_GOLDENROD_DEPT_STORE_4F_LOCAL_ID, JOHTO_DEPT_STORE, 8, 4
+    dw JohtoGoldenrodDeptStore4FRuntimeBlocks
+    db BANK(JohtoGoldenrodDeptStore4FRuntimeBlocks)
+JohtoGoldenrodDeptStore5FRuntimeDescriptor::
+    db JOHTO_GOLDENROD_DEPT_STORE_5F_LOCAL_ID, JOHTO_DEPT_STORE, 8, 4
+    dw JohtoGoldenrodDeptStore5FRuntimeBlocks
+    db BANK(JohtoGoldenrodDeptStore5FRuntimeBlocks)
+JohtoGoldenrodDeptStore6FRuntimeDescriptor::
+    db JOHTO_GOLDENROD_DEPT_STORE_6F_LOCAL_ID, JOHTO_DEPT_STORE, 8, 4
+    dw JohtoGoldenrodDeptStore6FRuntimeBlocks
+    db BANK(JohtoGoldenrodDeptStore6FRuntimeBlocks)
+JohtoGoldenrodDeptStoreElevatorRuntimeDescriptor::
+    db JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID, JOHTO_DEPT_STORE, 2, 2
+    dw JohtoGoldenrodDeptStoreElevatorRuntimeBlocks
+    db BANK(JohtoGoldenrodDeptStoreElevatorRuntimeBlocks)
+JohtoOlivinePortRuntimeDescriptor::
+    db JOHTO_OLIVINE_PORT_LOCAL_ID, JOHTO_PORT, 10, 18
+    dw JohtoOlivinePortRuntimeBlocks
+    db BANK(JohtoOlivinePortRuntimeBlocks)
+JohtoOlivinePortPassageRuntimeDescriptor::
+    db JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID, JOHTO_ROCKET_UNDERGROUND, 10, 9
+    dw JohtoOlivinePortPassageRuntimeBlocks
+    db BANK(JohtoOlivinePortPassageRuntimeBlocks)
+JohtoVermilionPortRuntimeDescriptor::
+    db JOHTO_VERMILION_PORT_LOCAL_ID, JOHTO_PORT, 10, 18
+    dw JohtoVermilionPortRuntimeBlocks
+    db BANK(JohtoVermilionPortRuntimeBlocks)
+JohtoFastShip1FRuntimeDescriptor::
+    db JOHTO_FAST_SHIP_1F_LOCAL_ID, JOHTO_LIGHTHOUSE, 16, 9
+    dw JohtoFastShip1FRuntimeBlocks
+    db BANK(JohtoFastShip1FRuntimeBlocks)
+JohtoFastShipCabins_NNW_NNE_NERuntimeDescriptor::
+    db JOHTO_FAST_SHIP_CABINS_NNW_NNE_NE_LOCAL_ID, JOHTO_LIGHTHOUSE, 4, 16
+    dw JohtoFastShipCabins_NNW_NNE_NERuntimeBlocks
+    db BANK(JohtoFastShipCabins_NNW_NNE_NERuntimeBlocks)
+JohtoFastShipCabins_SW_SSW_NWRuntimeDescriptor::
+    db JOHTO_FAST_SHIP_CABINS_SW_SSW_NW_LOCAL_ID, JOHTO_LIGHTHOUSE, 4, 16
+    dw JohtoFastShipCabins_SW_SSW_NWRuntimeBlocks
+    db BANK(JohtoFastShipCabins_SW_SSW_NWRuntimeBlocks)
+JohtoFastShipCabins_SE_SSE_CaptainsCabinRuntimeDescriptor::
+    db JOHTO_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_LOCAL_ID, JOHTO_LIGHTHOUSE, 5, 17
+    dw JohtoFastShipCabins_SE_SSE_CaptainsCabinRuntimeBlocks
+    db BANK(JohtoFastShipCabins_SE_SSE_CaptainsCabinRuntimeBlocks)
+JohtoFastShipB1FRuntimeDescriptor::
+    db JOHTO_FAST_SHIP_B1F_LOCAL_ID, JOHTO_LIGHTHOUSE, 16, 8
+    dw JohtoFastShipB1FRuntimeBlocks
+    db BANK(JohtoFastShipB1FRuntimeBlocks)
+JohtoVermilionPortPassageRuntimeDescriptor::
+    db JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID, JOHTO_ROCKET_UNDERGROUND, 10, 9
+    dw JohtoVermilionPortPassageRuntimeBlocks
+    db BANK(JohtoVermilionPortPassageRuntimeBlocks)
 JohtoPilotRuntimeResourceDescriptorsEnd::
 ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_PILOT_RUNTIME_RECORD_SIZE
 
@@ -690,6 +754,29 @@ ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescri
 ; A/flags are not outputs through callab; this does NOT activate a map.
 JohtoPilotGetRuntimeResourceDescriptor::
     ld a, e
+    cp JOHTO_OLIVINE_PORT_LOCAL_ID
+    jp z, .ship60395A
+    cp JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID
+    jp z, .ship61395A
+    cp JOHTO_VERMILION_PORT_LOCAL_ID
+    jp z, .ship207395A
+    cp JOHTO_FAST_SHIP_1F_LOCAL_ID
+    jp z, .ship208395A
+    cp JOHTO_FAST_SHIP_CABINS_NNW_NNE_NE_LOCAL_ID
+    jp z, .ship209395A
+    cp JOHTO_FAST_SHIP_CABINS_SW_SSW_NW_LOCAL_ID
+    jp z, .ship210395A
+    cp JOHTO_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_LOCAL_ID
+    jp z, .ship211395A
+    cp JOHTO_FAST_SHIP_B1F_LOCAL_ID
+    jp z, .ship212395A
+    cp JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID
+    jp z, .ship213395A
+    cp JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID
+    jr c, .notDept394A
+    cp JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID + 1
+    jp c, .dept394A
+.notDept394A
     cp JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
     jp z, .underground186393A
     cp JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID
@@ -1116,10 +1203,10 @@ JohtoPilotGetRuntimeResourceDescriptor::
     jp .valid
 .alphGate
     ld hl, JohtoPilotAlphSouthGateRuntimeDescriptor
-    jr .valid
+    jp .valid
 .alphOutside
     ld hl, JohtoPilotAlphOutsideRuntimeDescriptor
-    jr .valid
+    jp .valid
 .newBark
     ld hl, JohtoPilotNewBarkRuntimeDescriptor
     jr .valid
@@ -1197,6 +1284,49 @@ JohtoPilotGetRuntimeResourceDescriptor::
     jp .valid
 .route27Family2380D
     ld hl, JohtoTohjoFallsRuntimeDescriptor380D
+    jp .valid
+.ship60395A
+    ld hl, JohtoOlivinePortRuntimeDescriptor
+    jp .valid
+.ship61395A
+    ld hl, JohtoOlivinePortPassageRuntimeDescriptor
+    jp .valid
+.ship207395A
+    ld hl, JohtoVermilionPortRuntimeDescriptor
+    jp .valid
+.ship208395A
+    ld hl, JohtoFastShip1FRuntimeDescriptor
+    jp .valid
+.ship209395A
+    ld hl, JohtoFastShipCabins_NNW_NNE_NERuntimeDescriptor
+    jp .valid
+.ship210395A
+    ld hl, JohtoFastShipCabins_SW_SSW_NWRuntimeDescriptor
+    jp .valid
+.ship211395A
+    ld hl, JohtoFastShipCabins_SE_SSE_CaptainsCabinRuntimeDescriptor
+    jp .valid
+.ship212395A
+    ld hl, JohtoFastShipB1FRuntimeDescriptor
+    jp .valid
+.ship213395A
+    ld hl, JohtoVermilionPortPassageRuntimeDescriptor
+    jp .valid
+.dept394A
+    sub JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID
+    ld l, a
+    ld h, 0
+    ld e, a
+    ld d, 0
+    add hl, hl
+    add hl, hl
+    add hl, hl
+    ; 7 bytes per descriptor: 8*n - n.
+    ld a, l
+    sub e
+    ld l, a
+    ld de, JohtoGoldenrodDeptStore1FRuntimeDescriptor
+    add hl, de
     jp .valid
 .underground186393A
     ld hl, JohtoGoldenrodUndergroundRuntimeDescriptor

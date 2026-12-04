@@ -77,33 +77,15 @@ LoadTilesetPalette:
 	pop af	; Retrieve wCurMapTileset
     cp JOHTO_SILVER_HOUSE
     jr c, .legacyAssignments385C
-    ld hl, JohtoSilverHousePalette385C
-    jr z, .silverAssignments385C
-    ld hl, JohtoUndergroundGatePalette393A
-    cp JOHTO_GOLDENROD_UNDERGROUND_GATE
-    jr z, .silverAssignments385C
-    ld hl, JohtoRadioPalette392A
-    cp JOHTO_RADIO_TOWER
-    jr z, .silverAssignments385C
-    ld hl, JohtoRocketUndergroundPalette391A
-    cp JOHTO_ROCKET_UNDERGROUND
-    jr z, .silverAssignments385C
-    ld hl, JohtoAlphFacilityPalette390A
-    cp JOHTO_ALPH_FACILITY
-    jr z, .silverAssignments385C
-    ld hl, JohtoAlphRuinsPalette390A
-    cp JOHTO_ALPH_RUINS
-    jr z, .silverAssignments385C
-    ld hl, JohtoLighthousePalette389A
-    cp JOHTO_LIGHTHOUSE
-    jr z, .silverAssignments385C
-    ld hl, JohtoTinTraditionalPalette388A
-    cp JOHTO_TRADITIONAL_HOUSE
-    jr z, .silverAssignments385C
-    ld hl, JohtoSilverCavePalette385C
-    cp JOHTO_TOWER
-    jr nz, .silverAssignments385C
-    ld hl, JohtoTowerPalette387A
+    sub JOHTO_SILVER_HOUSE
+    ld l, a
+    ld h, 0
+    add hl, hl
+    ld de, .nativePalettePointers395A
+    add hl, de
+    ld a, [hli]
+    ld h, [hl]
+    ld l, a
 .silverAssignments385C
     ld de, W2_TilesetPaletteMap
     ld bc, $60
@@ -111,6 +93,20 @@ LoadTilesetPalette:
     call FarCopyData2
     ld hl, W2_TilesetPaletteMap + $60
     jr .assignmentsDone385C
+.nativePalettePointers395A
+    dw JohtoSilverHousePalette385C
+    dw JohtoSilverCavePalette385C
+    dw JohtoSilverCavePalette385C
+    dw JohtoTowerPalette387A
+    dw JohtoTinTraditionalPalette388A
+    dw JohtoLighthousePalette389A
+    dw JohtoAlphFacilityPalette390A
+    dw JohtoAlphRuinsPalette390A
+    dw JohtoRocketUndergroundPalette391A
+    dw JohtoRadioPalette392A
+    dw JohtoUndergroundGatePalette393A
+    dw JohtoDeptPalette394A
+    dw JohtoPortPalette395A
 .legacyAssignments385C
 	ld hl,$0000
 	cp $00

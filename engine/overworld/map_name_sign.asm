@@ -373,6 +373,38 @@ UpdateMapNameSign::
 	jp z, .johtoIlex
 	cp JOHTO_ROUTE_34_LOCAL_ID
 	jp z, .johtoRoute34
+    cp JOHTO_OLIVINE_PORT_LOCAL_ID
+    jp z, .johtoShip60395A
+    cp JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID
+    jp z, .johtoShip61395A
+    cp JOHTO_VERMILION_PORT_LOCAL_ID
+    jp z, .johtoShip207395A
+    cp JOHTO_FAST_SHIP_1F_LOCAL_ID
+    jp z, .johtoShip208395A
+    cp JOHTO_FAST_SHIP_CABINS_NNW_NNE_NE_LOCAL_ID
+    jp z, .johtoShip209395A
+    cp JOHTO_FAST_SHIP_CABINS_SW_SSW_NW_LOCAL_ID
+    jp z, .johtoShip210395A
+    cp JOHTO_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_LOCAL_ID
+    jp z, .johtoShip211395A
+    cp JOHTO_FAST_SHIP_B1F_LOCAL_ID
+    jp z, .johtoShip212395A
+    cp JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID
+    jp z, .johtoShip213395A
+    cp JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID
+    jp z, .johtoDept149394A
+    cp JOHTO_GOLDENROD_DEPT_STORE_2F_LOCAL_ID
+    jp z, .johtoDept150394A
+    cp JOHTO_GOLDENROD_DEPT_STORE_3F_LOCAL_ID
+    jp z, .johtoDept151394A
+    cp JOHTO_GOLDENROD_DEPT_STORE_4F_LOCAL_ID
+    jp z, .johtoDept152394A
+    cp JOHTO_GOLDENROD_DEPT_STORE_5F_LOCAL_ID
+    jp z, .johtoDept153394A
+    cp JOHTO_GOLDENROD_DEPT_STORE_6F_LOCAL_ID
+    jp z, .johtoDept154394A
+    cp JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID
+    jp z, .johtoDept155394A
     cp JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
     jp z, .johtoUnder186393A
     cp JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID
@@ -571,31 +603,31 @@ UpdateMapNameSign::
 	; for sign purposes. Store a harmless placeholder without showing.
 	; Unknown Johto maps must never consult the Kanto $FC entry.
 	ld hl, .JohtoUnknownName
-	jr .johtoResolved
+	jp .johtoResolved
 .johtoNewBark
 	ld hl, .JohtoNewBarkName
-	jr .johtoResolved
+	jp .johtoResolved
 .johtoRoute29
 	ld hl, .JohtoRoute29Name
-	jr .johtoResolved
+	jp .johtoResolved
 .johtoCherrygrove
 	ld hl, .JohtoCherrygroveName
-	jr .johtoResolved
+	jp .johtoResolved
 .johtoRoute30
 	ld hl, .JohtoRoute30Name
-	jr .johtoResolved
+	jp .johtoResolved
 .johtoRoute31
 	ld hl, .JohtoRoute31Name
-	jr .johtoResolved
+	jp .johtoResolved
 .johtoViolet
 	ld hl, .JohtoVioletName
-	jr .johtoResolved
+	jp .johtoResolved
 .johtoRuins
 	ld hl, .JohtoRuinsName
-	jr .johtoResolved
+	jp .johtoResolved
 .johtoRoute33
 	ld hl, .JohtoRoute33Name
-	jr .johtoResolved
+	jp .johtoResolved
 ; REF-374M: floor identity is separate from the common landmark pointer.
 ; Only these already activated floors are registered (not future cave stages).
 .johtoUnionCave1F
@@ -628,7 +660,7 @@ UpdateMapNameSign::
     ret
 .johtoDarkCave
     ld hl, .JohtoDarkCaveName
-    jr .johtoResolved
+    jp .johtoResolved
 .johtoIcePath
     ld hl, .JohtoIcePathName
     ld b, 1 ; 1F: reuse the existing Kanto map-sign floor suffix path
@@ -647,7 +679,7 @@ UpdateMapNameSign::
     ret
 .johtoRoute36
 	ld hl, .JohtoRoute36Name
-	jr .johtoResolved
+	jp .johtoResolved
 .johtoRoute32
 	ld hl, .JohtoRoute32Name
 .johtoResolved
@@ -655,13 +687,77 @@ UpdateMapNameSign::
 	ret
 .johtoAzalea
 	ld hl, .JohtoAzaleaName
-	jr .johtoResolved
+	jp .johtoResolved
 .johtoIlex
 	ld hl, .JohtoIlexName
-	jr .johtoResolved
+	jp .johtoResolved
 .johtoRoute34
 	ld hl, .JohtoRoute34Name
-	jr .johtoResolved
+	jp .johtoResolved
+.johtoShip60395A
+    ld hl, .JohtoShip60395AName
+    ld b, 0
+    ret
+.johtoShip61395A
+    ld hl, .JohtoShip61395AName
+    ld b, 0
+    ret
+.johtoShip207395A
+    ld hl, .JohtoShip207395AName
+    ld b, 0
+    ret
+.johtoShip208395A
+    ld hl, .JohtoShip208395AName
+    ld b, 1
+    ret
+.johtoShip209395A
+    ld hl, .JohtoShip209395AName
+    ld b, 0
+    ret
+.johtoShip210395A
+    ld hl, .JohtoShip210395AName
+    ld b, 0
+    ret
+.johtoShip211395A
+    ld hl, .JohtoShip211395AName
+    ld b, 0
+    ret
+.johtoShip212395A
+    ld hl, .JohtoShip212395AName
+    ld b, MAP_NAME_SIGN_BASEMENT | 1
+    ret
+.johtoShip213395A
+    ld hl, .JohtoShip213395AName
+    ld b, 0
+    ret
+.johtoDept149394A
+    ld hl, .JohtoDeptStore393AName
+    ld b, 1
+    ret
+.johtoDept150394A
+    ld hl, .JohtoDeptStore393AName
+    ld b, 2
+    ret
+.johtoDept151394A
+    ld hl, .JohtoDeptStore393AName
+    ld b, 3
+    ret
+.johtoDept152394A
+    ld hl, .JohtoDeptStore393AName
+    ld b, 4
+    ret
+.johtoDept153394A
+    ld hl, .JohtoDeptStore393AName
+    ld b, 5
+    ret
+.johtoDept154394A
+    ld hl, .JohtoDeptStore393AName
+    ld b, 6
+    ret
+.johtoDept155394A
+    ld hl, .JohtoDeptElevator394AName
+    ld b, 0
+    ret
 .johtoUnder186393A
     ld hl, .JohtoUnderground393AName
     ld b, 0
@@ -698,25 +794,25 @@ UpdateMapNameSign::
 
 .johtoGoldenrod
 	ld hl, .JohtoGoldenrodName
-	jr .johtoResolved
+	jp .johtoResolved
 .johtoRoute37
 	ld hl, .JohtoRoute37Name
-	jr .johtoResolved
+	jp .johtoResolved
 .johtoEcruteak
 	ld hl, .JohtoEcruteakName
-	jr .johtoResolved
+	jp .johtoResolved
 .johtoRoute38
 	ld hl, .JohtoRoute38Name
-	jr .johtoResolved
+	jp .johtoResolved
 .johtoRoute39
 	ld hl, .JohtoRoute39Name
-	jr .johtoResolved
+	jp .johtoResolved
 .johtoOlivine
 	ld hl, .JohtoOlivineName
-	jr .johtoResolved
+	jp .johtoResolved
 .johtoRoute40
 	ld hl, .JohtoRoute40Name
-	jr .johtoResolved
+	jp .johtoResolved
 ; REF-376N: four surface caves share 1F; connecting cave and Lugia
 ; chamber inherit the adjacent B1F/B2F via their Gold cave-mouth links.
 .johtoLeagueWill384G
@@ -1045,7 +1141,7 @@ UpdateMapNameSign::
 	cp SS_ANNE_7
 	jp z, .ssAnneCaptain
 	cp GAME_CORNER
-	jr z, .gameCorner
+	jp z, .gameCorner
 	cp ROCK_TUNNEL_POKECENTER
 	jr z, .route10
 	cp BILLS_HOUSE
@@ -1062,7 +1158,7 @@ UpdateMapNameSign::
 	ret
 .route2
 	ld e, ROUTE_2
-	jr .load
+	jp .load
 .route10
 	ld e, ROUTE_10
 	jr .load
@@ -1835,6 +1931,16 @@ UpdateMapNameSign::
 .JohtoRoute34Name: db "Route 34@"
 .JohtoUnderground393AName: db "Underground@"
 .JohtoDeptStore393AName: db "Dept Store@"
+.JohtoDeptElevator394AName: db "Dept Elevator@"
+.JohtoShip60395AName: db "Olivine Port@"
+.JohtoShip61395AName: db "Olivine Passage@"
+.JohtoShip207395AName: db "Vermilion Port@"
+.JohtoShip208395AName: db "S.S. Aqua@"
+.JohtoShip209395AName: db "Aqua North Cabins@"
+.JohtoShip210395AName: db "Aqua West Cabins@"
+.JohtoShip211395AName: db "Aqua East Cabins@"
+.JohtoShip212395AName: db "S.S. Aqua@"
+.JohtoShip213395AName: db "Vermilion Passage@"
 .JohtoWarehouse393AName: db "Warehouse@"
 .JohtoRadio392AName: db "Radio Tower@"
 .JohtoGoldenrodName: db "Goldenrod City@"
