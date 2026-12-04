@@ -1,3 +1,168 @@
+# 城都长期开发计划 — REF-388@ 正式清理总览（现行）
+
+本节为现行路线图，根目录 README/TODO 均链接至此。下方 REF-376、338/340 等旧记录保留为历史，旧的“每批最多1–3张”建议不再作为现行限制；用户已要求完整地图族尽量一次接通。按实际容量、拓扑和风险拆分，未经验收不得提前正式清理。未来版号为建议，不是已承诺的发布或已实现的功能。
+
+## 当前源码快照
+
+- 388正式清理已接线铃铛塔12图，124活动地图 / 390方向Warp / 58直接连接 / 51浏览地标；Gold固定地图122/222（54.95%），100张尚未登记。用户要求正式收口；随包388A Red MAP已生成，正式388 MAP和高层完整设备通关仍待确认。下一轮以用户提交后导出的实际HEAD为基线。下一批建议389浅葱灯塔1F–6F，详见下表。
+
+- 依据用户上传干净正式387源码及两笔提交历史回放：112活动地图 / 342方向Warp / 58直接连接 / 51浏览地标。固定Gold ID 0–221 共222张，其中110已登记、112未登记（49.55%）；另有Crystal补充ID222/223均活动。这里是**项目冻结的Gold相关地图范围**，不等于原版金版全部关都/城都地图。
+- 室外主干、主要洞穴、联盟、白银山及喇叭芽之塔已登记；登记仅表示源码接线，不自动代表逐图手机验收、R3服务或R4剧情已完成。正式387 HEAD `20cb6c32d1018c39e718ad108dd5c81a19cf4e63` 已核实，附同版Red MAP：ROM0余70B、$35余35B；两笔提交及3883个源码文件字节/权限一致。参考 `CLEAN_REF387_FINAL_ACCEPTANCE.md`。
+- 继续R2优先：地图/原版角色/必要移动机关/安全进出/存读档；NPC、服务、道具、遭遇、训练师、剧情分独立R3/R4批次。旧档兼容、现有关都和城都行为保持。公共中心2F、联盟通关、赤红、跨区交通事件等另列系统任务，不虚增本表固定地图数量。
+
+## 下一阶段顺序（按地图族）
+
+| 建议版本 | 地图族 | 固定ID | 张数 | R2重点/边界 |
+|---|---|---|---:|---|
+| 389 | 浅葱灯塔 | 46, 47, 48, 49, 50, 51 | 6 | 多层楼梯、原版落洞/跳落与单向路线；阿蜜及药品剧情后置。 |
+| 390 | 阿露福遗迹内部 | 108, 109, 110, 111, 112, 113 | 6 | 研究所、四拼图室、内部大厅及既有联合洞穴侧门；拼图、未知图腾和事件门禁后置，未实现分支保持封闭。 |
+| 391 | 卡吉商店及火箭队基地 | 87, 88, 89, 90 | 4 | 商店与地下三层的安全通行、楼梯与机关区域；密码、警报、剧情后置。 |
+| 392 | 满金广播塔 | 179, 180, 181, 182, 183 | 5 | 全五层、楼梯及普通/事件门边界；占领和解放剧情后置。 |
+| 393 | 满金地下通道及百货地下 | 186, 187, 188, 189 | 4 | 地下通道、机关房、仓库、百货B1F；未实现机关或百货连接保持封闭，不能进入无回程区域。 |
+| 394 | 满金百货大楼 | 149, 150, 151, 152, 153, 154, 155 | 7 | 1–6F及电梯；验证动态电梯落点与B1F联动，未实现功能不开放。 |
+| 395 | 浅葱/枯叶港及高速船 | 60, 61, 207, 208, 209, 210, 211, 212, 213 | 9 | 两港两通道、五张船内地图；先本地安全往返，跨地区航运/时刻/剧情另行实现。 |
+| 后续 | 八座道馆 | 31, 41, 76, 80, 81, 130, 139, 140, 164 | 9 | 九张地图；原版场地和必要移动机关，徽章、馆主战斗及通关门禁另批。 |
+| 后续 | 若叶镇 | 117, 118, 119, 120, 121 | 5 | 家与研究所入口/回程；新游戏出生点、御三家和剧情不擅改。 |
+| 后续 | 吉花市/30号道路 | 122, 124, 126, 127, 128 | 5 | 普通建筑及服务入口，内容后置。 |
+| 后续 | 桔梗市 | 129, 131, 132, 134 | 4 | 普通建筑、学院，内容后置。 |
+| 后续 | 桧皮镇 | 136, 137, 138 | 3 | 炭窑、商店及钢铁家。 |
+| 后续 | 满金市/34号道路 | 141, 142, 143, 144, 145, 147, 148, 156, 157 | 9 | 普通设施、磁浮列车站与培育屋；游戏城、跨区列车及培育功能另批。 |
+| 后续 | 圆朱市 | 161, 162, 163, 165 | 4 | 普通设施及歌舞厅。 |
+| 后续 | 浅葱市/39号道路 | 32, 33, 34, 35, 36, 37, 38, 39 | 8 | 住宅、商店、咖啡及牧场。 |
+| 后续 | 湛蓝市 | 40, 43, 44, 45 | 4 | 药店、摄影及住宅。 |
+| 后续 | 卡吉镇/愤怒之湖 | 75, 78, 79 | 3 | 普通住宅。 |
+| 后续 | 烟墨市 | 82, 83, 84, 86 | 4 | 住宅、商店及忘招屋。 |
+| 后续 | 自然公园捕虫大会变体 | 107 | 1 | 独立地图身份，原版比赛条件与回程审计；不因普通公园活动而算完成。 |
+| 合计 | 全部未登记Gold固定ID | 无重复、无遗漏 | 100 | 不含未冻结ID的公共地图 |
+
+## REF-388 施工与验收记录
+
+- 已完成原版离线预审，详见 [铃铛塔12图接线合同及容量风险](REF388_TIN_TOWER_PREFLIGHT.md)。48方向Warp（含4个城镇入口）、116跳跃角色格、16传送机关格、22楼梯格；已接线124活动地图/390方向Warp；源码及回归通过，候选Red MAP已随包生成，设备完整路线待验。详见 [正式收口记录](CLEAN_REF388_FINAL_ACCEPTANCE.md)。
+
+- 铃铛塔12图：先以Gold原始地图、脚本Warp、角色、图集、调色板、音乐、动画和屋顶特性为合同，Crystal单独对照，冻结全部进出口/到达/可达区域；不要将预案当成原版数据。仅在有安全回程时开放，动态/剧情门禁未实现先关闭。按实际地图关系决定是否整组一次接通，不能为了追求一次性交付牺牲回程。
+- 追加活动槽、不移动稳定ID、不擅增Town Map红点或Fly目的地；逐项核对地图描述符、音乐、地点牌、移动技能、菜单返回、存读档和旧档。若12图全部接入，总活动地图124，Gold登记122/222；Warp数量需原版逐条核算，不能预填。
+- 已取得正式387干净HEAD和对应MAP；逐个受影响固定BANK核算表/名称/指令/资源增长（特别$00/$2C/$35/$42/$43/$53/$5C/$5D），并核对JR跨度、远调用依赖、ROM0≥64B；387旧估算不能视为新MAP实测。
+- 复用现行转换和强制门禁；核对真实可达、边界/视野、WRAM/VRAM、动画与负向反例；全量现行审计，分清源码模型、链接结果和手机结果。按开发两正向PATCH交付，用户验收后再按累计差异确定清理模式。保留382 Party OAM/WRAM生命周期待审，不借地图开发混修。
+
+## 每图未登记清单（REF-388正式清理源码快照）
+
+以下100项均未活动（R0或R1尚需逐图复核），并非未拥有原版资料。接入后更新清单与统计；同一地图族的运行资源归功能，专属离线资料和审计归工具，不提前混入其他地图族正式提交。
+
+| 固定ID | 原版地图名 | 计划组 |
+|---:|---|---|
+| 46 | `OlivineLighthouse1F` | 浅葱灯塔 |
+| 47 | `OlivineLighthouse2F` | 浅葱灯塔 |
+| 48 | `OlivineLighthouse3F` | 浅葱灯塔 |
+| 49 | `OlivineLighthouse4F` | 浅葱灯塔 |
+| 50 | `OlivineLighthouse5F` | 浅葱灯塔 |
+| 51 | `OlivineLighthouse6F` | 浅葱灯塔 |
+| 108 | `RuinsOfAlphResearchCenter` | 阿露福遗迹内部 |
+| 109 | `RuinsOfAlphKabutoChamber` | 阿露福遗迹内部 |
+| 110 | `RuinsOfAlphOmanyteChamber` | 阿露福遗迹内部 |
+| 111 | `RuinsOfAlphAerodactylChamber` | 阿露福遗迹内部 |
+| 112 | `RuinsOfAlphHoOhChamber` | 阿露福遗迹内部 |
+| 113 | `RuinsOfAlphInnerChamber` | 阿露福遗迹内部 |
+| 87 | `MahoganyMart1F` | 卡吉商店及火箭队基地 |
+| 88 | `TeamRocketBaseB1F` | 卡吉商店及火箭队基地 |
+| 89 | `TeamRocketBaseB2F` | 卡吉商店及火箭队基地 |
+| 90 | `TeamRocketBaseB3F` | 卡吉商店及火箭队基地 |
+| 179 | `RadioTower1F` | 满金广播塔 |
+| 180 | `RadioTower2F` | 满金广播塔 |
+| 181 | `RadioTower3F` | 满金广播塔 |
+| 182 | `RadioTower4F` | 满金广播塔 |
+| 183 | `RadioTower5F` | 满金广播塔 |
+| 186 | `GoldenrodUnderground` | 满金地下通道及百货地下 |
+| 187 | `GoldenrodUndergroundSwitchRoomEntrances` | 满金地下通道及百货地下 |
+| 188 | `GoldenrodDeptStoreB1F` | 满金地下通道及百货地下 |
+| 189 | `GoldenrodUndergroundWarehouse` | 满金地下通道及百货地下 |
+| 149 | `GoldenrodDeptStore1F` | 满金百货大楼 |
+| 150 | `GoldenrodDeptStore2F` | 满金百货大楼 |
+| 151 | `GoldenrodDeptStore3F` | 满金百货大楼 |
+| 152 | `GoldenrodDeptStore4F` | 满金百货大楼 |
+| 153 | `GoldenrodDeptStore5F` | 满金百货大楼 |
+| 154 | `GoldenrodDeptStore6F` | 满金百货大楼 |
+| 155 | `GoldenrodDeptStoreElevator` | 满金百货大楼 |
+| 60 | `OlivinePort` | 浅葱/枯叶港及高速船 |
+| 61 | `OlivinePortPassage` | 浅葱/枯叶港及高速船 |
+| 207 | `VermilionPort` | 浅葱/枯叶港及高速船 |
+| 208 | `FastShip1F` | 浅葱/枯叶港及高速船 |
+| 209 | `FastShipCabins_NNW_NNE_NE` | 浅葱/枯叶港及高速船 |
+| 210 | `FastShipCabins_SW_SSW_NW` | 浅葱/枯叶港及高速船 |
+| 211 | `FastShipCabins_SE_SSE_CaptainsCabin` | 浅葱/枯叶港及高速船 |
+| 212 | `FastShipB1F` | 浅葱/枯叶港及高速船 |
+| 213 | `VermilionPortPassage` | 浅葱/枯叶港及高速船 |
+| 31 | `OlivineGym` | 八座道馆 |
+| 41 | `CianwoodGym` | 八座道馆 |
+| 76 | `MahoganyGym` | 八座道馆 |
+| 80 | `BlackthornGym1F` | 八座道馆 |
+| 81 | `BlackthornGym2F` | 八座道馆 |
+| 130 | `VioletGym` | 八座道馆 |
+| 139 | `AzaleaGym` | 八座道馆 |
+| 140 | `GoldenrodGym` | 八座道馆 |
+| 164 | `EcruteakGym` | 八座道馆 |
+| 117 | `ElmsLab` | 若叶镇 |
+| 118 | `PlayersHouse1F` | 若叶镇 |
+| 119 | `PlayersHouse2F` | 若叶镇 |
+| 120 | `PlayersNeighborsHouse` | 若叶镇 |
+| 121 | `ElmsHouse` | 若叶镇 |
+| 122 | `CherrygroveMart` | 吉花市/30号道路 |
+| 124 | `CherrygroveGymSpeechHouse` | 吉花市/30号道路 |
+| 126 | `CherrygroveEvolutionSpeechHouse` | 吉花市/30号道路 |
+| 127 | `Route30BerryHouse` | 吉花市/30号道路 |
+| 128 | `MrPokemonsHouse` | 吉花市/30号道路 |
+| 129 | `VioletMart` | 桔梗市 |
+| 131 | `EarlsPokemonAcademy` | 桔梗市 |
+| 132 | `VioletNicknameSpeechHouse` | 桔梗市 |
+| 134 | `VioletKylesHouse` | 桔梗市 |
+| 136 | `CharcoalKiln` | 桧皮镇 |
+| 137 | `AzaleaMart` | 桧皮镇 |
+| 138 | `KurtsHouse` | 桧皮镇 |
+| 141 | `GoldenrodBikeShop` | 满金市/34号道路 |
+| 142 | `GoldenrodHappinessRater` | 满金市/34号道路 |
+| 143 | `BillsFamilysHouse` | 满金市/34号道路 |
+| 144 | `GoldenrodMagnetTrainStation` | 满金市/34号道路 |
+| 145 | `GoldenrodFlowerShop` | 满金市/34号道路 |
+| 147 | `GoldenrodPPSpeechHouse` | 满金市/34号道路 |
+| 148 | `GoldenrodNameRater` | 满金市/34号道路 |
+| 156 | `GoldenrodGameCorner` | 满金市/34号道路 |
+| 157 | `DayCare` | 满金市/34号道路 |
+| 161 | `EcruteakLugiaSpeechHouse` | 圆朱市 |
+| 162 | `DanceTheater` | 圆朱市 |
+| 163 | `EcruteakMart` | 圆朱市 |
+| 165 | `EcruteakItemfinderHouse` | 圆朱市 |
+| 32 | `OlivineTimsHouse` | 浅葱市/39号道路 |
+| 33 | `OlivineHouseBeta` | 浅葱市/39号道路 |
+| 34 | `OlivinePunishmentSpeechHouse` | 浅葱市/39号道路 |
+| 35 | `OlivineGoodRodHouse` | 浅葱市/39号道路 |
+| 36 | `OlivineCafe` | 浅葱市/39号道路 |
+| 37 | `OlivineMart` | 浅葱市/39号道路 |
+| 38 | `Route39Barn` | 浅葱市/39号道路 |
+| 39 | `Route39Farmhouse` | 浅葱市/39号道路 |
+| 40 | `ManiasHouse` | 湛蓝市 |
+| 43 | `CianwoodPharmacy` | 湛蓝市 |
+| 44 | `CianwoodPhotoStudio` | 湛蓝市 |
+| 45 | `CianwoodLugiaSpeechHouse` | 湛蓝市 |
+| 75 | `MahoganyRedGyaradosSpeechHouse` | 卡吉镇/愤怒之湖 |
+| 78 | `LakeOfRageHiddenPowerHouse` | 卡吉镇/愤怒之湖 |
+| 79 | `LakeOfRageMagikarpHouse` | 卡吉镇/愤怒之湖 |
+| 82 | `BlackthornDragonSpeechHouse` | 烟墨市 |
+| 83 | `BlackthornEmysHouse` | 烟墨市 |
+| 84 | `BlackthornMart` | 烟墨市 |
+| 86 | `MoveDeletersHouse` | 烟墨市 |
+| 107 | `NationalParkBugContest` | 自然公园捕虫大会变体 |
+
+## R2之后的阶段
+
+1. 公共服务与基本NPC（R3）：治疗/PC/商店/中心2F等、道具与非剧情交互、移动机关；先检查已有实现，不重复造系统。
+2. 原版内容及剧情（R4）：逐图对照遭遇/钓鱼、训练师、道馆徽章、事件旗标、跨区交通、联盟与赤红。第二世代物种等依赖不足时不写临时假数据；按真实项目状态制定专项计划。
+3. 全流程设备回归：旧档与新档、关都/城都往返、所有关键地图、战斗/菜单返回、关键BANK及存档一致性。
+
+每次正式收口更新本节统计、剩余ID、下一批和真实未验收项。数据源：`constants/johto_fixed_map_ids.asm`、`data/johto_stable_id_slots.asm`、`constants/region_map_constants.asm`、最新正式验收记录。R0–R4的原有定义见下方历史文档第1节；本计划不修改项目长期交付规范。
+
+---
+
+以下全部为历史记录，不作为当前开发顺序或数量依据。
+
 # CLEAN REF-376@ 当前洞穴/地图状态
 
 - 城都活动地图：82 张；登记方向 Warp：248 条。

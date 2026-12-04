@@ -95,6 +95,9 @@ def read_active_maps(root: Path) -> list[dict]:
     tower = root/'data/johto_sprout_tower_stage/runtime.asm'
     if tower.is_file():
         labels.update(dict(re.findall(r'(?m)^(JohtoSproutTower[123]FRuntimeBlocks)::\s*INCBIN\s+"(data/johto_sprout_tower_stage/SproutTower[123]F\.gold\.blk)"', tower.read_text())))
+    tin = root/'data/johto_tin_tower_stage/runtime.asm'
+    if tin.is_file():
+        labels.update(dict(re.findall(r'(?m)^(Johto\w+RuntimeBlocks)::\s*INCBIN\s+"(data/johto_tin_tower_stage/\w+\.gold\.blk)"', tin.read_text())))
     section = src.split('JohtoPilotSourceRecords::' , 1)[-1].split('JohtoPilotSourceRecordsEnd::', 1)[0]
     rows = re.findall(r'(?m)^\s*db\s+MAP_REGION_JOHTO\s*,\s*(JOHTO_\w+_LOCAL_ID)\s*,[^\n]*\n\s*dw\s+(\w+)', section)
     if len(rows) != count:

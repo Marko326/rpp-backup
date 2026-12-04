@@ -54,7 +54,7 @@ def test_all_active_map_sign_policies_registered():
     result=audit(ROOT)
     assert result['status']=='PASS_STATIC_ONLY', result['errors']
     contract=json.loads((ROOT/'tools/johto_map_name_sign_contracts.json').read_text())
-    assert len(contract['active_maps'])==112
+    assert len(contract['active_maps'])==124
     assert [row['id'] for row in contract['active_maps'][70:]]==[
         'JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID',
         'JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID',
@@ -98,4 +98,6 @@ def test_all_active_map_sign_policies_registered():
         'JOHTO_SPROUT_TOWER_1F_LOCAL_ID',
         'JOHTO_SPROUT_TOWER_2F_LOCAL_ID',
         'JOHTO_SPROUT_TOWER_3F_LOCAL_ID',
-    ]
+        'JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID',
+        'JOHTO_ECRUTEAK_TIN_TOWER_BACK_ENTRANCE_LOCAL_ID',
+    ] + [f'JOHTO_TIN_TOWER_{i}F_LOCAL_ID' for i in range(1,10)] + ['JOHTO_TIN_TOWER_ROOF_LOCAL_ID']

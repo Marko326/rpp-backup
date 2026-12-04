@@ -1,0 +1,3895 @@
+{
+  "assets": {
+    "EcruteakTinTowerBackEntrance.gold.blk": "4d5a884000e0823997ce55ab2091f161f65fca48fdb1c343e57a42dd4034fad5",
+    "EcruteakTinTowerBackEntrance.gold_roles.bin": "304cf18b8f9cb7881d8f75d5a7e6e0683db893f60ee5dc17c0420b1e4562aad7",
+    "EcruteakTinTowerEntrance.crystal.blk": "3405693784132665da27e7f31b0410403b027fadca38ef58773999ad22fd9213",
+    "EcruteakTinTowerEntrance.crystal_roles.bin": "65408ad7f240f26fe9e2f508cb0edd4641b0c4ffb940a9aa2a1deee230438aeb",
+    "EcruteakTinTowerEntrance.gold.blk": "3405693784132665da27e7f31b0410403b027fadca38ef58773999ad22fd9213",
+    "EcruteakTinTowerEntrance.gold_roles.bin": "65408ad7f240f26fe9e2f508cb0edd4641b0c4ffb940a9aa2a1deee230438aeb",
+    "TinTower1F.crystal.blk": "995e82ce7a0553779250948493e97d8537ad8d11146d90d02fd28a1895404a57",
+    "TinTower1F.crystal_roles.bin": "a90e5649cee16770cb4d1c29e4385cee748f09d5f3d6852ccc3fc170adc0ebe5",
+    "TinTower1F.gold.blk": "995e82ce7a0553779250948493e97d8537ad8d11146d90d02fd28a1895404a57",
+    "TinTower1F.gold_roles.bin": "a90e5649cee16770cb4d1c29e4385cee748f09d5f3d6852ccc3fc170adc0ebe5",
+    "TinTower2F.crystal.blk": "a4963467b0bed4699eb9630d52f5d3a093b97675d389e4e9247c2e02da4bbb92",
+    "TinTower2F.crystal_roles.bin": "afeb1e08727abf9e8c099cd69f17ce75de5ce549216c5adf3d8ec5a01ee4f184",
+    "TinTower2F.gold.blk": "a4963467b0bed4699eb9630d52f5d3a093b97675d389e4e9247c2e02da4bbb92",
+    "TinTower2F.gold_roles.bin": "afeb1e08727abf9e8c099cd69f17ce75de5ce549216c5adf3d8ec5a01ee4f184",
+    "TinTower3F.crystal.blk": "e93d16af9c67d3eb8b0d6f33696d50c0cb50869dd0a46848fcef416cdf0441a3",
+    "TinTower3F.crystal_roles.bin": "d878907ecba36c0fdcab9efd68f62e34c7685290d7db51cbf6f04279f1271c72",
+    "TinTower3F.gold.blk": "e93d16af9c67d3eb8b0d6f33696d50c0cb50869dd0a46848fcef416cdf0441a3",
+    "TinTower3F.gold_roles.bin": "d878907ecba36c0fdcab9efd68f62e34c7685290d7db51cbf6f04279f1271c72",
+    "TinTower4F.crystal.blk": "a8b1f86bcfdff05d4ec4b647ee8b00db86463513629257975e0ee57e5c40dea8",
+    "TinTower4F.crystal_roles.bin": "f22b1f25d262ca056cac44dfd09db00ec905b6f97885b28de169e70179569c34",
+    "TinTower4F.gold.blk": "a8b1f86bcfdff05d4ec4b647ee8b00db86463513629257975e0ee57e5c40dea8",
+    "TinTower4F.gold_roles.bin": "f22b1f25d262ca056cac44dfd09db00ec905b6f97885b28de169e70179569c34",
+    "TinTower5F.crystal.blk": "0e6d37401c7f84d665005f3ab53d11327f2372ddb82a50529985d0d54a0ae9d0",
+    "TinTower5F.crystal_roles.bin": "0d00a5acbb43a215761d6e2a1524fb2dfff2ba328e1bd3d42ee76b360a8022c6",
+    "TinTower5F.gold.blk": "0e6d37401c7f84d665005f3ab53d11327f2372ddb82a50529985d0d54a0ae9d0",
+    "TinTower5F.gold_roles.bin": "0d00a5acbb43a215761d6e2a1524fb2dfff2ba328e1bd3d42ee76b360a8022c6",
+    "TinTower6F.crystal.blk": "290aba5f086a58715ef3cc488d97eb7e8eb0b5faf71c3cf698b4f2b7feb41bec",
+    "TinTower6F.crystal_roles.bin": "8fc5b5f97469865a3faf9c03dcd21d06d58c27e9ea583b0a58722d25223b7eb3",
+    "TinTower6F.gold.blk": "290aba5f086a58715ef3cc488d97eb7e8eb0b5faf71c3cf698b4f2b7feb41bec",
+    "TinTower6F.gold_roles.bin": "8fc5b5f97469865a3faf9c03dcd21d06d58c27e9ea583b0a58722d25223b7eb3",
+    "TinTower7F.crystal.blk": "bcf98c80120ecfa9518e229401d30f8e9ca57cf179cf144a16c9913f7cbfdc66",
+    "TinTower7F.crystal_roles.bin": "a1ef2d192f153344a3d163ae03dbfff3ddfa7986e7a7401d03987143bc25c387",
+    "TinTower7F.gold.blk": "bcf98c80120ecfa9518e229401d30f8e9ca57cf179cf144a16c9913f7cbfdc66",
+    "TinTower7F.gold_roles.bin": "a1ef2d192f153344a3d163ae03dbfff3ddfa7986e7a7401d03987143bc25c387",
+    "TinTower8F.crystal.blk": "2ca669de1544508611d468bb6e7e09a0ff39467e7980f617fdeddaf9ed082c7f",
+    "TinTower8F.crystal_roles.bin": "565275de979dc0dd9b0ae7c13480ec8570a6271b2fddd1e8f677ac212ec9b209",
+    "TinTower8F.gold.blk": "2ca669de1544508611d468bb6e7e09a0ff39467e7980f617fdeddaf9ed082c7f",
+    "TinTower8F.gold_roles.bin": "565275de979dc0dd9b0ae7c13480ec8570a6271b2fddd1e8f677ac212ec9b209",
+    "TinTower9F.crystal.blk": "9748f8b988c5b6a4a1c36316f18afbb58df157ed776b80a3990a024678a168c9",
+    "TinTower9F.crystal_roles.bin": "d900b9c5a4630701ccc3a128b6c88d37a5d582ce28cfab0a2ab98056952a70ec",
+    "TinTower9F.gold.blk": "9748f8b988c5b6a4a1c36316f18afbb58df157ed776b80a3990a024678a168c9",
+    "TinTower9F.gold_roles.bin": "d900b9c5a4630701ccc3a128b6c88d37a5d582ce28cfab0a2ab98056952a70ec",
+    "TinTowerRoof.crystal.blk": "8c968ddc8659c10de999c2a1ede2a21a912d4b59ee413b66a9cadace7685317f",
+    "TinTowerRoof.crystal_roles.bin": "7d753a8f310c4188b596fd2d4010f6b48a56a02e1113cf9d524e0229374e359f",
+    "TinTowerRoof.gold.blk": "8c968ddc8659c10de999c2a1ede2a21a912d4b59ee413b66a9cadace7685317f",
+    "TinTowerRoof.gold_roles.bin": "7d753a8f310c4188b596fd2d4010f6b48a56a02e1113cf9d524e0229374e359f",
+    "tower.crystal_96tiles.png": "33fd362578f1af96952649da50bc809128ef7459248aaab38bd9575f9b5b370b",
+    "tower.crystal_collision.asm": "4e9fa5b33a42362e0241af0ff84f1465ebf5f8fedd04b499e5e1139553087d76",
+    "tower.crystal_metatiles.bin": "2d0b9ed3a93bf6a37d3b1e19e8bcd96277c3e6a3142aa44e47a410f209adc8e3",
+    "tower.crystal_palette_map.asm": "688a0e96d6f5a8b37e7177cc10013cdd42bea5a787e60b122015dfff5860a803",
+    "tower.gold_96tiles.png": "1e77a488b7bcc38892b32e394398e964e568e468037c8b40fcb80a312f0c914c",
+    "tower.gold_collision.asm": "b381314ce5bb7f0cf61cab47cde1177913651306a81eb715ade3026f012b2f9f",
+    "tower.gold_metatiles.bin": "6919e06474e21772b13f454ee623dea6aa839957894879e7c298bc6a5983f80f",
+    "tower.gold_palette_map.asm": "ba99c7d945d758b21f18c0cf3afcec0545551b21e58d752df7b710a4c829f2de",
+    "traditional_house.gold_96tiles.png": "930af8f3d82810df5b5b0af0cb569407e5838c0c232ddcbe32d1e15b8bcceed7",
+    "traditional_house.gold_collision.asm": "f5b019760db97b3876633efe2913750d8652c7aa87a9391b9bd8025a44e79570",
+    "traditional_house.gold_metatiles.bin": "5a8e8f0273331dbd5001cf1f1e06405b4f81396cd5e577d938719a901cf1c94f",
+    "traditional_house.gold_palette_map.asm": "e96b524aada8343f515f3d2f4dc05910027da40b133972c241d8b14ae9fc4dbd"
+  },
+  "crystal_atlases": {
+    "tower": {
+      "encoded_2bpp_sha256": "04567306364cd10c5568d87487b1092cf21c35302f8094431550380b125f8a3f",
+      "window_tiles": 96
+    }
+  },
+  "crystal_maps": {
+    "ECRUTEAK_TIN_TOWER_ENTRANCE": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 171,
+        "LADDER": 3,
+        "WALL": 184,
+        "WARP_CARPET_DOWN": 2
+      },
+      "id": 158,
+      "name": "EcruteakTinTowerEntrance",
+      "profile": "TILESET_TOWER, INDOOR, LANDMARK_ECRUTEAK_CITY, MUSIC_ECRUTEAK_CITY, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/EcruteakTinTowerEntrance.blk",
+      "tileset": "tower",
+      "used_tiles": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        23,
+        24,
+        25,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        49,
+        50,
+        51,
+        54,
+        55,
+        64,
+        65
+      ],
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ECRUTEAK_CITY",
+          "target_ordinal": 3,
+          "x": 4,
+          "y": 17
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ECRUTEAK_CITY",
+          "target_ordinal": 3,
+          "x": 5,
+          "y": 17
+        },
+        {
+          "role": "LADDER",
+          "target": "ECRUTEAK_TIN_TOWER_ENTRANCE",
+          "target_ordinal": 4,
+          "x": 5,
+          "y": 3
+        },
+        {
+          "role": "LADDER",
+          "target": "ECRUTEAK_TIN_TOWER_ENTRANCE",
+          "target_ordinal": 3,
+          "x": 17,
+          "y": 15
+        },
+        {
+          "role": "LADDER",
+          "target": "WISE_TRIOS_ROOM",
+          "target_ordinal": 3,
+          "x": 17,
+          "y": 3
+        }
+      ]
+    },
+    "TIN_TOWER_1F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 155,
+        "LADDER": 1,
+        "WALL": 202,
+        "WARP_CARPET_DOWN": 2
+      },
+      "id": 168,
+      "name": "TinTower1F",
+      "profile": "TILESET_TOWER, DUNGEON, LANDMARK_TIN_TOWER, MUSIC_TIN_TOWER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/TinTower1F.blk",
+      "tileset": "tower",
+      "used_tiles": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        12,
+        13,
+        17,
+        18,
+        19,
+        23,
+        24,
+        25,
+        28,
+        29,
+        32,
+        33,
+        34,
+        35,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        54,
+        55,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        77,
+        78,
+        79,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ECRUTEAK_CITY",
+          "target_ordinal": 12,
+          "x": 9,
+          "y": 15
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ECRUTEAK_CITY",
+          "target_ordinal": 12,
+          "x": 10,
+          "y": 15
+        },
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_2F",
+          "target_ordinal": 2,
+          "x": 10,
+          "y": 2
+        }
+      ]
+    },
+    "TIN_TOWER_2F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 98,
+        "LADDER": 2,
+        "WALL": 260
+      },
+      "id": 169,
+      "name": "TinTower2F",
+      "profile": "TILESET_TOWER, DUNGEON, LANDMARK_TIN_TOWER, MUSIC_TIN_TOWER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/TinTower2F.blk",
+      "tileset": "tower",
+      "used_tiles": [
+        1,
+        2,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        54,
+        55,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        77,
+        78,
+        79,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_3F",
+          "target_ordinal": 1,
+          "x": 10,
+          "y": 14
+        },
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_1F",
+          "target_ordinal": 3,
+          "x": 10,
+          "y": 2
+        }
+      ]
+    },
+    "TIN_TOWER_3F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 100,
+        "HOP_DOWN": 2,
+        "HOP_LEFT": 11,
+        "HOP_RIGHT": 7,
+        "LADDER": 2,
+        "WALL": 238
+      },
+      "id": 170,
+      "name": "TinTower3F",
+      "profile": "TILESET_TOWER, DUNGEON, LANDMARK_TIN_TOWER, MUSIC_TIN_TOWER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/TinTower3F.blk",
+      "tileset": "tower",
+      "used_tiles": [
+        1,
+        2,
+        3,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        44,
+        45,
+        46,
+        47,
+        50,
+        51,
+        54,
+        55,
+        60,
+        61,
+        62,
+        63,
+        70,
+        71,
+        77,
+        78,
+        79,
+        86,
+        87,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_2F",
+          "target_ordinal": 1,
+          "x": 10,
+          "y": 14
+        },
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_4F",
+          "target_ordinal": 2,
+          "x": 16,
+          "y": 2
+        }
+      ]
+    },
+    "TIN_TOWER_4F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 62,
+        "HOP_DOWN": 10,
+        "HOP_LEFT": 13,
+        "HOP_RIGHT": 5,
+        "LADDER": 4,
+        "WALL": 266
+      },
+      "id": 171,
+      "name": "TinTower4F",
+      "profile": "TILESET_TOWER, DUNGEON, LANDMARK_TIN_TOWER, MUSIC_TIN_TOWER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/TinTower4F.blk",
+      "tileset": "tower",
+      "used_tiles": [
+        1,
+        2,
+        3,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        44,
+        45,
+        46,
+        47,
+        50,
+        51,
+        54,
+        55,
+        60,
+        61,
+        62,
+        63,
+        70,
+        71,
+        77,
+        78,
+        79,
+        86,
+        87,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_5F",
+          "target_ordinal": 2,
+          "x": 2,
+          "y": 4
+        },
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_3F",
+          "target_ordinal": 2,
+          "x": 16,
+          "y": 2
+        },
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_5F",
+          "target_ordinal": 3,
+          "x": 2,
+          "y": 14
+        },
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_5F",
+          "target_ordinal": 4,
+          "x": 17,
+          "y": 15
+        }
+      ]
+    },
+    "TIN_TOWER_5F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 44,
+        "HOP_DOWN": 14,
+        "HOP_DOWN_LEFT": 2,
+        "HOP_DOWN_RIGHT": 2,
+        "HOP_LEFT": 11,
+        "HOP_RIGHT": 10,
+        "LADDER": 4,
+        "WALL": 273
+      },
+      "id": 172,
+      "name": "TinTower5F",
+      "profile": "TILESET_TOWER, DUNGEON, LANDMARK_TIN_TOWER, MUSIC_TIN_TOWER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/TinTower5F.blk",
+      "tileset": "tower",
+      "used_tiles": [
+        1,
+        2,
+        3,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        44,
+        45,
+        46,
+        47,
+        60,
+        61,
+        62,
+        63,
+        70,
+        71,
+        77,
+        78,
+        79,
+        86,
+        87,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_6F",
+          "target_ordinal": 2,
+          "x": 11,
+          "y": 15
+        },
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_4F",
+          "target_ordinal": 1,
+          "x": 2,
+          "y": 4
+        },
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_4F",
+          "target_ordinal": 3,
+          "x": 2,
+          "y": 14
+        },
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_4F",
+          "target_ordinal": 4,
+          "x": 17,
+          "y": 15
+        }
+      ]
+    },
+    "TIN_TOWER_6F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 66,
+        "HOP_DOWN": 2,
+        "HOP_RIGHT": 4,
+        "LADDER": 2,
+        "WALL": 286
+      },
+      "id": 173,
+      "name": "TinTower6F",
+      "profile": "TILESET_TOWER, DUNGEON, LANDMARK_TIN_TOWER, MUSIC_TIN_TOWER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/TinTower6F.blk",
+      "tileset": "tower",
+      "used_tiles": [
+        1,
+        2,
+        3,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        44,
+        45,
+        46,
+        47,
+        60,
+        61,
+        62,
+        63,
+        71,
+        77,
+        78,
+        79,
+        80,
+        87,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_7F",
+          "target_ordinal": 1,
+          "x": 3,
+          "y": 9
+        },
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_5F",
+          "target_ordinal": 1,
+          "x": 11,
+          "y": 15
+        }
+      ]
+    },
+    "TIN_TOWER_7F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 94,
+        "HOP_DOWN": 8,
+        "HOP_LEFT": 5,
+        "HOP_RIGHT": 2,
+        "LADDER": 1,
+        "WALL": 246,
+        "WARP_PANEL": 4
+      },
+      "id": 174,
+      "name": "TinTower7F",
+      "profile": "TILESET_TOWER, DUNGEON, LANDMARK_TIN_TOWER, MUSIC_TIN_TOWER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/TinTower7F.blk",
+      "tileset": "tower",
+      "used_tiles": [
+        1,
+        2,
+        3,
+        7,
+        9,
+        10,
+        11,
+        14,
+        15,
+        17,
+        18,
+        19,
+        23,
+        25,
+        26,
+        27,
+        30,
+        31,
+        33,
+        34,
+        35,
+        44,
+        45,
+        46,
+        47,
+        50,
+        51,
+        54,
+        55,
+        60,
+        61,
+        62,
+        63,
+        70,
+        71,
+        77,
+        78,
+        79,
+        86,
+        87,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_6F",
+          "target_ordinal": 1,
+          "x": 3,
+          "y": 9
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_8F",
+          "target_ordinal": 1,
+          "x": 10,
+          "y": 15
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_7F",
+          "target_ordinal": 4,
+          "x": 12,
+          "y": 7
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_7F",
+          "target_ordinal": 3,
+          "x": 8,
+          "y": 3
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_9F",
+          "target_ordinal": 5,
+          "x": 6,
+          "y": 9
+        }
+      ]
+    },
+    "TIN_TOWER_8F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 97,
+        "HOP_LEFT": 1,
+        "HOP_RIGHT": 1,
+        "WALL": 255,
+        "WARP_PANEL": 6
+      },
+      "id": 175,
+      "name": "TinTower8F",
+      "profile": "TILESET_TOWER, DUNGEON, LANDMARK_TIN_TOWER, MUSIC_TIN_TOWER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/TinTower8F.blk",
+      "tileset": "tower",
+      "used_tiles": [
+        1,
+        2,
+        7,
+        9,
+        10,
+        11,
+        17,
+        18,
+        19,
+        23,
+        25,
+        26,
+        27,
+        32,
+        33,
+        34,
+        35,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        54,
+        55,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        70,
+        71,
+        77,
+        78,
+        79,
+        86,
+        87,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_7F",
+          "target_ordinal": 2,
+          "x": 2,
+          "y": 5
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_9F",
+          "target_ordinal": 1,
+          "x": 2,
+          "y": 11
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_9F",
+          "target_ordinal": 2,
+          "x": 16,
+          "y": 7
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_9F",
+          "target_ordinal": 3,
+          "x": 10,
+          "y": 3
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_9F",
+          "target_ordinal": 6,
+          "x": 14,
+          "y": 15
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_9F",
+          "target_ordinal": 7,
+          "x": 6,
+          "y": 9
+        }
+      ]
+    },
+    "TIN_TOWER_9F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 81,
+        "HOP_LEFT": 3,
+        "HOP_RIGHT": 3,
+        "LADDER": 1,
+        "WALL": 266,
+        "WARP_PANEL": 6
+      },
+      "id": 176,
+      "name": "TinTower9F",
+      "profile": "TILESET_TOWER, DUNGEON, LANDMARK_TIN_TOWER, MUSIC_TIN_TOWER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/TinTower9F.blk",
+      "tileset": "tower",
+      "used_tiles": [
+        1,
+        2,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        17,
+        18,
+        19,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29,
+        33,
+        34,
+        35,
+        44,
+        45,
+        46,
+        47,
+        50,
+        51,
+        54,
+        55,
+        60,
+        61,
+        62,
+        63,
+        70,
+        71,
+        77,
+        78,
+        79,
+        86,
+        87,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_8F",
+          "target_ordinal": 2,
+          "x": 12,
+          "y": 3
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_8F",
+          "target_ordinal": 3,
+          "x": 2,
+          "y": 5
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_8F",
+          "target_ordinal": 4,
+          "x": 12,
+          "y": 7
+        },
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_ROOF",
+          "target_ordinal": 1,
+          "x": 7,
+          "y": 9
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_7F",
+          "target_ordinal": 5,
+          "x": 16,
+          "y": 7
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_8F",
+          "target_ordinal": 5,
+          "x": 6,
+          "y": 13
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_8F",
+          "target_ordinal": 6,
+          "x": 8,
+          "y": 13
+        }
+      ]
+    },
+    "TIN_TOWER_ROOF": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 17,
+        "LADDER": 1,
+        "WALL": 342
+      },
+      "id": 191,
+      "name": "TinTowerRoof",
+      "profile": "TILESET_TOWER, ROUTE, LANDMARK_TIN_TOWER, MUSIC_TIN_TOWER, FALSE, PALETTE_AUTO, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/TinTowerRoof.blk",
+      "tileset": "tower",
+      "used_tiles": [
+        1,
+        2,
+        6,
+        14,
+        15,
+        22,
+        30,
+        31,
+        36,
+        37,
+        52,
+        53,
+        80,
+        81,
+        82,
+        83
+      ],
+      "warps": [
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_9F",
+          "target_ordinal": 4,
+          "x": 9,
+          "y": 13
+        }
+      ]
+    }
+  },
+  "crystal_rear_route": "WISE_TRIOS_ROOM",
+  "edition_differences": {
+    "ECRUTEAK_TIN_TOWER_ENTRANCE": {
+      "block_cells": 0,
+      "role_cells": 0,
+      "warps_equal": false
+    },
+    "TIN_TOWER_1F": {
+      "block_cells": 0,
+      "role_cells": 0,
+      "warps_equal": true
+    },
+    "TIN_TOWER_2F": {
+      "block_cells": 0,
+      "role_cells": 0,
+      "warps_equal": true
+    },
+    "TIN_TOWER_3F": {
+      "block_cells": 0,
+      "role_cells": 0,
+      "warps_equal": true
+    },
+    "TIN_TOWER_4F": {
+      "block_cells": 0,
+      "role_cells": 0,
+      "warps_equal": true
+    },
+    "TIN_TOWER_5F": {
+      "block_cells": 0,
+      "role_cells": 0,
+      "warps_equal": true
+    },
+    "TIN_TOWER_6F": {
+      "block_cells": 0,
+      "role_cells": 0,
+      "warps_equal": true
+    },
+    "TIN_TOWER_7F": {
+      "block_cells": 0,
+      "role_cells": 0,
+      "warps_equal": true
+    },
+    "TIN_TOWER_8F": {
+      "block_cells": 0,
+      "role_cells": 0,
+      "warps_equal": true
+    },
+    "TIN_TOWER_9F": {
+      "block_cells": 0,
+      "role_cells": 0,
+      "warps_equal": true
+    },
+    "TIN_TOWER_ROOF": {
+      "block_cells": 0,
+      "role_cells": 0,
+      "warps_equal": true
+    }
+  },
+  "geometry": {
+    "city_entries": [
+      [
+        "ECRUTEAK_TIN_TOWER_ENTRANCE",
+        4,
+        17
+      ],
+      [
+        "ECRUTEAK_TIN_TOWER_BACK_ENTRANCE",
+        7,
+        4
+      ],
+      [
+        "ECRUTEAK_TIN_TOWER_BACK_ENTRANCE",
+        7,
+        5
+      ],
+      [
+        "TIN_TOWER_1F",
+        9,
+        15
+      ]
+    ],
+    "hop_edges": [
+      [
+        "TIN_TOWER_3F",
+        5,
+        2,
+        "LEFT",
+        3,
+        2
+      ],
+      [
+        "TIN_TOWER_3F",
+        7,
+        2,
+        "LEFT",
+        5,
+        2
+      ],
+      [
+        "TIN_TOWER_3F",
+        9,
+        2,
+        "LEFT",
+        7,
+        2
+      ],
+      [
+        "TIN_TOWER_3F",
+        11,
+        2,
+        "LEFT",
+        9,
+        2
+      ],
+      [
+        "TIN_TOWER_3F",
+        13,
+        2,
+        "LEFT",
+        11,
+        2
+      ],
+      [
+        "TIN_TOWER_3F",
+        4,
+        4,
+        "RIGHT",
+        6,
+        4
+      ],
+      [
+        "TIN_TOWER_3F",
+        6,
+        4,
+        "RIGHT",
+        8,
+        4
+      ],
+      [
+        "TIN_TOWER_3F",
+        8,
+        4,
+        "RIGHT",
+        10,
+        4
+      ],
+      [
+        "TIN_TOWER_3F",
+        10,
+        4,
+        "RIGHT",
+        12,
+        4
+      ],
+      [
+        "TIN_TOWER_3F",
+        12,
+        4,
+        "RIGHT",
+        14,
+        4
+      ],
+      [
+        "TIN_TOWER_3F",
+        16,
+        6,
+        "DOWN",
+        16,
+        8
+      ],
+      [
+        "TIN_TOWER_3F",
+        5,
+        8,
+        "LEFT",
+        3,
+        8
+      ],
+      [
+        "TIN_TOWER_3F",
+        7,
+        8,
+        "LEFT",
+        5,
+        8
+      ],
+      [
+        "TIN_TOWER_3F",
+        13,
+        8,
+        "LEFT",
+        11,
+        8
+      ],
+      [
+        "TIN_TOWER_3F",
+        15,
+        8,
+        "LEFT",
+        13,
+        8
+      ],
+      [
+        "TIN_TOWER_3F",
+        2,
+        10,
+        "DOWN",
+        2,
+        12
+      ],
+      [
+        "TIN_TOWER_3F",
+        6,
+        12,
+        "RIGHT",
+        8,
+        12
+      ],
+      [
+        "TIN_TOWER_3F",
+        12,
+        12,
+        "RIGHT",
+        14,
+        12
+      ],
+      [
+        "TIN_TOWER_3F",
+        7,
+        14,
+        "LEFT",
+        5,
+        14
+      ],
+      [
+        "TIN_TOWER_3F",
+        13,
+        14,
+        "LEFT",
+        11,
+        14
+      ],
+      [
+        "TIN_TOWER_4F",
+        8,
+        2,
+        "RIGHT",
+        10,
+        2
+      ],
+      [
+        "TIN_TOWER_4F",
+        10,
+        2,
+        "RIGHT",
+        12,
+        2
+      ],
+      [
+        "TIN_TOWER_4F",
+        11,
+        4,
+        "DOWN",
+        11,
+        6
+      ],
+      [
+        "TIN_TOWER_4F",
+        13,
+        4,
+        "LEFT",
+        11,
+        4
+      ],
+      [
+        "TIN_TOWER_4F",
+        15,
+        4,
+        "LEFT",
+        13,
+        4
+      ],
+      [
+        "TIN_TOWER_4F",
+        16,
+        4,
+        "DOWN",
+        16,
+        6
+      ],
+      [
+        "TIN_TOWER_4F",
+        5,
+        6,
+        "LEFT",
+        3,
+        6
+      ],
+      [
+        "TIN_TOWER_4F",
+        7,
+        6,
+        "LEFT",
+        5,
+        6
+      ],
+      [
+        "TIN_TOWER_4F",
+        13,
+        6,
+        "DOWN",
+        13,
+        8
+      ],
+      [
+        "TIN_TOWER_4F",
+        15,
+        6,
+        "LEFT",
+        13,
+        6
+      ],
+      [
+        "TIN_TOWER_4F",
+        16,
+        6,
+        "DOWN",
+        16,
+        8
+      ],
+      [
+        "TIN_TOWER_4F",
+        13,
+        8,
+        "DOWN",
+        13,
+        10
+      ],
+      [
+        "TIN_TOWER_4F",
+        16,
+        8,
+        "DOWN",
+        16,
+        10
+      ],
+      [
+        "TIN_TOWER_4F",
+        4,
+        10,
+        "RIGHT",
+        6,
+        10
+      ],
+      [
+        "TIN_TOWER_4F",
+        6,
+        10,
+        "RIGHT",
+        8,
+        10
+      ],
+      [
+        "TIN_TOWER_4F",
+        13,
+        10,
+        "DOWN",
+        13,
+        12
+      ],
+      [
+        "TIN_TOWER_4F",
+        14,
+        10,
+        "RIGHT",
+        16,
+        10
+      ],
+      [
+        "TIN_TOWER_4F",
+        16,
+        10,
+        "DOWN",
+        16,
+        12
+      ],
+      [
+        "TIN_TOWER_4F",
+        9,
+        12,
+        "DOWN",
+        9,
+        14
+      ],
+      [
+        "TIN_TOWER_4F",
+        11,
+        12,
+        "LEFT",
+        9,
+        12
+      ],
+      [
+        "TIN_TOWER_4F",
+        13,
+        12,
+        "LEFT",
+        11,
+        12
+      ],
+      [
+        "TIN_TOWER_4F",
+        16,
+        12,
+        "DOWN",
+        16,
+        14
+      ],
+      [
+        "TIN_TOWER_4F",
+        5,
+        14,
+        "LEFT",
+        3,
+        14
+      ],
+      [
+        "TIN_TOWER_4F",
+        7,
+        14,
+        "LEFT",
+        5,
+        14
+      ],
+      [
+        "TIN_TOWER_4F",
+        9,
+        14,
+        "LEFT",
+        7,
+        14
+      ],
+      [
+        "TIN_TOWER_4F",
+        11,
+        14,
+        "LEFT",
+        9,
+        14
+      ],
+      [
+        "TIN_TOWER_4F",
+        13,
+        14,
+        "LEFT",
+        11,
+        14
+      ],
+      [
+        "TIN_TOWER_4F",
+        15,
+        14,
+        "LEFT",
+        13,
+        14
+      ],
+      [
+        "TIN_TOWER_5F",
+        6,
+        0,
+        "RIGHT",
+        8,
+        0
+      ],
+      [
+        "TIN_TOWER_5F",
+        8,
+        0,
+        "RIGHT",
+        10,
+        0
+      ],
+      [
+        "TIN_TOWER_5F",
+        10,
+        0,
+        "RIGHT",
+        12,
+        0
+      ],
+      [
+        "TIN_TOWER_5F",
+        10,
+        0,
+        "DOWN",
+        10,
+        2
+      ],
+      [
+        "TIN_TOWER_5F",
+        12,
+        0,
+        "RIGHT",
+        14,
+        0
+      ],
+      [
+        "TIN_TOWER_5F",
+        14,
+        0,
+        "RIGHT",
+        16,
+        0
+      ],
+      [
+        "TIN_TOWER_5F",
+        5,
+        2,
+        "LEFT",
+        3,
+        2
+      ],
+      [
+        "TIN_TOWER_5F",
+        5,
+        2,
+        "DOWN",
+        5,
+        4
+      ],
+      [
+        "TIN_TOWER_5F",
+        7,
+        2,
+        "LEFT",
+        5,
+        2
+      ],
+      [
+        "TIN_TOWER_5F",
+        9,
+        2,
+        "LEFT",
+        7,
+        2
+      ],
+      [
+        "TIN_TOWER_5F",
+        13,
+        2,
+        "DOWN",
+        13,
+        4
+      ],
+      [
+        "TIN_TOWER_5F",
+        15,
+        2,
+        "LEFT",
+        13,
+        2
+      ],
+      [
+        "TIN_TOWER_5F",
+        17,
+        2,
+        "LEFT",
+        15,
+        2
+      ],
+      [
+        "TIN_TOWER_5F",
+        17,
+        2,
+        "DOWN",
+        17,
+        4
+      ],
+      [
+        "TIN_TOWER_5F",
+        5,
+        4,
+        "DOWN",
+        5,
+        6
+      ],
+      [
+        "TIN_TOWER_5F",
+        6,
+        4,
+        "RIGHT",
+        8,
+        4
+      ],
+      [
+        "TIN_TOWER_5F",
+        8,
+        4,
+        "DOWN",
+        8,
+        6
+      ],
+      [
+        "TIN_TOWER_5F",
+        11,
+        4,
+        "DOWN",
+        11,
+        6
+      ],
+      [
+        "TIN_TOWER_5F",
+        13,
+        4,
+        "LEFT",
+        11,
+        4
+      ],
+      [
+        "TIN_TOWER_5F",
+        17,
+        4,
+        "DOWN",
+        17,
+        6
+      ],
+      [
+        "TIN_TOWER_5F",
+        5,
+        6,
+        "DOWN",
+        5,
+        8
+      ],
+      [
+        "TIN_TOWER_5F",
+        17,
+        6,
+        "DOWN",
+        17,
+        8
+      ],
+      [
+        "TIN_TOWER_5F",
+        3,
+        8,
+        "DOWN",
+        3,
+        10
+      ],
+      [
+        "TIN_TOWER_5F",
+        5,
+        8,
+        "LEFT",
+        3,
+        8
+      ],
+      [
+        "TIN_TOWER_5F",
+        6,
+        8,
+        "DOWN",
+        6,
+        10
+      ],
+      [
+        "TIN_TOWER_5F",
+        15,
+        8,
+        "LEFT",
+        13,
+        8
+      ],
+      [
+        "TIN_TOWER_5F",
+        17,
+        8,
+        "LEFT",
+        15,
+        8
+      ],
+      [
+        "TIN_TOWER_5F",
+        3,
+        10,
+        "DOWN",
+        3,
+        12
+      ],
+      [
+        "TIN_TOWER_5F",
+        5,
+        10,
+        "LEFT",
+        3,
+        10
+      ],
+      [
+        "TIN_TOWER_5F",
+        6,
+        10,
+        "RIGHT",
+        8,
+        10
+      ],
+      [
+        "TIN_TOWER_5F",
+        6,
+        10,
+        "DOWN",
+        6,
+        12
+      ],
+      [
+        "TIN_TOWER_5F",
+        10,
+        10,
+        "RIGHT",
+        12,
+        10
+      ],
+      [
+        "TIN_TOWER_5F",
+        12,
+        10,
+        "RIGHT",
+        14,
+        10
+      ],
+      [
+        "TIN_TOWER_5F",
+        14,
+        10,
+        "RIGHT",
+        16,
+        10
+      ],
+      [
+        "TIN_TOWER_5F",
+        16,
+        10,
+        "DOWN",
+        16,
+        12
+      ],
+      [
+        "TIN_TOWER_5F",
+        3,
+        12,
+        "DOWN",
+        3,
+        14
+      ],
+      [
+        "TIN_TOWER_5F",
+        6,
+        12,
+        "RIGHT",
+        8,
+        12
+      ],
+      [
+        "TIN_TOWER_5F",
+        8,
+        12,
+        "RIGHT",
+        10,
+        12
+      ],
+      [
+        "TIN_TOWER_5F",
+        10,
+        12,
+        "DOWN",
+        10,
+        14
+      ],
+      [
+        "TIN_TOWER_5F",
+        16,
+        12,
+        "DOWN",
+        16,
+        14
+      ],
+      [
+        "TIN_TOWER_5F",
+        5,
+        14,
+        "LEFT",
+        3,
+        14
+      ],
+      [
+        "TIN_TOWER_5F",
+        7,
+        14,
+        "LEFT",
+        5,
+        14
+      ],
+      [
+        "TIN_TOWER_5F",
+        9,
+        14,
+        "LEFT",
+        7,
+        14
+      ],
+      [
+        "TIN_TOWER_6F",
+        2,
+        4,
+        "DOWN",
+        2,
+        6
+      ],
+      [
+        "TIN_TOWER_6F",
+        2,
+        6,
+        "DOWN",
+        2,
+        8
+      ],
+      [
+        "TIN_TOWER_6F",
+        2,
+        12,
+        "RIGHT",
+        4,
+        12
+      ],
+      [
+        "TIN_TOWER_6F",
+        4,
+        12,
+        "RIGHT",
+        6,
+        12
+      ],
+      [
+        "TIN_TOWER_6F",
+        6,
+        12,
+        "RIGHT",
+        8,
+        12
+      ],
+      [
+        "TIN_TOWER_6F",
+        8,
+        12,
+        "RIGHT",
+        10,
+        12
+      ],
+      [
+        "TIN_TOWER_7F",
+        11,
+        0,
+        "LEFT",
+        9,
+        0
+      ],
+      [
+        "TIN_TOWER_7F",
+        13,
+        0,
+        "LEFT",
+        11,
+        0
+      ],
+      [
+        "TIN_TOWER_7F",
+        10,
+        2,
+        "RIGHT",
+        12,
+        2
+      ],
+      [
+        "TIN_TOWER_7F",
+        12,
+        2,
+        "RIGHT",
+        14,
+        2
+      ],
+      [
+        "TIN_TOWER_7F",
+        15,
+        4,
+        "DOWN",
+        15,
+        6
+      ],
+      [
+        "TIN_TOWER_7F",
+        16,
+        4,
+        "DOWN",
+        16,
+        6
+      ],
+      [
+        "TIN_TOWER_7F",
+        15,
+        6,
+        "DOWN",
+        15,
+        8
+      ],
+      [
+        "TIN_TOWER_7F",
+        16,
+        6,
+        "DOWN",
+        16,
+        8
+      ],
+      [
+        "TIN_TOWER_7F",
+        15,
+        8,
+        "DOWN",
+        15,
+        10
+      ],
+      [
+        "TIN_TOWER_7F",
+        16,
+        8,
+        "DOWN",
+        16,
+        10
+      ],
+      [
+        "TIN_TOWER_7F",
+        15,
+        10,
+        "DOWN",
+        15,
+        12
+      ],
+      [
+        "TIN_TOWER_7F",
+        16,
+        10,
+        "DOWN",
+        16,
+        12
+      ],
+      [
+        "TIN_TOWER_7F",
+        5,
+        12,
+        "LEFT",
+        3,
+        12
+      ],
+      [
+        "TIN_TOWER_7F",
+        7,
+        12,
+        "LEFT",
+        5,
+        12
+      ],
+      [
+        "TIN_TOWER_7F",
+        9,
+        12,
+        "LEFT",
+        7,
+        12
+      ],
+      [
+        "TIN_TOWER_8F",
+        11,
+        12,
+        "LEFT",
+        9,
+        12
+      ],
+      [
+        "TIN_TOWER_8F",
+        10,
+        14,
+        "RIGHT",
+        12,
+        14
+      ],
+      [
+        "TIN_TOWER_9F",
+        11,
+        12,
+        "LEFT",
+        9,
+        12
+      ],
+      [
+        "TIN_TOWER_9F",
+        13,
+        12,
+        "LEFT",
+        11,
+        12
+      ],
+      [
+        "TIN_TOWER_9F",
+        15,
+        12,
+        "LEFT",
+        13,
+        12
+      ],
+      [
+        "TIN_TOWER_9F",
+        10,
+        14,
+        "RIGHT",
+        12,
+        14
+      ],
+      [
+        "TIN_TOWER_9F",
+        12,
+        14,
+        "RIGHT",
+        14,
+        14
+      ],
+      [
+        "TIN_TOWER_9F",
+        14,
+        14,
+        "RIGHT",
+        16,
+        14
+      ]
+    ],
+    "note": "Source-only directional graph, no NPC/story, city entries supplied as seeds and city return as terminal; no actual runtime or device validation.",
+    "reachability": {
+      "ECRUTEAK_TIN_TOWER_BACK_ENTRANCE": {
+        "potential_cells": 44,
+        "reachable_cells": 44,
+        "reachable_without_return": []
+      },
+      "ECRUTEAK_TIN_TOWER_ENTRANCE": {
+        "potential_cells": 176,
+        "reachable_cells": 118,
+        "reachable_without_return": []
+      },
+      "TIN_TOWER_1F": {
+        "potential_cells": 158,
+        "reachable_cells": 120,
+        "reachable_without_return": []
+      },
+      "TIN_TOWER_2F": {
+        "potential_cells": 100,
+        "reachable_cells": 100,
+        "reachable_without_return": []
+      },
+      "TIN_TOWER_3F": {
+        "potential_cells": 122,
+        "reachable_cells": 122,
+        "reachable_without_return": []
+      },
+      "TIN_TOWER_4F": {
+        "potential_cells": 94,
+        "reachable_cells": 94,
+        "reachable_without_return": []
+      },
+      "TIN_TOWER_5F": {
+        "potential_cells": 87,
+        "reachable_cells": 87,
+        "reachable_without_return": []
+      },
+      "TIN_TOWER_6F": {
+        "potential_cells": 74,
+        "reachable_cells": 74,
+        "reachable_without_return": []
+      },
+      "TIN_TOWER_7F": {
+        "potential_cells": 114,
+        "reachable_cells": 114,
+        "reachable_without_return": []
+      },
+      "TIN_TOWER_8F": {
+        "potential_cells": 105,
+        "reachable_cells": 105,
+        "reachable_without_return": []
+      },
+      "TIN_TOWER_9F": {
+        "potential_cells": 94,
+        "reachable_cells": 94,
+        "reachable_without_return": []
+      },
+      "TIN_TOWER_ROOF": {
+        "potential_cells": 18,
+        "reachable_cells": 18,
+        "reachable_without_return": []
+      }
+    },
+    "reachable_cells": 1090,
+    "reachable_without_return": [],
+    "routes": [
+      {
+        "ordinal": 3,
+        "role": "DOOR",
+        "source": "ECRUTEAK_CITY",
+        "target": "ECRUTEAK_TIN_TOWER_ENTRANCE",
+        "target_ordinal": 1,
+        "x": 18,
+        "y": 11
+      },
+      {
+        "ordinal": 4,
+        "role": "WARP_CARPET_LEFT",
+        "source": "ECRUTEAK_CITY",
+        "target": "ECRUTEAK_TIN_TOWER_BACK_ENTRANCE",
+        "target_ordinal": 1,
+        "x": 20,
+        "y": 2
+      },
+      {
+        "ordinal": 5,
+        "role": "WARP_CARPET_LEFT",
+        "source": "ECRUTEAK_CITY",
+        "target": "ECRUTEAK_TIN_TOWER_BACK_ENTRANCE",
+        "target_ordinal": 2,
+        "x": 20,
+        "y": 3
+      },
+      {
+        "ordinal": 12,
+        "role": "DOOR",
+        "source": "ECRUTEAK_CITY",
+        "target": "TIN_TOWER_1F",
+        "target_ordinal": 1,
+        "x": 37,
+        "y": 7
+      },
+      {
+        "ordinal": 1,
+        "role": "WARP_CARPET_DOWN",
+        "source": "ECRUTEAK_TIN_TOWER_ENTRANCE",
+        "target": "ECRUTEAK_CITY",
+        "target_ordinal": 3,
+        "x": 4,
+        "y": 17
+      },
+      {
+        "ordinal": 2,
+        "role": "WARP_CARPET_DOWN",
+        "source": "ECRUTEAK_TIN_TOWER_ENTRANCE",
+        "target": "ECRUTEAK_CITY",
+        "target_ordinal": 3,
+        "x": 5,
+        "y": 17
+      },
+      {
+        "ordinal": 3,
+        "role": "LADDER",
+        "source": "ECRUTEAK_TIN_TOWER_ENTRANCE",
+        "target": "ECRUTEAK_TIN_TOWER_ENTRANCE",
+        "target_ordinal": 4,
+        "x": 5,
+        "y": 3
+      },
+      {
+        "ordinal": 4,
+        "role": "LADDER",
+        "source": "ECRUTEAK_TIN_TOWER_ENTRANCE",
+        "target": "ECRUTEAK_TIN_TOWER_ENTRANCE",
+        "target_ordinal": 3,
+        "x": 17,
+        "y": 15
+      },
+      {
+        "ordinal": 5,
+        "role": "LADDER",
+        "source": "ECRUTEAK_TIN_TOWER_ENTRANCE",
+        "target": "ECRUTEAK_TIN_TOWER_BACK_ENTRANCE",
+        "target_ordinal": 3,
+        "x": 17,
+        "y": 3
+      },
+      {
+        "ordinal": 1,
+        "role": "WARP_CARPET_RIGHT",
+        "source": "ECRUTEAK_TIN_TOWER_BACK_ENTRANCE",
+        "target": "ECRUTEAK_CITY",
+        "target_ordinal": 4,
+        "x": 7,
+        "y": 4
+      },
+      {
+        "ordinal": 2,
+        "role": "WARP_CARPET_RIGHT",
+        "source": "ECRUTEAK_TIN_TOWER_BACK_ENTRANCE",
+        "target": "ECRUTEAK_CITY",
+        "target_ordinal": 5,
+        "x": 7,
+        "y": 5
+      },
+      {
+        "ordinal": 3,
+        "role": "LADDER",
+        "source": "ECRUTEAK_TIN_TOWER_BACK_ENTRANCE",
+        "target": "ECRUTEAK_TIN_TOWER_ENTRANCE",
+        "target_ordinal": 5,
+        "x": 2,
+        "y": 4
+      },
+      {
+        "ordinal": 1,
+        "role": "WARP_CARPET_DOWN",
+        "source": "TIN_TOWER_1F",
+        "target": "ECRUTEAK_CITY",
+        "target_ordinal": 12,
+        "x": 9,
+        "y": 15
+      },
+      {
+        "ordinal": 2,
+        "role": "WARP_CARPET_DOWN",
+        "source": "TIN_TOWER_1F",
+        "target": "ECRUTEAK_CITY",
+        "target_ordinal": 12,
+        "x": 10,
+        "y": 15
+      },
+      {
+        "ordinal": 3,
+        "role": "LADDER",
+        "source": "TIN_TOWER_1F",
+        "target": "TIN_TOWER_2F",
+        "target_ordinal": 2,
+        "x": 10,
+        "y": 2
+      },
+      {
+        "ordinal": 1,
+        "role": "LADDER",
+        "source": "TIN_TOWER_2F",
+        "target": "TIN_TOWER_3F",
+        "target_ordinal": 1,
+        "x": 10,
+        "y": 14
+      },
+      {
+        "ordinal": 2,
+        "role": "LADDER",
+        "source": "TIN_TOWER_2F",
+        "target": "TIN_TOWER_1F",
+        "target_ordinal": 3,
+        "x": 10,
+        "y": 2
+      },
+      {
+        "ordinal": 1,
+        "role": "LADDER",
+        "source": "TIN_TOWER_3F",
+        "target": "TIN_TOWER_2F",
+        "target_ordinal": 1,
+        "x": 10,
+        "y": 14
+      },
+      {
+        "ordinal": 2,
+        "role": "LADDER",
+        "source": "TIN_TOWER_3F",
+        "target": "TIN_TOWER_4F",
+        "target_ordinal": 2,
+        "x": 16,
+        "y": 2
+      },
+      {
+        "ordinal": 1,
+        "role": "LADDER",
+        "source": "TIN_TOWER_4F",
+        "target": "TIN_TOWER_5F",
+        "target_ordinal": 2,
+        "x": 2,
+        "y": 4
+      },
+      {
+        "ordinal": 2,
+        "role": "LADDER",
+        "source": "TIN_TOWER_4F",
+        "target": "TIN_TOWER_3F",
+        "target_ordinal": 2,
+        "x": 16,
+        "y": 2
+      },
+      {
+        "ordinal": 3,
+        "role": "LADDER",
+        "source": "TIN_TOWER_4F",
+        "target": "TIN_TOWER_5F",
+        "target_ordinal": 3,
+        "x": 2,
+        "y": 14
+      },
+      {
+        "ordinal": 4,
+        "role": "LADDER",
+        "source": "TIN_TOWER_4F",
+        "target": "TIN_TOWER_5F",
+        "target_ordinal": 4,
+        "x": 17,
+        "y": 15
+      },
+      {
+        "ordinal": 1,
+        "role": "LADDER",
+        "source": "TIN_TOWER_5F",
+        "target": "TIN_TOWER_6F",
+        "target_ordinal": 2,
+        "x": 11,
+        "y": 15
+      },
+      {
+        "ordinal": 2,
+        "role": "LADDER",
+        "source": "TIN_TOWER_5F",
+        "target": "TIN_TOWER_4F",
+        "target_ordinal": 1,
+        "x": 2,
+        "y": 4
+      },
+      {
+        "ordinal": 3,
+        "role": "LADDER",
+        "source": "TIN_TOWER_5F",
+        "target": "TIN_TOWER_4F",
+        "target_ordinal": 3,
+        "x": 2,
+        "y": 14
+      },
+      {
+        "ordinal": 4,
+        "role": "LADDER",
+        "source": "TIN_TOWER_5F",
+        "target": "TIN_TOWER_4F",
+        "target_ordinal": 4,
+        "x": 17,
+        "y": 15
+      },
+      {
+        "ordinal": 1,
+        "role": "LADDER",
+        "source": "TIN_TOWER_6F",
+        "target": "TIN_TOWER_7F",
+        "target_ordinal": 1,
+        "x": 3,
+        "y": 9
+      },
+      {
+        "ordinal": 2,
+        "role": "LADDER",
+        "source": "TIN_TOWER_6F",
+        "target": "TIN_TOWER_5F",
+        "target_ordinal": 1,
+        "x": 11,
+        "y": 15
+      },
+      {
+        "ordinal": 1,
+        "role": "LADDER",
+        "source": "TIN_TOWER_7F",
+        "target": "TIN_TOWER_6F",
+        "target_ordinal": 1,
+        "x": 3,
+        "y": 9
+      },
+      {
+        "ordinal": 2,
+        "role": "WARP_PANEL",
+        "source": "TIN_TOWER_7F",
+        "target": "TIN_TOWER_8F",
+        "target_ordinal": 1,
+        "x": 10,
+        "y": 15
+      },
+      {
+        "ordinal": 3,
+        "role": "WARP_PANEL",
+        "source": "TIN_TOWER_7F",
+        "target": "TIN_TOWER_7F",
+        "target_ordinal": 4,
+        "x": 12,
+        "y": 7
+      },
+      {
+        "ordinal": 4,
+        "role": "WARP_PANEL",
+        "source": "TIN_TOWER_7F",
+        "target": "TIN_TOWER_7F",
+        "target_ordinal": 3,
+        "x": 8,
+        "y": 3
+      },
+      {
+        "ordinal": 5,
+        "role": "WARP_PANEL",
+        "source": "TIN_TOWER_7F",
+        "target": "TIN_TOWER_9F",
+        "target_ordinal": 5,
+        "x": 6,
+        "y": 9
+      },
+      {
+        "ordinal": 1,
+        "role": "WARP_PANEL",
+        "source": "TIN_TOWER_8F",
+        "target": "TIN_TOWER_7F",
+        "target_ordinal": 2,
+        "x": 2,
+        "y": 5
+      },
+      {
+        "ordinal": 2,
+        "role": "WARP_PANEL",
+        "source": "TIN_TOWER_8F",
+        "target": "TIN_TOWER_9F",
+        "target_ordinal": 1,
+        "x": 2,
+        "y": 11
+      },
+      {
+        "ordinal": 3,
+        "role": "WARP_PANEL",
+        "source": "TIN_TOWER_8F",
+        "target": "TIN_TOWER_9F",
+        "target_ordinal": 2,
+        "x": 16,
+        "y": 7
+      },
+      {
+        "ordinal": 4,
+        "role": "WARP_PANEL",
+        "source": "TIN_TOWER_8F",
+        "target": "TIN_TOWER_9F",
+        "target_ordinal": 3,
+        "x": 10,
+        "y": 3
+      },
+      {
+        "ordinal": 5,
+        "role": "WARP_PANEL",
+        "source": "TIN_TOWER_8F",
+        "target": "TIN_TOWER_9F",
+        "target_ordinal": 6,
+        "x": 14,
+        "y": 15
+      },
+      {
+        "ordinal": 6,
+        "role": "WARP_PANEL",
+        "source": "TIN_TOWER_8F",
+        "target": "TIN_TOWER_9F",
+        "target_ordinal": 7,
+        "x": 6,
+        "y": 9
+      },
+      {
+        "ordinal": 1,
+        "role": "WARP_PANEL",
+        "source": "TIN_TOWER_9F",
+        "target": "TIN_TOWER_8F",
+        "target_ordinal": 2,
+        "x": 12,
+        "y": 3
+      },
+      {
+        "ordinal": 2,
+        "role": "WARP_PANEL",
+        "source": "TIN_TOWER_9F",
+        "target": "TIN_TOWER_8F",
+        "target_ordinal": 3,
+        "x": 2,
+        "y": 5
+      },
+      {
+        "ordinal": 3,
+        "role": "WARP_PANEL",
+        "source": "TIN_TOWER_9F",
+        "target": "TIN_TOWER_8F",
+        "target_ordinal": 4,
+        "x": 12,
+        "y": 7
+      },
+      {
+        "ordinal": 4,
+        "role": "LADDER",
+        "source": "TIN_TOWER_9F",
+        "target": "TIN_TOWER_ROOF",
+        "target_ordinal": 1,
+        "x": 7,
+        "y": 9
+      },
+      {
+        "ordinal": 5,
+        "role": "WARP_PANEL",
+        "source": "TIN_TOWER_9F",
+        "target": "TIN_TOWER_7F",
+        "target_ordinal": 5,
+        "x": 16,
+        "y": 7
+      },
+      {
+        "ordinal": 6,
+        "role": "WARP_PANEL",
+        "source": "TIN_TOWER_9F",
+        "target": "TIN_TOWER_8F",
+        "target_ordinal": 5,
+        "x": 6,
+        "y": 13
+      },
+      {
+        "ordinal": 7,
+        "role": "WARP_PANEL",
+        "source": "TIN_TOWER_9F",
+        "target": "TIN_TOWER_8F",
+        "target_ordinal": 6,
+        "x": 8,
+        "y": 13
+      },
+      {
+        "ordinal": 1,
+        "role": "LADDER",
+        "source": "TIN_TOWER_ROOF",
+        "target": "TIN_TOWER_9F",
+        "target_ordinal": 4,
+        "x": 9,
+        "y": 13
+      }
+    ]
+  },
+  "gold_atlases": {
+    "tower": {
+      "encoded_2bpp_sha256": "50568fa75ee464a3bf003fabdb2b06b418efd70b301b74e3792c27818962f853",
+      "window_tiles": 96
+    },
+    "traditional_house": {
+      "encoded_2bpp_sha256": "44798b82aab3a03c03de339dd9089c5e085c4960e73961e67f9b3c3e642b8282",
+      "window_tiles": 96
+    }
+  },
+  "gold_city_warps": [
+    {
+      "role": "WARP_CARPET_RIGHT",
+      "target": "ROUTE_42_ECRUTEAK_GATE",
+      "target_ordinal": 1,
+      "x": 35,
+      "y": 26
+    },
+    {
+      "role": "WARP_CARPET_RIGHT",
+      "target": "ROUTE_42_ECRUTEAK_GATE",
+      "target_ordinal": 2,
+      "x": 35,
+      "y": 27
+    },
+    {
+      "role": "DOOR",
+      "target": "ECRUTEAK_TIN_TOWER_ENTRANCE",
+      "target_ordinal": 1,
+      "x": 18,
+      "y": 11
+    },
+    {
+      "role": "WARP_CARPET_LEFT",
+      "target": "ECRUTEAK_TIN_TOWER_BACK_ENTRANCE",
+      "target_ordinal": 1,
+      "x": 20,
+      "y": 2
+    },
+    {
+      "role": "WARP_CARPET_LEFT",
+      "target": "ECRUTEAK_TIN_TOWER_BACK_ENTRANCE",
+      "target_ordinal": 2,
+      "x": 20,
+      "y": 3
+    },
+    {
+      "role": "DOOR",
+      "target": "ECRUTEAK_POKECENTER_1F",
+      "target_ordinal": 1,
+      "x": 23,
+      "y": 27
+    },
+    {
+      "role": "DOOR",
+      "target": "ECRUTEAK_LUGIA_SPEECH_HOUSE",
+      "target_ordinal": 1,
+      "x": 5,
+      "y": 21
+    },
+    {
+      "role": "DOOR",
+      "target": "DANCE_THEATER",
+      "target_ordinal": 1,
+      "x": 23,
+      "y": 21
+    },
+    {
+      "role": "DOOR",
+      "target": "ECRUTEAK_MART",
+      "target_ordinal": 2,
+      "x": 29,
+      "y": 21
+    },
+    {
+      "role": "DOOR",
+      "target": "ECRUTEAK_GYM",
+      "target_ordinal": 1,
+      "x": 6,
+      "y": 27
+    },
+    {
+      "role": "DOOR",
+      "target": "ECRUTEAK_ITEMFINDER_HOUSE",
+      "target_ordinal": 1,
+      "x": 13,
+      "y": 27
+    },
+    {
+      "role": "DOOR",
+      "target": "TIN_TOWER_1F",
+      "target_ordinal": 1,
+      "x": 37,
+      "y": 7
+    },
+    {
+      "role": "DOOR",
+      "target": "BURNED_TOWER_1F",
+      "target_ordinal": 1,
+      "x": 5,
+      "y": 5
+    },
+    {
+      "role": "WARP_CARPET_LEFT",
+      "target": "ROUTE_38_ECRUTEAK_GATE",
+      "target_ordinal": 3,
+      "x": 0,
+      "y": 18
+    },
+    {
+      "role": "WARP_CARPET_LEFT",
+      "target": "ROUTE_38_ECRUTEAK_GATE",
+      "target_ordinal": 4,
+      "x": 0,
+      "y": 19
+    }
+  ],
+  "gold_maps": {
+    "ECRUTEAK_TIN_TOWER_BACK_ENTRANCE": {
+      "border": 0,
+      "border_roles": [
+        "36",
+        "FLOOR",
+        "WALK_RIGHT_ALT",
+        "FLOOR"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 41,
+        "LADDER": 1,
+        "WALL": 20,
+        "WARP_CARPET_RIGHT": 2
+      },
+      "id": 159,
+      "name": "EcruteakTinTowerBackEntrance",
+      "profile": "TILESET_TRADITIONAL_HOUSE, INDOOR, LANDMARK_ECRUTEAK_CITY, MUSIC_ECRUTEAK_CITY, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        4,
+        4
+      ],
+      "source": "maps/EcruteakTinTowerBackEntrance.blk",
+      "tileset": "traditional_house",
+      "used_tiles": [
+        4,
+        5,
+        17,
+        20,
+        54,
+        64,
+        65,
+        76,
+        77,
+        80,
+        92,
+        93
+      ],
+      "warps": [
+        {
+          "role": "WARP_CARPET_RIGHT",
+          "target": "ECRUTEAK_CITY",
+          "target_ordinal": 4,
+          "x": 7,
+          "y": 4
+        },
+        {
+          "role": "WARP_CARPET_RIGHT",
+          "target": "ECRUTEAK_CITY",
+          "target_ordinal": 5,
+          "x": 7,
+          "y": 5
+        },
+        {
+          "role": "LADDER",
+          "target": "ECRUTEAK_TIN_TOWER_ENTRANCE",
+          "target_ordinal": 5,
+          "x": 2,
+          "y": 4
+        }
+      ]
+    },
+    "ECRUTEAK_TIN_TOWER_ENTRANCE": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 171,
+        "LADDER": 3,
+        "WALL": 184,
+        "WARP_CARPET_DOWN": 2
+      },
+      "id": 158,
+      "name": "EcruteakTinTowerEntrance",
+      "profile": "TILESET_TOWER, INDOOR, LANDMARK_ECRUTEAK_CITY, MUSIC_ECRUTEAK_CITY, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/EcruteakTinTowerEntrance.blk",
+      "tileset": "tower",
+      "used_tiles": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        23,
+        24,
+        25,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        49,
+        50,
+        51,
+        54,
+        55,
+        64,
+        65
+      ],
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ECRUTEAK_CITY",
+          "target_ordinal": 3,
+          "x": 4,
+          "y": 17
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ECRUTEAK_CITY",
+          "target_ordinal": 3,
+          "x": 5,
+          "y": 17
+        },
+        {
+          "role": "LADDER",
+          "target": "ECRUTEAK_TIN_TOWER_ENTRANCE",
+          "target_ordinal": 4,
+          "x": 5,
+          "y": 3
+        },
+        {
+          "role": "LADDER",
+          "target": "ECRUTEAK_TIN_TOWER_ENTRANCE",
+          "target_ordinal": 3,
+          "x": 17,
+          "y": 15
+        },
+        {
+          "role": "LADDER",
+          "target": "ECRUTEAK_TIN_TOWER_BACK_ENTRANCE",
+          "target_ordinal": 3,
+          "x": 17,
+          "y": 3
+        }
+      ]
+    },
+    "TIN_TOWER_1F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 155,
+        "LADDER": 1,
+        "WALL": 202,
+        "WARP_CARPET_DOWN": 2
+      },
+      "id": 168,
+      "name": "TinTower1F",
+      "profile": "TILESET_TOWER, DUNGEON, LANDMARK_TIN_TOWER, MUSIC_TIN_TOWER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/TinTower1F.blk",
+      "tileset": "tower",
+      "used_tiles": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        12,
+        13,
+        17,
+        18,
+        19,
+        23,
+        24,
+        25,
+        28,
+        29,
+        32,
+        33,
+        34,
+        35,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        54,
+        55,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        77,
+        78,
+        79,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ECRUTEAK_CITY",
+          "target_ordinal": 12,
+          "x": 9,
+          "y": 15
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ECRUTEAK_CITY",
+          "target_ordinal": 12,
+          "x": 10,
+          "y": 15
+        },
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_2F",
+          "target_ordinal": 2,
+          "x": 10,
+          "y": 2
+        }
+      ]
+    },
+    "TIN_TOWER_2F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 98,
+        "LADDER": 2,
+        "WALL": 260
+      },
+      "id": 169,
+      "name": "TinTower2F",
+      "profile": "TILESET_TOWER, DUNGEON, LANDMARK_TIN_TOWER, MUSIC_TIN_TOWER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/TinTower2F.blk",
+      "tileset": "tower",
+      "used_tiles": [
+        1,
+        2,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        54,
+        55,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        77,
+        78,
+        79,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_3F",
+          "target_ordinal": 1,
+          "x": 10,
+          "y": 14
+        },
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_1F",
+          "target_ordinal": 3,
+          "x": 10,
+          "y": 2
+        }
+      ]
+    },
+    "TIN_TOWER_3F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 100,
+        "HOP_DOWN": 2,
+        "HOP_LEFT": 11,
+        "HOP_RIGHT": 7,
+        "LADDER": 2,
+        "WALL": 238
+      },
+      "id": 170,
+      "name": "TinTower3F",
+      "profile": "TILESET_TOWER, DUNGEON, LANDMARK_TIN_TOWER, MUSIC_TIN_TOWER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/TinTower3F.blk",
+      "tileset": "tower",
+      "used_tiles": [
+        1,
+        2,
+        3,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        44,
+        45,
+        46,
+        47,
+        50,
+        51,
+        54,
+        55,
+        60,
+        61,
+        62,
+        63,
+        70,
+        71,
+        77,
+        78,
+        79,
+        86,
+        87,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_2F",
+          "target_ordinal": 1,
+          "x": 10,
+          "y": 14
+        },
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_4F",
+          "target_ordinal": 2,
+          "x": 16,
+          "y": 2
+        }
+      ]
+    },
+    "TIN_TOWER_4F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 62,
+        "HOP_DOWN": 10,
+        "HOP_LEFT": 13,
+        "HOP_RIGHT": 5,
+        "LADDER": 4,
+        "WALL": 266
+      },
+      "id": 171,
+      "name": "TinTower4F",
+      "profile": "TILESET_TOWER, DUNGEON, LANDMARK_TIN_TOWER, MUSIC_TIN_TOWER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/TinTower4F.blk",
+      "tileset": "tower",
+      "used_tiles": [
+        1,
+        2,
+        3,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        44,
+        45,
+        46,
+        47,
+        50,
+        51,
+        54,
+        55,
+        60,
+        61,
+        62,
+        63,
+        70,
+        71,
+        77,
+        78,
+        79,
+        86,
+        87,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_5F",
+          "target_ordinal": 2,
+          "x": 2,
+          "y": 4
+        },
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_3F",
+          "target_ordinal": 2,
+          "x": 16,
+          "y": 2
+        },
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_5F",
+          "target_ordinal": 3,
+          "x": 2,
+          "y": 14
+        },
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_5F",
+          "target_ordinal": 4,
+          "x": 17,
+          "y": 15
+        }
+      ]
+    },
+    "TIN_TOWER_5F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 44,
+        "HOP_DOWN": 14,
+        "HOP_DOWN_LEFT": 2,
+        "HOP_DOWN_RIGHT": 2,
+        "HOP_LEFT": 11,
+        "HOP_RIGHT": 10,
+        "LADDER": 4,
+        "WALL": 273
+      },
+      "id": 172,
+      "name": "TinTower5F",
+      "profile": "TILESET_TOWER, DUNGEON, LANDMARK_TIN_TOWER, MUSIC_TIN_TOWER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/TinTower5F.blk",
+      "tileset": "tower",
+      "used_tiles": [
+        1,
+        2,
+        3,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        44,
+        45,
+        46,
+        47,
+        60,
+        61,
+        62,
+        63,
+        70,
+        71,
+        77,
+        78,
+        79,
+        86,
+        87,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_6F",
+          "target_ordinal": 2,
+          "x": 11,
+          "y": 15
+        },
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_4F",
+          "target_ordinal": 1,
+          "x": 2,
+          "y": 4
+        },
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_4F",
+          "target_ordinal": 3,
+          "x": 2,
+          "y": 14
+        },
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_4F",
+          "target_ordinal": 4,
+          "x": 17,
+          "y": 15
+        }
+      ]
+    },
+    "TIN_TOWER_6F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 66,
+        "HOP_DOWN": 2,
+        "HOP_RIGHT": 4,
+        "LADDER": 2,
+        "WALL": 286
+      },
+      "id": 173,
+      "name": "TinTower6F",
+      "profile": "TILESET_TOWER, DUNGEON, LANDMARK_TIN_TOWER, MUSIC_TIN_TOWER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/TinTower6F.blk",
+      "tileset": "tower",
+      "used_tiles": [
+        1,
+        2,
+        3,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        44,
+        45,
+        46,
+        47,
+        60,
+        61,
+        62,
+        63,
+        71,
+        77,
+        78,
+        79,
+        80,
+        87,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_7F",
+          "target_ordinal": 1,
+          "x": 3,
+          "y": 9
+        },
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_5F",
+          "target_ordinal": 1,
+          "x": 11,
+          "y": 15
+        }
+      ]
+    },
+    "TIN_TOWER_7F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 94,
+        "HOP_DOWN": 8,
+        "HOP_LEFT": 5,
+        "HOP_RIGHT": 2,
+        "LADDER": 1,
+        "WALL": 246,
+        "WARP_PANEL": 4
+      },
+      "id": 174,
+      "name": "TinTower7F",
+      "profile": "TILESET_TOWER, DUNGEON, LANDMARK_TIN_TOWER, MUSIC_TIN_TOWER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/TinTower7F.blk",
+      "tileset": "tower",
+      "used_tiles": [
+        1,
+        2,
+        3,
+        7,
+        9,
+        10,
+        11,
+        14,
+        15,
+        17,
+        18,
+        19,
+        23,
+        25,
+        26,
+        27,
+        30,
+        31,
+        33,
+        34,
+        35,
+        44,
+        45,
+        46,
+        47,
+        50,
+        51,
+        54,
+        55,
+        60,
+        61,
+        62,
+        63,
+        70,
+        71,
+        77,
+        78,
+        79,
+        86,
+        87,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_6F",
+          "target_ordinal": 1,
+          "x": 3,
+          "y": 9
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_8F",
+          "target_ordinal": 1,
+          "x": 10,
+          "y": 15
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_7F",
+          "target_ordinal": 4,
+          "x": 12,
+          "y": 7
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_7F",
+          "target_ordinal": 3,
+          "x": 8,
+          "y": 3
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_9F",
+          "target_ordinal": 5,
+          "x": 6,
+          "y": 9
+        }
+      ]
+    },
+    "TIN_TOWER_8F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 97,
+        "HOP_LEFT": 1,
+        "HOP_RIGHT": 1,
+        "WALL": 255,
+        "WARP_PANEL": 6
+      },
+      "id": 175,
+      "name": "TinTower8F",
+      "profile": "TILESET_TOWER, DUNGEON, LANDMARK_TIN_TOWER, MUSIC_TIN_TOWER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/TinTower8F.blk",
+      "tileset": "tower",
+      "used_tiles": [
+        1,
+        2,
+        7,
+        9,
+        10,
+        11,
+        17,
+        18,
+        19,
+        23,
+        25,
+        26,
+        27,
+        32,
+        33,
+        34,
+        35,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        54,
+        55,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        70,
+        71,
+        77,
+        78,
+        79,
+        86,
+        87,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_7F",
+          "target_ordinal": 2,
+          "x": 2,
+          "y": 5
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_9F",
+          "target_ordinal": 1,
+          "x": 2,
+          "y": 11
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_9F",
+          "target_ordinal": 2,
+          "x": 16,
+          "y": 7
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_9F",
+          "target_ordinal": 3,
+          "x": 10,
+          "y": 3
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_9F",
+          "target_ordinal": 6,
+          "x": 14,
+          "y": 15
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_9F",
+          "target_ordinal": 7,
+          "x": 6,
+          "y": 9
+        }
+      ]
+    },
+    "TIN_TOWER_9F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 81,
+        "HOP_LEFT": 3,
+        "HOP_RIGHT": 3,
+        "LADDER": 1,
+        "WALL": 266,
+        "WARP_PANEL": 6
+      },
+      "id": 176,
+      "name": "TinTower9F",
+      "profile": "TILESET_TOWER, DUNGEON, LANDMARK_TIN_TOWER, MUSIC_TIN_TOWER, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/TinTower9F.blk",
+      "tileset": "tower",
+      "used_tiles": [
+        1,
+        2,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        17,
+        18,
+        19,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29,
+        33,
+        34,
+        35,
+        44,
+        45,
+        46,
+        47,
+        50,
+        51,
+        54,
+        55,
+        60,
+        61,
+        62,
+        63,
+        70,
+        71,
+        77,
+        78,
+        79,
+        86,
+        87,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_8F",
+          "target_ordinal": 2,
+          "x": 12,
+          "y": 3
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_8F",
+          "target_ordinal": 3,
+          "x": 2,
+          "y": 5
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_8F",
+          "target_ordinal": 4,
+          "x": 12,
+          "y": 7
+        },
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_ROOF",
+          "target_ordinal": 1,
+          "x": 7,
+          "y": 9
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_7F",
+          "target_ordinal": 5,
+          "x": 16,
+          "y": 7
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_8F",
+          "target_ordinal": 5,
+          "x": 6,
+          "y": 13
+        },
+        {
+          "role": "WARP_PANEL",
+          "target": "TIN_TOWER_8F",
+          "target_ordinal": 6,
+          "x": 8,
+          "y": 13
+        }
+      ]
+    },
+    "TIN_TOWER_ROOF": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 17,
+        "LADDER": 1,
+        "WALL": 342
+      },
+      "id": 191,
+      "name": "TinTowerRoof",
+      "profile": "TILESET_TOWER, ROUTE, LANDMARK_TIN_TOWER, MUSIC_TIN_TOWER, FALSE, PALETTE_AUTO, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/TinTowerRoof.blk",
+      "tileset": "tower",
+      "used_tiles": [
+        1,
+        2,
+        6,
+        14,
+        15,
+        22,
+        30,
+        31,
+        36,
+        37,
+        52,
+        53,
+        80,
+        81,
+        82,
+        83
+      ],
+      "warps": [
+        {
+          "role": "LADDER",
+          "target": "TIN_TOWER_9F",
+          "target_ordinal": 4,
+          "x": 9,
+          "y": 13
+        }
+      ]
+    }
+  },
+  "gold_only": [
+    "ECRUTEAK_TIN_TOWER_BACK_ENTRANCE"
+  ],
+  "role_encoding": [
+    "FLOOR",
+    "WALL",
+    "WATER",
+    "UP_WALL",
+    "LADDER",
+    "TALL_GRASS",
+    "BUOY",
+    "HEADBUTT_TREE",
+    "HOP_DOWN",
+    "HOP_DOWN_LEFT",
+    "CAVE",
+    "DOOR",
+    "WHIRLPOOL",
+    "WATERFALL",
+    "WARP_CARPET_DOWN",
+    "BOOKSHELF",
+    "TOWN_MAP",
+    "WINDOW",
+    "TV",
+    "RADIO",
+    "COUNTER",
+    "PC",
+    "HOP_LEFT",
+    "HOP_RIGHT",
+    "HOP_DOWN_RIGHT",
+    "CUT_TREE",
+    "WARP_PANEL",
+    "WARP_CARPET_UP",
+    "WARP_CARPET_RIGHT",
+    "WARP_CARPET_LEFT"
+  ],
+  "source_totals": {
+    "FLOOR": 1026,
+    "HOP_DOWN": 36,
+    "HOP_DOWN_LEFT": 2,
+    "HOP_DOWN_RIGHT": 2,
+    "HOP_LEFT": 44,
+    "HOP_RIGHT": 32,
+    "LADDER": 22,
+    "WALL": 2838,
+    "WARP_CARPET_DOWN": 4,
+    "WARP_CARPET_RIGHT": 2,
+    "WARP_PANEL": 16
+  },
+  "status": "INACTIVE_SOURCE_PREFLIGHT"
+}

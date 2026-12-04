@@ -1,3 +1,17 @@
+# CLEAN REF-388@ — 铃铛塔12图正式收口
+
+正式基线 REF-387，HEAD `20cb6c32d1018c39e718ad108dd5c81a19cf4e63`，分支 `常规功能备份`；清理前置为用户实际导出的 REF-388A Worktree（121文件累计差异）。正式目标 REF-388@，模式A双提交。
+
+- `01_REF-388A_to_CLEAN_REF-388_INCREMENTAL.patch`：当前388A→完整388；`03_HEAD_20cb6c32_to_CLEAN_REF-388_FULL.patch`：干净387 HEAD→同一完整388。01与03互斥。
+- `02_CLEAN_REF-388_TOOL_REVERSE.patch`：完整388→仅功能；按第一份日志提交后，`git apply -R 02_CLEAN_REF-388_TOOL_REVERSE.patch` 恢复工具、离线参考及维护文档，按第二份日志提交。
+- 用户自行核对HEAD及工作区、构建/MAP（ROM0≥64B）、必要设备复测和Commit/Push。候选MAP余69B，正式MAP未生成。
+
+详见 [正式收口记录](docs/CLEAN_REF388_FINAL_ACCEPTANCE.md) 与 [长期开发计划](docs/JOHTO_CONTENT_BACKLOG.md)。
+
+以下为历史记录。
+
+---
+
 # CLEAN REF-387@ 正式收口安装入口
 
 正式基线：用户上传干净REF-386.zip，分支 `常规功能备份`，HEAD `e8d320ad656ed2f359dc33b4278a8ccc5363a8a4`，含386 MAP。清理增量使用用户实际选定导出 `REF-387B.patch`（110文件），保留用户本地Route31门分派JP修正。正式目标REF-387@，模式A（3 PATCH + 2 TXT）。

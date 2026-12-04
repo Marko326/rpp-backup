@@ -756,6 +756,90 @@
       "name": "Sprout Tower",
       "town_map_name": "Sprout Tower",
       "floor_tag": "3"
+    },
+    {
+      "id": "JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID",
+      "role": "named",
+      "name": "Ecruteak City",
+      "town_map_name": "Ecruteak City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_ECRUTEAK_TIN_TOWER_BACK_ENTRANCE_LOCAL_ID",
+      "role": "named",
+      "name": "Ecruteak City",
+      "town_map_name": "Ecruteak City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_TIN_TOWER_1F_LOCAL_ID",
+      "role": "named",
+      "name": "Tin Tower",
+      "town_map_name": "Tin Tower",
+      "floor_tag": "1"
+    },
+    {
+      "id": "JOHTO_TIN_TOWER_2F_LOCAL_ID",
+      "role": "named",
+      "name": "Tin Tower",
+      "town_map_name": "Tin Tower",
+      "floor_tag": "2"
+    },
+    {
+      "id": "JOHTO_TIN_TOWER_3F_LOCAL_ID",
+      "role": "named",
+      "name": "Tin Tower",
+      "town_map_name": "Tin Tower",
+      "floor_tag": "3"
+    },
+    {
+      "id": "JOHTO_TIN_TOWER_4F_LOCAL_ID",
+      "role": "named",
+      "name": "Tin Tower",
+      "town_map_name": "Tin Tower",
+      "floor_tag": "4"
+    },
+    {
+      "id": "JOHTO_TIN_TOWER_5F_LOCAL_ID",
+      "role": "named",
+      "name": "Tin Tower",
+      "town_map_name": "Tin Tower",
+      "floor_tag": "5"
+    },
+    {
+      "id": "JOHTO_TIN_TOWER_6F_LOCAL_ID",
+      "role": "named",
+      "name": "Tin Tower",
+      "town_map_name": "Tin Tower",
+      "floor_tag": "6"
+    },
+    {
+      "id": "JOHTO_TIN_TOWER_7F_LOCAL_ID",
+      "role": "named",
+      "name": "Tin Tower",
+      "town_map_name": "Tin Tower",
+      "floor_tag": "7"
+    },
+    {
+      "id": "JOHTO_TIN_TOWER_8F_LOCAL_ID",
+      "role": "named",
+      "name": "Tin Tower",
+      "town_map_name": "Tin Tower",
+      "floor_tag": "8"
+    },
+    {
+      "id": "JOHTO_TIN_TOWER_9F_LOCAL_ID",
+      "role": "named",
+      "name": "Tin Tower",
+      "town_map_name": "Tin Tower",
+      "floor_tag": "9"
+    },
+    {
+      "id": "JOHTO_TIN_TOWER_ROOF_LOCAL_ID",
+      "role": "named",
+      "name": "Tin Tower Roof",
+      "town_map_name": "Tin Tower",
+      "floor_tag": "0"
     }
   ]
 }

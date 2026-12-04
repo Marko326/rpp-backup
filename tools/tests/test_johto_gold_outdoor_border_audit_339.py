@@ -21,9 +21,9 @@ class ActiveGoldBorders339(unittest.TestCase):
     def test_full_active_maps_and_all_shared_borders(self):
         r=self.clean
         self.assertEqual('PASS_STATIC_ONLY',r['status'],r['errors'])
-        self.assertEqual(112,r['active_maps'])
-        self.assertEqual(112,len(r['rows']))
-        self.assertEqual(list(range(112)), [row['slot'] for row in r['rows']])
+        self.assertEqual(124,r['active_maps'])
+        self.assertEqual(124,len(r['rows']))
+        self.assertEqual(list(range(124)), [row['slot'] for row in r['rows']])
         self.assertGreaterEqual(r['outdoor_shared_count'],25)
         self.assertTrue(all(row['verdict']=='PASS' for row in r['rows'] if row['tileset']=='JOHTO_PILOT'))
     def test_connected_headers_keep_active_slot_identity_and_border(self):
@@ -35,7 +35,8 @@ class ActiveGoldBorders339(unittest.TestCase):
                          [(r['slot'], r['map'], r['runtime_border']) for r in rows[85:95]])
         self.assertEqual([(95,'WillsRoom','$00'),(96,'KogasRoom','$00'),(97,'BrunosRoom','$00'),(98,'KarensRoom','$00'),(99,'LancesRoom','$00'),(100,'HallOfFame','$00')], [(r['slot'],r['map'],r['runtime_border']) for r in rows[95:101]])
         self.assertEqual([(101,'Route28','$2c'),(102,'SilverCaveOutside','$2c'),(103,'SilverCavePokecenter1F','$00'),(104,'Route28SteelWingHouse','$00'),(105,'SilverCaveRoom1','$09'),(106,'SilverCaveRoom2','$09'),(107,'SilverCaveRoom3','$09'),(108,'SilverCaveItemRooms','$09')], [(r['slot'],r['map'],r['runtime_border']) for r in rows[101:109]])
-        self.assertEqual([(109,'SproutTower1F','$00'),(110,'SproutTower2F','$00'),(111,'SproutTower3F','$00')], [(r['slot'],r['map'],r['runtime_border']) for r in rows[109:]])
+        self.assertEqual([(109,'SproutTower1F','$00'),(110,'SproutTower2F','$00'),(111,'SproutTower3F','$00')], [(r['slot'],r['map'],r['runtime_border']) for r in rows[109:112]])
+        self.assertEqual([(112,"EcruteakTinTowerEntrance","$00"),(113,"EcruteakTinTowerBackEntrance","$00")]+[(113+i,f"TinTower{i}F","$00") for i in range(1,10)]+[(123,"TinTowerRoof","$00")], [(r["slot"],r["map"],r["runtime_border"]) for r in rows[112:]])
         self.check_mutation('data/johto_route26_stage/REF381D_connections.asm',
             'JohtoRoute26ConnectedObjects381D::\n    db $05',
             'JohtoRoute26ConnectedObjects381D::\n    db $35', 'Route26')

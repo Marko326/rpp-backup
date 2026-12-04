@@ -18,6 +18,7 @@ CONTRACT = 'tools/johto_map_name_sign_contracts.json'
 # A location card can use the host city while the physical room popup uses its
 # own name. Keep these exceptions explicit: never permit an arbitrary mismatch.
 TOWN_MAP_HOST_EXCEPTIONS = {
+    "JOHTO_TIN_TOWER_ROOF_LOCAL_ID": ("Tin Tower Roof", "Tin Tower"),
     # The existing Silver Cave proxy remains the browse/save anchor.
     'JOHTO_ROUTE_28_LOCAL_ID': ('Route 28', 'Silver Cave'),
     'JOHTO_ROUTE_28_STEEL_WING_HOUSE_LOCAL_ID': ('Route 28', 'Silver Cave'),

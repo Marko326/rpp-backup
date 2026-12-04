@@ -1969,6 +1969,138 @@
       "source_reference": "Gold maps/SproutTower3F.asm",
       "audit_test_file": "tools/tests/test_ref387a_sprout_tower.py",
       "audit_test_function": "test_live_tower"
+    },
+    {
+      "stable_id": 158,
+      "map": "JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold native ladders and panels step in, directional carpets; two city door arrivals step south",
+      "source_reference": "Gold maps/EcruteakTinTowerEntrance.asm",
+      "audit_test_file": "tools/tests/test_ref388_tin_tower_source.py",
+      "audit_test_function": "test_live_tin_tower"
+    },
+    {
+      "stable_id": 159,
+      "map": "JOHTO_ECRUTEAK_TIN_TOWER_BACK_ENTRANCE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold native ladders and panels step in, directional carpets; two city door arrivals step south",
+      "source_reference": "Gold maps/EcruteakTinTowerBackEntrance.asm",
+      "audit_test_file": "tools/tests/test_ref388_tin_tower_source.py",
+      "audit_test_function": "test_live_tin_tower"
+    },
+    {
+      "stable_id": 168,
+      "map": "JOHTO_TIN_TOWER_1F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold native ladders and panels step in, directional carpets; two city door arrivals step south",
+      "source_reference": "Gold maps/TinTower1F.asm",
+      "audit_test_file": "tools/tests/test_ref388_tin_tower_source.py",
+      "audit_test_function": "test_live_tin_tower"
+    },
+    {
+      "stable_id": 169,
+      "map": "JOHTO_TIN_TOWER_2F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold native ladders and panels step in, directional carpets; two city door arrivals step south",
+      "source_reference": "Gold maps/TinTower2F.asm",
+      "audit_test_file": "tools/tests/test_ref388_tin_tower_source.py",
+      "audit_test_function": "test_live_tin_tower"
+    },
+    {
+      "stable_id": 170,
+      "map": "JOHTO_TIN_TOWER_3F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold native ladders and panels step in, directional carpets; two city door arrivals step south",
+      "source_reference": "Gold maps/TinTower3F.asm",
+      "audit_test_file": "tools/tests/test_ref388_tin_tower_source.py",
+      "audit_test_function": "test_live_tin_tower"
+    },
+    {
+      "stable_id": 171,
+      "map": "JOHTO_TIN_TOWER_4F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold native ladders and panels step in, directional carpets; two city door arrivals step south",
+      "source_reference": "Gold maps/TinTower4F.asm",
+      "audit_test_file": "tools/tests/test_ref388_tin_tower_source.py",
+      "audit_test_function": "test_live_tin_tower"
+    },
+    {
+      "stable_id": 172,
+      "map": "JOHTO_TIN_TOWER_5F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold native ladders and panels step in, directional carpets; two city door arrivals step south",
+      "source_reference": "Gold maps/TinTower5F.asm",
+      "audit_test_file": "tools/tests/test_ref388_tin_tower_source.py",
+      "audit_test_function": "test_live_tin_tower"
+    },
+    {
+      "stable_id": 173,
+      "map": "JOHTO_TIN_TOWER_6F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold native ladders and panels step in, directional carpets; two city door arrivals step south",
+      "source_reference": "Gold maps/TinTower6F.asm",
+      "audit_test_file": "tools/tests/test_ref388_tin_tower_source.py",
+      "audit_test_function": "test_live_tin_tower"
+    },
+    {
+      "stable_id": 174,
+      "map": "JOHTO_TIN_TOWER_7F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold native ladders and panels step in, directional carpets; two city door arrivals step south",
+      "source_reference": "Gold maps/TinTower7F.asm",
+      "audit_test_file": "tools/tests/test_ref388_tin_tower_source.py",
+      "audit_test_function": "test_live_tin_tower"
+    },
+    {
+      "stable_id": 175,
+      "map": "JOHTO_TIN_TOWER_8F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold native ladders and panels step in, directional carpets; two city door arrivals step south",
+      "source_reference": "Gold maps/TinTower8F.asm",
+      "audit_test_file": "tools/tests/test_ref388_tin_tower_source.py",
+      "audit_test_function": "test_live_tin_tower"
+    },
+    {
+      "stable_id": 176,
+      "map": "JOHTO_TIN_TOWER_9F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold native ladders and panels step in, directional carpets; two city door arrivals step south",
+      "source_reference": "Gold maps/TinTower9F.asm",
+      "audit_test_file": "tools/tests/test_ref388_tin_tower_source.py",
+      "audit_test_function": "test_live_tin_tower"
+    },
+    {
+      "stable_id": 191,
+      "map": "JOHTO_TIN_TOWER_ROOF_LOCAL_ID",
+      "bike_policy": "OUTDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold native ladders and panels step in, directional carpets; two city door arrivals step south",
+      "source_reference": "Gold maps/TinTowerRoof.asm",
+      "audit_test_file": "tools/tests/test_ref388_tin_tower_source.py",
+      "audit_test_function": "test_live_tin_tower"
     }
   ],
   "approved_route_groups": [
@@ -2640,6 +2772,253 @@
           "from": "JOHTO_SPROUT_TOWER_3F_LOCAL_ID",
           "ordinal": 0,
           "to": "JOHTO_SPROUT_TOWER_2F_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "tin_tower_388a",
+      "audit_test_file": "tools/tests/test_ref388_tin_tower_source.py",
+      "audit_test_function": "test_live_tin_tower",
+      "rows": [
+        {
+          "from": "JOHTO_ECRUTEAK_CITY_LOCAL_ID",
+          "ordinal": 6,
+          "to": "JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ECRUTEAK_CITY_LOCAL_ID",
+          "ordinal": 7,
+          "to": "JOHTO_ECRUTEAK_TIN_TOWER_BACK_ENTRANCE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ECRUTEAK_CITY_LOCAL_ID",
+          "ordinal": 8,
+          "to": "JOHTO_ECRUTEAK_TIN_TOWER_BACK_ENTRANCE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ECRUTEAK_CITY_LOCAL_ID",
+          "ordinal": 9,
+          "to": "JOHTO_TIN_TOWER_1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ECRUTEAK_CITY_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_ECRUTEAK_CITY_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID",
+          "ordinal": 4,
+          "to": "JOHTO_ECRUTEAK_TIN_TOWER_BACK_ENTRANCE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ECRUTEAK_TIN_TOWER_BACK_ENTRANCE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ECRUTEAK_CITY_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ECRUTEAK_TIN_TOWER_BACK_ENTRANCE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_ECRUTEAK_CITY_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ECRUTEAK_TIN_TOWER_BACK_ENTRANCE_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_1F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ECRUTEAK_CITY_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_1F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_ECRUTEAK_CITY_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_1F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_TIN_TOWER_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_2F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_TIN_TOWER_3F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_2F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_TIN_TOWER_1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_3F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_TIN_TOWER_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_3F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_TIN_TOWER_4F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_4F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_TIN_TOWER_5F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_4F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_TIN_TOWER_3F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_4F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_TIN_TOWER_5F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_4F_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_TIN_TOWER_5F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_5F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_TIN_TOWER_6F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_5F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_TIN_TOWER_4F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_5F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_TIN_TOWER_4F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_5F_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_TIN_TOWER_4F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_6F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_TIN_TOWER_7F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_6F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_TIN_TOWER_5F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_7F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_TIN_TOWER_6F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_7F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_TIN_TOWER_8F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_7F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_TIN_TOWER_7F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_7F_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_TIN_TOWER_7F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_7F_LOCAL_ID",
+          "ordinal": 4,
+          "to": "JOHTO_TIN_TOWER_9F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_8F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_TIN_TOWER_7F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_8F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_TIN_TOWER_9F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_8F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_TIN_TOWER_9F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_8F_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_TIN_TOWER_9F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_8F_LOCAL_ID",
+          "ordinal": 4,
+          "to": "JOHTO_TIN_TOWER_9F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_8F_LOCAL_ID",
+          "ordinal": 5,
+          "to": "JOHTO_TIN_TOWER_9F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_9F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_TIN_TOWER_8F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_9F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_TIN_TOWER_8F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_9F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_TIN_TOWER_8F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_9F_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_TIN_TOWER_ROOF_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_9F_LOCAL_ID",
+          "ordinal": 4,
+          "to": "JOHTO_TIN_TOWER_7F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_9F_LOCAL_ID",
+          "ordinal": 5,
+          "to": "JOHTO_TIN_TOWER_8F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_9F_LOCAL_ID",
+          "ordinal": 6,
+          "to": "JOHTO_TIN_TOWER_8F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIN_TOWER_ROOF_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_TIN_TOWER_9F_LOCAL_ID"
         }
       ]
     }
