@@ -43,6 +43,12 @@ DEF MAP_NAME_SIGN_SS_ANNE_CAPTAIN EQU MAP_NAME_SIGN_SPECIAL | 10
 ; B1F, 2F and other map signs keep their usual centering.
 DEF MAP_NAME_SIGN_MORTAR_OUTSIDE EQU MAP_NAME_SIGN_SPECIAL | 11
 DEF MAP_NAME_SIGN_MORTAR_INSIDE  EQU MAP_NAME_SIGN_SPECIAL | 12
+DEF MAP_NAME_SIGN_LEAGUE_LORELEI EQU MAP_NAME_SIGN_SPECIAL | 13
+DEF MAP_NAME_SIGN_LEAGUE_BRUNO EQU MAP_NAME_SIGN_SPECIAL | 14
+DEF MAP_NAME_SIGN_LEAGUE_AGATHA EQU MAP_NAME_SIGN_SPECIAL | 15
+DEF MAP_NAME_SIGN_LEAGUE_LANCE EQU MAP_NAME_SIGN_SPECIAL | 16
+DEF MAP_NAME_SIGN_LEAGUE_CHAMPION EQU MAP_NAME_SIGN_SPECIAL | 17
+DEF MAP_NAME_SIGN_LEAGUE_HALL_OF_FAME EQU MAP_NAME_SIGN_SPECIAL | 18
 ; Text scratch starts after the 20x4 frame in wTileMapBackup2.
 ; Do not define this with EQU: wTileMapBackup2 is a relocatable WRAM label in RGBDS 0.5.2.
 
@@ -313,6 +319,18 @@ UpdateMapNameSign::
 	jp z, .johtoRoute32
 	cp JOHTO_ROUTE_32_POKECENTER_1F_LOCAL_ID
 	jp z, .johtoRoute32
+    cp JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID
+    jp z, .johtoAlphResearch393C
+    cp JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID
+    jp z, .johtoAlphKabuto393C
+    cp JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID
+    jp z, .johtoAlphOmanyte393C
+    cp JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID
+    jp z, .johtoAlphAerodactyl393C
+    cp JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID
+    jp z, .johtoAlphHoOh393C
+    cp JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID
+    jp z, .johtoAlphInner393C
 	cp JOHTO_RUINS_OF_ALPH_LOCAL_ID
 	jp z, .johtoRuins
 	cp JOHTO_ROUTE_36_LOCAL_ID
@@ -355,6 +373,24 @@ UpdateMapNameSign::
 	jp z, .johtoIlex
 	cp JOHTO_ROUTE_34_LOCAL_ID
 	jp z, .johtoRoute34
+    cp JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
+    jp z, .johtoUnder186393A
+    cp JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID
+    jp z, .johtoUnderSwitch393C
+    cp JOHTO_GOLDENROD_DEPT_STORE_B1F_LOCAL_ID
+    jp z, .johtoUnder188393A
+    cp JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID
+    jp z, .johtoUnder189393A
+    cp JOHTO_RADIO_TOWER_1F_LOCAL_ID
+    jp z, .johtoRadio179392A
+    cp JOHTO_RADIO_TOWER_2F_LOCAL_ID
+    jp z, .johtoRadio180392A
+    cp JOHTO_RADIO_TOWER_3F_LOCAL_ID
+    jp z, .johtoRadio181392A
+    cp JOHTO_RADIO_TOWER_4F_LOCAL_ID
+    jp z, .johtoRadio182392A
+    cp JOHTO_RADIO_TOWER_5F_LOCAL_ID
+    jp z, .johtoRadio183392A
 	cp JOHTO_GOLDENROD_CITY_LOCAL_ID
 	jp z, .johtoGoldenrod
 	cp JOHTO_GOLDENROD_POKECENTER_1F_LOCAL_ID
@@ -404,9 +440,9 @@ UpdateMapNameSign::
     cp JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID
     jp z, .johtoLighthouse6389A
     cp JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID
-    jp z, .johtoTinEntrance388A
+    jp z, .johtoTinEntry393C
     cp JOHTO_ECRUTEAK_TIN_TOWER_BACK_ENTRANCE_LOCAL_ID
-    jp z, .johtoTinEntrance388A
+    jp z, .johtoTinBack393C
     cp JOHTO_TIN_TOWER_ROOF_LOCAL_ID
     jp z, .johtoTinRoof388A
     cp JOHTO_TIN_TOWER_1F_LOCAL_ID
@@ -434,13 +470,13 @@ UpdateMapNameSign::
     cp JOHTO_SPROUT_TOWER_3F_LOCAL_ID
     jp z, .johtoSprout3F387A
     cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
-    jp z, .johtoSilver385B
+    jp z, .johtoSilverRoom1393C
     cp JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID
-    jp z, .johtoSilver385B
+    jp z, .johtoSilverRoom2393C
     cp JOHTO_SILVER_CAVE_ROOM_3_LOCAL_ID
-    jp z, .johtoSilver385B
+    jp z, .johtoSilverRoom3393C
     cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID
-    jp z, .johtoSilver385B
+    jp z, .johtoSilverAnnex393C
     cp JOHTO_ROUTE_28_LOCAL_ID
     jp z, .johtoRoute28385B
     cp JOHTO_ROUTE_28_STEEL_WING_HOUSE_LOCAL_ID
@@ -480,7 +516,7 @@ UpdateMapNameSign::
     cp JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID
     jp z, .johtoWhirlB2F376M
     cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID
-    jp z, .johtoWhirlB2F376M
+    jp z, .johtoWhirlLugia393C
     cp JOHTO_WHIRL_ISLAND_NE_LOCAL_ID
     jp z, .johtoWhirl1F376N
     cp JOHTO_WHIRL_ISLAND_SW_LOCAL_ID
@@ -503,6 +539,14 @@ UpdateMapNameSign::
     jp z, .johtoMtMortar2F374O
     cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
     jp z, .johtoMtMortarB1F374O
+    cp JOHTO_MAHOGANY_MART_1F_LOCAL_ID
+    jp z, .johtoMahoganyMart393C
+    cp JOHTO_TEAM_ROCKET_BASE_B1F_LOCAL_ID
+    jp z, .johtoRocketB1F391A
+    cp JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID
+    jp z, .johtoRocketB2F391A
+    cp JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID
+    jp z, .johtoRocketB3F391A
     cp JOHTO_MAHOGANY_TOWN_LOCAL_ID
     jp z, .johtoMahogany
     cp JOHTO_MAHOGANY_POKECENTER_1F_LOCAL_ID
@@ -618,6 +662,40 @@ UpdateMapNameSign::
 .johtoRoute34
 	ld hl, .JohtoRoute34Name
 	jr .johtoResolved
+.johtoUnder186393A
+    ld hl, .JohtoUnderground393AName
+    ld b, 0
+    ret
+.johtoUnder188393A
+    ld hl, .JohtoDeptStore393AName
+    ld b, $81
+    ret
+.johtoUnder189393A
+    ld hl, .JohtoWarehouse393AName
+    ld b, 0
+    ret
+
+.johtoRadio179392A
+    ld hl, .JohtoRadio392AName
+    ld b, 1
+    ret
+.johtoRadio180392A
+    ld hl, .JohtoRadio392AName
+    ld b, 2
+    ret
+.johtoRadio181392A
+    ld hl, .JohtoRadio392AName
+    ld b, 3
+    ret
+.johtoRadio182392A
+    ld hl, .JohtoRadio392AName
+    ld b, 4
+    ret
+.johtoRadio183392A
+    ld hl, .JohtoRadio392AName
+    ld b, 5
+    ret
+
 .johtoGoldenrod
 	ld hl, .JohtoGoldenrodName
 	jr .johtoResolved
@@ -697,10 +775,6 @@ UpdateMapNameSign::
 .johtoLighthouse6389A
     ld hl, .JohtoLighthouse389AName
     ld b, 6
-    ret
-.johtoTinEntrance388A
-    ld hl, .JohtoEcruteakName
-    ld b, 0
     ret
 .johtoTinRoof388A
     ld hl, .JohtoTinRoof388AName
@@ -832,6 +906,18 @@ UpdateMapNameSign::
     ld hl, .JohtoMtMortarName
     ld b, MAP_NAME_SIGN_MORTAR_INSIDE
     ret
+.johtoRocketB1F391A
+    ld hl, .JohtoRocketName
+    ld b, MAP_NAME_SIGN_BASEMENT | 1
+    ret
+.johtoRocketB2F391A
+    ld hl, .JohtoRocketName
+    ld b, MAP_NAME_SIGN_BASEMENT | 2
+    ret
+.johtoRocketB3F391A
+    ld hl, .JohtoRocketName
+    ld b, MAP_NAME_SIGN_BASEMENT | 3
+    ret
 .johtoMahogany
     ld hl, .JohtoMahoganyName
     jp .johtoResolved
@@ -859,6 +945,67 @@ UpdateMapNameSign::
 .johtoRoute35
 	ld hl, .JohtoRoute35Name
 	jp .johtoResolved
+.johtoAlphResearch393C
+    ld hl, .JohtoAlphResearch393CName
+    ld b, 0
+    ret
+.johtoAlphKabuto393C
+    ld hl, .JohtoAlphKabuto393CName
+    ld b, 0
+    ret
+.johtoAlphOmanyte393C
+    ld hl, .JohtoAlphOmanyte393CName
+    ld b, 0
+    ret
+.johtoAlphAerodactyl393C
+    ld hl, .JohtoAlphAerodactyl393CName
+    ld b, 0
+    ret
+.johtoAlphHoOh393C
+    ld hl, .JohtoAlphHoOh393CName
+    ld b, 0
+    ret
+.johtoAlphInner393C
+    ld hl, .JohtoAlphInner393CName
+    ld b, 0
+    ret
+.johtoSilverRoom1393C
+    ld hl, .JohtoSilverRoom1393CName
+    ld b, 0
+    ret
+.johtoSilverRoom2393C
+    ld hl, .JohtoSilverRoom2393CName
+    ld b, 0
+    ret
+.johtoSilverRoom3393C
+    ld hl, .JohtoSilverRoom3393CName
+    ld b, 0
+    ret
+.johtoSilverAnnex393C
+    ld hl, .JohtoSilverAnnex393CName
+    ld b, 0
+    ret
+.johtoTinEntry393C
+    ld hl, .JohtoTinEntry393CName
+    ld b, 0
+    ret
+.johtoTinBack393C
+    ld hl, .JohtoTinBack393CName
+    ld b, 0
+    ret
+.johtoMahoganyMart393C
+    ld hl, .JohtoMahoganyMart393CName
+    ld b, 0
+    ret
+.johtoUnderSwitch393C
+    ld hl, .JohtoUnderSwitch393CName
+    ld b, 0
+    ret
+.johtoWhirlLugia393C
+    ld hl, .JohtoWhirlLugia393CName
+    ld b, MAP_NAME_SIGN_BASEMENT | 2
+    ret
+
 .resolveLegacyLandmark
 	ld a, [wCurMap]
 	cp CELADON_MANSION_4
@@ -1019,6 +1166,19 @@ UpdateMapNameSign::
 	ret
 
 .KnownFloorMapList
+	; REF-393C: Kanto League rooms need distinct private identities, like Johto.
+	db LORELEIS_ROOM, MAP_NAME_SIGN_LEAGUE_LORELEI
+	dw PokemonLeagueName
+	db BRUNOS_ROOM, MAP_NAME_SIGN_LEAGUE_BRUNO
+	dw PokemonLeagueName
+	db AGATHAS_ROOM, MAP_NAME_SIGN_LEAGUE_AGATHA
+	dw PokemonLeagueName
+	db LANCES_ROOM, MAP_NAME_SIGN_LEAGUE_LANCE
+	dw PokemonLeagueName
+	db CHAMPIONS_ROOM, MAP_NAME_SIGN_LEAGUE_CHAMPION
+	dw PokemonLeagueName
+	db HALL_OF_FAME, MAP_NAME_SIGN_LEAGUE_HALL_OF_FAME
+	dw PokemonLeagueName
 	; Silph Co. 1F-11F. The elevator remains neutral below.
 	db SILPH_CO_1F, 1
 	dw SilphCoName
@@ -1419,6 +1579,12 @@ UpdateMapNameSign::
 	dw .SSAnneCaptainName
 	dw .MortarOutsideName
 	dw .MortarInsideName
+	dw .KantoLeagueLORELEI393CName
+	dw .KantoLeagueBRUNO393CName
+	dw .KantoLeagueAGATHA393CName
+	dw .KantoLeagueLANCE393CName
+	dw .KantoLeagueCHAMPION393CName
+	dw .KantoLeagueHALL_OF_FAME393CName
 
 .GameCornerName
 	db "Rocket Game Corner@"
@@ -1446,6 +1612,19 @@ UpdateMapNameSign::
 	db "Mt.Mortar Outside@"
 .MortarInsideName
 	db "Mt.Mortar Inside@"
+
+.KantoLeagueLORELEI393CName
+	db "Lorelei's Room@"
+.KantoLeagueBRUNO393CName
+	db "Bruno's Room@"
+.KantoLeagueAGATHA393CName
+	db "Agatha's Room@"
+.KantoLeagueLANCE393CName
+	db "Lance's Room@"
+.KantoLeagueCHAMPION393CName
+	db "Champion's Room@"
+.KantoLeagueHALL_OF_FAME393CName
+	db "Hall of Fame@"
 
 .BuildMapNameSign
 ; Build a 20x4 frame in wTileMapBackup2 using graphics already mirrored in VRAM1.
@@ -1598,6 +1777,21 @@ UpdateMapNameSign::
 
 ; P6-GATE-005: section-local name strings for the six currently available
 ; Johto outdoor landmarks. Do not spend bytes in the full MapNames bank.
+.JohtoAlphResearch393CName: db "Alph Research Ctr@"
+.JohtoAlphKabuto393CName: db "Kabuto Chamber@"
+.JohtoAlphOmanyte393CName: db "Omanyte Chamber@"
+.JohtoAlphAerodactyl393CName: db "Aerodactyl Chamber@"
+.JohtoAlphHoOh393CName: db "Ho-Oh Chamber@"
+.JohtoAlphInner393CName: db "Alph Inner Chamber@"
+.JohtoSilverRoom1393CName: db "Silver Cave Room 1@"
+.JohtoSilverRoom2393CName: db "Silver Cave Room 2@"
+.JohtoSilverRoom3393CName: db "Silver Cave Room 3@"
+.JohtoSilverAnnex393CName: db "Silver Cave Annex@"
+.JohtoTinEntry393CName: db "Tin Tower Entry@"
+.JohtoTinBack393CName: db "Tin Tower Back@"
+.JohtoMahoganyMart393CName: db "Mahogany Mart@"
+.JohtoUnderSwitch393CName: db "Switch Room@"
+.JohtoWhirlLugia393CName: db "Lugia Chamber@"
 .JohtoUnknownName:      db "Johto@"
 .JohtoNewBarkName:      db "New Bark Town@"
 .JohtoRoute29Name:      db "Route 29@"
@@ -1639,6 +1833,10 @@ UpdateMapNameSign::
 .JohtoAzaleaName: db "Azalea Town@"
 .JohtoIlexName: db "Ilex Forest@"
 .JohtoRoute34Name: db "Route 34@"
+.JohtoUnderground393AName: db "Underground@"
+.JohtoDeptStore393AName: db "Dept Store@"
+.JohtoWarehouse393AName: db "Warehouse@"
+.JohtoRadio392AName: db "Radio Tower@"
 .JohtoGoldenrodName: db "Goldenrod City@"
 .JohtoRoute35Name: db "Route 35@"
 .JohtoParkName: db "National Park@"
@@ -1651,6 +1849,7 @@ UpdateMapNameSign::
 .JohtoRoute41Name: db "Route 41@"
 .JohtoCianwoodName: db "Cianwood City@"
 .JohtoRoute42Name: db "Route 42@"
+.JohtoRocketName: db "Rocket Base@"
 .JohtoMahoganyName: db "Mahogany Town@"
 .JohtoRoute43Name: db "Route 43@"
 .JohtoLakeOfRageName: db "Lake of Rage@"

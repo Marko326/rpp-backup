@@ -119,9 +119,10 @@ JohtoRoute42RuntimeObjects::
 
 JohtoMahoganyRuntimeObjects::
     db $71 ; Gold rock border (not tree $05)
-    db 2 ; REF-336 center enabled alongside existing warps
+    db 3 ; REF-391A add Gold shop door
     db 1, 9, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Mahogany Gold #5 -> Gate south #3
     db 13, 15, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold Mahogany #4 Center -> room carpet warp 0
+    db 7, 11, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold Mahogany #1 shop
     db 4
     db 5, 1, 1
     db 7, 9, 2

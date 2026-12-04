@@ -12,20 +12,10 @@ LoadTilesetPalette:
 	ld d,a
 	xor a
 	ld [rSVBK],a
+	callab JohtoBGFamily393B ; E result survives Bankswitch, D retains former WRAM bank
+	ld c,e
 	ld a,[wCurMapTileset] ; Located in wram bank 1
 	ld b,a
-    ld c, 0
-    ld a, [wCurMap]
-    cp JOHTO_RUNTIME_MAP_HANDLE
-    jr nz, .paletteChoice379B
-    ld a, [wCurRegion]
-    cp MAP_REGION_JOHTO
-    jr nz, .paletteChoice379B
-    ld a, [wCurLocalMapID]
-    cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
-    jr nz, .paletteChoice379B
-    inc c
-.paletteChoice379B
 	ld a,$02
 	ld [rSVBK],a
 	push de ; push previous wram bank
@@ -39,7 +29,7 @@ LoadTilesetPalette:
     and a
     ld a, b
     jr z, .paletteSet379B
-    ld a, JOHTO_DARK_CAVE ; Gold NITE colors, retain JOHTO tile assignments
+    ld a, c ; override BG family only, retain current tileset assignments
 .paletteSet379B
 	; FIX-267: retain the high byte of the tileset*8 palette-table offset.
 	; ID $20 starts at $0100, not $0000 (the old SLA E wrapped).
@@ -88,6 +78,21 @@ LoadTilesetPalette:
     cp JOHTO_SILVER_HOUSE
     jr c, .legacyAssignments385C
     ld hl, JohtoSilverHousePalette385C
+    jr z, .silverAssignments385C
+    ld hl, JohtoUndergroundGatePalette393A
+    cp JOHTO_GOLDENROD_UNDERGROUND_GATE
+    jr z, .silverAssignments385C
+    ld hl, JohtoRadioPalette392A
+    cp JOHTO_RADIO_TOWER
+    jr z, .silverAssignments385C
+    ld hl, JohtoRocketUndergroundPalette391A
+    cp JOHTO_ROCKET_UNDERGROUND
+    jr z, .silverAssignments385C
+    ld hl, JohtoAlphFacilityPalette390A
+    cp JOHTO_ALPH_FACILITY
+    jr z, .silverAssignments385C
+    ld hl, JohtoAlphRuinsPalette390A
+    cp JOHTO_ALPH_RUINS
     jr z, .silverAssignments385C
     ld hl, JohtoLighthousePalette389A
     cp JOHTO_LIGHTHOUSE

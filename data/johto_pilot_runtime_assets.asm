@@ -7,7 +7,7 @@ ASSERT JOHTO_PILOT == 28
 ; P5-002 activates five source-audited outdoor maps; other stable IDs remain gated.
 ASSERT JOHTO_NEW_BARK_LOCAL_ID == 0
 ASSERT JOHTO_ROUTE_29_LOCAL_ID == 1
-ASSERT NUM_JOHTO_ACTIVE_MAPS == 130
+ASSERT NUM_JOHTO_ACTIVE_MAPS == 149
 
 JohtoPilot_GFX:: INCBIN "gfx/tilesets/johto.2bpp"
 JohtoPilot_Block:: INCBIN "gfx/blocksets/johto.bst"
@@ -606,6 +606,82 @@ JohtoOlivineLighthouse6FRuntimeDescriptor::
     db JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID, JOHTO_LIGHTHOUSE, 10, 9
     dw JohtoOlivineLighthouse6FRuntimeBlocks
     db BANK(JohtoOlivineLighthouse6FRuntimeBlocks)
+JohtoRuinsOfAlphResearchCenterRuntimeDescriptor::
+    db JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID, JOHTO_ALPH_FACILITY, 4, 4
+    dw JohtoRuinsOfAlphResearchCenterRuntimeBlocks
+    db BANK(JohtoRuinsOfAlphResearchCenterRuntimeBlocks)
+JohtoRuinsOfAlphKabutoChamberRuntimeDescriptor::
+    db JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID, JOHTO_ALPH_RUINS, 4, 5
+    dw JohtoRuinsOfAlphKabutoChamberRuntimeBlocks
+    db BANK(JohtoRuinsOfAlphKabutoChamberRuntimeBlocks)
+JohtoRuinsOfAlphOmanyteChamberRuntimeDescriptor::
+    db JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID, JOHTO_ALPH_RUINS, 4, 5
+    dw JohtoRuinsOfAlphOmanyteChamberRuntimeBlocks
+    db BANK(JohtoRuinsOfAlphOmanyteChamberRuntimeBlocks)
+JohtoRuinsOfAlphAerodactylChamberRuntimeDescriptor::
+    db JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID, JOHTO_ALPH_RUINS, 4, 5
+    dw JohtoRuinsOfAlphAerodactylChamberRuntimeBlocks
+    db BANK(JohtoRuinsOfAlphAerodactylChamberRuntimeBlocks)
+JohtoRuinsOfAlphHoOhChamberRuntimeDescriptor::
+    db JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID, JOHTO_ALPH_RUINS, 4, 5
+    dw JohtoRuinsOfAlphHoOhChamberRuntimeBlocks
+    db BANK(JohtoRuinsOfAlphHoOhChamberRuntimeBlocks)
+JohtoRuinsOfAlphInnerChamberRuntimeDescriptor::
+    db JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID, JOHTO_ALPH_RUINS, 10, 14
+    dw JohtoRuinsOfAlphInnerChamberRuntimeBlocks
+    db BANK(JohtoRuinsOfAlphInnerChamberRuntimeBlocks)
+JohtoMahoganyMart1FRuntimeDescriptor::
+    db JOHTO_MAHOGANY_MART_1F_LOCAL_ID, JOHTO_TRADITIONAL_HOUSE, 4, 4
+    dw JohtoMahoganyMart1FRuntimeBlocks
+    db BANK(JohtoMahoganyMart1FRuntimeBlocks)
+JohtoTeamRocketBaseB1FRuntimeDescriptor::
+    db JOHTO_TEAM_ROCKET_BASE_B1F_LOCAL_ID, JOHTO_ROCKET_UNDERGROUND, 15, 9
+    dw JohtoTeamRocketBaseB1FRuntimeBlocks
+    db BANK(JohtoTeamRocketBaseB1FRuntimeBlocks)
+JohtoTeamRocketBaseB2FRuntimeDescriptor::
+    db JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID, JOHTO_ALPH_FACILITY, 15, 9
+    dw JohtoTeamRocketBaseB2FRuntimeBlocks
+    db BANK(JohtoTeamRocketBaseB2FRuntimeBlocks)
+JohtoTeamRocketBaseB3FRuntimeDescriptor::
+    db JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID, JOHTO_ALPH_FACILITY, 15, 9
+    dw JohtoTeamRocketBaseB3FRuntimeBlocks
+    db BANK(JohtoTeamRocketBaseB3FRuntimeBlocks)
+JohtoRadioTower1FRuntimeDescriptor::
+    db JOHTO_RADIO_TOWER_1F_LOCAL_ID, JOHTO_RADIO_TOWER, 9, 4
+    dw JohtoRadioTower1FRuntimeBlocks
+    db BANK(JohtoRadioTower1FRuntimeBlocks)
+JohtoRadioTower2FRuntimeDescriptor::
+    db JOHTO_RADIO_TOWER_2F_LOCAL_ID, JOHTO_RADIO_TOWER, 9, 4
+    dw JohtoRadioTower2FRuntimeBlocks
+    db BANK(JohtoRadioTower2FRuntimeBlocks)
+JohtoRadioTower3FRuntimeDescriptor::
+    db JOHTO_RADIO_TOWER_3F_LOCAL_ID, JOHTO_RADIO_TOWER, 9, 4
+    dw JohtoRadioTower3FRuntimeBlocks
+    db BANK(JohtoRadioTower3FRuntimeBlocks)
+JohtoRadioTower4FRuntimeDescriptor::
+    db JOHTO_RADIO_TOWER_4F_LOCAL_ID, JOHTO_RADIO_TOWER, 9, 4
+    dw JohtoRadioTower4FRuntimeBlocks
+    db BANK(JohtoRadioTower4FRuntimeBlocks)
+JohtoRadioTower5FRuntimeDescriptor::
+    db JOHTO_RADIO_TOWER_5F_LOCAL_ID, JOHTO_RADIO_TOWER, 9, 4
+    dw JohtoRadioTower5FRuntimeBlocks
+    db BANK(JohtoRadioTower5FRuntimeBlocks)
+JohtoGoldenrodUndergroundRuntimeDescriptor::
+    db JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID, JOHTO_GOLDENROD_UNDERGROUND_GATE, 15, 18
+    dw JohtoGoldenrodUndergroundRuntimeBlocks
+    db BANK(JohtoGoldenrodUndergroundRuntimeBlocks)
+JohtoGoldenrodUndergroundSwitchRoomEntrancesRuntimeDescriptor::
+    db JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID, JOHTO_ELITE_FOUR_ROOM, 15, 18
+    dw JohtoGoldenrodUndergroundSwitchRoomEntrancesRuntimeBlocks
+    db BANK(JohtoGoldenrodUndergroundSwitchRoomEntrancesRuntimeBlocks)
+JohtoGoldenrodDeptStoreB1FRuntimeDescriptor::
+    db JOHTO_GOLDENROD_DEPT_STORE_B1F_LOCAL_ID, JOHTO_ROCKET_UNDERGROUND, 10, 9
+    dw JohtoGoldenrodDeptStoreB1FRuntimeBlocks
+    db BANK(JohtoGoldenrodDeptStoreB1FRuntimeBlocks)
+JohtoGoldenrodUndergroundWarehouseRuntimeDescriptor::
+    db JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID, JOHTO_ROCKET_UNDERGROUND, 10, 9
+    dw JohtoGoldenrodUndergroundWarehouseRuntimeBlocks
+    db BANK(JohtoGoldenrodUndergroundWarehouseRuntimeBlocks)
 JohtoPilotRuntimeResourceDescriptorsEnd::
 ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_PILOT_RUNTIME_RECORD_SIZE
 
@@ -614,6 +690,44 @@ ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescri
 ; A/flags are not outputs through callab; this does NOT activate a map.
 JohtoPilotGetRuntimeResourceDescriptor::
     ld a, e
+    cp JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
+    jp z, .underground186393A
+    cp JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID
+    jp z, .underground187393A
+    cp JOHTO_GOLDENROD_DEPT_STORE_B1F_LOCAL_ID
+    jp z, .underground188393A
+    cp JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID
+    jp z, .underground189393A
+    cp JOHTO_RADIO_TOWER_1F_LOCAL_ID
+    jp z, .radio179392A
+    cp JOHTO_RADIO_TOWER_2F_LOCAL_ID
+    jp z, .radio180392A
+    cp JOHTO_RADIO_TOWER_3F_LOCAL_ID
+    jp z, .radio181392A
+    cp JOHTO_RADIO_TOWER_4F_LOCAL_ID
+    jp z, .radio182392A
+    cp JOHTO_RADIO_TOWER_5F_LOCAL_ID
+    jp z, .radio183392A
+    cp JOHTO_MAHOGANY_MART_1F_LOCAL_ID
+    jp z, .rocket87391A
+    cp JOHTO_TEAM_ROCKET_BASE_B1F_LOCAL_ID
+    jp z, .rocket88391A
+    cp JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID
+    jp z, .rocket89391A
+    cp JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID
+    jp z, .rocket90391A
+    cp JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID
+    jp z, .alph108390A
+    cp JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID
+    jp z, .alph109390A
+    cp JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID
+    jp z, .alph110390A
+    cp JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID
+    jp z, .alph111390A
+    cp JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID
+    jp z, .alph112390A
+    cp JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID
+    jp z, .alph113390A
     cp JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID
     jp z, .lighthouse1389A
     cp JOHTO_OLIVINE_LIGHTHOUSE_2F_LOCAL_ID
@@ -1083,6 +1197,63 @@ JohtoPilotGetRuntimeResourceDescriptor::
     jp .valid
 .route27Family2380D
     ld hl, JohtoTohjoFallsRuntimeDescriptor380D
+    jp .valid
+.underground186393A
+    ld hl, JohtoGoldenrodUndergroundRuntimeDescriptor
+    jp .valid
+.underground187393A
+    ld hl, JohtoGoldenrodUndergroundSwitchRoomEntrancesRuntimeDescriptor
+    jp .valid
+.underground188393A
+    ld hl, JohtoGoldenrodDeptStoreB1FRuntimeDescriptor
+    jp .valid
+.underground189393A
+    ld hl, JohtoGoldenrodUndergroundWarehouseRuntimeDescriptor
+    jp .valid
+.radio179392A
+    ld hl, JohtoRadioTower1FRuntimeDescriptor
+    jp .valid
+.radio180392A
+    ld hl, JohtoRadioTower2FRuntimeDescriptor
+    jp .valid
+.radio181392A
+    ld hl, JohtoRadioTower3FRuntimeDescriptor
+    jp .valid
+.radio182392A
+    ld hl, JohtoRadioTower4FRuntimeDescriptor
+    jp .valid
+.radio183392A
+    ld hl, JohtoRadioTower5FRuntimeDescriptor
+    jp .valid
+.rocket87391A
+    ld hl, JohtoMahoganyMart1FRuntimeDescriptor
+    jp .valid
+.rocket88391A
+    ld hl, JohtoTeamRocketBaseB1FRuntimeDescriptor
+    jp .valid
+.rocket89391A
+    ld hl, JohtoTeamRocketBaseB2FRuntimeDescriptor
+    jp .valid
+.rocket90391A
+    ld hl, JohtoTeamRocketBaseB3FRuntimeDescriptor
+    jp .valid
+.alph108390A
+    ld hl, JohtoRuinsOfAlphResearchCenterRuntimeDescriptor
+    jp .valid
+.alph109390A
+    ld hl, JohtoRuinsOfAlphKabutoChamberRuntimeDescriptor
+    jp .valid
+.alph110390A
+    ld hl, JohtoRuinsOfAlphOmanyteChamberRuntimeDescriptor
+    jp .valid
+.alph111390A
+    ld hl, JohtoRuinsOfAlphAerodactylChamberRuntimeDescriptor
+    jp .valid
+.alph112390A
+    ld hl, JohtoRuinsOfAlphHoOhChamberRuntimeDescriptor
+    jp .valid
+.alph113390A
+    ld hl, JohtoRuinsOfAlphInnerChamberRuntimeDescriptor
     jp .valid
 .lighthouse1389A
     ld hl, JohtoOlivineLighthouse1FRuntimeDescriptor

@@ -650,8 +650,38 @@ JohtoSouthMatureDoorFence::
     inc hl
     jp .next
 .goldenrodDoor
-    ; Gold (15,27) is the only additional opened city building.
+    ; Center and Radio Tower doors require UP.
     ld a, e
+    cp 9
+    jr nz, .notUnderNorth393A
+    ld a, d
+    cp 5
+    jp nz, .scanOther
+    ld a, [wPlayerDirection]
+    cp PLAYER_DIR_UP
+    jp z, .open
+    jp .blocked
+.notUnderNorth393A
+    cp 11
+    jr nz, .notUnderSouth393A
+    ld a, d
+    cp 29
+    jp nz, .scanOther
+    ld a, [wPlayerDirection]
+    cp PLAYER_DIR_UP
+    jp z, .open
+    jp .blocked
+.notUnderSouth393A
+    cp 5
+    jr nz, .notRadioDoor392A
+    ld a, d
+    cp 15
+    jp nz, .scanOther
+    ld a, [wPlayerDirection]
+    cp PLAYER_DIR_UP
+    jp z, .open
+    jp .blocked
+.notRadioDoor392A
     cp 15
     jr nz, .scanOther
     ld a, d
@@ -669,7 +699,7 @@ JohtoSouthMatureDoorFence::
     jr nz, .scanOther
     ld a, d
     cp 9
-    jr nz, .scanOther
+    jp nz, .scanOther
     ld a, [wPlayerDirection]
     cp PLAYER_DIR_UP
     jp z, .open
@@ -743,18 +773,15 @@ JohtoSouthMatureDoorFence::
     ; FIX-284: NPC-243 mature Route35 mask blocks the unregistered
     ; National Park entrance (3,5); Gold art roles alone mark it FLOOR.
     ; Only the separate live gate carpets (9,33)/(10,33) stay open.
-    db JOHTO_GOLDENROD_CITY_LOCAL_ID, 9, 5
     db JOHTO_GOLDENROD_CITY_LOCAL_ID, 33, 5
     db JOHTO_GOLDENROD_CITY_LOCAL_ID, 15, 7
     db JOHTO_GOLDENROD_CITY_LOCAL_ID, 24, 7
     db JOHTO_GOLDENROD_CITY_LOCAL_ID, 33, 9
     db JOHTO_GOLDENROD_CITY_LOCAL_ID, 9, 13
-    db JOHTO_GOLDENROD_CITY_LOCAL_ID, 5, 15
     db JOHTO_GOLDENROD_CITY_LOCAL_ID, 14, 21
     db JOHTO_GOLDENROD_CITY_LOCAL_ID, 31, 21
     db JOHTO_GOLDENROD_CITY_LOCAL_ID, 5, 25
     db JOHTO_GOLDENROD_CITY_LOCAL_ID, 24, 27
-    db JOHTO_GOLDENROD_CITY_LOCAL_ID, 11, 29
     db JOHTO_GOLDENROD_CITY_LOCAL_ID, 29, 29
     db $ff
 

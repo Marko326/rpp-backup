@@ -8,6 +8,26 @@ JohtoOverworldSouthLandDecision::
     ; DEV-337: Gold Center is an indoor Kanto-style collision tileset.
     ; Skip the long outdoor Gold-role dispatch on every interior step.
     ld a, [wCurLocalMapID]
+    cp JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
+    jr c, .notUnderground393A
+    cp JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID + 1
+    jp c, .underground393A
+.notUnderground393A
+    cp JOHTO_RADIO_TOWER_1F_LOCAL_ID
+    jr c, .notRadio392A
+    cp JOHTO_RADIO_TOWER_5F_LOCAL_ID + 1
+    jp c, .radio392A
+.notRadio392A
+    cp JOHTO_MAHOGANY_MART_1F_LOCAL_ID
+    jr c, .notRocket391A
+    cp JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID + 1
+    jp c, .rocket391A
+.notRocket391A
+    cp JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID
+    jr c, .notAlph390A
+    cp JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID + 1
+    jp c, .alph390A
+.notAlph390A
     cp JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID
     jr c, .notLighthouse389A
     cp JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID + 1
@@ -326,6 +346,18 @@ JohtoOverworldSouthLandDecision::
     bit 6, a
     jp nz, .allowJump
     callab JohtoTinLand388A
+    ret
+.underground393A
+    callab JohtoUndergroundLand393A
+    ret
+.radio392A
+    callab JohtoRadioLand392A
+    ret
+.rocket391A
+    callab JohtoRocketLand391A
+    ret
+.alph390A
+    callab JohtoAlphLand390A
     ret
 .lighthouse389A
     callab JohtoLighthouseLand389A

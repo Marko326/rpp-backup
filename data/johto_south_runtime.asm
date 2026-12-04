@@ -169,9 +169,12 @@ ASSERT BANK(JohtoSouthGoldenrodCityRuntimeHeader) == BANK(JohtoSouthGoldenrodCit
 JohtoSouthGoldenrodCityTextPointers:
 JohtoSouthGoldenrodCityRuntimeObjects::
     db $35 ; NPC-243 accepted Gold Goldenrod outdoor border
-    db 2 ; north Route35 gate and Gold Goldenrod Center
+    db 5 ; north gate, Center, Radio Tower, two underground doors
     db 1, 19, 2, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #13 -> Route35GoldenrodGate #3
     db 27, 15, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #7 -> GoldenrodPokecenter1F #1
+    db 15, 5, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #12 Radio Tower
+    db 5, 9, 7, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #14 north underground
+    db 29, 11, 4, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #15 south underground
     db 0 ; unregistered signs excluded
     db 0 ; trainer/story encounters excluded
 JohtoSouthScript::

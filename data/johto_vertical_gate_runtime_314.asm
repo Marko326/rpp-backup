@@ -93,6 +93,7 @@ ASSERT JohtoVerticalGateAfterStepProfilesEnd314 - JohtoVerticalGateAfterStepProf
 ; Arrival rows: map ID, landing X, landing Y, automatic step direction.
 ; Town plus ID65/ID66 upper DOOR landings step south. All carpets stay put.
 JohtoVerticalGateArrivalProfiles314::
+    db JOHTO_MAHOGANY_TOWN_LOCAL_ID, 11, 7, D_DOWN
     db JOHTO_MAHOGANY_TOWN_LOCAL_ID, 9, 1, D_DOWN
     db JOHTO_ROUTE_43_MAHOGANY_GATE_LOCAL_ID, 4, 0, D_DOWN
     db JOHTO_ROUTE_43_MAHOGANY_GATE_LOCAL_ID, 5, 0, D_DOWN
@@ -108,7 +109,7 @@ JohtoVerticalGateArrivalProfiles314::
     db JOHTO_ROUTE_43_LOCAL_ID, 17, 35, D_DOWN ; arrival from ID66 south carpet onto DOOR
     db $ff
 JohtoVerticalGateArrivalProfilesEnd314::
-ASSERT JohtoVerticalGateArrivalProfilesEnd314 - JohtoVerticalGateArrivalProfiles314 == 53
+ASSERT JohtoVerticalGateArrivalProfilesEnd314 - JohtoVerticalGateArrivalProfiles314 == 57
 
 ; Closed-edge rows: map ID, width in 16x16 cells, height in 16x16 cells.
 ; ID65 and ID66 are 10x8 cells; unregistered physical edges stay closed.

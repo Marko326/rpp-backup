@@ -3696,6 +3696,26 @@ JohtoLighthousePalette389A::
 INCLUDE "data/johto_lighthouse_stage/lighthouse.gold_palette_map.asm"
 ASSERT @ - JohtoLighthousePalette389A == $60
 
+JohtoAlphFacilityPalette390A::
+INCLUDE "data/johto_alph_stage/facility.gold_palette_map.asm"
+ASSERT @ - JohtoAlphFacilityPalette390A == $60
+
+JohtoAlphRuinsPalette390A::
+INCLUDE "data/johto_alph_stage/ruins_of_alph.gold_palette_map.asm"
+ASSERT @ - JohtoAlphRuinsPalette390A == $60
+
+JohtoRocketUndergroundPalette391A::
+INCLUDE "data/johto_rocket_stage/underground.gold_palette_map.asm"
+ASSERT @ - JohtoRocketUndergroundPalette391A == $60
+
+JohtoRadioPalette392A::
+INCLUDE "data/johto_radio_stage/radio_tower.gold_palette_map.asm"
+ASSERT @ - JohtoRadioPalette392A == $60
+
+JohtoUndergroundGatePalette393A::
+INCLUDE "data/johto_goldenrod_underground_stage/gate.gold_palette_map.asm"
+ASSERT @ - JohtoUndergroundGatePalette393A == $60
+
 SECTION "Johto native tower 387A", ROMX, BANK[$5D]
 JohtoTowerRuntimeStart387A::
 INCLUDE "data/johto_sprout_tower_stage/runtime.asm"
@@ -3713,3 +3733,28 @@ JohtoLighthouseRuntimeStart389A::
 INCLUDE "data/johto_lighthouse_stage/runtime.asm"
 JohtoLighthouseRuntimeEnd389A::
 ASSERT JohtoLighthouseRuntimeEnd389A - JohtoLighthouseRuntimeStart389A <= $2000
+
+SECTION "Johto native Alph 390A", ROMX, BANK[$5E]
+JohtoAlphRuntimeStart390A::
+INCLUDE "data/johto_alph_stage/runtime.asm"
+JohtoAlphRuntimeEnd390A::
+ASSERT JohtoAlphRuntimeEnd390A - JohtoAlphRuntimeStart390A <= $1e00
+
+SECTION "Johto native Rocket 391A", ROMX, BANK[$5F]
+JohtoRocketRuntimeStart391A::
+INCLUDE "data/johto_rocket_stage/runtime.asm"
+JohtoRocketRuntimeEnd391A::
+ASSERT JohtoRocketRuntimeEnd391A - JohtoRocketRuntimeStart391A <= $2000
+
+SECTION "Johto native Radio Tower 392A", ROMX, BANK[$60]
+JohtoRadioRuntimeStart392A::
+INCLUDE "data/johto_radio_stage/runtime.asm"
+INCLUDE "color/johto_bg_family_393b.asm"
+JohtoRadioRuntimeEnd392A::
+ASSERT JohtoRadioRuntimeEnd392A - JohtoRadioRuntimeStart392A <= $2000
+
+SECTION "Johto native Goldenrod Underground 393A", ROMX, BANK[$61]
+JohtoUndergroundRuntimeStart393A::
+INCLUDE "data/johto_goldenrod_underground_stage/runtime.asm"
+JohtoUndergroundRuntimeEnd393A::
+ASSERT JohtoUndergroundRuntimeEnd393A - JohtoUndergroundRuntimeStart393A <= $2000

@@ -146,6 +146,27 @@ JohtoSouthPortalAfterStep::
     cp PLAYER_DIR_UP
     ret nz
     ld a, [wXCoord]
+    cp 9
+    jr nz, .notUnder9393A
+    ld a, [wYCoord]
+    cp 5
+    jp z, .door
+    ret
+.notUnder9393A
+    cp 11
+    jr nz, .notUnder11393A
+    ld a, [wYCoord]
+    cp 29
+    jp z, .door
+    ret
+.notUnder11393A
+    cp 5
+    jr nz, .notRadio15392A
+    ld a, [wYCoord]
+    cp 15
+    jp z, .door
+    ret
+.notRadio15392A
     cp 15
     jr z, .goldenrodCenter
     cp 19
@@ -355,6 +376,20 @@ JohtoSouthPortalArrivalStep::
     ret
 .cityDoor
     ld a, [wXCoord]
+    cp 9
+    jr nz, .notUnderNorthArrival393A
+    ld a, [wYCoord]
+    cp 5
+    jp z, .south
+    ret
+.notUnderNorthArrival393A
+    cp 11
+    jr nz, .notUnderSouthArrival393A
+    ld a, [wYCoord]
+    cp 29
+    jp z, .south
+    ret
+.notUnderSouthArrival393A
     cp 15
     jr z, .goldenrodCenterArrival
     cp 19
@@ -489,6 +524,27 @@ JohtoSouthPortalBeforeStep::
     cp PLAYER_DIR_UP
     ret nz
     ld a, [wXCoord]
+    cp 9
+    jr nz, .notUnder9393A
+    ld a, [wYCoord]
+    cp 6
+    jp z, .allow
+    ret
+.notUnder9393A
+    cp 11
+    jr nz, .notUnder11393A
+    ld a, [wYCoord]
+    cp 30
+    jp z, .allow
+    ret
+.notUnder11393A
+    cp 5
+    jr nz, .notRadio16392A
+    ld a, [wYCoord]
+    cp 16
+    jp z, .allow
+    ret
+.notRadio16392A
     cp 15
     jr z, .goldenrodCenter
     cp 19

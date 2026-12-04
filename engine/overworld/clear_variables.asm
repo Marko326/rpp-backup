@@ -26,6 +26,9 @@ ClearVariablesOnEnterMap:
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    ; Shared Elite Four graphics are not a League map: bypass scene arming.
+    cp JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID
+    jp z, .arm380D
     cp JOHTO_ECRUTEAK_CITY_LOCAL_ID
     jr z, .arm380D
     cp JOHTO_ROUTE_28_LOCAL_ID
@@ -45,6 +48,16 @@ ClearVariablesOnEnterMap:
     cp JOHTO_SILVER_HOUSE
     jr z, .arm380D
     cp JOHTO_TOWER
+    jr z, .arm380D
+    cp JOHTO_GOLDENROD_UNDERGROUND_GATE
+    jr z, .arm380D
+    cp JOHTO_RADIO_TOWER
+    jr z, .arm380D
+    cp JOHTO_ROCKET_UNDERGROUND
+    jr z, .arm380D
+    cp JOHTO_ALPH_FACILITY
+    jr z, .arm380D
+    cp JOHTO_ALPH_RUINS
     jr z, .arm380D
     cp JOHTO_LIGHTHOUSE
     jr z, .arm380D

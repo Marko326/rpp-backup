@@ -279,6 +279,44 @@ JohtoHeaderDescriptors::
     db BANK(JohtoOlivineLighthouse5FRuntimeHeader)
     dw JohtoOlivineLighthouse6FRuntimeHeader
     db BANK(JohtoOlivineLighthouse6FRuntimeHeader)
+    dw JohtoRuinsOfAlphResearchCenterRuntimeHeader
+    db BANK(JohtoRuinsOfAlphResearchCenterRuntimeHeader)
+    dw JohtoRuinsOfAlphKabutoChamberRuntimeHeader
+    db BANK(JohtoRuinsOfAlphKabutoChamberRuntimeHeader)
+    dw JohtoRuinsOfAlphOmanyteChamberRuntimeHeader
+    db BANK(JohtoRuinsOfAlphOmanyteChamberRuntimeHeader)
+    dw JohtoRuinsOfAlphAerodactylChamberRuntimeHeader
+    db BANK(JohtoRuinsOfAlphAerodactylChamberRuntimeHeader)
+    dw JohtoRuinsOfAlphHoOhChamberRuntimeHeader
+    db BANK(JohtoRuinsOfAlphHoOhChamberRuntimeHeader)
+    dw JohtoRuinsOfAlphInnerChamberRuntimeHeader
+    db BANK(JohtoRuinsOfAlphInnerChamberRuntimeHeader)
+    dw JohtoMahoganyMart1FRuntimeHeader
+    db BANK(JohtoMahoganyMart1FRuntimeHeader)
+    dw JohtoTeamRocketBaseB1FRuntimeHeader
+    db BANK(JohtoTeamRocketBaseB1FRuntimeHeader)
+    dw JohtoTeamRocketBaseB2FRuntimeHeader
+    db BANK(JohtoTeamRocketBaseB2FRuntimeHeader)
+    dw JohtoTeamRocketBaseB3FRuntimeHeader
+    db BANK(JohtoTeamRocketBaseB3FRuntimeHeader)
+    dw JohtoRadioTower1FRuntimeHeader
+    db BANK(JohtoRadioTower1FRuntimeHeader)
+    dw JohtoRadioTower2FRuntimeHeader
+    db BANK(JohtoRadioTower2FRuntimeHeader)
+    dw JohtoRadioTower3FRuntimeHeader
+    db BANK(JohtoRadioTower3FRuntimeHeader)
+    dw JohtoRadioTower4FRuntimeHeader
+    db BANK(JohtoRadioTower4FRuntimeHeader)
+    dw JohtoRadioTower5FRuntimeHeader
+    db BANK(JohtoRadioTower5FRuntimeHeader)
+    dw JohtoGoldenrodUndergroundRuntimeHeader
+    db BANK(JohtoGoldenrodUndergroundRuntimeHeader)
+    dw JohtoGoldenrodUndergroundSwitchRoomEntrancesRuntimeHeader
+    db BANK(JohtoGoldenrodUndergroundSwitchRoomEntrancesRuntimeHeader)
+    dw JohtoGoldenrodDeptStoreB1FRuntimeHeader
+    db BANK(JohtoGoldenrodDeptStoreB1FRuntimeHeader)
+    dw JohtoGoldenrodUndergroundWarehouseRuntimeHeader
+    db BANK(JohtoGoldenrodUndergroundWarehouseRuntimeHeader)
 JohtoHeaderDescriptorsEnd::
 ASSERT JohtoHeaderDescriptorsEnd - JohtoHeaderDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_HEADER_DESCRIPTOR_BYTES
 ASSERT JOHTO_HEADER_DESCRIPTOR_BYTES == 3

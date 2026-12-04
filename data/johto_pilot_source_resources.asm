@@ -4,7 +4,7 @@
 ; dispatcher (the Route31/Violet outdoor seam is preview-only; the gate uses
 ; registered Warps). Runtime blocks and headers remain separate in bank $43.
 ; Format: region (1), stable ID (1), width (1), height (1), source .blk ptr (2), ROM bank (1).
-DEF JOHTO_PILOT_SOURCE_COUNT EQU 130
+DEF JOHTO_PILOT_SOURCE_COUNT EQU 149
 DEF JOHTO_PILOT_SOURCE_RECORD_BYTES EQU 7
 DEF JOHTO_PILOT_SOURCE_CONNECTION_COUNT EQU 58
 DEF JOHTO_PILOT_CONNECTION_BYTES EQU 5
@@ -531,6 +531,63 @@ JohtoPilotSourceRecords::
     db MAP_REGION_JOHTO, JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID, 10, 9
     dw JohtoOlivineLighthouse6FRuntimeBlocks
     db BANK(JohtoOlivineLighthouse6FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID, 4, 4
+    dw JohtoRuinsOfAlphResearchCenterRuntimeBlocks
+    db BANK(JohtoRuinsOfAlphResearchCenterRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID, 4, 5
+    dw JohtoRuinsOfAlphKabutoChamberOriginalBlocks
+    db BANK(JohtoRuinsOfAlphKabutoChamberOriginalBlocks)
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID, 4, 5
+    dw JohtoRuinsOfAlphOmanyteChamberOriginalBlocks
+    db BANK(JohtoRuinsOfAlphOmanyteChamberOriginalBlocks)
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID, 4, 5
+    dw JohtoRuinsOfAlphAerodactylChamberOriginalBlocks
+    db BANK(JohtoRuinsOfAlphAerodactylChamberOriginalBlocks)
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID, 4, 5
+    dw JohtoRuinsOfAlphHoOhChamberOriginalBlocks
+    db BANK(JohtoRuinsOfAlphHoOhChamberOriginalBlocks)
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID, 10, 14
+    dw JohtoRuinsOfAlphInnerChamberRuntimeBlocks
+    db BANK(JohtoRuinsOfAlphInnerChamberRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_MAHOGANY_MART_1F_LOCAL_ID, 4, 4
+    dw JohtoMahoganyMart1FOriginalBlocks
+    db BANK(JohtoMahoganyMart1FOriginalBlocks)
+    db MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B1F_LOCAL_ID, 15, 9
+    dw JohtoTeamRocketBaseB1FRuntimeBlocks
+    db BANK(JohtoTeamRocketBaseB1FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID, 15, 9
+    dw JohtoTeamRocketBaseB2FOriginalBlocks
+    db BANK(JohtoTeamRocketBaseB2FOriginalBlocks)
+    db MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID, 15, 9
+    dw JohtoTeamRocketBaseB3FOriginalBlocks
+    db BANK(JohtoTeamRocketBaseB3FOriginalBlocks)
+    db MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_1F_LOCAL_ID, 9, 4
+    dw JohtoRadioTower1FRuntimeBlocks
+    db BANK(JohtoRadioTower1FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_2F_LOCAL_ID, 9, 4
+    dw JohtoRadioTower2FRuntimeBlocks
+    db BANK(JohtoRadioTower2FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_3F_LOCAL_ID, 9, 4
+    dw JohtoRadioTower3FOriginalBlocks
+    db BANK(JohtoRadioTower3FOriginalBlocks)
+    db MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_4F_LOCAL_ID, 9, 4
+    dw JohtoRadioTower4FRuntimeBlocks
+    db BANK(JohtoRadioTower4FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_5F_LOCAL_ID, 9, 4
+    dw JohtoRadioTower5FRuntimeBlocks
+    db BANK(JohtoRadioTower5FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID, 15, 18
+    dw JohtoGoldenrodUndergroundRuntimeBlocks
+    db BANK(JohtoGoldenrodUndergroundRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID, 15, 18
+    dw JohtoGoldenrodUndergroundSwitchRoomEntrancesOriginalBlocks
+    db BANK(JohtoGoldenrodUndergroundSwitchRoomEntrancesOriginalBlocks)
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_B1F_LOCAL_ID, 10, 9
+    dw JohtoGoldenrodDeptStoreB1FOriginalBlocks
+    db BANK(JohtoGoldenrodDeptStoreB1FOriginalBlocks)
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID, 10, 9
+    dw JohtoGoldenrodUndergroundWarehouseRuntimeBlocks
+    db BANK(JohtoGoldenrodUndergroundWarehouseRuntimeBlocks)
 JohtoPilotSourceRecordsEnd::
 ASSERT JohtoPilotSourceRecordsEnd - JohtoPilotSourceRecords == JOHTO_PILOT_SOURCE_COUNT * JOHTO_PILOT_SOURCE_RECORD_BYTES
 

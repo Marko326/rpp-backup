@@ -26,6 +26,16 @@ JohtoOverworldSurfDecision::
     jp c, .silverSurf385B
 .original385B
 	ld a, [wCurMapTileset]
+    cp JOHTO_GOLDENROD_UNDERGROUND_GATE
+    jp z, .shore
+    cp JOHTO_RADIO_TOWER
+    jp z, .shore
+    cp JOHTO_ROCKET_UNDERGROUND
+    jp z, .shore
+    cp JOHTO_ALPH_FACILITY
+    jp z, .shore
+    cp JOHTO_ALPH_RUINS
+    jp z, .shore
     cp JOHTO_LIGHTHOUSE
     jp z, .shore
     cp JOHTO_TRADITIONAL_HOUSE

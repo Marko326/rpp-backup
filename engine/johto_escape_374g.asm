@@ -271,6 +271,16 @@ JohtoEscapeIsTarget374G::
     cp MAP_REGION_JOHTO
     jp nz, .deny
     ld a, [wCurLocalMapID]
+    cp JOHTO_TEAM_ROCKET_BASE_B1F_LOCAL_ID
+    jr c, .notRocket391A
+    cp JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID + 1
+    jp c, .allow
+.notRocket391A
+    cp JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID
+    jr c, .notAlph390A
+    cp JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID + 1
+    jp c, .allow
+.notAlph390A
     cp JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID
     jr c, .notLighthouse389A
     cp JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID + 1
@@ -344,6 +354,16 @@ JohtoEscapeAllowed374G::
     jp nc, .deny
     ; Mortar has independent markers and a 2-bit Route42 origin.
     ld a, [wCurLocalMapID]
+    cp JOHTO_TEAM_ROCKET_BASE_B1F_LOCAL_ID
+    jr c, .notRocket391A
+    cp JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID + 1
+    jp c, .allow
+.notRocket391A
+    cp JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID
+    jr c, .notAlph390A
+    cp JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID + 1
+    jp c, .allow
+.notAlph390A
     cp JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID
     jr c, .notLighthouse389A
     cp JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID + 1
@@ -454,6 +474,16 @@ JohtoEscapeApply374G::
     call JohtoEscapeAllowed374G
     jp nc, SoftReset
     ld a, [wCurLocalMapID]
+    cp JOHTO_TEAM_ROCKET_BASE_B1F_LOCAL_ID
+    jr c, .notRocket391A
+    cp JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID + 1
+    jp c, .rocket391A
+.notRocket391A
+    cp JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID
+    jr c, .notAlph390A
+    cp JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID + 1
+    jp c, .alph390A
+.notAlph390A
     cp JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID
     jr c, .notLighthouse389A
     cp JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID + 1
@@ -597,6 +627,32 @@ JohtoEscapeApply374G::
 .tohjoLand380C
     ld a, JOHTO_ROUTE_27_LOCAL_ID
     jp .land
+.rocket391A
+    ld hl, .rocketData391A
+    ld a, JOHTO_MAHOGANY_TOWN_LOCAL_ID
+    jp .land
+
+.alph390A
+    ld hl, .alphData109390A
+    cp JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID
+    jr z, .alphLand390A
+    ld hl, .alphData110390A
+    cp JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID
+    jr z, .alphLand390A
+    ld hl, .alphData111390A
+    cp JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID
+    jr z, .alphLand390A
+    ld hl, .alphData112390A
+    cp JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID
+    jr z, .alphLand390A
+    ld hl, .alphData113390A
+    cp JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID
+    jr z, .alphLand390A
+    jp SoftReset
+.alphLand390A
+    ld a, JOHTO_RUINS_OF_ALPH_LOCAL_ID
+    jp .land
+
 .lighthouse389A
     ld a, JOHTO_OLIVINE_CITY_LOCAL_ID
     ld hl, .lighthouseData389A
@@ -658,6 +714,24 @@ JohtoEscapeApply374G::
     FLYWARP_DATA 40, 6, 26
 .tohjoEastData380C
     FLYWARP_DATA 40, 6, 36
+.rocketData391A
+    FLYWARP_DATA JOHTO_MAHOGANY_TOWN_WIDTH, 8, 11
+
+.alphData109390A
+    FLYWARP_DATA JOHTO_RUINS_OF_ALPH_WIDTH, 8, 14
+
+.alphData110390A
+    FLYWARP_DATA JOHTO_RUINS_OF_ALPH_WIDTH, 30, 2
+
+.alphData111390A
+    FLYWARP_DATA JOHTO_RUINS_OF_ALPH_WIDTH, 34, 16
+
+.alphData112390A
+    FLYWARP_DATA JOHTO_RUINS_OF_ALPH_WIDTH, 18, 3
+
+.alphData113390A
+    FLYWARP_DATA JOHTO_RUINS_OF_ALPH_WIDTH, 14, 10
+
 .lighthouseData389A
     FLYWARP_DATA JOHTO_OLIVINE_CITY_WIDTH, 28, 29
 .tinData388A

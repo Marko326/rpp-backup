@@ -1141,6 +1141,44 @@ JohtoPilotTownMapEntries::
     dw JohtoPilotLighthouse389AName
     db 78, 46 ; slot129 Lighthouse
     dw JohtoPilotLighthouse389AName
+    db 92, 84 ; slot130 Alph
+    dw JohtoPilotRuinsOfAlphName
+    db 92, 84 ; slot131 Alph
+    dw JohtoPilotRuinsOfAlphName
+    db 92, 84 ; slot132 Alph
+    dw JohtoPilotRuinsOfAlphName
+    db 92, 84 ; slot133 Alph
+    dw JohtoPilotRuinsOfAlphName
+    db 92, 84 ; slot134 Alph
+    dw JohtoPilotRuinsOfAlphName
+    db 92, 84 ; slot135 Alph
+    dw JohtoPilotRuinsOfAlphName
+    db 60, 116 ; slot136 Mahogany
+    dw JohtoPilotMahoganyName
+    db 60, 116 ; slot137 Mahogany
+    dw JohtoPilotMahoganyName
+    db 60, 116 ; slot138 Mahogany
+    dw JohtoPilotMahoganyName
+    db 60, 116 ; slot139 Mahogany
+    dw JohtoPilotMahoganyName
+    db 108, 60 ; slot140 Radio Tower
+    dw JohtoPilotSouthGoldenrodName
+    db 108, 60 ; slot141 Radio Tower
+    dw JohtoPilotSouthGoldenrodName
+    db 108, 60 ; slot142 Radio Tower
+    dw JohtoPilotSouthGoldenrodName
+    db 108, 60 ; slot143 Radio Tower
+    dw JohtoPilotSouthGoldenrodName
+    db 108, 60 ; slot144 Radio Tower
+    dw JohtoPilotSouthGoldenrodName
+    db 108, 60 ; slot145 GOLDENROD_UNDERGROUND
+    dw JohtoPilotSouthGoldenrodName
+    db 108, 60 ; slot146 GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES
+    dw JohtoPilotSouthGoldenrodName
+    db 108, 60 ; slot147 GOLDENROD_DEPT_STORE_B1F
+    dw JohtoPilotSouthGoldenrodName
+    db 108, 60 ; slot148 GOLDENROD_UNDERGROUND_WAREHOUSE
+    dw JohtoPilotSouthGoldenrodName
 JohtoPilotTownMapEntriesEnd::
 ASSERT JohtoPilotTownMapEntriesEnd - JohtoPilotTownMapEntries == NUM_JOHTO_ACTIVE_MAPS * 4
 
@@ -1227,6 +1265,25 @@ JohtoPilotTownMapBrowseIndexBySlot:
     db 27 ; slot127
     db 27 ; slot128
     db 27 ; slot129
+    db 8 ; slot130
+    db 8 ; slot131
+    db 8 ; slot132
+    db 8 ; slot133
+    db 8 ; slot134
+    db 8 ; slot135
+    db 34 ; slot136
+    db 34 ; slot137
+    db 34 ; slot138
+    db 34 ; slot139
+    db 15 ; slot140
+    db 15 ; slot141
+    db 15 ; slot142
+    db 15 ; slot143
+    db 15 ; slot144
+    db 15 ; slot145
+    db 15 ; slot146
+    db 15 ; slot147
+    db 15 ; slot148
 JohtoPilotTownMapBrowseIndexBySlotEnd:
 ASSERT JohtoPilotTownMapBrowseIndexBySlotEnd - JohtoPilotTownMapBrowseIndexBySlot == NUM_JOHTO_ACTIVE_MAPS
 

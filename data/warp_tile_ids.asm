@@ -56,8 +56,13 @@ WarpTileIDPointers:
     dw JohtoHouseWarpTileIDs ; TOWER: exact ladder and carpet coordinates
     dw JohtoHouseWarpTileIDs ; traditional house: exact registered carpets
     dw JohtoHouseWarpTileIDs ; Lighthouse: native coordinate-only warp
+    dw JohtoHouseWarpTileIDs ; JOHTO_ALPH_FACILITY
+    dw JohtoHouseWarpTileIDs ; JOHTO_ALPH_RUINS
+    dw JohtoHouseWarpTileIDs ; JOHTO_ROCKET_UNDERGROUND
+    dw JohtoHouseWarpTileIDs ; JOHTO_RADIO_TOWER
+    dw JohtoHouseWarpTileIDs ; JOHTO_GOLDENROD_UNDERGROUND_GATE
 WarpTileIDPointersEnd:
-ASSERT WarpTileIDPointersEnd - WarpTileIDPointers == (JOHTO_LIGHTHOUSE + 1) * 2
+ASSERT WarpTileIDPointersEnd - WarpTileIDPointers == (JOHTO_GOLDENROD_UNDERGROUND_GATE + 1) * 2
 OverworldWarpTileIDs:
 	db 27,88,$FF
 ForestGateWarpTileIDs:

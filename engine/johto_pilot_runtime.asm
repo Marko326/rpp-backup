@@ -600,6 +600,75 @@ JohtoRegisteredWarpRoutes::
     db MAP_REGION_JOHTO, JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_OLIVINE_LIGHTHOUSE_5F_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_OLIVINE_LIGHTHOUSE_5F_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_OLIVINE_LIGHTHOUSE_5F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_LOCAL_ID, 5, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_LOCAL_ID, 6, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_LOCAL_ID, 7, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_LOCAL_ID, 8, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_LOCAL_ID, 9, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_LOCAL_ID, 10, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MAHOGANY_TOWN_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_MAHOGANY_MART_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MAHOGANY_MART_1F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_MAHOGANY_TOWN_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MAHOGANY_MART_1F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_MAHOGANY_TOWN_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MAHOGANY_MART_1F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B1F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_MAHOGANY_MART_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B1F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B1F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_TEAM_ROCKET_BASE_B2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_CITY_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_1F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_GOLDENROD_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_1F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_GOLDENROD_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_1F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_2F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_3F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_2F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_3F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_3F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_4F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_3F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_4F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_4F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_5F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_4F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_3F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_4F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_5F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_4F_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_3F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_5F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_4F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_5F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_RADIO_TOWER_4F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_CITY_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_CITY_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID, 5, MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_GOLDENROD_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID, 5, MAP_REGION_JOHTO, JOHTO_GOLDENROD_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID, 6, MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID, 7, MAP_REGION_JOHTO, JOHTO_GOLDENROD_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID, 8, MAP_REGION_JOHTO, JOHTO_GOLDENROD_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_B1F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_B1F_LOCAL_ID
 JohtoRegisteredWarpRoutesEnd::
 DEF JOHTO_REGISTERED_WARP_COUNT EQU (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) / JOHTO_REGISTERED_WARP_RECORD_BYTES
 ASSERT (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) % JOHTO_REGISTERED_WARP_RECORD_BYTES == 0
@@ -1029,6 +1098,25 @@ JohtoPilotMapProfiles::
     johto_map_profile 0, 27, MUSIC_DUNGEON2, 0 ; slot127 OLIVINE_LIGHTHOUSE_4F
     johto_map_profile 0, 27, MUSIC_DUNGEON2, 0 ; slot128 OLIVINE_LIGHTHOUSE_5F
     johto_map_profile 0, 27, MUSIC_CITIES1, 0 ; slot129 OLIVINE_LIGHTHOUSE_6F
+    johto_map_profile 0, 8, MUSIC_DUNGEON2, 0 ; slot130 RUINS_OF_ALPH_RESEARCH_CENTER
+    johto_map_profile 0, 8, MUSIC_DUNGEON2, 0 ; slot131 RUINS_OF_ALPH_KABUTO_CHAMBER
+    johto_map_profile 0, 8, MUSIC_DUNGEON2, 0 ; slot132 RUINS_OF_ALPH_OMANYTE_CHAMBER
+    johto_map_profile 0, 8, MUSIC_DUNGEON2, 0 ; slot133 RUINS_OF_ALPH_AERODACTYL_CHAMBER
+    johto_map_profile 0, 8, MUSIC_DUNGEON2, 0 ; slot134 RUINS_OF_ALPH_HO_OH_CHAMBER
+    johto_map_profile 0, 8, MUSIC_DUNGEON2, 0 ; slot135 RUINS_OF_ALPH_INNER_CHAMBER
+    johto_map_profile 0, 34, MUSIC_SILPH_CO, 0 ; slot136 MAHOGANY_MART_1F
+    johto_map_profile 0, 34, MUSIC_SILPH_CO, 0 ; slot137 TEAM_ROCKET_BASE_B1F
+    johto_map_profile 0, 34, MUSIC_SILPH_CO, 0 ; slot138 TEAM_ROCKET_BASE_B2F
+    johto_map_profile 0, 34, MUSIC_SILPH_CO, 0 ; slot139 TEAM_ROCKET_BASE_B3F
+    johto_map_profile 0, 15, MUSIC_CITIES1, 0 ; slot140 RADIO_TOWER_1F
+    johto_map_profile 0, 15, MUSIC_CITIES1, 0 ; slot141 RADIO_TOWER_2F
+    johto_map_profile 0, 15, MUSIC_CITIES1, 0 ; slot142 RADIO_TOWER_3F
+    johto_map_profile 0, 15, MUSIC_CITIES1, 0 ; slot143 RADIO_TOWER_4F
+    johto_map_profile 0, 15, MUSIC_CITIES1, 0 ; slot144 RADIO_TOWER_5F
+    johto_map_profile 0, 15, MUSIC_DUNGEON2, 0 ; slot145 GOLDENROD_UNDERGROUND
+    johto_map_profile 0, 15, MUSIC_DUNGEON2, 0 ; slot146 GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES
+    johto_map_profile 0, 15, MUSIC_CITIES1, 0 ; slot147 GOLDENROD_DEPT_STORE_B1F
+    johto_map_profile 0, 15, MUSIC_DUNGEON2, 0 ; slot148 GOLDENROD_UNDERGROUND_WAREHOUSE
 JohtoPilotMapProfilesEnd::
 ASSERT JohtoPilotMapProfilesEnd - JohtoPilotMapProfiles == NUM_JOHTO_ACTIVE_MAPS * JOHTO_MAP_PROFILE_BYTES
 
@@ -1293,6 +1381,26 @@ JohtoPilotIsClosedOutdoorEdge::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
+    jr c, .notUnderground393A
+    cp JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID + 1
+    jp c, JohtoUndergroundEdgeGateway393A
+.notUnderground393A
+    cp JOHTO_RADIO_TOWER_1F_LOCAL_ID
+    jr c, .notRadio392A
+    cp JOHTO_RADIO_TOWER_5F_LOCAL_ID + 1
+    jp c, JohtoRadioEdgeGateway392A
+.notRadio392A
+    cp JOHTO_MAHOGANY_MART_1F_LOCAL_ID
+    jr c, .notRocket391A
+    cp JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID + 1
+    jp c, JohtoRocketEdgeGateway391A
+.notRocket391A
+    cp JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID
+    jr c, .notAlph390A
+    cp JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID + 1
+    jp c, JohtoAlphEdgeGateway390A
+.notAlph390A
     cp JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID
     jr c, .notLighthouse389A
     cp JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID + 1
@@ -2075,6 +2183,81 @@ JohtoPilotGateArrivalStep::
     ; Gold house DOOR $39; step out using the existing simulated DOWN step.
     ; Do not extend this to Route31's gate carpets or the cave interior.
     ld a, [wCurLocalMapID]
+    cp JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
+    jr nz, .notUnderMain393A
+    ld a, [wXCoord]
+    cp 18
+    ret nz
+    ld a, [wYCoord]
+    cp 6
+    ret nz
+    ld e, D_DOWN
+    ret
+.notUnderMain393A
+    cp JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID
+    jr nz, .notUnderSwitch393A
+    ld a, [wYCoord]
+    cp 10
+    ret nz
+    ld a, [wXCoord]
+    cp 22
+    jr z, .underSouth393A
+    cp 23
+    ret nz
+.underSouth393A
+    ld e, D_DOWN
+    ret
+.notUnderSwitch393A
+    cp JOHTO_GOLDENROD_DEPT_STORE_B1F_LOCAL_ID
+    ret z
+    cp JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID
+    ret z
+    cp JOHTO_GOLDENROD_CITY_LOCAL_ID
+    jr nz, .notUnderCity393A
+    ld a, [wXCoord]
+    cp 9
+    jr nz, .underSouthCity393A
+    ld a, [wYCoord]
+    cp 5
+    jr z, .underSouth393A
+    jr .reloadUnderCity393A
+.underSouthCity393A
+    cp 11
+    jr nz, .reloadUnderCity393A
+    ld a, [wYCoord]
+    cp 29
+    jr z, .underSouth393A
+.reloadUnderCity393A
+    ld a, [wCurLocalMapID]
+.notUnderCity393A
+    cp JOHTO_RADIO_TOWER_1F_LOCAL_ID
+    jr c, .notRadio392A
+    cp JOHTO_RADIO_TOWER_5F_LOCAL_ID + 1
+    jp c, .radioStairs393B
+.notRadio392A
+    cp JOHTO_GOLDENROD_CITY_LOCAL_ID
+    jr nz, .notRadioCity392A
+    ld a, [wXCoord]
+    cp 5
+    jr nz, .reloadRadioCity392A
+    ld a, [wYCoord]
+    cp 15
+    jr nz, .reloadRadioCity392A
+    ld e, D_DOWN
+    ret
+.reloadRadioCity392A
+    ld a, [wCurLocalMapID]
+.notRadioCity392A
+    cp JOHTO_MAHOGANY_MART_1F_LOCAL_ID
+    jr c, .notRocket391A
+    cp JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID + 1
+    ret c
+.notRocket391A
+    cp JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID
+    jr c, .notAlph390A
+    cp JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID + 1
+    ret c
+.notAlph390A
     cp JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID
     jr c, .notLighthouseArrival389A
     cp JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID + 1
@@ -2409,13 +2592,55 @@ JohtoPilotGateArrivalStep::
     cp JOHTO_SLOWPOKE_WELL_B2F_LOCAL_ID
     ret z
     cp JOHTO_ROUTE_42_LOCAL_ID
-    jr z, .route42MortarLanding374L
+    jp z, .route42MortarLanding374L
     cp JOHTO_ROUTE_32_LOCAL_ID
-    jr z, .route32CaveLanding
+    jp z, .route32CaveLanding
     cp JOHTO_ROUTE_33_LOCAL_ID
-    jr z, .route33CaveLanding
+    jp z, .route33CaveLanding
     cp JOHTO_RUINS_OF_ALPH_LOCAL_ID
     ret nz
+    ld a, [wXCoord]
+    cp 2
+    jr nz, .alphArrivalNext0
+    ld a, [wYCoord]
+    cp 17
+    jp z, .down
+.alphArrivalNext0
+    ld a, [wXCoord]
+    cp 14
+    jr nz, .alphArrivalNext1
+    ld a, [wYCoord]
+    cp 7
+    jp z, .down
+.alphArrivalNext1
+    ld a, [wXCoord]
+    cp 2
+    jr nz, .alphArrivalNext2
+    ld a, [wYCoord]
+    cp 29
+    jp z, .down
+.alphArrivalNext2
+    ld a, [wXCoord]
+    cp 16
+    jr nz, .alphArrivalNext3
+    ld a, [wYCoord]
+    cp 33
+    jp z, .down
+.alphArrivalNext3
+    ld a, [wXCoord]
+    cp 10
+    jr nz, .alphArrivalNext4
+    ld a, [wYCoord]
+    cp 13
+    jp z, .down
+.alphArrivalNext4
+    ld a, [wXCoord]
+    cp 17
+    jr nz, .alphArrivalNext5
+    ld a, [wYCoord]
+    cp 11
+    jp z, .down
+.alphArrivalNext5
     ; Gold B1F cave exits land on outdoor CAVE tiles and must step DOWN
     ; to the distinct legal FLOOR cells. Do not step on the south-gate carpets.
     ld a, [wXCoord]
@@ -2490,6 +2715,64 @@ JohtoPilotGateArrivalStep::
     ld e, D_DOWN
     ret
 
+; REF-393B: Gold/Crystal COLL_STAIRCASE walks DOWN once on arrival.
+; Exact twelve destination cells only; 1F DOWN carpets stay stationary.
+.radioStairs393B
+    ld a, [wYCoord]
+    and a
+    ret nz
+    ld a, [wCurLocalMapID]
+    cp JOHTO_RADIO_TOWER_1F_LOCAL_ID
+    jr z, .radioFloor1393B
+    cp JOHTO_RADIO_TOWER_2F_LOCAL_ID
+    jr z, .radioFloor2393B
+    cp JOHTO_RADIO_TOWER_3F_LOCAL_ID
+    jr z, .radioFloor3393B
+    cp JOHTO_RADIO_TOWER_4F_LOCAL_ID
+    jr z, .radioFloor4393B
+    cp JOHTO_RADIO_TOWER_5F_LOCAL_ID
+    ret nz
+    jr .radioFloor5393B
+.radioFloor1393B
+    ld a, [wXCoord]
+    cp 15
+    jp z, .down
+    ret
+.radioFloor2393B
+    ld a, [wXCoord]
+    cp 0
+    jp z, .down
+    cp 15
+    jp z, .down
+    ret
+.radioFloor3393B
+    ld a, [wXCoord]
+    cp 0
+    jp z, .down
+    cp 7
+    jp z, .down
+    cp 17
+    jp z, .down
+    ret
+.radioFloor4393B
+    ld a, [wXCoord]
+    cp 0
+    jp z, .down
+    cp 9
+    jp z, .down
+    cp 12
+    jp z, .down
+    cp 17
+    jp z, .down
+    ret
+.radioFloor5393B
+    ld a, [wXCoord]
+    cp 0
+    jp z, .down
+    cp 12
+    jp z, .down
+    ret
+
 ; P6-GATE-001: two *registered* exterior gate door approaches only.
 ; In: player coordinate BEFORE step. Out: E=1 bypass normal tile collision.
 ; Reused by the Warp executor with matching target coordinate AFTER step.
@@ -2500,6 +2783,21 @@ JohtoPilotGateDoorApproachAllowed::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
+    jr c, .notUnderground393A
+    cp JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID + 1
+    ret c
+.notUnderground393A
+    cp JOHTO_RADIO_TOWER_1F_LOCAL_ID
+    jr c, .notRadio392A
+    cp JOHTO_RADIO_TOWER_5F_LOCAL_ID + 1
+    ret c
+.notRadio392A
+    cp JOHTO_MAHOGANY_MART_1F_LOCAL_ID
+    jr c, .notRocket391A
+    cp JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID + 1
+    ret c
+.notRocket391A
     cp JOHTO_ROUTE_28_LOCAL_ID
     jr c, .notSilver385B
     cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID + 1
@@ -2778,6 +3076,10 @@ JohtoPilotGateDoorApproachAllowed::
     ret nz
     jp .allow
 .ruinsAlph
+    callab JohtoAlphApproach390A
+    ld a, e
+    and a
+    ret nz
     ld a, [wPlayerDirection]
     cp PLAYER_DIR_RIGHT
     jr z, .ruinsSouth
@@ -2879,6 +3181,26 @@ JohtoPilotGateDoorWarpMatched::
     cp MAP_REGION_JOHTO
     jp nz, .notMortarB1F374O
     ld a, [wCurLocalMapID]
+    cp JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
+    jr c, .notUnderground393A
+    cp JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID + 1
+    jp c, JohtoUndergroundModeGateway393A
+.notUnderground393A
+    cp JOHTO_RADIO_TOWER_1F_LOCAL_ID
+    jr c, .notRadio392A
+    cp JOHTO_RADIO_TOWER_5F_LOCAL_ID + 1
+    jp c, JohtoRadioModeGateway392A
+.notRadio392A
+    cp JOHTO_MAHOGANY_MART_1F_LOCAL_ID
+    jr c, .notRocket391A
+    cp JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID + 1
+    jp c, JohtoRocketModeGateway391A
+.notRocket391A
+    cp JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID
+    jr c, .notAlph390A
+    cp JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID + 1
+    jp c, JohtoAlphModeGateway390A
+.notAlph390A
     cp JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID
     jr c, .notLighthouse389A
     cp JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID + 1
@@ -3314,6 +3636,10 @@ JohtoPilotGateDoorWarpMatched::
     ret nz
     jp .yesDoor
 .ruinsAlph
+    callab JohtoAlphEntered390A
+    ld a, e
+    and a
+    ret nz
     ld a, [wPlayerDirection]
     cp PLAYER_DIR_RIGHT
     jr z, .ruinsSouth
@@ -3429,6 +3755,26 @@ JohtoPilotGateExteriorCollisionAllowed::
     ld e, 0
     ld a, [wCurLocalMapID]
 .notTinCity388A
+    cp JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
+    jr c, .notUnderground393A
+    cp JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID + 1
+    jp c, JohtoUndergroundCarpetGateway393A
+.notUnderground393A
+    cp JOHTO_RADIO_TOWER_1F_LOCAL_ID
+    jr c, .notRadio392A
+    cp JOHTO_RADIO_TOWER_5F_LOCAL_ID + 1
+    jp c, JohtoRadioCarpetGateway392A
+.notRadio392A
+    cp JOHTO_MAHOGANY_MART_1F_LOCAL_ID
+    jr c, .notRocket391A
+    cp JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID + 1
+    jp c, JohtoRocketCarpetGateway391A
+.notRocket391A
+    cp JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID
+    jr c, .notAlph390A
+    cp JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID + 1
+    jp c, JohtoAlphCarpetGateway390A
+.notAlph390A
     cp JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID
     jr c, .notLighthouse389A
     cp JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID + 1
@@ -3725,6 +4071,26 @@ JohtoPilotGateCollisionExitAllowed::
     ld e, 1
     ld a, [wCurLocalMapID]
 .notTinCity388A
+    cp JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
+    jr c, .notUnderground393A
+    cp JOHTO_GOLDENROD_UNDERGROUND_WAREHOUSE_LOCAL_ID + 1
+    jp c, JohtoUndergroundCarpetGateway393A
+.notUnderground393A
+    cp JOHTO_RADIO_TOWER_1F_LOCAL_ID
+    jr c, .notRadio392A
+    cp JOHTO_RADIO_TOWER_5F_LOCAL_ID + 1
+    jp c, JohtoRadioCarpetGateway392A
+.notRadio392A
+    cp JOHTO_MAHOGANY_MART_1F_LOCAL_ID
+    jr c, .notRocket391A
+    cp JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID + 1
+    jp c, JohtoRocketCarpetGateway391A
+.notRocket391A
+    cp JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID
+    jr c, .notAlph390A
+    cp JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID + 1
+    jp c, JohtoAlphCarpetGateway390A
+.notAlph390A
     cp JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID
     jr c, .notLighthouse389A
     cp JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID + 1
@@ -4075,6 +4441,13 @@ JohtoBatchCenterDoorBeforeStep336::
     ret
 .mahogany
     ld a, [wXCoord]
+    cp 11
+    jr nz, .notShop391A
+    ld a, [wYCoord]
+    cp 8
+    jr z, .allow
+    ret
+.notShop391A
     cp 15
     ret nz
     ld a, [wYCoord]
@@ -4143,6 +4516,13 @@ JohtoBatchCenterDoorAfterStep336::
     ret
 .mahogany
     ld a, [wXCoord]
+    cp 11
+    jr nz, .notShop391A
+    ld a, [wYCoord]
+    cp 7
+    jr z, .allow
+    ret
+.notShop391A
     cp 15
     ret nz
     ld a, [wYCoord]
@@ -4584,4 +4964,52 @@ JohtoLighthouseModeGateway389A::
     ret
 JohtoLighthouseCarpetGateway389A::
     callab JohtoLighthouseCarpet389A
+    ret
+
+JohtoAlphEdgeGateway390A::
+    callab JohtoAlphEdge390A
+    ret
+
+JohtoAlphModeGateway390A::
+    callab JohtoAlphMode390A
+    ret
+
+JohtoAlphCarpetGateway390A::
+    callab JohtoAlphCarpet390A
+    ret
+
+JohtoRocketEdgeGateway391A::
+    callab JohtoRocketEdge391A
+    ret
+
+JohtoRocketModeGateway391A::
+    callab JohtoRocketMode391A
+    ret
+
+JohtoRocketCarpetGateway391A::
+    callab JohtoRocketCarpet391A
+    ret
+
+JohtoRadioEdgeGateway392A::
+    callab JohtoRadioEdge392A
+    ret
+
+JohtoRadioModeGateway392A::
+    callab JohtoRadioMode392A
+    ret
+
+JohtoRadioCarpetGateway392A::
+    callab JohtoRadioCarpet392A
+    ret
+
+JohtoUndergroundEdgeGateway393A::
+    callab JohtoUndergroundEdge393A
+    ret
+
+JohtoUndergroundModeGateway393A::
+    callab JohtoUndergroundMode393A
+    ret
+
+JohtoUndergroundCarpetGateway393A::
+    callab JohtoUndergroundCarpet393A
     ret

@@ -52,11 +52,17 @@ JohtoPilotAlphOutsideMapScript::
 JohtoPilotAlphOutsideTextPointers:
 JohtoPilotAlphOutsideRuntimeObjects::
     db $05 ; Gold outdoor border
-    db 5 ; South gate pair, north door, Gold Union Cave B1F north/south CAVE mouths
+    db 11 ; South gate pair, north door, Gold Union Cave B1F north/south CAVE mouths
     db 20, 13, 0, JOHTO_REGISTERED_WARP_SELECTOR ; rightward west gate exit
     db 21, 13, 1, JOHTO_REGISTERED_WARP_SELECTOR
     db 5, 7, 2, JOHTO_REGISTERED_WARP_SELECTOR ; Gold north DOOR (x7,y5) UP
     db 19, 6, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #7 (6,19) -> Union B1F Gold #1
     db 27, 6, 1, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #8 (6,27) -> Union B1F Gold #2
+    db 17, 2, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #1 RUINS_OF_ALPH_HO_OH_CHAMBER
+    db 7, 14, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #2 RUINS_OF_ALPH_KABUTO_CHAMBER
+    db 29, 2, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #3 RUINS_OF_ALPH_OMANYTE_CHAMBER
+    db 33, 16, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #4 RUINS_OF_ALPH_AERODACTYL_CHAMBER
+    db 13, 10, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #5 RUINS_OF_ALPH_INNER_CHAMBER
+    db 11, 17, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #6 RUINS_OF_ALPH_RESEARCH_CENTER
     db 0 ; no signs yet
     db 0 ; no NPC/hidden events

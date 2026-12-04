@@ -58,3 +58,8 @@ const_value = 0
 	const JOHTO_TOWER ; 54 ; native Gold TOWER DAY
 	const JOHTO_TRADITIONAL_HOUSE ; 55 ; native Gold traditional house DAY
 	const JOHTO_LIGHTHOUSE ; 56 ; native Gold LIGHTHOUSE DAY
+	const JOHTO_ALPH_FACILITY ; 57
+	const JOHTO_ALPH_RUINS ; 58
+	const JOHTO_ROCKET_UNDERGROUND ; 59
+	const JOHTO_RADIO_TOWER ; 60
+	const JOHTO_GOLDENROD_UNDERGROUND_GATE ; 61
