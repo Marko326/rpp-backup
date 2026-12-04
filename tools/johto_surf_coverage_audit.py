@@ -110,6 +110,12 @@ def read_active_maps(root: Path) -> list[dict]:
     radio = root/'data/johto_radio_stage/runtime.asm'
     if radio.is_file():
         labels.update(dict(re.findall(r'(?m)^(JohtoRadioTower[1-5]F(?:Original|Runtime)Blocks)::\s*INCBIN\s+"(data/johto_radio_stage/\w+\.gold\.blk)"', radio.read_text())))
+    ship = root/'data/johto_fast_ship_stage/runtime.asm'
+    if ship.is_file():
+        labels.update(dict(re.findall(r'(?m)^(Johto\w+RuntimeBlocks)::\s*INCBIN\s+"(data/johto_fast_ship_stage/\w+\.gold\.blk)"', ship.read_text())))
+    dept = root/'data/johto_dept_store_stage/runtime.asm'
+    if dept.is_file():
+        labels.update(dict(re.findall(r'(?m)^(JohtoGoldenrodDeptStore\w+RuntimeBlocks)::\s*INCBIN\s+"(data/johto_dept_store_stage/\w+\.gold\.blk)"', dept.read_text())))
     underground = root/'data/johto_goldenrod_underground_stage/runtime.asm'
     if underground.is_file():
         labels.update(dict(re.findall(r'(?m)^(JohtoGoldenrod\w+(?:Original|Runtime)Blocks)::\s*INCBIN\s+"(data/johto_goldenrod_underground_stage/\w+\.gold\.blk)"', underground.read_text())))

@@ -21,9 +21,9 @@ class ActiveGoldBorders339(unittest.TestCase):
     def test_full_active_maps_and_all_shared_borders(self):
         r=self.clean
         self.assertEqual('PASS_STATIC_ONLY',r['status'],r['errors'])
-        self.assertEqual(149,r['active_maps'])
-        self.assertEqual(149,len(r['rows']))
-        self.assertEqual(list(range(149)), [row['slot'] for row in r['rows']])
+        self.assertEqual(165,r['active_maps'])
+        self.assertEqual(165,len(r['rows']))
+        self.assertEqual(list(range(165)), [row['slot'] for row in r['rows']])
         self.assertGreaterEqual(r['outdoor_shared_count'],25)
         self.assertTrue(all(row['verdict']=='PASS' for row in r['rows'] if row['tileset']=='JOHTO_PILOT'))
     def test_connected_headers_keep_active_slot_identity_and_border(self):

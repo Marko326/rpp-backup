@@ -1015,6 +1015,118 @@
       "name": "Warehouse",
       "town_map_name": "Goldenrod City",
       "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID",
+      "role": "named",
+      "name": "Dept Store",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "1"
+    },
+    {
+      "id": "JOHTO_GOLDENROD_DEPT_STORE_2F_LOCAL_ID",
+      "role": "named",
+      "name": "Dept Store",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "2"
+    },
+    {
+      "id": "JOHTO_GOLDENROD_DEPT_STORE_3F_LOCAL_ID",
+      "role": "named",
+      "name": "Dept Store",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "3"
+    },
+    {
+      "id": "JOHTO_GOLDENROD_DEPT_STORE_4F_LOCAL_ID",
+      "role": "named",
+      "name": "Dept Store",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "4"
+    },
+    {
+      "id": "JOHTO_GOLDENROD_DEPT_STORE_5F_LOCAL_ID",
+      "role": "named",
+      "name": "Dept Store",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "5"
+    },
+    {
+      "id": "JOHTO_GOLDENROD_DEPT_STORE_6F_LOCAL_ID",
+      "role": "named",
+      "name": "Dept Store",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "6"
+    },
+    {
+      "id": "JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID",
+      "role": "named",
+      "name": "Dept Elevator",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_OLIVINE_PORT_LOCAL_ID",
+      "role": "named",
+      "name": "Olivine Port",
+      "town_map_name": "Olivine City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID",
+      "role": "named",
+      "name": "Olivine Passage",
+      "town_map_name": "Olivine City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_VERMILION_PORT_LOCAL_ID",
+      "role": "named",
+      "name": "Vermilion Port",
+      "town_map_name": "Vermilion Port",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_FAST_SHIP_1F_LOCAL_ID",
+      "role": "named",
+      "name": "S.S. Aqua",
+      "town_map_name": "S.S. Aqua",
+      "floor_tag": "1"
+    },
+    {
+      "id": "JOHTO_FAST_SHIP_CABINS_NNW_NNE_NE_LOCAL_ID",
+      "role": "named",
+      "name": "Aqua North Cabins",
+      "town_map_name": "S.S. Aqua",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_FAST_SHIP_CABINS_SW_SSW_NW_LOCAL_ID",
+      "role": "named",
+      "name": "Aqua West Cabins",
+      "town_map_name": "S.S. Aqua",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_LOCAL_ID",
+      "role": "named",
+      "name": "Aqua East Cabins",
+      "town_map_name": "S.S. Aqua",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_FAST_SHIP_B1F_LOCAL_ID",
+      "role": "named",
+      "name": "S.S. Aqua",
+      "town_map_name": "S.S. Aqua",
+      "floor_tag": "MAP_NAME_SIGN_BASEMENT | 1"
+    },
+    {
+      "id": "JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID",
+      "role": "named",
+      "name": "Vermilion Passage",
+      "town_map_name": "Vermilion Port",
+      "floor_tag": "0"
     }
   ]
 }

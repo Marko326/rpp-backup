@@ -26,11 +26,20 @@ OVERRIDES = {'JOHTO_DRAGONS_DEN_B1F_LOCAL_ID':'JOHTO_DARK_CAVE',
              'JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID':'JOHTO_GATE',
              'JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID':'JOHTO_ALPH_RUINS',
              'JOHTO_TIN_TOWER_ROOF_LOCAL_ID':'JOHTO_PILOT'}
+OVERRIDES.update({
+    'JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID': 'JOHTO_GATE',
+    'JOHTO_FAST_SHIP_1F_LOCAL_ID': 'JOHTO_GATE',
+    'JOHTO_FAST_SHIP_CABINS_NNW_NNE_NE_LOCAL_ID': 'JOHTO_GATE',
+    'JOHTO_FAST_SHIP_CABINS_SW_SSW_NW_LOCAL_ID': 'JOHTO_GATE',
+    'JOHTO_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_LOCAL_ID': 'JOHTO_GATE',
+    'JOHTO_FAST_SHIP_B1F_LOCAL_ID': 'JOHTO_GATE',
+    'JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID': 'JOHTO_GATE',
+})
 # Scope of corrected native families. AUTO roof preview is not a fixed-DAY dungeon.
 NATIVE_DAY = {'JOHTO_BURNED_TOWER_1F','JOHTO_BURNED_TOWER_B1F','JOHTO_SILVER_CAVE_DAY',
               'JOHTO_TOWER','JOHTO_LIGHTHOUSE','JOHTO_ALPH_FACILITY','JOHTO_ALPH_RUINS',
               'JOHTO_ROCKET_UNDERGROUND','JOHTO_GOLDENROD_UNDERGROUND_GATE'}
-NATIVE_INDOOR = {'JOHTO_TRADITIONAL_HOUSE','JOHTO_RADIO_TOWER','JOHTO_SILVER_HOUSE','JOHTO_HOUSE','JOHTO_INDIGO_PLATEAU'}
+NATIVE_INDOOR = {'JOHTO_DEPT_STORE', 'JOHTO_TRADITIONAL_HOUSE','JOHTO_RADIO_TOWER','JOHTO_SILVER_HOUSE','JOHTO_HOUSE','JOHTO_INDIGO_PLATEAU'}
 
 def require(ok, msg):
     if not ok: raise AssertionError(msg)
@@ -101,8 +110,8 @@ def audit(root=ROOT, reference=None):
         require(selected[k]==OVERRIDES.get(k,t),'wrong live palette family '+k)
         require(select_row(helper,ids,ts,t,i,region=0)==t and select_row(helper,ids,ts,t,i,handle=0)==t,'foreign region/handle override '+k)
     # All native source files in these stages must retain original Gold tile tags.
-    folders=('johto_sprout_tower_stage','johto_tin_tower_stage','johto_lighthouse_stage','johto_alph_stage','johto_rocket_stage','johto_radio_stage','johto_goldenrod_underground_stage')
-    files=[p for f in folders for p in sorted((root/'data'/f).glob('*.gold_palette_map.asm'))];require(len(files)==13,'native tag file count')
+    folders=('johto_sprout_tower_stage','johto_tin_tower_stage','johto_lighthouse_stage','johto_alph_stage','johto_rocket_stage','johto_radio_stage','johto_goldenrod_underground_stage','johto_dept_store_stage','johto_fast_ship_stage')
+    files=[p for f in folders for p in sorted((root/'data'/f).glob('*.gold_palette_map.asm'))];require(len(files)==15,'native tag file count')
     tag_count=0
     for p in files:
         tags=palette_tags(p.read_text());require(len(tags)==96 and set(tags)<=set(GROUPS),'96 native tile tags '+p.name);tag_count+=len(tags)
@@ -130,7 +139,7 @@ def audit(root=ROOT, reference=None):
             else:want=colors[8:16]
             diff=[GROUPS[j] for j in range(7) if base[j]!=want[j]]
             corrected=(t in NATIVE_DAY|NATIVE_INDOOR or k in OVERRIDES) and tod=='PALETTE_DAY' and k!='JOHTO_DRAGONS_DEN_B1F_LOCAL_ID'
-            if corrected:require(not diff,'native map RGB mismatch '+name+' '+str(diff))
+            if corrected or t=='JOHTO_PORT':require(not diff,'native map RGB mismatch '+name+' '+str(diff))
             status='EXACT_BASE' if not diff else 'REVIEW_BASE_DIFFERENCE'
             if tod=='PALETTE_AUTO':status='AUTO_DAY_PREVIEW'
             if tod=='PALETTE_DARK':status='FLASH_LIT_BASE' if not diff else 'REVIEW_FLASH_LIT_BASE'

@@ -249,6 +249,8 @@ def main(argv: list[str] | None = None) -> int:
     # not let contradictory staged/disabled-feature expectations block current
     # geometry, Field Move and data audits.
     active_checks = [
+        ('Goldenrod Dept Store stairs and dynamic elevator', [sys.executable, 'tools/johto_dept_store_394a.py']),
+        ('Gold ports and Fast Ship routes', [sys.executable, 'tools/johto_fast_ship_395a.py']),
         ('Gold/Crystal map BG palette families and live selection', [sys.executable, 'tools/johto_palette_393b.py']),
         ('Rocket original geometry and one-way panel', [sys.executable, 'tools/johto_rocket_391a.py']),
         ('Goldenrod Underground original geometry and door policies', [sys.executable, 'tools/johto_underground_393a.py']),

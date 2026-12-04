@@ -18,6 +18,20 @@ CONTRACT = 'tools/johto_map_name_sign_contracts.json'
 # A location card can use the host city while the physical room popup uses its
 # own name. Keep these exceptions explicit: never permit an arbitrary mismatch.
 TOWN_MAP_HOST_EXCEPTIONS = {
+    "JOHTO_OLIVINE_PORT_LOCAL_ID": ('Olivine Port', 'Olivine City'),
+    "JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID": ('Olivine Passage', 'Olivine City'),
+    "JOHTO_FAST_SHIP_CABINS_NNW_NNE_NE_LOCAL_ID": ('Aqua North Cabins', 'S.S. Aqua'),
+    "JOHTO_FAST_SHIP_CABINS_SW_SSW_NW_LOCAL_ID": ('Aqua West Cabins', 'S.S. Aqua'),
+    "JOHTO_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_LOCAL_ID": ('Aqua East Cabins', 'S.S. Aqua'),
+    "JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID": ('Vermilion Passage', 'Vermilion Port'),
+
+    "JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID": ("Dept Store", "Goldenrod City"),
+    "JOHTO_GOLDENROD_DEPT_STORE_2F_LOCAL_ID": ("Dept Store", "Goldenrod City"),
+    "JOHTO_GOLDENROD_DEPT_STORE_3F_LOCAL_ID": ("Dept Store", "Goldenrod City"),
+    "JOHTO_GOLDENROD_DEPT_STORE_4F_LOCAL_ID": ("Dept Store", "Goldenrod City"),
+    "JOHTO_GOLDENROD_DEPT_STORE_5F_LOCAL_ID": ("Dept Store", "Goldenrod City"),
+    "JOHTO_GOLDENROD_DEPT_STORE_6F_LOCAL_ID": ("Dept Store", "Goldenrod City"),
+    "JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID": ("Dept Elevator", "Goldenrod City"),
     "JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID": ('Alph Research Ctr', 'Ruins Of Alph'),
     "JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID": ('Kabuto Chamber', 'Ruins Of Alph'),
     "JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID": ('Omanyte Chamber', 'Ruins Of Alph'),

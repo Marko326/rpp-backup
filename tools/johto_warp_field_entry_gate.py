@@ -180,9 +180,9 @@ def trace_arrival(pilot: str, vertical: str, ids_source: str, name: str, x: int,
                 memory = {'[wCurMap]': 252, '[wCurRegion]': 1,
                           '[wCurLocalMapID]': constants[name],
                           '[wXCoord]': x, '[wYCoord]': y}
-                if left not in regs or right not in memory and right not in constants and right not in ('0', 'D_DOWN'):
+                if left not in regs or right not in memory and right not in constants and right not in ('0', 'D_DOWN', 'D_UP'):
                     raise ValueError(f'unsupported arrival load {arg}')
-                regs[left] = memory.get(right, constants.get(right, {'0': 0, 'D_DOWN': 1}.get(right)))
+                regs[left] = memory.get(right, constants.get(right, {'0': 0, 'D_DOWN': 1, 'D_UP': 2}.get(right)))
             elif op == 'cp':
                 rhs = arg.strip()
                 if rhs.endswith(' + 1'):
@@ -304,8 +304,8 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> dict:
             'def ' + group['audit_test_function'] + '(' in audit_path.read_text())
         ck('approved_route_group_'+group['name']+'_has_audit', test_ok)
         for route in group['rows']:
-            new_routes.add('MAP_REGION_JOHTO,' + route['from'] + ',' +
-                           str(route['ordinal']) + ',MAP_REGION_JOHTO,' + route['to'])
+            new_routes.add(route.get('from_region','MAP_REGION_JOHTO') + ',' + route['from'] + ',' +
+                           str(route['ordinal']) + ',' + route.get('to_region','MAP_REGION_JOHTO') + ',' + route['to'])
     ck('registered_routes_unique', len(current) == len(set(current)))
     ck('new_or_changed_route_requires_review', set(current) == frozen_routes | new_routes,
        f'new={sorted(set(current) - frozen_routes - new_routes)[:4]}, removed={sorted((frozen_routes | new_routes)-set(current))[:4]}')

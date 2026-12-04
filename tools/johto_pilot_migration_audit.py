@@ -623,15 +623,20 @@ def audit_town_map_tables(project: Path, errors: list[str], checks: list[dict]) 
                             expected_name == "JohtoBrowseDragonsDenName" and
                             defined_names.get(name) == "Dragon Shrine@" and
                             defined_names.get(expected_name) == "Dragon's_Den@")
+            # REF-395A: ship/legacy Kanto transit has no independent Johto
+            # geographic browse landmark. Exact reviewed aliases only.
+            transit_alias = (landmark == 26 and expected_name == "JohtoOlivineName" and (
+                (slot in (158, 164) and name == "JohtoPilotVermilionPort395AName" and defined_names.get(name) == "Vermilion Port@") or
+                (159 <= slot <= 163 and name == "JohtoPilotAqua395AName" and defined_names.get(name) == "S.S. Aqua@")))
             same_name = (name in defined_names and expected_name in defined_names and
                          defined_names[name].replace("_", " ") == defined_names[expected_name].replace("_", " "))
-            if (coord_y, coord_x) != (expected_y, expected_x) or not (same_name or shrine_alias):
+            if (coord_y, coord_x) != (expected_y, expected_x) or not (same_name or shrine_alias or transit_alias):
                 good = False
                 mismatches.append(slot)
         _check(errors, checks, "active_slot_town_map_tables", good,
                f"active={active_count}, town entries={len(displayed)}, browse indices={len(browse_indices)}, "
                f"profiles={len(profile_indices)}, landmarks={len(landmarks)}, mismatched slots={mismatches}; "
-               "each slot must match geographic landmark, coordinates, and name (exact REF-379 shrine alias only)")
+               "each slot must match geographic landmark, coordinates, and name (exact reviewed Shrine/ship transit aliases only)")
         # A safe buffer is not enough: the actual legend is only 11 columns x 2 rows.
         # Preserve the original close-but-distinct Gold landmarks; reject exact duplicate anchors.
         overflow, duplicates = town_map_legend_issues(landmarks, defined_names)
