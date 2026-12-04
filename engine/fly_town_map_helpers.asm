@@ -1129,6 +1129,18 @@ JohtoPilotTownMapEntries::
     dw JohtoPilotTinTower388AName
     db 58, 78 ; slot123 TIN_TOWER_ROOF
     dw JohtoPilotTinTower388AName
+    db 78, 46 ; slot124 Lighthouse
+    dw JohtoPilotLighthouse389AName
+    db 78, 46 ; slot125 Lighthouse
+    dw JohtoPilotLighthouse389AName
+    db 78, 46 ; slot126 Lighthouse
+    dw JohtoPilotLighthouse389AName
+    db 78, 46 ; slot127 Lighthouse
+    dw JohtoPilotLighthouse389AName
+    db 78, 46 ; slot128 Lighthouse
+    dw JohtoPilotLighthouse389AName
+    db 78, 46 ; slot129 Lighthouse
+    dw JohtoPilotLighthouse389AName
 JohtoPilotTownMapEntriesEnd::
 ASSERT JohtoPilotTownMapEntriesEnd - JohtoPilotTownMapEntries == NUM_JOHTO_ACTIVE_MAPS * 4
 
@@ -1209,6 +1221,12 @@ JohtoPilotTownMapBrowseIndexBySlot:
     db 22 ; slot121
     db 22 ; slot122
     db 22 ; slot123
+    db 27 ; slot124
+    db 27 ; slot125
+    db 27 ; slot126
+    db 27 ; slot127
+    db 27 ; slot128
+    db 27 ; slot129
 JohtoPilotTownMapBrowseIndexBySlotEnd:
 ASSERT JohtoPilotTownMapBrowseIndexBySlotEnd - JohtoPilotTownMapBrowseIndexBySlot == NUM_JOHTO_ACTIVE_MAPS
 
@@ -1396,3 +1414,4 @@ JohtoPilotRoute46Name:: db "Route 46@"
 JohtoPilotSilverCave385BName:: db "Silver Cave@"
 JohtoPilotSproutTower387AName:: db "Sprout Tower@"
 JohtoPilotTinTower388AName:: db "Tin Tower@"
+JohtoPilotLighthouse389AName:: db "Lighthouse@"

@@ -89,6 +89,9 @@ LoadTilesetPalette:
     jr c, .legacyAssignments385C
     ld hl, JohtoSilverHousePalette385C
     jr z, .silverAssignments385C
+    ld hl, JohtoLighthousePalette389A
+    cp JOHTO_LIGHTHOUSE
+    jr z, .silverAssignments385C
     ld hl, JohtoTinTraditionalPalette388A
     cp JOHTO_TRADITIONAL_HOUSE
     jr z, .silverAssignments385C

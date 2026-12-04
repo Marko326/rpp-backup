@@ -271,6 +271,11 @@ JohtoEscapeIsTarget374G::
     cp MAP_REGION_JOHTO
     jp nz, .deny
     ld a, [wCurLocalMapID]
+    cp JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID
+    jr c, .notLighthouse389A
+    cp JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID + 1
+    jp c, .allow
+.notLighthouse389A
     cp JOHTO_TIN_TOWER_1F_LOCAL_ID
     jr c, .notTin388A
     cp JOHTO_TIN_TOWER_9F_LOCAL_ID + 1
@@ -339,6 +344,11 @@ JohtoEscapeAllowed374G::
     jp nc, .deny
     ; Mortar has independent markers and a 2-bit Route42 origin.
     ld a, [wCurLocalMapID]
+    cp JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID
+    jr c, .notLighthouse389A
+    cp JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID + 1
+    jp c, .allow
+.notLighthouse389A
     cp JOHTO_TIN_TOWER_1F_LOCAL_ID
     jr c, .notTin388A
     cp JOHTO_TIN_TOWER_9F_LOCAL_ID + 1
@@ -444,6 +454,11 @@ JohtoEscapeApply374G::
     call JohtoEscapeAllowed374G
     jp nc, SoftReset
     ld a, [wCurLocalMapID]
+    cp JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID
+    jr c, .notLighthouse389A
+    cp JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID + 1
+    jp c, .lighthouse389A
+.notLighthouse389A
     cp JOHTO_TIN_TOWER_1F_LOCAL_ID
     jr c, .notTin388A
     cp JOHTO_TIN_TOWER_9F_LOCAL_ID + 1
@@ -582,6 +597,10 @@ JohtoEscapeApply374G::
 .tohjoLand380C
     ld a, JOHTO_ROUTE_27_LOCAL_ID
     jp .land
+.lighthouse389A
+    ld a, JOHTO_OLIVINE_CITY_LOCAL_ID
+    ld hl, .lighthouseData389A
+    jp .land
 .tin388A
     ld a, JOHTO_ECRUTEAK_CITY_LOCAL_ID
     ld hl, .tinData388A
@@ -639,6 +658,8 @@ JohtoEscapeApply374G::
     FLYWARP_DATA 40, 6, 26
 .tohjoEastData380C
     FLYWARP_DATA 40, 6, 36
+.lighthouseData389A
+    FLYWARP_DATA JOHTO_OLIVINE_CITY_WIDTH, 28, 29
 .tinData388A
     FLYWARP_DATA JOHTO_ECRUTEAK_WIDTH, 8, 37
 .sproutData387A

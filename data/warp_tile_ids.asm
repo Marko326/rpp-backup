@@ -55,8 +55,9 @@ WarpTileIDPointers:
 	dw JohtoDarkCaveWarpTileIDs ; Silver cave DAY
     dw JohtoHouseWarpTileIDs ; TOWER: exact ladder and carpet coordinates
     dw JohtoHouseWarpTileIDs ; traditional house: exact registered carpets
+    dw JohtoHouseWarpTileIDs ; Lighthouse: native coordinate-only warp
 WarpTileIDPointersEnd:
-ASSERT WarpTileIDPointersEnd - WarpTileIDPointers == (JOHTO_TRADITIONAL_HOUSE + 1) * 2
+ASSERT WarpTileIDPointersEnd - WarpTileIDPointers == (JOHTO_LIGHTHOUSE + 1) * 2
 OverworldWarpTileIDs:
 	db 27,88,$FF
 ForestGateWarpTileIDs:

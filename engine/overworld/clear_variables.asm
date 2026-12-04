@@ -46,6 +46,8 @@ ClearVariablesOnEnterMap:
     jr z, .arm380D
     cp JOHTO_TOWER
     jr z, .arm380D
+    cp JOHTO_LIGHTHOUSE
+    jr z, .arm380D
     cp JOHTO_TRADITIONAL_HOUSE
     jr z, .arm380D
     cp JOHTO_ROUTE23

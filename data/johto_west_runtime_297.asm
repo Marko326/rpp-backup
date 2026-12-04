@@ -161,8 +161,9 @@ JohtoRoute39RuntimeObjects::
 
 JohtoOlivineRuntimeObjects::
     db $35 ; Gold ocean border, not inland forest
-    db 1 ; REF-336 center enabled alongside existing warps
+    db 2 ; Center and Lighthouse
     db 21, 13, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold Olivine #1 Center
+    db 27, 29, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold Olivine #9 Lighthouse
     db 6
     db 11, 17, 1
     db 24, 20, 2

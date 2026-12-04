@@ -3692,6 +3692,10 @@ JohtoTinTraditionalPalette388A::
 INCLUDE "data/johto_tin_tower_stage/traditional_house.gold_palette_map.asm"
 ASSERT @ - JohtoTinTraditionalPalette388A == $60
 
+JohtoLighthousePalette389A::
+INCLUDE "data/johto_lighthouse_stage/lighthouse.gold_palette_map.asm"
+ASSERT @ - JohtoLighthousePalette389A == $60
+
 SECTION "Johto native tower 387A", ROMX, BANK[$5D]
 JohtoTowerRuntimeStart387A::
 INCLUDE "data/johto_sprout_tower_stage/runtime.asm"
@@ -3703,3 +3707,9 @@ JohtoTinRuntimeStart388A::
 INCLUDE "data/johto_tin_tower_stage/runtime.asm"
 JohtoTinRuntimeEnd388A::
 ASSERT JohtoTinRuntimeEnd388A - JohtoTinRuntimeStart388A <= $3000
+
+SECTION "Johto native Lighthouse 389A", ROMX, BANK[$5D]
+JohtoLighthouseRuntimeStart389A::
+INCLUDE "data/johto_lighthouse_stage/runtime.asm"
+JohtoLighthouseRuntimeEnd389A::
+ASSERT JohtoLighthouseRuntimeEnd389A - JohtoLighthouseRuntimeStart389A <= $2000

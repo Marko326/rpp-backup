@@ -1,7 +1,7 @@
 SECTION "Game Version", ROM0
 
 ; 公共游戏版本号。以后发布新版本时只需要修改这一处。
-; Canonical project version REF-388; one shared in-ROM label for all build flavors.
+; Canonical project version REF-389; one shared in-ROM label for all build flavors.
 ; 放在 ROM0 中，任何 ROMX bank 都可以直接读取，无需额外切换 ROM bank。
 GameVersionText::
 	; REF-317: add exact north ID66 carpet re-entry/lane-switch profiles; keep coarse role grid fail-closed and DOWN-only Warp.
@@ -79,4 +79,4 @@ GameVersionText::
 	; REF-377: B accelerates only the current Pikachu Surf mount; forced water movement keeps its pace.
 	; REF-380: Crystal Route27, house and Tohjo Falls physical maps; shared field moves,
 	; native palettes, Surf mount recovery and guarded native waterfall animation.
-	db "REF-388@"
+	db "REF-389@"

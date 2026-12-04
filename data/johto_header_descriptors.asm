@@ -267,6 +267,18 @@ JohtoHeaderDescriptors::
     db BANK(JohtoTinTower9FRuntimeHeader)
     dw JohtoTinTowerRoofRuntimeHeader
     db BANK(JohtoTinTowerRoofRuntimeHeader)
+    dw JohtoOlivineLighthouse1FRuntimeHeader
+    db BANK(JohtoOlivineLighthouse1FRuntimeHeader)
+    dw JohtoOlivineLighthouse2FRuntimeHeader
+    db BANK(JohtoOlivineLighthouse2FRuntimeHeader)
+    dw JohtoOlivineLighthouse3FRuntimeHeader
+    db BANK(JohtoOlivineLighthouse3FRuntimeHeader)
+    dw JohtoOlivineLighthouse4FRuntimeHeader
+    db BANK(JohtoOlivineLighthouse4FRuntimeHeader)
+    dw JohtoOlivineLighthouse5FRuntimeHeader
+    db BANK(JohtoOlivineLighthouse5FRuntimeHeader)
+    dw JohtoOlivineLighthouse6FRuntimeHeader
+    db BANK(JohtoOlivineLighthouse6FRuntimeHeader)
 JohtoHeaderDescriptorsEnd::
 ASSERT JohtoHeaderDescriptorsEnd - JohtoHeaderDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_HEADER_DESCRIPTOR_BYTES
 ASSERT JOHTO_HEADER_DESCRIPTOR_BYTES == 3

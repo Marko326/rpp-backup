@@ -7,7 +7,7 @@ ASSERT JOHTO_PILOT == 28
 ; P5-002 activates five source-audited outdoor maps; other stable IDs remain gated.
 ASSERT JOHTO_NEW_BARK_LOCAL_ID == 0
 ASSERT JOHTO_ROUTE_29_LOCAL_ID == 1
-ASSERT NUM_JOHTO_ACTIVE_MAPS == 124
+ASSERT NUM_JOHTO_ACTIVE_MAPS == 130
 
 JohtoPilot_GFX:: INCBIN "gfx/tilesets/johto.2bpp"
 JohtoPilot_Block:: INCBIN "gfx/blocksets/johto.bst"
@@ -582,6 +582,30 @@ JohtoTinTowerRoofRuntimeDescriptor::
     db JOHTO_TIN_TOWER_ROOF_LOCAL_ID, JOHTO_TOWER, 10, 9
     dw JohtoTinTowerRoofRuntimeBlocks
     db BANK(JohtoTinTowerRoofRuntimeBlocks)
+JohtoOlivineLighthouse1FRuntimeDescriptor::
+    db JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID, JOHTO_LIGHTHOUSE, 10, 9
+    dw JohtoOlivineLighthouse1FRuntimeBlocks
+    db BANK(JohtoOlivineLighthouse1FRuntimeBlocks)
+JohtoOlivineLighthouse2FRuntimeDescriptor::
+    db JOHTO_OLIVINE_LIGHTHOUSE_2F_LOCAL_ID, JOHTO_LIGHTHOUSE, 10, 9
+    dw JohtoOlivineLighthouse2FRuntimeBlocks
+    db BANK(JohtoOlivineLighthouse2FRuntimeBlocks)
+JohtoOlivineLighthouse3FRuntimeDescriptor::
+    db JOHTO_OLIVINE_LIGHTHOUSE_3F_LOCAL_ID, JOHTO_LIGHTHOUSE, 10, 9
+    dw JohtoOlivineLighthouse3FRuntimeBlocks
+    db BANK(JohtoOlivineLighthouse3FRuntimeBlocks)
+JohtoOlivineLighthouse4FRuntimeDescriptor::
+    db JOHTO_OLIVINE_LIGHTHOUSE_4F_LOCAL_ID, JOHTO_LIGHTHOUSE, 10, 9
+    dw JohtoOlivineLighthouse4FRuntimeBlocks
+    db BANK(JohtoOlivineLighthouse4FRuntimeBlocks)
+JohtoOlivineLighthouse5FRuntimeDescriptor::
+    db JOHTO_OLIVINE_LIGHTHOUSE_5F_LOCAL_ID, JOHTO_LIGHTHOUSE, 10, 9
+    dw JohtoOlivineLighthouse5FRuntimeBlocks
+    db BANK(JohtoOlivineLighthouse5FRuntimeBlocks)
+JohtoOlivineLighthouse6FRuntimeDescriptor::
+    db JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID, JOHTO_LIGHTHOUSE, 10, 9
+    dw JohtoOlivineLighthouse6FRuntimeBlocks
+    db BANK(JohtoOlivineLighthouse6FRuntimeBlocks)
 JohtoPilotRuntimeResourceDescriptorsEnd::
 ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_PILOT_RUNTIME_RECORD_SIZE
 
@@ -590,6 +614,18 @@ ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescri
 ; A/flags are not outputs through callab; this does NOT activate a map.
 JohtoPilotGetRuntimeResourceDescriptor::
     ld a, e
+    cp JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID
+    jp z, .lighthouse1389A
+    cp JOHTO_OLIVINE_LIGHTHOUSE_2F_LOCAL_ID
+    jp z, .lighthouse2389A
+    cp JOHTO_OLIVINE_LIGHTHOUSE_3F_LOCAL_ID
+    jp z, .lighthouse3389A
+    cp JOHTO_OLIVINE_LIGHTHOUSE_4F_LOCAL_ID
+    jp z, .lighthouse4389A
+    cp JOHTO_OLIVINE_LIGHTHOUSE_5F_LOCAL_ID
+    jp z, .lighthouse5389A
+    cp JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID
+    jp z, .lighthouse6389A
     cp JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID
     jp z, .tin0388A
     cp JOHTO_ECRUTEAK_TIN_TOWER_BACK_ENTRANCE_LOCAL_ID
@@ -1047,6 +1083,24 @@ JohtoPilotGetRuntimeResourceDescriptor::
     jp .valid
 .route27Family2380D
     ld hl, JohtoTohjoFallsRuntimeDescriptor380D
+    jp .valid
+.lighthouse1389A
+    ld hl, JohtoOlivineLighthouse1FRuntimeDescriptor
+    jp .valid
+.lighthouse2389A
+    ld hl, JohtoOlivineLighthouse2FRuntimeDescriptor
+    jp .valid
+.lighthouse3389A
+    ld hl, JohtoOlivineLighthouse3FRuntimeDescriptor
+    jp .valid
+.lighthouse4389A
+    ld hl, JohtoOlivineLighthouse4FRuntimeDescriptor
+    jp .valid
+.lighthouse5389A
+    ld hl, JohtoOlivineLighthouse5FRuntimeDescriptor
+    jp .valid
+.lighthouse6389A
+    ld hl, JohtoOlivineLighthouse6FRuntimeDescriptor
     jp .valid
 .tin0388A
     ld hl, JohtoEcruteakTinTowerEntranceRuntimeDescriptor

@@ -295,6 +295,16 @@ JohtoBurnedTowerMaybeFallWarp::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_OLIVINE_LIGHTHOUSE_2F_LOCAL_ID
+    jr c, .notLighthouse389A
+    cp JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID + 1
+    jr nc, .notLighthouse389A
+    callab JohtoLighthousePit389A
+    ld a, e
+    and a
+    ret z
+    jr .fall
+.notLighthouse389A
     cp JOHTO_VICTORY_ROAD_LOCAL_ID
     jr z, .victoryPit383C
     cp JOHTO_ICE_PATH_B1F_LOCAL_ID

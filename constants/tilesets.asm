@@ -57,3 +57,4 @@ const_value = 0
 	const JOHTO_SILVER_CAVE_DAY ; 53 ; Gold CAVE fixed DAY
 	const JOHTO_TOWER ; 54 ; native Gold TOWER DAY
 	const JOHTO_TRADITIONAL_HOUSE ; 55 ; native Gold traditional house DAY
+	const JOHTO_LIGHTHOUSE ; 56 ; native Gold LIGHTHOUSE DAY

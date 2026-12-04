@@ -391,6 +391,18 @@ UpdateMapNameSign::
     jp z, .johtoLeagueHall384G
     cp JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID
     jp z, .johtoIndigo384C
+    cp JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID
+    jp z, .johtoLighthouse1389A
+    cp JOHTO_OLIVINE_LIGHTHOUSE_2F_LOCAL_ID
+    jp z, .johtoLighthouse2389A
+    cp JOHTO_OLIVINE_LIGHTHOUSE_3F_LOCAL_ID
+    jp z, .johtoLighthouse3389A
+    cp JOHTO_OLIVINE_LIGHTHOUSE_4F_LOCAL_ID
+    jp z, .johtoLighthouse4389A
+    cp JOHTO_OLIVINE_LIGHTHOUSE_5F_LOCAL_ID
+    jp z, .johtoLighthouse5389A
+    cp JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID
+    jp z, .johtoLighthouse6389A
     cp JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID
     jp z, .johtoTinEntrance388A
     cp JOHTO_ECRUTEAK_TIN_TOWER_BACK_ENTRANCE_LOCAL_ID
@@ -661,6 +673,30 @@ UpdateMapNameSign::
 .johtoRoute28385B
     ld hl, .JohtoRoute28Name
     ld b, 0
+    ret
+.johtoLighthouse1389A
+    ld hl, .JohtoLighthouse389AName
+    ld b, 1
+    ret
+.johtoLighthouse2389A
+    ld hl, .JohtoLighthouse389AName
+    ld b, 2
+    ret
+.johtoLighthouse3389A
+    ld hl, .JohtoLighthouse389AName
+    ld b, 3
+    ret
+.johtoLighthouse4389A
+    ld hl, .JohtoLighthouse389AName
+    ld b, 4
+    ret
+.johtoLighthouse5389A
+    ld hl, .JohtoLighthouse389AName
+    ld b, 5
+    ret
+.johtoLighthouse6389A
+    ld hl, .JohtoLighthouse389AName
+    ld b, 6
     ret
 .johtoTinEntrance388A
     ld hl, .JohtoEcruteakName
@@ -1588,6 +1624,7 @@ UpdateMapNameSign::
 .JohtoRoute28Name: db "Route 28@"
 .JohtoSilverName: db "Silver Cave@"
 .JohtoTinTower388AName: db "Tin Tower@"
+.JohtoLighthouse389AName: db "Lighthouse@"
 .JohtoTinRoof388AName: db "Tin Tower Roof@"
 .JohtoSproutTowerName: db "Sprout Tower@"
 .JohtoRoute23Name: db "Route 23@"
