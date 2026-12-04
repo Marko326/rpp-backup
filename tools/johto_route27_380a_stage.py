@@ -257,7 +257,7 @@ def audit_runtime(root, contract):
         check(lines[2+len(m['warps']):]==['db 0','db 0'],f'{label} unexpected event')
     main=(root/'main.asm').read_text()
     check('SECTION "Johto Crystal Route27 family 380B", ROMX, BANK[$54]\nINCLUDE "data/johto_route27_stage/REF380B_runtime.asm"\nINCLUDE "data/johto_route27_stage/REF380B_roles.asm"' in main,'runtime section not linked')
-    for filename, terminal in [('data/tileset_headers.asm','(JOHTO_TRADITIONAL_HOUSE + 1) * 12'),('color/data/map_palette_assignments.asm','(JOHTO_HALL_OF_FAME + 1) * $60'),('color/data/map_palette_sets.asm','(JOHTO_TRADITIONAL_HOUSE + 1) * 8'),('data/warp_tile_ids.asm','(JOHTO_TRADITIONAL_HOUSE + 1) * 2')]:
+    for filename, terminal in [('data/tileset_headers.asm','(JOHTO_LIGHTHOUSE + 1) * 12'),('color/data/map_palette_assignments.asm','(JOHTO_HALL_OF_FAME + 1) * $60'),('color/data/map_palette_sets.asm','(JOHTO_LIGHTHOUSE + 1) * 8'),('data/warp_tile_ids.asm','(JOHTO_LIGHTHOUSE + 1) * 2')]:
         check(terminal in (root/filename).read_text(),f'{filename} tileset cardinality')
     headers=(root/'data/johto_header_descriptors.asm').read_text()
     for label in ('JohtoRoute27ConnectedHeader381D','JohtoTohjoFallsRuntimeHeader380B','JohtoRoute27HouseRuntimeHeader380B'):

@@ -42,10 +42,10 @@ def check_route_policy(text):
 
 def test_live_lobby():
     assert audit(ROOT,os.environ.get('RPP_MAP_REFERENCE_ROOT'))==117
-    ids=active_ids((ROOT/'data/johto_stable_id_slots.asm').read_text());assert len(ids)==124 and ids[215]==94
+    ids=active_ids((ROOT/'data/johto_stable_id_slots.asm').read_text());assert len(ids)==130 and ids[215]==94
     assert read_active_maps(ROOT)[94]['map']=='IndigoPlateauPokecenter1F'
     pilot=(ROOT/'engine/johto_pilot_runtime.asm').read_text();routes=registered_routes(pilot)
-    assert len(routes)==390
+    assert len(routes)==419
     assert {v for v in routes if LOBBY in v.split(',') and 'JOHTO_WILLS_ROOM_LOCAL_ID' not in v.split(',')}=={f'MAP_REGION_JOHTO,{src},{i},MAP_REGION_JOHTO,{dst}' for src,dst in ((LOBBY,ROUTE),(ROUTE,LOBBY)) for i in (0,1)}
     for name,helper in [('JohtoPilotIsClosedOutdoorEdge','JohtoIndigoPlateauEdgeGateway384C'),('JohtoPilotGateDoorWarpMatched','JohtoIndigoPlateauModeGateway384C'),('JohtoPilotGateExteriorCollisionAllowed','JohtoIndigoPlateauCarpetGateway384C'),('JohtoPilotGateCollisionExitAllowed','JohtoIndigoPlateauCarpetGateway384C')]:
         assert f'cp {LOBBY}\n    jp z, {helper}' in pilot.split(name+'::',1)[1]

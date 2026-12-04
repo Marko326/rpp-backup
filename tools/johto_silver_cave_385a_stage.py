@@ -174,10 +174,10 @@ def audit(root=ROOT, reference=None):
     roles=(root/'data/johto_route26_stage/REF381B_roles.asm').read_text().split('JohtoRoute26GateClosedExits381B::',1)[1]
     actual=re.findall(r'^\s*db\s+(\d+),\s*(\d+)',roles,re.M)
     if live:
-        require(len(ids)==124 and all(ids.get(m[2])==101+i for i,m in enumerate(MAPS)),'Silver Cave active slot mismatch')
+        require(len(ids)==130 and all(ids.get(m[2])==101+i for i,m in enumerate(MAPS)),'Silver Cave active slot mismatch')
         expected=[f'MAP_REGION_JOHTO,JOHTO_{sym}_LOCAL_ID,{i},MAP_REGION_JOHTO,JOHTO_{v[2]}_LOCAL_ID' for sym,ws in EXPECTED_WARPS.items() for i,v in enumerate(ws) if v[2]!='POKECENTER_2F']
         expected += [f'MAP_REGION_JOHTO,JOHTO_VICTORY_ROAD_GATE_LOCAL_ID,{i},MAP_REGION_JOHTO,JOHTO_ROUTE_28_LOCAL_ID' for i in (6,7)]
-        require(len(routes)==len(set(routes))==390 and set(r for r in routes if symbols.intersection(r.split(',')))==set(expected),'Silver Cave Warp registration mismatch')
+        require(len(routes)==len(set(routes))==419 and set(r for r in routes if symbols.intersection(r.split(',')))==set(expected),'Silver Cave Warp registration mismatch')
         connections=source.split('JohtoPilotSourceConnections::',1)[1].split('JohtoPilotSourceConnectionsEnd::',1)[0]
         matches=[l.strip() for l in connections.splitlines() if any(sym in l for sym in symbols)]
         require(matches==['db MAP_REGION_JOHTO, JOHTO_ROUTE_28_LOCAL_ID, WEST, MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID','db MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID, EAST, MAP_REGION_JOHTO, JOHTO_ROUTE_28_LOCAL_ID'],'Silver Cave source connections mismatch')

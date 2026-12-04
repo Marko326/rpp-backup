@@ -30,8 +30,8 @@ def test_current_activation_and_high_risk_arrivals_pass():
     result = audit(ROOT)
     assert result['status'] == 'PASS_SOURCE_ONLY', result['errors']
     assert result['passed'] >= 55
-    assert len(registered_routes((ROOT/PILOT).read_text())) == 390
-    assert len(active_ids((ROOT/ROSTER).read_text())) == 124
+    assert len(registered_routes((ROOT/PILOT).read_text())) == 419
+    assert len(active_ids((ROOT/ROSTER).read_text())) == 130
 
 
 def test_removing_real_bike_public_entry_fails():
@@ -102,7 +102,7 @@ def test_new_registered_warp_without_review_fails():
 
 def test_new_active_map_without_review_fails():
     old = 'JOHTO_INVALID_ACTIVE_SLOT, 57, 58, 109'
-    new = '124, 57, 58, 109'
+    new = '130, 57, 58, 109'
     _fails('new_active_map_requires_field_and_arrival_review', _mutate(ROSTER, old, new))
 
 

@@ -840,6 +840,48 @@
       "name": "Tin Tower Roof",
       "town_map_name": "Tin Tower",
       "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID",
+      "role": "named",
+      "name": "Lighthouse",
+      "town_map_name": "Lighthouse",
+      "floor_tag": "1"
+    },
+    {
+      "id": "JOHTO_OLIVINE_LIGHTHOUSE_2F_LOCAL_ID",
+      "role": "named",
+      "name": "Lighthouse",
+      "town_map_name": "Lighthouse",
+      "floor_tag": "2"
+    },
+    {
+      "id": "JOHTO_OLIVINE_LIGHTHOUSE_3F_LOCAL_ID",
+      "role": "named",
+      "name": "Lighthouse",
+      "town_map_name": "Lighthouse",
+      "floor_tag": "3"
+    },
+    {
+      "id": "JOHTO_OLIVINE_LIGHTHOUSE_4F_LOCAL_ID",
+      "role": "named",
+      "name": "Lighthouse",
+      "town_map_name": "Lighthouse",
+      "floor_tag": "4"
+    },
+    {
+      "id": "JOHTO_OLIVINE_LIGHTHOUSE_5F_LOCAL_ID",
+      "role": "named",
+      "name": "Lighthouse",
+      "town_map_name": "Lighthouse",
+      "floor_tag": "5"
+    },
+    {
+      "id": "JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID",
+      "role": "named",
+      "name": "Lighthouse",
+      "town_map_name": "Lighthouse",
+      "floor_tag": "6"
     }
   ]
 }

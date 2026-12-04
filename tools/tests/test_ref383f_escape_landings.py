@@ -1,4 +1,4 @@
-"""All 31 explicit Johto Dig/Rope payloads; independent reference + runtime assets.
+"""All 32 explicit Johto Dig/Rope payloads; independent reference + runtime assets.
 Static contracts, not execution of a Game Boy ROM.
 """
 from pathlib import Path
@@ -10,6 +10,7 @@ DARK='engine/johto_dark_cave_stage2.asm'
 ICE='engine/johto_ice_path_escape_368d.asm'
 # payload label, original map, map constant, entrance x/y, landing x/y, original target
 ROWS=[
+(COMMON,'lighthouseData389A','OlivineCity','OLIVINE_CITY',29,27,29,28,'OLIVINE_LIGHTHOUSE_1F'),
 (COMMON,'tinData388A','EcruteakCity','ECRUTEAK_CITY',37,7,37,8,'TIN_TOWER_1F'),
 (COMMON,'sproutData387A','VioletCity','VIOLET_CITY',23,5,23,6,'SPROUT_TOWER_1F'),
 (COMMON,'silverData385C','SilverCaveOutside','SILVER_CAVE_OUTSIDE',18,11,18,12,'SILVER_CAVE_ROOM_1'),
@@ -52,7 +53,7 @@ def get_payloads(file,label):
 
 def test_every_explicit_payload_covered():
     expected={(f,l) for f,l,*_ in ROWS}
-    assert sum(len(get_payloads(f,l)) for f,l in expected)==len(ROWS)==31
+    assert sum(len(get_payloads(f,l)) for f,l in expected)==len(ROWS)==32
     for f in (COMMON,DARK,ICE):
         assert len(re.findall(r'^\s*FLYWARP_DATA\s+', (ROOT/f).read_text(),re.M))==sum(r[0]==f for r in ROWS)
 

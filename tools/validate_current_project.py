@@ -249,6 +249,7 @@ def main(argv: list[str] | None = None) -> int:
     # not let contradictory staged/disabled-feature expectations block current
     # geometry, Field Move and data audits.
     active_checks = [
+        ('Lighthouse original geometry and runtime inventory', [sys.executable, 'tools/johto_lighthouse_389a.py']),
         ('Tin Tower original geometry and runtime inventory', [sys.executable, 'tools/johto_tin_tower_388_source.py']),
         ('Sprout Tower native geometry, Warp and animation', [sys.executable, 'tools/johto_sprout_tower_387a.py']),
         ('Silver Cave shared grass / bike / Flash alignment', [sys.executable, 'tools/johto_silver_cave_385d_alignment.py']),
@@ -381,6 +382,7 @@ def main(argv: list[str] | None = None) -> int:
             'test_ref384g_league_entry.py',
             'test_ref387a_sprout_tower.py',
             'test_ref388_tin_tower_source.py',
+            'test_ref389a_lighthouse.py',
             'test_ref385a_silver_cave_stage.py',
             'test_ref385b_silver_geometry.py',
             'test_ref385c_silver_live.py',

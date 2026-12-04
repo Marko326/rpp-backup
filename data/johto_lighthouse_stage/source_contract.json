@@ -1,0 +1,654 @@
+{
+  "assets": {
+    "OlivineLighthouse1F.gold.blk": "8718b369cc11e9b361daf8b46cab34256e40cc2a2caecc41292ba9931964de20",
+    "OlivineLighthouse1F.gold_roles.bin": "1fc81acb4fff5a7b5237ec836784a6720cce9755f475acdeb63e4e3602226506",
+    "OlivineLighthouse2F.gold.blk": "17632faad731d2b77e3792f9b90b22ca3a32c49fc26e5627c39b9e74898d0821",
+    "OlivineLighthouse2F.gold_roles.bin": "e32665282a59c6b709be9eb58f8dff602a0d5bd8815bc0760438f6a0467453ef",
+    "OlivineLighthouse3F.gold.blk": "8463e8737dde5bb2ce205f41d1689d543ebb1e2311c1d94fd8642928f4d361d9",
+    "OlivineLighthouse3F.gold_roles.bin": "a048d505e1d793f2e1020503c4bb9d11bf48413c4eccc05ade5ae1b4ce8b6862",
+    "OlivineLighthouse4F.gold.blk": "3018ea1f1de848b071769d6d9524e4474b39f16a146c0a5214f8ed287fde0b32",
+    "OlivineLighthouse4F.gold_roles.bin": "c99c1ae10c8f76469d676f3781e6d630895902b88ffab65004a6ebb30ee40581",
+    "OlivineLighthouse5F.gold.blk": "19213daf7422b1f6b7b51431451ec48311caf8b321e39c5d6605fea34c5b9c6c",
+    "OlivineLighthouse5F.gold_roles.bin": "4774707cd538e90a2aff0556abeb5fb48be7ff09b11fe6d54e2d50b1b48fec25",
+    "OlivineLighthouse6F.gold.blk": "2b064cccb0b7b6f5a9cb1944a8522f86b84d3c8d17b5902ff7459654dadd230a",
+    "OlivineLighthouse6F.gold_roles.bin": "0ad08c0699be1a6ca313fcfccbd7d12e91187fc10100a86a4574deda99f3a7ce",
+    "lighthouse.gold_96tiles.bin": "089fa16ff43e9f542f23cf2d4b02d38cd6a790fc46484bb0d87482e0f3035918",
+    "lighthouse.gold_96tiles.png": "fff9b374fafcb25ca0dfec71e59009f07c0e12af75bfc2093d3b332698ce259f",
+    "lighthouse.gold_collision.asm": "3b0684d6c6af291728bb90fae42189eb6560787fdd736a532250258cc36170cf",
+    "lighthouse.gold_metatiles.bin": "6937d908f5e41dd88b80e98c978bf5e8de04fd243124d4a598ec87e6e9866a44",
+    "lighthouse.gold_palette_map.asm": "4d3466f90b959255f6aa4b6bd71e647f3c6064fb2d5cb02c2ca64c597aa5928b"
+  },
+  "maps": {
+    "OLIVINE_LIGHTHOUSE_1F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 105,
+        "LADDER": 1,
+        "WALL": 247,
+        "WARP_CARPET_DOWN": 2,
+        "WINDOW": 5
+      },
+      "id": 46,
+      "name": "OlivineLighthouse1F",
+      "profile": "TILESET_LIGHTHOUSE, DUNGEON, LANDMARK_LIGHTHOUSE, MUSIC_LIGHTHOUSE, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/OlivineLighthouse1F.blk",
+      "tileset": "lighthouse",
+      "used_tiles": [
+        1,
+        36,
+        41,
+        42,
+        46,
+        47,
+        52,
+        57,
+        58,
+        74,
+        75,
+        76,
+        77,
+        78,
+        90,
+        91,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "OLIVINE_CITY",
+          "target_ordinal": 9,
+          "x": 10,
+          "y": 17
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "OLIVINE_CITY",
+          "target_ordinal": 9,
+          "x": 11,
+          "y": 17
+        },
+        {
+          "role": "LADDER",
+          "target": "OLIVINE_LIGHTHOUSE_2F",
+          "target_ordinal": 1,
+          "x": 3,
+          "y": 11
+        },
+        {
+          "role": "FLOOR",
+          "target": "OLIVINE_LIGHTHOUSE_2F",
+          "target_ordinal": 3,
+          "x": 16,
+          "y": 13
+        },
+        {
+          "role": "FLOOR",
+          "target": "OLIVINE_LIGHTHOUSE_2F",
+          "target_ordinal": 4,
+          "x": 17,
+          "y": 13
+        }
+      ]
+    },
+    "OLIVINE_LIGHTHOUSE_2F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 104,
+        "LADDER": 2,
+        "PIT": 2,
+        "WALL": 247,
+        "WINDOW": 5
+      },
+      "id": 47,
+      "name": "OlivineLighthouse2F",
+      "profile": "TILESET_LIGHTHOUSE, DUNGEON, LANDMARK_LIGHTHOUSE, MUSIC_LIGHTHOUSE, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/OlivineLighthouse2F.blk",
+      "tileset": "lighthouse",
+      "used_tiles": [
+        1,
+        39,
+        40,
+        41,
+        42,
+        46,
+        47,
+        55,
+        56,
+        57,
+        58,
+        74,
+        75,
+        76,
+        77,
+        78,
+        90,
+        91,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "LADDER",
+          "target": "OLIVINE_LIGHTHOUSE_1F",
+          "target_ordinal": 3,
+          "x": 3,
+          "y": 11
+        },
+        {
+          "role": "LADDER",
+          "target": "OLIVINE_LIGHTHOUSE_3F",
+          "target_ordinal": 2,
+          "x": 5,
+          "y": 3
+        },
+        {
+          "role": "PIT",
+          "target": "OLIVINE_LIGHTHOUSE_1F",
+          "target_ordinal": 4,
+          "x": 16,
+          "y": 13
+        },
+        {
+          "role": "PIT",
+          "target": "OLIVINE_LIGHTHOUSE_1F",
+          "target_ordinal": 5,
+          "x": 17,
+          "y": 13
+        },
+        {
+          "role": "FLOOR",
+          "target": "OLIVINE_LIGHTHOUSE_3F",
+          "target_ordinal": 4,
+          "x": 16,
+          "y": 11
+        },
+        {
+          "role": "FLOOR",
+          "target": "OLIVINE_LIGHTHOUSE_3F",
+          "target_ordinal": 5,
+          "x": 17,
+          "y": 11
+        }
+      ]
+    },
+    "OLIVINE_LIGHTHOUSE_3F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 115,
+        "LADDER": 3,
+        "PIT": 2,
+        "WALL": 234,
+        "WINDOW": 6
+      },
+      "id": 48,
+      "name": "OlivineLighthouse3F",
+      "profile": "TILESET_LIGHTHOUSE, DUNGEON, LANDMARK_LIGHTHOUSE, MUSIC_LIGHTHOUSE, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/OlivineLighthouse3F.blk",
+      "tileset": "lighthouse",
+      "used_tiles": [
+        1,
+        39,
+        40,
+        41,
+        42,
+        46,
+        47,
+        55,
+        56,
+        57,
+        58,
+        74,
+        75,
+        76,
+        77,
+        78,
+        90,
+        91,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "LADDER",
+          "target": "OLIVINE_LIGHTHOUSE_4F",
+          "target_ordinal": 1,
+          "x": 13,
+          "y": 3
+        },
+        {
+          "role": "LADDER",
+          "target": "OLIVINE_LIGHTHOUSE_2F",
+          "target_ordinal": 2,
+          "x": 5,
+          "y": 3
+        },
+        {
+          "role": "LADDER",
+          "target": "OLIVINE_LIGHTHOUSE_4F",
+          "target_ordinal": 4,
+          "x": 9,
+          "y": 5
+        },
+        {
+          "role": "PIT",
+          "target": "OLIVINE_LIGHTHOUSE_2F",
+          "target_ordinal": 5,
+          "x": 16,
+          "y": 11
+        },
+        {
+          "role": "PIT",
+          "target": "OLIVINE_LIGHTHOUSE_2F",
+          "target_ordinal": 6,
+          "x": 17,
+          "y": 11
+        },
+        {
+          "role": "FLOOR",
+          "target": "OLIVINE_LIGHTHOUSE_4F",
+          "target_ordinal": 5,
+          "x": 16,
+          "y": 9
+        },
+        {
+          "role": "FLOOR",
+          "target": "OLIVINE_LIGHTHOUSE_4F",
+          "target_ordinal": 6,
+          "x": 17,
+          "y": 9
+        },
+        {
+          "role": "FLOOR",
+          "target": "OLIVINE_LIGHTHOUSE_4F",
+          "target_ordinal": 7,
+          "x": 8,
+          "y": 3
+        },
+        {
+          "role": "FLOOR",
+          "target": "OLIVINE_LIGHTHOUSE_4F",
+          "target_ordinal": 8,
+          "x": 9,
+          "y": 3
+        }
+      ]
+    },
+    "OLIVINE_LIGHTHOUSE_4F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 120,
+        "LADDER": 4,
+        "PIT": 4,
+        "WALL": 226,
+        "WINDOW": 6
+      },
+      "id": 49,
+      "name": "OlivineLighthouse4F",
+      "profile": "TILESET_LIGHTHOUSE, DUNGEON, LANDMARK_LIGHTHOUSE, MUSIC_LIGHTHOUSE, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/OlivineLighthouse4F.blk",
+      "tileset": "lighthouse",
+      "used_tiles": [
+        1,
+        39,
+        40,
+        41,
+        42,
+        46,
+        47,
+        55,
+        56,
+        57,
+        58,
+        74,
+        75,
+        76,
+        77,
+        78,
+        90,
+        91,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "LADDER",
+          "target": "OLIVINE_LIGHTHOUSE_3F",
+          "target_ordinal": 1,
+          "x": 13,
+          "y": 3
+        },
+        {
+          "role": "LADDER",
+          "target": "OLIVINE_LIGHTHOUSE_5F",
+          "target_ordinal": 2,
+          "x": 3,
+          "y": 5
+        },
+        {
+          "role": "LADDER",
+          "target": "OLIVINE_LIGHTHOUSE_5F",
+          "target_ordinal": 3,
+          "x": 9,
+          "y": 7
+        },
+        {
+          "role": "LADDER",
+          "target": "OLIVINE_LIGHTHOUSE_3F",
+          "target_ordinal": 3,
+          "x": 9,
+          "y": 5
+        },
+        {
+          "role": "PIT",
+          "target": "OLIVINE_LIGHTHOUSE_3F",
+          "target_ordinal": 6,
+          "x": 16,
+          "y": 9
+        },
+        {
+          "role": "PIT",
+          "target": "OLIVINE_LIGHTHOUSE_3F",
+          "target_ordinal": 7,
+          "x": 17,
+          "y": 9
+        },
+        {
+          "role": "PIT",
+          "target": "OLIVINE_LIGHTHOUSE_3F",
+          "target_ordinal": 8,
+          "x": 8,
+          "y": 3
+        },
+        {
+          "role": "PIT",
+          "target": "OLIVINE_LIGHTHOUSE_3F",
+          "target_ordinal": 9,
+          "x": 9,
+          "y": 3
+        },
+        {
+          "role": "FLOOR",
+          "target": "OLIVINE_LIGHTHOUSE_5F",
+          "target_ordinal": 4,
+          "x": 16,
+          "y": 7
+        },
+        {
+          "role": "FLOOR",
+          "target": "OLIVINE_LIGHTHOUSE_5F",
+          "target_ordinal": 5,
+          "x": 17,
+          "y": 7
+        }
+      ]
+    },
+    "OLIVINE_LIGHTHOUSE_5F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 143,
+        "LADDER": 3,
+        "PIT": 2,
+        "WALL": 206,
+        "WINDOW": 6
+      },
+      "id": 50,
+      "name": "OlivineLighthouse5F",
+      "profile": "TILESET_LIGHTHOUSE, DUNGEON, LANDMARK_LIGHTHOUSE, MUSIC_LIGHTHOUSE, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/OlivineLighthouse5F.blk",
+      "tileset": "lighthouse",
+      "used_tiles": [
+        1,
+        39,
+        40,
+        41,
+        42,
+        46,
+        47,
+        55,
+        56,
+        57,
+        58,
+        74,
+        75,
+        76,
+        77,
+        78,
+        90,
+        91,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "LADDER",
+          "target": "OLIVINE_LIGHTHOUSE_6F",
+          "target_ordinal": 1,
+          "x": 9,
+          "y": 15
+        },
+        {
+          "role": "LADDER",
+          "target": "OLIVINE_LIGHTHOUSE_4F",
+          "target_ordinal": 2,
+          "x": 3,
+          "y": 5
+        },
+        {
+          "role": "LADDER",
+          "target": "OLIVINE_LIGHTHOUSE_4F",
+          "target_ordinal": 3,
+          "x": 9,
+          "y": 7
+        },
+        {
+          "role": "PIT",
+          "target": "OLIVINE_LIGHTHOUSE_4F",
+          "target_ordinal": 9,
+          "x": 16,
+          "y": 7
+        },
+        {
+          "role": "PIT",
+          "target": "OLIVINE_LIGHTHOUSE_4F",
+          "target_ordinal": 10,
+          "x": 17,
+          "y": 7
+        },
+        {
+          "role": "FLOOR",
+          "target": "OLIVINE_LIGHTHOUSE_6F",
+          "target_ordinal": 2,
+          "x": 16,
+          "y": 5
+        },
+        {
+          "role": "FLOOR",
+          "target": "OLIVINE_LIGHTHOUSE_6F",
+          "target_ordinal": 3,
+          "x": 17,
+          "y": 5
+        }
+      ]
+    },
+    "OLIVINE_LIGHTHOUSE_6F": {
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "counts": {
+        "FLOOR": 149,
+        "LADDER": 1,
+        "PIT": 2,
+        "WALL": 184,
+        "WINDOW": 24
+      },
+      "id": 51,
+      "name": "OlivineLighthouse6F",
+      "profile": "TILESET_LIGHTHOUSE, DUNGEON, LANDMARK_LIGHTHOUSE, MUSIC_VIOLET_CITY, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "size": [
+        10,
+        9
+      ],
+      "source": "maps/OlivineLighthouse6F.blk",
+      "tileset": "lighthouse",
+      "used_tiles": [
+        1,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        20,
+        23,
+        24,
+        25,
+        26,
+        28,
+        29,
+        39,
+        40,
+        44,
+        46,
+        47,
+        53,
+        55,
+        56,
+        59,
+        60,
+        64,
+        65,
+        70,
+        71,
+        74,
+        75,
+        76,
+        77,
+        78,
+        80,
+        81,
+        86,
+        87,
+        90,
+        91,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "role": "LADDER",
+          "target": "OLIVINE_LIGHTHOUSE_5F",
+          "target_ordinal": 1,
+          "x": 9,
+          "y": 15
+        },
+        {
+          "role": "PIT",
+          "target": "OLIVINE_LIGHTHOUSE_5F",
+          "target_ordinal": 6,
+          "x": 16,
+          "y": 5
+        },
+        {
+          "role": "PIT",
+          "target": "OLIVINE_LIGHTHOUSE_5F",
+          "target_ordinal": 7,
+          "x": 17,
+          "y": 5
+        }
+      ]
+    }
+  },
+  "roles": [
+    "FLOOR",
+    "WALL",
+    "WATER",
+    "UP_WALL",
+    "LADDER",
+    "TALL_GRASS",
+    "BUOY",
+    "HEADBUTT_TREE",
+    "HOP_DOWN",
+    "HOP_DOWN_LEFT",
+    "CAVE",
+    "DOOR",
+    "WHIRLPOOL",
+    "WATERFALL",
+    "WARP_CARPET_DOWN",
+    "BOOKSHELF",
+    "TOWN_MAP",
+    "WINDOW",
+    "TV",
+    "RADIO",
+    "COUNTER",
+    "PC",
+    "HOP_LEFT",
+    "HOP_RIGHT",
+    "HOP_DOWN_RIGHT",
+    "CUT_TREE",
+    "STAIRCASE",
+    "PIT",
+    "9C"
+  ]
+}

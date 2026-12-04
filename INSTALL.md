@@ -1,3 +1,16 @@
+# CLEAN REF-389@ — 浅葱灯塔六层正式收口
+
+用户确认已提交REF-388；使用原388A导出及388清理增量重建正式388源码，未获得实际新HEAD哈希/MAP或389A手机端导出。清理前置为已交付389A源码，用户反馈没问题。模式A双提交。先核对实际HEAD、工作区及 `git apply --check`，保护本地额外差异。
+
+- `01_REF-389A_to_CLEAN_REF-389_INCREMENTAL.patch`：389A→完整389。
+- `03_REF-388_RECONSTRUCTED_to_CLEAN_REF-389_FULL.patch`：重建388源码→完整389。01/03互斥；03未核实手机端实际HEAD，使用前须确认基线一致。
+- `02_CLEAN_REF-389_TOOL_REVERSE.patch`：完整389→仅功能；第一笔功能提交后 `git apply -R 02_CLEAN_REF-389_TOOL_REVERSE.patch` 恢复离线工具及维护文档，再提交第二笔。
+- 用户自行构建、核对新MAP（ROM0≥64B）及Commit/Push；不将旧MAP当作389链接证据。
+
+详见 [正式收口记录](docs/CLEAN_REF389_FINAL_ACCEPTANCE.md) 与 [长期开发计划](docs/JOHTO_CONTENT_BACKLOG.md)。
+
+---
+
 # CLEAN REF-388@ — 铃铛塔12图正式收口
 
 正式基线 REF-387，HEAD `20cb6c32d1018c39e718ad108dd5c81a19cf4e63`，分支 `常规功能备份`；清理前置为用户实际导出的 REF-388A Worktree（121文件累计差异）。正式目标 REF-388@，模式A双提交。

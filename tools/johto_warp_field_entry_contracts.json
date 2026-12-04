@@ -2101,6 +2101,72 @@
       "source_reference": "Gold maps/TinTowerRoof.asm",
       "audit_test_file": "tools/tests/test_ref388_tin_tower_source.py",
       "audit_test_function": "test_live_tin_tower"
+    },
+    {
+      "stable_id": 46,
+      "map": "JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Stationary ladder or pit arrival, downward exit carpet; lower-floor landing records are not registered as source routes.",
+      "source_reference": "Gold maps/OlivineLighthouse1F.asm",
+      "audit_test_file": "tools/tests/test_ref389a_lighthouse.py",
+      "audit_test_function": "test_live_lighthouse"
+    },
+    {
+      "stable_id": 47,
+      "map": "JOHTO_OLIVINE_LIGHTHOUSE_2F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Stationary ladder or pit arrival, downward exit carpet; lower-floor landing records are not registered as source routes.",
+      "source_reference": "Gold maps/OlivineLighthouse2F.asm",
+      "audit_test_file": "tools/tests/test_ref389a_lighthouse.py",
+      "audit_test_function": "test_live_lighthouse"
+    },
+    {
+      "stable_id": 48,
+      "map": "JOHTO_OLIVINE_LIGHTHOUSE_3F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Stationary ladder or pit arrival, downward exit carpet; lower-floor landing records are not registered as source routes.",
+      "source_reference": "Gold maps/OlivineLighthouse3F.asm",
+      "audit_test_file": "tools/tests/test_ref389a_lighthouse.py",
+      "audit_test_function": "test_live_lighthouse"
+    },
+    {
+      "stable_id": 49,
+      "map": "JOHTO_OLIVINE_LIGHTHOUSE_4F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Stationary ladder or pit arrival, downward exit carpet; lower-floor landing records are not registered as source routes.",
+      "source_reference": "Gold maps/OlivineLighthouse4F.asm",
+      "audit_test_file": "tools/tests/test_ref389a_lighthouse.py",
+      "audit_test_function": "test_live_lighthouse"
+    },
+    {
+      "stable_id": 50,
+      "map": "JOHTO_OLIVINE_LIGHTHOUSE_5F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Stationary ladder or pit arrival, downward exit carpet; lower-floor landing records are not registered as source routes.",
+      "source_reference": "Gold maps/OlivineLighthouse5F.asm",
+      "audit_test_file": "tools/tests/test_ref389a_lighthouse.py",
+      "audit_test_function": "test_live_lighthouse"
+    },
+    {
+      "stable_id": 51,
+      "map": "JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Stationary ladder or pit arrival, downward exit carpet; lower-floor landing records are not registered as source routes.",
+      "source_reference": "Gold maps/OlivineLighthouse6F.asm",
+      "audit_test_file": "tools/tests/test_ref389a_lighthouse.py",
+      "audit_test_function": "test_live_lighthouse"
     }
   ],
   "approved_route_groups": [
@@ -3019,6 +3085,158 @@
           "from": "JOHTO_TIN_TOWER_ROOF_LOCAL_ID",
           "ordinal": 0,
           "to": "JOHTO_TIN_TOWER_9F_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "lighthouse_389a",
+      "audit_test_file": "tools/tests/test_ref389a_lighthouse.py",
+      "audit_test_function": "test_live_lighthouse",
+      "rows": [
+        {
+          "from": "JOHTO_OLIVINE_CITY_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_OLIVINE_CITY_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_OLIVINE_CITY_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_2F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_2F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_3F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_2F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_2F_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_1F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_3F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_4F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_3F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_3F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_4F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_3F_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_3F_LOCAL_ID",
+          "ordinal": 4,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_4F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_3F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_4F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_5F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_4F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_5F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_4F_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_3F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_4F_LOCAL_ID",
+          "ordinal": 4,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_3F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_4F_LOCAL_ID",
+          "ordinal": 5,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_3F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_4F_LOCAL_ID",
+          "ordinal": 6,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_3F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_4F_LOCAL_ID",
+          "ordinal": 7,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_3F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_5F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_5F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_4F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_5F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_4F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_5F_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_4F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_5F_LOCAL_ID",
+          "ordinal": 4,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_4F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_5F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_5F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_OLIVINE_LIGHTHOUSE_5F_LOCAL_ID"
         }
       ]
     }

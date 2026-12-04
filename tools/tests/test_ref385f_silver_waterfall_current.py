@@ -127,7 +127,7 @@ def test_every_cell_direction_and_surf_state_matches_native_edges():
             model=Model(x,y,d,surf,state)
             assert model.allowed()==(valid and surf==2),(x,y,d,surf,state)
         count+=valid
-    assert count==124
+    assert count==130
 
 
 def test_all_bottom_entries_bounce_back_without_waterfall_move():
