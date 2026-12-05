@@ -1,0 +1,430 @@
+{
+  "maps": {
+    "ECRUTEAK_LUGIA_SPEECH_HOUSE": {
+      "name": "EcruteakLugiaSpeechHouse",
+      "id": 161,
+      "source": "maps/House2.blk",
+      "size": [
+        4,
+        4
+      ],
+      "tileset": "traditional_house",
+      "border": 0,
+      "border_roles": [
+        "36",
+        "FLOOR",
+        "WALK_RIGHT_ALT",
+        "FLOOR"
+      ],
+      "connections": "0",
+      "profile": "TILESET_TRADITIONAL_HOUSE, INDOOR, LANDMARK_ECRUTEAK_CITY, MUSIC_ECRUTEAK_CITY, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "counts": {
+        "WALL": 14,
+        "INCENSE_BURNER": 1,
+        "BOOKSHELF": 1,
+        "RADIO": 1,
+        "FLOOR": 45,
+        "WARP_CARPET_DOWN": 2
+      },
+      "used_tiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        24,
+        25,
+        26,
+        27,
+        30,
+        31,
+        34,
+        35,
+        36,
+        37,
+        38,
+        41,
+        42,
+        46,
+        47,
+        50,
+        51,
+        52,
+        57,
+        58,
+        62,
+        63,
+        66,
+        67,
+        68,
+        69,
+        70,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86
+      ],
+      "warps": [
+        {
+          "x": 3,
+          "y": 7,
+          "target": "ECRUTEAK_CITY",
+          "target_ordinal": 7,
+          "role": "WARP_CARPET_DOWN"
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "target": "ECRUTEAK_CITY",
+          "target_ordinal": 7,
+          "role": "WARP_CARPET_DOWN"
+        }
+      ]
+    },
+    "DANCE_THEATER": {
+      "name": "DanceTheater",
+      "id": 162,
+      "source": "maps/DanceTheater.blk",
+      "size": [
+        6,
+        7
+      ],
+      "tileset": "traditional_house",
+      "border": 0,
+      "border_roles": [
+        "36",
+        "FLOOR",
+        "WALK_RIGHT_ALT",
+        "FLOOR"
+      ],
+      "connections": "0",
+      "profile": "TILESET_TRADITIONAL_HOUSE, INDOOR, LANDMARK_ECRUTEAK_CITY, MUSIC_DANCING_HALL, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "counts": {
+        "WALL": 24,
+        "FLOOR": 130,
+        "HOP_DOWN": 12,
+        "WARP_CARPET_DOWN": 2
+      },
+      "used_tiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        37,
+        38,
+        43,
+        44,
+        45,
+        59,
+        60,
+        61,
+        68,
+        69,
+        70,
+        75,
+        78,
+        79,
+        80,
+        81,
+        84,
+        85,
+        86,
+        91,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "x": 5,
+          "y": 13,
+          "target": "ECRUTEAK_CITY",
+          "target_ordinal": 8,
+          "role": "WARP_CARPET_DOWN"
+        },
+        {
+          "x": 6,
+          "y": 13,
+          "target": "ECRUTEAK_CITY",
+          "target_ordinal": 8,
+          "role": "WARP_CARPET_DOWN"
+        }
+      ]
+    },
+    "ECRUTEAK_MART": {
+      "name": "EcruteakMart",
+      "id": 163,
+      "source": "maps/Mart.blk",
+      "size": [
+        6,
+        4
+      ],
+      "tileset": "mart",
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "profile": "TILESET_MART, INDOOR, LANDMARK_ECRUTEAK_CITY, MUSIC_ECRUTEAK_CITY, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "counts": {
+        "WALL": 21,
+        "MART_SHELF": 23,
+        "COUNTER": 3,
+        "FLOOR": 47,
+        "WARP_CARPET_DOWN": 2
+      },
+      "used_tiles": [
+        11,
+        12,
+        13,
+        16,
+        17,
+        25,
+        26,
+        27,
+        30,
+        31,
+        32,
+        33,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        47,
+        48,
+        49,
+        54,
+        55,
+        56,
+        57,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        72,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "x": 2,
+          "y": 7,
+          "target": "ECRUTEAK_CITY",
+          "target_ordinal": 9,
+          "role": "WARP_CARPET_DOWN"
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "target": "ECRUTEAK_CITY",
+          "target_ordinal": 9,
+          "role": "WARP_CARPET_DOWN"
+        }
+      ]
+    },
+    "ECRUTEAK_ITEMFINDER_HOUSE": {
+      "name": "EcruteakItemfinderHouse",
+      "id": 165,
+      "source": "maps/House2.blk",
+      "size": [
+        4,
+        4
+      ],
+      "tileset": "traditional_house",
+      "border": 0,
+      "border_roles": [
+        "36",
+        "FLOOR",
+        "WALK_RIGHT_ALT",
+        "FLOOR"
+      ],
+      "connections": "0",
+      "profile": "TILESET_TRADITIONAL_HOUSE, INDOOR, LANDMARK_ECRUTEAK_CITY, MUSIC_ECRUTEAK_CITY, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "counts": {
+        "WALL": 14,
+        "INCENSE_BURNER": 1,
+        "BOOKSHELF": 1,
+        "RADIO": 1,
+        "FLOOR": 45,
+        "WARP_CARPET_DOWN": 2
+      },
+      "used_tiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        24,
+        25,
+        26,
+        27,
+        30,
+        31,
+        34,
+        35,
+        36,
+        37,
+        38,
+        41,
+        42,
+        46,
+        47,
+        50,
+        51,
+        52,
+        57,
+        58,
+        62,
+        63,
+        66,
+        67,
+        68,
+        69,
+        70,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86
+      ],
+      "warps": [
+        {
+          "x": 3,
+          "y": 7,
+          "target": "ECRUTEAK_CITY",
+          "target_ordinal": 11,
+          "role": "WARP_CARPET_DOWN"
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "target": "ECRUTEAK_CITY",
+          "target_ordinal": 11,
+          "role": "WARP_CARPET_DOWN"
+        }
+      ]
+    }
+  },
+  "roles": [
+    "FLOOR",
+    "WALL",
+    "STAIRCASE",
+    "WARP_CARPET_DOWN",
+    "BOOKSHELF",
+    "PC",
+    "RADIO",
+    "TOWN_MAP",
+    "TV",
+    "WINDOW",
+    "COUNTER",
+    "MART_SHELF",
+    "LADDER",
+    "INCENSE_BURNER",
+    "WARP_CARPET_LEFT",
+    "DOOR",
+    "UP_WALL",
+    "HOP_DOWN"
+  ],
+  "doors": [
+    [
+      5,
+      21,
+      11,
+      0
+    ],
+    [
+      23,
+      21,
+      12,
+      0
+    ],
+    [
+      29,
+      21,
+      13,
+      1
+    ],
+    [
+      13,
+      27,
+      14,
+      0
+    ]
+  ],
+  "atlases": {
+    "traditional_house": {
+      "window_tiles": 96,
+      "encoded_2bpp_sha256": "44798b82aab3a03c03de339dd9089c5e085c4960e73961e67f9b3c3e642b8282"
+    },
+    "mart": {
+      "window_tiles": 96,
+      "encoded_2bpp_sha256": "183296983d3d25c2ae262e44caa1f0795c3f35aa594f22e050ff344c899b2f3f"
+    }
+  },
+  "source_hashes": {
+    "EcruteakLugiaSpeechHouse.gold.blk": "72f49459d11681f79a58c65381320ec558902f65d3b03bf7660512d788a8071d",
+    "DanceTheater.gold_roles.bin": "20ca3bd00296eb4aced31f33f83e17414362e259239e5a8ec70c78fc31ea0afa",
+    "EcruteakLugiaSpeechHouse.gold_roles.bin": "77d9e6ad9914b38421d7628cfab380a847cdbdba3e13eeb392a892c0c9aa2261",
+    "EcruteakItemfinderHouse.gold.blk": "72f49459d11681f79a58c65381320ec558902f65d3b03bf7660512d788a8071d",
+    "EcruteakMart.gold_roles.bin": "08d04be982d785ecd26d21874bc68680f6c84da6a8d2462945133032eadc0f8c",
+    "EcruteakItemfinderHouse.gold_roles.bin": "77d9e6ad9914b38421d7628cfab380a847cdbdba3e13eeb392a892c0c9aa2261",
+    "EcruteakMart.gold.blk": "7d0eadce77f6773706ac442ddb49be9a089cab884cf6ed42df12a937d64d56b2",
+    "DanceTheater.gold.blk": "1892d006392390c7ff5785c917028b7e27392d2e317e26cc8ad6817e05ab4492"
+  }
+}

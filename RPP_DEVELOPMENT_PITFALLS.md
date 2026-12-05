@@ -1,3 +1,14 @@
+# CLEAN REF-407@ — 城都剩余固定地图登记及歌舞厅正式收口
+
+- Gold TryStep 优先于 TryJump；HOP_DOWN为可行走地面，不能把12个原始属性格全部变成必跳。歌舞厅X=1、10下一格为FLOOR，另外十格受墙阻挡时才向下跨两格跳落。E=0普通通行直接返回；跳跃失败必须恢复E=1，起跳/落地守卫共用精确表。
+- 新地图登记不等同于开放入口；浅葱废弃住宅无有效Warp，捕虫大会只注册4条外出路线，事件及比赛入口仍禁止。
+- Gold map宏电话字段非Fly标志，ROUTE/TOWN才是室外环境；独立核对港口隔离与原有跨区交通。
+- 总表扩展后同步现行维护测试、Town Map/Save、Warp、Gold边界及地点牌登记，稳定ID负向注入须动态选取。迁移检测器/描述符时核对真实跨BANK调用。
+
+详见 [正式收口记录](docs/CLEAN_REF407_FINAL_ACCEPTANCE.md) 与 [长期路线图](docs/JOHTO_CONTENT_BACKLOG.md)。
+
+---
+
 # CLEAN REF-401@ — 吉花、桔梗、桧皮、满金及34号道路正式收口
 
 - 新增建筑保持原入口序号和旧城镇专用方向分派；侧门按真实出发侧、目标侧及站位核对。
@@ -2304,3 +2315,12 @@ This file is the persistent, Git-tracked record of repeatable development failur
 - Gold 要求 Glacier Badge 才能使用 Whirlpool；REF-376 保留此前项目决定，不要求该徽章。若未来改成 Gold 严格一致，应单独修改资格门禁并验收。
 - 自动 Flash 询问、地点牌楼层后缀是 RPP 扩展，不是 Gold 原版行为。
 - 事件/物件层不等于物理地图：Gold 的物件、隐藏物品、Lugia 与鱼群遭遇未随 R2 地图移植；不要将“八图已接入”写成“Gold 全内容已完成”。
+
+
+## REF-407A｜活动地图总表扩展时必须同步当前维护测试与Gold环境
+
+- REF-402A–407A 后活动地图总数为224、方向Warp为763。旧测试中的174/165地图、612 Warp不仅出现在最近专项，也可能藏在Town Map、Save/Continue、Gold边界、Route26、Victory Road、Indigo Plateau及工具门禁测试中；只跑新增地图测试不能替代 `validate_current_project.py` 的110文件当前测试集。
+- 新增活动ID的负向注入应从 `active_ids()` 计算下一个未登记稳定ID，再定位对应16字节行和单元格。不要继续替换已经被新地图占用的旧 `$70-$7f` 行字符串。
+- Gold `map` 宏的第六字段是 phone service flag，不是 Fly flag。Fly室外策略由Gold environment决定：`ROUTE`/`TOWN` 可用，`INDOOR`/`CAVE`/`GATE`/`DUNGEON` 不可用。OlivinePort 与 VermilionPort 在Gold中均为 `ROUTE`，对应 `johto_map_profile` outside 位必须为1；不要因为名称含“Port”就按室内处理。
+- `test_ref374_current_tool_gate.py` 也要随当前 `active_checks` 登记数和新增工具更新；不带Gold根时当前为64项，提供Gold根时额外执行全活动Gold边界审计。
+- 224张地图的Gold边界审计保留27条 remap review notes；这些是显式审阅提示，不得静默删除，也不要把提示误报为审计错误。

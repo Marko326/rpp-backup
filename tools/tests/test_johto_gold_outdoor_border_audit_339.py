@@ -21,9 +21,20 @@ class ActiveGoldBorders339(unittest.TestCase):
     def test_full_active_maps_and_all_shared_borders(self):
         r=self.clean
         self.assertEqual('PASS_STATIC_ONLY',r['status'],r['errors'])
-        self.assertEqual(174,r['active_maps'])
-        self.assertEqual(165,len(r['rows']))
-        self.assertEqual(list(range(165)), [row['slot'] for row in r['rows']])
+        self.assertEqual(224,r['active_maps'])
+        self.assertEqual(224,len(r['rows']))
+        self.assertEqual(list(range(224)), [row['slot'] for row in r['rows']])
+        self.assertEqual(
+            ['EcruteakLugiaSpeechHouse', 'DanceTheater', 'EcruteakMart', 'EcruteakItemfinderHouse',
+             'OlivineTimsHouse', 'OlivineHouseBeta', 'OlivinePunishmentSpeechHouse',
+             'OlivineGoodRodHouse', 'OlivineCafe', 'OlivineMart', 'Route39Barn',
+             'Route39Farmhouse', 'ManiasHouse', 'CianwoodPharmacy', 'CianwoodPhotoStudio',
+             'CianwoodLugiaSpeechHouse', 'MahoganyRedGyaradosSpeechHouse',
+             'LakeOfRageHiddenPowerHouse', 'LakeOfRageMagikarpHouse',
+             'BlackthornDragonSpeechHouse', 'BlackthornEmysHouse', 'BlackthornMart',
+             'MoveDeletersHouse', 'NationalParkBugContest'],
+            [row['map'] for row in r['rows'][200:224]])
+        self.assertTrue(all(row['runtime_border'] == '$00' for row in r['rows'][200:224]))
         self.assertGreaterEqual(r['outdoor_shared_count'],25)
         self.assertTrue(all(row['verdict']=='PASS' for row in r['rows'] if row['tileset']=='JOHTO_PILOT'))
     def test_connected_headers_keep_active_slot_identity_and_border(self):

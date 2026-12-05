@@ -1,0 +1,68 @@
+{
+  "stable_id": 107,
+  "slot": 223,
+  "shared_map": "NationalPark",
+  "dimensions": [
+    20,
+    27
+  ],
+  "warp_rows": [
+    [
+      33,
+      18,
+      "Route36NationalParkGate",
+      1
+    ],
+    [
+      33,
+      19,
+      "Route36NationalParkGate",
+      1
+    ],
+    [
+      10,
+      47,
+      "Route35NationalParkGate",
+      1
+    ],
+    [
+      11,
+      47,
+      "Route35NationalParkGate",
+      1
+    ]
+  ],
+  "original_entry": {
+    "days": [
+      "TUESDAY",
+      "THURSDAY",
+      "SATURDAY"
+    ],
+    "daily_flag": "ENGINE_DAILY_BUG_CONTEST",
+    "timer": "ENGINE_BUG_CONTEST_TIMER",
+    "requires": [
+      "player consent",
+      "party drop-off",
+      "Park Balls"
+    ],
+    "script_positions": [
+      [
+        10,
+        47
+      ],
+      [
+        33,
+        18
+      ]
+    ]
+  },
+  "implementation": "registered map + outward carpets only; no ingress until R3/R4 contest state",
+  "source_sha256": {
+    "data/maps/blocks.asm": "7f7d207eaf3572b79162dc810e2ec3f6b0073143bf5ebe6df3fa40210a0c2e1d",
+    "data/maps/maps.asm": "c9d71dddc4ab4bb0ca9981c7483c74f0c620829f38788eb294888db3d26c0f72",
+    "maps/NationalPark.blk": "b3e020aaab4cc85df304da9ee2515cacabefb138aaf0cc86ba735df41f6470a4",
+    "maps/NationalParkBugContest.asm": "14efb97ca9f9127071e424fd074877d7241009f4c9cc1c33123a40088bc38f06",
+    "maps/Route35NationalParkGate.asm": "71564f88a0b2185d7d71b5b97e8484fcaf6ebc0beeacbe032dfd4b8684e2e4fc",
+    "maps/Route36NationalParkGate.asm": "d0e37ec9fae3a6d979784fada78ae26e1abdbd5e5df015e362662295c40cf87c"
+  }
+}

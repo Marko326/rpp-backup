@@ -103,6 +103,8 @@ def audit(root: Path, overrides: dict[str, bytes | str] | None = None) -> dict:
     expected_prefix = [
         'call JohtoGateHorizontalCarpetInbound303',
         'ret c',
+        'call JohtoMtMortarRoute42Approach374L',
+        'jr c, .allow',
         'call JohtoEastSpatialRoleAhead',
         'ld a, e',
         'cp 2',
@@ -115,6 +117,11 @@ def audit(root: Path, overrides: dict[str, bytes | str] | None = None) -> dict:
     check('Lake_spatial_step_role_call_and_decision_order',
           instructions[:len(expected_prefix)] == expected_prefix,
           'actual first instructions=' + repr(instructions[:len(expected_prefix)]))
+    # The earlier Mount Mortar exception must remain Route42-only.
+    mortar=east.split('JohtoMtMortarRoute42Approach374L::',1)[1].split('JohtoEastSpatialStep::',1)[0]
+    check('Lake_Mortar_exception_Route42_only',
+          bool(re.search(r'^\s*ld a, \[wCurLocalMapID\]\s*\n\s*cp JOHTO_ROUTE_42_LOCAL_ID\s*\n\s*jr nz, \.deny\s*\n',mortar)) and
+          bool(re.search(r'(?m)^\.deny\s*\n\s*and a\s*\n\s*ret\s*$',mortar)))
     check('Lake_spatial_step_allow_and_block_return_codes',
           bool(re.fullmatch(r'ld e,\s*0\s*ret', tails_by_name.get('allow', ''))) and
           bool(re.fullmatch(r'ld e,\s*1\s*ret', tails_by_name.get('block', ''))),
@@ -169,11 +176,11 @@ def audit(root: Path, overrides: dict[str, bytes | str] | None = None) -> dict:
     check('no_unreviewed_Lake_side_connection',
           not re.search(r'JOHTO_LAKE_OF_RAGE_LOCAL_ID,\s*(?:NORTH|WEST|EAST),',con))
 
-    # Keep both houses intentionally solid until their indoor maps/story are admitted.
+    # Preserve solid ordinary collision; only the audited directional gateway opens the doors.
     check('Lake_houses_stay_solid', lake_roles[3*40+7]==1 and lake_roles[31*40+27]==1)
     objects=lake_src.split('JohtoLakeOfRageRuntimeObjects::',1)[1].split('JohtoLakeOfRageTextPointers:',1)[0]
-    check('Lake_houses_unregistered_two_safe_signs',
-          'db 0 ; house doors stay collision-solid' in objects and 'db 2 ; safe Gold signs only' in objects and
+    check('Lake_houses_registered_two_safe_signs',
+          'db 2 ; Gold houses, exact directional door gateway 405A\n    db 3, 7, 0, JOHTO_REGISTERED_WARP_SELECTOR\n    db 31, 27, 0, JOHTO_REGISTERED_WARP_SELECTOR' in objects and 'db 2 ; safe Gold signs only' in objects and
           'db 27, 21, 1' in objects and 'db 31, 25, 2' in objects and
           'db 0 ; Red Gyarados/Lance/trainers/items/story objects deferred' in objects)
 

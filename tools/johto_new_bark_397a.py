@@ -36,7 +36,7 @@ def audit(root=ROOT,reference=None):
         town=[dict(x=int(x),y=int(y),target=t,target_ordinal=int(o),role=ix.role_at('NewBarkTown',int(x),int(y))) for x,y,t,o in re.findall(r'^\s*warp_event\s+(\d+),\s*(\d+),\s*(\w+),\s*(\d+)',(gold/'maps/NewBarkTown.asm').read_text(),re.M)]
         require(town==c['town_warps'],'independent Gold town doors')
         require(all(ix.role_at('NewBarkTown',v['x'],v['y']+1)=='FLOOR' for v in town),'town step landing')
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==200 and all(ids.get(i)==174+j for j,(_,_,i,*_) in enumerate(MAPS)),'active slots')
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==224 and all(ids.get(i)==174+j for j,(_,_,i,*_) in enumerate(MAPS)),'active slots')
     pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text()
     routes=set(registered_routes(pilot));expected=set();grids={};ends={};nsteps=0
     def route(k,j,t):expected.add(','.join(('MAP_REGION_JOHTO',sym(k),str(j),'MAP_REGION_JOHTO',sym(t))))

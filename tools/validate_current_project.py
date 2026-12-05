@@ -249,7 +249,14 @@ def main(argv: list[str] | None = None) -> int:
     # not let contradictory staged/disabled-feature expectations block current
     # geometry, Field Move and data audits.
     active_checks = [
+        ('Gold contest park identity, blocked ingress and returns', [sys.executable, 'tools/johto_park_contest_407a.py']),
         ('Gold Violet interiors and live arrival grids', [sys.executable, 'tools/johto_violet_399a.py']),
+        ('Lake of Rage terrain, seams and directional door preservation', [sys.executable, 'tools/johto_lake_of_rage_321_audit.py']),
+        ('Gold Blackthorn interiors and descriptor bank', [sys.executable, 'tools/johto_blackthorn_406a.py']),
+        ('Gold Mahogany and Lake of Rage interiors', [sys.executable, 'tools/johto_mahogany_405a.py']),
+        ('Gold Cianwood interiors', [sys.executable, 'tools/johto_cianwood_404a.py']),
+        ('Gold Olivine and Route39 interiors', [sys.executable, 'tools/johto_olivine_403a.py']),
+        ('Gold Ecruteak interiors and stage hops', [sys.executable, 'tools/johto_ecruteak_402a.py']),
         ('Gold Goldenrod city interiors and Day Care side doors', [sys.executable, 'tools/johto_goldenrod_city_401a.py']),
         ('Gold Azalea interiors and live arrival grids', [sys.executable, 'tools/johto_azalea_400a.py']),
         ('Gold Cherrygrove interiors and live arrival grids', [sys.executable, 'tools/johto_cherrygrove_398a.py']),
@@ -400,6 +407,13 @@ def main(argv: list[str] | None = None) -> int:
             'test_ref399a_violet.py',
             'test_ref400a_azalea.py',
             'test_ref401a_goldenrod.py',
+            'test_ref402a_ecruteak.py',
+            'test_ref403a_olivine.py',
+            'test_ref404a_cianwood.py',
+            'test_ref405a_mahogany.py',
+            'test_ref406a_blackthorn.py',
+            'test_ref407a_park_contest.py',
+            'test_johto_lake_of_rage_321.py',
             'test_ref396a_gyms.py',
             'test_ref396d_blackthorn_strength.py',
             'test_ref389a_lighthouse.py',

@@ -19,7 +19,7 @@ def require(ok,message):
 DORMANT={('VERMILION_PORT',1),('VERMILION_PORT_PASSAGE',0),('VERMILION_PORT_PASSAGE',1)}
 def audit(root=ROOT,reference=None):
     root=Path(root);stage=root/STAGE;c=json.loads((stage/'source_contract.json').read_text());maps=c['maps'];runtime=(stage/'runtime.asm').read_text();pilot=(root/'engine/johto_pilot_runtime.asm').read_text();ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text()
-    require(c['roles']==list(ROLES),'role codec');require(len(ids)==200 and all(ids[i]==156+j for j,(k,n,i,*_) in enumerate(MAPS)),'active slots')
+    require(c['roles']==list(ROLES),'role codec');require(len(ids)==224 and all(ids[i]==156+j for j,(k,n,i,*_) in enumerate(MAPS)),'active slots')
     if reference:
         gold=Path(reference)/'gold';m,g,a,b,_=extract_crystal_maps(gold,MAPS,ROLES,edition='gold');w=m['FAST_SHIP_1F']['warps'];require(re.search(r'warp_event\s+25,\s*1,\s*FAST_SHIP_1F,\s*-1',(gold/'maps/FastShip1F.asm').read_text()),'original dynamic exit');w.insert(0,dict(x=25,y=1,target='FAST_SHIP_1F',target_ordinal=-1,role=g['FAST_SHIP_1F'][57]));require(json.loads(json.dumps(m))==maps,'independent map source')
         for name,raw in b.items():
@@ -56,7 +56,7 @@ def audit(root=ROOT,reference=None):
                 for d in ('UP','DOWN','LEFT','RIGHT'):
                     require(trace_mode(runtime,'JohtoShipMode395A',k,x,y,d)==(2 if role in ('LADDER','STAIRCASE') else 1),'mode '+n)
                     require(trace_mode(runtime,'JohtoShipCarpet395A',k,x,y,d)==int(role=='WARP_CARPET_'+d),'carpet '+n);cases+=1
-    rr=registered_routes(pilot);symbols={sym(k) for k,*_ in MAPS};require(len(rr)==len(set(rr))==693 and {r for r in rr if symbols.intersection(r.split(','))}==expected and len(expected)==41,'route inventory')
+    rr=registered_routes(pilot);symbols={sym(k) for k,*_ in MAPS};require(len(rr)==len(set(rr))==763 and {r for r in rr if symbols.intersection(r.split(','))}==expected and len(expected)==41,'route inventory')
     # Live source and object ordinal must fix the exit to Olivine #2, with
     # no saved destination or dynamic resolution left in the actual call path.
     require('MAP_REGION_JOHTO,JOHTO_FAST_SHIP_1F_LOCAL_ID,0,MAP_REGION_JOHTO,JOHTO_OLIVINE_PORT_LOCAL_ID' in rr,'fixed return')

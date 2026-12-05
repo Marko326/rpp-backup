@@ -147,7 +147,7 @@ def _vertical_step(source: str, name: str, x: int, y: int) -> int:
     return 1
 
 
-def trace_arrival(pilot: str, vertical: str, ids_source: str, name: str, x: int, y: int, south=None) -> int:
+def trace_arrival(pilot: str, vertical: str, ids_source: str, name: str, x: int, y: int, south=None, west=None) -> int:
     """Trace actual matching branches, including the vertical dispatch call.
 
     Return E as 0=stay or 1=D_DOWN. Reject unknown instructions/branches rather
@@ -216,6 +216,8 @@ def trace_arrival(pilot: str, vertical: str, ids_source: str, name: str, x: int,
             elif op == 'callab':
                 if arg == 'JohtoSouthPortalArrivalStep' and south is not None:
                     run(*_asm(south, 'JohtoSouthPortalArrivalStep::', 'JohtoSouthPortalBeforeStep::'), depth=depth+1)
+                elif arg == 'JohtoWestPortalArrivalStep' and west is not None:
+                    run(*_asm(west, 'JohtoWestPortalArrivalStep::', 'JohtoWestPortalCollisionExit::'), depth=depth+1)
                 elif arg == 'JohtoVerticalGateArrivalStep314':
                     regs['e'] = _vertical_step(vertical, name, x, y)
                 else:

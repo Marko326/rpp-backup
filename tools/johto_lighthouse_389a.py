@@ -70,9 +70,9 @@ def audit(root=ROOT,reference=None):
     for n,d in c['assets'].items(): require(sha((stage/n).read_bytes())==d,'asset drift '+n)
     require((stage/'lighthouse.gold_96tiles.bin').read_bytes()==strict_2bpp(Image.open(stage/'lighthouse.gold_96tiles.png'),96),'runtime 2bpp')
     runtime=(stage/'runtime.asm').read_text(); pilot=(root/'engine/johto_pilot_runtime.asm').read_text()
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text()); require(len(ids)==200 and all(ids.get(i)==124+n for n,(_,_,i,*_) in enumerate(MAPS)),'slots')
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text()); require(len(ids)==224 and all(ids.get(i)==124+n for n,(_,_,i,*_) in enumerate(MAPS)),'slots')
     rr=registered_routes(pilot); expected={f'MAP_REGION_JOHTO,{sym(r["source"])},{r["ordinal"]},MAP_REGION_JOHTO,{sym(r["target"])}' for r in routes(maps)}
-    require(len(rr)==len(set(rr))==693 and {r for r in rr if 'OLIVINE_LIGHTHOUSE' in r}==expected,'routes')
+    require(len(rr)==len(set(rr))==763 and {r for r in rr if 'OLIVINE_LIGHTHOUSE' in r}==expected,'routes')
     coll=[tuple(v.strip() for v in r.split(',')) for r in re.findall(r'^\s*tilecoll\s+([^;\n]+)',(stage/'lighthouse.gold_collision.asm').read_text(),re.M)]
     fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text(); vert=(root/'data/johto_vertical_gate_runtime_314.asm').read_text(); grids={}
     for k,n,i,*_ in MAPS:

@@ -2912,6 +2912,270 @@
       "source_reference": "data/johto_goldenrod_city_stage/source_contract.json",
       "audit_test_file": "tools/tests/test_ref401a_goldenrod.py",
       "audit_test_function": "test_live_goldenrod"
+    },
+    {
+      "stable_id": 161,
+      "map": "JOHTO_ECRUTEAK_LUGIA_SPEECH_HOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; two DOWN carpets stationary; exact stage HOP_DOWN",
+      "source_reference": "data/johto_ecruteak_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref402a_ecruteak.py",
+      "audit_test_function": "test_live_ecruteak"
+    },
+    {
+      "stable_id": 162,
+      "map": "JOHTO_DANCE_THEATER_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; two DOWN carpets stationary; exact stage HOP_DOWN",
+      "source_reference": "data/johto_ecruteak_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref402a_ecruteak.py",
+      "audit_test_function": "test_live_ecruteak"
+    },
+    {
+      "stable_id": 163,
+      "map": "JOHTO_ECRUTEAK_MART_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; two DOWN carpets stationary; exact stage HOP_DOWN",
+      "source_reference": "data/johto_ecruteak_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref402a_ecruteak.py",
+      "audit_test_function": "test_live_ecruteak"
+    },
+    {
+      "stable_id": 165,
+      "map": "JOHTO_ECRUTEAK_ITEMFINDER_HOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; two DOWN carpets stationary; exact stage HOP_DOWN",
+      "source_reference": "data/johto_ecruteak_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref402a_ecruteak.py",
+      "audit_test_function": "test_live_ecruteak"
+    },
+    {
+      "stable_id": 32,
+      "map": "JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; paired DOWN carpets stationary",
+      "source_reference": "data/johto_olivine_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref403a_olivine.py",
+      "audit_test_function": "test_live_olivine"
+    },
+    {
+      "stable_id": 33,
+      "map": "JOHTO_OLIVINE_HOUSE_BETA_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold inaccessible beta entrance at (0,0); no registered Warp in either direction",
+      "source_reference": "data/johto_olivine_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref403a_olivine.py",
+      "audit_test_function": "test_live_olivine"
+    },
+    {
+      "stable_id": 34,
+      "map": "JOHTO_OLIVINE_PUNISHMENT_SPEECH_HOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; paired DOWN carpets stationary",
+      "source_reference": "data/johto_olivine_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref403a_olivine.py",
+      "audit_test_function": "test_live_olivine"
+    },
+    {
+      "stable_id": 35,
+      "map": "JOHTO_OLIVINE_GOOD_ROD_HOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; paired DOWN carpets stationary",
+      "source_reference": "data/johto_olivine_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref403a_olivine.py",
+      "audit_test_function": "test_live_olivine"
+    },
+    {
+      "stable_id": 36,
+      "map": "JOHTO_OLIVINE_CAFE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; paired DOWN carpets stationary",
+      "source_reference": "data/johto_olivine_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref403a_olivine.py",
+      "audit_test_function": "test_live_olivine"
+    },
+    {
+      "stable_id": 37,
+      "map": "JOHTO_OLIVINE_MART_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; paired DOWN carpets stationary",
+      "source_reference": "data/johto_olivine_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref403a_olivine.py",
+      "audit_test_function": "test_live_olivine"
+    },
+    {
+      "stable_id": 38,
+      "map": "JOHTO_ROUTE_39_BARN_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; paired DOWN carpets stationary",
+      "source_reference": "data/johto_olivine_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref403a_olivine.py",
+      "audit_test_function": "test_live_olivine"
+    },
+    {
+      "stable_id": 39,
+      "map": "JOHTO_ROUTE_39_FARMHOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; paired DOWN carpets stationary",
+      "source_reference": "data/johto_olivine_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref403a_olivine.py",
+      "audit_test_function": "test_live_olivine"
+    },
+    {
+      "stable_id": 40,
+      "map": "JOHTO_MANIAS_HOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; paired DOWN carpets stationary",
+      "source_reference": "data/johto_cianwood_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref404a_cianwood.py",
+      "audit_test_function": "test_live_cianwood"
+    },
+    {
+      "stable_id": 43,
+      "map": "JOHTO_CIANWOOD_PHARMACY_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; paired DOWN carpets stationary",
+      "source_reference": "data/johto_cianwood_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref404a_cianwood.py",
+      "audit_test_function": "test_live_cianwood"
+    },
+    {
+      "stable_id": 44,
+      "map": "JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; paired DOWN carpets stationary",
+      "source_reference": "data/johto_cianwood_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref404a_cianwood.py",
+      "audit_test_function": "test_live_cianwood"
+    },
+    {
+      "stable_id": 45,
+      "map": "JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; paired DOWN carpets stationary",
+      "source_reference": "data/johto_cianwood_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref404a_cianwood.py",
+      "audit_test_function": "test_live_cianwood"
+    },
+    {
+      "stable_id": 75,
+      "map": "JOHTO_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; paired DOWN carpets stationary",
+      "source_reference": "data/johto_mahogany_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref405a_mahogany.py",
+      "audit_test_function": "test_live_mahogany"
+    },
+    {
+      "stable_id": 78,
+      "map": "JOHTO_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; paired DOWN carpets stationary",
+      "source_reference": "data/johto_mahogany_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref405a_mahogany.py",
+      "audit_test_function": "test_live_mahogany"
+    },
+    {
+      "stable_id": 79,
+      "map": "JOHTO_LAKE_OF_RAGE_MAGIKARP_HOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; paired DOWN carpets stationary",
+      "source_reference": "data/johto_mahogany_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref405a_mahogany.py",
+      "audit_test_function": "test_live_mahogany"
+    },
+    {
+      "stable_id": 82,
+      "map": "JOHTO_BLACKTHORN_DRAGON_SPEECH_HOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; paired DOWN carpets stationary",
+      "source_reference": "data/johto_blackthorn_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref406a_blackthorn.py",
+      "audit_test_function": "test_live_blackthorn"
+    },
+    {
+      "stable_id": 83,
+      "map": "JOHTO_BLACKTHORN_EMYS_HOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; paired DOWN carpets stationary",
+      "source_reference": "data/johto_blackthorn_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref406a_blackthorn.py",
+      "audit_test_function": "test_live_blackthorn"
+    },
+    {
+      "stable_id": 84,
+      "map": "JOHTO_BLACKTHORN_MART_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; paired DOWN carpets stationary",
+      "source_reference": "data/johto_blackthorn_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref406a_blackthorn.py",
+      "audit_test_function": "test_live_blackthorn"
+    },
+    {
+      "stable_id": 86,
+      "map": "JOHTO_MOVE_DELETERS_HOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; paired DOWN carpets stationary",
+      "source_reference": "data/johto_blackthorn_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref406a_blackthorn.py",
+      "audit_test_function": "test_live_blackthorn"
+    },
+    {
+      "stable_id": 107,
+      "map": "JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID",
+      "bike_policy": "OUTDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Original four directional carpets; paired exits target gate warp #1. No ordinary ingress; full contest deferred.",
+      "source_reference": "tools/johto_park_contest_407a_contract.json",
+      "audit_test_file": "tools/tests/test_ref407a_park_contest.py",
+      "audit_test_function": "test_live_contest"
     }
   ],
   "approved_route_groups": [
@@ -5800,6 +6064,538 @@
           "from": "JOHTO_DAY_CARE_LOCAL_ID",
           "ordinal": 3,
           "to": "JOHTO_ROUTE_34_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "gold_ecruteak_402a",
+      "audit_test_file": "tools/tests/test_ref402a_ecruteak.py",
+      "audit_test_function": "test_live_ecruteak",
+      "rows": [
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ECRUTEAK_CITY_LOCAL_ID",
+          "ordinal": 11,
+          "to": "JOHTO_ECRUTEAK_LUGIA_SPEECH_HOUSE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ECRUTEAK_LUGIA_SPEECH_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ECRUTEAK_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ECRUTEAK_LUGIA_SPEECH_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_ECRUTEAK_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ECRUTEAK_CITY_LOCAL_ID",
+          "ordinal": 12,
+          "to": "JOHTO_DANCE_THEATER_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_DANCE_THEATER_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ECRUTEAK_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_DANCE_THEATER_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_ECRUTEAK_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ECRUTEAK_CITY_LOCAL_ID",
+          "ordinal": 13,
+          "to": "JOHTO_ECRUTEAK_MART_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ECRUTEAK_MART_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ECRUTEAK_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ECRUTEAK_MART_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_ECRUTEAK_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ECRUTEAK_CITY_LOCAL_ID",
+          "ordinal": 14,
+          "to": "JOHTO_ECRUTEAK_ITEMFINDER_HOUSE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ECRUTEAK_ITEMFINDER_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ECRUTEAK_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ECRUTEAK_ITEMFINDER_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_ECRUTEAK_CITY_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "gold_olivine_403a",
+      "audit_test_file": "tools/tests/test_ref403a_olivine.py",
+      "audit_test_function": "test_live_olivine",
+      "rows": [
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_OLIVINE_CITY_LOCAL_ID",
+          "ordinal": 5,
+          "to": "JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_OLIVINE_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_OLIVINE_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_OLIVINE_CITY_LOCAL_ID",
+          "ordinal": 6,
+          "to": "JOHTO_OLIVINE_PUNISHMENT_SPEECH_HOUSE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_OLIVINE_PUNISHMENT_SPEECH_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_OLIVINE_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_OLIVINE_PUNISHMENT_SPEECH_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_OLIVINE_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_OLIVINE_CITY_LOCAL_ID",
+          "ordinal": 7,
+          "to": "JOHTO_OLIVINE_GOOD_ROD_HOUSE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_OLIVINE_GOOD_ROD_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_OLIVINE_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_OLIVINE_GOOD_ROD_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_OLIVINE_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_OLIVINE_CITY_LOCAL_ID",
+          "ordinal": 8,
+          "to": "JOHTO_OLIVINE_CAFE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_OLIVINE_CAFE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_OLIVINE_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_OLIVINE_CAFE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_OLIVINE_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_OLIVINE_CITY_LOCAL_ID",
+          "ordinal": 9,
+          "to": "JOHTO_OLIVINE_MART_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_OLIVINE_MART_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_OLIVINE_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_OLIVINE_MART_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_OLIVINE_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ROUTE_39_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ROUTE_39_BARN_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ROUTE_39_BARN_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ROUTE_39_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ROUTE_39_BARN_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_ROUTE_39_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ROUTE_39_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_ROUTE_39_FARMHOUSE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ROUTE_39_FARMHOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ROUTE_39_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ROUTE_39_FARMHOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_ROUTE_39_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "gold_cianwood_404a",
+      "audit_test_file": "tools/tests/test_ref404a_cianwood.py",
+      "audit_test_function": "test_live_cianwood",
+      "rows": [
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_CIANWOOD_CITY_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_MANIAS_HOUSE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_MANIAS_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_CIANWOOD_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_MANIAS_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_CIANWOOD_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_CIANWOOD_CITY_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_CIANWOOD_PHARMACY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_CIANWOOD_PHARMACY_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_CIANWOOD_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_CIANWOOD_PHARMACY_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_CIANWOOD_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_CIANWOOD_CITY_LOCAL_ID",
+          "ordinal": 4,
+          "to": "JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_CIANWOOD_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_CIANWOOD_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_CIANWOOD_CITY_LOCAL_ID",
+          "ordinal": 5,
+          "to": "JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_CIANWOOD_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_CIANWOOD_CITY_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "gold_mahogany_lake_405a",
+      "audit_test_file": "tools/tests/test_ref405a_mahogany.py",
+      "audit_test_function": "test_live_mahogany",
+      "rows": [
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_MAHOGANY_TOWN_LOCAL_ID",
+          "ordinal": 4,
+          "to": "JOHTO_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_MAHOGANY_TOWN_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_MAHOGANY_TOWN_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_LAKE_OF_RAGE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_LAKE_OF_RAGE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_LAKE_OF_RAGE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_LAKE_OF_RAGE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_LAKE_OF_RAGE_MAGIKARP_HOUSE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_LAKE_OF_RAGE_MAGIKARP_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_LAKE_OF_RAGE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_LAKE_OF_RAGE_MAGIKARP_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_LAKE_OF_RAGE_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "gold_blackthorn_406a",
+      "audit_test_file": "tools/tests/test_ref406a_blackthorn.py",
+      "audit_test_function": "test_live_blackthorn",
+      "rows": [
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_BLACKTHORN_CITY_LOCAL_ID",
+          "ordinal": 4,
+          "to": "JOHTO_BLACKTHORN_DRAGON_SPEECH_HOUSE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_BLACKTHORN_DRAGON_SPEECH_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_BLACKTHORN_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_BLACKTHORN_DRAGON_SPEECH_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_BLACKTHORN_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_BLACKTHORN_CITY_LOCAL_ID",
+          "ordinal": 5,
+          "to": "JOHTO_BLACKTHORN_EMYS_HOUSE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_BLACKTHORN_EMYS_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_BLACKTHORN_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_BLACKTHORN_EMYS_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_BLACKTHORN_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_BLACKTHORN_CITY_LOCAL_ID",
+          "ordinal": 6,
+          "to": "JOHTO_BLACKTHORN_MART_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_BLACKTHORN_MART_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_BLACKTHORN_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_BLACKTHORN_MART_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_BLACKTHORN_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_BLACKTHORN_CITY_LOCAL_ID",
+          "ordinal": 7,
+          "to": "JOHTO_MOVE_DELETERS_HOUSE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_MOVE_DELETERS_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_BLACKTHORN_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_MOVE_DELETERS_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_BLACKTHORN_CITY_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "gold_park_contest_407a",
+      "audit_test_file": "tools/tests/test_ref407a_park_contest.py",
+      "audit_test_function": "test_live_contest",
+      "rows": [
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ROUTE_36_NATIONAL_PARK_GATE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_ROUTE_36_NATIONAL_PARK_GATE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_ROUTE_35_NATIONAL_PARK_GATE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_ROUTE_35_NATIONAL_PARK_GATE_LOCAL_ID"
         }
       ]
     }

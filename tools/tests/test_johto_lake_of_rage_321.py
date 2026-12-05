@@ -29,7 +29,8 @@ CASES=[
  ('invert_spatial_allow_result','data/johto_east_runtime_300.asm','.allow\n    ld e, 0\n    ret','.allow\n    ld e, 1\n    ret','Lake_spatial_step_allow_and_block_return_codes'),
  ('invert_spatial_block_result','data/johto_east_runtime_300.asm','.block\n    ld e, 1\n    ret','.block\n    ld e, 0\n    ret','Lake_spatial_step_allow_and_block_return_codes'),
  ('skip_spatial_allow_branch','data/johto_east_runtime_300.asm','and a\n    jr z, .allow\n    cp 1','and a\n    jr z, .block\n    cp 1','Lake_spatial_step_branches_reach_named_outcomes'),
- ('premature_return_before_role_lookup','data/johto_east_runtime_300.asm','ret c\n    call JohtoEastSpatialRoleAhead','ret\n    call JohtoEastSpatialRoleAhead','Lake_spatial_step_role_call_and_decision_order'),
+ ('premature_return_before_role_lookup','data/johto_east_runtime_300.asm','ret c\n    call JohtoMtMortarRoute42Approach374L','ret\n    call JohtoMtMortarRoute42Approach374L','Lake_spatial_step_role_call_and_decision_order'),
+ ('mortar_exception_wrong_map','data/johto_east_runtime_300.asm','cp JOHTO_ROUTE_42_LOCAL_ID\n    jr nz, .deny','cp JOHTO_LAKE_OF_RAGE_LOCAL_ID\n    jr nz, .deny','Lake_Mortar_exception_Route42_only'),
  ('ignore_role_grid_result','data/johto_east_runtime_300.asm','call JohtoEastSpatialRoleAhead\n    ld a, e','call JohtoEastSpatialRoleAhead\n    xor a','Lake_spatial_step_role_call_and_decision_order'),
 ]
 

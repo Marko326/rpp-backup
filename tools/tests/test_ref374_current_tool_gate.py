@@ -21,7 +21,13 @@ def test_current_gate_runs_real_source_checks_including_warp_and_waterfall(monke
 
     monkeypatch.setattr(gate, 'run_command', record)
     assert gate.main(['--skip-pytest']) == 0
-    assert len(observed) == 46
+    assert len(observed) == 64
+    for tool in (
+        'tools/johto_ecruteak_402a.py', 'tools/johto_olivine_403a.py',
+        'tools/johto_cianwood_404a.py', 'tools/johto_mahogany_405a.py',
+        'tools/johto_blackthorn_406a.py', 'tools/johto_park_contest_407a.py',
+    ):
+        assert any(tool in command for _, command in observed), tool
     assert any("tools/johto_tin_tower_388_source.py" in command for _, command in observed)
     assert any("tools/johto_sprout_tower_387a.py" in command for _, command in observed)
     assert any("tools/johto_silver_cave_385d_alignment.py" in command for _, command in observed)

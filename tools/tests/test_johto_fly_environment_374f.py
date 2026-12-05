@@ -20,7 +20,15 @@ def test_all_active_johto_fly_environment_flags():
     checks, outdoors, indoors = audit(ROOT, gold=gold_root())
     assert checks >= 10
     assert outdoors >= 31 and indoors >= 51
-    assert outdoors + indoors == len(read_active_maps(ROOT))
+    maps = read_active_maps(ROOT)
+    assert outdoors + indoors == len(maps)
+    # Gold declares both ports ROUTE (the map macro's sixth field is the
+    # phone-service flag, not Fly permission); retain the original outdoor gate.
+    runtime = (ROOT / 'engine/johto_pilot_runtime.asm').read_text()
+    profile_rows = [line for line in runtime.split('JohtoPilotMapProfiles::', 1)[1].split('JohtoPilotMapProfilesEnd::', 1)[0].splitlines()
+                    if line.strip().startswith('johto_map_profile')]
+    assert [maps[i]['map'] for i in (156, 158)] == ['OlivinePort', 'VermilionPort']
+    assert [profile_rows[i].split('johto_map_profile', 1)[1].strip()[0] for i in (156, 158)] == ['1', '1']
 
 
 def test_fly_permission_negative_mutations():

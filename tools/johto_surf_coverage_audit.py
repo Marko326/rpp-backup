@@ -134,6 +134,21 @@ def read_active_maps(root: Path) -> list[dict]:
     azalea = root/'data/johto_azalea_stage/runtime.asm'
     if azalea.is_file():
         labels.update(dict(re.findall(r'(?m)^(Johto\w+RuntimeBlocks)::\s*INCBIN\s+"(data/johto_azalea_stage/\w+\.gold\.blk)"',azalea.read_text())))
+    olivine403 = root/'data/johto_olivine_stage/runtime.asm'
+    if olivine403.exists():
+        labels.update(dict(re.findall(r'(?m)^(Johto\w+RuntimeBlocks)::\s*INCBIN\s+"(data/johto_olivine_stage/\w+\.gold\.blk)"', olivine403.read_text())))
+    cianwood404 = root/'data/johto_cianwood_stage/runtime.asm'
+    if cianwood404.exists():
+        labels.update(dict(re.findall(r'(?m)^(Johto\w+RuntimeBlocks)::\s*INCBIN\s+"(data/johto_cianwood_stage/\w+\.gold\.blk)"', cianwood404.read_text())))
+    mahogany405 = root/'data/johto_mahogany_stage/runtime.asm'
+    if mahogany405.exists():
+        labels.update(dict(re.findall(r'(?m)^(Johto\w+RuntimeBlocks)::\s*INCBIN\s+"(data/johto_mahogany_stage/\w+\.gold\.blk)"', mahogany405.read_text())))
+    blackthorn406 = root/'data/johto_blackthorn_stage/runtime.asm'
+    if blackthorn406.exists():
+        labels.update(dict(re.findall(r'(?m)^(Johto\w+RuntimeBlocks)::\s*INCBIN\s+"(data/johto_blackthorn_stage/\w+\.gold\.blk)"', blackthorn406.read_text())))
+    ecruteak402 = root/'data/johto_ecruteak_stage/runtime.asm'
+    if ecruteak402.exists():
+        labels.update(dict(re.findall(r'(?m)^(Johto\w+RuntimeBlocks)::\s*INCBIN\s+"(data/johto_ecruteak_stage/\w+\.gold\.blk)"', ecruteak402.read_text())))
     goldenrod401 = root/'data/johto_goldenrod_city_stage/runtime.asm'
     if goldenrod401.is_file():
         labels.update(dict(re.findall(r'(?m)^(Johto\w+RuntimeBlocks)::\s*INCBIN\s+"(data/johto_goldenrod_city_stage/\w+\.gold\.blk)"',goldenrod401.read_text())))
@@ -169,6 +184,10 @@ def read_active_maps(root: Path) -> list[dict]:
             exact_gold = False  # Compact/remapped house is not Gold byte-identical.
         else:
             raise ValueError(f'unexpected source block file: {block_path}')
+        if symbol == 'JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID':
+            if label != 'JohtoParkGoldBlocks' or name != 'NationalPark':
+                raise ValueError('contest map must share Gold park block resource')
+            name = 'NationalParkBugContest'
         out.append(dict(slot=slot, stable_id=id_defs[symbol], map=name,
                         source_asset=block_path, exact_gold=exact_gold))
     if len({r['stable_id'] for r in out}) != count or len({r['map'] for r in out}) != count:

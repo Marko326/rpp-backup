@@ -30,8 +30,8 @@ def test_current_activation_and_high_risk_arrivals_pass():
     result = audit(ROOT)
     assert result['status'] == 'PASS_SOURCE_ONLY', result['errors']
     assert result['passed'] >= 55
-    assert len(registered_routes((ROOT/PILOT).read_text())) ==612
-    assert len(active_ids((ROOT/ROSTER).read_text())) == 174
+    assert len(registered_routes((ROOT/PILOT).read_text())) == 763
+    assert len(active_ids((ROOT/ROSTER).read_text())) == 224
 
 
 def test_removing_real_bike_public_entry_fails():
@@ -101,9 +101,26 @@ def test_new_registered_warp_without_review_fails():
 
 
 def test_new_active_map_without_review_fails():
-    old = '57, 58, 109, JOHTO_INVALID_ACTIVE_SLOT'
-    new = f'57, 58, 109, {len(active_ids((ROOT/ROSTER).read_text()))}'
-    _fails('new_active_map_requires_field_and_arrival_review', _mutate(ROSTER, old, new))
+    src = (ROOT/ROSTER).read_text()
+    current = active_ids(src)
+    next_stable_id = max(current) + 1
+    next_slot = len(current)
+    row_base = next_stable_id & 0xf0
+    row_end = row_base + 15
+    row_tag = f'; ${row_base:02x}-${row_end:02x}'
+    lines = src.splitlines()
+    matches = [i for i, line in enumerate(lines) if row_tag in line.lower()]
+    assert len(matches) == 1, (row_tag, matches)
+    index = matches[0]
+    code, comment = lines[index].split(';', 1)
+    cells = [cell.strip() for cell in code.strip()[3:].split(',')]
+    assert len(cells) == 16
+    offset = next_stable_id & 0x0f
+    assert cells[offset] == 'JOHTO_INVALID_ACTIVE_SLOT'
+    cells[offset] = str(next_slot)
+    lines[index] = '\tdb ' + ', '.join(cells) + ' ;' + comment
+    _fails('new_active_map_requires_field_and_arrival_review',
+           {ROSTER: '\n'.join(lines) + '\n'})
 
 
 def test_neighbor_outside_door_stays_still():

@@ -42,21 +42,32 @@ def test_eastern_anchors_and_stable_indices():
 def test_active_marker_and_browse_only_alliance():
     fly = (ROOT / "engine/fly_town_map_helpers.asm").read_text()
     entries = rows(fly, "JohtoPilotTownMapEntries::", "JohtoPilotTownMapEntriesEnd::")
-    assert len(entries) == 174
+    assert len(entries) == 224
     assert entries[85:94] == [(116, 156, "JohtoPilotRoute27Name")] * 2 + [
         (108, 152, "JohtoPilotTohjoFallsName")] + [(100, 156, "JohtoPilotRoute26Name")] * 4 + [
         (84, 156, "JohtoPilotVictoryRoadName"), (72, 156, "JohtoPilotRoute23Name")]
     runtime = (ROOT / "engine/johto_pilot_runtime.asm").read_text()
     profiles = runtime.split("JohtoPilotMapProfiles::", 1)[1].split("JohtoPilotMapProfilesEnd::", 1)[0]
     ids = [int(v) for v in re.findall(r"johto_map_profile\s+[01],\s*(\d+),", profiles)]
-    assert len(ids) == 174 and ids[85:94] == [50, 50, 49, 48, 48, 48, 48, 47, 46]
+    assert len(ids) == 224 and ids[85:94] == [50, 50, 49, 48, 48, 48, 48, 47, 46]
     assert 44 not in ids[:101] and ids[94:101] == [45]*7 and entries[94:101] == [(60, 156, "JohtoPilotIndigoPlateauName")]*7
     assert ids[101:109] == [44]*8 and entries[101:109] == [(36, 156, "JohtoPilotSilverCave385BName")]*8
     assert ids[109:112] == [6]*3 and entries[109:112] == [(74, 93, "JohtoPilotSproutTower387AName")]*3
     assert ids[112:114] == [21]*2 and ids[114:124] == [22]*10
+    assert ids[200:224] == [21]*4 + [26]*6 + [25]*2 + [31]*4 + [34] + [36]*2 + [39]*4 + [18]
+    assert entries[200:224] == (
+        [(60, 76, "JohtoPilotEcruteakName")]*4
+        + [(76, 44, "JohtoPilotOlivineName")]*6
+        + [(64, 44, "JohtoPilotRoute39Name")]*2
+        + [(116, 28, "JohtoPilotCianwoodName")]*4
+        + [(60, 116, "JohtoPilotMahoganyName")]
+        + [(44, 116, "JohtoPilotLakeOfRageName")]*2
+        + [(60, 140, "JohtoPilotBlackthornName")]*4
+        + [(76, 60, "JohtoPilotNationalParkName")]
+    )
     constants = (ROOT / "constants/region_map_constants.asm").read_text()
     assert re.search(r"DEF JOHTO_TOWNMAP_LANDMARK_COUNT EQU 51\b", constants)
-    assert re.search(r"DEF NUM_JOHTO_ACTIVE_MAPS EQU 165\b", constants)
+    assert re.search(r"DEF NUM_JOHTO_ACTIVE_MAPS EQU 224\b", constants)
 
 
 def test_browse_legend_fits_and_save_name_stays_flat():
