@@ -34,7 +34,9 @@ ASSERT BANK(JohtoLakeOfRageRuntimeHeader) == BANK(JohtoLakeOfRageRuntimeObjects)
 
 JohtoLakeOfRageRuntimeObjects::
     db $05 ; Gold Johto border block
-    db 0 ; house doors stay collision-solid until their indoor maps are audited/registered
+    db 2 ; Gold houses, exact directional door gateway 405A
+    db 3, 7, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 31, 27, 0, JOHTO_REGISTERED_WARP_SELECTOR
     db 2 ; safe Gold signs only; hidden items/story BG events remain deferred
     db 27, 21, 1
     db 31, 25, 2

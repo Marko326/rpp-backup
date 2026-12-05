@@ -92,7 +92,7 @@ ASSERT JohtoEcruteakHeaderEnd - JohtoEcruteakRuntimeHeader == 45
 JohtoEcruteakTextPointers:
 JohtoEcruteakRuntimeObjects::
     db $05
-    db 11 ; existing Warps plus Gold gym entrance
+    db 15 ; preserve ordinals 0–10; four Gold interiors appended
     db 18, 0, 2, JOHTO_REGISTERED_WARP_SELECTOR
     db 19, 0, 3, JOHTO_REGISTERED_WARP_SELECTOR
     db 26, 35, 0, JOHTO_REGISTERED_WARP_SELECTOR
@@ -104,6 +104,10 @@ JohtoEcruteakRuntimeObjects::
     db 3, 20, 1, JOHTO_REGISTERED_WARP_SELECTOR
     db 7, 37, 0, JOHTO_REGISTERED_WARP_SELECTOR
     db 27, 6, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold gym door REF-396A
+    db 21, 5, 0, JOHTO_REGISTERED_WARP_SELECTOR ; EcruteakLugiaSpeechHouse
+    db 21, 23, 0, JOHTO_REGISTERED_WARP_SELECTOR ; DanceTheater
+    db 21, 29, 1, JOHTO_REGISTERED_WARP_SELECTOR ; EcruteakMart
+    db 27, 13, 0, JOHTO_REGISTERED_WARP_SELECTOR ; EcruteakItemfinderHouse
     db 0
     db 0
 

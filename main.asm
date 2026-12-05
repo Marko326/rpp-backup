@@ -3368,9 +3368,10 @@ INCLUDE "engine/overworld/kanto_header_lookup.asm"
 SECTION "Johto Stable Map ID Lookup", ROMX, BANK[$41]
 INCLUDE "data/johto_stable_id_slots.asm"
 INCLUDE "engine/johto_region_state.asm"
-INCLUDE "data/johto_header_descriptors.asm"
 INCLUDE "engine/johto_pilot_runtime.asm"
-INCLUDE "engine/johto_pilot_warp_tiles.asm"
+
+SECTION "Relocated Johto Header Descriptors 406A", ROMX, BANK[$44]
+INCLUDE "data/johto_header_descriptors.asm"
 
 SECTION "Johto Gold Pilot Source Resources", ROMX, BANK[$42]
 INCLUDE "data/johto_pilot_source_resources.asm"
@@ -3388,6 +3389,10 @@ INCLUDE "data/johto_pilot_runtime_assets.asm"
 ; REF-401A: move the entire predef loader and its tables out of $43.
 SECTION "Relocated Tileset Header Loader", ROMX, BANK[$44]
 INCLUDE "engine/overworld/tileset_header.asm"
+
+; REF-404A: both callers use BANK(symbol) far calls; keep detector and table together.
+SECTION "Relocated Warp Tile Detector 404A", ROMX, BANK[$44]
+INCLUDE "engine/johto_pilot_warp_tiles.asm"
 
 ; P3-001: active pilot headers share Bank $43 with their runtime blocks.
 SECTION "Johto Pilot Active Map Headers", ROMX, BANK[$43]
@@ -3816,6 +3821,16 @@ INCLUDE "data/johto_violet_stage/runtime.asm"
 INCLUDE "data/johto_azalea_stage/runtime.asm"
 
 INCLUDE "data/johto_goldenrod_city_stage/runtime.asm"
+
+INCLUDE "data/johto_ecruteak_stage/runtime.asm"
+
+INCLUDE "data/johto_olivine_stage/runtime.asm"
+
+INCLUDE "data/johto_cianwood_stage/runtime.asm"
+
+INCLUDE "data/johto_mahogany_stage/runtime.asm"
+
+INCLUDE "data/johto_blackthorn_stage/runtime.asm"
 
 SECTION "Johto Goldenrod native atlas 401A", ROMX, BANK[$67]
 JohtoMagnetStation401AGFX:: INCBIN "data/johto_goldenrod_city_stage/train_station.gold_96tiles.bin"

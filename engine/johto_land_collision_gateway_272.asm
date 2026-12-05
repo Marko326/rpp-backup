@@ -31,6 +31,41 @@ JohtoOverworldSouthLandDecision::
     jp z, .newBark397A
     cp JOHTO_DAY_CARE_LOCAL_ID
     jp z, .newBark397A
+    cp JOHTO_BLACKTHORN_DRAGON_SPEECH_HOUSE_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_BLACKTHORN_EMYS_HOUSE_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_BLACKTHORN_MART_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_MOVE_DELETERS_HOUSE_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_LAKE_OF_RAGE_MAGIKARP_HOUSE_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_MANIAS_HOUSE_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_CIANWOOD_PHARMACY_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID
+    jr c, .notOlivineRange1403A
+    cp JOHTO_ROUTE_39_FARMHOUSE_LOCAL_ID + 1
+    jp c, .newBark397A
+.notOlivineRange1403A
+    cp JOHTO_ECRUTEAK_LUGIA_SPEECH_HOUSE_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_DANCE_THEATER_LOCAL_ID
+    jp z, .dance402A
+    cp JOHTO_ECRUTEAK_MART_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_ECRUTEAK_ITEMFINDER_HOUSE_LOCAL_ID
+    jp z, .newBark397A
     cp JOHTO_CHARCOAL_KILN_LOCAL_ID
     jp z, .newBark397A
     cp JOHTO_AZALEA_MART_LOCAL_ID
@@ -316,6 +351,8 @@ JohtoOverworldSouthLandDecision::
     jr z, .activeSouthMap
     cp JOHTO_ROUTE35_GOLDENROD_GATE_LOCAL_ID
     jr z, .activeSouthMap
+    cp JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID
+    jr z, .activeSouthMap
     cp JOHTO_NATIONAL_PARK_LOCAL_ID
     jr z, .activeSouthMap
     cp JOHTO_ROUTE_35_NATIONAL_PARK_GATE_LOCAL_ID
@@ -426,6 +463,19 @@ JohtoOverworldSouthLandDecision::
     jp nz, .allowJump
     callab JohtoTinLand388A
     ret
+.dance402A
+    ; REF-407C: Gold TryStep precedes TryJump. Walk on both stage stairs.
+    callab JohtoNewBarkLand397A
+    ld a, e
+    and a
+    ret z
+    callab HandleLedges
+    ld a, [wd736]
+    bit 6, a
+    jp nz, .allowJump
+    ld e, 1 ; HandleLedges may clobber E even when no hop starts.
+    ret
+
 .newBark397A
     callab JohtoNewBarkLand397A
     ret

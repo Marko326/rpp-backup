@@ -152,7 +152,9 @@ JohtoRoute38RuntimeObjects::
 
 JohtoRoute39RuntimeObjects::
     db $05
-    db 0 ; barn/farmhouse interiors remain sealed
+    db 2 ; Gold barn/farmhouse
+    db 3, 1, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 3, 5, 0, JOHTO_REGISTERED_WARP_SELECTOR
     db 3
     db 31, 5, 1
     db 5, 9, 2
@@ -161,12 +163,17 @@ JohtoRoute39RuntimeObjects::
 
 JohtoOlivineRuntimeObjects::
     db $35 ; Gold ocean border, not inland forest
-    db 5 ; existing Warps plus Gold gym entrance
+    db 10 ; keep original five active ordinals; append five Gold doors
     db 21, 13, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold Olivine #1 Center
     db 27, 29, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold Olivine #9 Lighthouse
     db 27, 19, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #10
     db 27, 20, 1, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #11
     db 11, 10, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold gym door REF-396A
+    db 11, 25, 0, JOHTO_REGISTERED_WARP_SELECTOR ; OLIVINE_TIMS_HOUSE
+    db 11, 29, 0, JOHTO_REGISTERED_WARP_SELECTOR ; OLIVINE_PUNISHMENT_SPEECH_HOUSE
+    db 15, 13, 0, JOHTO_REGISTERED_WARP_SELECTOR ; OLIVINE_GOOD_ROD_HOUSE
+    db 21, 7, 0, JOHTO_REGISTERED_WARP_SELECTOR ; OLIVINE_CAFE
+    db 17, 19, 1, JOHTO_REGISTERED_WARP_SELECTOR ; OLIVINE_MART
     db 6
     db 11, 17, 1
     db 24, 20, 2

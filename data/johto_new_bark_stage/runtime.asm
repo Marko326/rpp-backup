@@ -162,6 +162,52 @@ JohtoNewBarkGrid397A:
     jp z, .map148
     cp JOHTO_GOLDENROD_GAME_CORNER_LOCAL_ID
     jp z, .map156
+    cp JOHTO_ECRUTEAK_LUGIA_SPEECH_HOUSE_LOCAL_ID
+    jp z, .map161
+    cp JOHTO_DANCE_THEATER_LOCAL_ID
+    jp z, .map162
+    cp JOHTO_ECRUTEAK_MART_LOCAL_ID
+    jp z, .map163
+    cp JOHTO_ECRUTEAK_ITEMFINDER_HOUSE_LOCAL_ID
+    jp z, .map165
+    cp JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID
+    jp z, .map32
+    cp JOHTO_OLIVINE_HOUSE_BETA_LOCAL_ID
+    jp z, .map33
+    cp JOHTO_OLIVINE_PUNISHMENT_SPEECH_HOUSE_LOCAL_ID
+    jp z, .map34
+    cp JOHTO_OLIVINE_GOOD_ROD_HOUSE_LOCAL_ID
+    jp z, .map35
+    cp JOHTO_OLIVINE_CAFE_LOCAL_ID
+    jp z, .map36
+    cp JOHTO_OLIVINE_MART_LOCAL_ID
+    jp z, .map37
+    cp JOHTO_ROUTE_39_BARN_LOCAL_ID
+    jp z, .map38
+    cp JOHTO_ROUTE_39_FARMHOUSE_LOCAL_ID
+    jp z, .map39
+    cp JOHTO_MANIAS_HOUSE_LOCAL_ID
+    jp z, .map40
+    cp JOHTO_CIANWOOD_PHARMACY_LOCAL_ID
+    jp z, .map43
+    cp JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID
+    jp z, .map44
+    cp JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID
+    jp z, .map45
+    cp JOHTO_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE_LOCAL_ID
+    jp z, .map75
+    cp JOHTO_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE_LOCAL_ID
+    jp z, .map78
+    cp JOHTO_LAKE_OF_RAGE_MAGIKARP_HOUSE_LOCAL_ID
+    jp z, .map79
+    cp JOHTO_BLACKTHORN_DRAGON_SPEECH_HOUSE_LOCAL_ID
+    jp z, .map82
+    cp JOHTO_BLACKTHORN_EMYS_HOUSE_LOCAL_ID
+    jp z, .map83
+    cp JOHTO_BLACKTHORN_MART_LOCAL_ID
+    jp z, .map84
+    cp JOHTO_MOVE_DELETERS_HOUSE_LOCAL_ID
+    jp z, .map86
     cp JOHTO_DAY_CARE_LOCAL_ID
     jp z, .map157
     and a
@@ -296,6 +342,121 @@ JohtoNewBarkGrid397A:
     ld de, $0a08
     scf
     ret
+.map161
+    ld hl, JohtoEcruteakLugiaSpeechHouseRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map162
+    ld hl, JohtoDanceTheaterRuntimeRoles
+    ld de, $0c0e
+    scf
+    ret
+.map163
+    ld hl, JohtoEcruteakMartRuntimeRoles
+    ld de, $0c08
+    scf
+    ret
+.map165
+    ld hl, JohtoEcruteakItemfinderHouseRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map32
+    ld hl, JohtoOlivineTimsHouseRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map33
+    ld hl, JohtoOlivineHouseBetaRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map34
+    ld hl, JohtoOlivinePunishmentSpeechHouseRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map35
+    ld hl, JohtoOlivineGoodRodHouseRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map36
+    ld hl, JohtoOlivineCafeRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map37
+    ld hl, JohtoOlivineMartRuntimeRoles
+    ld de, $0c08
+    scf
+    ret
+.map38
+    ld hl, JohtoRoute39BarnRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map39
+    ld hl, JohtoRoute39FarmhouseRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map40
+    ld hl, JohtoManiasHouseRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map43
+    ld hl, JohtoCianwoodPharmacyRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map44
+    ld hl, JohtoCianwoodPhotoStudioRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map45
+    ld hl, JohtoCianwoodLugiaSpeechHouseRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map75
+    ld hl, JohtoMahoganyRedGyaradosSpeechHouseRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map78
+    ld hl, JohtoLakeOfRageHiddenPowerHouseRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map79
+    ld hl, JohtoLakeOfRageMagikarpHouseRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map82
+    ld hl, JohtoBlackthornDragonSpeechHouseRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map83
+    ld hl, JohtoBlackthornEmysHouseRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map84
+    ld hl, JohtoBlackthornMartRuntimeRoles
+    ld de, $0c08
+    scf
+    ret
+.map86
+    ld hl, JohtoMoveDeletersHouseRuntimeRoles
+    ld de, $0808
+    scf
+    ret
 JohtoNewBarkTarget397A:
     call JohtoNewBarkGrid397A
     ret nc
@@ -409,6 +570,8 @@ JohtoNewBarkLand397A::
     and a
     jr nz, .blocked
     call JohtoNewBarkCurrentRole397A
+    ; REF-407C: Gold HOP_DOWN is land. Adjacent WALL blocks the step;
+    ; Dance Theater's gateway then tries a coordinate-guarded hop.
     cp 16 ; UP_WALL: no upward departure
     jr nz, .target401A
     ld a, [wPlayerDirection]
@@ -425,6 +588,8 @@ JohtoNewBarkLand397A::
     cp 3 ; DOWN carpet
     jr z, .allowed
     cp 14 ; LEFT carpet
+    jr z, .allowed
+    cp 17 ; HOP_DOWN: takeoff is passable, including approach stairs
     jr z, .allowed
     cp 16 ; UP_WALL: no downward entry
     jr nz, .blocked

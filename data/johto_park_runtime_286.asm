@@ -89,3 +89,27 @@ JohtoParkLocalScript::
 ASSERT BANK(JohtoParkLocalScript) == BANK(JohtoParkRuntimeHeader)
 ASSERT BANK(JohtoParkLocalScript) == BANK(JohtoParkSouthGateRuntimeHeader)
 ASSERT BANK(JohtoParkLocalScript) == BANK(JohtoParkEastGateRuntimeHeader)
+
+; REF-407A: Gold contest map shares park blocks, tileset and geometry.
+; No ordinary ingress: contest state/weekday/party/timer are not implemented.
+; All four original outward carpets remain usable if this map is loaded.
+JohtoParkContestRuntimeHeader::
+    db JOHTO_PARK
+    db JOHTO_NATIONAL_PARK_HEIGHT, JOHTO_NATIONAL_PARK_WIDTH
+    dw JohtoParkBlocks
+    dw JohtoParkTextPointers
+    dw JohtoParkLocalScript
+    db 0
+    dw JohtoParkContestRuntimeObjects
+ASSERT @ - JohtoParkContestRuntimeHeader == 12
+JohtoParkContestRuntimeObjects::
+    db $00
+    db 4
+    db 18, 33, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 19, 33, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 47, 10, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 47, 11, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 0
+    db 0
+ASSERT BANK(JohtoParkLocalScript) == BANK(JohtoParkContestRuntimeHeader)
+ASSERT BANK(JohtoParkBlocks) == BANK(JohtoParkContestRuntimeHeader)

@@ -41,11 +41,15 @@ ASSERT BANK(JohtoBlackthornRuntimeHeader) == BANK(JohtoRoute44Blocks)
 ASSERT BANK(JohtoBlackthornRuntimeHeader) == BANK(JohtoBlackthornSouthRoute45Preview)
 JohtoBlackthornRuntimeObjects::
     db $71 ; Gold BlackthornCity map_attributes border: rock, not $05 trees
-    db 4 ; existing Warps plus Gold gym entrance
+    db 8 ; preserve center, cave, den and gym ordinals; append Gold interiors
     db 29, 21, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #5 -> center left carpet
     db 9, 36, 1, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #7 -> IcePath1F #2
     db 1, 20, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #8 -> Dragon Den 1F #1
     db 11, 18, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold gym door REF-396A
+    db 21, 13, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold interior 406A
+    db 23, 29, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold interior 406A
+    db 29, 15, 1, JOHTO_REGISTERED_WARP_SELECTOR ; Gold interior 406A
+    db 31, 9, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold interior 406A
     db 0 ; no signs
     db 0 ; no people, scripted scenes or plot
 JohtoBlackthornTextPointers:

@@ -4,8 +4,10 @@ HandleLedges:
 	ret nz
     ld a, [wCurRegion]
     cp MAP_REGION_JOHTO
-    jr nz, .original385B
+    jp nz, .original385B
     ld a, [wCurLocalMapID]
+    cp JOHTO_DANCE_THEATER_LOCAL_ID
+    jp z, .danceTakeoff402A
     cp JOHTO_TIN_TOWER_3F_LOCAL_ID
     jp z, .tinTakeoff0388A
     cp JOHTO_TIN_TOWER_4F_LOCAL_ID
@@ -41,6 +43,9 @@ HandleLedges:
     jp .ruinsCoordinateHopLookup
 .tinTakeoff6388A
     ld hl, JohtoTinHops6388A
+    jp .ruinsCoordinateHopLookup
+.danceTakeoff402A
+    ld hl, JohtoDanceTheaterGoldHops402A
     jp .ruinsCoordinateHopLookup
 .notTinTakeoff388A
     cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
@@ -403,6 +408,8 @@ JohtoSouthHopLandingGuard::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_DANCE_THEATER_LOCAL_ID
+    jp z, .danceLanding402A
     cp JOHTO_TIN_TOWER_3F_LOCAL_ID
     jp z, .tinLanding0388A
     cp JOHTO_TIN_TOWER_4F_LOCAL_ID
@@ -438,6 +445,9 @@ JohtoSouthHopLandingGuard::
     jp .scan
 .tinLanding6388A
     ld hl, JohtoTinHops6388A
+    jp .scan
+.danceLanding402A
+    ld hl, JohtoDanceTheaterGoldHops402A
     jp .scan
 .notTinLanding388A
     cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID
@@ -874,6 +884,19 @@ JohtoRoute37GoldHops:
     db 5, 6, PLAYER_DIR_DOWN
     db 8, 6, PLAYER_DIR_DOWN
     db 9, 6, PLAYER_DIR_DOWN
+    db $ff
+; REF-407C: ten blocked south-facing steps may hop; X=1/10 are stairs.
+JohtoDanceTheaterGoldHops402A:
+    db 0, 3, PLAYER_DIR_DOWN
+    db 2, 3, PLAYER_DIR_DOWN
+    db 3, 3, PLAYER_DIR_DOWN
+    db 4, 3, PLAYER_DIR_DOWN
+    db 5, 3, PLAYER_DIR_DOWN
+    db 6, 3, PLAYER_DIR_DOWN
+    db 7, 3, PLAYER_DIR_DOWN
+    db 8, 3, PLAYER_DIR_DOWN
+    db 9, 3, PLAYER_DIR_DOWN
+    db 11, 3, PLAYER_DIR_DOWN
     db $ff
 JohtoEcruteakGoldHops:
     db 4, 10, PLAYER_DIR_DOWN

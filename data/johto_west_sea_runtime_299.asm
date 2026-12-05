@@ -124,9 +124,13 @@ JohtoRoute41RuntimeObjects::
 
 JohtoCianwoodRuntimeObjects::
     db $35 ; Gold coastal water border
-    db 2 ; existing Warps plus Gold gym entrance
+    db 6 ; preserve original center and gym ordinals; append four Gold doors
     db 43, 23, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold Cianwood #3 Center
     db 43, 8, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold gym door REF-396A
+    db 41, 17, 0, JOHTO_REGISTERED_WARP_SELECTOR ; MANIAS_HOUSE
+    db 47, 15, 0, JOHTO_REGISTERED_WARP_SELECTOR ; CIANWOOD_PHARMACY
+    db 31, 9, 0, JOHTO_REGISTERED_WARP_SELECTOR ; CIANWOOD_PHOTO_STUDIO
+    db 37, 15, 0, JOHTO_REGISTERED_WARP_SELECTOR ; CIANWOOD_LUGIA_SPEECH_HOUSE
     db 5
     db 34, 20, 1
     db 45, 7, 2

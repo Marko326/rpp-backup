@@ -20,6 +20,8 @@ JohtoSouthPortalAfterStep::
     jp z, .route35Gate
     cp JOHTO_ROUTE_35_LOCAL_ID
     jp z, .route35
+    cp JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID
+    jp z, .park
     cp JOHTO_NATIONAL_PARK_LOCAL_ID
     jp z, .park
     cp JOHTO_ROUTE_35_NATIONAL_PARK_GATE_LOCAL_ID
@@ -619,6 +621,8 @@ JohtoSouthPortalBeforeStep::
     jp z, .route35Gate
     cp JOHTO_ROUTE_35_LOCAL_ID
     jp z, .route35
+    cp JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID
+    jp z, .park
     cp JOHTO_NATIONAL_PARK_LOCAL_ID
     jp z, .park
     cp JOHTO_ROUTE_35_NATIONAL_PARK_GATE_LOCAL_ID

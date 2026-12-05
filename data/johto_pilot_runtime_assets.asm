@@ -7,7 +7,7 @@ ASSERT JOHTO_PILOT == 28
 ; P5-002 activates five source-audited outdoor maps; other stable IDs remain gated.
 ASSERT JOHTO_NEW_BARK_LOCAL_ID == 0
 ASSERT JOHTO_ROUTE_29_LOCAL_ID == 1
-ASSERT NUM_JOHTO_ACTIVE_MAPS == 200
+ASSERT NUM_JOHTO_ACTIVE_MAPS == 224
 
 JohtoPilot_GFX:: INCBIN "gfx/tilesets/johto.2bpp"
 JohtoPilot_Block:: INCBIN "gfx/blocksets/johto.bst"
@@ -886,6 +886,102 @@ JohtoDayCareRuntimeDescriptor::
     db JOHTO_DAY_CARE_LOCAL_ID, JOHTO_SILVER_HOUSE, 5, 4
     dw JohtoDayCareRuntimeBlocks
     db BANK(JohtoDayCareRuntimeBlocks)
+JohtoEcruteakLugiaSpeechHouseRuntimeDescriptor::
+    db JOHTO_ECRUTEAK_LUGIA_SPEECH_HOUSE_LOCAL_ID, JOHTO_TRADITIONAL_HOUSE, 4, 4
+    dw JohtoEcruteakLugiaSpeechHouseRuntimeBlocks
+    db BANK(JohtoEcruteakLugiaSpeechHouseRuntimeBlocks)
+JohtoDanceTheaterRuntimeDescriptor::
+    db JOHTO_DANCE_THEATER_LOCAL_ID, JOHTO_TRADITIONAL_HOUSE, 6, 7
+    dw JohtoDanceTheaterRuntimeBlocks
+    db BANK(JohtoDanceTheaterRuntimeBlocks)
+JohtoEcruteakMartRuntimeDescriptor::
+    db JOHTO_ECRUTEAK_MART_LOCAL_ID, JOHTO_DEPT_STORE, 6, 4
+    dw JohtoEcruteakMartRuntimeBlocks
+    db BANK(JohtoEcruteakMartRuntimeBlocks)
+JohtoEcruteakItemfinderHouseRuntimeDescriptor::
+    db JOHTO_ECRUTEAK_ITEMFINDER_HOUSE_LOCAL_ID, JOHTO_TRADITIONAL_HOUSE, 4, 4
+    dw JohtoEcruteakItemfinderHouseRuntimeBlocks
+    db BANK(JohtoEcruteakItemfinderHouseRuntimeBlocks)
+JohtoOlivineTimsHouseRuntimeDescriptor::
+    db JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoOlivineTimsHouseRuntimeBlocks
+    db BANK(JohtoOlivineTimsHouseRuntimeBlocks)
+JohtoOlivineHouseBetaRuntimeDescriptor::
+    db JOHTO_OLIVINE_HOUSE_BETA_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoOlivineHouseBetaRuntimeBlocks
+    db BANK(JohtoOlivineHouseBetaRuntimeBlocks)
+JohtoOlivinePunishmentSpeechHouseRuntimeDescriptor::
+    db JOHTO_OLIVINE_PUNISHMENT_SPEECH_HOUSE_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoOlivinePunishmentSpeechHouseRuntimeBlocks
+    db BANK(JohtoOlivinePunishmentSpeechHouseRuntimeBlocks)
+JohtoOlivineGoodRodHouseRuntimeDescriptor::
+    db JOHTO_OLIVINE_GOOD_ROD_HOUSE_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoOlivineGoodRodHouseRuntimeBlocks
+    db BANK(JohtoOlivineGoodRodHouseRuntimeBlocks)
+JohtoOlivineCafeRuntimeDescriptor::
+    db JOHTO_OLIVINE_CAFE_LOCAL_ID, JOHTO_GAME_CORNER, 4, 4
+    dw JohtoOlivineCafeRuntimeBlocks
+    db BANK(JohtoOlivineCafeRuntimeBlocks)
+JohtoOlivineMartRuntimeDescriptor::
+    db JOHTO_OLIVINE_MART_LOCAL_ID, JOHTO_DEPT_STORE, 6, 4
+    dw JohtoOlivineMartRuntimeBlocks
+    db BANK(JohtoOlivineMartRuntimeBlocks)
+JohtoRoute39BarnRuntimeDescriptor::
+    db JOHTO_ROUTE_39_BARN_LOCAL_ID, JOHTO_TRADITIONAL_HOUSE, 4, 4
+    dw JohtoRoute39BarnRuntimeBlocks
+    db BANK(JohtoRoute39BarnRuntimeBlocks)
+JohtoRoute39FarmhouseRuntimeDescriptor::
+    db JOHTO_ROUTE_39_FARMHOUSE_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoRoute39FarmhouseRuntimeBlocks
+    db BANK(JohtoRoute39FarmhouseRuntimeBlocks)
+JohtoManiasHouseRuntimeDescriptor::
+    db JOHTO_MANIAS_HOUSE_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoManiasHouseRuntimeBlocks
+    db BANK(JohtoManiasHouseRuntimeBlocks)
+JohtoCianwoodPharmacyRuntimeDescriptor::
+    db JOHTO_CIANWOOD_PHARMACY_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoCianwoodPharmacyRuntimeBlocks
+    db BANK(JohtoCianwoodPharmacyRuntimeBlocks)
+JohtoCianwoodPhotoStudioRuntimeDescriptor::
+    db JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoCianwoodPhotoStudioRuntimeBlocks
+    db BANK(JohtoCianwoodPhotoStudioRuntimeBlocks)
+JohtoCianwoodLugiaSpeechHouseRuntimeDescriptor::
+    db JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoCianwoodLugiaSpeechHouseRuntimeBlocks
+    db BANK(JohtoCianwoodLugiaSpeechHouseRuntimeBlocks)
+JohtoMahoganyRedGyaradosSpeechHouseRuntimeDescriptor::
+    db JOHTO_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoMahoganyRedGyaradosSpeechHouseRuntimeBlocks
+    db BANK(JohtoMahoganyRedGyaradosSpeechHouseRuntimeBlocks)
+JohtoLakeOfRageHiddenPowerHouseRuntimeDescriptor::
+    db JOHTO_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoLakeOfRageHiddenPowerHouseRuntimeBlocks
+    db BANK(JohtoLakeOfRageHiddenPowerHouseRuntimeBlocks)
+JohtoLakeOfRageMagikarpHouseRuntimeDescriptor::
+    db JOHTO_LAKE_OF_RAGE_MAGIKARP_HOUSE_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoLakeOfRageMagikarpHouseRuntimeBlocks
+    db BANK(JohtoLakeOfRageMagikarpHouseRuntimeBlocks)
+JohtoBlackthornDragonSpeechHouseRuntimeDescriptor::
+    db JOHTO_BLACKTHORN_DRAGON_SPEECH_HOUSE_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoBlackthornDragonSpeechHouseRuntimeBlocks
+    db BANK(JohtoBlackthornDragonSpeechHouseRuntimeBlocks)
+JohtoBlackthornEmysHouseRuntimeDescriptor::
+    db JOHTO_BLACKTHORN_EMYS_HOUSE_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoBlackthornEmysHouseRuntimeBlocks
+    db BANK(JohtoBlackthornEmysHouseRuntimeBlocks)
+JohtoBlackthornMartRuntimeDescriptor::
+    db JOHTO_BLACKTHORN_MART_LOCAL_ID, JOHTO_DEPT_STORE, 6, 4
+    dw JohtoBlackthornMartRuntimeBlocks
+    db BANK(JohtoBlackthornMartRuntimeBlocks)
+JohtoMoveDeletersHouseRuntimeDescriptor::
+    db JOHTO_MOVE_DELETERS_HOUSE_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoMoveDeletersHouseRuntimeBlocks
+    db BANK(JohtoMoveDeletersHouseRuntimeBlocks)
+JohtoParkContestDescriptor::
+    db JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID, JOHTO_PARK, JOHTO_NATIONAL_PARK_WIDTH, JOHTO_NATIONAL_PARK_HEIGHT
+    dw JohtoParkBlocks
+    db BANK(JohtoParkBlocks)
 JohtoPilotRuntimeResourceDescriptorsEnd::
 ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_PILOT_RUNTIME_RECORD_SIZE
 
@@ -910,6 +1006,52 @@ JohtoPilotGetRuntimeResourceDescriptor::
     jp z, .goldenrod148401A
     cp JOHTO_GOLDENROD_GAME_CORNER_LOCAL_ID
     jp z, .goldenrod156401A
+    cp JOHTO_ECRUTEAK_LUGIA_SPEECH_HOUSE_LOCAL_ID
+    jp z, .ecruteak161402A
+    cp JOHTO_DANCE_THEATER_LOCAL_ID
+    jp z, .ecruteak162402A
+    cp JOHTO_ECRUTEAK_MART_LOCAL_ID
+    jp z, .ecruteak163402A
+    cp JOHTO_ECRUTEAK_ITEMFINDER_HOUSE_LOCAL_ID
+    jp z, .ecruteak165402A
+    cp JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID
+    jp z, .olivine32403A
+    cp JOHTO_OLIVINE_HOUSE_BETA_LOCAL_ID
+    jp z, .olivine33403A
+    cp JOHTO_OLIVINE_PUNISHMENT_SPEECH_HOUSE_LOCAL_ID
+    jp z, .olivine34403A
+    cp JOHTO_OLIVINE_GOOD_ROD_HOUSE_LOCAL_ID
+    jp z, .olivine35403A
+    cp JOHTO_OLIVINE_CAFE_LOCAL_ID
+    jp z, .olivine36403A
+    cp JOHTO_OLIVINE_MART_LOCAL_ID
+    jp z, .olivine37403A
+    cp JOHTO_ROUTE_39_BARN_LOCAL_ID
+    jp z, .olivine38403A
+    cp JOHTO_ROUTE_39_FARMHOUSE_LOCAL_ID
+    jp z, .olivine39403A
+    cp JOHTO_MANIAS_HOUSE_LOCAL_ID
+    jp z, .cianwood40404A
+    cp JOHTO_CIANWOOD_PHARMACY_LOCAL_ID
+    jp z, .cianwood43404A
+    cp JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID
+    jp z, .cianwood44404A
+    cp JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID
+    jp z, .cianwood45404A
+    cp JOHTO_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE_LOCAL_ID
+    jp z, .mahogany75405A
+    cp JOHTO_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE_LOCAL_ID
+    jp z, .mahogany78405A
+    cp JOHTO_LAKE_OF_RAGE_MAGIKARP_HOUSE_LOCAL_ID
+    jp z, .mahogany79405A
+    cp JOHTO_BLACKTHORN_DRAGON_SPEECH_HOUSE_LOCAL_ID
+    jp z, .blackthorn82406A
+    cp JOHTO_BLACKTHORN_EMYS_HOUSE_LOCAL_ID
+    jp z, .blackthorn83406A
+    cp JOHTO_BLACKTHORN_MART_LOCAL_ID
+    jp z, .blackthorn84406A
+    cp JOHTO_MOVE_DELETERS_HOUSE_LOCAL_ID
+    jp z, .blackthorn86406A
     cp JOHTO_DAY_CARE_LOCAL_ID
     jp z, .goldenrod157401A
     cp JOHTO_CHARCOAL_KILN_LOCAL_ID
@@ -1255,6 +1397,8 @@ JohtoPilotGetRuntimeResourceDescriptor::
     jp z, .route46
     cp JOHTO_ROUTE_29_ROUTE_46_GATE_LOCAL_ID
     jp z, .route2946Gate
+    cp JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID
+    jp z, .parkContest407A
     cp JOHTO_NATIONAL_PARK_LOCAL_ID
     jp z, .park
     cp JOHTO_ROUTE_35_NATIONAL_PARK_GATE_LOCAL_ID
@@ -1395,6 +1539,9 @@ JohtoPilotGetRuntimeResourceDescriptor::
     jp .valid
 .route2946Gate
     ld hl, JohtoRoute29Route46GateRuntimeDescriptor
+    jp .valid
+.parkContest407A
+    ld hl, JohtoParkContestDescriptor
     jp .valid
 .park
     ld hl, JohtoParkDescriptor
@@ -1555,6 +1702,99 @@ JohtoPilotGetRuntimeResourceDescriptor::
     ld hl, JohtoGoldenrodGameCornerRuntimeDescriptor
     ld d, BANK(JohtoGoldenrodGameCornerRuntimeDescriptor)
     ret
+.ecruteak161402A
+    ld hl, JohtoEcruteakLugiaSpeechHouseRuntimeDescriptor
+    ld d, BANK(JohtoEcruteakLugiaSpeechHouseRuntimeDescriptor)
+    ret
+.ecruteak162402A
+    ld hl, JohtoDanceTheaterRuntimeDescriptor
+    ld d, BANK(JohtoDanceTheaterRuntimeDescriptor)
+    ret
+.ecruteak163402A
+    ld hl, JohtoEcruteakMartRuntimeDescriptor
+    ld d, BANK(JohtoEcruteakMartRuntimeDescriptor)
+    ret
+.ecruteak165402A
+    ld hl, JohtoEcruteakItemfinderHouseRuntimeDescriptor
+    ld d, BANK(JohtoEcruteakItemfinderHouseRuntimeDescriptor)
+    ret
+.olivine32403A
+    ld hl, JohtoOlivineTimsHouseRuntimeDescriptor
+    ld d, BANK(JohtoOlivineTimsHouseRuntimeDescriptor)
+    ret
+.olivine33403A
+    ld hl, JohtoOlivineHouseBetaRuntimeDescriptor
+    ld d, BANK(JohtoOlivineHouseBetaRuntimeDescriptor)
+    ret
+.olivine34403A
+    ld hl, JohtoOlivinePunishmentSpeechHouseRuntimeDescriptor
+    ld d, BANK(JohtoOlivinePunishmentSpeechHouseRuntimeDescriptor)
+    ret
+.olivine35403A
+    ld hl, JohtoOlivineGoodRodHouseRuntimeDescriptor
+    ld d, BANK(JohtoOlivineGoodRodHouseRuntimeDescriptor)
+    ret
+.olivine36403A
+    ld hl, JohtoOlivineCafeRuntimeDescriptor
+    ld d, BANK(JohtoOlivineCafeRuntimeDescriptor)
+    ret
+.olivine37403A
+    ld hl, JohtoOlivineMartRuntimeDescriptor
+    ld d, BANK(JohtoOlivineMartRuntimeDescriptor)
+    ret
+.olivine38403A
+    ld hl, JohtoRoute39BarnRuntimeDescriptor
+    ld d, BANK(JohtoRoute39BarnRuntimeDescriptor)
+    ret
+.olivine39403A
+    ld hl, JohtoRoute39FarmhouseRuntimeDescriptor
+    ld d, BANK(JohtoRoute39FarmhouseRuntimeDescriptor)
+    ret
+.cianwood40404A
+    ld hl, JohtoManiasHouseRuntimeDescriptor
+    ld d, BANK(JohtoManiasHouseRuntimeDescriptor)
+    ret
+.cianwood43404A
+    ld hl, JohtoCianwoodPharmacyRuntimeDescriptor
+    ld d, BANK(JohtoCianwoodPharmacyRuntimeDescriptor)
+    ret
+.cianwood44404A
+    ld hl, JohtoCianwoodPhotoStudioRuntimeDescriptor
+    ld d, BANK(JohtoCianwoodPhotoStudioRuntimeDescriptor)
+    ret
+.cianwood45404A
+    ld hl, JohtoCianwoodLugiaSpeechHouseRuntimeDescriptor
+    ld d, BANK(JohtoCianwoodLugiaSpeechHouseRuntimeDescriptor)
+    ret
+.mahogany75405A
+    ld hl, JohtoMahoganyRedGyaradosSpeechHouseRuntimeDescriptor
+    ld d, BANK(JohtoMahoganyRedGyaradosSpeechHouseRuntimeDescriptor)
+    ret
+.mahogany78405A
+    ld hl, JohtoLakeOfRageHiddenPowerHouseRuntimeDescriptor
+    ld d, BANK(JohtoLakeOfRageHiddenPowerHouseRuntimeDescriptor)
+    ret
+.mahogany79405A
+    ld hl, JohtoLakeOfRageMagikarpHouseRuntimeDescriptor
+    ld d, BANK(JohtoLakeOfRageMagikarpHouseRuntimeDescriptor)
+    ret
+.blackthorn82406A
+    ld hl, JohtoBlackthornDragonSpeechHouseRuntimeDescriptor
+    ld d, BANK(JohtoBlackthornDragonSpeechHouseRuntimeDescriptor)
+    ret
+.blackthorn83406A
+    ld hl, JohtoBlackthornEmysHouseRuntimeDescriptor
+    ld d, BANK(JohtoBlackthornEmysHouseRuntimeDescriptor)
+    ret
+.blackthorn84406A
+    ld hl, JohtoBlackthornMartRuntimeDescriptor
+    ld d, BANK(JohtoBlackthornMartRuntimeDescriptor)
+    ret
+.blackthorn86406A
+    ld hl, JohtoMoveDeletersHouseRuntimeDescriptor
+    ld d, BANK(JohtoMoveDeletersHouseRuntimeDescriptor)
+    ret
+
 .goldenrod157401A
     ld hl, JohtoDayCareRuntimeDescriptor
     ld d, BANK(JohtoDayCareRuntimeDescriptor)

@@ -204,7 +204,7 @@ IsWarpTileInFrontOfPlayer:
 	and a
 	jr .done
 
-; IsPlayerStandingOnDoorTileOrWarpTile and its tileset pointers reside in Bank $41.
+; IsPlayerStandingOnDoorTileOrWarpTile and its tileset pointers reside in Bank $44 (REF-404A).
 
 PrintSafariZoneSteps:
 	ld a, [wCurMap]

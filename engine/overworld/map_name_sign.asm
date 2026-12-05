@@ -327,6 +327,52 @@ UpdateMapNameSign::
     jp z, .johtoGoldenrod148401A
     cp JOHTO_GOLDENROD_GAME_CORNER_LOCAL_ID
     jp z, .johtoGoldenrod156401A
+    cp JOHTO_ECRUTEAK_LUGIA_SPEECH_HOUSE_LOCAL_ID
+    jp z, .johtoEcruteak161402A
+    cp JOHTO_DANCE_THEATER_LOCAL_ID
+    jp z, .johtoEcruteak162402A
+    cp JOHTO_ECRUTEAK_MART_LOCAL_ID
+    jp z, .johtoEcruteak163402A
+    cp JOHTO_ECRUTEAK_ITEMFINDER_HOUSE_LOCAL_ID
+    jp z, .johtoEcruteak165402A
+    cp JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID
+    jp z, .johtoOlivine32403A
+    cp JOHTO_OLIVINE_HOUSE_BETA_LOCAL_ID
+    jp z, .johtoOlivine33403A
+    cp JOHTO_OLIVINE_PUNISHMENT_SPEECH_HOUSE_LOCAL_ID
+    jp z, .johtoOlivine34403A
+    cp JOHTO_OLIVINE_GOOD_ROD_HOUSE_LOCAL_ID
+    jp z, .johtoOlivine35403A
+    cp JOHTO_OLIVINE_CAFE_LOCAL_ID
+    jp z, .johtoOlivine36403A
+    cp JOHTO_OLIVINE_MART_LOCAL_ID
+    jp z, .johtoOlivine37403A
+    cp JOHTO_ROUTE_39_BARN_LOCAL_ID
+    jp z, .johtoOlivine38403A
+    cp JOHTO_ROUTE_39_FARMHOUSE_LOCAL_ID
+    jp z, .johtoOlivine39403A
+    cp JOHTO_MANIAS_HOUSE_LOCAL_ID
+    jp z, .johtoCianwood40404A
+    cp JOHTO_CIANWOOD_PHARMACY_LOCAL_ID
+    jp z, .johtoCianwood43404A
+    cp JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID
+    jp z, .johtoCianwood44404A
+    cp JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID
+    jp z, .johtoCianwood45404A
+    cp JOHTO_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE_LOCAL_ID
+    jp z, .johtoMahoganyHouse75405A
+    cp JOHTO_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE_LOCAL_ID
+    jp z, .johtoMahoganyHouse78405A
+    cp JOHTO_LAKE_OF_RAGE_MAGIKARP_HOUSE_LOCAL_ID
+    jp z, .johtoMahoganyHouse79405A
+    cp JOHTO_BLACKTHORN_DRAGON_SPEECH_HOUSE_LOCAL_ID
+    jp z, .johtoBlackthornHouse82406A
+    cp JOHTO_BLACKTHORN_EMYS_HOUSE_LOCAL_ID
+    jp z, .johtoBlackthornHouse83406A
+    cp JOHTO_BLACKTHORN_MART_LOCAL_ID
+    jp z, .johtoBlackthornHouse84406A
+    cp JOHTO_MOVE_DELETERS_HOUSE_LOCAL_ID
+    jp z, .johtoBlackthornHouse86406A
     cp JOHTO_DAY_CARE_LOCAL_ID
     jp z, .johtoGoldenrod157401A
     cp JOHTO_CHERRYGROVE_MART_LOCAL_ID
@@ -667,6 +713,8 @@ UpdateMapNameSign::
 	jp z, .johtoRoute45
 	cp JOHTO_ROUTE_46_LOCAL_ID
 	jp z, .johtoRoute46
+	cp JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID
+	jp z, .johtoPark
 	cp JOHTO_NATIONAL_PARK_LOCAL_ID
 	jp z, .johtoPark
 	; A neutral gate reached by Continue has no outdoor source saved
@@ -836,6 +884,121 @@ UpdateMapNameSign::
 
 .johtoGoldenrod156401A
     ld hl, .JohtoGoldenrod156401AName
+    ld b, 0
+    ret
+
+.johtoEcruteak161402A
+    ld hl, .JohtoEcruteak161402AName
+    ld b, 0
+    ret
+
+.johtoEcruteak162402A
+    ld hl, .JohtoEcruteak162402AName
+    ld b, 0
+    ret
+
+.johtoEcruteak163402A
+    ld hl, .JohtoEcruteak163402AName
+    ld b, 0
+    ret
+
+.johtoEcruteak165402A
+    ld hl, .JohtoEcruteak165402AName
+    ld b, 0
+    ret
+
+.johtoOlivine32403A
+    ld hl, .JohtoOlivine32403AName
+    ld b, 0
+    ret
+
+.johtoOlivine33403A
+    ld hl, .JohtoOlivine33403AName
+    ld b, 0
+    ret
+
+.johtoOlivine34403A
+    ld hl, .JohtoOlivine34403AName
+    ld b, 0
+    ret
+
+.johtoOlivine35403A
+    ld hl, .JohtoOlivine35403AName
+    ld b, 0
+    ret
+
+.johtoOlivine36403A
+    ld hl, .JohtoOlivine36403AName
+    ld b, 0
+    ret
+
+.johtoOlivine37403A
+    ld hl, .JohtoOlivine37403AName
+    ld b, 0
+    ret
+
+.johtoOlivine38403A
+    ld hl, .JohtoOlivine38403AName
+    ld b, 0
+    ret
+
+.johtoOlivine39403A
+    ld hl, .JohtoOlivine39403AName
+    ld b, 0
+    ret
+
+.johtoCianwood40404A
+    ld hl, .JohtoCianwood40404AName
+    ld b, 0
+    ret
+
+.johtoCianwood43404A
+    ld hl, .JohtoCianwood43404AName
+    ld b, 0
+    ret
+
+.johtoCianwood44404A
+    ld hl, .JohtoCianwood44404AName
+    ld b, 0
+    ret
+
+.johtoCianwood45404A
+    ld hl, .JohtoCianwood45404AName
+    ld b, 0
+    ret
+
+.johtoMahoganyHouse75405A
+    ld hl, .JohtoMahoganyHouse75405AName
+    ld b, 0
+    ret
+
+.johtoMahoganyHouse78405A
+    ld hl, .JohtoMahoganyHouse78405AName
+    ld b, 0
+    ret
+
+.johtoMahoganyHouse79405A
+    ld hl, .JohtoMahoganyHouse79405AName
+    ld b, 0
+    ret
+
+.johtoBlackthornHouse82406A
+    ld hl, .JohtoBlackthornHouse82406AName
+    ld b, 0
+    ret
+
+.johtoBlackthornHouse83406A
+    ld hl, .JohtoBlackthornHouse83406AName
+    ld b, 0
+    ret
+
+.johtoBlackthornHouse84406A
+    ld hl, .JohtoBlackthornHouse84406AName
+    ld b, 0
+    ret
+
+.johtoBlackthornHouse86406A
+    ld hl, .JohtoBlackthornHouse86406AName
     ld b, 0
     ret
 
@@ -2178,6 +2341,29 @@ UpdateMapNameSign::
 .JohtoGoldenrod147401AName: db "PP House@"
 .JohtoGoldenrod148401AName: db "Name Rater@"
 .JohtoGoldenrod156401AName: db "Game Corner@"
+.JohtoEcruteak161402AName: db "Lugia Speech House@"
+.JohtoEcruteak162402AName: db "Dance Theater@"
+.JohtoEcruteak163402AName: db "Ecruteak Mart@"
+.JohtoEcruteak165402AName: db "Itemfinder House@"
+.JohtoOlivine32403AName: db "Tim's House@"
+.JohtoOlivine33403AName: db "Unused House@"
+.JohtoOlivine34403AName: db "Speech House@"
+.JohtoOlivine35403AName: db "Good Rod House@"
+.JohtoOlivine36403AName: db "Olivine Cafe@"
+.JohtoOlivine37403AName: db "Olivine Mart@"
+.JohtoOlivine38403AName: db "Moomoo Barn@"
+.JohtoOlivine39403AName: db "Moomoo Farmhouse@"
+.JohtoCianwood40404AName: db "Mania's House@"
+.JohtoCianwood43404AName: db "Pharmacy@"
+.JohtoCianwood44404AName: db "Photo Studio@"
+.JohtoCianwood45404AName: db "Speech House@"
+.JohtoMahoganyHouse75405AName: db "Speech House@"
+.JohtoMahoganyHouse78405AName: db "Hidden Power House@"
+.JohtoMahoganyHouse79405AName: db "Magikarp House@"
+.JohtoBlackthornHouse82406AName: db "Dragon Speech Hse@"
+.JohtoBlackthornHouse83406AName: db "Emy's House@"
+.JohtoBlackthornHouse84406AName: db "Mart@"
+.JohtoBlackthornHouse86406AName: db "Move Deleter House@"
 .JohtoGoldenrod157401AName: db "Day Care@"
 .JohtoCherry122398AName: db "Cherrygrove Mart@"
 .JohtoCherry124398AName: db "Gym Speech House@"

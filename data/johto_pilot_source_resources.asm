@@ -4,7 +4,7 @@
 ; dispatcher (the Route31/Violet outdoor seam is preview-only; the gate uses
 ; registered Warps). Runtime blocks and headers remain separate in bank $43.
 ; Format: region (1), stable ID (1), width (1), height (1), source .blk ptr (2), ROM bank (1).
-DEF JOHTO_PILOT_SOURCE_COUNT EQU 200
+DEF JOHTO_PILOT_SOURCE_COUNT EQU 224
 DEF JOHTO_PILOT_SOURCE_RECORD_BYTES EQU 7
 DEF JOHTO_PILOT_SOURCE_CONNECTION_COUNT EQU 58
 DEF JOHTO_PILOT_CONNECTION_BYTES EQU 5
@@ -744,6 +744,78 @@ JohtoPilotSourceRecords::
     db MAP_REGION_JOHTO, JOHTO_DAY_CARE_LOCAL_ID, 5, 4
     dw JohtoDayCareRuntimeBlocks
     db BANK(JohtoDayCareRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_LUGIA_SPEECH_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoEcruteakLugiaSpeechHouseRuntimeBlocks
+    db BANK(JohtoEcruteakLugiaSpeechHouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_DANCE_THEATER_LOCAL_ID, 6, 7
+    dw JohtoDanceTheaterRuntimeBlocks
+    db BANK(JohtoDanceTheaterRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_MART_LOCAL_ID, 6, 4
+    dw JohtoEcruteakMartRuntimeBlocks
+    db BANK(JohtoEcruteakMartRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_ITEMFINDER_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoEcruteakItemfinderHouseRuntimeBlocks
+    db BANK(JohtoEcruteakItemfinderHouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoOlivineTimsHouseRuntimeBlocks
+    db BANK(JohtoOlivineTimsHouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_HOUSE_BETA_LOCAL_ID, 4, 4
+    dw JohtoOlivineHouseBetaRuntimeBlocks
+    db BANK(JohtoOlivineHouseBetaRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_PUNISHMENT_SPEECH_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoOlivinePunishmentSpeechHouseRuntimeBlocks
+    db BANK(JohtoOlivinePunishmentSpeechHouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_GOOD_ROD_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoOlivineGoodRodHouseRuntimeBlocks
+    db BANK(JohtoOlivineGoodRodHouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_CAFE_LOCAL_ID, 4, 4
+    dw JohtoOlivineCafeRuntimeBlocks
+    db BANK(JohtoOlivineCafeRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_MART_LOCAL_ID, 6, 4
+    dw JohtoOlivineMartRuntimeBlocks
+    db BANK(JohtoOlivineMartRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_39_BARN_LOCAL_ID, 4, 4
+    dw JohtoRoute39BarnRuntimeBlocks
+    db BANK(JohtoRoute39BarnRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_39_FARMHOUSE_LOCAL_ID, 4, 4
+    dw JohtoRoute39FarmhouseRuntimeBlocks
+    db BANK(JohtoRoute39FarmhouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_MANIAS_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoManiasHouseRuntimeBlocks
+    db BANK(JohtoManiasHouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_CIANWOOD_PHARMACY_LOCAL_ID, 4, 4
+    dw JohtoCianwoodPharmacyRuntimeBlocks
+    db BANK(JohtoCianwoodPharmacyRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID, 4, 4
+    dw JohtoCianwoodPhotoStudioRuntimeBlocks
+    db BANK(JohtoCianwoodPhotoStudioRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoCianwoodLugiaSpeechHouseRuntimeBlocks
+    db BANK(JohtoCianwoodLugiaSpeechHouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoMahoganyRedGyaradosSpeechHouseRuntimeBlocks
+    db BANK(JohtoMahoganyRedGyaradosSpeechHouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoLakeOfRageHiddenPowerHouseRuntimeBlocks
+    db BANK(JohtoLakeOfRageHiddenPowerHouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_LAKE_OF_RAGE_MAGIKARP_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoLakeOfRageMagikarpHouseRuntimeBlocks
+    db BANK(JohtoLakeOfRageMagikarpHouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_DRAGON_SPEECH_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoBlackthornDragonSpeechHouseRuntimeBlocks
+    db BANK(JohtoBlackthornDragonSpeechHouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_EMYS_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoBlackthornEmysHouseRuntimeBlocks
+    db BANK(JohtoBlackthornEmysHouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_MART_LOCAL_ID, 6, 4
+    dw JohtoBlackthornMartRuntimeBlocks
+    db BANK(JohtoBlackthornMartRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_MOVE_DELETERS_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoMoveDeletersHouseRuntimeBlocks
+    db BANK(JohtoMoveDeletersHouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID, JOHTO_NATIONAL_PARK_WIDTH, JOHTO_NATIONAL_PARK_HEIGHT
+    dw JohtoParkGoldBlocks
+    db BANK(JohtoParkGoldBlocks)
 JohtoPilotSourceRecordsEnd::
 ASSERT JohtoPilotSourceRecordsEnd - JohtoPilotSourceRecords == JOHTO_PILOT_SOURCE_COUNT * JOHTO_PILOT_SOURCE_RECORD_BYTES
 

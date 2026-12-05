@@ -420,6 +420,54 @@ JohtoBlackthornGym1FHeaderDescriptor396D::
     db BANK(JohtoGoldenrodGameCornerRuntimeHeader)
     dw JohtoDayCareRuntimeHeader
     db BANK(JohtoDayCareRuntimeHeader)
+    dw JohtoEcruteakLugiaSpeechHouseRuntimeHeader
+    db BANK(JohtoEcruteakLugiaSpeechHouseRuntimeHeader)
+    dw JohtoDanceTheaterRuntimeHeader
+    db BANK(JohtoDanceTheaterRuntimeHeader)
+    dw JohtoEcruteakMartRuntimeHeader
+    db BANK(JohtoEcruteakMartRuntimeHeader)
+    dw JohtoEcruteakItemfinderHouseRuntimeHeader
+    db BANK(JohtoEcruteakItemfinderHouseRuntimeHeader)
+    dw JohtoOlivineTimsHouseRuntimeHeader
+    db BANK(JohtoOlivineTimsHouseRuntimeHeader)
+    dw JohtoOlivineHouseBetaRuntimeHeader
+    db BANK(JohtoOlivineHouseBetaRuntimeHeader)
+    dw JohtoOlivinePunishmentSpeechHouseRuntimeHeader
+    db BANK(JohtoOlivinePunishmentSpeechHouseRuntimeHeader)
+    dw JohtoOlivineGoodRodHouseRuntimeHeader
+    db BANK(JohtoOlivineGoodRodHouseRuntimeHeader)
+    dw JohtoOlivineCafeRuntimeHeader
+    db BANK(JohtoOlivineCafeRuntimeHeader)
+    dw JohtoOlivineMartRuntimeHeader
+    db BANK(JohtoOlivineMartRuntimeHeader)
+    dw JohtoRoute39BarnRuntimeHeader
+    db BANK(JohtoRoute39BarnRuntimeHeader)
+    dw JohtoRoute39FarmhouseRuntimeHeader
+    db BANK(JohtoRoute39FarmhouseRuntimeHeader)
+    dw JohtoManiasHouseRuntimeHeader
+    db BANK(JohtoManiasHouseRuntimeHeader)
+    dw JohtoCianwoodPharmacyRuntimeHeader
+    db BANK(JohtoCianwoodPharmacyRuntimeHeader)
+    dw JohtoCianwoodPhotoStudioRuntimeHeader
+    db BANK(JohtoCianwoodPhotoStudioRuntimeHeader)
+    dw JohtoCianwoodLugiaSpeechHouseRuntimeHeader
+    db BANK(JohtoCianwoodLugiaSpeechHouseRuntimeHeader)
+    dw JohtoMahoganyRedGyaradosSpeechHouseRuntimeHeader
+    db BANK(JohtoMahoganyRedGyaradosSpeechHouseRuntimeHeader)
+    dw JohtoLakeOfRageHiddenPowerHouseRuntimeHeader
+    db BANK(JohtoLakeOfRageHiddenPowerHouseRuntimeHeader)
+    dw JohtoLakeOfRageMagikarpHouseRuntimeHeader
+    db BANK(JohtoLakeOfRageMagikarpHouseRuntimeHeader)
+    dw JohtoBlackthornDragonSpeechHouseRuntimeHeader
+    db BANK(JohtoBlackthornDragonSpeechHouseRuntimeHeader)
+    dw JohtoBlackthornEmysHouseRuntimeHeader
+    db BANK(JohtoBlackthornEmysHouseRuntimeHeader)
+    dw JohtoBlackthornMartRuntimeHeader
+    db BANK(JohtoBlackthornMartRuntimeHeader)
+    dw JohtoMoveDeletersHouseRuntimeHeader
+    db BANK(JohtoMoveDeletersHouseRuntimeHeader)
+    dw JohtoParkContestRuntimeHeader
+    db BANK(JohtoParkContestRuntimeHeader)
 JohtoHeaderDescriptorsEnd::
 ASSERT JohtoHeaderDescriptorsEnd - JohtoHeaderDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_HEADER_DESCRIPTOR_BYTES
 ASSERT JOHTO_HEADER_DESCRIPTOR_BYTES == 3
@@ -428,7 +476,9 @@ ResolveJohtoHeaderDescriptor::
 	ld a, d
 	cp MAP_REGION_JOHTO
 	jr nz, .invalid
-	call GetJohtoActiveSlot ; E=slot / $ff, BC/HL/D preserved
+	push bc
+	callab GetJohtoActiveSlot ; E=slot / $ff; D preserved
+	pop bc
 	ld a, e
 	cp JOHTO_INVALID_ACTIVE_SLOT
 	jr z, .invalid

@@ -38,6 +38,8 @@ JohtoSouthSpatialRoleAhead::
     jp z, .Route39
     cp JOHTO_OLIVINE_CITY_LOCAL_ID
     jp z, .OlivineCity
+    cp JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID
+    jp z, .NationalPark
     cp JOHTO_NATIONAL_PARK_LOCAL_ID
     jp z, .NationalPark
     cp JOHTO_ROUTE_35_NATIONAL_PARK_GATE_LOCAL_ID
@@ -865,6 +867,8 @@ JohtoSouthIsKnownClosedEdge::
     jp z, .route37
     cp JOHTO_ECRUTEAK_CITY_LOCAL_ID
     jp z, .ecruteak
+    cp JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID
+    jp z, .park
     cp JOHTO_NATIONAL_PARK_LOCAL_ID
     jp z, .park
     cp JOHTO_ROUTE_35_NATIONAL_PARK_GATE_LOCAL_ID

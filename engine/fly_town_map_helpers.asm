@@ -1281,6 +1281,54 @@ JohtoPilotTownMapEntries::
     dw JohtoPilotSouthGoldenrodName
     db 128, 60 ; slot199 DAY_CARE
     dw JohtoPilotSouthRoute34Name
+    db 60, 76 ; slot200 ECRUTEAK_LUGIA_SPEECH_HOUSE
+    dw JohtoPilotEcruteakName
+    db 60, 76 ; slot201 DANCE_THEATER
+    dw JohtoPilotEcruteakName
+    db 60, 76 ; slot202 ECRUTEAK_MART
+    dw JohtoPilotEcruteakName
+    db 60, 76 ; slot203 ECRUTEAK_ITEMFINDER_HOUSE
+    dw JohtoPilotEcruteakName
+    db 76, 44 ; slot204 OLIVINE_TIMS_HOUSE
+    dw JohtoPilotOlivineName
+    db 76, 44 ; slot205 OLIVINE_HOUSE_BETA
+    dw JohtoPilotOlivineName
+    db 76, 44 ; slot206 OLIVINE_PUNISHMENT_SPEECH_HOUSE
+    dw JohtoPilotOlivineName
+    db 76, 44 ; slot207 OLIVINE_GOOD_ROD_HOUSE
+    dw JohtoPilotOlivineName
+    db 76, 44 ; slot208 OLIVINE_CAFE
+    dw JohtoPilotOlivineName
+    db 76, 44 ; slot209 OLIVINE_MART
+    dw JohtoPilotOlivineName
+    db 64, 44 ; slot210 ROUTE_39_BARN
+    dw JohtoPilotRoute39Name
+    db 64, 44 ; slot211 ROUTE_39_FARMHOUSE
+    dw JohtoPilotRoute39Name
+    db 116, 28 ; slot212 MANIAS_HOUSE
+    dw JohtoPilotCianwoodName
+    db 116, 28 ; slot213 CIANWOOD_PHARMACY
+    dw JohtoPilotCianwoodName
+    db 116, 28 ; slot214 CIANWOOD_PHOTO_STUDIO
+    dw JohtoPilotCianwoodName
+    db 116, 28 ; slot215 CIANWOOD_LUGIA_SPEECH_HOUSE
+    dw JohtoPilotCianwoodName
+    db 60, 116 ; slot216 MAHOGANY_RED_GYARADOS_SPEECH_HOUSE
+    dw JohtoPilotMahoganyName
+    db 44, 116 ; slot217 LAKE_OF_RAGE_HIDDEN_POWER_HOUSE
+    dw JohtoPilotLakeOfRageName
+    db 44, 116 ; slot218 LAKE_OF_RAGE_MAGIKARP_HOUSE
+    dw JohtoPilotLakeOfRageName
+    db 60, 140 ; slot219 BLACKTHORN_DRAGON_SPEECH_HOUSE
+    dw JohtoPilotBlackthornName
+    db 60, 140 ; slot220 BLACKTHORN_EMYS_HOUSE
+    dw JohtoPilotBlackthornName
+    db 60, 140 ; slot221 BLACKTHORN_MART
+    dw JohtoPilotBlackthornName
+    db 60, 140 ; slot222 MOVE_DELETERS_HOUSE
+    dw JohtoPilotBlackthornName
+    db 76, 60 ; slot223 contest park
+    dw JohtoPilotNationalParkName
 JohtoPilotTownMapEntriesEnd::
 ASSERT JohtoPilotTownMapEntriesEnd - JohtoPilotTownMapEntries == NUM_JOHTO_ACTIVE_MAPS * 4
 
@@ -1437,6 +1485,30 @@ JohtoPilotTownMapBrowseIndexBySlot:
     db 15 ; slot197
     db 15 ; slot198
     db 14 ; slot199
+    db 21 ; slot200
+    db 21 ; slot201
+    db 21 ; slot202
+    db 21 ; slot203
+    db 26 ; slot204
+    db 26 ; slot205
+    db 26 ; slot206
+    db 26 ; slot207
+    db 26 ; slot208
+    db 26 ; slot209
+    db 25 ; slot210
+    db 25 ; slot211
+    db 31 ; slot212
+    db 31 ; slot213
+    db 31 ; slot214
+    db 31 ; slot215
+    db 34 ; slot216
+    db 36 ; slot217
+    db 36 ; slot218
+    db 39 ; slot219
+    db 39 ; slot220
+    db 39 ; slot221
+    db 39 ; slot222
+    db 18 ; slot223 contest park shares landmark
 JohtoPilotTownMapBrowseIndexBySlotEnd:
 ASSERT JohtoPilotTownMapBrowseIndexBySlotEnd - JohtoPilotTownMapBrowseIndexBySlot == NUM_JOHTO_ACTIVE_MAPS
 

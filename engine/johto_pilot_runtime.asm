@@ -874,6 +874,76 @@ JohtoRegisteredWarpRoutes::
     db MAP_REGION_JOHTO, JOHTO_DAY_CARE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ROUTE_34_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_DAY_CARE_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_ROUTE_34_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_DAY_CARE_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_ROUTE_34_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_CITY_LOCAL_ID, 11, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_LUGIA_SPEECH_HOUSE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_LUGIA_SPEECH_HOUSE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_LUGIA_SPEECH_HOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_CITY_LOCAL_ID, 12, MAP_REGION_JOHTO, JOHTO_DANCE_THEATER_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_DANCE_THEATER_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_DANCE_THEATER_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_CITY_LOCAL_ID, 13, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_MART_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_MART_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_MART_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_CITY_LOCAL_ID, 14, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_ITEMFINDER_HOUSE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_ITEMFINDER_HOUSE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_ITEMFINDER_HOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_CITY_LOCAL_ID, 5, MAP_REGION_JOHTO, JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_OLIVINE_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_OLIVINE_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_CITY_LOCAL_ID, 6, MAP_REGION_JOHTO, JOHTO_OLIVINE_PUNISHMENT_SPEECH_HOUSE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_PUNISHMENT_SPEECH_HOUSE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_OLIVINE_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_PUNISHMENT_SPEECH_HOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_OLIVINE_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_CITY_LOCAL_ID, 7, MAP_REGION_JOHTO, JOHTO_OLIVINE_GOOD_ROD_HOUSE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_GOOD_ROD_HOUSE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_OLIVINE_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_GOOD_ROD_HOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_OLIVINE_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_CITY_LOCAL_ID, 8, MAP_REGION_JOHTO, JOHTO_OLIVINE_CAFE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_CAFE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_OLIVINE_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_CAFE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_OLIVINE_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_CITY_LOCAL_ID, 9, MAP_REGION_JOHTO, JOHTO_OLIVINE_MART_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_MART_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_OLIVINE_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_MART_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_OLIVINE_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_39_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_ROUTE_39_BARN_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_39_BARN_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_ROUTE_39_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_39_BARN_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ROUTE_39_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_39_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ROUTE_39_FARMHOUSE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_39_FARMHOUSE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_ROUTE_39_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_39_FARMHOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ROUTE_39_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_CIANWOOD_CITY_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_MANIAS_HOUSE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MANIAS_HOUSE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_CIANWOOD_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MANIAS_HOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_CIANWOOD_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_CIANWOOD_CITY_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_CIANWOOD_PHARMACY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_CIANWOOD_PHARMACY_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_CIANWOOD_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_CIANWOOD_PHARMACY_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_CIANWOOD_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_CIANWOOD_CITY_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_CIANWOOD_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_CIANWOOD_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_CIANWOOD_CITY_LOCAL_ID, 5, MAP_REGION_JOHTO, JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_CIANWOOD_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_CIANWOOD_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MAHOGANY_TOWN_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_MAHOGANY_TOWN_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_MAHOGANY_TOWN_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_LAKE_OF_RAGE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_LAKE_OF_RAGE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_LAKE_OF_RAGE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_LAKE_OF_RAGE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_LAKE_OF_RAGE_MAGIKARP_HOUSE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_LAKE_OF_RAGE_MAGIKARP_HOUSE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_LAKE_OF_RAGE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_LAKE_OF_RAGE_MAGIKARP_HOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_LAKE_OF_RAGE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_CITY_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_BLACKTHORN_DRAGON_SPEECH_HOUSE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_DRAGON_SPEECH_HOUSE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_BLACKTHORN_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_DRAGON_SPEECH_HOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_BLACKTHORN_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_CITY_LOCAL_ID, 5, MAP_REGION_JOHTO, JOHTO_BLACKTHORN_EMYS_HOUSE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_EMYS_HOUSE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_BLACKTHORN_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_EMYS_HOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_BLACKTHORN_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_CITY_LOCAL_ID, 6, MAP_REGION_JOHTO, JOHTO_BLACKTHORN_MART_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_MART_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_BLACKTHORN_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_MART_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_BLACKTHORN_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_CITY_LOCAL_ID, 7, MAP_REGION_JOHTO, JOHTO_MOVE_DELETERS_HOUSE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MOVE_DELETERS_HOUSE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_BLACKTHORN_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MOVE_DELETERS_HOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_BLACKTHORN_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_ROUTE_36_NATIONAL_PARK_GATE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ROUTE_36_NATIONAL_PARK_GATE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_ROUTE_35_NATIONAL_PARK_GATE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_ROUTE_35_NATIONAL_PARK_GATE_LOCAL_ID
 JohtoRegisteredWarpRoutesEnd::
 DEF JOHTO_REGISTERED_WARP_COUNT EQU (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) / JOHTO_REGISTERED_WARP_RECORD_BYTES
 ASSERT (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) % JOHTO_REGISTERED_WARP_RECORD_BYTES == 0
@@ -1343,9 +1413,9 @@ JohtoPilotMapProfiles::
     johto_map_profile 0, 15, MUSIC_CITIES1, 0 ; slot153 GOLDENROD_DEPT_STORE_5F
     johto_map_profile 0, 15, MUSIC_CITIES1, 0 ; slot154 GOLDENROD_DEPT_STORE_6F
     johto_map_profile 0, 15, MUSIC_CITIES1, 0 ; slot155 GOLDENROD_DEPT_STORE_ELEVATOR
-    johto_map_profile 0, 26, MUSIC_CITIES1, 0 ; slot156 OLIVINE_PORT
+    johto_map_profile 1, 26, MUSIC_CITIES1, 0 ; slot156 OLIVINE_PORT, Gold ROUTE
     johto_map_profile 0, 26, MUSIC_CITIES1, 0 ; slot157 OLIVINE_PORT_PASSAGE
-    johto_map_profile 0, 26, MUSIC_VERMILION, 0 ; slot158 VERMILION_PORT
+    johto_map_profile 1, 26, MUSIC_VERMILION, 0 ; slot158 VERMILION_PORT, Gold ROUTE
     johto_map_profile 0, 26, MUSIC_SS_ANNE, 0 ; slot159 FAST_SHIP_1F
     johto_map_profile 0, 26, MUSIC_SS_ANNE, 0 ; slot160 FAST_SHIP_CABINS_NNW_NNE_NE
     johto_map_profile 0, 26, MUSIC_SS_ANNE, 0 ; slot161 FAST_SHIP_CABINS_SW_SSW_NW
@@ -1387,6 +1457,30 @@ JohtoPilotMapProfiles::
     johto_map_profile 0, 15, MUSIC_CITIES1, 0 ; slot197 GOLDENROD_NAME_RATER
     johto_map_profile 0, 15, MUSIC_GAME_CORNER, 0 ; slot198 GOLDENROD_GAME_CORNER
     johto_map_profile 0, 14, MUSIC_CITIES2, 0 ; slot199 DAY_CARE
+    johto_map_profile 0, 21, MUSIC_CITIES1, 0 ; slot200 ECRUTEAK_LUGIA_SPEECH_HOUSE
+    johto_map_profile 0, 21, MUSIC_CITIES1, 0 ; slot201 DANCE_THEATER
+    johto_map_profile 0, 21, MUSIC_CITIES1, 0 ; slot202 ECRUTEAK_MART
+    johto_map_profile 0, 21, MUSIC_CITIES1, 0 ; slot203 ECRUTEAK_ITEMFINDER_HOUSE
+    johto_map_profile 0, 26, MUSIC_CITIES1, 0 ; slot204 OLIVINE_TIMS_HOUSE
+    johto_map_profile 0, 26, MUSIC_CITIES1, 0 ; slot205 OLIVINE_HOUSE_BETA
+    johto_map_profile 0, 26, MUSIC_CITIES1, 0 ; slot206 OLIVINE_PUNISHMENT_SPEECH_HOUSE
+    johto_map_profile 0, 26, MUSIC_CITIES1, 0 ; slot207 OLIVINE_GOOD_ROD_HOUSE
+    johto_map_profile 0, 26, MUSIC_CITIES1, 0 ; slot208 OLIVINE_CAFE
+    johto_map_profile 0, 26, MUSIC_CITIES1, 0 ; slot209 OLIVINE_MART
+    johto_map_profile 0, 25, MUSIC_CITIES1, 0 ; slot210 ROUTE_39_BARN
+    johto_map_profile 0, 25, MUSIC_CITIES1, 0 ; slot211 ROUTE_39_FARMHOUSE
+    johto_map_profile 0, 31, MUSIC_CITIES1, 0 ; slot212 MANIAS_HOUSE
+    johto_map_profile 0, 31, MUSIC_CITIES1, 0 ; slot213 CIANWOOD_PHARMACY
+    johto_map_profile 0, 31, MUSIC_CITIES1, 0 ; slot214 CIANWOOD_PHOTO_STUDIO
+    johto_map_profile 0, 31, MUSIC_CITIES1, 0 ; slot215 CIANWOOD_LUGIA_SPEECH_HOUSE
+    johto_map_profile 0, 34, MUSIC_CITIES1, 0 ; slot216 MAHOGANY_RED_GYARADOS_SPEECH_HOUSE
+    johto_map_profile 0, 36, MUSIC_ROUTES1, 0 ; slot217 LAKE_OF_RAGE_HIDDEN_POWER_HOUSE
+    johto_map_profile 0, 36, MUSIC_ROUTES1, 0 ; slot218 LAKE_OF_RAGE_MAGIKARP_HOUSE
+    johto_map_profile 0, 39, MUSIC_CITIES1, 0 ; slot219 BLACKTHORN_DRAGON_SPEECH_HOUSE
+    johto_map_profile 0, 39, MUSIC_CITIES1, 0 ; slot220 BLACKTHORN_EMYS_HOUSE
+    johto_map_profile 0, 39, MUSIC_CITIES1, 0 ; slot221 BLACKTHORN_MART
+    johto_map_profile 0, 39, MUSIC_CITIES1, 0 ; slot222 MOVE_DELETERS_HOUSE
+    johto_map_profile 1, 18, MUSIC_SAFARI_ZONE, 0 ; slot223 contest park
 JohtoPilotMapProfilesEnd::
 ASSERT JohtoPilotMapProfilesEnd - JohtoPilotMapProfiles == NUM_JOHTO_ACTIVE_MAPS * JOHTO_MAP_PROFILE_BYTES
 
@@ -1674,6 +1768,41 @@ JohtoPilotIsClosedOutdoorEdge::
     jp z, JohtoNewBarkEdgeGateway397A
     cp JOHTO_DAY_CARE_LOCAL_ID
     jp z, JohtoNewBarkEdgeGateway397A
+    cp JOHTO_BLACKTHORN_DRAGON_SPEECH_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkEdgeGateway397A
+    cp JOHTO_BLACKTHORN_EMYS_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkEdgeGateway397A
+    cp JOHTO_BLACKTHORN_MART_LOCAL_ID
+    jp z, JohtoNewBarkEdgeGateway397A
+    cp JOHTO_MOVE_DELETERS_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkEdgeGateway397A
+    cp JOHTO_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkEdgeGateway397A
+    cp JOHTO_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkEdgeGateway397A
+    cp JOHTO_LAKE_OF_RAGE_MAGIKARP_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkEdgeGateway397A
+    cp JOHTO_MANIAS_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkEdgeGateway397A
+    cp JOHTO_CIANWOOD_PHARMACY_LOCAL_ID
+    jp z, JohtoNewBarkEdgeGateway397A
+    cp JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID
+    jp z, JohtoNewBarkEdgeGateway397A
+    cp JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkEdgeGateway397A
+    cp JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID
+    jr c, .notOlivineRange1403A
+    cp JOHTO_ROUTE_39_FARMHOUSE_LOCAL_ID + 1
+    jp c, JohtoNewBarkEdgeGateway397A
+.notOlivineRange1403A
+    cp JOHTO_ECRUTEAK_LUGIA_SPEECH_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkEdgeGateway397A
+    cp JOHTO_DANCE_THEATER_LOCAL_ID
+    jp z, JohtoNewBarkEdgeGateway397A
+    cp JOHTO_ECRUTEAK_MART_LOCAL_ID
+    jp z, JohtoNewBarkEdgeGateway397A
+    cp JOHTO_ECRUTEAK_ITEMFINDER_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkEdgeGateway397A
     cp JOHTO_CHARCOAL_KILN_LOCAL_ID
     jp z, JohtoNewBarkEdgeGateway397A
     cp JOHTO_AZALEA_MART_LOCAL_ID
@@ -1944,6 +2073,8 @@ JohtoPilotIsClosedOutdoorEdge::
     jp z, .eastClosedEdge
     call JohtoPilotIsVerticalGatePairMap314
     jr z, .verticalGateClosedEdge314
+    cp JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID
+    jp z, .southClosedEdge
     cp JOHTO_NATIONAL_PARK_LOCAL_ID
     jp z, .southClosedEdge
     cp JOHTO_ROUTE_35_NATIONAL_PARK_GATE_LOCAL_ID
@@ -2538,6 +2669,8 @@ JohtoPilotGateArrivalStep::
     jp z, .cherryArrival398A
     cp JOHTO_ROUTE_30_LOCAL_ID
     jp z, .route30Arrival398A
+    cp JOHTO_ROUTE_39_LOCAL_ID
+    jp z, .route39Arrival403A
     cp JOHTO_VIOLET_MART_LOCAL_ID
     ret z
     cp JOHTO_EARLS_POKEMON_ACADEMY_LOCAL_ID
@@ -2569,6 +2702,41 @@ JohtoPilotGateArrivalStep::
     cp JOHTO_GOLDENROD_GAME_CORNER_LOCAL_ID
     ret z
     cp JOHTO_DAY_CARE_LOCAL_ID
+    ret z
+    cp JOHTO_BLACKTHORN_DRAGON_SPEECH_HOUSE_LOCAL_ID
+    ret z
+    cp JOHTO_BLACKTHORN_EMYS_HOUSE_LOCAL_ID
+    ret z
+    cp JOHTO_BLACKTHORN_MART_LOCAL_ID
+    ret z
+    cp JOHTO_MOVE_DELETERS_HOUSE_LOCAL_ID
+    ret z
+    cp JOHTO_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE_LOCAL_ID
+    ret z
+    cp JOHTO_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE_LOCAL_ID
+    ret z
+    cp JOHTO_LAKE_OF_RAGE_MAGIKARP_HOUSE_LOCAL_ID
+    ret z
+    cp JOHTO_MANIAS_HOUSE_LOCAL_ID
+    ret z
+    cp JOHTO_CIANWOOD_PHARMACY_LOCAL_ID
+    ret z
+    cp JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID
+    ret z
+    cp JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID
+    ret z
+    cp JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID
+    jr c, .notOlivineRange2403A
+    cp JOHTO_ROUTE_39_FARMHOUSE_LOCAL_ID + 1
+    ret c
+.notOlivineRange2403A
+    cp JOHTO_ECRUTEAK_LUGIA_SPEECH_HOUSE_LOCAL_ID
+    ret z
+    cp JOHTO_DANCE_THEATER_LOCAL_ID
+    ret z
+    cp JOHTO_ECRUTEAK_MART_LOCAL_ID
+    ret z
+    cp JOHTO_ECRUTEAK_ITEMFINDER_HOUSE_LOCAL_ID
     ret z
     cp JOHTO_CHERRYGROVE_MART_LOCAL_ID
     ret z
@@ -2616,6 +2784,8 @@ JohtoPilotGateArrivalStep::
     jp z, .gymCityArrival5396A
     cp JOHTO_MAHOGANY_TOWN_LOCAL_ID
     jp z, .gymCityArrival6396A
+    cp JOHTO_LAKE_OF_RAGE_LOCAL_ID
+    jp z, .lakeHouseArrival405A
     cp JOHTO_BLACKTHORN_CITY_LOCAL_ID
     jp z, .gymCityArrival7396A
 .gymArrivalResume396A
@@ -2961,6 +3131,8 @@ JohtoPilotGateArrivalStep::
     cp JOHTO_ROUTE_35_LOCAL_ID
     jr z, .newNorthSouthMap
     cp JOHTO_ROUTE35_GOLDENROD_GATE_LOCAL_ID
+    jr z, .newNorthSouthMap
+    cp JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID
     jr z, .newNorthSouthMap
     cp JOHTO_NATIONAL_PARK_LOCAL_ID
     jr z, .newNorthSouthMap
@@ -3430,37 +3602,117 @@ JohtoPilotGateArrivalStep::
     ld a, [wCurLocalMapID]
     jp .gymArrivalResume396A
 .gymCityArrival3396A
+    ld a, [wYCoord]
+    cp 21
+    jr nz, .ecruteakSouth402A
+    ld a, [wXCoord]
+    cp 5
+    jp z, .down
+    cp 23
+    jp z, .down
+    cp 29
+    jp z, .down
+    jr .gymCityReload3396A
+.ecruteakSouth402A
+    cp 27
+    jr nz, .gymCityReload3396A
     ld a, [wXCoord]
     cp 6
-    jr nz, .gymCityReload3396A
-    ld a, [wYCoord]
-    cp 27
+    jp z, .down
+    cp 13
     jp z, .down
 .gymCityReload3396A
     ld a, [wCurLocalMapID]
     jp .gymArrivalResume396A
 .gymCityArrival4396A
-    ld a, [wXCoord]
-    cp 8
-    jr nz, .gymCityReload4396A
     ld a, [wYCoord]
     cp 43
+    jr nz, .cianwoodNewDoors404A
+    ld a, [wXCoord]
+    cp 8
+    jp z, .down
+    jr .gymCityReload4396A
+.cianwoodNewDoors404A
+    cp 41
+    jr nz, .cianwoodPhoto404A
+    ld a, [wXCoord]
+    cp 17
+    jp z, .down
+    jr .gymCityReload4396A
+.cianwoodPhoto404A
+    cp 31
+    jr nz, .cianwoodSharedX404A
+    ld a, [wXCoord]
+    cp 9
+    jp z, .down
+    jr .gymCityReload4396A
+.cianwoodSharedX404A
+    cp 37
+    jr z, .cianwoodCheckX404A
+    cp 47
+    jr nz, .gymCityReload4396A
+.cianwoodCheckX404A
+    ld a, [wXCoord]
+    cp 15
     jp z, .down
 .gymCityReload4396A
     ld a, [wCurLocalMapID]
     jp .gymArrivalResume396A
-.gymCityArrival5396A
+.route39Arrival403A
+    ld a, [wYCoord]
+    cp 3
+    ret nz
     ld a, [wXCoord]
-    cp 10
-    jr nz, .gymCityReload5396A
+    cp 1
+    jp z, .down
+    cp 5
+    jp z, .down
+    ret
+
+.gymCityArrival5396A
     ld a, [wYCoord]
     cp 11
+    jr nz, .olivineOtherY403A
+    ld a, [wXCoord]
+    cp 10
+    jp z, .down
+    cp 25
+    jp z, .down
+    cp 29
+    jp z, .down
+    jr .gymCityReload5396A
+.olivineOtherY403A
+    cp 15
+    jr nz, .olivineMartY403A
+    ld a, [wXCoord]
+    cp 13
+    jp z, .down
+    jr .gymCityReload5396A
+.olivineMartY403A
+    cp 17
+    jr nz, .olivineCafeY403A
+    ld a, [wXCoord]
+    cp 19
+    jp z, .down
+    jr .gymCityReload5396A
+.olivineCafeY403A
+    cp 21
+    jr nz, .gymCityReload5396A
+    ld a, [wXCoord]
+    cp 7
     jp z, .down
 .gymCityReload5396A
     ld a, [wCurLocalMapID]
     jp .gymArrivalResume396A
 .gymCityArrival6396A
     ld a, [wXCoord]
+    cp 17
+    jr nz, .mahoganyGym405A
+    ld a, [wYCoord]
+    cp 7
+    jp z, .down
+    jr .gymCityReload6396A
+.mahoganyGym405A
     cp 6
     jr nz, .gymCityReload6396A
     ld a, [wYCoord]
@@ -3469,13 +3721,62 @@ JohtoPilotGateArrivalStep::
 .gymCityReload6396A
     ld a, [wCurLocalMapID]
     jp .gymArrivalResume396A
+.lakeHouseArrival405A
+    ld a, [wXCoord]
+    cp 7
+    jr nz, .lakeHouseEast405A
+    ld a, [wYCoord]
+    cp 3
+    jp z, .down
+    ret
+.lakeHouseEast405A
+    cp 27
+    ret nz
+    ld a, [wYCoord]
+    cp 31
+    jp z, .down
+    ret
+
 .gymCityArrival7396A
     ld a, [wXCoord]
+    cp 13
+    jr z, .blackthornArrival4406A
+    cp 29
+    jr z, .blackthornArrival5406A
+    cp 15
+    jr z, .blackthornArrival6406A
+    cp 9
+    jr z, .blackthornArrival7406A
     cp 18
     jr nz, .gymCityReload7396A
     ld a, [wYCoord]
     cp 11
     jp z, .down
+    jr .gymCityReload7396A
+.blackthornArrival4406A
+    ld a, [wYCoord]
+    cp 21
+    jp z, .down
+    jr .gymCityReload7396A
+
+.blackthornArrival5406A
+    ld a, [wYCoord]
+    cp 23
+    jp z, .down
+    jr .gymCityReload7396A
+
+.blackthornArrival6406A
+    ld a, [wYCoord]
+    cp 29
+    jp z, .down
+    jr .gymCityReload7396A
+
+.blackthornArrival7406A
+    ld a, [wYCoord]
+    cp 31
+    jp z, .down
+    jr .gymCityReload7396A
+
 .gymCityReload7396A
     ld a, [wCurLocalMapID]
     jp .gymArrivalResume396A
@@ -3618,6 +3919,41 @@ JohtoPilotGateDoorApproachAllowed::
     jp z, .gymNoApproach396A
     cp JOHTO_DAY_CARE_LOCAL_ID
     jp z, .gymNoApproach396A
+    cp JOHTO_BLACKTHORN_DRAGON_SPEECH_HOUSE_LOCAL_ID
+    jp z, .gymNoApproach396A
+    cp JOHTO_BLACKTHORN_EMYS_HOUSE_LOCAL_ID
+    jp z, .gymNoApproach396A
+    cp JOHTO_BLACKTHORN_MART_LOCAL_ID
+    jp z, .gymNoApproach396A
+    cp JOHTO_MOVE_DELETERS_HOUSE_LOCAL_ID
+    jp z, .gymNoApproach396A
+    cp JOHTO_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE_LOCAL_ID
+    jp z, .gymNoApproach396A
+    cp JOHTO_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE_LOCAL_ID
+    jp z, .gymNoApproach396A
+    cp JOHTO_LAKE_OF_RAGE_MAGIKARP_HOUSE_LOCAL_ID
+    jp z, .gymNoApproach396A
+    cp JOHTO_MANIAS_HOUSE_LOCAL_ID
+    jp z, .gymNoApproach396A
+    cp JOHTO_CIANWOOD_PHARMACY_LOCAL_ID
+    jp z, .gymNoApproach396A
+    cp JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID
+    jp z, .gymNoApproach396A
+    cp JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID
+    jp z, .gymNoApproach396A
+    cp JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID
+    jr c, .notOlivineRange3403A
+    cp JOHTO_ROUTE_39_FARMHOUSE_LOCAL_ID + 1
+    jp c, .gymNoApproach396A
+.notOlivineRange3403A
+    cp JOHTO_ECRUTEAK_LUGIA_SPEECH_HOUSE_LOCAL_ID
+    jp z, .gymNoApproach396A
+    cp JOHTO_DANCE_THEATER_LOCAL_ID
+    jp z, .gymNoApproach396A
+    cp JOHTO_ECRUTEAK_MART_LOCAL_ID
+    jp z, .gymNoApproach396A
+    cp JOHTO_ECRUTEAK_ITEMFINDER_HOUSE_LOCAL_ID
+    jp z, .gymNoApproach396A
     cp JOHTO_CHARCOAL_KILN_LOCAL_ID
     jp z, .gymNoApproach396A
     cp JOHTO_AZALEA_MART_LOCAL_ID
@@ -3664,6 +4000,52 @@ JohtoPilotGateDoorApproachAllowed::
     ld a, e
     and a
     ret nz
+    ld a, [wCurLocalMapID]
+    cp JOHTO_ECRUTEAK_CITY_LOCAL_ID
+    jr nz, .notEcruteakBefore402A
+    callab JohtoNewBarkDoorBefore397A
+    ld a, e
+    and a
+    ret nz
+.notEcruteakBefore402A
+    ld a, [wCurLocalMapID]
+    cp JOHTO_OLIVINE_CITY_LOCAL_ID
+    jr z, .westDoorBefore403A
+    cp JOHTO_ROUTE_39_LOCAL_ID
+    jr nz, .notWestDoorBefore403A
+.westDoorBefore403A
+    callab JohtoNewBarkDoorBefore397A
+    ld a, e
+    and a
+    ret nz
+.notWestDoorBefore403A
+    ld a, [wCurLocalMapID]
+    cp JOHTO_CIANWOOD_CITY_LOCAL_ID
+    jr nz, .notCianwoodDoorBefore404A
+    callab JohtoNewBarkDoorBefore397A
+    ld a, e
+    and a
+    ret nz
+.notCianwoodDoorBefore404A
+    ld a, [wCurLocalMapID]
+    cp JOHTO_MAHOGANY_TOWN_LOCAL_ID
+    jr z, .eastHouseDoorBefore405A
+    cp JOHTO_LAKE_OF_RAGE_LOCAL_ID
+    jr nz, .notEastHouseDoorBefore405A
+.eastHouseDoorBefore405A
+    callab JohtoNewBarkDoorBefore397A
+    ld a, e
+    and a
+    ret nz
+.notEastHouseDoorBefore405A
+    ld a, [wCurLocalMapID]
+    cp JOHTO_BLACKTHORN_CITY_LOCAL_ID
+    jr nz, .notBlackthornDoorBefore406A
+    callab JohtoNewBarkDoorBefore397A
+    ld a, e
+    and a
+    ret nz
+.notBlackthornDoorBefore406A
     ld a, [wCurLocalMapID]
     cp JOHTO_OLIVINE_CITY_LOCAL_ID
     jr nz, .notShipCity395A
@@ -3844,6 +4226,8 @@ JohtoPilotGateDoorApproachAllowed::
     cp JOHTO_ROUTE_35_LOCAL_ID
     jr z, .newNorthSouthMap
     cp JOHTO_ROUTE35_GOLDENROD_GATE_LOCAL_ID
+    jr z, .newNorthSouthMap
+    cp JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID
     jr z, .newNorthSouthMap
     cp JOHTO_NATIONAL_PARK_LOCAL_ID
     jr z, .newNorthSouthMap
@@ -4113,6 +4497,41 @@ JohtoPilotGateDoorWarpMatched::
     jp z, JohtoNewBarkModeGateway397A
     cp JOHTO_DAY_CARE_LOCAL_ID
     jp z, JohtoNewBarkModeGateway397A
+    cp JOHTO_BLACKTHORN_DRAGON_SPEECH_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkModeGateway397A
+    cp JOHTO_BLACKTHORN_EMYS_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkModeGateway397A
+    cp JOHTO_BLACKTHORN_MART_LOCAL_ID
+    jp z, JohtoNewBarkModeGateway397A
+    cp JOHTO_MOVE_DELETERS_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkModeGateway397A
+    cp JOHTO_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkModeGateway397A
+    cp JOHTO_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkModeGateway397A
+    cp JOHTO_LAKE_OF_RAGE_MAGIKARP_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkModeGateway397A
+    cp JOHTO_MANIAS_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkModeGateway397A
+    cp JOHTO_CIANWOOD_PHARMACY_LOCAL_ID
+    jp z, JohtoNewBarkModeGateway397A
+    cp JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID
+    jp z, JohtoNewBarkModeGateway397A
+    cp JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkModeGateway397A
+    cp JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID
+    jr c, .notOlivineRange4403A
+    cp JOHTO_ROUTE_39_FARMHOUSE_LOCAL_ID + 1
+    jp c, JohtoNewBarkModeGateway397A
+.notOlivineRange4403A
+    cp JOHTO_ECRUTEAK_LUGIA_SPEECH_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkModeGateway397A
+    cp JOHTO_DANCE_THEATER_LOCAL_ID
+    jp z, JohtoNewBarkModeGateway397A
+    cp JOHTO_ECRUTEAK_MART_LOCAL_ID
+    jp z, JohtoNewBarkModeGateway397A
+    cp JOHTO_ECRUTEAK_ITEMFINDER_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkModeGateway397A
     cp JOHTO_CHARCOAL_KILN_LOCAL_ID
     jp z, JohtoNewBarkModeGateway397A
     cp JOHTO_AZALEA_MART_LOCAL_ID
@@ -4159,6 +4578,52 @@ JohtoPilotGateDoorWarpMatched::
     ld a, e
     and a
     ret nz
+    ld a, [wCurLocalMapID]
+    cp JOHTO_ECRUTEAK_CITY_LOCAL_ID
+    jr nz, .notEcruteakAfter402A
+    callab JohtoNewBarkDoorAfter397A
+    ld a, e
+    and a
+    ret nz
+.notEcruteakAfter402A
+    ld a, [wCurLocalMapID]
+    cp JOHTO_OLIVINE_CITY_LOCAL_ID
+    jr z, .westDoorAfter403A
+    cp JOHTO_ROUTE_39_LOCAL_ID
+    jr nz, .notWestDoorAfter403A
+.westDoorAfter403A
+    callab JohtoNewBarkDoorAfter397A
+    ld a, e
+    and a
+    ret nz
+.notWestDoorAfter403A
+    ld a, [wCurLocalMapID]
+    cp JOHTO_CIANWOOD_CITY_LOCAL_ID
+    jr nz, .notCianwoodDoorAfter404A
+    callab JohtoNewBarkDoorAfter397A
+    ld a, e
+    and a
+    ret nz
+.notCianwoodDoorAfter404A
+    ld a, [wCurLocalMapID]
+    cp JOHTO_MAHOGANY_TOWN_LOCAL_ID
+    jr z, .eastHouseDoorAfter405A
+    cp JOHTO_LAKE_OF_RAGE_LOCAL_ID
+    jr nz, .notEastHouseDoorAfter405A
+.eastHouseDoorAfter405A
+    callab JohtoNewBarkDoorAfter397A
+    ld a, e
+    and a
+    ret nz
+.notEastHouseDoorAfter405A
+    ld a, [wCurLocalMapID]
+    cp JOHTO_BLACKTHORN_CITY_LOCAL_ID
+    jr nz, .notBlackthornDoorAfter406A
+    callab JohtoNewBarkDoorAfter397A
+    ld a, e
+    and a
+    ret nz
+.notBlackthornDoorAfter406A
     ld a, [wCurLocalMapID]
     cp JOHTO_OLIVINE_CITY_LOCAL_ID
     jr nz, .notShipCity395A
@@ -4437,6 +4902,8 @@ JohtoPilotGateDoorWarpMatched::
     cp JOHTO_ROUTE_35_LOCAL_ID
     jr z, .newNorthSouthMap
     cp JOHTO_ROUTE35_GOLDENROD_GATE_LOCAL_ID
+    jr z, .newNorthSouthMap
+    cp JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID
     jr z, .newNorthSouthMap
     cp JOHTO_NATIONAL_PARK_LOCAL_ID
     jr z, .newNorthSouthMap
@@ -4763,6 +5230,41 @@ JohtoPilotGateExteriorCollisionAllowed::
     jp z, JohtoNewBarkCarpetGateway397A
     cp JOHTO_DAY_CARE_LOCAL_ID
     jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_BLACKTHORN_DRAGON_SPEECH_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_BLACKTHORN_EMYS_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_BLACKTHORN_MART_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_MOVE_DELETERS_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_LAKE_OF_RAGE_MAGIKARP_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_MANIAS_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_CIANWOOD_PHARMACY_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID
+    jr c, .notOlivineRange5403A
+    cp JOHTO_ROUTE_39_FARMHOUSE_LOCAL_ID + 1
+    jp c, JohtoNewBarkCarpetGateway397A
+.notOlivineRange5403A
+    cp JOHTO_ECRUTEAK_LUGIA_SPEECH_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_DANCE_THEATER_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_ECRUTEAK_MART_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_ECRUTEAK_ITEMFINDER_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
     cp JOHTO_CHARCOAL_KILN_LOCAL_ID
     jp z, JohtoNewBarkCarpetGateway397A
     cp JOHTO_AZALEA_MART_LOCAL_ID
@@ -5014,6 +5516,8 @@ JohtoPilotGateExteriorCollisionAllowed::
     jr z, .newNorthSouthMap
     cp JOHTO_ROUTE35_GOLDENROD_GATE_LOCAL_ID
     jr z, .newNorthSouthMap
+    cp JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID
+    jr z, .newNorthSouthMap
     cp JOHTO_NATIONAL_PARK_LOCAL_ID
     jr z, .newNorthSouthMap
     cp JOHTO_ROUTE_35_NATIONAL_PARK_GATE_LOCAL_ID
@@ -5170,6 +5674,41 @@ JohtoPilotGateCollisionExitAllowed::
     cp JOHTO_GOLDENROD_GAME_CORNER_LOCAL_ID
     jp z, JohtoNewBarkCarpetGateway397A
     cp JOHTO_DAY_CARE_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_BLACKTHORN_DRAGON_SPEECH_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_BLACKTHORN_EMYS_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_BLACKTHORN_MART_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_MOVE_DELETERS_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_LAKE_OF_RAGE_MAGIKARP_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_MANIAS_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_CIANWOOD_PHARMACY_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID
+    jr c, .notOlivineRange6403A
+    cp JOHTO_ROUTE_39_FARMHOUSE_LOCAL_ID + 1
+    jp c, JohtoNewBarkCarpetGateway397A
+.notOlivineRange6403A
+    cp JOHTO_ECRUTEAK_LUGIA_SPEECH_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_DANCE_THEATER_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_ECRUTEAK_MART_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_ECRUTEAK_ITEMFINDER_HOUSE_LOCAL_ID
     jp z, JohtoNewBarkCarpetGateway397A
     cp JOHTO_CHARCOAL_KILN_LOCAL_ID
     jp z, JohtoNewBarkCarpetGateway397A
@@ -5423,6 +5962,8 @@ JohtoPilotGateCollisionExitAllowed::
     cp JOHTO_ROUTE_35_LOCAL_ID
     jr z, .newNorthSouthMap
     cp JOHTO_ROUTE35_GOLDENROD_GATE_LOCAL_ID
+    jr z, .newNorthSouthMap
+    cp JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID
     jr z, .newNorthSouthMap
     cp JOHTO_NATIONAL_PARK_LOCAL_ID
     jr z, .newNorthSouthMap
