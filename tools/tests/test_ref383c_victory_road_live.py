@@ -13,7 +13,7 @@ def test_active_victory_road():
     for path, token in [('data/johto_header_descriptors.asm','dw JohtoVictoryRoadRuntimeHeader383B'),('data/johto_pilot_source_resources.asm','dw JohtoVictoryRoadOriginal383C'),('data/johto_pilot_runtime_assets.asm','dw JohtoVictoryRoadBlocks383B'),('engine/johto_pilot_runtime.asm','jp z, JohtoVictoryRoadModeGateway383C'),('engine/johto_land_collision_gateway_272.asm','callab JohtoVictoryRoadLand383C'),('engine/overworld/ledges.asm','JohtoVictoryRoadGoldHops383C::'),('data/johto_burned_tower/REF348_b1f_runtime.asm','cp JOHTO_VICTORY_ROAD_LOCAL_ID'),('home/rom0_relief_349.asm','callab JohtoVictoryRoadBike383C')]:
         assert token in (ROOT/path).read_text(),path
     routes=registered_routes((ROOT/'engine/johto_pilot_runtime.asm').read_text())
-    assert len(routes)==552
+    assert len(routes)==612
     assert all(r.split(',')[3]=='MAP_REGION_JOHTO' for r in routes if 'JOHTO_VICTORY_ROAD_LOCAL_ID' in r.split(','))
 
 def test_reachable_cave_can_return_south():

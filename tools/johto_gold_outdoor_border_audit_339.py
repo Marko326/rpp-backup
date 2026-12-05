@@ -46,7 +46,7 @@ def audit(root: Path, gold_root: Path, overrides: dict[str, str] | None = None) 
     # The ABI is [dw pointer, db BANK(pointer)] per active slot. Do not
     # filter by label spelling: connected headers are real runtime headers.
     statements = [line.split(';', 1)[0].strip() for line in descriptors.splitlines()]
-    statements = [line for line in statements if line]
+    statements = [line for line in statements if line and not re.fullmatch(r"\w+::", line)]
     headers = []
     if len(statements) != 2 * len(maps):
         errors.append(f'header descriptor statements {len(statements)} != {2 * len(maps)} for {len(maps)} active maps')

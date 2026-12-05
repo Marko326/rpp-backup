@@ -249,8 +249,10 @@ def main(argv: list[str] | None = None) -> int:
     # not let contradictory staged/disabled-feature expectations block current
     # geometry, Field Move and data audits.
     active_checks = [
+        ('Gold New Bark indoor resources and live arrival grids', [sys.executable, 'tools/johto_new_bark_397a.py']),
         ('Goldenrod Dept Store stairs and dynamic elevator', [sys.executable, 'tools/johto_dept_store_394a.py']),
         ('Gold ports and Fast Ship routes', [sys.executable, 'tools/johto_fast_ship_395a.py']),
+        ('Gold gym resources, movement, Cianwood and Blackthorn Strength', [sys.executable, 'tools/johto_gyms_396a.py']),
         ('Gold/Crystal map BG palette families and live selection', [sys.executable, 'tools/johto_palette_393b.py']),
         ('Rocket original geometry and one-way panel', [sys.executable, 'tools/johto_rocket_391a.py']),
         ('Goldenrod Underground original geometry and door policies', [sys.executable, 'tools/johto_underground_393a.py']),
@@ -389,6 +391,9 @@ def main(argv: list[str] | None = None) -> int:
             'test_ref384g_league_entry.py',
             'test_ref387a_sprout_tower.py',
             'test_ref388_tin_tower_source.py',
+            'test_ref397a_new_bark.py',
+            'test_ref396a_gyms.py',
+            'test_ref396d_blackthorn_strength.py',
             'test_ref389a_lighthouse.py',
             'test_ref390a_alph.py',
             'test_ref391a_rocket.py',

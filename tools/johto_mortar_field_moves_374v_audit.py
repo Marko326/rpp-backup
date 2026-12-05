@@ -82,7 +82,7 @@ def audit(root: Path, gold: Path | None = None, overrides: dict[str, str] | None
             '.down\n    inc b', '.up\n    dec b',
             '.left\n    dec c', '.right\n    inc c',
             'call JohtoMtMortarInsideRoleAt374N',
-            'ld d, b', 'ld e, c', 'callab JohtoMtMortarB1FPushFloor374V',
+            'ld d, b\n    ld e, c\n    callab JohtoMtMortarB1FPushFloor374V',
             'ld a, e', 'and a', 'callba CheckForBoulderCollisionWithSprites',
             'jr c, .blocked', 'ld [wTileInFrontOfBoulderAndBoulderCollisionResult], a',
             'ld a, $ff',

@@ -1127,6 +1127,104 @@
       "name": "Vermilion Passage",
       "town_map_name": "Vermilion Port",
       "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_VIOLET_GYM_LOCAL_ID",
+      "role": "named",
+      "name": "Violet Gym",
+      "town_map_name": "Violet City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_AZALEA_GYM_LOCAL_ID",
+      "role": "named",
+      "name": "Azalea Gym",
+      "town_map_name": "Azalea Town",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_GOLDENROD_GYM_LOCAL_ID",
+      "role": "named",
+      "name": "Goldenrod Gym",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_ECRUTEAK_GYM_LOCAL_ID",
+      "role": "named",
+      "name": "Ecruteak Gym",
+      "town_map_name": "Ecruteak City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_CIANWOOD_GYM_LOCAL_ID",
+      "role": "named",
+      "name": "Cianwood Gym",
+      "town_map_name": "Cianwood City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_OLIVINE_GYM_LOCAL_ID",
+      "role": "named",
+      "name": "Olivine Gym",
+      "town_map_name": "Olivine City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_MAHOGANY_GYM_LOCAL_ID",
+      "role": "named",
+      "name": "Mahogany Gym",
+      "town_map_name": "Mahogany Town",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID",
+      "role": "named",
+      "name": "Blackthorn Gym",
+      "town_map_name": "Blackthorn City",
+      "floor_tag": "1"
+    },
+    {
+      "id": "JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID",
+      "role": "named",
+      "name": "Blackthorn Gym",
+      "town_map_name": "Blackthorn City",
+      "floor_tag": "2"
+    },
+    {
+      "id": "JOHTO_ELMS_LAB_LOCAL_ID",
+      "role": "named",
+      "name": "Elm's Lab",
+      "town_map_name": "New Bark Town",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_PLAYERS_HOUSE_1F_LOCAL_ID",
+      "role": "named",
+      "name": "Player's House",
+      "town_map_name": "New Bark Town",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_PLAYERS_HOUSE_2F_LOCAL_ID",
+      "role": "named",
+      "name": "Player's House",
+      "town_map_name": "New Bark Town",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_PLAYERS_NEIGHBORS_HOUSE_LOCAL_ID",
+      "role": "named",
+      "name": "Neighbor's House",
+      "town_map_name": "New Bark Town",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_ELMS_HOUSE_LOCAL_ID",
+      "role": "named",
+      "name": "Elm's House",
+      "town_map_name": "New Bark Town",
+      "floor_tag": "0"
     }
   ]
 }

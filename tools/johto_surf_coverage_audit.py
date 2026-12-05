@@ -119,6 +119,12 @@ def read_active_maps(root: Path) -> list[dict]:
     underground = root/'data/johto_goldenrod_underground_stage/runtime.asm'
     if underground.is_file():
         labels.update(dict(re.findall(r'(?m)^(JohtoGoldenrod\w+(?:Original|Runtime)Blocks)::\s*INCBIN\s+"(data/johto_goldenrod_underground_stage/\w+\.gold\.blk)"', underground.read_text())))
+    gym = root/'data/johto_gym_stage/runtime.asm'
+    if gym.is_file():
+        labels.update(dict(re.findall(r'(?m)^(Johto\w+Runtime(?:Original)?Blocks)::\s*INCBIN\s+"(data/johto_gym_stage/\w+\.gold\.blk)"', gym.read_text())))
+    new_bark = root/'data/johto_new_bark_stage/runtime.asm'
+    if new_bark.is_file():
+        labels.update(dict(re.findall(r'(?m)^(Johto\w+RuntimeBlocks)::\s*INCBIN\s+"(data/johto_new_bark_stage/\w+\.gold\.blk)"',new_bark.read_text())))
     section = src.split('JohtoPilotSourceRecords::' , 1)[-1].split('JohtoPilotSourceRecordsEnd::', 1)[0]
     rows = re.findall(r'(?m)^\s*db\s+MAP_REGION_JOHTO\s*,\s*(JOHTO_\w+_LOCAL_ID)\s*,[^\n]*\n\s*dw\s+(\w+)', section)
     if len(rows) != count:

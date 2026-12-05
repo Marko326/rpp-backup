@@ -35,11 +35,22 @@ OVERRIDES.update({
     'JOHTO_FAST_SHIP_B1F_LOCAL_ID': 'JOHTO_GATE',
     'JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID': 'JOHTO_GATE',
 })
+OVERRIDES.update({
+    'JOHTO_VIOLET_GYM_LOCAL_ID': "JOHTO_GATE",
+    'JOHTO_AZALEA_GYM_LOCAL_ID': "JOHTO_GATE",
+    'JOHTO_GOLDENROD_GYM_LOCAL_ID': "JOHTO_GATE",
+    'JOHTO_ECRUTEAK_GYM_LOCAL_ID': "JOHTO_GATE",
+    'JOHTO_CIANWOOD_GYM_LOCAL_ID': "JOHTO_GATE",
+    'JOHTO_OLIVINE_GYM_LOCAL_ID': "JOHTO_GATE",
+    'JOHTO_MAHOGANY_GYM_LOCAL_ID': "JOHTO_GATE",
+    'JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID': "JOHTO_GATE",
+    'JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID': "JOHTO_GATE",
+})
 # Scope of corrected native families. AUTO roof preview is not a fixed-DAY dungeon.
 NATIVE_DAY = {'JOHTO_BURNED_TOWER_1F','JOHTO_BURNED_TOWER_B1F','JOHTO_SILVER_CAVE_DAY',
               'JOHTO_TOWER','JOHTO_LIGHTHOUSE','JOHTO_ALPH_FACILITY','JOHTO_ALPH_RUINS',
               'JOHTO_ROCKET_UNDERGROUND','JOHTO_GOLDENROD_UNDERGROUND_GATE'}
-NATIVE_INDOOR = {'JOHTO_DEPT_STORE', 'JOHTO_TRADITIONAL_HOUSE','JOHTO_RADIO_TOWER','JOHTO_SILVER_HOUSE','JOHTO_HOUSE','JOHTO_INDIGO_PLATEAU'}
+NATIVE_INDOOR = {'JOHTO_NEW_BARK_LAB','JOHTO_PLAYERS_HOUSE','JOHTO_PLAYERS_ROOM','JOHTO_DEPT_STORE', 'JOHTO_TRADITIONAL_HOUSE','JOHTO_RADIO_TOWER','JOHTO_SILVER_HOUSE','JOHTO_HOUSE','JOHTO_INDIGO_PLATEAU'}
 
 def require(ok, msg):
     if not ok: raise AssertionError(msg)
@@ -84,7 +95,7 @@ def select_row(source, ids, ts, tile, mid, region=1, handle=252):
         if line.startswith('ld '):
             l,v=map(str.strip,line[3:].split(','));r[l]=r[v] if v in r else vals[v]
         elif line.startswith('cp '):z=r['a']==vals[line[3:].strip()]
-        elif line.startswith('jr '):
+        elif line.startswith(('jr ','jp ')):
             v=[x.strip() for x in line[3:].split(',')];
             if len(v)==1 or (v[0]=='z' and z) or (v[0]=='nz' and not z):pc=labels[v[-1]]
         else:raise ValueError('unsupported palette selector '+line)
@@ -110,8 +121,8 @@ def audit(root=ROOT, reference=None):
         require(selected[k]==OVERRIDES.get(k,t),'wrong live palette family '+k)
         require(select_row(helper,ids,ts,t,i,region=0)==t and select_row(helper,ids,ts,t,i,handle=0)==t,'foreign region/handle override '+k)
     # All native source files in these stages must retain original Gold tile tags.
-    folders=('johto_sprout_tower_stage','johto_tin_tower_stage','johto_lighthouse_stage','johto_alph_stage','johto_rocket_stage','johto_radio_stage','johto_goldenrod_underground_stage','johto_dept_store_stage','johto_fast_ship_stage')
-    files=[p for f in folders for p in sorted((root/'data'/f).glob('*.gold_palette_map.asm'))];require(len(files)==15,'native tag file count')
+    folders=('johto_sprout_tower_stage','johto_tin_tower_stage','johto_lighthouse_stage','johto_alph_stage','johto_rocket_stage','johto_radio_stage','johto_goldenrod_underground_stage','johto_dept_store_stage','johto_fast_ship_stage','johto_new_bark_stage')
+    files=[p for f in folders for p in sorted((root/'data'/f).glob('*.gold_palette_map.asm'))];require(len(files)==19,'native tag file count')
     tag_count=0
     for p in files:
         tags=palette_tags(p.read_text());require(len(tags)==96 and set(tags)<=set(GROUPS),'96 native tile tags '+p.name);tag_count+=len(tags)

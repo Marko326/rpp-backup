@@ -68,12 +68,12 @@ def audit(root=ROOT,reference=None):
     for t,folder in [('elite_four_room','johto_league_stage'),('underground','johto_rocket_stage')]:
         for suffix in ('.gold_96tiles.bin','.gold_metatiles.bin','.gold_palette_map.asm','.gold_collision.asm'):
             require((st/(t+suffix)).read_bytes()==(root/'data'/folder/(t+suffix)).read_bytes(),'shared resource '+t+suffix)
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==165 and all(ids.get(i)==i-41 for k,n,i,*_ in MAPS),'active slots')
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==179 and all(ids.get(i)==i-41 for k,n,i,*_ in MAPS),'active slots')
     fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();vert=(root/'data/johto_vertical_gate_runtime_314.asm').read_text()
     for x,y,step in [(9,5,1),(11,29,1),(5,15,1)]:require(trace_arrival(pilot,vert,fixed,sym(CITY),x,y)==step,'city arrival '+str((x,y)))
     obj=lambda s:[tuple(map(int,r)) for r in re.findall(r'db (\d+), (\d+), (\d+), JOHTO_REGISTERED_WARP_SELECTOR',s)]
     cityobj=(root/'data/johto_south_runtime.asm').read_text().split('JohtoSouthGoldenrodCityRuntimeObjects::',1)[1].split('JohtoSouthScript::',1)[0]
-    require(obj(cityobj)==[(1,19,2),(27,15,0),(15,5,0),(5,9,7),(29,11,4),(27,24,0)],'preserve old city ordinals')
+    require(obj(cityobj)[:6]==[(1,19,2),(27,15,0),(15,5,0),(5,9,7),(29,11,4),(27,24,0)],'preserve old city ordinals')
     require('cp JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID\n    jp z, .arm380D' in (root/'engine/overworld/clear_variables.asm').read_text(),'shared elite atlas must bypass League scene')
     expected={f'MAP_REGION_JOHTO,{sym(CITY)},{j},MAP_REGION_JOHTO,{sym(SWITCH)}' for j in (3,4)};active={};cells={};all_cells=set();disabled=set();directions=0
     for k,n,i,t,w,h,_ in MAPS:
@@ -103,7 +103,7 @@ def audit(root=ROOT,reference=None):
                     require(trace_mode(runtime,'JohtoUndergroundMode393A',k,x,y,direction)==(2 if role=='LADDER' or role=='DOOR' and direction=='UP' else 1),'mode '+str((k,x,y,direction)))
                     require(trace_mode(runtime,'JohtoUndergroundCarpet393A',k,x,y,direction)==int(role=='WARP_CARPET_DOWN' and direction=='DOWN' or (k,x,y) in disabled and direction=='UP'),'carpet '+str((k,x,y,direction)))
                     directions+=1
-    rr=registered_routes(pilot);interior={sym(k) for k,*_ in MAPS};require(len(rr)==len(set(rr))==552 and {r for r in rr if interior.intersection(r.split(','))}==expected and len(expected)==23,'route inventory')
+    rr=registered_routes(pilot);interior={sym(k) for k,*_ in MAPS};require(len(rr)==len(set(rr))==626 and {r for r in rr if interior.intersection(r.split(','))}==expected and len(expected)==23,'route inventory')
     require(disabled=={(MAPS[2][0],9,4),(MAPS[2][0],10,4)} and disabled<=set(cells),'elevator must be accessible')
     land=runtime.split('JohtoUndergroundLand393A::',1)[1].split('JohtoUndergroundMode393A::',1)[0]
     require(re.search(r'cp 4 ; LADDER\s+jr z, \.allowed\s+cp 14 ; DOWN carpet\s+jr z, \.allowed\s+cp 32 ; UP carpet at B1F elevator\s+jr z, \.allowed\s+cp 11 ; DOOR, only from south\s+jr nz, \.blocked\s+ld a, \[wPlayerDirection\]\s+cp PLAYER_DIR_UP\s+jr nz, \.blocked',land),'land role/direction fence')

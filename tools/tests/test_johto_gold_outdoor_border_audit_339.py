@@ -21,7 +21,7 @@ class ActiveGoldBorders339(unittest.TestCase):
     def test_full_active_maps_and_all_shared_borders(self):
         r=self.clean
         self.assertEqual('PASS_STATIC_ONLY',r['status'],r['errors'])
-        self.assertEqual(165,r['active_maps'])
+        self.assertEqual(174,r['active_maps'])
         self.assertEqual(165,len(r['rows']))
         self.assertEqual(list(range(165)), [row['slot'] for row in r['rows']])
         self.assertGreaterEqual(r['outdoor_shared_count'],25)

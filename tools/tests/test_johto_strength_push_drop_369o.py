@@ -32,7 +32,7 @@ def test_live_gold_push_drop_flow():
      '\tcp JOHTO_RUNTIME_MAP_HANDLE\n\tnop\n\tld a, SFX_CUT'),
     (PUSH,'\tret z\n\tld a, SFX_CUT\n\tjp PlaySound',
      '\tret z\n\tret ; Kanto lost original sound'),
-    (PUSH, '\tcp JOHTO_ICE_PATH_B1F_LOCAL_ID\n\tjr nz, .checkStrength',
+    (PUSH, '\tcp JOHTO_ICE_PATH_B1F_LOCAL_ID\n\tjr z, .checkPending396D',
      '\tcp JOHTO_ICE_PATH_B1F_LOCAL_ID\n\tjr z, .checkStrength'),
     (PUSH, '\tbit 7, a\n\tret nz\n.checkStrength',
      '\tbit 7, a\n\tnop\n.checkStrength'),

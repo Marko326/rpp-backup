@@ -16,9 +16,9 @@ def live():
 
 def test_active_route26_family(live):
     audit(ROOT)
-    ids=active_ids((ROOT/'data/johto_stable_id_slots.asm').read_text());assert len(ids)==165
+    ids=active_ids((ROOT/'data/johto_stable_id_slots.asm').read_text());assert len(ids)==174
     assert [ids[i] for i in (192,194,195,223)]==[88,89,90,91]
-    assert len(registered_routes((ROOT/'engine/johto_pilot_runtime.asm').read_text()))==552
+    assert len(registered_routes((ROOT/'engine/johto_pilot_runtime.asm').read_text()))==612
     headers=(ROOT/'data/johto_header_descriptors.asm').read_text()
     for label in ('JohtoRoute27ConnectedHeader381D','JohtoRoute26ConnectedHeader381D','JohtoRoute26HealHouseRuntimeHeader381B','JohtoRoute26SiblingsHouseRuntimeHeader381B','JohtoVictoryRoadGateRuntimeHeader381B'):
         assert headers.count('dw '+label+'\n')==1 and headers.count('db BANK('+label+')')==1

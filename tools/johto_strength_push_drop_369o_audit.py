@@ -72,7 +72,7 @@ def audit(root: Path, overrides: dict[str,str] | None = None) -> list[str]:
           'Gold pit event must hide stone before pause/Strength/quake/text')
     source_guard = push.split('TryPushingBoulder:',1)[1].split('ld a, [wd728]',1)[0]
     check(all(t in source_guard for t in ('cp JOHTO_RUNTIME_MAP_HANDLE\n\tjr nz, .checkStrength',
-          'cp JOHTO_ICE_PATH_B1F_LOCAL_ID\n\tjr nz, .checkStrength', 'bit 7, a\n\tret nz',
+          'cp JOHTO_ICE_PATH_B1F_LOCAL_ID\n\tjr z, .checkPending396D\n\tcp JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID\n\tjr nz, .checkStrength', 'bit 7, a\n\tret nz',
           '.checkStrength')) and
           source_guard.index('cp JOHTO_ICE_PATH_B1F_LOCAL_ID') < source_guard.index('bit 7, a'),
           'B1F pending move must keep wBoulderSpriteIndex stable; Kanto bypasses guard')

@@ -44,8 +44,10 @@ def test_not_in_bank0():
 def test_wram_length_preserved():
     assert audit(ROOT,alter(WRAM,'wJohtoGoldDustSlot2Source369R:: ; cd54\n\tds 1', 'wJohtoGoldDustSlot2Source369R:: ; cd54\n\tds 2'))
 
-def test_todo_cannot_claim_phone_done():
-    assert audit(ROOT,alter(TODO,'**[ ] 待验收**','**[x] 已验收**'))
+def test_todo_cannot_drop_prior_field_move_acceptance():
+    # The maintained TODO now records prior acceptance, rather than the old
+    # historical pending marker. Mutate the actual guarded record.
+    assert audit(ROOT,alter(TODO,'- [x] Whirlpool、Surf、Waterfall、Strength、自行车、Flash、Dig／Escape Rope。','- [ ] Whirlpool、Surf、Waterfall、Strength、自行车、Flash、Dig／Escape Rope。'))
 
 def test_push_must_finish_before_b1f_pit_check():
     assert audit(ROOT,alter(GOLD,'    call CopyVideoData\n    ret',

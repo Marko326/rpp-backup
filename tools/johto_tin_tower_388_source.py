@@ -142,7 +142,7 @@ def audit(root=ROOT, reference=None, overrides=None):
         require(raw==contract_bytes(snapshot(reference)),'source contract mismatch')
     c=json.loads(raw); stage=CONTRACT.parent
     ids=active_ids(text('data/johto_stable_id_slots.asm'))
-    require(len(ids)==165 and all(ids.get(s[2])==112+i for i,s in enumerate(MAPS)),'active slot mismatch')
+    require(len(ids)==179 and all(ids.get(s[2])==112+i for i,s in enumerate(MAPS)),'active slot mismatch')
     for name,digest in c['assets'].items():
         require(sha((root/stage/name).read_bytes())==digest,'resource drift '+name)
     for suffix in ('gold_96tiles.png','gold_metatiles.bin','gold_palette_map.asm','gold_collision.asm'):
@@ -150,7 +150,7 @@ def audit(root=ROOT, reference=None, overrides=None):
     runtime=text(stage/'runtime.asm'); pilot=text('engine/johto_pilot_runtime.asm'); ledges=text('engine/overworld/ledges.asm')
     route=registered_routes(pilot); sym=lambda x:'JOHTO_'+x+'_LOCAL_ID'; city={3:6,4:7,5:8,12:9}
     expected=[f'MAP_REGION_JOHTO,{sym(r["source"])},{city[r["ordinal"]] if r["source"]=="ECRUTEAK_CITY" else r["ordinal"]-1},MAP_REGION_JOHTO,{sym(r["target"])}' for r in c['geometry']['routes']]
-    require(len(route)==len(set(route))==552 and set(r for r in route if 'TIN_TOWER' in r)==set(expected),'native warp route inventory')
+    require(len(route)==len(set(route))==626 and set(r for r in route if 'TIN_TOWER' in r)==set(expected),'native warp route inventory')
     fixed=text('constants/johto_fixed_map_ids.asm')+'\n'+text('constants/region_map_constants.asm'); vert=text('data/johto_vertical_gate_runtime_314.asm')
     for key,name,ident,atlas,w,h,_ in MAPS:
         m=c['gold_maps'][key]; roles=(root/stage/f'{name}.gold_roles.bin').read_bytes(); blocks=(root/stage/f'{name}.gold.blk').read_bytes()
@@ -176,7 +176,7 @@ def audit(root=ROOT, reference=None, overrides=None):
     for prefix,old in [('Takeoff','silverRoom1385C'),('Landing','silverRoom1Guard385C')]:
         require(f'.notTin{prefix}388A\n    cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID\n    jp z, .{old}' in ledges,'Silver hop dispatch preservation '+prefix)
     clear=text('engine/overworld/clear_variables.asm')
-    require('cp JOHTO_TRADITIONAL_HOUSE\n    jr z, .arm380D' in clear and 'cp JOHTO_ECRUTEAK_CITY_LOCAL_ID\n    jr z, .arm380D' in clear,'native carpet rearm')
+    require('cp JOHTO_TRADITIONAL_HOUSE\n    jr z, .arm380D' in clear and re.search(r'cp JOHTO_ECRUTEAK_CITY_LOCAL_ID\n    (?:jr|jp) z, \.arm380D', clear),'native carpet rearm')
     main=text('main.asm');require('SECTION "Fly Town Map Helpers", ROMX, BANK[$5F]' in main,'Town Map relocation')
     require('SECTION "Johto native Tin Tower 388A", ROMX, BANK[$5E]' in main,'tower bank placement')
     require('cp JOHTO_TIN_TOWER_ROOF_LOCAL_ID\n    jp z, .allowed' in text('home/rom0_relief_349.asm'),'roof bicycle policy')

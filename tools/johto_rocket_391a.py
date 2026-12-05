@@ -39,13 +39,13 @@ def audit(root=ROOT,reference=None):
     for t,d in [('traditional_house','data/johto_tin_tower_stage'),('facility','data/johto_alph_stage')]:
         for suffix in ('.gold_96tiles.bin','.gold_metatiles.bin','.gold_palette_map.asm','.gold_collision.asm'):
             require((st/(t+suffix)).read_bytes()==(root/d/(t+suffix)).read_bytes(),'shared atlas '+t+suffix)
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==165 and all(ids.get(i)==i+49 for k,n,i,*_ in MAPS),'active slots')
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==179 and all(ids.get(i)==i+49 for k,n,i,*_ in MAPS),'active slots')
     expected={f'MAP_REGION_JOHTO,{sym(CITY)},2,MAP_REGION_JOHTO,{sym(MART)}'};grids={};dims={};active={};all_cells=set()
     fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();vert=(root/'data/johto_vertical_gate_runtime_314.asm').read_text()
     require(trace_arrival(pilot,vert,fixed,sym(CITY),11,7)==1,'city emergence');require(trace_arrival(pilot,vert,fixed,sym(CITY),15,13)==0,'preserve old center arrival')
     obj=lambda s:[tuple(map(int,r)) for r in re.findall(r'db (\d+), (\d+), (\d+), JOHTO_REGISTERED_WARP_SELECTOR',s)]
     cityobj=(root/'data/johto_east_runtime_300.asm').read_text().split('JohtoMahoganyRuntimeObjects::',1)[1].split('JohtoRoute42EcruteakGateTextPointers:',1)[0]
-    require(obj(cityobj)==[(1,9,0),(13,15,0),(7,11,0)],'old city ordinals and new entrance')
+    require(obj(cityobj)[:3]==[(1,9,0),(13,15,0),(7,11,0)],'old city ordinals and new entrance')
     for k,n,i,t,w,h,_ in MAPS:
         raw=(st/(n+'.gold.blk')).read_bytes();blocks=bytearray(raw)
         if i in CHANGES:
@@ -64,7 +64,7 @@ def audit(root=ROOT,reference=None):
             tar=v['target'];dest=OUT if tar==CITY else (tar,maps[tar]['warps'][v['target_ordinal']-1]['x'],maps[tar]['warps'][v['target_ordinal']-1]['y']);active[(k,x,y)]=(role,dest)
             if role!='WARP_CARPET_DOWN':coords.append((x,y))
         mode=runtime.split(f'\n.mode{i}\n',1)[1].split('\n    ret\n',1)[0];require([(int(x),int(y)) for x,y in re.findall(r'ld a, \[wXCoord\]\s+cp (\d+)\s+jr nz, [^\n]+\s+ld a, \[wYCoord\]\s+cp (\d+)\s+jp z, \.warp',mode)]==coords,'mode exact '+n)
-    rr=registered_routes(pilot);interior={sym(k) for k,*_ in MAPS};require(len(rr)==len(set(rr))==552 and {r for r in rr if interior.intersection(r.split(','))}==expected and len(expected)==16,'route set')
+    rr=registered_routes(pilot);interior={sym(k) for k,*_ in MAPS};require(len(rr)==len(set(rr))==626 and {r for r in rr if interior.intersection(r.split(','))}==expected and len(expected)==16,'route set')
     require(active[('TEAM_ROCKET_BASE_B1F',5,15)]==('WARP_PANEL',('TEAM_ROCKET_BASE_B1F',25,2)) and ('TEAM_ROCKET_BASE_B1F',25,2) not in active,'panel direction')
     graph=defaultdict(set);graph[OUT].add((MART,3,7))
     for cell in all_cells:

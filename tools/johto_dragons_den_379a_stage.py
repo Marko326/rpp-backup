@@ -211,7 +211,7 @@ def audit(root, gold=None, overrides=None):
                 expected += ((deep,1,shrine),(shrine,0,deep),(shrine,1,deep))
             actual=[r for r in routes if 'DRAGONS_DEN' in r]
             ck(sorted(actual)==sorted(f'MAP_REGION_JOHTO,{s},{i},MAP_REGION_JOHTO,{t}' for s,i,t in expected), 'Dragon Den exact directed routes')
-            ck(town[2:]==[(20,1,0)], 'Blackthorn exact entrance ordinal')
+            ck(town[2:3]==[(20,1,0)], 'Blackthorn exact entrance ordinal')
             tables={city:town}
             for sym,name,ident,tileset,w,h,border in MAPS:
                 path=STAGE/f'REF379B_{name}_runtime.asm'

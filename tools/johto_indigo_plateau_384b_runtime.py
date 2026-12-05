@@ -167,9 +167,9 @@ JohtoIndigoPlateauCandidateEnd384B::
 ASSERT JohtoIndigoPlateauCandidateEnd384B - JohtoIndigoPlateauCandidateStart384B <= $1000'''
     require(main.count(section)==1 and main.count('BANK[$58]')==1,'private bank reservation mismatch')
     ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text())
-    require(len(ids)==165 and ids.get(214)==93 and ids.get(215)==94,'active slot changed')
+    require(len(ids)==179 and ids.get(214)==93 and ids.get(215)==94,'active slot changed')
     routes=registered_routes((root/'engine/johto_pilot_runtime.asm').read_text())
-    require(len(routes)==552,'live Warp count changed')
+    require(len(routes)==626,'live Warp count changed')
     # Only the reviewed public files may reference the private resource labels.
     allowed={'data/johto_header_descriptors.asm','data/johto_pilot_runtime_assets.asm','data/johto_pilot_source_resources.asm','data/tileset_headers.asm','engine/johto_pilot_runtime.asm','engine/johto_land_collision_gateway_272.asm'}
     symbol=re.compile(r'\b(?:JohtoIndigoPlateau\w*384B|JohtoRoute23Lobby\w*384B|JOHTO_INDIGO_PLATEAU_CANDIDATE_TILESET_384B)\b')

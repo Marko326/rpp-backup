@@ -18,6 +18,21 @@ CONTRACT = 'tools/johto_map_name_sign_contracts.json'
 # A location card can use the host city while the physical room popup uses its
 # own name. Keep these exceptions explicit: never permit an arbitrary mismatch.
 TOWN_MAP_HOST_EXCEPTIONS = {
+    'JOHTO_ELMS_LAB_LOCAL_ID': ("Elm's Lab", 'New Bark Town'),
+    'JOHTO_PLAYERS_HOUSE_1F_LOCAL_ID': ("Player's House", 'New Bark Town'),
+    'JOHTO_PLAYERS_HOUSE_2F_LOCAL_ID': ("Player's House", 'New Bark Town'),
+    'JOHTO_PLAYERS_NEIGHBORS_HOUSE_LOCAL_ID': ("Neighbor's House", 'New Bark Town'),
+    'JOHTO_ELMS_HOUSE_LOCAL_ID': ("Elm's House", 'New Bark Town'),
+    'JOHTO_VIOLET_GYM_LOCAL_ID': ('Violet Gym', 'Violet City'),
+    'JOHTO_AZALEA_GYM_LOCAL_ID': ('Azalea Gym', 'Azalea Town'),
+    'JOHTO_GOLDENROD_GYM_LOCAL_ID': ('Goldenrod Gym', 'Goldenrod City'),
+    'JOHTO_ECRUTEAK_GYM_LOCAL_ID': ('Ecruteak Gym', 'Ecruteak City'),
+    'JOHTO_CIANWOOD_GYM_LOCAL_ID': ('Cianwood Gym', 'Cianwood City'),
+    'JOHTO_OLIVINE_GYM_LOCAL_ID': ('Olivine Gym', 'Olivine City'),
+    'JOHTO_MAHOGANY_GYM_LOCAL_ID': ('Mahogany Gym', 'Mahogany Town'),
+    'JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID': ('Blackthorn Gym', 'Blackthorn City'),
+    'JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID': ('Blackthorn Gym', 'Blackthorn City'),
+
     "JOHTO_OLIVINE_PORT_LOCAL_ID": ('Olivine Port', 'Olivine City'),
     "JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID": ('Olivine Passage', 'Olivine City'),
     "JOHTO_FAST_SHIP_CABINS_NNW_NNE_NE_LOCAL_ID": ('Aqua North Cabins', 'S.S. Aqua'),
