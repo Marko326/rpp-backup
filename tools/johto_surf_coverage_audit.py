@@ -125,6 +125,18 @@ def read_active_maps(root: Path) -> list[dict]:
     new_bark = root/'data/johto_new_bark_stage/runtime.asm'
     if new_bark.is_file():
         labels.update(dict(re.findall(r'(?m)^(Johto\w+RuntimeBlocks)::\s*INCBIN\s+"(data/johto_new_bark_stage/\w+\.gold\.blk)"',new_bark.read_text())))
+    cherry = root/'data/johto_cherrygrove_stage/runtime.asm'
+    if cherry.is_file():
+        labels.update(dict(re.findall(r'(?m)^(Johto\w+RuntimeBlocks)::\s*INCBIN\s+"(data/johto_cherrygrove_stage/\w+\.gold\.blk)"',cherry.read_text())))
+    violet = root/'data/johto_violet_stage/runtime.asm'
+    if violet.is_file():
+        labels.update(dict(re.findall(r'(?m)^(Johto\w+RuntimeBlocks)::\s*INCBIN\s+"(data/johto_violet_stage/\w+\.gold\.blk)"',violet.read_text())))
+    azalea = root/'data/johto_azalea_stage/runtime.asm'
+    if azalea.is_file():
+        labels.update(dict(re.findall(r'(?m)^(Johto\w+RuntimeBlocks)::\s*INCBIN\s+"(data/johto_azalea_stage/\w+\.gold\.blk)"',azalea.read_text())))
+    goldenrod401 = root/'data/johto_goldenrod_city_stage/runtime.asm'
+    if goldenrod401.is_file():
+        labels.update(dict(re.findall(r'(?m)^(Johto\w+RuntimeBlocks)::\s*INCBIN\s+"(data/johto_goldenrod_city_stage/\w+\.gold\.blk)"',goldenrod401.read_text())))
     section = src.split('JohtoPilotSourceRecords::' , 1)[-1].split('JohtoPilotSourceRecordsEnd::', 1)[0]
     rows = re.findall(r'(?m)^\s*db\s+MAP_REGION_JOHTO\s*,\s*(JOHTO_\w+_LOCAL_ID)\s*,[^\n]*\n\s*dw\s+(\w+)', section)
     if len(rows) != count:

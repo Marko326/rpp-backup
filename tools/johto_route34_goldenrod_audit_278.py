@@ -20,7 +20,7 @@ import re
 # Gold Gen II cell coordinates (16x16); these are not 32x32 block coordinates.
 SIZES = {'Route34': (20, 54), 'GoldenrodCity': (40, 36)}
 # FIX-281: (13,37)/(14,37) are LIVE two-lane gate carpets; not closed doors.
-ROUTE34_CLOSED_DOORS = {(11, 14), (11, 15), (13, 15), (13, 41)}
+ROUTE34_CLOSED_DOORS = {(13, 15), (13, 41)}
 GOLDENROD_CLOSED_DOORS = {
     (9, 5), (33, 5), (15, 7), (24, 7), (33, 9),
     (9, 13), (5, 15), (14, 21), (31, 21), (5, 25), (15, 27),

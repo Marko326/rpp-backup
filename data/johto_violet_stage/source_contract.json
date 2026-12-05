@@ -1,0 +1,432 @@
+{
+  "maps": {
+    "VIOLET_MART": {
+      "name": "VioletMart",
+      "id": 129,
+      "source": "maps/Mart.blk",
+      "size": [
+        6,
+        4
+      ],
+      "tileset": "mart",
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "profile": "TILESET_MART, INDOOR, LANDMARK_VIOLET_CITY, MUSIC_VIOLET_CITY, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "counts": {
+        "WALL": 21,
+        "MART_SHELF": 23,
+        "COUNTER": 3,
+        "FLOOR": 47,
+        "WARP_CARPET_DOWN": 2
+      },
+      "used_tiles": [
+        11,
+        12,
+        13,
+        16,
+        17,
+        25,
+        26,
+        27,
+        30,
+        31,
+        32,
+        33,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        47,
+        48,
+        49,
+        54,
+        55,
+        56,
+        57,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        72,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "x": 2,
+          "y": 7,
+          "target": "VIOLET_CITY",
+          "target_ordinal": 1,
+          "role": "WARP_CARPET_DOWN"
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "target": "VIOLET_CITY",
+          "target_ordinal": 1,
+          "role": "WARP_CARPET_DOWN"
+        }
+      ]
+    },
+    "EARLS_POKEMON_ACADEMY": {
+      "name": "EarlsPokemonAcademy",
+      "id": 131,
+      "source": "maps/EarlsPokemonAcademy.blk",
+      "size": [
+        4,
+        8
+      ],
+      "tileset": "lab",
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "profile": "TILESET_LAB, INDOOR, LANDMARK_VIOLET_CITY, MUSIC_VIOLET_CITY, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "counts": {
+        "WALL": 25,
+        "BOOKSHELF": 2,
+        "FLOOR": 99,
+        "WARP_CARPET_DOWN": 2
+      },
+      "used_tiles": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        7,
+        18,
+        36,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        52,
+        53,
+        54,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        80,
+        81
+      ],
+      "warps": [
+        {
+          "x": 3,
+          "y": 15,
+          "target": "VIOLET_CITY",
+          "target_ordinal": 3,
+          "role": "WARP_CARPET_DOWN"
+        },
+        {
+          "x": 4,
+          "y": 15,
+          "target": "VIOLET_CITY",
+          "target_ordinal": 3,
+          "role": "WARP_CARPET_DOWN"
+        }
+      ]
+    },
+    "VIOLET_NICKNAME_SPEECH_HOUSE": {
+      "name": "VioletNicknameSpeechHouse",
+      "id": 132,
+      "source": "maps/House2.blk",
+      "size": [
+        4,
+        4
+      ],
+      "tileset": "traditional_house",
+      "border": 0,
+      "border_roles": [
+        "36",
+        "FLOOR",
+        "WALK_RIGHT_ALT",
+        "FLOOR"
+      ],
+      "connections": "0",
+      "profile": "TILESET_TRADITIONAL_HOUSE, INDOOR, LANDMARK_VIOLET_CITY, MUSIC_VIOLET_CITY, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "counts": {
+        "WALL": 14,
+        "INCENSE_BURNER": 1,
+        "BOOKSHELF": 1,
+        "RADIO": 1,
+        "FLOOR": 45,
+        "WARP_CARPET_DOWN": 2
+      },
+      "used_tiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        24,
+        25,
+        26,
+        27,
+        30,
+        31,
+        34,
+        35,
+        36,
+        37,
+        38,
+        41,
+        42,
+        46,
+        47,
+        50,
+        51,
+        52,
+        57,
+        58,
+        62,
+        63,
+        66,
+        67,
+        68,
+        69,
+        70,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86
+      ],
+      "warps": [
+        {
+          "x": 3,
+          "y": 7,
+          "target": "VIOLET_CITY",
+          "target_ordinal": 4,
+          "role": "WARP_CARPET_DOWN"
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "target": "VIOLET_CITY",
+          "target_ordinal": 4,
+          "role": "WARP_CARPET_DOWN"
+        }
+      ]
+    },
+    "VIOLET_KYLES_HOUSE": {
+      "name": "VioletKylesHouse",
+      "id": 134,
+      "source": "maps/House2.blk",
+      "size": [
+        4,
+        4
+      ],
+      "tileset": "traditional_house",
+      "border": 0,
+      "border_roles": [
+        "36",
+        "FLOOR",
+        "WALK_RIGHT_ALT",
+        "FLOOR"
+      ],
+      "connections": "0",
+      "profile": "TILESET_TRADITIONAL_HOUSE, INDOOR, LANDMARK_VIOLET_CITY, MUSIC_VIOLET_CITY, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "counts": {
+        "WALL": 14,
+        "INCENSE_BURNER": 1,
+        "BOOKSHELF": 1,
+        "RADIO": 1,
+        "FLOOR": 45,
+        "WARP_CARPET_DOWN": 2
+      },
+      "used_tiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        24,
+        25,
+        26,
+        27,
+        30,
+        31,
+        34,
+        35,
+        36,
+        37,
+        38,
+        41,
+        42,
+        46,
+        47,
+        50,
+        51,
+        52,
+        57,
+        58,
+        62,
+        63,
+        66,
+        67,
+        68,
+        69,
+        70,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86
+      ],
+      "warps": [
+        {
+          "x": 3,
+          "y": 7,
+          "target": "VIOLET_CITY",
+          "target_ordinal": 6,
+          "role": "WARP_CARPET_DOWN"
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "target": "VIOLET_CITY",
+          "target_ordinal": 6,
+          "role": "WARP_CARPET_DOWN"
+        }
+      ]
+    }
+  },
+  "roles": [
+    "FLOOR",
+    "WALL",
+    "STAIRCASE",
+    "WARP_CARPET_DOWN",
+    "BOOKSHELF",
+    "PC",
+    "RADIO",
+    "TOWN_MAP",
+    "TV",
+    "WINDOW",
+    "COUNTER",
+    "MART_SHELF",
+    "LADDER",
+    "INCENSE_BURNER"
+  ],
+  "atlases": {
+    "mart": {
+      "window_tiles": 96,
+      "encoded_2bpp_sha256": "183296983d3d25c2ae262e44caa1f0795c3f35aa594f22e050ff344c899b2f3f"
+    },
+    "lab": {
+      "window_tiles": 96,
+      "encoded_2bpp_sha256": "9127b9d2e19414c53afdce0415670822d5b143bbbf85b2a0299a0f30c4b108e6"
+    },
+    "traditional_house": {
+      "window_tiles": 96,
+      "encoded_2bpp_sha256": "44798b82aab3a03c03de339dd9089c5e085c4960e73961e67f9b3c3e642b8282"
+    }
+  },
+  "doors": [
+    [
+      "VIOLET_CITY",
+      9,
+      17,
+      5,
+      1
+    ],
+    [
+      "VIOLET_CITY",
+      30,
+      17,
+      6,
+      0
+    ],
+    [
+      "VIOLET_CITY",
+      3,
+      15,
+      7,
+      0
+    ],
+    [
+      "VIOLET_CITY",
+      21,
+      29,
+      8,
+      0
+    ]
+  ],
+  "source_hashes": {
+    "VioletMart.gold.blk": "7d0eadce77f6773706ac442ddb49be9a089cab884cf6ed42df12a937d64d56b2",
+    "VioletMart.gold_roles.bin": "08d04be982d785ecd26d21874bc68680f6c84da6a8d2462945133032eadc0f8c",
+    "EarlsPokemonAcademy.gold.blk": "88822ec7c3dff28132d4c36ef7ab9d9a4f6b02b454c5c0ad514f4f67ba4fd2fa",
+    "EarlsPokemonAcademy.gold_roles.bin": "70906c7997c3213967a81c8f75492ce01ddfca6f97cb51c0bfb1965c9063b066",
+    "VioletNicknameSpeechHouse.gold.blk": "72f49459d11681f79a58c65381320ec558902f65d3b03bf7660512d788a8071d",
+    "VioletNicknameSpeechHouse.gold_roles.bin": "77d9e6ad9914b38421d7628cfab380a847cdbdba3e13eeb392a892c0c9aa2261",
+    "VioletKylesHouse.gold.blk": "72f49459d11681f79a58c65381320ec558902f65d3b03bf7660512d788a8071d",
+    "VioletKylesHouse.gold_roles.bin": "77d9e6ad9914b38421d7628cfab380a847cdbdba3e13eeb392a892c0c9aa2261"
+  }
+}

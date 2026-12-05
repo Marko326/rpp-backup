@@ -1,0 +1,365 @@
+{
+  "maps": {
+    "CHARCOAL_KILN": {
+      "name": "CharcoalKiln",
+      "id": 136,
+      "source": "maps/House1.blk",
+      "size": [
+        4,
+        4
+      ],
+      "tileset": "house",
+      "border": 0,
+      "border_roles": [
+        "FLOOR",
+        "FLOOR",
+        "FLOOR",
+        "FLOOR"
+      ],
+      "connections": "0",
+      "profile": "TILESET_HOUSE, INDOOR, LANDMARK_AZALEA_TOWN, MUSIC_AZALEA_TOWN, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "counts": {
+        "WALL": 14,
+        "TOWN_MAP": 1,
+        "WINDOW": 1,
+        "BOOKSHELF": 2,
+        "TV": 1,
+        "FLOOR": 42,
+        "RADIO": 1,
+        "WARP_CARPET_DOWN": 2
+      },
+      "used_tiles": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        36,
+        38,
+        39,
+        41,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        54,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        74
+      ],
+      "warps": [
+        {
+          "x": 2,
+          "y": 7,
+          "target": "AZALEA_TOWN",
+          "target_ordinal": 2,
+          "role": "WARP_CARPET_DOWN"
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "target": "AZALEA_TOWN",
+          "target_ordinal": 2,
+          "role": "WARP_CARPET_DOWN"
+        }
+      ]
+    },
+    "AZALEA_MART": {
+      "name": "AzaleaMart",
+      "id": 137,
+      "source": "maps/Mart.blk",
+      "size": [
+        6,
+        4
+      ],
+      "tileset": "mart",
+      "border": 0,
+      "border_roles": [
+        "WALL",
+        "WALL",
+        "WALL",
+        "WALL"
+      ],
+      "connections": "0",
+      "profile": "TILESET_MART, INDOOR, LANDMARK_AZALEA_TOWN, MUSIC_AZALEA_TOWN, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "counts": {
+        "WALL": 21,
+        "MART_SHELF": 23,
+        "COUNTER": 3,
+        "FLOOR": 47,
+        "WARP_CARPET_DOWN": 2
+      },
+      "used_tiles": [
+        11,
+        12,
+        13,
+        16,
+        17,
+        25,
+        26,
+        27,
+        30,
+        31,
+        32,
+        33,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        47,
+        48,
+        49,
+        54,
+        55,
+        56,
+        57,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        72,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "warps": [
+        {
+          "x": 2,
+          "y": 7,
+          "target": "AZALEA_TOWN",
+          "target_ordinal": 3,
+          "role": "WARP_CARPET_DOWN"
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "target": "AZALEA_TOWN",
+          "target_ordinal": 3,
+          "role": "WARP_CARPET_DOWN"
+        }
+      ]
+    },
+    "KURTS_HOUSE": {
+      "name": "KurtsHouse",
+      "id": 138,
+      "source": "maps/KurtsHouse.blk",
+      "size": [
+        8,
+        4
+      ],
+      "tileset": "traditional_house",
+      "border": 0,
+      "border_roles": [
+        "36",
+        "FLOOR",
+        "WALK_RIGHT_ALT",
+        "FLOOR"
+      ],
+      "connections": "0",
+      "profile": "TILESET_TRADITIONAL_HOUSE, INDOOR, LANDMARK_AZALEA_TOWN, MUSIC_AZALEA_TOWN, FALSE, PALETTE_DAY, FISHGROUP_SHORE",
+      "counts": {
+        "WALL": 35,
+        "BOOKSHELF": 3,
+        "INCENSE_BURNER": 1,
+        "RADIO": 1,
+        "FLOOR": 86,
+        "WARP_CARPET_DOWN": 2
+      },
+      "used_tiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        34,
+        35,
+        36,
+        37,
+        38,
+        41,
+        42,
+        46,
+        47,
+        50,
+        51,
+        52,
+        57,
+        58,
+        62,
+        63,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90
+      ],
+      "warps": [
+        {
+          "x": 3,
+          "y": 7,
+          "target": "AZALEA_TOWN",
+          "target_ordinal": 4,
+          "role": "WARP_CARPET_DOWN"
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "target": "AZALEA_TOWN",
+          "target_ordinal": 4,
+          "role": "WARP_CARPET_DOWN"
+        }
+      ]
+    }
+  },
+  "roles": [
+    "FLOOR",
+    "WALL",
+    "STAIRCASE",
+    "WARP_CARPET_DOWN",
+    "BOOKSHELF",
+    "PC",
+    "RADIO",
+    "TOWN_MAP",
+    "TV",
+    "WINDOW",
+    "COUNTER",
+    "MART_SHELF",
+    "LADDER",
+    "INCENSE_BURNER"
+  ],
+  "atlases": {
+    "house": {
+      "window_tiles": 96,
+      "encoded_2bpp_sha256": "7ac3aa372af26f907d1bc9f4304533d9b6ffc622436743c6aaa1d230a67e768f"
+    },
+    "mart": {
+      "window_tiles": 96,
+      "encoded_2bpp_sha256": "183296983d3d25c2ae262e44caa1f0795c3f35aa594f22e050ff344c899b2f3f"
+    },
+    "traditional_house": {
+      "window_tiles": 96,
+      "encoded_2bpp_sha256": "44798b82aab3a03c03de339dd9089c5e085c4960e73961e67f9b3c3e642b8282"
+    }
+  },
+  "doors": [
+    [
+      "AZALEA_TOWN",
+      21,
+      13,
+      5,
+      0
+    ],
+    [
+      "AZALEA_TOWN",
+      21,
+      5,
+      6,
+      1
+    ],
+    [
+      "AZALEA_TOWN",
+      9,
+      5,
+      7,
+      0
+    ]
+  ],
+  "source_hashes": {
+    "CharcoalKiln.gold.blk": "341091faf66b7301a8e60a12ac119adcc2ae0919956156dfd7d5ef24b8bc89b3",
+    "CharcoalKiln.gold_roles.bin": "5939a15a1822c7bff8e9b5d5b20c23321613acace4e114a31e9a94e6157195b3",
+    "AzaleaMart.gold.blk": "7d0eadce77f6773706ac442ddb49be9a089cab884cf6ed42df12a937d64d56b2",
+    "AzaleaMart.gold_roles.bin": "08d04be982d785ecd26d21874bc68680f6c84da6a8d2462945133032eadc0f8c",
+    "KurtsHouse.gold.blk": "3bef230e6c6a739fd7533b6bdbe57a5e0d4dd627cb6e24f8595d29cb74486818",
+    "KurtsHouse.gold_roles.bin": "c1bec94417003d133b453a008ede9d9f824f77d857c6f5ee3b6a3dea4093050f"
+  }
+}

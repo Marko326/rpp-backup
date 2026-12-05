@@ -2681,6 +2681,237 @@
       "source_reference": "data/johto_new_bark_stage/source_contract.json",
       "audit_test_file": "tools/tests/test_ref397a_new_bark.py",
       "audit_test_function": "test_live_new_bark"
+    },
+    {
+      "stable_id": 122,
+      "map": "JOHTO_CHERRYGROVE_MART_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; DOWN carpets stationary, collision-only",
+      "source_reference": "data/johto_cherrygrove_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref398a_cherrygrove.py",
+      "audit_test_function": "test_live_cherrygrove"
+    },
+    {
+      "stable_id": 124,
+      "map": "JOHTO_CHERRYGROVE_GYM_SPEECH_HOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; DOWN carpets stationary, collision-only",
+      "source_reference": "data/johto_cherrygrove_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref398a_cherrygrove.py",
+      "audit_test_function": "test_live_cherrygrove"
+    },
+    {
+      "stable_id": 126,
+      "map": "JOHTO_CHERRYGROVE_EVOLUTION_SPEECH_HOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; DOWN carpets stationary, collision-only",
+      "source_reference": "data/johto_cherrygrove_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref398a_cherrygrove.py",
+      "audit_test_function": "test_live_cherrygrove"
+    },
+    {
+      "stable_id": 127,
+      "map": "JOHTO_ROUTE_30_BERRY_HOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; DOWN carpets stationary, collision-only",
+      "source_reference": "data/johto_cherrygrove_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref398a_cherrygrove.py",
+      "audit_test_function": "test_live_cherrygrove"
+    },
+    {
+      "stable_id": 128,
+      "map": "JOHTO_MR_POKEMONS_HOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; DOWN carpets stationary, collision-only",
+      "source_reference": "data/johto_cherrygrove_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref398a_cherrygrove.py",
+      "audit_test_function": "test_live_cherrygrove"
+    },
+    {
+      "stable_id": 129,
+      "map": "JOHTO_VIOLET_MART_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; DOWN carpets stationary, collision-only",
+      "source_reference": "data/johto_violet_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref399a_violet.py",
+      "audit_test_function": "test_live_violet"
+    },
+    {
+      "stable_id": 131,
+      "map": "JOHTO_EARLS_POKEMON_ACADEMY_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; DOWN carpets stationary, collision-only",
+      "source_reference": "data/johto_violet_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref399a_violet.py",
+      "audit_test_function": "test_live_violet"
+    },
+    {
+      "stable_id": 132,
+      "map": "JOHTO_VIOLET_NICKNAME_SPEECH_HOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; DOWN carpets stationary, collision-only",
+      "source_reference": "data/johto_violet_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref399a_violet.py",
+      "audit_test_function": "test_live_violet"
+    },
+    {
+      "stable_id": 134,
+      "map": "JOHTO_VIOLET_KYLES_HOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; DOWN carpets stationary, collision-only",
+      "source_reference": "data/johto_violet_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref399a_violet.py",
+      "audit_test_function": "test_live_violet"
+    },
+    {
+      "stable_id": 136,
+      "map": "JOHTO_CHARCOAL_KILN_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; DOWN carpets stationary, collision-only",
+      "source_reference": "data/johto_azalea_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref400a_azalea.py",
+      "audit_test_function": "test_live_azalea"
+    },
+    {
+      "stable_id": 137,
+      "map": "JOHTO_AZALEA_MART_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; DOWN carpets stationary, collision-only",
+      "source_reference": "data/johto_azalea_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref400a_azalea.py",
+      "audit_test_function": "test_live_azalea"
+    },
+    {
+      "stable_id": 138,
+      "map": "JOHTO_KURTS_HOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; DOWN carpets stationary, collision-only",
+      "source_reference": "data/johto_azalea_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref400a_azalea.py",
+      "audit_test_function": "test_live_azalea"
+    },
+    {
+      "stable_id": 141,
+      "map": "JOHTO_GOLDENROD_BIKE_SHOP_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; side/down carpets stationary and direction-specific; station cross-region doors inactive",
+      "source_reference": "data/johto_goldenrod_city_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref401a_goldenrod.py",
+      "audit_test_function": "test_live_goldenrod"
+    },
+    {
+      "stable_id": 142,
+      "map": "JOHTO_GOLDENROD_HAPPINESS_RATER_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; side/down carpets stationary and direction-specific; station cross-region doors inactive",
+      "source_reference": "data/johto_goldenrod_city_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref401a_goldenrod.py",
+      "audit_test_function": "test_live_goldenrod"
+    },
+    {
+      "stable_id": 143,
+      "map": "JOHTO_BILLS_FAMILYS_HOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; side/down carpets stationary and direction-specific; station cross-region doors inactive",
+      "source_reference": "data/johto_goldenrod_city_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref401a_goldenrod.py",
+      "audit_test_function": "test_live_goldenrod"
+    },
+    {
+      "stable_id": 144,
+      "map": "JOHTO_GOLDENROD_MAGNET_TRAIN_STATION_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; side/down carpets stationary and direction-specific; station cross-region doors inactive",
+      "source_reference": "data/johto_goldenrod_city_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref401a_goldenrod.py",
+      "audit_test_function": "test_live_goldenrod"
+    },
+    {
+      "stable_id": 145,
+      "map": "JOHTO_GOLDENROD_FLOWER_SHOP_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; side/down carpets stationary and direction-specific; station cross-region doors inactive",
+      "source_reference": "data/johto_goldenrod_city_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref401a_goldenrod.py",
+      "audit_test_function": "test_live_goldenrod"
+    },
+    {
+      "stable_id": 147,
+      "map": "JOHTO_GOLDENROD_PP_SPEECH_HOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; side/down carpets stationary and direction-specific; station cross-region doors inactive",
+      "source_reference": "data/johto_goldenrod_city_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref401a_goldenrod.py",
+      "audit_test_function": "test_live_goldenrod"
+    },
+    {
+      "stable_id": 148,
+      "map": "JOHTO_GOLDENROD_NAME_RATER_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; side/down carpets stationary and direction-specific; station cross-region doors inactive",
+      "source_reference": "data/johto_goldenrod_city_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref401a_goldenrod.py",
+      "audit_test_function": "test_live_goldenrod"
+    },
+    {
+      "stable_id": 156,
+      "map": "JOHTO_GOLDENROD_GAME_CORNER_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; side/down carpets stationary and direction-specific; station cross-region doors inactive",
+      "source_reference": "data/johto_goldenrod_city_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref401a_goldenrod.py",
+      "audit_test_function": "test_live_goldenrod"
+    },
+    {
+      "stable_id": 157,
+      "map": "JOHTO_DAY_CARE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Gold DOOR DOWN; side/down carpets stationary and direction-specific; station cross-region doors inactive",
+      "source_reference": "data/johto_goldenrod_city_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref401a_goldenrod.py",
+      "audit_test_function": "test_live_goldenrod"
     }
   ],
   "approved_route_groups": [
@@ -5072,6 +5303,503 @@
           "from": "JOHTO_ELMS_HOUSE_LOCAL_ID",
           "ordinal": 1,
           "to": "JOHTO_NEW_BARK_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "gold_cherrygrove_398a",
+      "audit_test_file": "tools/tests/test_ref398a_cherrygrove.py",
+      "audit_test_function": "test_live_cherrygrove",
+      "rows": [
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_CHERRYGROVE_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_CHERRYGROVE_MART_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_CHERRYGROVE_MART_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_CHERRYGROVE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_CHERRYGROVE_MART_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_CHERRYGROVE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_CHERRYGROVE_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_CHERRYGROVE_GYM_SPEECH_HOUSE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_CHERRYGROVE_GYM_SPEECH_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_CHERRYGROVE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_CHERRYGROVE_GYM_SPEECH_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_CHERRYGROVE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_CHERRYGROVE_LOCAL_ID",
+          "ordinal": 4,
+          "to": "JOHTO_CHERRYGROVE_EVOLUTION_SPEECH_HOUSE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_CHERRYGROVE_EVOLUTION_SPEECH_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_CHERRYGROVE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_CHERRYGROVE_EVOLUTION_SPEECH_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_CHERRYGROVE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ROUTE_30_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ROUTE_30_BERRY_HOUSE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ROUTE_30_BERRY_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ROUTE_30_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ROUTE_30_BERRY_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_ROUTE_30_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ROUTE_30_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_MR_POKEMONS_HOUSE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_MR_POKEMONS_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ROUTE_30_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_MR_POKEMONS_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_ROUTE_30_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "gold_violet_399a",
+      "audit_test_file": "tools/tests/test_ref399a_violet.py",
+      "audit_test_function": "test_live_violet",
+      "rows": [
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_VIOLET_CITY_LOCAL_ID",
+          "ordinal": 5,
+          "to": "JOHTO_VIOLET_MART_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_VIOLET_MART_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_VIOLET_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_VIOLET_MART_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_VIOLET_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_VIOLET_CITY_LOCAL_ID",
+          "ordinal": 6,
+          "to": "JOHTO_EARLS_POKEMON_ACADEMY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_EARLS_POKEMON_ACADEMY_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_VIOLET_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_EARLS_POKEMON_ACADEMY_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_VIOLET_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_VIOLET_CITY_LOCAL_ID",
+          "ordinal": 7,
+          "to": "JOHTO_VIOLET_NICKNAME_SPEECH_HOUSE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_VIOLET_NICKNAME_SPEECH_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_VIOLET_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_VIOLET_NICKNAME_SPEECH_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_VIOLET_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_VIOLET_CITY_LOCAL_ID",
+          "ordinal": 8,
+          "to": "JOHTO_VIOLET_KYLES_HOUSE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_VIOLET_KYLES_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_VIOLET_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_VIOLET_KYLES_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_VIOLET_CITY_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "gold_azalea_400a",
+      "audit_test_file": "tools/tests/test_ref400a_azalea.py",
+      "audit_test_function": "test_live_azalea",
+      "rows": [
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_AZALEA_TOWN_LOCAL_ID",
+          "ordinal": 5,
+          "to": "JOHTO_CHARCOAL_KILN_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_CHARCOAL_KILN_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_AZALEA_TOWN_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_CHARCOAL_KILN_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_AZALEA_TOWN_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_AZALEA_TOWN_LOCAL_ID",
+          "ordinal": 6,
+          "to": "JOHTO_AZALEA_MART_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_AZALEA_MART_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_AZALEA_TOWN_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_AZALEA_MART_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_AZALEA_TOWN_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_AZALEA_TOWN_LOCAL_ID",
+          "ordinal": 7,
+          "to": "JOHTO_KURTS_HOUSE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_KURTS_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_AZALEA_TOWN_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_KURTS_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_AZALEA_TOWN_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "gold_goldenrod_401a",
+      "audit_test_file": "tools/tests/test_ref401a_goldenrod.py",
+      "audit_test_function": "test_live_goldenrod",
+      "rows": [
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_GOLDENROD_CITY_LOCAL_ID",
+          "ordinal": 7,
+          "to": "JOHTO_GOLDENROD_BIKE_SHOP_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_GOLDENROD_BIKE_SHOP_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_GOLDENROD_BIKE_SHOP_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_GOLDENROD_CITY_LOCAL_ID",
+          "ordinal": 8,
+          "to": "JOHTO_GOLDENROD_HAPPINESS_RATER_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_GOLDENROD_HAPPINESS_RATER_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_GOLDENROD_HAPPINESS_RATER_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_GOLDENROD_CITY_LOCAL_ID",
+          "ordinal": 9,
+          "to": "JOHTO_BILLS_FAMILYS_HOUSE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_BILLS_FAMILYS_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_BILLS_FAMILYS_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_GOLDENROD_CITY_LOCAL_ID",
+          "ordinal": 10,
+          "to": "JOHTO_GOLDENROD_MAGNET_TRAIN_STATION_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_GOLDENROD_MAGNET_TRAIN_STATION_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_GOLDENROD_MAGNET_TRAIN_STATION_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_GOLDENROD_CITY_LOCAL_ID",
+          "ordinal": 11,
+          "to": "JOHTO_GOLDENROD_FLOWER_SHOP_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_GOLDENROD_FLOWER_SHOP_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_GOLDENROD_FLOWER_SHOP_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_GOLDENROD_CITY_LOCAL_ID",
+          "ordinal": 12,
+          "to": "JOHTO_GOLDENROD_PP_SPEECH_HOUSE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_GOLDENROD_PP_SPEECH_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_GOLDENROD_PP_SPEECH_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_GOLDENROD_CITY_LOCAL_ID",
+          "ordinal": 13,
+          "to": "JOHTO_GOLDENROD_NAME_RATER_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_GOLDENROD_NAME_RATER_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_GOLDENROD_NAME_RATER_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_GOLDENROD_CITY_LOCAL_ID",
+          "ordinal": 14,
+          "to": "JOHTO_GOLDENROD_GAME_CORNER_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_GOLDENROD_GAME_CORNER_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_GOLDENROD_GAME_CORNER_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ROUTE_34_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_DAY_CARE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ROUTE_34_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_DAY_CARE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ROUTE_34_LOCAL_ID",
+          "ordinal": 4,
+          "to": "JOHTO_DAY_CARE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_DAY_CARE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ROUTE_34_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_DAY_CARE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_ROUTE_34_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_DAY_CARE_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_ROUTE_34_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_DAY_CARE_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_ROUTE_34_LOCAL_ID"
         }
       ]
     }

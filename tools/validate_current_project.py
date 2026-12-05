@@ -249,6 +249,10 @@ def main(argv: list[str] | None = None) -> int:
     # not let contradictory staged/disabled-feature expectations block current
     # geometry, Field Move and data audits.
     active_checks = [
+        ('Gold Violet interiors and live arrival grids', [sys.executable, 'tools/johto_violet_399a.py']),
+        ('Gold Goldenrod city interiors and Day Care side doors', [sys.executable, 'tools/johto_goldenrod_city_401a.py']),
+        ('Gold Azalea interiors and live arrival grids', [sys.executable, 'tools/johto_azalea_400a.py']),
+        ('Gold Cherrygrove interiors and live arrival grids', [sys.executable, 'tools/johto_cherrygrove_398a.py']),
         ('Gold New Bark indoor resources and live arrival grids', [sys.executable, 'tools/johto_new_bark_397a.py']),
         ('Goldenrod Dept Store stairs and dynamic elevator', [sys.executable, 'tools/johto_dept_store_394a.py']),
         ('Gold ports and Fast Ship routes', [sys.executable, 'tools/johto_fast_ship_395a.py']),
@@ -392,6 +396,10 @@ def main(argv: list[str] | None = None) -> int:
             'test_ref387a_sprout_tower.py',
             'test_ref388_tin_tower_source.py',
             'test_ref397a_new_bark.py',
+            'test_ref398a_cherrygrove.py',
+            'test_ref399a_violet.py',
+            'test_ref400a_azalea.py',
+            'test_ref401a_goldenrod.py',
             'test_ref396a_gyms.py',
             'test_ref396d_blackthorn_strength.py',
             'test_ref389a_lighthouse.py',

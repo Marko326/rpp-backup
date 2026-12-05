@@ -21,7 +21,8 @@ INDOOR = ((30,28,26,19,19,19,13,13,13,7,7,7),(30,28,26,31,19,24,30,10,6,7,7,7),
           (30,28,26,31,31,7,31,16,1,7,7,7),(26,24,17,21,17,7,16,13,3,7,7,7),
           (30,28,26,17,19,31,14,16,31,7,7,7))
 FIRST21 = 'NewBarkTown Route29 CherrygroveCity Route30 Route31 VioletCity Route31VioletGate Route32 UnionCave1F Route33 AzaleaTown IlexForestAzaleaGate IlexForest Route34IlexForestGate Route34 GoldenrodCity Route36 Route35 Route35GoldenrodGate Route36RuinsOfAlphGate RuinsOfAlphOutside'.split()
-OVERRIDES = {'JOHTO_DRAGONS_DEN_B1F_LOCAL_ID':'JOHTO_DARK_CAVE',
+OVERRIDES = {'JOHTO_GOLDENROD_BIKE_SHOP_LOCAL_ID':'JOHTO_GATE','JOHTO_MR_POKEMONS_HOUSE_LOCAL_ID':'JOHTO_GATE',
+             'JOHTO_DRAGONS_DEN_B1F_LOCAL_ID':'JOHTO_DARK_CAVE',
              'JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID':'JOHTO_GATE',
              'JOHTO_ECRUTEAK_TIN_TOWER_ENTRANCE_LOCAL_ID':'JOHTO_GATE',
              'JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID':'JOHTO_ALPH_RUINS',
@@ -50,7 +51,7 @@ OVERRIDES.update({
 NATIVE_DAY = {'JOHTO_BURNED_TOWER_1F','JOHTO_BURNED_TOWER_B1F','JOHTO_SILVER_CAVE_DAY',
               'JOHTO_TOWER','JOHTO_LIGHTHOUSE','JOHTO_ALPH_FACILITY','JOHTO_ALPH_RUINS',
               'JOHTO_ROCKET_UNDERGROUND','JOHTO_GOLDENROD_UNDERGROUND_GATE'}
-NATIVE_INDOOR = {'JOHTO_NEW_BARK_LAB','JOHTO_PLAYERS_HOUSE','JOHTO_PLAYERS_ROOM','JOHTO_DEPT_STORE', 'JOHTO_TRADITIONAL_HOUSE','JOHTO_RADIO_TOWER','JOHTO_SILVER_HOUSE','JOHTO_HOUSE','JOHTO_INDIGO_PLATEAU'}
+NATIVE_INDOOR = {'JOHTO_MAGNET_STATION','JOHTO_GAME_CORNER','JOHTO_NEW_BARK_LAB','JOHTO_PLAYERS_HOUSE','JOHTO_PLAYERS_ROOM','JOHTO_DEPT_STORE', 'JOHTO_TRADITIONAL_HOUSE','JOHTO_RADIO_TOWER','JOHTO_SILVER_HOUSE','JOHTO_HOUSE','JOHTO_INDIGO_PLATEAU'}
 
 def require(ok, msg):
     if not ok: raise AssertionError(msg)
@@ -121,8 +122,8 @@ def audit(root=ROOT, reference=None):
         require(selected[k]==OVERRIDES.get(k,t),'wrong live palette family '+k)
         require(select_row(helper,ids,ts,t,i,region=0)==t and select_row(helper,ids,ts,t,i,handle=0)==t,'foreign region/handle override '+k)
     # All native source files in these stages must retain original Gold tile tags.
-    folders=('johto_sprout_tower_stage','johto_tin_tower_stage','johto_lighthouse_stage','johto_alph_stage','johto_rocket_stage','johto_radio_stage','johto_goldenrod_underground_stage','johto_dept_store_stage','johto_fast_ship_stage','johto_new_bark_stage')
-    files=[p for f in folders for p in sorted((root/'data'/f).glob('*.gold_palette_map.asm'))];require(len(files)==19,'native tag file count')
+    folders=('johto_sprout_tower_stage','johto_tin_tower_stage','johto_lighthouse_stage','johto_alph_stage','johto_rocket_stage','johto_radio_stage','johto_goldenrod_underground_stage','johto_dept_store_stage','johto_fast_ship_stage','johto_new_bark_stage','johto_goldenrod_city_stage')
+    files=[p for f in folders for p in sorted((root/'data'/f).glob('*.gold_palette_map.asm'))];require(len(files)==21,'native tag file count')
     tag_count=0
     for p in files:
         tags=palette_tags(p.read_text());require(len(tags)==96 and set(tags)<=set(GROUPS),'96 native tile tags '+p.name);tag_count+=len(tags)

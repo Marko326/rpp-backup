@@ -14,7 +14,7 @@ MAPS=(('ELMS_LAB','ElmsLab',117,'lab',5,6,0),('PLAYERS_HOUSE_1F','PlayersHouse1F
 ROLES=('FLOOR','WALL','STAIRCASE','WARP_CARPET_DOWN','BOOKSHELF','PC','RADIO','TOWN_MAP','TV','WINDOW')
 def grid(root,rt,k,n,i,w,h):
     s=rt.split('JohtoNewBarkGrid397A:',1)[1].split('JohtoNewBarkTarget397A:',1)[0]
-    require(re.search(r'cp '+sym(k)+r'\s*\n\s*jr z, \.map'+str(i)+r'\b',s),'actual branch '+k)
+    require(re.search(r'cp '+sym(k)+r'\s*\n\s*j[pr] z, \.map'+str(i)+r'\b',s),'actual branch '+k)
     m=re.search(r'^\.map'+str(i)+r'\s*\n\s*ld hl, (\w+)\s*\n\s*ld de, \$([0-9a-fA-F]{4})\s*\n\s*scf\s*\n\s*ret',s,re.M)
     require(m and m[1]=='Johto'+n+'RuntimeRoles','live pointer '+k)
     d,e=divmod(int(m[2],16),256)
@@ -36,7 +36,7 @@ def audit(root=ROOT,reference=None):
         town=[dict(x=int(x),y=int(y),target=t,target_ordinal=int(o),role=ix.role_at('NewBarkTown',int(x),int(y))) for x,y,t,o in re.findall(r'^\s*warp_event\s+(\d+),\s*(\d+),\s*(\w+),\s*(\d+)',(gold/'maps/NewBarkTown.asm').read_text(),re.M)]
         require(town==c['town_warps'],'independent Gold town doors')
         require(all(ix.role_at('NewBarkTown',v['x'],v['y']+1)=='FLOOR' for v in town),'town step landing')
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==179 and all(ids.get(i)==174+j for j,(_,_,i,*_) in enumerate(MAPS)),'active slots')
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==200 and all(ids.get(i)==174+j for j,(_,_,i,*_) in enumerate(MAPS)),'active slots')
     pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text()
     routes=set(registered_routes(pilot));expected=set();grids={};ends={};nsteps=0
     def route(k,j,t):expected.add(','.join(('MAP_REGION_JOHTO',sym(k),str(j),'MAP_REGION_JOHTO',sym(t))))

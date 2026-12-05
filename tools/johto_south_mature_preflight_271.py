@@ -12,7 +12,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 CLOSED = {
     'JOHTO_AZALEA_TOWN_LOCAL_ID': {(9,5),(21,5),(21,13),(10,15)},
-    'JOHTO_ROUTE_34_LOCAL_ID': {(11,14),(11,15),(13,15),(13,41)},
+    'JOHTO_ROUTE_34_LOCAL_ID': {(13,15),(13,41)},
     'JOHTO_GOLDENROD_CITY_LOCAL_ID': {
         (33,5),(15,7),(24,7),(33,9),(9,13),
         (14,21),(31,21),(5,25),(24,27),(29,29)},
@@ -44,8 +44,8 @@ def audit(root=ROOT):
         parsed = {}
         for label, x, y in entries:
             parsed.setdefault(label,set()).add((int(x),int(y)))
-        if parsed != CLOSED or len(entries) != 18:
-            problems.append('mature blocked-door list must match 18 remaining closed interiors; activated Route35 park entrance must stay open')
+        if parsed != CLOSED or len(entries) != 16:
+            problems.append('mature blocked-door list must match 16 direction-fenced targets; activated Route35 park entrance must stay open')
         # FIX-281: cross-check the runtime black list against the exact
         # registered exterior Warp targets, not just the old mask. These
         # coordinates are FLOOR in Gold and may be crossed sideways on foot

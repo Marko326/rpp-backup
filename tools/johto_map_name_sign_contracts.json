@@ -1225,6 +1225,153 @@
       "name": "Elm's House",
       "town_map_name": "New Bark Town",
       "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_CHERRYGROVE_MART_LOCAL_ID",
+      "role": "named",
+      "name": "Cherrygrove Mart",
+      "town_map_name": "Cherrygrove City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_CHERRYGROVE_GYM_SPEECH_HOUSE_LOCAL_ID",
+      "role": "named",
+      "name": "Gym Speech House",
+      "town_map_name": "Cherrygrove City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_CHERRYGROVE_EVOLUTION_SPEECH_HOUSE_LOCAL_ID",
+      "role": "named",
+      "name": "Evolution House",
+      "town_map_name": "Cherrygrove City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_ROUTE_30_BERRY_HOUSE_LOCAL_ID",
+      "role": "named",
+      "name": "Berry House",
+      "town_map_name": "Route 30",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_MR_POKEMONS_HOUSE_LOCAL_ID",
+      "role": "named",
+      "name": "Mr.Pokemon's House",
+      "town_map_name": "Route 30",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_VIOLET_MART_LOCAL_ID",
+      "role": "named",
+      "name": "Violet Mart",
+      "town_map_name": "Violet City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_EARLS_POKEMON_ACADEMY_LOCAL_ID",
+      "role": "named",
+      "name": "Pokemon Academy",
+      "town_map_name": "Violet City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_VIOLET_NICKNAME_SPEECH_HOUSE_LOCAL_ID",
+      "role": "named",
+      "name": "Nickname House",
+      "town_map_name": "Violet City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_VIOLET_KYLES_HOUSE_LOCAL_ID",
+      "role": "named",
+      "name": "Kyle's House",
+      "town_map_name": "Violet City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_CHARCOAL_KILN_LOCAL_ID",
+      "role": "named",
+      "name": "Charcoal Kiln",
+      "town_map_name": "Azalea Town",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_AZALEA_MART_LOCAL_ID",
+      "role": "named",
+      "name": "Azalea Mart",
+      "town_map_name": "Azalea Town",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_KURTS_HOUSE_LOCAL_ID",
+      "role": "named",
+      "name": "Kurt's House",
+      "town_map_name": "Azalea Town",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_GOLDENROD_BIKE_SHOP_LOCAL_ID",
+      "role": "named",
+      "name": "Bike Shop",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_GOLDENROD_HAPPINESS_RATER_LOCAL_ID",
+      "role": "named",
+      "name": "Happiness Rater",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_BILLS_FAMILYS_HOUSE_LOCAL_ID",
+      "role": "named",
+      "name": "Bill's Family",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_GOLDENROD_MAGNET_TRAIN_STATION_LOCAL_ID",
+      "role": "named",
+      "name": "Magnet Train",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_GOLDENROD_FLOWER_SHOP_LOCAL_ID",
+      "role": "named",
+      "name": "Flower Shop",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_GOLDENROD_PP_SPEECH_HOUSE_LOCAL_ID",
+      "role": "named",
+      "name": "PP House",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_GOLDENROD_NAME_RATER_LOCAL_ID",
+      "role": "named",
+      "name": "Name Rater",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_GOLDENROD_GAME_CORNER_LOCAL_ID",
+      "role": "named",
+      "name": "Game Corner",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_DAY_CARE_LOCAL_ID",
+      "role": "named",
+      "name": "Day Care",
+      "town_map_name": "Route 34",
+      "floor_tag": "0"
     }
   ]
 }
