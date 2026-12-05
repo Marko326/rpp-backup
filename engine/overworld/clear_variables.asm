@@ -26,6 +26,29 @@ ClearVariablesOnEnterMap:
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_ELMS_LAB_LOCAL_ID
+    jr c, .notNewBarkArm397A
+    cp JOHTO_ELMS_HOUSE_LOCAL_ID + 1
+    jp c, .arm380D
+.notNewBarkArm397A
+    cp JOHTO_VIOLET_GYM_LOCAL_ID
+    jp z, .arm380D
+    cp JOHTO_AZALEA_GYM_LOCAL_ID
+    jp z, .arm380D
+    cp JOHTO_GOLDENROD_GYM_LOCAL_ID
+    jp z, .arm380D
+    cp JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    jp z, .arm380D
+    cp JOHTO_CIANWOOD_GYM_LOCAL_ID
+    jp z, .arm380D
+    cp JOHTO_OLIVINE_GYM_LOCAL_ID
+    jp z, .arm380D
+    cp JOHTO_MAHOGANY_GYM_LOCAL_ID
+    jp z, .arm380D
+    cp JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID
+    jp z, .arm380D
+    cp JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID
+    jp z, .arm380D
     ; Shared Elite Four graphics are not a League map: bypass scene arming.
     cp JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID
     jp z, .arm380D

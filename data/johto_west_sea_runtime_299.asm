@@ -124,8 +124,9 @@ JohtoRoute41RuntimeObjects::
 
 JohtoCianwoodRuntimeObjects::
     db $35 ; Gold coastal water border
-    db 1 ; REF-336 center enabled alongside existing warps
+    db 2 ; existing Warps plus Gold gym entrance
     db 43, 23, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold Cianwood #3 Center
+    db 43, 8, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold gym door REF-396A
     db 5
     db 34, 20, 1
     db 45, 7, 2

@@ -349,6 +349,35 @@ JohtoHeaderDescriptors::
     db BANK(JohtoFastShipB1FRuntimeHeader)
     dw JohtoVermilionPortPassageRuntimeHeader
     db BANK(JohtoVermilionPortPassageRuntimeHeader)
+    dw JohtoVioletGymRuntimeHeader
+    db BANK(JohtoVioletGymRuntimeHeader)
+    dw JohtoAzaleaGymRuntimeHeader
+    db BANK(JohtoAzaleaGymRuntimeHeader)
+    dw JohtoGoldenrodGymRuntimeHeader
+    db BANK(JohtoGoldenrodGymRuntimeHeader)
+    dw JohtoEcruteakGymRuntimeHeader
+    db BANK(JohtoEcruteakGymRuntimeHeader)
+    dw JohtoCianwoodGymRuntimeHeader
+    db BANK(JohtoCianwoodGymRuntimeHeader)
+    dw JohtoOlivineGymRuntimeHeader
+    db BANK(JohtoOlivineGymRuntimeHeader)
+    dw JohtoMahoganyGymRuntimeHeader
+    db BANK(JohtoMahoganyGymRuntimeHeader)
+JohtoBlackthornGym1FHeaderDescriptor396D::
+    dw JohtoBlackthornGym1FRuntimeHeader
+    db BANK(JohtoBlackthornGym1FRuntimeHeader)
+    dw JohtoBlackthornGym2FRuntimeHeader
+    db BANK(JohtoBlackthornGym2FRuntimeHeader)
+    dw JohtoElmsLabRuntimeHeader
+    db BANK(JohtoElmsLabRuntimeHeader)
+    dw JohtoPlayersHouse1FRuntimeHeader
+    db BANK(JohtoPlayersHouse1FRuntimeHeader)
+    dw JohtoPlayersHouse2FRuntimeHeader
+    db BANK(JohtoPlayersHouse2FRuntimeHeader)
+    dw JohtoPlayersNeighborsHouseRuntimeHeader
+    db BANK(JohtoPlayersNeighborsHouseRuntimeHeader)
+    dw JohtoElmsHouseRuntimeHeader
+    db BANK(JohtoElmsHouseRuntimeHeader)
 JohtoHeaderDescriptorsEnd::
 ASSERT JohtoHeaderDescriptorsEnd - JohtoHeaderDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_HEADER_DESCRIPTOR_BYTES
 ASSERT JOHTO_HEADER_DESCRIPTOR_BYTES == 3
@@ -366,6 +395,13 @@ ResolveJohtoHeaderDescriptor::
 	jr nc, .invalid
 
 	push bc
+	ld a, e
+	cp (JohtoBlackthornGym1FHeaderDescriptor396D - JohtoHeaderDescriptors) / JOHTO_HEADER_DESCRIPTOR_BYTES
+	jr nz, .regularHeader396D
+	callab JohtoBlackthornHeader396D ; HL selected header, D bank, E unchanged
+	pop bc
+	ret
+.regularHeader396D
 	ld l, e
 	ld h, 0
 	ld c, e

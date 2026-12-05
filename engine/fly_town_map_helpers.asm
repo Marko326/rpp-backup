@@ -1211,6 +1211,34 @@ JohtoPilotTownMapEntries::
     dw JohtoPilotAqua395AName
     db 76, 44 ; slot164 VERMILION_PORT_PASSAGE; Johto browse transit anchor
     dw JohtoPilotVermilionPort395AName
+    db 76, 92 ; slot165 VIOLET_GYM
+    dw JohtoPilotVioletName
+    db 140, 76 ; slot166 AZALEA_GYM
+    dw JohtoPilotSouthAzaleaName
+    db 108, 60 ; slot167 GOLDENROD_GYM
+    dw JohtoPilotSouthGoldenrodName
+    db 60, 76 ; slot168 ECRUTEAK_GYM
+    dw JohtoPilotEcruteakName
+    db 116, 28 ; slot169 CIANWOOD_GYM
+    dw JohtoPilotCianwoodName
+    db 76, 44 ; slot170 OLIVINE_GYM
+    dw JohtoPilotOlivineName
+    db 60, 116 ; slot171 MAHOGANY_GYM
+    dw JohtoPilotMahoganyName
+    db 60, 140 ; slot172 BLACKTHORN_GYM_1F
+    dw JohtoPilotBlackthornName
+    db 60, 140 ; slot173 BLACKTHORN_GYM_2F
+    dw JohtoPilotBlackthornName
+    db 116, 148 ; slot174 ELMS_LAB
+    dw JohtoPilotNewBarkTownName
+    db 116, 148 ; slot175 PLAYERS_HOUSE_1F
+    dw JohtoPilotNewBarkTownName
+    db 116, 148 ; slot176 PLAYERS_HOUSE_2F
+    dw JohtoPilotNewBarkTownName
+    db 116, 148 ; slot177 PLAYERS_NEIGHBORS_HOUSE
+    dw JohtoPilotNewBarkTownName
+    db 116, 148 ; slot178 ELMS_HOUSE
+    dw JohtoPilotNewBarkTownName
 JohtoPilotTownMapEntriesEnd::
 ASSERT JohtoPilotTownMapEntriesEnd - JohtoPilotTownMapEntries == NUM_JOHTO_ACTIVE_MAPS * 4
 
@@ -1332,6 +1360,20 @@ JohtoPilotTownMapBrowseIndexBySlot:
     db 26 ; slot162
     db 26 ; slot163
     db 26 ; slot164
+    db 5 ; slot165
+    db 11 ; slot166
+    db 15 ; slot167
+    db 21 ; slot168
+    db 31 ; slot169
+    db 26 ; slot170
+    db 34 ; slot171
+    db 39 ; slot172
+    db 39 ; slot173
+    db 0 ; slot174
+    db 0 ; slot175
+    db 0 ; slot176
+    db 0 ; slot177
+    db 0 ; slot178
 JohtoPilotTownMapBrowseIndexBySlotEnd:
 ASSERT JohtoPilotTownMapBrowseIndexBySlotEnd - JohtoPilotTownMapBrowseIndexBySlot == NUM_JOHTO_ACTIVE_MAPS
 

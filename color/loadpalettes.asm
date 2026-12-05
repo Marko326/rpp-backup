@@ -107,6 +107,9 @@ LoadTilesetPalette:
     dw JohtoUndergroundGatePalette393A
     dw JohtoDeptPalette394A
     dw JohtoPortPalette395A
+    dw JohtoNewBarkLabPalette397A
+    dw JohtoNewBarkPlayersHousePalette397A
+    dw JohtoNewBarkPlayersRoomPalette397A
 .legacyAssignments385C
 	ld hl,$0000
 	cp $00

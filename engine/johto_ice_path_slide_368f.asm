@@ -187,6 +187,8 @@ JohtoIcePathPlayerOnIce368F::
     cp MAP_REGION_JOHTO
     jp nz, .notIce
     ld a, [wCurLocalMapID]
+    cp JOHTO_MAHOGANY_GYM_LOCAL_ID
+    jp z, .gym396A
     cp JOHTO_ICE_PATH_1F_LOCAL_ID
     jp z, .one
     cp JOHTO_ICE_PATH_B1F_LOCAL_ID
@@ -197,6 +199,10 @@ JohtoIcePathPlayerOnIce368F::
     jp z, .b2b
     cp JOHTO_ICE_PATH_B3F_LOCAL_ID
     jp z, .b3
+    jr .notIce
+.gym396A
+    callab JohtoGymIsIce396A
+    ret
 .notIce
     ld a, 1
     and a ; Z clear

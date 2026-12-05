@@ -31,11 +31,12 @@ ASSERT BANK(JohtoSouthAzaleaTownRuntimeHeader) == BANK(JohtoSouthAzaleaTownBlock
 JohtoSouthAzaleaTownTextPointers:
 JohtoSouthAzaleaTownRuntimeObjects::
     db $05 ; NPC-243 accepted Gold Azalea outdoor forest border
-    db 4 ; Ilex gate pair, Gold Pokecenter, then Slowpoke Well B1F entrance
+    db 5 ; existing Warps plus Gold gym entrance
     db 10, 2, 2, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #7 -> IlexForestAzaleaGate #3
     db 11, 2, 3, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #8 -> IlexForestAzaleaGate #4
     db 9, 15, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #1 -> AzaleaPokecenter1F #1
     db 7, 31, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #6 -> SlowpokeWellB1F #1
+    db 15, 10, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold gym door REF-396A
     db 0 ; unregistered signs excluded
     db 0 ; trainer/story encounters excluded
 
@@ -169,13 +170,14 @@ ASSERT BANK(JohtoSouthGoldenrodCityRuntimeHeader) == BANK(JohtoSouthGoldenrodCit
 JohtoSouthGoldenrodCityTextPointers:
 JohtoSouthGoldenrodCityRuntimeObjects::
     db $35 ; NPC-243 accepted Gold Goldenrod outdoor border
-    db 6 ; north gate, Center, Radio Tower, two underground doors, Dept Store
+    db 7 ; existing Warps plus Gold gym entrance
     db 1, 19, 2, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #13 -> Route35GoldenrodGate #3
     db 27, 15, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #7 -> GoldenrodPokecenter1F #1
     db 15, 5, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #12 Radio Tower
     db 5, 9, 7, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #14 north underground
     db 29, 11, 4, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #15 south underground
     db 27, 24, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #10 Dept Store
+    db 7, 24, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold gym door REF-396A
     db 0 ; unregistered signs excluded
     db 0 ; trainer/story encounters excluded
 JohtoSouthScript::

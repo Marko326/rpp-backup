@@ -1,0 +1,318 @@
+; REF-397A: five original Gold interiors. No story, objects, or new-game changes.
+JohtoElmsLabRuntimeBlocks:: INCBIN "data/johto_new_bark_stage/ElmsLab.gold.blk"
+ASSERT @ - JohtoElmsLabRuntimeBlocks == 30
+JohtoElmsLabRuntimeHeader::
+    db JOHTO_NEW_BARK_LAB
+    db 6, 5
+    dw JohtoElmsLabRuntimeBlocks
+    dw JohtoNewBarkInteriorScript397A
+    dw JohtoNewBarkInteriorScript397A
+    db 0
+    dw JohtoElmsLabRuntimeObjects
+ASSERT @ - JohtoElmsLabRuntimeHeader == 12
+JohtoElmsLabRuntimeObjects::
+    db $00
+    db 2
+    db 11, 4, 1, JOHTO_REGISTERED_WARP_SELECTOR ; WARP_CARPET_DOWN
+    db 11, 5, 1, JOHTO_REGISTERED_WARP_SELECTOR ; WARP_CARPET_DOWN
+    db 0, 0
+JohtoElmsLabRuntimeRoles:: INCBIN "data/johto_new_bark_stage/ElmsLab.gold_roles.bin"
+ASSERT @ - JohtoElmsLabRuntimeRoles == 120
+JohtoPlayersHouse1FRuntimeBlocks:: INCBIN "data/johto_new_bark_stage/PlayersHouse1F.gold.blk"
+ASSERT @ - JohtoPlayersHouse1FRuntimeBlocks == 20
+JohtoPlayersHouse1FRuntimeHeader::
+    db JOHTO_PLAYERS_HOUSE
+    db 4, 5
+    dw JohtoPlayersHouse1FRuntimeBlocks
+    dw JohtoNewBarkInteriorScript397A
+    dw JohtoNewBarkInteriorScript397A
+    db 0
+    dw JohtoPlayersHouse1FRuntimeObjects
+ASSERT @ - JohtoPlayersHouse1FRuntimeHeader == 12
+JohtoPlayersHouse1FRuntimeObjects::
+    db $00
+    db 3
+    db 7, 6, 2, JOHTO_REGISTERED_WARP_SELECTOR ; WARP_CARPET_DOWN
+    db 7, 7, 2, JOHTO_REGISTERED_WARP_SELECTOR ; WARP_CARPET_DOWN
+    db 0, 9, 0, JOHTO_REGISTERED_WARP_SELECTOR ; STAIRCASE
+    db 0, 0
+JohtoPlayersHouse1FRuntimeRoles:: INCBIN "data/johto_new_bark_stage/PlayersHouse1F.gold_roles.bin"
+ASSERT @ - JohtoPlayersHouse1FRuntimeRoles == 80
+JohtoPlayersHouse2FRuntimeBlocks:: INCBIN "data/johto_new_bark_stage/PlayersHouse2F.gold.blk"
+ASSERT @ - JohtoPlayersHouse2FRuntimeBlocks == 12
+JohtoPlayersHouse2FRuntimeHeader::
+    db JOHTO_PLAYERS_ROOM
+    db 3, 4
+    dw JohtoPlayersHouse2FRuntimeBlocks
+    dw JohtoNewBarkInteriorScript397A
+    dw JohtoNewBarkInteriorScript397A
+    db 0
+    dw JohtoPlayersHouse2FRuntimeObjects
+ASSERT @ - JohtoPlayersHouse2FRuntimeHeader == 12
+JohtoPlayersHouse2FRuntimeObjects::
+    db $00
+    db 1
+    db 0, 7, 2, JOHTO_REGISTERED_WARP_SELECTOR ; STAIRCASE
+    db 0, 0
+JohtoPlayersHouse2FRuntimeRoles:: INCBIN "data/johto_new_bark_stage/PlayersHouse2F.gold_roles.bin"
+ASSERT @ - JohtoPlayersHouse2FRuntimeRoles == 48
+JohtoPlayersNeighborsHouseRuntimeBlocks:: INCBIN "data/johto_new_bark_stage/PlayersNeighborsHouse.gold.blk"
+ASSERT @ - JohtoPlayersNeighborsHouseRuntimeBlocks == 16
+JohtoPlayersNeighborsHouseRuntimeHeader::
+    db JOHTO_SILVER_HOUSE
+    db 4, 4
+    dw JohtoPlayersNeighborsHouseRuntimeBlocks
+    dw JohtoNewBarkInteriorScript397A
+    dw JohtoNewBarkInteriorScript397A
+    db 0
+    dw JohtoPlayersNeighborsHouseRuntimeObjects
+ASSERT @ - JohtoPlayersNeighborsHouseRuntimeHeader == 12
+JohtoPlayersNeighborsHouseRuntimeObjects::
+    db $00
+    db 2
+    db 7, 2, 3, JOHTO_REGISTERED_WARP_SELECTOR ; WARP_CARPET_DOWN
+    db 7, 3, 3, JOHTO_REGISTERED_WARP_SELECTOR ; WARP_CARPET_DOWN
+    db 0, 0
+JohtoPlayersNeighborsHouseRuntimeRoles:: INCBIN "data/johto_new_bark_stage/PlayersNeighborsHouse.gold_roles.bin"
+ASSERT @ - JohtoPlayersNeighborsHouseRuntimeRoles == 64
+JohtoElmsHouseRuntimeBlocks:: INCBIN "data/johto_new_bark_stage/ElmsHouse.gold.blk"
+ASSERT @ - JohtoElmsHouseRuntimeBlocks == 16
+JohtoElmsHouseRuntimeHeader::
+    db JOHTO_PLAYERS_HOUSE
+    db 4, 4
+    dw JohtoElmsHouseRuntimeBlocks
+    dw JohtoNewBarkInteriorScript397A
+    dw JohtoNewBarkInteriorScript397A
+    db 0
+    dw JohtoElmsHouseRuntimeObjects
+ASSERT @ - JohtoElmsHouseRuntimeHeader == 12
+JohtoElmsHouseRuntimeObjects::
+    db $00
+    db 2
+    db 7, 2, 4, JOHTO_REGISTERED_WARP_SELECTOR ; WARP_CARPET_DOWN
+    db 7, 3, 4, JOHTO_REGISTERED_WARP_SELECTOR ; WARP_CARPET_DOWN
+    db 0, 0
+JohtoElmsHouseRuntimeRoles:: INCBIN "data/johto_new_bark_stage/ElmsHouse.gold_roles.bin"
+ASSERT @ - JohtoElmsHouseRuntimeRoles == 64
+JohtoNewBarkLabGFX397A:: INCBIN "data/johto_new_bark_stage/lab.gold_96tiles.bin"
+ASSERT @ - JohtoNewBarkLabGFX397A == $600
+JohtoNewBarkLabMeta397A:: INCBIN "data/johto_new_bark_stage/lab.gold_metatiles.bin"
+ASSERT @ - JohtoNewBarkLabMeta397A == $400
+JohtoNewBarkPlayersHouseGFX397A:: INCBIN "data/johto_new_bark_stage/players_house.gold_96tiles.bin"
+ASSERT @ - JohtoNewBarkPlayersHouseGFX397A == $600
+JohtoNewBarkPlayersHouseMeta397A:: INCBIN "data/johto_new_bark_stage/players_house.gold_metatiles.bin"
+ASSERT @ - JohtoNewBarkPlayersHouseMeta397A == $400
+JohtoNewBarkPlayersRoomGFX397A:: INCBIN "data/johto_new_bark_stage/players_room.gold_96tiles.bin"
+ASSERT @ - JohtoNewBarkPlayersRoomGFX397A == $600
+JohtoNewBarkPlayersRoomMeta397A:: INCBIN "data/johto_new_bark_stage/players_room.gold_metatiles.bin"
+ASSERT @ - JohtoNewBarkPlayersRoomMeta397A == $400
+JohtoNewBarkInteriorScript397A:
+    call EnableAutoTextBoxDrawing
+    ret
+; Width in D, height in E. Header is H,W.
+JohtoNewBarkGrid397A:
+    ld a, [wCurLocalMapID]
+    cp JOHTO_ELMS_LAB_LOCAL_ID
+    jr z, .map117
+    cp JOHTO_PLAYERS_HOUSE_1F_LOCAL_ID
+    jr z, .map118
+    cp JOHTO_PLAYERS_HOUSE_2F_LOCAL_ID
+    jr z, .map119
+    cp JOHTO_PLAYERS_NEIGHBORS_HOUSE_LOCAL_ID
+    jr z, .map120
+    cp JOHTO_ELMS_HOUSE_LOCAL_ID
+    jr z, .map121
+    and a
+    ret
+.map117
+    ld hl, JohtoElmsLabRuntimeRoles
+    ld de, $0a0c
+    scf
+    ret
+.map118
+    ld hl, JohtoPlayersHouse1FRuntimeRoles
+    ld de, $0a08
+    scf
+    ret
+.map119
+    ld hl, JohtoPlayersHouse2FRuntimeRoles
+    ld de, $0806
+    scf
+    ret
+.map120
+    ld hl, JohtoPlayersNeighborsHouseRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map121
+    ld hl, JohtoElmsHouseRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+JohtoNewBarkTarget397A:
+    call JohtoNewBarkGrid397A
+    ret nc
+    ld a, [wYCoord]
+    cp e
+    jr nc, .bad
+    ld b, a
+    ld a, [wXCoord]
+    cp d
+    jr nc, .bad
+    ld c, a
+    ld a, [wPlayerDirection]
+    cp PLAYER_DIR_UP
+    jr z, .up
+    cp PLAYER_DIR_DOWN
+    jr z, .down
+    cp PLAYER_DIR_LEFT
+    jr z, .left
+    cp PLAYER_DIR_RIGHT
+    jr nz, .bad
+    inc c
+    jr .check
+.up
+    dec b
+    jr .check
+.down
+    inc b
+    jr .check
+.left
+    dec c
+.check
+    ld a, b
+    cp e
+    jr nc, .bad
+    ld a, c
+    cp d
+    jr nc, .bad
+    scf
+    ret
+.bad
+    and a
+    ret
+JohtoNewBarkEdge397A::
+    call JohtoNewBarkTarget397A
+    ld e, 1
+    ret nc
+    ld e, 0
+    ret
+; HL base, D width, B=y, C=x.
+JohtoNewBarkRole397A:
+    ld a, d
+    ld d, 0
+    ld e, c
+    add hl, de
+    ld e, a
+    ld a, b
+    and a
+    jr z, .done
+.row
+    add hl, de
+    dec a
+    jr nz, .row
+.done
+    ld a, [hl]
+    ret
+JohtoNewBarkCurrentRole397A:
+    call JohtoNewBarkGrid397A
+    jr nc, .bad
+    ld a, [wYCoord]
+    cp e
+    jr nc, .bad
+    ld b, a
+    ld a, [wXCoord]
+    cp d
+    jr nc, .bad
+    ld c, a
+    call JohtoNewBarkRole397A
+    ret
+.bad
+    ld a, 1 ; WALL
+    ret
+JohtoNewBarkCarpet397A::
+    ld a, [wPlayerDirection]
+    cp PLAYER_DIR_DOWN
+    jr nz, .no
+    call JohtoNewBarkCurrentRole397A
+    cp 3
+    jr nz, .no
+    ld e, 1
+    ret
+.no
+    ld e, 0
+    ret
+JohtoNewBarkMode397A::
+    call JohtoNewBarkCurrentRole397A
+    cp 2 ; STAIRCASE
+    ld e, 1 ; carpet collision only
+    ret nz
+    ld e, 2 ; step-on stairs
+    ret
+JohtoNewBarkLand397A::
+    call JohtoNewBarkCarpet397A
+    ld a, e
+    and a
+    jr nz, .blocked
+    call JohtoNewBarkTarget397A
+    jr nc, .blocked
+    call JohtoNewBarkRole397A
+    and a ; FLOOR
+    jr z, .allowed
+    cp 2 ; STAIRCASE
+    jr z, .allowed
+    cp 3 ; DOWN carpet
+    jr nz, .blocked
+.allowed
+    ld e, 0
+    ret
+.blocked
+    ld e, 1
+    ret
+; Town door match: C=1 before step, C=0 after step; exact coordinates only.
+JohtoNewBarkDoorBefore397A::
+    ld c, 1
+    jr JohtoNewBarkDoorMatch397A
+JohtoNewBarkDoorAfter397A::
+    ld c, 0
+    call JohtoNewBarkDoorMatch397A
+    ld a, e
+    and a
+    ret z
+    ld e, 2
+    ret
+JohtoNewBarkDoorMatch397A:
+    ld e, 0
+    ld a, [wPlayerDirection]
+    cp PLAYER_DIR_UP
+    ret nz
+    ld a, [wXCoord]
+    cp 6
+    jr z, .door0
+    cp 13
+    jr z, .door1
+    cp 3
+    jr z, .door2
+    cp 11
+    jr z, .door3
+    ret
+.door0
+    ld a, 3
+    jr .match
+.door1
+    ld a, 5
+    jr .match
+.door2
+    ld a, 11
+    jr .match
+.door3
+    ld a, 13
+    jr .match
+.match
+    add c
+    ld b, a
+    ld a, [wYCoord]
+    cp b
+    ret nz
+    ld e, 1
+    ret

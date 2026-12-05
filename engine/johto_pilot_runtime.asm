@@ -733,6 +733,80 @@ JohtoRegisteredWarpRoutes::
     db MAP_REGION_JOHTO, JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_VERMILION_PORT_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_VIOLET_CITY_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_VIOLET_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_AZALEA_TOWN_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_AZALEA_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_CITY_LOCAL_ID, 6, MAP_REGION_JOHTO, JOHTO_GOLDENROD_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_CITY_LOCAL_ID, 10, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_CIANWOOD_CITY_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_CIANWOOD_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_CITY_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_OLIVINE_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MAHOGANY_TOWN_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_MAHOGANY_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_CITY_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_VIOLET_GYM_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_VIOLET_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_VIOLET_GYM_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_VIOLET_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_AZALEA_GYM_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_AZALEA_TOWN_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_AZALEA_GYM_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_AZALEA_TOWN_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_GYM_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_GOLDENROD_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_GYM_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_GOLDENROD_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 5, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 6, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 7, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 8, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 9, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 10, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 11, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 12, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 13, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 14, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 15, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 16, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 17, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 18, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 19, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 20, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 21, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 22, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 23, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 24, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 25, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 26, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 27, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 28, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 29, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 30, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 31, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_CIANWOOD_GYM_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_CIANWOOD_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_CIANWOOD_GYM_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_CIANWOOD_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_GYM_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_OLIVINE_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_GYM_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_OLIVINE_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MAHOGANY_GYM_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_MAHOGANY_TOWN_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MAHOGANY_GYM_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_MAHOGANY_TOWN_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_BLACKTHORN_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_BLACKTHORN_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_NEW_BARK_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ELMS_LAB_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_NEW_BARK_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_PLAYERS_HOUSE_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_NEW_BARK_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_PLAYERS_NEIGHBORS_HOUSE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_NEW_BARK_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_ELMS_HOUSE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ELMS_LAB_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_NEW_BARK_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ELMS_LAB_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_NEW_BARK_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_PLAYERS_HOUSE_1F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_NEW_BARK_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_PLAYERS_HOUSE_1F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_NEW_BARK_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_PLAYERS_HOUSE_1F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_PLAYERS_HOUSE_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_PLAYERS_HOUSE_2F_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_PLAYERS_HOUSE_1F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_PLAYERS_NEIGHBORS_HOUSE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_NEW_BARK_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_PLAYERS_NEIGHBORS_HOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_NEW_BARK_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ELMS_HOUSE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_NEW_BARK_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ELMS_HOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_NEW_BARK_LOCAL_ID
 JohtoRegisteredWarpRoutesEnd::
 DEF JOHTO_REGISTERED_WARP_COUNT EQU (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) / JOHTO_REGISTERED_WARP_RECORD_BYTES
 ASSERT (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) % JOHTO_REGISTERED_WARP_RECORD_BYTES == 0
@@ -1211,6 +1285,20 @@ JohtoPilotMapProfiles::
     johto_map_profile 0, 26, MUSIC_SS_ANNE, 0 ; slot162 FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN
     johto_map_profile 0, 26, MUSIC_SS_ANNE, 0 ; slot163 FAST_SHIP_B1F
     johto_map_profile 0, 26, MUSIC_VERMILION, 0 ; slot164 VERMILION_PORT_PASSAGE
+    johto_map_profile 0, 5, MUSIC_GYM, 0 ; slot165 VIOLET_GYM
+    johto_map_profile 0, 11, MUSIC_GYM, 0 ; slot166 AZALEA_GYM
+    johto_map_profile 0, 15, MUSIC_GYM, 0 ; slot167 GOLDENROD_GYM
+    johto_map_profile 0, 21, MUSIC_GYM, 0 ; slot168 ECRUTEAK_GYM
+    johto_map_profile 0, 31, MUSIC_GYM, 0 ; slot169 CIANWOOD_GYM
+    johto_map_profile 0, 26, MUSIC_GYM, 0 ; slot170 OLIVINE_GYM
+    johto_map_profile 0, 34, MUSIC_GYM, 0 ; slot171 MAHOGANY_GYM
+    johto_map_profile 0, 39, MUSIC_GYM, 0 ; slot172 BLACKTHORN_GYM_1F
+    johto_map_profile 0, 39, MUSIC_GYM, 0 ; slot173 BLACKTHORN_GYM_2F
+    johto_map_profile 0, 0, MUSIC_PALLET_TOWN, 0 ; slot174 ELMS_LAB
+    johto_map_profile 0, 0, MUSIC_PALLET_TOWN, 0 ; slot175 PLAYERS_HOUSE_1F
+    johto_map_profile 0, 0, MUSIC_PALLET_TOWN, 0 ; slot176 PLAYERS_HOUSE_2F
+    johto_map_profile 0, 0, MUSIC_PALLET_TOWN, 0 ; slot177 PLAYERS_NEIGHBORS_HOUSE
+    johto_map_profile 0, 0, MUSIC_PALLET_TOWN, 0 ; slot178 ELMS_HOUSE
 JohtoPilotMapProfilesEnd::
 ASSERT JohtoPilotMapProfilesEnd - JohtoPilotMapProfiles == NUM_JOHTO_ACTIVE_MAPS * JOHTO_MAP_PROFILE_BYTES
 
@@ -1475,6 +1563,29 @@ JohtoPilotIsClosedOutdoorEdge::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_ELMS_LAB_LOCAL_ID
+    jr c, .notNewBarkEdge397A
+    cp JOHTO_ELMS_HOUSE_LOCAL_ID + 1
+    jp c, JohtoNewBarkEdgeGateway397A
+.notNewBarkEdge397A
+    cp JOHTO_VIOLET_GYM_LOCAL_ID
+    jp z, JohtoGymEdgeGateway396A
+    cp JOHTO_AZALEA_GYM_LOCAL_ID
+    jp z, JohtoGymEdgeGateway396A
+    cp JOHTO_GOLDENROD_GYM_LOCAL_ID
+    jp z, JohtoGymEdgeGateway396A
+    cp JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    jp z, JohtoGymEdgeGateway396A
+    cp JOHTO_CIANWOOD_GYM_LOCAL_ID
+    jp z, JohtoGymEdgeGateway396A
+    cp JOHTO_OLIVINE_GYM_LOCAL_ID
+    jp z, JohtoGymEdgeGateway396A
+    cp JOHTO_MAHOGANY_GYM_LOCAL_ID
+    jp z, JohtoGymEdgeGateway396A
+    cp JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID
+    jp z, JohtoGymEdgeGateway396A
+    cp JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID
+    jp z, JohtoGymEdgeGateway396A
     cp JOHTO_OLIVINE_PORT_LOCAL_ID
     jp z, JohtoShipEdgeGateway395A
     cp JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID
@@ -2291,6 +2402,47 @@ JohtoPilotGateArrivalStep::
     ; Gold house DOOR $39; step out using the existing simulated DOWN step.
     ; Do not extend this to Route31's gate carpets or the cave interior.
     ld a, [wCurLocalMapID]
+    cp JOHTO_NEW_BARK_LOCAL_ID
+    jp z, .newBarkTownArrival397A
+    cp JOHTO_PLAYERS_HOUSE_1F_LOCAL_ID
+    jp z, .newBarkStairs1F397A
+    cp JOHTO_PLAYERS_HOUSE_2F_LOCAL_ID
+    jp z, .newBarkStairs2F397A
+    cp JOHTO_VIOLET_GYM_LOCAL_ID
+    jp z, .gymArrivalNone396A
+    cp JOHTO_AZALEA_GYM_LOCAL_ID
+    jp z, .gymArrivalNone396A
+    cp JOHTO_GOLDENROD_GYM_LOCAL_ID
+    jp z, .gymArrivalNone396A
+    cp JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    jp z, .gymArrivalNone396A
+    cp JOHTO_CIANWOOD_GYM_LOCAL_ID
+    jp z, .gymArrivalNone396A
+    cp JOHTO_OLIVINE_GYM_LOCAL_ID
+    jp z, .gymArrivalNone396A
+    cp JOHTO_MAHOGANY_GYM_LOCAL_ID
+    jp z, .gymArrivalNone396A
+    cp JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID
+    jp z, .gymArrivalNone396A
+    cp JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID
+    jp z, .gymArrivalNone396A
+    cp JOHTO_VIOLET_CITY_LOCAL_ID
+    jp z, .gymCityArrival0396A
+    cp JOHTO_AZALEA_TOWN_LOCAL_ID
+    jp z, .gymCityArrival1396A
+    cp JOHTO_GOLDENROD_CITY_LOCAL_ID
+    jp z, .gymCityArrival2396A
+    cp JOHTO_ECRUTEAK_CITY_LOCAL_ID
+    jp z, .gymCityArrival3396A
+    cp JOHTO_CIANWOOD_CITY_LOCAL_ID
+    jp z, .gymCityArrival4396A
+    cp JOHTO_OLIVINE_CITY_LOCAL_ID
+    jp z, .gymCityArrival5396A
+    cp JOHTO_MAHOGANY_TOWN_LOCAL_ID
+    jp z, .gymCityArrival6396A
+    cp JOHTO_BLACKTHORN_CITY_LOCAL_ID
+    jp z, .gymCityArrival7396A
+.gymArrivalResume396A
     cp JOHTO_OLIVINE_PORT_LOCAL_ID
     jp z, .shipArrival395A
     cp JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID
@@ -3041,10 +3193,172 @@ JohtoPilotGateArrivalStep::
     ld e, D_UP
     ret
 
+.gymArrivalNone396A
+    ret
+.gymCityArrival0396A
+    ld a, [wXCoord]
+    cp 18
+    jr nz, .gymCityReload0396A
+    ld a, [wYCoord]
+    cp 17
+    jp z, .down
+.gymCityReload0396A
+    ld a, [wCurLocalMapID]
+    jp .gymArrivalResume396A
+.gymCityArrival1396A
+    ld a, [wXCoord]
+    cp 10
+    jr nz, .gymCityReload1396A
+    ld a, [wYCoord]
+    cp 15
+    jp z, .down
+.gymCityReload1396A
+    ld a, [wCurLocalMapID]
+    jp .gymArrivalResume396A
+.gymCityArrival2396A
+    ld a, [wXCoord]
+    cp 24
+    jr nz, .gymCityReload2396A
+    ld a, [wYCoord]
+    cp 7
+    jp z, .down
+.gymCityReload2396A
+    ld a, [wCurLocalMapID]
+    jp .gymArrivalResume396A
+.gymCityArrival3396A
+    ld a, [wXCoord]
+    cp 6
+    jr nz, .gymCityReload3396A
+    ld a, [wYCoord]
+    cp 27
+    jp z, .down
+.gymCityReload3396A
+    ld a, [wCurLocalMapID]
+    jp .gymArrivalResume396A
+.gymCityArrival4396A
+    ld a, [wXCoord]
+    cp 8
+    jr nz, .gymCityReload4396A
+    ld a, [wYCoord]
+    cp 43
+    jp z, .down
+.gymCityReload4396A
+    ld a, [wCurLocalMapID]
+    jp .gymArrivalResume396A
+.gymCityArrival5396A
+    ld a, [wXCoord]
+    cp 10
+    jr nz, .gymCityReload5396A
+    ld a, [wYCoord]
+    cp 11
+    jp z, .down
+.gymCityReload5396A
+    ld a, [wCurLocalMapID]
+    jp .gymArrivalResume396A
+.gymCityArrival6396A
+    ld a, [wXCoord]
+    cp 6
+    jr nz, .gymCityReload6396A
+    ld a, [wYCoord]
+    cp 13
+    jp z, .down
+.gymCityReload6396A
+    ld a, [wCurLocalMapID]
+    jp .gymArrivalResume396A
+.gymCityArrival7396A
+    ld a, [wXCoord]
+    cp 18
+    jr nz, .gymCityReload7396A
+    ld a, [wYCoord]
+    cp 11
+    jp z, .down
+.gymCityReload7396A
+    ld a, [wCurLocalMapID]
+    jp .gymArrivalResume396A
+
+; REF-397A: Gold building DOOR and STAIRCASE arrival only; carpets stand.
+.newBarkStairs1F397A
+    ld a, [wYCoord]
+    and a
+    ret nz
+    ld a, [wXCoord]
+    cp 9
+    jp z, .down
+    ret
+.newBarkStairs2F397A
+    ld a, [wYCoord]
+    and a
+    ret nz
+    ld a, [wXCoord]
+    cp 7
+    jp z, .down
+    ret
+.newBarkTownArrival397A
+    ld a, [wXCoord]
+    cp 6
+    jr z, .newBarkTownDoor0397A
+    cp 13
+    jr z, .newBarkTownDoor1397A
+    cp 3
+    jr z, .newBarkTownDoor2397A
+    cp 11
+    jr z, .newBarkTownDoor3397A
+    ret
+.newBarkTownDoor0397A
+    ld a, [wYCoord]
+    cp 3
+    jp z, .down
+    ret
+.newBarkTownDoor1397A
+    ld a, [wYCoord]
+    cp 5
+    jp z, .down
+    ret
+.newBarkTownDoor2397A
+    ld a, [wYCoord]
+    cp 11
+    jp z, .down
+    ret
+.newBarkTownDoor3397A
+    ld a, [wYCoord]
+    cp 13
+    jp z, .down
+    ret
+
 JohtoPilotGateDoorApproachAllowed::
     ld e, 0
     ld a, [wCurRegion]
     cp MAP_REGION_JOHTO
+    ret nz
+    ld a, [wCurLocalMapID]
+    cp JOHTO_NEW_BARK_LOCAL_ID
+    jp z, JohtoNewBarkDoorBeforeGateway397A
+    cp JOHTO_ELMS_LAB_LOCAL_ID
+    jr c, .notNewBarkApproach397A
+    cp JOHTO_ELMS_HOUSE_LOCAL_ID + 1
+    jp c, .gymNoApproach396A
+.notNewBarkApproach397A
+    cp JOHTO_VIOLET_GYM_LOCAL_ID
+    jp z, .gymNoApproach396A
+    cp JOHTO_AZALEA_GYM_LOCAL_ID
+    jp z, .gymNoApproach396A
+    cp JOHTO_GOLDENROD_GYM_LOCAL_ID
+    jp z, .gymNoApproach396A
+    cp JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    jp z, .gymNoApproach396A
+    cp JOHTO_CIANWOOD_GYM_LOCAL_ID
+    jp z, .gymNoApproach396A
+    cp JOHTO_OLIVINE_GYM_LOCAL_ID
+    jp z, .gymNoApproach396A
+    cp JOHTO_MAHOGANY_GYM_LOCAL_ID
+    jp z, .gymNoApproach396A
+    cp JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID
+    jp z, .gymNoApproach396A
+    cp JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID
+    jp z, .gymNoApproach396A
+    callab JohtoGymCityBefore396A
+    ld a, e
+    and a
     ret nz
     ld a, [wCurLocalMapID]
     cp JOHTO_OLIVINE_CITY_LOCAL_ID
@@ -3447,6 +3761,8 @@ JohtoPilotGateDoorApproachAllowed::
     ld e, 1
     ret
 
+.gymNoApproach396A
+    ret
 .shipNoApproach395A
     ld e, 0
     ret
@@ -3475,6 +3791,36 @@ JohtoPilotGateDoorWarpMatched::
     ld a, [wCurRegion]
     cp MAP_REGION_JOHTO
     jp nz, .notMortarB1F374O
+    ld a, [wCurLocalMapID]
+    cp JOHTO_NEW_BARK_LOCAL_ID
+    jp z, JohtoNewBarkDoorAfterGateway397A
+    cp JOHTO_ELMS_LAB_LOCAL_ID
+    jr c, .notNewBarkMode397A
+    cp JOHTO_ELMS_HOUSE_LOCAL_ID + 1
+    jp c, JohtoNewBarkModeGateway397A
+.notNewBarkMode397A
+    cp JOHTO_VIOLET_GYM_LOCAL_ID
+    jp z, JohtoGymModeGateway396A
+    cp JOHTO_AZALEA_GYM_LOCAL_ID
+    jp z, JohtoGymModeGateway396A
+    cp JOHTO_GOLDENROD_GYM_LOCAL_ID
+    jp z, JohtoGymModeGateway396A
+    cp JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    jp z, JohtoGymModeGateway396A
+    cp JOHTO_CIANWOOD_GYM_LOCAL_ID
+    jp z, JohtoGymModeGateway396A
+    cp JOHTO_OLIVINE_GYM_LOCAL_ID
+    jp z, JohtoGymModeGateway396A
+    cp JOHTO_MAHOGANY_GYM_LOCAL_ID
+    jp z, JohtoGymModeGateway396A
+    cp JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID
+    jp z, JohtoGymModeGateway396A
+    cp JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID
+    jp z, JohtoGymModeGateway396A
+    callab JohtoGymCityAfter396A
+    ld a, e
+    and a
+    ret nz
     ld a, [wCurLocalMapID]
     cp JOHTO_OLIVINE_CITY_LOCAL_ID
     jr nz, .notShipCity395A
@@ -4068,6 +4414,29 @@ JohtoPilotGateExteriorCollisionAllowed::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_ELMS_LAB_LOCAL_ID
+    jr c, .notNewBarkExterior397A
+    cp JOHTO_ELMS_HOUSE_LOCAL_ID + 1
+    jp c, JohtoNewBarkCarpetGateway397A
+.notNewBarkExterior397A
+    cp JOHTO_VIOLET_GYM_LOCAL_ID
+    jp z, JohtoGymCarpetGateway396A
+    cp JOHTO_AZALEA_GYM_LOCAL_ID
+    jp z, JohtoGymCarpetGateway396A
+    cp JOHTO_GOLDENROD_GYM_LOCAL_ID
+    jp z, JohtoGymCarpetGateway396A
+    cp JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    jp z, JohtoGymCarpetGateway396A
+    cp JOHTO_CIANWOOD_GYM_LOCAL_ID
+    jp z, JohtoGymCarpetGateway396A
+    cp JOHTO_OLIVINE_GYM_LOCAL_ID
+    jp z, JohtoGymCarpetGateway396A
+    cp JOHTO_MAHOGANY_GYM_LOCAL_ID
+    jp z, JohtoGymCarpetGateway396A
+    cp JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID
+    jp z, JohtoGymCarpetGateway396A
+    cp JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID
+    jp z, JohtoGymCarpetGateway396A
     cp JOHTO_ECRUTEAK_CITY_LOCAL_ID
     jr nz, .notTinCity388A
     callab JohtoTinCityCarpet388A
@@ -4411,6 +4780,29 @@ JohtoPilotGateCollisionExitAllowed::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_ELMS_LAB_LOCAL_ID
+    jr c, .notNewBarkExit397A
+    cp JOHTO_ELMS_HOUSE_LOCAL_ID + 1
+    jp c, JohtoNewBarkCarpetGateway397A
+.notNewBarkExit397A
+    cp JOHTO_VIOLET_GYM_LOCAL_ID
+    jp z, JohtoGymCarpetGateway396A
+    cp JOHTO_AZALEA_GYM_LOCAL_ID
+    jp z, JohtoGymCarpetGateway396A
+    cp JOHTO_GOLDENROD_GYM_LOCAL_ID
+    jp z, JohtoGymCarpetGateway396A
+    cp JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    jp z, JohtoGymCarpetGateway396A
+    cp JOHTO_CIANWOOD_GYM_LOCAL_ID
+    jp z, JohtoGymCarpetGateway396A
+    cp JOHTO_OLIVINE_GYM_LOCAL_ID
+    jp z, JohtoGymCarpetGateway396A
+    cp JOHTO_MAHOGANY_GYM_LOCAL_ID
+    jp z, JohtoGymCarpetGateway396A
+    cp JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID
+    jp z, JohtoGymCarpetGateway396A
+    cp JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID
+    jp z, JohtoGymCarpetGateway396A
     cp JOHTO_ECRUTEAK_CITY_LOCAL_ID
     jr nz, .notTinCity388A
     callab JohtoTinCityCarpet388A
@@ -5420,4 +5812,34 @@ JohtoShipCityCarpetGateway395A::
 
 JohtoShipCityModeGateway395A::
     callab JohtoShipCityMode395A
+    ret
+
+JohtoGymEdgeGateway396A::
+    callab JohtoGymEdge396A
+    ret
+JohtoGymModeGateway396A::
+    callab JohtoGymMode396A
+    ret
+JohtoGymCarpetGateway396A::
+    callab JohtoGymCarpet396A
+    ret
+
+JohtoNewBarkEdgeGateway397A::
+    callab JohtoNewBarkEdge397A
+    ret
+
+JohtoNewBarkModeGateway397A::
+    callab JohtoNewBarkMode397A
+    ret
+
+JohtoNewBarkCarpetGateway397A::
+    callab JohtoNewBarkCarpet397A
+    ret
+
+JohtoNewBarkDoorBeforeGateway397A::
+    callab JohtoNewBarkDoorBefore397A
+    ret
+
+JohtoNewBarkDoorAfterGateway397A::
+    callab JohtoNewBarkDoorAfter397A
     ret

@@ -4,7 +4,7 @@
 ; dispatcher (the Route31/Violet outdoor seam is preview-only; the gate uses
 ; registered Warps). Runtime blocks and headers remain separate in bank $43.
 ; Format: region (1), stable ID (1), width (1), height (1), source .blk ptr (2), ROM bank (1).
-DEF JOHTO_PILOT_SOURCE_COUNT EQU 165
+DEF JOHTO_PILOT_SOURCE_COUNT EQU 179
 DEF JOHTO_PILOT_SOURCE_RECORD_BYTES EQU 7
 DEF JOHTO_PILOT_SOURCE_CONNECTION_COUNT EQU 58
 DEF JOHTO_PILOT_CONNECTION_BYTES EQU 5
@@ -639,6 +639,48 @@ JohtoPilotSourceRecords::
     db MAP_REGION_JOHTO, JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID, 10, 9
     dw JohtoVermilionPortPassageRuntimeBlocks
     db BANK(JohtoVermilionPortPassageRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_VIOLET_GYM_LOCAL_ID, 5, 8
+    dw JohtoVioletGymRuntimeBlocks
+    db BANK(JohtoVioletGymRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_AZALEA_GYM_LOCAL_ID, 5, 8
+    dw JohtoAzaleaGymRuntimeBlocks
+    db BANK(JohtoAzaleaGymRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_GYM_LOCAL_ID, 10, 9
+    dw JohtoGoldenrodGymRuntimeBlocks
+    db BANK(JohtoGoldenrodGymRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_GYM_LOCAL_ID, 5, 9
+    dw JohtoEcruteakGymRuntimeBlocks
+    db BANK(JohtoEcruteakGymRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_CIANWOOD_GYM_LOCAL_ID, 5, 9
+    dw JohtoCianwoodGymRuntimeBlocks
+    db BANK(JohtoCianwoodGymRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_GYM_LOCAL_ID, 5, 8
+    dw JohtoOlivineGymRuntimeBlocks
+    db BANK(JohtoOlivineGymRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_MAHOGANY_GYM_LOCAL_ID, 5, 9
+    dw JohtoMahoganyGymRuntimeBlocks
+    db BANK(JohtoMahoganyGymRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID, 5, 9
+    dw JohtoBlackthornGym1FRuntimeOriginalBlocks
+    db BANK(JohtoBlackthornGym1FRuntimeOriginalBlocks)
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID, 5, 9
+    dw JohtoBlackthornGym2FRuntimeBlocks
+    db BANK(JohtoBlackthornGym2FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_ELMS_LAB_LOCAL_ID, 5, 6
+    dw JohtoElmsLabRuntimeBlocks
+    db BANK(JohtoElmsLabRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_PLAYERS_HOUSE_1F_LOCAL_ID, 5, 4
+    dw JohtoPlayersHouse1FRuntimeBlocks
+    db BANK(JohtoPlayersHouse1FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_PLAYERS_HOUSE_2F_LOCAL_ID, 4, 3
+    dw JohtoPlayersHouse2FRuntimeBlocks
+    db BANK(JohtoPlayersHouse2FRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_PLAYERS_NEIGHBORS_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoPlayersNeighborsHouseRuntimeBlocks
+    db BANK(JohtoPlayersNeighborsHouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_ELMS_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoElmsHouseRuntimeBlocks
+    db BANK(JohtoElmsHouseRuntimeBlocks)
 JohtoPilotSourceRecordsEnd::
 ASSERT JohtoPilotSourceRecordsEnd - JohtoPilotSourceRecords == JOHTO_PILOT_SOURCE_COUNT * JOHTO_PILOT_SOURCE_RECORD_BYTES
 

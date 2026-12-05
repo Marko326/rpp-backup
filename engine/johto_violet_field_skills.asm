@@ -26,6 +26,8 @@ JohtoOverworldSurfDecision::
     jp c, .silverSurf385B
 .original385B
 	ld a, [wCurMapTileset]
+    cp JOHTO_NEW_BARK_LAB
+    jp nc, .shore
     cp JOHTO_PORT
     jp z, .shore
     cp JOHTO_DEPT_STORE

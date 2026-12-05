@@ -4,10 +4,10 @@ JohtoBGFamily393B::
     ld e, 0
     ld a, [wCurMap]
     cp JOHTO_RUNTIME_MAP_HANDLE
-    jr nz, .done
+    jp nz, .done
     ld a, [wCurRegion]
     cp MAP_REGION_JOHTO
-    jr nz, .done
+    jp nz, .done
     ld a, [wCurLocalMapID]
     cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID
     jr nz, .checkIndoor393B
@@ -16,6 +16,24 @@ JohtoBGFamily393B::
     jr .done
 .checkIndoor393B
     ; Same graphics do not imply the same original map environment.
+    cp JOHTO_VIOLET_GYM_LOCAL_ID
+    jp z, .indoor393B
+    cp JOHTO_AZALEA_GYM_LOCAL_ID
+    jp z, .indoor393B
+    cp JOHTO_GOLDENROD_GYM_LOCAL_ID
+    jp z, .indoor393B
+    cp JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    jp z, .indoor393B
+    cp JOHTO_CIANWOOD_GYM_LOCAL_ID
+    jp z, .indoor393B
+    cp JOHTO_OLIVINE_GYM_LOCAL_ID
+    jp z, .indoor393B
+    cp JOHTO_MAHOGANY_GYM_LOCAL_ID
+    jp z, .indoor393B
+    cp JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID
+    jp z, .indoor393B
+    cp JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID
+    jp z, .indoor393B
     cp JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID
     jr z, .indoor393B
     cp JOHTO_FAST_SHIP_1F_LOCAL_ID
@@ -37,7 +55,7 @@ JohtoBGFamily393B::
     cp JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID
     jr z, .dungeon393B
     cp JOHTO_TIN_TOWER_ROOF_LOCAL_ID
-    jr nz, .done
+    jp nz, .done
     ld e, JOHTO_PILOT ; outdoor DAY preview (time cycling remains deferred)
     jr .done
 .indoor393B

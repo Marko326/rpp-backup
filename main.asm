@@ -3724,6 +3724,18 @@ JohtoPortPalette395A::
 INCLUDE "data/johto_fast_ship_stage/port.gold_palette_map.asm"
 ASSERT @ - JohtoPortPalette395A == $60
 
+JohtoNewBarkLabPalette397A::
+INCLUDE "data/johto_new_bark_stage/lab.gold_palette_map.asm"
+ASSERT @ - JohtoNewBarkLabPalette397A == $60
+
+JohtoNewBarkPlayersHousePalette397A::
+INCLUDE "data/johto_new_bark_stage/players_house.gold_palette_map.asm"
+ASSERT @ - JohtoNewBarkPlayersHousePalette397A == $60
+
+JohtoNewBarkPlayersRoomPalette397A::
+INCLUDE "data/johto_new_bark_stage/players_room.gold_palette_map.asm"
+ASSERT @ - JohtoNewBarkPlayersRoomPalette397A == $60
+
 SECTION "Johto native tower 387A", ROMX, BANK[$5D]
 JohtoTowerRuntimeStart387A::
 INCLUDE "data/johto_sprout_tower_stage/runtime.asm"
@@ -3778,3 +3790,12 @@ JohtoShipRuntimeStart395A::
 INCLUDE "data/johto_fast_ship_stage/runtime.asm"
 JohtoShipRuntimeEnd395A::
 ASSERT JohtoShipRuntimeEnd395A - JohtoShipRuntimeStart395A <= $4000
+
+SECTION "Johto Gyms 396A", ROMX, BANK[$65]
+JohtoGymRuntimeStart396A::
+INCLUDE "data/johto_gym_stage/runtime.asm"
+JohtoGymRuntimeEnd396A::
+ASSERT JohtoGymRuntimeEnd396A - JohtoGymRuntimeStart396A <= $4000
+
+SECTION "Johto New Bark interiors 397A", ROMX, BANK[$66]
+INCLUDE "data/johto_new_bark_stage/runtime.asm"

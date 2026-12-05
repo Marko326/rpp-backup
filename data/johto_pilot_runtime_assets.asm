@@ -7,7 +7,7 @@ ASSERT JOHTO_PILOT == 28
 ; P5-002 activates five source-audited outdoor maps; other stable IDs remain gated.
 ASSERT JOHTO_NEW_BARK_LOCAL_ID == 0
 ASSERT JOHTO_ROUTE_29_LOCAL_ID == 1
-ASSERT NUM_JOHTO_ACTIVE_MAPS == 165
+ASSERT NUM_JOHTO_ACTIVE_MAPS == 179
 
 JohtoPilot_GFX:: INCBIN "gfx/tilesets/johto.2bpp"
 JohtoPilot_Block:: INCBIN "gfx/blocksets/johto.bst"
@@ -746,6 +746,62 @@ JohtoVermilionPortPassageRuntimeDescriptor::
     db JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID, JOHTO_ROCKET_UNDERGROUND, 10, 9
     dw JohtoVermilionPortPassageRuntimeBlocks
     db BANK(JohtoVermilionPortPassageRuntimeBlocks)
+JohtoVioletGymRuntimeDescriptor::
+    db JOHTO_VIOLET_GYM_LOCAL_ID, JOHTO_ELITE_FOUR_ROOM, 5, 8
+    dw JohtoVioletGymRuntimeBlocks
+    db BANK(JohtoVioletGymRuntimeBlocks)
+JohtoAzaleaGymRuntimeDescriptor::
+    db JOHTO_AZALEA_GYM_LOCAL_ID, JOHTO_ELITE_FOUR_ROOM, 5, 8
+    dw JohtoAzaleaGymRuntimeBlocks
+    db BANK(JohtoAzaleaGymRuntimeBlocks)
+JohtoGoldenrodGymRuntimeDescriptor::
+    db JOHTO_GOLDENROD_GYM_LOCAL_ID, JOHTO_ELITE_FOUR_ROOM, 10, 9
+    dw JohtoGoldenrodGymRuntimeBlocks
+    db BANK(JohtoGoldenrodGymRuntimeBlocks)
+JohtoEcruteakGymRuntimeDescriptor::
+    db JOHTO_ECRUTEAK_GYM_LOCAL_ID, JOHTO_TOWER, 5, 9
+    dw JohtoEcruteakGymRuntimeBlocks
+    db BANK(JohtoEcruteakGymRuntimeBlocks)
+JohtoCianwoodGymRuntimeDescriptor::
+    db JOHTO_CIANWOOD_GYM_LOCAL_ID, JOHTO_TOWER, 5, 9
+    dw JohtoCianwoodGymRuntimeBlocks
+    db BANK(JohtoCianwoodGymRuntimeBlocks)
+JohtoOlivineGymRuntimeDescriptor::
+    db JOHTO_OLIVINE_GYM_LOCAL_ID, JOHTO_CHAMPIONS_ROOM, 5, 8
+    dw JohtoOlivineGymRuntimeBlocks
+    db BANK(JohtoOlivineGymRuntimeBlocks)
+JohtoMahoganyGymRuntimeDescriptor::
+    db JOHTO_MAHOGANY_GYM_LOCAL_ID, JOHTO_ELITE_FOUR_ROOM, 5, 9
+    dw JohtoMahoganyGymRuntimeBlocks
+    db BANK(JohtoMahoganyGymRuntimeBlocks)
+JohtoBlackthornGym1FRuntimeDescriptor::
+    db JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID, JOHTO_ELITE_FOUR_ROOM, 5, 9
+    dw JohtoBlackthornGym1FRuntimeBlocks
+    db BANK(JohtoBlackthornGym1FRuntimeBlocks)
+JohtoBlackthornGym2FRuntimeDescriptor::
+    db JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID, JOHTO_ELITE_FOUR_ROOM, 5, 9
+    dw JohtoBlackthornGym2FRuntimeBlocks
+    db BANK(JohtoBlackthornGym2FRuntimeBlocks)
+JohtoElmsLabRuntimeDescriptor::
+    db JOHTO_ELMS_LAB_LOCAL_ID, JOHTO_NEW_BARK_LAB, 5, 6
+    dw JohtoElmsLabRuntimeBlocks
+    db BANK(JohtoElmsLabRuntimeBlocks)
+JohtoPlayersHouse1FRuntimeDescriptor::
+    db JOHTO_PLAYERS_HOUSE_1F_LOCAL_ID, JOHTO_PLAYERS_HOUSE, 5, 4
+    dw JohtoPlayersHouse1FRuntimeBlocks
+    db BANK(JohtoPlayersHouse1FRuntimeBlocks)
+JohtoPlayersHouse2FRuntimeDescriptor::
+    db JOHTO_PLAYERS_HOUSE_2F_LOCAL_ID, JOHTO_PLAYERS_ROOM, 4, 3
+    dw JohtoPlayersHouse2FRuntimeBlocks
+    db BANK(JohtoPlayersHouse2FRuntimeBlocks)
+JohtoPlayersNeighborsHouseRuntimeDescriptor::
+    db JOHTO_PLAYERS_NEIGHBORS_HOUSE_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoPlayersNeighborsHouseRuntimeBlocks
+    db BANK(JohtoPlayersNeighborsHouseRuntimeBlocks)
+JohtoElmsHouseRuntimeDescriptor::
+    db JOHTO_ELMS_HOUSE_LOCAL_ID, JOHTO_PLAYERS_HOUSE, 4, 4
+    dw JohtoElmsHouseRuntimeBlocks
+    db BANK(JohtoElmsHouseRuntimeBlocks)
 JohtoPilotRuntimeResourceDescriptorsEnd::
 ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_PILOT_RUNTIME_RECORD_SIZE
 
@@ -754,6 +810,34 @@ ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescri
 ; A/flags are not outputs through callab; this does NOT activate a map.
 JohtoPilotGetRuntimeResourceDescriptor::
     ld a, e
+    cp JOHTO_ELMS_LAB_LOCAL_ID
+    jp z, .newBark117397A
+    cp JOHTO_PLAYERS_HOUSE_1F_LOCAL_ID
+    jp z, .newBark118397A
+    cp JOHTO_PLAYERS_HOUSE_2F_LOCAL_ID
+    jp z, .newBark119397A
+    cp JOHTO_PLAYERS_NEIGHBORS_HOUSE_LOCAL_ID
+    jp z, .newBark120397A
+    cp JOHTO_ELMS_HOUSE_LOCAL_ID
+    jp z, .newBark121397A
+    cp JOHTO_VIOLET_GYM_LOCAL_ID
+    jp z, .gym130396A
+    cp JOHTO_AZALEA_GYM_LOCAL_ID
+    jp z, .gym139396A
+    cp JOHTO_GOLDENROD_GYM_LOCAL_ID
+    jp z, .gym140396A
+    cp JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    jp z, .gym164396A
+    cp JOHTO_CIANWOOD_GYM_LOCAL_ID
+    jp z, .gym41396A
+    cp JOHTO_OLIVINE_GYM_LOCAL_ID
+    jp z, .gym31396A
+    cp JOHTO_MAHOGANY_GYM_LOCAL_ID
+    jp z, .gym76396A
+    cp JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID
+    jp z, .gym80396A
+    cp JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID
+    jp z, .gym81396A
     cp JOHTO_OLIVINE_PORT_LOCAL_ID
     jp z, .ship60395A
     cp JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID
@@ -1284,6 +1368,53 @@ JohtoPilotGetRuntimeResourceDescriptor::
     jp .valid
 .route27Family2380D
     ld hl, JohtoTohjoFallsRuntimeDescriptor380D
+    jp .valid
+.newBark117397A
+    ld hl, JohtoElmsLabRuntimeDescriptor
+    ld d, BANK(JohtoElmsLabRuntimeDescriptor)
+    ret
+.newBark118397A
+    ld hl, JohtoPlayersHouse1FRuntimeDescriptor
+    ld d, BANK(JohtoPlayersHouse1FRuntimeDescriptor)
+    ret
+.newBark119397A
+    ld hl, JohtoPlayersHouse2FRuntimeDescriptor
+    ld d, BANK(JohtoPlayersHouse2FRuntimeDescriptor)
+    ret
+.newBark120397A
+    ld hl, JohtoPlayersNeighborsHouseRuntimeDescriptor
+    ld d, BANK(JohtoPlayersNeighborsHouseRuntimeDescriptor)
+    ret
+.newBark121397A
+    ld hl, JohtoElmsHouseRuntimeDescriptor
+    ld d, BANK(JohtoElmsHouseRuntimeDescriptor)
+    ret
+.gym130396A
+    ld hl, JohtoVioletGymRuntimeDescriptor
+    jp .valid
+.gym139396A
+    ld hl, JohtoAzaleaGymRuntimeDescriptor
+    jp .valid
+.gym140396A
+    ld hl, JohtoGoldenrodGymRuntimeDescriptor
+    jp .valid
+.gym164396A
+    ld hl, JohtoEcruteakGymRuntimeDescriptor
+    jp .valid
+.gym41396A
+    ld hl, JohtoCianwoodGymRuntimeDescriptor
+    jp .valid
+.gym31396A
+    ld hl, JohtoOlivineGymRuntimeDescriptor
+    jp .valid
+.gym76396A
+    ld hl, JohtoMahoganyGymRuntimeDescriptor
+    jp .valid
+.gym80396A
+    ld hl, JohtoBlackthornGym1FRuntimeDescriptor
+    jp .valid
+.gym81396A
+    ld hl, JohtoBlackthornGym2FRuntimeDescriptor
     jp .valid
 .ship60395A
     ld hl, JohtoOlivinePortRuntimeDescriptor

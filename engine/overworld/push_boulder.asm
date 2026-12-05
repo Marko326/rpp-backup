@@ -1,5 +1,5 @@
 TryPushingBoulder:
-	; Ice Path B1F has a queued one-tile boulder movement. While its PIT
+	; Ice Path B1F and Blackthorn Gym 2F have queued boulder movement. While a PIT
 	; decision is pending, re-running this entry must NOT overwrite
 	; wBoulderSpriteIndex (the 1-based source stone recorded on the push).
 	; Other Johto maps and all Kanto maps still take the original path.
@@ -8,7 +8,10 @@ TryPushingBoulder:
 	jr nz, .checkStrength
 	ld a, [wCurLocalMapID]
 	cp JOHTO_ICE_PATH_B1F_LOCAL_ID
+	jr z, .checkPending396D
+	cp JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID
 	jr nz, .checkStrength
+.checkPending396D
 	ld a, [wFlags_0xcd60]
 	bit 7, a
 	ret nz

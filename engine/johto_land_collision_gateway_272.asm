@@ -8,6 +8,29 @@ JohtoOverworldSouthLandDecision::
     ; DEV-337: Gold Center is an indoor Kanto-style collision tileset.
     ; Skip the long outdoor Gold-role dispatch on every interior step.
     ld a, [wCurLocalMapID]
+    cp JOHTO_ELMS_LAB_LOCAL_ID
+    jr c, .notNewBarkLand397A
+    cp JOHTO_ELMS_HOUSE_LOCAL_ID + 1
+    jp c, .newBark397A
+.notNewBarkLand397A
+    cp JOHTO_VIOLET_GYM_LOCAL_ID
+    jp z, .gym396A
+    cp JOHTO_AZALEA_GYM_LOCAL_ID
+    jp z, .gym396A
+    cp JOHTO_GOLDENROD_GYM_LOCAL_ID
+    jp z, .gym396A
+    cp JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    jp z, .gym396A
+    cp JOHTO_CIANWOOD_GYM_LOCAL_ID
+    jp z, .gym396A
+    cp JOHTO_OLIVINE_GYM_LOCAL_ID
+    jp z, .gym396A
+    cp JOHTO_MAHOGANY_GYM_LOCAL_ID
+    jp z, .gym396A
+    cp JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID
+    jp z, .gym396A
+    cp JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID
+    jp z, .gym396A
     cp JOHTO_OLIVINE_PORT_LOCAL_ID
     jp z, .ship395A
     cp JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID
@@ -360,6 +383,12 @@ JohtoOverworldSouthLandDecision::
     bit 6, a
     jp nz, .allowJump
     callab JohtoTinLand388A
+    ret
+.newBark397A
+    callab JohtoNewBarkLand397A
+    ret
+.gym396A
+    callab JohtoGymLand396A
     ret
 .ship395A
     callab JohtoShipLand395A

@@ -430,6 +430,14 @@ JohtoCaveStrengthPushDispatch376M::
 	cp MAP_REGION_JOHTO
 	jr nz, .legacy
 	ld a, [wCurLocalMapID]
+	cp JOHTO_CIANWOOD_GYM_LOCAL_ID
+	jr nz, .caveMaps396C
+	jpab JohtoCianwoodStrengthPush396C
+.caveMaps396C
+	cp JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID
+	jr nz, .oldCaveMaps396D
+	jpab JohtoCianwoodStrengthPush396C ; common gym geometry; PIT policy is map-specific
+.oldCaveMaps396D
 	cp JOHTO_BURNED_TOWER_B1F_LOCAL_ID
 	jr z, .burnedTower
 	cp JOHTO_ICE_PATH_B1F_LOCAL_ID

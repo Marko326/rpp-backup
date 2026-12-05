@@ -1285,22 +1285,29 @@ LookupJohtoMapGSCMusic:
     ld e, a
     callab GetJohtoActiveSlot
     ld a, e
-    pop de
     cp JOHTO_INVALID_ACTIVE_SLOT
     jr z, .popUnresolved
-    ld c, a
-    ld b, 0
-    ld hl, JohtoActiveGSCMusic
-    add hl, bc
-    ld a, [hl]
+    callab JohtoActiveGSCMusicLookup397A
+    ld a, e
+    pop de
     pop bc
     ret
 .popUnresolved
+    pop de
     pop bc
 .unresolved
     xor a
     ret
 
+PUSHS
+SECTION "Johto active GSC music roster 397A", ROMX, BANK[$66]
+JohtoActiveGSCMusicLookup397A::
+    ld c, e
+    ld b, 0
+    ld hl, JohtoActiveGSCMusic
+    add hl, bc
+    ld e, [hl]
+    ret
 JohtoActiveGSCMusic::
 	; Slot order from data/johto_stable_id_slots.asm, NOT stable ID order.
 	db MUSIC_GBP_GSC_NEW_BARK_TOWN   ; slot 0: ID 0 NewBark
@@ -1468,8 +1475,23 @@ JohtoActiveGSCMusic::
     db MUSIC_GBP_GSC_SS_AQUA ; slot162 FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN
     db MUSIC_GBP_GSC_SS_AQUA ; slot163 FAST_SHIP_B1F
     db MUSIC_GBP_GSC_VERMILION_CITY ; slot164 VERMILION_PORT_PASSAGE
+    db MUSIC_GBP_GSC_GYM ; slot165 VIOLET_GYM
+    db MUSIC_GBP_GSC_GYM ; slot166 AZALEA_GYM
+    db MUSIC_GBP_GSC_GYM ; slot167 GOLDENROD_GYM
+    db MUSIC_GBP_GSC_GYM ; slot168 ECRUTEAK_GYM
+    db MUSIC_GBP_GSC_GYM ; slot169 CIANWOOD_GYM
+    db MUSIC_GBP_GSC_GYM ; slot170 OLIVINE_GYM
+    db MUSIC_GBP_GSC_GYM ; slot171 MAHOGANY_GYM
+    db MUSIC_GBP_GSC_GYM ; slot172 BLACKTHORN_GYM_1F
+    db MUSIC_GBP_GSC_GYM ; slot173 BLACKTHORN_GYM_2F
+    db MUSIC_GBP_GSC_ELMS_LAB ; slot174 ELMS_LAB
+    db MUSIC_GBP_GSC_NEW_BARK_TOWN ; slot175 PLAYERS_HOUSE_1F
+    db MUSIC_GBP_GSC_NEW_BARK_TOWN ; slot176 PLAYERS_HOUSE_2F
+    db MUSIC_GBP_GSC_NEW_BARK_TOWN ; slot177 PLAYERS_NEIGHBORS_HOUSE
+    db MUSIC_GBP_GSC_NEW_BARK_TOWN ; slot178 ELMS_HOUSE
 JohtoActiveGSCMusicEnd::
 ASSERT JohtoActiveGSCMusicEnd - JohtoActiveGSCMusic == NUM_JOHTO_ACTIVE_MAPS
+POPS
 
 ; Maintain per-Gold-scene cache independently of the original RBY ID.
 ; Clears the raw song cache only when a true GSC/RND scene changes.

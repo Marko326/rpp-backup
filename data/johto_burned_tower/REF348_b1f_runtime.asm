@@ -295,6 +295,10 @@ JohtoBurnedTowerMaybeFallWarp::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    jp z, .gymEcruteak396A
+    cp JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID
+    jp z, .gymBlackthorn396A
     cp JOHTO_OLIVINE_LIGHTHOUSE_2F_LOCAL_ID
     jr c, .notLighthouse389A
     cp JOHTO_OLIVINE_LIGHTHOUSE_6F_LOCAL_ID + 1
@@ -341,6 +345,22 @@ JohtoBurnedTowerMaybeFallWarp::
     ret c
     cp 6
     ret nc
+    jr .fall
+    ; Exact source ordinals; floor receiver entries are not departures.
+.gymEcruteak396A
+    ld a, [wWarpedFromWhichWarp]
+    cp 3
+    ret c
+    cp 32 ; original Gold #8 FLOOR omitted; runtime 3..31 are PITs
+    ret nc
+    jr .fall
+.gymBlackthorn396A
+    ld a, [wWarpedFromWhichWarp]
+    cp 2
+    ret c
+    cp 5
+    ret nc
+    jr .fall
 .fall
     ; Flag the next EnterMap before the ONE registered-warp resolution in
     ; WarpFound2.  Resolving here as well would change the source stable ID and

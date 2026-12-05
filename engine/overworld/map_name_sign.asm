@@ -297,6 +297,16 @@ UpdateMapNameSign::
 	cp MAP_REGION_JOHTO
 	jp nz, .resolveLegacyLandmark
 	ld a, [wCurLocalMapID]
+    cp JOHTO_ELMS_LAB_LOCAL_ID
+    jp z, .johtoNewBarkLab397A
+    cp JOHTO_PLAYERS_HOUSE_1F_LOCAL_ID
+    jp z, .johtoNewBarkHome397A
+    cp JOHTO_PLAYERS_HOUSE_2F_LOCAL_ID
+    jp z, .johtoNewBarkHome397A
+    cp JOHTO_PLAYERS_NEIGHBORS_HOUSE_LOCAL_ID
+    jp z, .johtoNewBarkNeighbor397A
+    cp JOHTO_ELMS_HOUSE_LOCAL_ID
+    jp z, .johtoNewBarkElmHouse397A
 	cp JOHTO_NEW_BARK_LOCAL_ID
 	jp z, .johtoNewBark
 	cp JOHTO_ROUTE_29_LOCAL_ID
@@ -373,6 +383,24 @@ UpdateMapNameSign::
 	jp z, .johtoIlex
 	cp JOHTO_ROUTE_34_LOCAL_ID
 	jp z, .johtoRoute34
+    cp JOHTO_VIOLET_GYM_LOCAL_ID
+    jp z, .johtoGym130396A
+    cp JOHTO_AZALEA_GYM_LOCAL_ID
+    jp z, .johtoGym139396A
+    cp JOHTO_GOLDENROD_GYM_LOCAL_ID
+    jp z, .johtoGym140396A
+    cp JOHTO_ECRUTEAK_GYM_LOCAL_ID
+    jp z, .johtoGym164396A
+    cp JOHTO_CIANWOOD_GYM_LOCAL_ID
+    jp z, .johtoGym41396A
+    cp JOHTO_OLIVINE_GYM_LOCAL_ID
+    jp z, .johtoGym31396A
+    cp JOHTO_MAHOGANY_GYM_LOCAL_ID
+    jp z, .johtoGym76396A
+    cp JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID
+    jp z, .johtoGym80396A
+    cp JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID
+    jp z, .johtoGym81396A
     cp JOHTO_OLIVINE_PORT_LOCAL_ID
     jp z, .johtoShip60395A
     cp JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID
@@ -694,6 +722,62 @@ UpdateMapNameSign::
 .johtoRoute34
 	ld hl, .JohtoRoute34Name
 	jp .johtoResolved
+.johtoNewBarkLab397A
+    ld hl, .JohtoNewBarkLab397AName
+    ld b, 0
+    ret
+
+.johtoNewBarkHome397A
+    ld hl, .JohtoNewBarkHome397AName
+    ld b, 0
+    ret
+
+.johtoNewBarkNeighbor397A
+    ld hl, .JohtoNewBarkNeighbor397AName
+    ld b, 0
+    ret
+
+.johtoNewBarkElmHouse397A
+    ld hl, .JohtoNewBarkElmHouse397AName
+    ld b, 0
+    ret
+
+.johtoGym130396A
+    ld hl, .JohtoGym130396AName
+    ld b, 0
+    ret
+.johtoGym139396A
+    ld hl, .JohtoGym139396AName
+    ld b, 0
+    ret
+.johtoGym140396A
+    ld hl, .JohtoGym140396AName
+    ld b, 0
+    ret
+.johtoGym164396A
+    ld hl, .JohtoGym164396AName
+    ld b, 0
+    ret
+.johtoGym41396A
+    ld hl, .JohtoGym41396AName
+    ld b, 0
+    ret
+.johtoGym31396A
+    ld hl, .JohtoGym31396AName
+    ld b, 0
+    ret
+.johtoGym76396A
+    ld hl, .JohtoGym76396AName
+    ld b, 0
+    ret
+.johtoGym80396A
+    ld hl, .JohtoGym80396AName
+    ld b, 1
+    ret
+.johtoGym81396A
+    ld hl, .JohtoGym81396AName
+    ld b, 2
+    ret
 .johtoShip60395A
     ld hl, .JohtoShip60395AName
     ld b, 0
@@ -1932,6 +2016,19 @@ UpdateMapNameSign::
 .JohtoUnderground393AName: db "Underground@"
 .JohtoDeptStore393AName: db "Dept Store@"
 .JohtoDeptElevator394AName: db "Dept Elevator@"
+.JohtoNewBarkLab397AName: db "Elm's Lab@"
+.JohtoNewBarkHome397AName: db "Player's House@"
+.JohtoNewBarkNeighbor397AName: db "Neighbor's House@"
+.JohtoNewBarkElmHouse397AName: db "Elm's House@"
+.JohtoGym130396AName: db "Violet Gym@"
+.JohtoGym139396AName: db "Azalea Gym@"
+.JohtoGym140396AName: db "Goldenrod Gym@"
+.JohtoGym164396AName: db "Ecruteak Gym@"
+.JohtoGym41396AName: db "Cianwood Gym@"
+.JohtoGym31396AName: db "Olivine Gym@"
+.JohtoGym76396AName: db "Mahogany Gym@"
+.JohtoGym80396AName: db "Blackthorn Gym@"
+.JohtoGym81396AName: db "Blackthorn Gym@"
 .JohtoShip60395AName: db "Olivine Port@"
 .JohtoShip61395AName: db "Olivine Passage@"
 .JohtoShip207395AName: db "Vermilion Port@"

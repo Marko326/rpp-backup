@@ -92,7 +92,7 @@ ASSERT JohtoEcruteakHeaderEnd - JohtoEcruteakRuntimeHeader == 45
 JohtoEcruteakTextPointers:
 JohtoEcruteakRuntimeObjects::
     db $05
-    db 10 ; REF-388A four additional Gold tower entries
+    db 11 ; existing Warps plus Gold gym entrance
     db 18, 0, 2, JOHTO_REGISTERED_WARP_SELECTOR
     db 19, 0, 3, JOHTO_REGISTERED_WARP_SELECTOR
     db 26, 35, 0, JOHTO_REGISTERED_WARP_SELECTOR
@@ -103,6 +103,7 @@ JohtoEcruteakRuntimeObjects::
     db 2, 20, 0, JOHTO_REGISTERED_WARP_SELECTOR
     db 3, 20, 1, JOHTO_REGISTERED_WARP_SELECTOR
     db 7, 37, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 27, 6, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold gym door REF-396A
     db 0
     db 0
 

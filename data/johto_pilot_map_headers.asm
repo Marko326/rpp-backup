@@ -306,12 +306,16 @@ JohtoPilotRoute29WestSignText:
 	db "@"
 
 
-; MAP-5.62.126: keep buildings closed; west path now reaches Route 29.
+; REF-397A: original four building entrances; existing ferry stays ordinal 0.
 JohtoPilotNewBarkRuntimeObjects::
 	db $05 ; Gold Johto forest border block
 
-	db $01 ; warps
+	db $05 ; warps
 	db $08, $11, $00, INSIDE_FERRY ; ferry boarding, eastern shoreline
+    db 3, 6, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 5, 13, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 11, 3, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 13, 11, 0, JOHTO_REGISTERED_WARP_SELECTOR
 
 	db $04 ; signs
 	db $08, $08, $05 ; town sign
@@ -547,11 +551,12 @@ JohtoPilotVioletMartSignText:
 
 JohtoPilotVioletRuntimeObjects::
     db $05 ; original Gold city border metatile
-    db 4 ; original Gate pair, center and Sprout Tower door
+    db 5 ; existing Warps plus Gold gym entrance
     db 24, 39, 0, JOHTO_REGISTERED_WARP_SELECTOR
     db 25, 39, 1, JOHTO_REGISTERED_WARP_SELECTOR
     db 25, 31, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold Violet #5 -> Pokecenter #1
     db 5, 23, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold Violet #7 -> Sprout Tower #1
+    db 17, 18, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold gym door REF-396A
     db 6 ; original exterior signs; no Gold item events or NPC stories
     db 20, 24, 1
     db 17, 15, 2
