@@ -16,6 +16,8 @@ JohtoBGFamily393B::
     jr .done
 .checkIndoor393B
     ; Same graphics do not imply the same original map environment.
+    cp JOHTO_MR_POKEMONS_HOUSE_LOCAL_ID
+    jp z, .indoor393B
     cp JOHTO_VIOLET_GYM_LOCAL_ID
     jp z, .indoor393B
     cp JOHTO_AZALEA_GYM_LOCAL_ID
@@ -33,6 +35,8 @@ JohtoBGFamily393B::
     cp JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID
     jp z, .indoor393B
     cp JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID
+    jp z, .indoor393B
+    cp JOHTO_GOLDENROD_BIKE_SHOP_LOCAL_ID
     jp z, .indoor393B
     cp JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID
     jr z, .indoor393B

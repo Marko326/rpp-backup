@@ -13,7 +13,7 @@ JohtoSouthPortalAfterStep::
     cp JOHTO_ROUTE34_ILEX_GATE_LOCAL_ID
     jp z, .northGate
     cp JOHTO_ROUTE_34_LOCAL_ID
-    jp z, .route34
+    jp z, .route34New401A
     cp JOHTO_GOLDENROD_CITY_LOCAL_ID
     jp z, .goldenrod
     cp JOHTO_ROUTE35_GOLDENROD_GATE_LOCAL_ID
@@ -44,6 +44,10 @@ JohtoSouthPortalAfterStep::
     ret
 .azaleaUpDoor
     ld a, [wXCoord]
+    cp 21
+    jp z, .azaleaNewEast400A
+    cp 9
+    jp z, .azaleaNewWest400A
     cp 15
     jr z, .azaleaCenterDoor
     cp 31
@@ -55,6 +59,18 @@ JohtoSouthPortalAfterStep::
 .azaleaCenterDoor
     ld a, [wYCoord]
     cp 9
+    jp z, .door
+    ret
+.azaleaNewEast400A
+    ld a, [wYCoord]
+    cp 13
+    jp z, .door
+    cp 5
+    jp z, .door
+    ret
+.azaleaNewWest400A
+    ld a, [wYCoord]
+    cp 5
     jp z, .door
     ret
 .southGate
@@ -128,6 +144,30 @@ JohtoSouthPortalAfterStep::
     cp 5
     jp z, .carpet
     ret
+.route34New401A
+    ld a, [wPlayerDirection]
+    cp PLAYER_DIR_UP
+    jr z, .daycareFront401A
+    cp PLAYER_DIR_RIGHT
+    jp nz, .route34
+    ld a, [wXCoord]
+    cp 11
+    ret nz
+    ld a, [wYCoord]
+    cp 14
+    jp z, .carpet
+    cp 15
+    jp z, .carpet
+    ret
+.daycareFront401A
+    ld a, [wXCoord]
+    cp 13
+    ret nz
+    ld a, [wYCoord]
+    cp 15
+    jp z, .door
+    ret
+
 .route34
     ld a, [wPlayerDirection]
     cp PLAYER_DIR_DOWN
@@ -145,6 +185,62 @@ JohtoSouthPortalAfterStep::
     ld a, [wPlayerDirection]
     cp PLAYER_DIR_UP
     ret nz
+    ld a, [wXCoord]
+    cp 29
+    jr nz, .cityNext0401A
+    ld a, [wYCoord]
+    cp 29
+    jp z, .door
+.cityNext0401A
+    ld a, [wXCoord]
+    cp 31
+    jr nz, .cityNext1401A
+    ld a, [wYCoord]
+    cp 21
+    jp z, .door
+.cityNext1401A
+    ld a, [wXCoord]
+    cp 5
+    jr nz, .cityNext2401A
+    ld a, [wYCoord]
+    cp 25
+    jp z, .door
+.cityNext2401A
+    ld a, [wXCoord]
+    cp 9
+    jr nz, .cityNext3401A
+    ld a, [wYCoord]
+    cp 13
+    jp z, .door
+.cityNext3401A
+    ld a, [wXCoord]
+    cp 33
+    jr nz, .cityNext4401A
+    ld a, [wYCoord]
+    cp 5
+    jp z, .door
+.cityNext4401A
+    ld a, [wXCoord]
+    cp 33
+    jr nz, .cityNext5401A
+    ld a, [wYCoord]
+    cp 9
+    jp z, .door
+.cityNext5401A
+    ld a, [wXCoord]
+    cp 15
+    jr nz, .cityNext6401A
+    ld a, [wYCoord]
+    cp 7
+    jp z, .door
+.cityNext6401A
+    ld a, [wXCoord]
+    cp 14
+    jr nz, .cityNext7401A
+    ld a, [wYCoord]
+    cp 21
+    jp z, .door
+.cityNext7401A
     ld a, [wXCoord]
     cp 9
     jr nz, .notUnder9393A
@@ -325,6 +421,8 @@ JohtoSouthPortalArrivalStep::
     jp z, .route35ParkDoor
     cp JOHTO_GOLDENROD_CITY_LOCAL_ID
     jp z, .cityDoor
+    cp JOHTO_ROUTE_34_LOCAL_ID
+    jp z, .daycareArrival401A
     cp JOHTO_ROUTE34_ILEX_GATE_LOCAL_ID
     ret nz
     ld a, [wYCoord]
@@ -336,6 +434,15 @@ JohtoSouthPortalArrivalStep::
     cp 5
     jp z, .south
     ret
+.daycareArrival401A
+    ld a, [wXCoord]
+    cp 13
+    ret nz
+    ld a, [wYCoord]
+    cp 15
+    jp z, .south
+    ret
+
 .parkGateTop
     ld a, [wYCoord]
     and a
@@ -368,6 +475,10 @@ JohtoSouthPortalArrivalStep::
     ; Activated Azalea arrivals: Pokecenter DOOR (15,9) and Slowpoke Well
     ; CAVE mouth (31,7). Both step one tile south into ordinary street floor.
     ld a, [wXCoord]
+    cp 21
+    jp z, .azaleaNewEast400A
+    cp 9
+    jp z, .azaleaNewWest400A
     cp 15
     jr z, .azaleaCenterArrival
     cp 31
@@ -381,7 +492,75 @@ JohtoSouthPortalArrivalStep::
     cp 9
     jp z, .south
     ret
+.azaleaNewEast400A
+    ld a, [wYCoord]
+    cp 13
+    jp z, .south
+    cp 5
+    jp z, .south
+    ret
+.azaleaNewWest400A
+    ld a, [wYCoord]
+    cp 5
+    jp z, .south
+    ret
 .cityDoor
+    ld a, [wXCoord]
+    cp 29
+    jr nz, .cityNext0401A
+    ld a, [wYCoord]
+    cp 29
+    jp z, .south
+.cityNext0401A
+    ld a, [wXCoord]
+    cp 31
+    jr nz, .cityNext1401A
+    ld a, [wYCoord]
+    cp 21
+    jp z, .south
+.cityNext1401A
+    ld a, [wXCoord]
+    cp 5
+    jr nz, .cityNext2401A
+    ld a, [wYCoord]
+    cp 25
+    jp z, .south
+.cityNext2401A
+    ld a, [wXCoord]
+    cp 9
+    jr nz, .cityNext3401A
+    ld a, [wYCoord]
+    cp 13
+    jp z, .south
+.cityNext3401A
+    ld a, [wXCoord]
+    cp 33
+    jr nz, .cityNext4401A
+    ld a, [wYCoord]
+    cp 5
+    jp z, .south
+.cityNext4401A
+    ld a, [wXCoord]
+    cp 33
+    jr nz, .cityNext5401A
+    ld a, [wYCoord]
+    cp 9
+    jp z, .south
+.cityNext5401A
+    ld a, [wXCoord]
+    cp 15
+    jr nz, .cityNext6401A
+    ld a, [wYCoord]
+    cp 7
+    jp z, .south
+.cityNext6401A
+    ld a, [wXCoord]
+    cp 14
+    jr nz, .cityNext7401A
+    ld a, [wYCoord]
+    cp 21
+    jp z, .south
+.cityNext7401A
     ld a, [wXCoord]
     cp 9
     jr nz, .notUnderNorthArrival393A
@@ -433,7 +612,7 @@ JohtoSouthPortalBeforeStep::
     cp JOHTO_ROUTE34_ILEX_GATE_LOCAL_ID
     jp z, .northGate
     cp JOHTO_ROUTE_34_LOCAL_ID
-    jp z, .route34
+    jp z, .route34New401A
     cp JOHTO_GOLDENROD_CITY_LOCAL_ID
     jp z, .goldenrod
     cp JOHTO_ROUTE35_GOLDENROD_GATE_LOCAL_ID
@@ -464,6 +643,10 @@ JohtoSouthPortalBeforeStep::
     ret
 .azaleaUpDoor
     ld a, [wXCoord]
+    cp 21
+    jp z, .azaleaNewEast400A
+    cp 9
+    jp z, .azaleaNewWest400A
     cp 15
     jr z, .azaleaCenterDoor
     cp 31
@@ -475,6 +658,18 @@ JohtoSouthPortalBeforeStep::
 .azaleaCenterDoor
     ld a, [wYCoord]
     cp 10
+    jp z, .allow
+    ret
+.azaleaNewEast400A
+    ld a, [wYCoord]
+    cp 14
+    jp z, .allow
+    cp 6
+    jp z, .allow
+    ret
+.azaleaNewWest400A
+    ld a, [wYCoord]
+    cp 6
     jp z, .allow
     ret
 .forest
@@ -513,6 +708,30 @@ JohtoSouthPortalBeforeStep::
     cp 5
     jp z, .allow
     ret
+.route34New401A
+    ld a, [wPlayerDirection]
+    cp PLAYER_DIR_UP
+    jr z, .daycareFront401A
+    cp PLAYER_DIR_RIGHT
+    jp nz, .route34
+    ld a, [wXCoord]
+    cp 10
+    ret nz
+    ld a, [wYCoord]
+    cp 14
+    jp z, .allow
+    cp 15
+    jp z, .allow
+    ret
+.daycareFront401A
+    ld a, [wXCoord]
+    cp 13
+    ret nz
+    ld a, [wYCoord]
+    cp 16
+    jp z, .allow
+    ret
+
 .route34
     ld a, [wPlayerDirection]
     cp PLAYER_DIR_DOWN
@@ -530,6 +749,62 @@ JohtoSouthPortalBeforeStep::
     ld a, [wPlayerDirection]
     cp PLAYER_DIR_UP
     ret nz
+    ld a, [wXCoord]
+    cp 29
+    jr nz, .cityNext0401A
+    ld a, [wYCoord]
+    cp 30
+    jp z, .allow
+.cityNext0401A
+    ld a, [wXCoord]
+    cp 31
+    jr nz, .cityNext1401A
+    ld a, [wYCoord]
+    cp 22
+    jp z, .allow
+.cityNext1401A
+    ld a, [wXCoord]
+    cp 5
+    jr nz, .cityNext2401A
+    ld a, [wYCoord]
+    cp 26
+    jp z, .allow
+.cityNext2401A
+    ld a, [wXCoord]
+    cp 9
+    jr nz, .cityNext3401A
+    ld a, [wYCoord]
+    cp 14
+    jp z, .allow
+.cityNext3401A
+    ld a, [wXCoord]
+    cp 33
+    jr nz, .cityNext4401A
+    ld a, [wYCoord]
+    cp 6
+    jp z, .allow
+.cityNext4401A
+    ld a, [wXCoord]
+    cp 33
+    jr nz, .cityNext5401A
+    ld a, [wYCoord]
+    cp 10
+    jp z, .allow
+.cityNext5401A
+    ld a, [wXCoord]
+    cp 15
+    jr nz, .cityNext6401A
+    ld a, [wYCoord]
+    cp 8
+    jp z, .allow
+.cityNext6401A
+    ld a, [wXCoord]
+    cp 14
+    jr nz, .cityNext7401A
+    ld a, [wYCoord]
+    cp 22
+    jp z, .allow
+.cityNext7401A
     ld a, [wXCoord]
     cp 9
     jr nz, .notUnder9393A

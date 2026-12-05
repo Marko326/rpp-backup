@@ -31,12 +31,15 @@ ASSERT BANK(JohtoSouthAzaleaTownRuntimeHeader) == BANK(JohtoSouthAzaleaTownBlock
 JohtoSouthAzaleaTownTextPointers:
 JohtoSouthAzaleaTownRuntimeObjects::
     db $05 ; NPC-243 accepted Gold Azalea outdoor forest border
-    db 5 ; existing Warps plus Gold gym entrance
+    db 8 ; preserve five existing Warps, append three Gold doors
     db 10, 2, 2, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #7 -> IlexForestAzaleaGate #3
     db 11, 2, 3, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #8 -> IlexForestAzaleaGate #4
     db 9, 15, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #1 -> AzaleaPokecenter1F #1
     db 7, 31, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #6 -> SlowpokeWellB1F #1
     db 15, 10, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold gym door REF-396A
+    db 13, 21, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 5, 21, 1, JOHTO_REGISTERED_WARP_SELECTOR
+    db 5, 9, 0, JOHTO_REGISTERED_WARP_SELECTOR
     db 0 ; unregistered signs excluded
     db 0 ; trainer/story encounters excluded
 
@@ -139,9 +142,12 @@ ASSERT BANK(JohtoSouthRoute34RuntimeHeader) == BANK(JohtoSouthRoute34Blocks)
 JohtoSouthRoute34TextPointers:
 JohtoSouthRoute34RuntimeObjects::
     db $05 ; FIX-279: Gold Route34 outdoor border is trees, not blank $00
-    db 2
+    db 5 ; original existing ordinals retained
     db 37, 13, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #1 -> Route34IlexForestGate #1
     db 37, 14, 1, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #2 -> Route34IlexForestGate #2
+    db 14, 11, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 15, 11, 1, JOHTO_REGISTERED_WARP_SELECTOR
+    db 15, 13, 2, JOHTO_REGISTERED_WARP_SELECTOR
     db 0 ; unregistered signs excluded
     db 0 ; trainer/story encounters excluded
 
@@ -170,7 +176,7 @@ ASSERT BANK(JohtoSouthGoldenrodCityRuntimeHeader) == BANK(JohtoSouthGoldenrodCit
 JohtoSouthGoldenrodCityTextPointers:
 JohtoSouthGoldenrodCityRuntimeObjects::
     db $35 ; NPC-243 accepted Gold Goldenrod outdoor border
-    db 7 ; existing Warps plus Gold gym entrance
+    db 15 ; original existing ordinals retained
     db 1, 19, 2, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #13 -> Route35GoldenrodGate #3
     db 27, 15, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #7 -> GoldenrodPokecenter1F #1
     db 15, 5, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #12 Radio Tower
@@ -178,6 +184,14 @@ JohtoSouthGoldenrodCityRuntimeObjects::
     db 29, 11, 4, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #15 south underground
     db 27, 24, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #10 Dept Store
     db 7, 24, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold gym door REF-396A
+    db 29, 29, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 21, 31, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 25, 5, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 13, 9, 1, JOHTO_REGISTERED_WARP_SELECTOR
+    db 5, 33, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 9, 33, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 7, 15, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 21, 14, 0, JOHTO_REGISTERED_WARP_SELECTOR
     db 0 ; unregistered signs excluded
     db 0 ; trainer/story encounters excluded
 JohtoSouthScript::

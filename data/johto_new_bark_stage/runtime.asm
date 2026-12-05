@@ -113,15 +113,57 @@ JohtoNewBarkInteriorScript397A:
 JohtoNewBarkGrid397A:
     ld a, [wCurLocalMapID]
     cp JOHTO_ELMS_LAB_LOCAL_ID
-    jr z, .map117
+    jp z, .map117
     cp JOHTO_PLAYERS_HOUSE_1F_LOCAL_ID
-    jr z, .map118
+    jp z, .map118
     cp JOHTO_PLAYERS_HOUSE_2F_LOCAL_ID
-    jr z, .map119
+    jp z, .map119
     cp JOHTO_PLAYERS_NEIGHBORS_HOUSE_LOCAL_ID
-    jr z, .map120
+    jp z, .map120
     cp JOHTO_ELMS_HOUSE_LOCAL_ID
-    jr z, .map121
+    jp z, .map121
+    cp JOHTO_CHERRYGROVE_MART_LOCAL_ID
+    jp z, .map122
+    cp JOHTO_CHERRYGROVE_GYM_SPEECH_HOUSE_LOCAL_ID
+    jp z, .map124
+    cp JOHTO_CHERRYGROVE_EVOLUTION_SPEECH_HOUSE_LOCAL_ID
+    jp z, .map126
+    cp JOHTO_ROUTE_30_BERRY_HOUSE_LOCAL_ID
+    jp z, .map127
+    cp JOHTO_MR_POKEMONS_HOUSE_LOCAL_ID
+    jp z, .map128
+    cp JOHTO_VIOLET_MART_LOCAL_ID
+    jp z, .map129
+    cp JOHTO_EARLS_POKEMON_ACADEMY_LOCAL_ID
+    jp z, .map131
+    cp JOHTO_VIOLET_NICKNAME_SPEECH_HOUSE_LOCAL_ID
+    jp z, .map132
+    cp JOHTO_VIOLET_KYLES_HOUSE_LOCAL_ID
+    jp z, .map134
+    cp JOHTO_CHARCOAL_KILN_LOCAL_ID
+    jp z, .map136
+    cp JOHTO_AZALEA_MART_LOCAL_ID
+    jp z, .map137
+    cp JOHTO_KURTS_HOUSE_LOCAL_ID
+    jp z, .map138
+    cp JOHTO_GOLDENROD_BIKE_SHOP_LOCAL_ID
+    jp z, .map141
+    cp JOHTO_GOLDENROD_HAPPINESS_RATER_LOCAL_ID
+    jp z, .map142
+    cp JOHTO_BILLS_FAMILYS_HOUSE_LOCAL_ID
+    jp z, .map143
+    cp JOHTO_GOLDENROD_MAGNET_TRAIN_STATION_LOCAL_ID
+    jp z, .map144
+    cp JOHTO_GOLDENROD_FLOWER_SHOP_LOCAL_ID
+    jp z, .map145
+    cp JOHTO_GOLDENROD_PP_SPEECH_HOUSE_LOCAL_ID
+    jp z, .map147
+    cp JOHTO_GOLDENROD_NAME_RATER_LOCAL_ID
+    jp z, .map148
+    cp JOHTO_GOLDENROD_GAME_CORNER_LOCAL_ID
+    jp z, .map156
+    cp JOHTO_DAY_CARE_LOCAL_ID
+    jp z, .map157
     and a
     ret
 .map117
@@ -147,6 +189,111 @@ JohtoNewBarkGrid397A:
 .map121
     ld hl, JohtoElmsHouseRuntimeRoles
     ld de, $0808
+    scf
+    ret
+.map122
+    ld hl, JohtoCherrygroveMartRuntimeRoles
+    ld de, $0c08
+    scf
+    ret
+.map124
+    ld hl, JohtoCherrygroveGymSpeechHouseRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map126
+    ld hl, JohtoCherrygroveEvolutionSpeechHouseRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map127
+    ld hl, JohtoRoute30BerryHouseRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map128
+    ld hl, JohtoMrPokemonsHouseRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map129
+    ld hl, JohtoVioletMartRuntimeRoles
+    ld de, $0c08
+    scf
+    ret
+.map131
+    ld hl, JohtoEarlsPokemonAcademyRuntimeRoles
+    ld de, $0810
+    scf
+    ret
+.map132
+    ld hl, JohtoVioletNicknameSpeechHouseRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map134
+    ld hl, JohtoVioletKylesHouseRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map136
+    ld hl, JohtoCharcoalKilnRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map137
+    ld hl, JohtoAzaleaMartRuntimeRoles
+    ld de, $0c08
+    scf
+    ret
+.map138
+    ld hl, JohtoKurtsHouseRuntimeRoles
+    ld de, $1008
+    scf
+    ret
+.map141
+    ld hl, JohtoGoldenrodBikeShopRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map142
+    ld hl, JohtoGoldenrodHappinessRaterRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map143
+    ld hl, JohtoBillsFamilysHouseRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map144
+    ld hl, JohtoGoldenrodMagnetTrainStationRuntimeRoles
+    ld de, $1412
+    scf
+    ret
+.map145
+    ld hl, JohtoGoldenrodFlowerShopRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map147
+    ld hl, JohtoGoldenrodPPSpeechHouseRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map148
+    ld hl, JohtoGoldenrodNameRaterRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.map156
+    ld hl, JohtoGoldenrodGameCornerRuntimeRoles
+    ld de, $140e
+    scf
+    ret
+.map157
+    ld hl, JohtoDayCareRuntimeRoles
+    ld de, $0a08
     scf
     ret
 JohtoNewBarkTarget397A:
@@ -232,10 +379,17 @@ JohtoNewBarkCurrentRole397A:
     ret
 JohtoNewBarkCarpet397A::
     ld a, [wPlayerDirection]
+    cp PLAYER_DIR_LEFT
+    jr z, .left401A
     cp PLAYER_DIR_DOWN
     jr nz, .no
     call JohtoNewBarkCurrentRole397A
     cp 3
+    jr .check401A
+.left401A
+    call JohtoNewBarkCurrentRole397A
+    cp 14 ; original left carpet
+.check401A
     jr nz, .no
     ld e, 1
     ret
@@ -254,6 +408,13 @@ JohtoNewBarkLand397A::
     ld a, e
     and a
     jr nz, .blocked
+    call JohtoNewBarkCurrentRole397A
+    cp 16 ; UP_WALL: no upward departure
+    jr nz, .target401A
+    ld a, [wPlayerDirection]
+    cp PLAYER_DIR_UP
+    jr z, .blocked
+.target401A
     call JohtoNewBarkTarget397A
     jr nc, .blocked
     call JohtoNewBarkRole397A
@@ -262,7 +423,14 @@ JohtoNewBarkLand397A::
     cp 2 ; STAIRCASE
     jr z, .allowed
     cp 3 ; DOWN carpet
+    jr z, .allowed
+    cp 14 ; LEFT carpet
+    jr z, .allowed
+    cp 16 ; UP_WALL: no downward entry
     jr nz, .blocked
+    ld a, [wPlayerDirection]
+    cp PLAYER_DIR_DOWN
+    jr z, .blocked
 .allowed
     ld e, 0
     ret
@@ -286,6 +454,9 @@ JohtoNewBarkDoorMatch397A:
     ld a, [wPlayerDirection]
     cp PLAYER_DIR_UP
     ret nz
+    ld a, [wCurLocalMapID]
+    cp JOHTO_NEW_BARK_LOCAL_ID
+    jp nz, JohtoCherryDoorMatch398A
     ld a, [wXCoord]
     cp 6
     jr z, .door0

@@ -1,6 +1,5 @@
 INCLUDE "color/data/map_palettes.asm"
 INCLUDE "color/data/map_palette_sets.asm"
-INCLUDE "color/data/map_palette_assignments.asm"
 INCLUDE "color/data/roofpalettes.asm"
 
 ; Load colors for new map and tile placement
@@ -110,6 +109,8 @@ LoadTilesetPalette:
     dw JohtoNewBarkLabPalette397A
     dw JohtoNewBarkPlayersHousePalette397A
     dw JohtoNewBarkPlayersRoomPalette397A
+    dw JohtoMagnetStation401APalette
+    dw JohtoGameCorner401APalette
 .legacyAssignments385C
 	ld hl,$0000
 	cp $00
@@ -123,16 +124,11 @@ LoadTilesetPalette:
 .doneMultiplication:
 	ld bc, MapPaletteAssignments
 	add hl,bc
-	push hl
-	pop de ; de points to MapPaletteAssignments
-	ld hl, W2_TilesetPaletteMap
-	ld b,$60
-.copyLoop
-	ld a,[de]
-	inc de
-	ld [hli],a
-	dec b
-	jr nz,.copyLoop
+    ld de, W2_TilesetPaletteMap
+    ld bc, $60
+    ld a, BANK(MapPaletteAssignments)
+    call FarCopyData2
+    ld hl, W2_TilesetPaletteMap + $60
 
 .assignmentsDone385C
 	; HAX: set route gate roofs (outside the tileset) to GRAY

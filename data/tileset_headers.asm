@@ -79,8 +79,10 @@ Tilesets:
     tileset JohtoNewBarkLabMeta397A, JohtoNewBarkLabGFX397A, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
     tileset JohtoNewBarkPlayersHouseMeta397A, JohtoNewBarkPlayersHouseGFX397A, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
     tileset JohtoNewBarkPlayersRoomMeta397A, JohtoNewBarkPlayersRoomGFX397A, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
+    tileset JohtoMagnetStation401AMeta, JohtoMagnetStation401AGFX, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
+    tileset JohtoGameCorner401AMeta, JohtoGameCorner401AGFX, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
 TilesetsEnd::
-ASSERT TilesetsEnd - Tilesets == (JOHTO_PLAYERS_ROOM + 1) * 12
+ASSERT TilesetsEnd - Tilesets == (JOHTO_GAME_CORNER + 1) * 12
 ASSERT JOHTO_PILOT == 28
 ASSERT JOHTO_HOUSE == 29
 ASSERT JOHTO_GATE == 30

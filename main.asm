@@ -3385,7 +3385,8 @@ INCLUDE "data/johto_pilot_runtime_assets.asm"
 ; The tileset loader is invoked only via predef, whose pointer table carries
 ; BANK(LoadTilesetHeader). Keep its Kanto table in the same bank as the code.
 ; This removes the 6-byte Bank $03 ceiling without changing a Kanto caller.
-SECTION "Relocated Tileset Header Loader", ROMX, BANK[$43]
+; REF-401A: move the entire predef loader and its tables out of $43.
+SECTION "Relocated Tileset Header Loader", ROMX, BANK[$44]
 INCLUDE "engine/overworld/tileset_header.asm"
 
 ; P3-001: active pilot headers share Bank $43 with their runtime blocks.
@@ -3736,6 +3737,14 @@ JohtoNewBarkPlayersRoomPalette397A::
 INCLUDE "data/johto_new_bark_stage/players_room.gold_palette_map.asm"
 ASSERT @ - JohtoNewBarkPlayersRoomPalette397A == $60
 
+JohtoMagnetStation401APalette::
+INCLUDE "data/johto_goldenrod_city_stage/train_station.gold_palette_map.asm"
+ASSERT @ - JohtoMagnetStation401APalette == $60
+
+JohtoGameCorner401APalette::
+INCLUDE "data/johto_goldenrod_city_stage/game_corner.gold_palette_map.asm"
+ASSERT @ - JohtoGameCorner401APalette == $60
+
 SECTION "Johto native tower 387A", ROMX, BANK[$5D]
 JohtoTowerRuntimeStart387A::
 INCLUDE "data/johto_sprout_tower_stage/runtime.asm"
@@ -3799,3 +3808,24 @@ ASSERT JohtoGymRuntimeEnd396A - JohtoGymRuntimeStart396A <= $4000
 
 SECTION "Johto New Bark interiors 397A", ROMX, BANK[$66]
 INCLUDE "data/johto_new_bark_stage/runtime.asm"
+
+INCLUDE "data/johto_cherrygrove_stage/runtime.asm"
+
+INCLUDE "data/johto_violet_stage/runtime.asm"
+
+INCLUDE "data/johto_azalea_stage/runtime.asm"
+
+INCLUDE "data/johto_goldenrod_city_stage/runtime.asm"
+
+SECTION "Johto Goldenrod native atlas 401A", ROMX, BANK[$67]
+JohtoMagnetStation401AGFX:: INCBIN "data/johto_goldenrod_city_stage/train_station.gold_96tiles.bin"
+ASSERT @ - JohtoMagnetStation401AGFX == $600
+JohtoMagnetStation401AMeta:: INCBIN "data/johto_goldenrod_city_stage/train_station.gold_metatiles.bin"
+ASSERT @ - JohtoMagnetStation401AMeta == $400
+JohtoGameCorner401AGFX:: INCBIN "data/johto_goldenrod_city_stage/game_corner.gold_96tiles.bin"
+ASSERT @ - JohtoGameCorner401AGFX == $600
+JohtoGameCorner401AMeta:: INCBIN "data/johto_goldenrod_city_stage/game_corner.gold_metatiles.bin"
+ASSERT @ - JohtoGameCorner401AMeta == $400
+
+; REF-401A: relocate unchanged legacy palette assignments out of full bank $2C.
+INCLUDE "color/data/map_palette_assignments.asm"

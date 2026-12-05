@@ -378,6 +378,48 @@ JohtoBlackthornGym1FHeaderDescriptor396D::
     db BANK(JohtoPlayersNeighborsHouseRuntimeHeader)
     dw JohtoElmsHouseRuntimeHeader
     db BANK(JohtoElmsHouseRuntimeHeader)
+    dw JohtoCherrygroveMartRuntimeHeader
+    db BANK(JohtoCherrygroveMartRuntimeHeader)
+    dw JohtoCherrygroveGymSpeechHouseRuntimeHeader
+    db BANK(JohtoCherrygroveGymSpeechHouseRuntimeHeader)
+    dw JohtoCherrygroveEvolutionSpeechHouseRuntimeHeader
+    db BANK(JohtoCherrygroveEvolutionSpeechHouseRuntimeHeader)
+    dw JohtoRoute30BerryHouseRuntimeHeader
+    db BANK(JohtoRoute30BerryHouseRuntimeHeader)
+    dw JohtoMrPokemonsHouseRuntimeHeader
+    db BANK(JohtoMrPokemonsHouseRuntimeHeader)
+    dw JohtoVioletMartRuntimeHeader
+    db BANK(JohtoVioletMartRuntimeHeader)
+    dw JohtoEarlsPokemonAcademyRuntimeHeader
+    db BANK(JohtoEarlsPokemonAcademyRuntimeHeader)
+    dw JohtoVioletNicknameSpeechHouseRuntimeHeader
+    db BANK(JohtoVioletNicknameSpeechHouseRuntimeHeader)
+    dw JohtoVioletKylesHouseRuntimeHeader
+    db BANK(JohtoVioletKylesHouseRuntimeHeader)
+    dw JohtoCharcoalKilnRuntimeHeader
+    db BANK(JohtoCharcoalKilnRuntimeHeader)
+    dw JohtoAzaleaMartRuntimeHeader
+    db BANK(JohtoAzaleaMartRuntimeHeader)
+    dw JohtoKurtsHouseRuntimeHeader
+    db BANK(JohtoKurtsHouseRuntimeHeader)
+    dw JohtoGoldenrodBikeShopRuntimeHeader
+    db BANK(JohtoGoldenrodBikeShopRuntimeHeader)
+    dw JohtoGoldenrodHappinessRaterRuntimeHeader
+    db BANK(JohtoGoldenrodHappinessRaterRuntimeHeader)
+    dw JohtoBillsFamilysHouseRuntimeHeader
+    db BANK(JohtoBillsFamilysHouseRuntimeHeader)
+    dw JohtoGoldenrodMagnetTrainStationRuntimeHeader
+    db BANK(JohtoGoldenrodMagnetTrainStationRuntimeHeader)
+    dw JohtoGoldenrodFlowerShopRuntimeHeader
+    db BANK(JohtoGoldenrodFlowerShopRuntimeHeader)
+    dw JohtoGoldenrodPPSpeechHouseRuntimeHeader
+    db BANK(JohtoGoldenrodPPSpeechHouseRuntimeHeader)
+    dw JohtoGoldenrodNameRaterRuntimeHeader
+    db BANK(JohtoGoldenrodNameRaterRuntimeHeader)
+    dw JohtoGoldenrodGameCornerRuntimeHeader
+    db BANK(JohtoGoldenrodGameCornerRuntimeHeader)
+    dw JohtoDayCareRuntimeHeader
+    db BANK(JohtoDayCareRuntimeHeader)
 JohtoHeaderDescriptorsEnd::
 ASSERT JohtoHeaderDescriptorsEnd - JohtoHeaderDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_HEADER_DESCRIPTOR_BYTES
 ASSERT JOHTO_HEADER_DESCRIPTOR_BYTES == 3

@@ -68,3 +68,5 @@ const_value = 0
 	const JOHTO_NEW_BARK_LAB ; 64
 	const JOHTO_PLAYERS_HOUSE ; 65
 	const JOHTO_PLAYERS_ROOM ; 66
+	const JOHTO_MAGNET_STATION ; 67
+	const JOHTO_GAME_CORNER ; 68

@@ -13,6 +13,48 @@ JohtoOverworldSouthLandDecision::
     cp JOHTO_ELMS_HOUSE_LOCAL_ID + 1
     jp c, .newBark397A
 .notNewBarkLand397A
+    cp JOHTO_GOLDENROD_BIKE_SHOP_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_GOLDENROD_HAPPINESS_RATER_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_BILLS_FAMILYS_HOUSE_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_GOLDENROD_MAGNET_TRAIN_STATION_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_GOLDENROD_FLOWER_SHOP_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_GOLDENROD_PP_SPEECH_HOUSE_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_GOLDENROD_NAME_RATER_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_GOLDENROD_GAME_CORNER_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_DAY_CARE_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_CHARCOAL_KILN_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_AZALEA_MART_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_KURTS_HOUSE_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_VIOLET_MART_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_EARLS_POKEMON_ACADEMY_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_VIOLET_NICKNAME_SPEECH_HOUSE_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_VIOLET_KYLES_HOUSE_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_CHERRYGROVE_MART_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_CHERRYGROVE_GYM_SPEECH_HOUSE_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_CHERRYGROVE_EVOLUTION_SPEECH_HOUSE_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_ROUTE_30_BERRY_HOUSE_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_MR_POKEMONS_HOUSE_LOCAL_ID
+    jp z, .newBark397A
     cp JOHTO_VIOLET_GYM_LOCAL_ID
     jp z, .gym396A
     cp JOHTO_AZALEA_GYM_LOCAL_ID

@@ -4,7 +4,7 @@
 ; dispatcher (the Route31/Violet outdoor seam is preview-only; the gate uses
 ; registered Warps). Runtime blocks and headers remain separate in bank $43.
 ; Format: region (1), stable ID (1), width (1), height (1), source .blk ptr (2), ROM bank (1).
-DEF JOHTO_PILOT_SOURCE_COUNT EQU 179
+DEF JOHTO_PILOT_SOURCE_COUNT EQU 200
 DEF JOHTO_PILOT_SOURCE_RECORD_BYTES EQU 7
 DEF JOHTO_PILOT_SOURCE_CONNECTION_COUNT EQU 58
 DEF JOHTO_PILOT_CONNECTION_BYTES EQU 5
@@ -681,6 +681,69 @@ JohtoPilotSourceRecords::
     db MAP_REGION_JOHTO, JOHTO_ELMS_HOUSE_LOCAL_ID, 4, 4
     dw JohtoElmsHouseRuntimeBlocks
     db BANK(JohtoElmsHouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_CHERRYGROVE_MART_LOCAL_ID, 6, 4
+    dw JohtoCherrygroveMartRuntimeBlocks
+    db BANK(JohtoCherrygroveMartRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_CHERRYGROVE_GYM_SPEECH_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoCherrygroveGymSpeechHouseRuntimeBlocks
+    db BANK(JohtoCherrygroveGymSpeechHouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_CHERRYGROVE_EVOLUTION_SPEECH_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoCherrygroveEvolutionSpeechHouseRuntimeBlocks
+    db BANK(JohtoCherrygroveEvolutionSpeechHouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_30_BERRY_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoRoute30BerryHouseRuntimeBlocks
+    db BANK(JohtoRoute30BerryHouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_MR_POKEMONS_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoMrPokemonsHouseRuntimeBlocks
+    db BANK(JohtoMrPokemonsHouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_VIOLET_MART_LOCAL_ID, 6, 4
+    dw JohtoVioletMartRuntimeBlocks
+    db BANK(JohtoVioletMartRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_EARLS_POKEMON_ACADEMY_LOCAL_ID, 4, 8
+    dw JohtoEarlsPokemonAcademyRuntimeBlocks
+    db BANK(JohtoEarlsPokemonAcademyRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_VIOLET_NICKNAME_SPEECH_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoVioletNicknameSpeechHouseRuntimeBlocks
+    db BANK(JohtoVioletNicknameSpeechHouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_VIOLET_KYLES_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoVioletKylesHouseRuntimeBlocks
+    db BANK(JohtoVioletKylesHouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_CHARCOAL_KILN_LOCAL_ID, 4, 4
+    dw JohtoCharcoalKilnRuntimeBlocks
+    db BANK(JohtoCharcoalKilnRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_AZALEA_MART_LOCAL_ID, 6, 4
+    dw JohtoAzaleaMartRuntimeBlocks
+    db BANK(JohtoAzaleaMartRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_KURTS_HOUSE_LOCAL_ID, 8, 4
+    dw JohtoKurtsHouseRuntimeBlocks
+    db BANK(JohtoKurtsHouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_BIKE_SHOP_LOCAL_ID, 4, 4
+    dw JohtoGoldenrodBikeShopRuntimeBlocks
+    db BANK(JohtoGoldenrodBikeShopRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_HAPPINESS_RATER_LOCAL_ID, 4, 4
+    dw JohtoGoldenrodHappinessRaterRuntimeBlocks
+    db BANK(JohtoGoldenrodHappinessRaterRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_BILLS_FAMILYS_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoBillsFamilysHouseRuntimeBlocks
+    db BANK(JohtoBillsFamilysHouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_MAGNET_TRAIN_STATION_LOCAL_ID, 10, 9
+    dw JohtoGoldenrodMagnetTrainStationRuntimeBlocks
+    db BANK(JohtoGoldenrodMagnetTrainStationRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_FLOWER_SHOP_LOCAL_ID, 4, 4
+    dw JohtoGoldenrodFlowerShopRuntimeBlocks
+    db BANK(JohtoGoldenrodFlowerShopRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_PP_SPEECH_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoGoldenrodPPSpeechHouseRuntimeBlocks
+    db BANK(JohtoGoldenrodPPSpeechHouseRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_NAME_RATER_LOCAL_ID, 4, 4
+    dw JohtoGoldenrodNameRaterRuntimeBlocks
+    db BANK(JohtoGoldenrodNameRaterRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_GAME_CORNER_LOCAL_ID, 10, 7
+    dw JohtoGoldenrodGameCornerRuntimeBlocks
+    db BANK(JohtoGoldenrodGameCornerRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_DAY_CARE_LOCAL_ID, 5, 4
+    dw JohtoDayCareRuntimeBlocks
+    db BANK(JohtoDayCareRuntimeBlocks)
 JohtoPilotSourceRecordsEnd::
 ASSERT JohtoPilotSourceRecordsEnd - JohtoPilotSourceRecords == JOHTO_PILOT_SOURCE_COUNT * JOHTO_PILOT_SOURCE_RECORD_BYTES
 

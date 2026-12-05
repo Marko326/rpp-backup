@@ -347,8 +347,7 @@ JohtoPilotRoute29RuntimeObjects::
 	object SPRITE_LASS,        $0f, $0b, STAY, LEFT,  $03 ; teacher
 	object SPRITE_FISHER,      $19, $03, STAY, DOWN,  $04 ; fisherman
 
-; Original Gold Cherrygrove four exterior signs; houses and storyline events
-; deliberately remain closed. No temporary diagnostic NPCs.
+; Original Gold Cherrygrove signs; five doors active. Story and NPCs deferred.
 JohtoPilotCherrygroveTextPointers:
     dw JohtoPilotCherrygroveCitySignText
     dw JohtoPilotCherrygroveHouseSignText
@@ -368,7 +367,7 @@ JohtoPilotCherrygroveHouseSignText:
     db "@"
 JohtoPilotCherrygroveMartSignText:
     text "#MON MART"
-    para "Closed for now."
+    para "You can go inside!"
     done
     db "@"
 JohtoPilotCherrygroveCenterSignText:
@@ -379,9 +378,12 @@ JohtoPilotCherrygroveCenterSignText:
 
 JohtoPilotCherrygroveRuntimeObjects::
     db $35 ; Gold Cherrygrove City uses ocean border, never forest ($05)
-    db 2 ; DEV-334: original Guide Gent door plus Pokecenter entrance
+    db 5 ; REF-398A: preserve original active ordinals 0,1; append three doors
     db 9, 25, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold Guide Gent house -> ID 125
     db 3, 29, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold Pokecenter door -> ID 123
+    db 3, 23, 1, JOHTO_REGISTERED_WARP_SELECTOR
+    db 7, 17, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 11, 31, 0, JOHTO_REGISTERED_WARP_SELECTOR
     db $04 ; original Gold signs (y, x, text index)
     db $08, $1e, $01 ; city
     db $09, $17, $02 ; guide's house
@@ -391,7 +393,7 @@ JohtoPilotCherrygroveRuntimeObjects::
 
 
 ; Route30 outdoor sign coordinates derive from Gold Route30_MapEvents.
-; Original buildings (7,39)/(17,5), trainers, wilds and story stay inactive.
+; Both original building doors active; trainers, wilds and story stay inactive.
 JohtoPilotRoute30TextPointers:
     dw JohtoPilotRoute30SignText
     dw JohtoPilotRoute30DirectionsText
@@ -410,7 +412,7 @@ JohtoPilotRoute30DirectionsText:
     db "@"
 JohtoPilotRoute30HouseText:
     text "MR.#MON'S HOUSE"
-    para "Closed for now."
+    para "You can go inside!"
     done
     db "@"
 JohtoPilotRoute30TipsText:
@@ -420,7 +422,9 @@ JohtoPilotRoute30TipsText:
     db "@"
 JohtoPilotRoute30RuntimeObjects::
     db $05 ; shared outdoor forest border
-    db $00 ; neither Gold house has an enabled indoor destination yet
+    db 2 ; REF-398A both Gold doors
+    db 39, 7, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 5, 17, 0, JOHTO_REGISTERED_WARP_SELECTOR
     db $04 ; exactly four original exterior signs (Y, X, text index)
     db 43, 9, 1
     db 29, 13, 2
@@ -535,7 +539,7 @@ JohtoPilotVioletSproutSignText:
     db "@"
 JohtoPilotVioletAcademySignText:
     text "#MON ACADEMY"
-    para "Closed for now."
+    para "You can go inside!"
     done
     db "@"
 JohtoPilotVioletCenterSignText:
@@ -545,18 +549,22 @@ JohtoPilotVioletCenterSignText:
     db "@"
 JohtoPilotVioletMartSignText:
     text "#MON MART"
-    para "Closed for now."
+    para "You can go inside!"
     done
     db "@"
 
 JohtoPilotVioletRuntimeObjects::
     db $05 ; original Gold city border metatile
-    db 5 ; existing Warps plus Gold gym entrance
+    db 9 ; preserve five existing Warps, append four Gold doors
     db 24, 39, 0, JOHTO_REGISTERED_WARP_SELECTOR
     db 25, 39, 1, JOHTO_REGISTERED_WARP_SELECTOR
     db 25, 31, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold Violet #5 -> Pokecenter #1
     db 5, 23, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold Violet #7 -> Sprout Tower #1
     db 17, 18, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold gym door REF-396A
+    db 17, 9, 1, JOHTO_REGISTERED_WARP_SELECTOR
+    db 17, 30, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 15, 3, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 29, 21, 0, JOHTO_REGISTERED_WARP_SELECTOR
     db 6 ; original exterior signs; no Gold item events or NPC stories
     db 20, 24, 1
     db 17, 15, 2

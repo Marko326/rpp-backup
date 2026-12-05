@@ -1239,6 +1239,48 @@ JohtoPilotTownMapEntries::
     dw JohtoPilotNewBarkTownName
     db 116, 148 ; slot178 ELMS_HOUSE
     dw JohtoPilotNewBarkTownName
+    db 116, 108 ; slot179 CHERRYGROVE_MART
+    dw JohtoPilotCherrygroveName
+    db 116, 108 ; slot180 CHERRYGROVE_GYM_SPEECH_HOUSE
+    dw JohtoPilotCherrygroveName
+    db 116, 108 ; slot181 CHERRYGROVE_EVOLUTION_SPEECH_HOUSE
+    dw JohtoPilotCherrygroveName
+    db 96, 108 ; slot182 ROUTE_30_BERRY_HOUSE
+    dw JohtoPilotRoute30Name
+    db 96, 108 ; slot183 MR_POKEMONS_HOUSE
+    dw JohtoPilotRoute30Name
+    db 76, 92 ; slot184 VIOLET_MART
+    dw JohtoPilotVioletName
+    db 76, 92 ; slot185 EARLS_POKEMON_ACADEMY
+    dw JohtoPilotVioletName
+    db 76, 92 ; slot186 VIOLET_NICKNAME_SPEECH_HOUSE
+    dw JohtoPilotVioletName
+    db 76, 92 ; slot187 VIOLET_KYLES_HOUSE
+    dw JohtoPilotVioletName
+    db 140, 76 ; slot188 CHARCOAL_KILN
+    dw JohtoPilotSouthAzaleaName
+    db 140, 76 ; slot189 AZALEA_MART
+    dw JohtoPilotSouthAzaleaName
+    db 140, 76 ; slot190 KURTS_HOUSE
+    dw JohtoPilotSouthAzaleaName
+    db 108, 60 ; slot191 GOLDENROD_BIKE_SHOP
+    dw JohtoPilotSouthGoldenrodName
+    db 108, 60 ; slot192 GOLDENROD_HAPPINESS_RATER
+    dw JohtoPilotSouthGoldenrodName
+    db 108, 60 ; slot193 BILLS_FAMILYS_HOUSE
+    dw JohtoPilotSouthGoldenrodName
+    db 108, 60 ; slot194 GOLDENROD_MAGNET_TRAIN_STATION
+    dw JohtoPilotSouthGoldenrodName
+    db 108, 60 ; slot195 GOLDENROD_FLOWER_SHOP
+    dw JohtoPilotSouthGoldenrodName
+    db 108, 60 ; slot196 GOLDENROD_PP_SPEECH_HOUSE
+    dw JohtoPilotSouthGoldenrodName
+    db 108, 60 ; slot197 GOLDENROD_NAME_RATER
+    dw JohtoPilotSouthGoldenrodName
+    db 108, 60 ; slot198 GOLDENROD_GAME_CORNER
+    dw JohtoPilotSouthGoldenrodName
+    db 128, 60 ; slot199 DAY_CARE
+    dw JohtoPilotSouthRoute34Name
 JohtoPilotTownMapEntriesEnd::
 ASSERT JohtoPilotTownMapEntriesEnd - JohtoPilotTownMapEntries == NUM_JOHTO_ACTIVE_MAPS * 4
 
@@ -1374,6 +1416,27 @@ JohtoPilotTownMapBrowseIndexBySlot:
     db 0 ; slot176
     db 0 ; slot177
     db 0 ; slot178
+    db 2 ; slot179
+    db 2 ; slot180
+    db 2 ; slot181
+    db 3 ; slot182
+    db 3 ; slot183
+    db 5 ; slot184
+    db 5 ; slot185
+    db 5 ; slot186
+    db 5 ; slot187
+    db 11 ; slot188
+    db 11 ; slot189
+    db 11 ; slot190
+    db 15 ; slot191
+    db 15 ; slot192
+    db 15 ; slot193
+    db 15 ; slot194
+    db 15 ; slot195
+    db 15 ; slot196
+    db 15 ; slot197
+    db 15 ; slot198
+    db 14 ; slot199
 JohtoPilotTownMapBrowseIndexBySlotEnd:
 ASSERT JohtoPilotTownMapBrowseIndexBySlotEnd - JohtoPilotTownMapBrowseIndexBySlot == NUM_JOHTO_ACTIVE_MAPS
 

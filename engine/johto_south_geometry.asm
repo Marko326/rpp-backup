@@ -772,8 +772,7 @@ JohtoSouthMatureDoorFence::
     db JOHTO_AZALEA_TOWN_LOCAL_ID, 21, 5
     db JOHTO_AZALEA_TOWN_LOCAL_ID, 21, 13
     db JOHTO_AZALEA_TOWN_LOCAL_ID, 10, 15
-    db JOHTO_ROUTE_34_LOCAL_ID, 11, 14
-    db JOHTO_ROUTE_34_LOCAL_ID, 11, 15
+    ; Day Care side carpet lanes permit ordinary lateral/lane movement.
     db JOHTO_ROUTE_34_LOCAL_ID, 13, 15
     ; FIX-281: (13,37)/(14,37) are LIVE Route34 -> Ilex north gate
     ; WARP_CARPET_DOWN cells. They must allow lateral lane changes on foot

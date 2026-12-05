@@ -7,7 +7,7 @@ ASSERT JOHTO_PILOT == 28
 ; P5-002 activates five source-audited outdoor maps; other stable IDs remain gated.
 ASSERT JOHTO_NEW_BARK_LOCAL_ID == 0
 ASSERT JOHTO_ROUTE_29_LOCAL_ID == 1
-ASSERT NUM_JOHTO_ACTIVE_MAPS == 179
+ASSERT NUM_JOHTO_ACTIVE_MAPS == 200
 
 JohtoPilot_GFX:: INCBIN "gfx/tilesets/johto.2bpp"
 JohtoPilot_Block:: INCBIN "gfx/blocksets/johto.bst"
@@ -802,6 +802,90 @@ JohtoElmsHouseRuntimeDescriptor::
     db JOHTO_ELMS_HOUSE_LOCAL_ID, JOHTO_PLAYERS_HOUSE, 4, 4
     dw JohtoElmsHouseRuntimeBlocks
     db BANK(JohtoElmsHouseRuntimeBlocks)
+JohtoCherrygroveMartRuntimeDescriptor::
+    db JOHTO_CHERRYGROVE_MART_LOCAL_ID, JOHTO_DEPT_STORE, 6, 4
+    dw JohtoCherrygroveMartRuntimeBlocks
+    db BANK(JohtoCherrygroveMartRuntimeBlocks)
+JohtoCherrygroveGymSpeechHouseRuntimeDescriptor::
+    db JOHTO_CHERRYGROVE_GYM_SPEECH_HOUSE_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoCherrygroveGymSpeechHouseRuntimeBlocks
+    db BANK(JohtoCherrygroveGymSpeechHouseRuntimeBlocks)
+JohtoCherrygroveEvolutionSpeechHouseRuntimeDescriptor::
+    db JOHTO_CHERRYGROVE_EVOLUTION_SPEECH_HOUSE_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoCherrygroveEvolutionSpeechHouseRuntimeBlocks
+    db BANK(JohtoCherrygroveEvolutionSpeechHouseRuntimeBlocks)
+JohtoRoute30BerryHouseRuntimeDescriptor::
+    db JOHTO_ROUTE_30_BERRY_HOUSE_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoRoute30BerryHouseRuntimeBlocks
+    db BANK(JohtoRoute30BerryHouseRuntimeBlocks)
+JohtoMrPokemonsHouseRuntimeDescriptor::
+    db JOHTO_MR_POKEMONS_HOUSE_LOCAL_ID, JOHTO_ALPH_FACILITY, 4, 4
+    dw JohtoMrPokemonsHouseRuntimeBlocks
+    db BANK(JohtoMrPokemonsHouseRuntimeBlocks)
+JohtoVioletMartRuntimeDescriptor::
+    db JOHTO_VIOLET_MART_LOCAL_ID, JOHTO_DEPT_STORE, 6, 4
+    dw JohtoVioletMartRuntimeBlocks
+    db BANK(JohtoVioletMartRuntimeBlocks)
+JohtoEarlsPokemonAcademyRuntimeDescriptor::
+    db JOHTO_EARLS_POKEMON_ACADEMY_LOCAL_ID, JOHTO_NEW_BARK_LAB, 4, 8
+    dw JohtoEarlsPokemonAcademyRuntimeBlocks
+    db BANK(JohtoEarlsPokemonAcademyRuntimeBlocks)
+JohtoVioletNicknameSpeechHouseRuntimeDescriptor::
+    db JOHTO_VIOLET_NICKNAME_SPEECH_HOUSE_LOCAL_ID, JOHTO_TRADITIONAL_HOUSE, 4, 4
+    dw JohtoVioletNicknameSpeechHouseRuntimeBlocks
+    db BANK(JohtoVioletNicknameSpeechHouseRuntimeBlocks)
+JohtoVioletKylesHouseRuntimeDescriptor::
+    db JOHTO_VIOLET_KYLES_HOUSE_LOCAL_ID, JOHTO_TRADITIONAL_HOUSE, 4, 4
+    dw JohtoVioletKylesHouseRuntimeBlocks
+    db BANK(JohtoVioletKylesHouseRuntimeBlocks)
+JohtoCharcoalKilnRuntimeDescriptor::
+    db JOHTO_CHARCOAL_KILN_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoCharcoalKilnRuntimeBlocks
+    db BANK(JohtoCharcoalKilnRuntimeBlocks)
+JohtoAzaleaMartRuntimeDescriptor::
+    db JOHTO_AZALEA_MART_LOCAL_ID, JOHTO_DEPT_STORE, 6, 4
+    dw JohtoAzaleaMartRuntimeBlocks
+    db BANK(JohtoAzaleaMartRuntimeBlocks)
+JohtoKurtsHouseRuntimeDescriptor::
+    db JOHTO_KURTS_HOUSE_LOCAL_ID, JOHTO_TRADITIONAL_HOUSE, 8, 4
+    dw JohtoKurtsHouseRuntimeBlocks
+    db BANK(JohtoKurtsHouseRuntimeBlocks)
+JohtoGoldenrodBikeShopRuntimeDescriptor::
+    db JOHTO_GOLDENROD_BIKE_SHOP_LOCAL_ID, JOHTO_CHAMPIONS_ROOM, 4, 4
+    dw JohtoGoldenrodBikeShopRuntimeBlocks
+    db BANK(JohtoGoldenrodBikeShopRuntimeBlocks)
+JohtoGoldenrodHappinessRaterRuntimeDescriptor::
+    db JOHTO_GOLDENROD_HAPPINESS_RATER_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoGoldenrodHappinessRaterRuntimeBlocks
+    db BANK(JohtoGoldenrodHappinessRaterRuntimeBlocks)
+JohtoBillsFamilysHouseRuntimeDescriptor::
+    db JOHTO_BILLS_FAMILYS_HOUSE_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoBillsFamilysHouseRuntimeBlocks
+    db BANK(JohtoBillsFamilysHouseRuntimeBlocks)
+JohtoGoldenrodMagnetTrainStationRuntimeDescriptor::
+    db JOHTO_GOLDENROD_MAGNET_TRAIN_STATION_LOCAL_ID, JOHTO_MAGNET_STATION, 10, 9
+    dw JohtoGoldenrodMagnetTrainStationRuntimeBlocks
+    db BANK(JohtoGoldenrodMagnetTrainStationRuntimeBlocks)
+JohtoGoldenrodFlowerShopRuntimeDescriptor::
+    db JOHTO_GOLDENROD_FLOWER_SHOP_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoGoldenrodFlowerShopRuntimeBlocks
+    db BANK(JohtoGoldenrodFlowerShopRuntimeBlocks)
+JohtoGoldenrodPPSpeechHouseRuntimeDescriptor::
+    db JOHTO_GOLDENROD_PP_SPEECH_HOUSE_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoGoldenrodPPSpeechHouseRuntimeBlocks
+    db BANK(JohtoGoldenrodPPSpeechHouseRuntimeBlocks)
+JohtoGoldenrodNameRaterRuntimeDescriptor::
+    db JOHTO_GOLDENROD_NAME_RATER_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoGoldenrodNameRaterRuntimeBlocks
+    db BANK(JohtoGoldenrodNameRaterRuntimeBlocks)
+JohtoGoldenrodGameCornerRuntimeDescriptor::
+    db JOHTO_GOLDENROD_GAME_CORNER_LOCAL_ID, JOHTO_GAME_CORNER, 10, 7
+    dw JohtoGoldenrodGameCornerRuntimeBlocks
+    db BANK(JohtoGoldenrodGameCornerRuntimeBlocks)
+JohtoDayCareRuntimeDescriptor::
+    db JOHTO_DAY_CARE_LOCAL_ID, JOHTO_SILVER_HOUSE, 5, 4
+    dw JohtoDayCareRuntimeBlocks
+    db BANK(JohtoDayCareRuntimeBlocks)
 JohtoPilotRuntimeResourceDescriptorsEnd::
 ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_PILOT_RUNTIME_RECORD_SIZE
 
@@ -810,6 +894,48 @@ ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescri
 ; A/flags are not outputs through callab; this does NOT activate a map.
 JohtoPilotGetRuntimeResourceDescriptor::
     ld a, e
+    cp JOHTO_GOLDENROD_BIKE_SHOP_LOCAL_ID
+    jp z, .goldenrod141401A
+    cp JOHTO_GOLDENROD_HAPPINESS_RATER_LOCAL_ID
+    jp z, .goldenrod142401A
+    cp JOHTO_BILLS_FAMILYS_HOUSE_LOCAL_ID
+    jp z, .goldenrod143401A
+    cp JOHTO_GOLDENROD_MAGNET_TRAIN_STATION_LOCAL_ID
+    jp z, .goldenrod144401A
+    cp JOHTO_GOLDENROD_FLOWER_SHOP_LOCAL_ID
+    jp z, .goldenrod145401A
+    cp JOHTO_GOLDENROD_PP_SPEECH_HOUSE_LOCAL_ID
+    jp z, .goldenrod147401A
+    cp JOHTO_GOLDENROD_NAME_RATER_LOCAL_ID
+    jp z, .goldenrod148401A
+    cp JOHTO_GOLDENROD_GAME_CORNER_LOCAL_ID
+    jp z, .goldenrod156401A
+    cp JOHTO_DAY_CARE_LOCAL_ID
+    jp z, .goldenrod157401A
+    cp JOHTO_CHARCOAL_KILN_LOCAL_ID
+    jp z, .azalea136400A
+    cp JOHTO_AZALEA_MART_LOCAL_ID
+    jp z, .azalea137400A
+    cp JOHTO_KURTS_HOUSE_LOCAL_ID
+    jp z, .azalea138400A
+    cp JOHTO_VIOLET_MART_LOCAL_ID
+    jp z, .violet129399A
+    cp JOHTO_EARLS_POKEMON_ACADEMY_LOCAL_ID
+    jp z, .violet131399A
+    cp JOHTO_VIOLET_NICKNAME_SPEECH_HOUSE_LOCAL_ID
+    jp z, .violet132399A
+    cp JOHTO_VIOLET_KYLES_HOUSE_LOCAL_ID
+    jp z, .violet134399A
+    cp JOHTO_CHERRYGROVE_MART_LOCAL_ID
+    jp z, .cherry122398A
+    cp JOHTO_CHERRYGROVE_GYM_SPEECH_HOUSE_LOCAL_ID
+    jp z, .cherry124398A
+    cp JOHTO_CHERRYGROVE_EVOLUTION_SPEECH_HOUSE_LOCAL_ID
+    jp z, .cherry126398A
+    cp JOHTO_ROUTE_30_BERRY_HOUSE_LOCAL_ID
+    jp z, .cherry127398A
+    cp JOHTO_MR_POKEMONS_HOUSE_LOCAL_ID
+    jp z, .cherry128398A
     cp JOHTO_ELMS_LAB_LOCAL_ID
     jp z, .newBark117397A
     cp JOHTO_PLAYERS_HOUSE_1F_LOCAL_ID
@@ -1369,6 +1495,90 @@ JohtoPilotGetRuntimeResourceDescriptor::
 .route27Family2380D
     ld hl, JohtoTohjoFallsRuntimeDescriptor380D
     jp .valid
+.violet129399A
+    ld hl, JohtoVioletMartRuntimeDescriptor
+    ld d, BANK(JohtoVioletMartRuntimeDescriptor)
+    ret
+.violet131399A
+    ld hl, JohtoEarlsPokemonAcademyRuntimeDescriptor
+    ld d, BANK(JohtoEarlsPokemonAcademyRuntimeDescriptor)
+    ret
+.violet132399A
+    ld hl, JohtoVioletNicknameSpeechHouseRuntimeDescriptor
+    ld d, BANK(JohtoVioletNicknameSpeechHouseRuntimeDescriptor)
+    ret
+.violet134399A
+    ld hl, JohtoVioletKylesHouseRuntimeDescriptor
+    ld d, BANK(JohtoVioletKylesHouseRuntimeDescriptor)
+    ret
+.azalea136400A
+    ld hl, JohtoCharcoalKilnRuntimeDescriptor
+    ld d, BANK(JohtoCharcoalKilnRuntimeDescriptor)
+    ret
+.azalea137400A
+    ld hl, JohtoAzaleaMartRuntimeDescriptor
+    ld d, BANK(JohtoAzaleaMartRuntimeDescriptor)
+    ret
+.azalea138400A
+    ld hl, JohtoKurtsHouseRuntimeDescriptor
+    ld d, BANK(JohtoKurtsHouseRuntimeDescriptor)
+    ret
+.goldenrod141401A
+    ld hl, JohtoGoldenrodBikeShopRuntimeDescriptor
+    ld d, BANK(JohtoGoldenrodBikeShopRuntimeDescriptor)
+    ret
+.goldenrod142401A
+    ld hl, JohtoGoldenrodHappinessRaterRuntimeDescriptor
+    ld d, BANK(JohtoGoldenrodHappinessRaterRuntimeDescriptor)
+    ret
+.goldenrod143401A
+    ld hl, JohtoBillsFamilysHouseRuntimeDescriptor
+    ld d, BANK(JohtoBillsFamilysHouseRuntimeDescriptor)
+    ret
+.goldenrod144401A
+    ld hl, JohtoGoldenrodMagnetTrainStationRuntimeDescriptor
+    ld d, BANK(JohtoGoldenrodMagnetTrainStationRuntimeDescriptor)
+    ret
+.goldenrod145401A
+    ld hl, JohtoGoldenrodFlowerShopRuntimeDescriptor
+    ld d, BANK(JohtoGoldenrodFlowerShopRuntimeDescriptor)
+    ret
+.goldenrod147401A
+    ld hl, JohtoGoldenrodPPSpeechHouseRuntimeDescriptor
+    ld d, BANK(JohtoGoldenrodPPSpeechHouseRuntimeDescriptor)
+    ret
+.goldenrod148401A
+    ld hl, JohtoGoldenrodNameRaterRuntimeDescriptor
+    ld d, BANK(JohtoGoldenrodNameRaterRuntimeDescriptor)
+    ret
+.goldenrod156401A
+    ld hl, JohtoGoldenrodGameCornerRuntimeDescriptor
+    ld d, BANK(JohtoGoldenrodGameCornerRuntimeDescriptor)
+    ret
+.goldenrod157401A
+    ld hl, JohtoDayCareRuntimeDescriptor
+    ld d, BANK(JohtoDayCareRuntimeDescriptor)
+    ret
+.cherry122398A
+    ld hl, JohtoCherrygroveMartRuntimeDescriptor
+    ld d, BANK(JohtoCherrygroveMartRuntimeDescriptor)
+    ret
+.cherry124398A
+    ld hl, JohtoCherrygroveGymSpeechHouseRuntimeDescriptor
+    ld d, BANK(JohtoCherrygroveGymSpeechHouseRuntimeDescriptor)
+    ret
+.cherry126398A
+    ld hl, JohtoCherrygroveEvolutionSpeechHouseRuntimeDescriptor
+    ld d, BANK(JohtoCherrygroveEvolutionSpeechHouseRuntimeDescriptor)
+    ret
+.cherry127398A
+    ld hl, JohtoRoute30BerryHouseRuntimeDescriptor
+    ld d, BANK(JohtoRoute30BerryHouseRuntimeDescriptor)
+    ret
+.cherry128398A
+    ld hl, JohtoMrPokemonsHouseRuntimeDescriptor
+    ld d, BANK(JohtoMrPokemonsHouseRuntimeDescriptor)
+    ret
 .newBark117397A
     ld hl, JohtoElmsLabRuntimeDescriptor
     ld d, BANK(JohtoElmsLabRuntimeDescriptor)

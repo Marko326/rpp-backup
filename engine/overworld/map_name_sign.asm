@@ -297,6 +297,48 @@ UpdateMapNameSign::
 	cp MAP_REGION_JOHTO
 	jp nz, .resolveLegacyLandmark
 	ld a, [wCurLocalMapID]
+    cp JOHTO_VIOLET_MART_LOCAL_ID
+    jp z, .johtoViolet129399A
+    cp JOHTO_EARLS_POKEMON_ACADEMY_LOCAL_ID
+    jp z, .johtoViolet131399A
+    cp JOHTO_VIOLET_NICKNAME_SPEECH_HOUSE_LOCAL_ID
+    jp z, .johtoViolet132399A
+    cp JOHTO_VIOLET_KYLES_HOUSE_LOCAL_ID
+    jp z, .johtoViolet134399A
+    cp JOHTO_CHARCOAL_KILN_LOCAL_ID
+    jp z, .johtoAzalea136400A
+    cp JOHTO_AZALEA_MART_LOCAL_ID
+    jp z, .johtoAzalea137400A
+    cp JOHTO_KURTS_HOUSE_LOCAL_ID
+    jp z, .johtoAzalea138400A
+    cp JOHTO_GOLDENROD_BIKE_SHOP_LOCAL_ID
+    jp z, .johtoGoldenrod141401A
+    cp JOHTO_GOLDENROD_HAPPINESS_RATER_LOCAL_ID
+    jp z, .johtoGoldenrod142401A
+    cp JOHTO_BILLS_FAMILYS_HOUSE_LOCAL_ID
+    jp z, .johtoGoldenrod143401A
+    cp JOHTO_GOLDENROD_MAGNET_TRAIN_STATION_LOCAL_ID
+    jp z, .johtoGoldenrod144401A
+    cp JOHTO_GOLDENROD_FLOWER_SHOP_LOCAL_ID
+    jp z, .johtoGoldenrod145401A
+    cp JOHTO_GOLDENROD_PP_SPEECH_HOUSE_LOCAL_ID
+    jp z, .johtoGoldenrod147401A
+    cp JOHTO_GOLDENROD_NAME_RATER_LOCAL_ID
+    jp z, .johtoGoldenrod148401A
+    cp JOHTO_GOLDENROD_GAME_CORNER_LOCAL_ID
+    jp z, .johtoGoldenrod156401A
+    cp JOHTO_DAY_CARE_LOCAL_ID
+    jp z, .johtoGoldenrod157401A
+    cp JOHTO_CHERRYGROVE_MART_LOCAL_ID
+    jp z, .johtoCherry122398A
+    cp JOHTO_CHERRYGROVE_GYM_SPEECH_HOUSE_LOCAL_ID
+    jp z, .johtoCherry124398A
+    cp JOHTO_CHERRYGROVE_EVOLUTION_SPEECH_HOUSE_LOCAL_ID
+    jp z, .johtoCherry126398A
+    cp JOHTO_ROUTE_30_BERRY_HOUSE_LOCAL_ID
+    jp z, .johtoCherry127398A
+    cp JOHTO_MR_POKEMONS_HOUSE_LOCAL_ID
+    jp z, .johtoCherry128398A
     cp JOHTO_ELMS_LAB_LOCAL_ID
     jp z, .johtoNewBarkLab397A
     cp JOHTO_PLAYERS_HOUSE_1F_LOCAL_ID
@@ -722,6 +764,111 @@ UpdateMapNameSign::
 .johtoRoute34
 	ld hl, .JohtoRoute34Name
 	jp .johtoResolved
+.johtoViolet129399A
+    ld hl, .JohtoViolet129399AName
+    ld b, 0
+    ret
+
+.johtoViolet131399A
+    ld hl, .JohtoViolet131399AName
+    ld b, 0
+    ret
+
+.johtoViolet132399A
+    ld hl, .JohtoViolet132399AName
+    ld b, 0
+    ret
+
+.johtoViolet134399A
+    ld hl, .JohtoViolet134399AName
+    ld b, 0
+    ret
+
+.johtoAzalea136400A
+    ld hl, .JohtoAzalea136400AName
+    ld b, 0
+    ret
+
+.johtoAzalea137400A
+    ld hl, .JohtoAzalea137400AName
+    ld b, 0
+    ret
+
+.johtoAzalea138400A
+    ld hl, .JohtoAzalea138400AName
+    ld b, 0
+    ret
+
+.johtoGoldenrod141401A
+    ld hl, .JohtoGoldenrod141401AName
+    ld b, 0
+    ret
+
+.johtoGoldenrod142401A
+    ld hl, .JohtoGoldenrod142401AName
+    ld b, 0
+    ret
+
+.johtoGoldenrod143401A
+    ld hl, .JohtoGoldenrod143401AName
+    ld b, 0
+    ret
+
+.johtoGoldenrod144401A
+    ld hl, .JohtoGoldenrod144401AName
+    ld b, 0
+    ret
+
+.johtoGoldenrod145401A
+    ld hl, .JohtoGoldenrod145401AName
+    ld b, 0
+    ret
+
+.johtoGoldenrod147401A
+    ld hl, .JohtoGoldenrod147401AName
+    ld b, 0
+    ret
+
+.johtoGoldenrod148401A
+    ld hl, .JohtoGoldenrod148401AName
+    ld b, 0
+    ret
+
+.johtoGoldenrod156401A
+    ld hl, .JohtoGoldenrod156401AName
+    ld b, 0
+    ret
+
+.johtoGoldenrod157401A
+    ld hl, .JohtoGoldenrod157401AName
+    ld b, 0
+    ret
+
+.johtoCherry122398A
+    ld hl, .JohtoCherry122398AName
+    ld b, 0
+    ret
+
+.johtoCherry124398A
+    ld hl, .JohtoCherry124398AName
+    ld b, 0
+    ret
+
+.johtoCherry126398A
+    ld hl, .JohtoCherry126398AName
+    ld b, 0
+    ret
+
+.johtoCherry127398A
+    ld hl, .JohtoCherry127398AName
+    ld b, 0
+    ret
+
+.johtoCherry128398A
+    ld hl, .JohtoCherry128398AName
+    ld b, 0
+    ret
+
 .johtoNewBarkLab397A
     ld hl, .JohtoNewBarkLab397AName
     ld b, 0
@@ -2016,6 +2163,27 @@ UpdateMapNameSign::
 .JohtoUnderground393AName: db "Underground@"
 .JohtoDeptStore393AName: db "Dept Store@"
 .JohtoDeptElevator394AName: db "Dept Elevator@"
+.JohtoViolet129399AName: db "Violet Mart@"
+.JohtoViolet131399AName: db "Pokemon Academy@"
+.JohtoViolet132399AName: db "Nickname House@"
+.JohtoViolet134399AName: db "Kyle's House@"
+.JohtoAzalea136400AName: db "Charcoal Kiln@"
+.JohtoAzalea137400AName: db "Azalea Mart@"
+.JohtoAzalea138400AName: db "Kurt's House@"
+.JohtoGoldenrod141401AName: db "Bike Shop@"
+.JohtoGoldenrod142401AName: db "Happiness Rater@"
+.JohtoGoldenrod143401AName: db "Bill's Family@"
+.JohtoGoldenrod144401AName: db "Magnet Train@"
+.JohtoGoldenrod145401AName: db "Flower Shop@"
+.JohtoGoldenrod147401AName: db "PP House@"
+.JohtoGoldenrod148401AName: db "Name Rater@"
+.JohtoGoldenrod156401AName: db "Game Corner@"
+.JohtoGoldenrod157401AName: db "Day Care@"
+.JohtoCherry122398AName: db "Cherrygrove Mart@"
+.JohtoCherry124398AName: db "Gym Speech House@"
+.JohtoCherry126398AName: db "Evolution House@"
+.JohtoCherry127398AName: db "Berry House@"
+.JohtoCherry128398AName: db "Mr.Pokemon's House@"
 .JohtoNewBarkLab397AName: db "Elm's Lab@"
 .JohtoNewBarkHome397AName: db "Player's House@"
 .JohtoNewBarkNeighbor397AName: db "Neighbor's House@"
