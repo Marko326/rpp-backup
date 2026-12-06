@@ -469,6 +469,7 @@ def main(argv: list[str] | None = None) -> int:
             'test_johto_mortar_name_water_374m.py',
             'test_johto_save_location_name.py',
             'test_johto_map_name_sign_258.py',
+            'test_johto_map_name_sign_policy_408.py',
             'test_johto_warp_field_entry_gate.py',
             'test_ref374_current_tool_gate.py',
         )

@@ -1,5 +1,5 @@
 {
-  "schema": "johto-map-sign-contract-v1",
+  "schema": "johto-map-sign-contract-v2",
   "active_maps": [
     {
       "id": "JOHTO_NEW_BARK_LOCAL_ID",
@@ -39,8 +39,9 @@
     {
       "id": "JOHTO_GUIDE_GENTS_HOUSE_LOCAL_ID",
       "role": "named",
-      "name": "Cherrygrove City",
       "town_map_name": "Cherrygrove City",
+      "parent_map_id": "JOHTO_CHERRYGROVE_LOCAL_ID",
+      "name": "Guide Gent's House",
       "floor_tag": "0"
     },
     {
@@ -53,7 +54,8 @@
     {
       "id": "JOHTO_ROUTE31_VIOLET_GATE_LOCAL_ID",
       "role": "neutral",
-      "town_map_name": "Route 31"
+      "town_map_name": "Route 31",
+      "neutral_reason": "gatehouse transition"
     },
     {
       "id": "JOHTO_ROUTE_32_LOCAL_ID",
@@ -65,7 +67,8 @@
     {
       "id": "JOHTO_ROUTE_32_RUINS_OF_ALPH_GATE_LOCAL_ID",
       "role": "neutral",
-      "town_map_name": "Route 32"
+      "town_map_name": "Route 32",
+      "neutral_reason": "gatehouse transition"
     },
     {
       "id": "JOHTO_RUINS_OF_ALPH_LOCAL_ID",
@@ -77,7 +80,8 @@
     {
       "id": "JOHTO_ROUTE36_RUINS_GATE_LOCAL_ID",
       "role": "neutral",
-      "town_map_name": "Route 36"
+      "town_map_name": "Route 36",
+      "neutral_reason": "gatehouse transition"
     },
     {
       "id": "JOHTO_ROUTE_36_LOCAL_ID",
@@ -110,7 +114,8 @@
     {
       "id": "JOHTO_ILEX_AZALEA_GATE_LOCAL_ID",
       "role": "neutral",
-      "town_map_name": "Azalea Town"
+      "town_map_name": "Azalea Town",
+      "neutral_reason": "gatehouse transition"
     },
     {
       "id": "JOHTO_ILEX_FOREST_LOCAL_ID",
@@ -122,7 +127,8 @@
     {
       "id": "JOHTO_ROUTE34_ILEX_GATE_LOCAL_ID",
       "role": "neutral",
-      "town_map_name": "Route 34"
+      "town_map_name": "Route 34",
+      "neutral_reason": "gatehouse transition"
     },
     {
       "id": "JOHTO_ROUTE_34_LOCAL_ID",
@@ -141,7 +147,8 @@
     {
       "id": "JOHTO_ROUTE35_GOLDENROD_GATE_LOCAL_ID",
       "role": "neutral",
-      "town_map_name": "Route 35"
+      "town_map_name": "Route 35",
+      "neutral_reason": "gatehouse transition"
     },
     {
       "id": "JOHTO_ROUTE_35_LOCAL_ID",
@@ -160,12 +167,14 @@
     {
       "id": "JOHTO_ROUTE_35_NATIONAL_PARK_GATE_LOCAL_ID",
       "role": "neutral",
-      "town_map_name": "Route 35"
+      "town_map_name": "Route 35",
+      "neutral_reason": "gatehouse transition"
     },
     {
       "id": "JOHTO_ROUTE_36_NATIONAL_PARK_GATE_LOCAL_ID",
       "role": "neutral",
-      "town_map_name": "Route 36"
+      "town_map_name": "Route 36",
+      "neutral_reason": "gatehouse transition"
     },
     {
       "id": "JOHTO_ROUTE_37_LOCAL_ID",
@@ -184,7 +193,8 @@
     {
       "id": "JOHTO_ROUTE_38_ECRUTEAK_GATE_LOCAL_ID",
       "role": "neutral",
-      "town_map_name": "Route 38"
+      "town_map_name": "Route 38",
+      "neutral_reason": "gatehouse transition"
     },
     {
       "id": "JOHTO_ROUTE_38_LOCAL_ID",
@@ -231,7 +241,8 @@
     {
       "id": "JOHTO_ROUTE_42_ECRUTEAK_GATE_LOCAL_ID",
       "role": "neutral",
-      "town_map_name": "Route 42"
+      "town_map_name": "Route 42",
+      "neutral_reason": "gatehouse transition"
     },
     {
       "id": "JOHTO_ROUTE_42_LOCAL_ID",
@@ -250,7 +261,8 @@
     {
       "id": "JOHTO_ROUTE_43_MAHOGANY_GATE_LOCAL_ID",
       "role": "neutral",
-      "town_map_name": "Mahogany Town"
+      "town_map_name": "Mahogany Town",
+      "neutral_reason": "gatehouse transition"
     },
     {
       "id": "JOHTO_ROUTE_43_LOCAL_ID",
@@ -262,7 +274,8 @@
     {
       "id": "JOHTO_ROUTE_43_GATE_LOCAL_ID",
       "role": "neutral",
-      "town_map_name": "Route 43"
+      "town_map_name": "Route 43",
+      "neutral_reason": "gatehouse transition"
     },
     {
       "id": "JOHTO_LAKE_OF_RAGE_LOCAL_ID",
@@ -302,77 +315,68 @@
     {
       "id": "JOHTO_ROUTE_29_ROUTE_46_GATE_LOCAL_ID",
       "role": "neutral",
-      "town_map_name": "Route 29"
+      "town_map_name": "Route 29",
+      "neutral_reason": "gatehouse transition"
     },
     {
       "id": "JOHTO_CHERRYGROVE_POKECENTER_1F_LOCAL_ID",
-      "role": "named",
-      "name": "Cherrygrove City",
+      "role": "inherit",
       "town_map_name": "Cherrygrove City",
-      "floor_tag": "0"
+      "parent_map_id": "JOHTO_CHERRYGROVE_LOCAL_ID"
     },
     {
       "id": "JOHTO_ROUTE_32_POKECENTER_1F_LOCAL_ID",
-      "role": "named",
-      "name": "Route 32",
+      "role": "inherit",
       "town_map_name": "Route 32",
-      "floor_tag": "0"
+      "parent_map_id": "JOHTO_ROUTE_32_LOCAL_ID"
     },
     {
       "id": "JOHTO_AZALEA_POKECENTER_1F_LOCAL_ID",
-      "role": "named",
-      "name": "Azalea Town",
+      "role": "inherit",
       "town_map_name": "Azalea Town",
-      "floor_tag": "0"
+      "parent_map_id": "JOHTO_AZALEA_TOWN_LOCAL_ID"
     },
     {
       "id": "JOHTO_VIOLET_POKECENTER_1F_LOCAL_ID",
-      "role": "named",
-      "name": "Violet City",
+      "role": "inherit",
       "town_map_name": "Violet City",
-      "floor_tag": "0"
+      "parent_map_id": "JOHTO_VIOLET_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_GOLDENROD_POKECENTER_1F_LOCAL_ID",
-      "role": "named",
-      "name": "Goldenrod City",
+      "role": "inherit",
       "town_map_name": "Goldenrod City",
-      "floor_tag": "0"
+      "parent_map_id": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_ECRUTEAK_POKECENTER_1F_LOCAL_ID",
-      "role": "named",
-      "name": "Ecruteak City",
+      "role": "inherit",
       "town_map_name": "Ecruteak City",
-      "floor_tag": "0"
+      "parent_map_id": "JOHTO_ECRUTEAK_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_OLIVINE_POKECENTER_1F_LOCAL_ID",
-      "role": "named",
-      "name": "Olivine City",
+      "role": "inherit",
       "town_map_name": "Olivine City",
-      "floor_tag": "0"
+      "parent_map_id": "JOHTO_OLIVINE_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_CIANWOOD_POKECENTER_1F_LOCAL_ID",
-      "role": "named",
-      "name": "Cianwood City",
+      "role": "inherit",
       "town_map_name": "Cianwood City",
-      "floor_tag": "0"
+      "parent_map_id": "JOHTO_CIANWOOD_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_MAHOGANY_POKECENTER_1F_LOCAL_ID",
-      "role": "named",
-      "name": "Mahogany Town",
+      "role": "inherit",
       "town_map_name": "Mahogany Town",
-      "floor_tag": "0"
+      "parent_map_id": "JOHTO_MAHOGANY_TOWN_LOCAL_ID"
     },
     {
       "id": "JOHTO_BLACKTHORN_POKECENTER_1F_LOCAL_ID",
-      "role": "named",
-      "name": "Blackthorn City",
+      "role": "inherit",
       "town_map_name": "Blackthorn City",
-      "floor_tag": "0"
+      "parent_map_id": "JOHTO_BLACKTHORN_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_UNION_CAVE_B1F_LOCAL_ID",
@@ -580,8 +584,9 @@
     {
       "id": "JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID",
       "role": "named",
-      "name": "Route 27",
       "town_map_name": "Route 27",
+      "parent_map_id": "JOHTO_ROUTE_27_LOCAL_ID",
+      "name": "Sandstorm House",
       "floor_tag": "0"
     },
     {
@@ -601,21 +606,24 @@
     {
       "id": "JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID",
       "role": "named",
-      "name": "Route 26",
       "town_map_name": "Route 26",
+      "parent_map_id": "JOHTO_ROUTE_26_LOCAL_ID",
+      "name": "Heal House",
       "floor_tag": "0"
     },
     {
       "id": "JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID",
       "role": "named",
-      "name": "Route 26",
       "town_map_name": "Route 26",
+      "parent_map_id": "JOHTO_ROUTE_26_LOCAL_ID",
+      "name": "Day-of-Week House",
       "floor_tag": "0"
     },
     {
       "id": "JOHTO_VICTORY_ROAD_GATE_LOCAL_ID",
       "role": "neutral",
-      "town_map_name": "Route 26"
+      "town_map_name": "Route 26",
+      "neutral_reason": "gatehouse transition"
     },
     {
       "id": "JOHTO_VICTORY_ROAD_LOCAL_ID",
@@ -633,10 +641,8 @@
     },
     {
       "id": "JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID",
-      "role": "named",
-      "name": "Indigo Plateau",
-      "town_map_name": "Indigo Plateau",
-      "floor_tag": "0"
+      "role": "inherit",
+      "town_map_name": "Indigo Plateau"
     },
     {
       "id": "JOHTO_WILLS_ROOM_LOCAL_ID",
@@ -696,17 +702,17 @@
     },
     {
       "id": "JOHTO_SILVER_CAVE_POKECENTER_1F_LOCAL_ID",
-      "role": "named",
-      "name": "Silver Cave",
+      "role": "inherit",
       "town_map_name": "Silver Cave",
-      "floor_tag": "0"
+      "parent_map_id": "JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID"
     },
     {
       "id": "JOHTO_ROUTE_28_STEEL_WING_HOUSE_LOCAL_ID",
       "role": "named",
-      "name": "Route 28",
+      "name": "Steel Wing House",
       "town_map_name": "Silver Cave",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_ROUTE_28_LOCAL_ID"
     },
     {
       "id": "JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID",
@@ -928,8 +934,9 @@
     {
       "id": "JOHTO_MAHOGANY_MART_1F_LOCAL_ID",
       "role": "named",
-      "name": "Mahogany Mart",
       "town_map_name": "Mahogany Town",
+      "parent_map_id": "JOHTO_MAHOGANY_TOWN_LOCAL_ID",
+      "name": "Mahogany Mart",
       "floor_tag": "0"
     },
     {
@@ -958,7 +965,8 @@
       "role": "named",
       "name": "Radio Tower",
       "town_map_name": "Goldenrod City",
-      "floor_tag": "1"
+      "floor_tag": "1",
+      "parent_map_id": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_RADIO_TOWER_2F_LOCAL_ID",
@@ -1000,7 +1008,8 @@
       "role": "named",
       "name": "Switch Room",
       "town_map_name": "Goldenrod City",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_GOLDENROD_DEPT_STORE_B1F_LOCAL_ID",
@@ -1021,7 +1030,8 @@
       "role": "named",
       "name": "Dept Store",
       "town_map_name": "Goldenrod City",
-      "floor_tag": "1"
+      "floor_tag": "1",
+      "parent_map_id": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_GOLDENROD_DEPT_STORE_2F_LOCAL_ID",
@@ -1060,10 +1070,9 @@
     },
     {
       "id": "JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID",
-      "role": "named",
-      "name": "Dept Elevator",
+      "role": "neutral",
       "town_map_name": "Goldenrod City",
-      "floor_tag": "0"
+      "neutral_reason": "elevator between department-store floors"
     },
     {
       "id": "JOHTO_OLIVINE_PORT_LOCAL_ID",
@@ -1074,10 +1083,9 @@
     },
     {
       "id": "JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID",
-      "role": "named",
-      "name": "Olivine Passage",
+      "role": "neutral",
       "town_map_name": "Olivine City",
-      "floor_tag": "0"
+      "neutral_reason": "port connector passage"
     },
     {
       "id": "JOHTO_VERMILION_PORT_LOCAL_ID",
@@ -1123,128 +1131,124 @@
     },
     {
       "id": "JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID",
-      "role": "named",
-      "name": "Vermilion Passage",
+      "role": "neutral",
       "town_map_name": "Vermilion Port",
-      "floor_tag": "0"
+      "neutral_reason": "port connector passage"
     },
     {
       "id": "JOHTO_VIOLET_GYM_LOCAL_ID",
-      "role": "named",
-      "name": "Violet Gym",
+      "role": "inherit",
       "town_map_name": "Violet City",
-      "floor_tag": "0"
+      "parent_map_id": "JOHTO_VIOLET_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_AZALEA_GYM_LOCAL_ID",
-      "role": "named",
-      "name": "Azalea Gym",
+      "role": "inherit",
       "town_map_name": "Azalea Town",
-      "floor_tag": "0"
+      "parent_map_id": "JOHTO_AZALEA_TOWN_LOCAL_ID"
     },
     {
       "id": "JOHTO_GOLDENROD_GYM_LOCAL_ID",
-      "role": "named",
-      "name": "Goldenrod Gym",
+      "role": "inherit",
       "town_map_name": "Goldenrod City",
-      "floor_tag": "0"
+      "parent_map_id": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_ECRUTEAK_GYM_LOCAL_ID",
-      "role": "named",
-      "name": "Ecruteak Gym",
+      "role": "inherit",
       "town_map_name": "Ecruteak City",
-      "floor_tag": "0"
+      "parent_map_id": "JOHTO_ECRUTEAK_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_CIANWOOD_GYM_LOCAL_ID",
-      "role": "named",
-      "name": "Cianwood Gym",
+      "role": "inherit",
       "town_map_name": "Cianwood City",
-      "floor_tag": "0"
+      "parent_map_id": "JOHTO_CIANWOOD_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_OLIVINE_GYM_LOCAL_ID",
-      "role": "named",
-      "name": "Olivine Gym",
+      "role": "inherit",
       "town_map_name": "Olivine City",
-      "floor_tag": "0"
+      "parent_map_id": "JOHTO_OLIVINE_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_MAHOGANY_GYM_LOCAL_ID",
-      "role": "named",
-      "name": "Mahogany Gym",
+      "role": "inherit",
       "town_map_name": "Mahogany Town",
-      "floor_tag": "0"
+      "parent_map_id": "JOHTO_MAHOGANY_TOWN_LOCAL_ID"
     },
     {
       "id": "JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID",
-      "role": "named",
-      "name": "Blackthorn Gym",
+      "role": "inherit",
       "town_map_name": "Blackthorn City",
-      "floor_tag": "1"
+      "parent_map_id": "JOHTO_BLACKTHORN_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID",
-      "role": "named",
-      "name": "Blackthorn Gym",
+      "role": "inherit",
       "town_map_name": "Blackthorn City",
-      "floor_tag": "2"
+      "parent_map_id": "JOHTO_BLACKTHORN_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_ELMS_LAB_LOCAL_ID",
       "role": "named",
       "name": "Elm's Lab",
       "town_map_name": "New Bark Town",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_NEW_BARK_LOCAL_ID"
     },
     {
       "id": "JOHTO_PLAYERS_HOUSE_1F_LOCAL_ID",
       "role": "named",
-      "name": "Player's House",
       "town_map_name": "New Bark Town",
+      "parent_map_id": "JOHTO_NEW_BARK_LOCAL_ID",
+      "name": "Player's House",
       "floor_tag": "0"
     },
     {
       "id": "JOHTO_PLAYERS_HOUSE_2F_LOCAL_ID",
       "role": "named",
-      "name": "Player's House",
       "town_map_name": "New Bark Town",
+      "parent_map_id": "JOHTO_NEW_BARK_LOCAL_ID",
+      "name": "Player's House",
       "floor_tag": "0"
     },
     {
       "id": "JOHTO_PLAYERS_NEIGHBORS_HOUSE_LOCAL_ID",
       "role": "named",
-      "name": "Neighbor's House",
       "town_map_name": "New Bark Town",
+      "parent_map_id": "JOHTO_NEW_BARK_LOCAL_ID",
+      "name": "Neighbor's House",
       "floor_tag": "0"
     },
     {
       "id": "JOHTO_ELMS_HOUSE_LOCAL_ID",
       "role": "named",
-      "name": "Elm's House",
       "town_map_name": "New Bark Town",
+      "parent_map_id": "JOHTO_NEW_BARK_LOCAL_ID",
+      "name": "Elm's House",
       "floor_tag": "0"
     },
     {
       "id": "JOHTO_CHERRYGROVE_MART_LOCAL_ID",
-      "role": "named",
-      "name": "Cherrygrove Mart",
+      "role": "inherit",
       "town_map_name": "Cherrygrove City",
-      "floor_tag": "0"
+      "parent_map_id": "JOHTO_CHERRYGROVE_LOCAL_ID"
     },
     {
       "id": "JOHTO_CHERRYGROVE_GYM_SPEECH_HOUSE_LOCAL_ID",
       "role": "named",
-      "name": "Gym Speech House",
       "town_map_name": "Cherrygrove City",
+      "parent_map_id": "JOHTO_CHERRYGROVE_LOCAL_ID",
+      "name": "Gym Speech House",
       "floor_tag": "0"
     },
     {
       "id": "JOHTO_CHERRYGROVE_EVOLUTION_SPEECH_HOUSE_LOCAL_ID",
       "role": "named",
-      "name": "Evolution House",
       "town_map_name": "Cherrygrove City",
+      "parent_map_id": "JOHTO_CHERRYGROVE_LOCAL_ID",
+      "name": "Evolution House",
       "floor_tag": "0"
     },
     {
@@ -1252,41 +1256,45 @@
       "role": "named",
       "name": "Berry House",
       "town_map_name": "Route 30",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_ROUTE_30_LOCAL_ID"
     },
     {
       "id": "JOHTO_MR_POKEMONS_HOUSE_LOCAL_ID",
       "role": "named",
       "name": "Mr.Pokemon's House",
       "town_map_name": "Route 30",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_ROUTE_30_LOCAL_ID"
     },
     {
       "id": "JOHTO_VIOLET_MART_LOCAL_ID",
-      "role": "named",
-      "name": "Violet Mart",
+      "role": "inherit",
       "town_map_name": "Violet City",
-      "floor_tag": "0"
+      "parent_map_id": "JOHTO_VIOLET_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_EARLS_POKEMON_ACADEMY_LOCAL_ID",
       "role": "named",
       "name": "Pokemon Academy",
       "town_map_name": "Violet City",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_VIOLET_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_VIOLET_NICKNAME_SPEECH_HOUSE_LOCAL_ID",
       "role": "named",
-      "name": "Nickname House",
       "town_map_name": "Violet City",
+      "parent_map_id": "JOHTO_VIOLET_CITY_LOCAL_ID",
+      "name": "Nickname House",
       "floor_tag": "0"
     },
     {
       "id": "JOHTO_VIOLET_KYLES_HOUSE_LOCAL_ID",
       "role": "named",
-      "name": "Kyle's House",
       "town_map_name": "Violet City",
+      "parent_map_id": "JOHTO_VIOLET_CITY_LOCAL_ID",
+      "name": "Kyle's House",
       "floor_tag": "0"
     },
     {
@@ -1294,41 +1302,45 @@
       "role": "named",
       "name": "Charcoal Kiln",
       "town_map_name": "Azalea Town",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_AZALEA_TOWN_LOCAL_ID"
     },
     {
       "id": "JOHTO_AZALEA_MART_LOCAL_ID",
-      "role": "named",
-      "name": "Azalea Mart",
+      "role": "inherit",
       "town_map_name": "Azalea Town",
-      "floor_tag": "0"
+      "parent_map_id": "JOHTO_AZALEA_TOWN_LOCAL_ID"
     },
     {
       "id": "JOHTO_KURTS_HOUSE_LOCAL_ID",
       "role": "named",
       "name": "Kurt's House",
       "town_map_name": "Azalea Town",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_AZALEA_TOWN_LOCAL_ID"
     },
     {
       "id": "JOHTO_GOLDENROD_BIKE_SHOP_LOCAL_ID",
       "role": "named",
       "name": "Bike Shop",
       "town_map_name": "Goldenrod City",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_GOLDENROD_HAPPINESS_RATER_LOCAL_ID",
       "role": "named",
       "name": "Happiness Rater",
       "town_map_name": "Goldenrod City",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_BILLS_FAMILYS_HOUSE_LOCAL_ID",
       "role": "named",
-      "name": "Bill's Family",
       "town_map_name": "Goldenrod City",
+      "parent_map_id": "JOHTO_GOLDENROD_CITY_LOCAL_ID",
+      "name": "Bill's Family",
       "floor_tag": "0"
     },
     {
@@ -1336,48 +1348,55 @@
       "role": "named",
       "name": "Magnet Train",
       "town_map_name": "Goldenrod City",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_GOLDENROD_FLOWER_SHOP_LOCAL_ID",
       "role": "named",
       "name": "Flower Shop",
       "town_map_name": "Goldenrod City",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_GOLDENROD_PP_SPEECH_HOUSE_LOCAL_ID",
       "role": "named",
       "name": "PP House",
       "town_map_name": "Goldenrod City",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_GOLDENROD_NAME_RATER_LOCAL_ID",
       "role": "named",
       "name": "Name Rater",
       "town_map_name": "Goldenrod City",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_GOLDENROD_GAME_CORNER_LOCAL_ID",
       "role": "named",
       "name": "Game Corner",
       "town_map_name": "Goldenrod City",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_GOLDENROD_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_DAY_CARE_LOCAL_ID",
       "role": "named",
       "name": "Day Care",
       "town_map_name": "Route 34",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_ROUTE_34_LOCAL_ID"
     },
     {
       "id": "JOHTO_ECRUTEAK_LUGIA_SPEECH_HOUSE_LOCAL_ID",
       "role": "named",
-      "name": "Lugia Speech House",
       "town_map_name": "Ecruteak City",
+      "parent_map_id": "JOHTO_ECRUTEAK_CITY_LOCAL_ID",
+      "name": "Lugia Speech House",
       "floor_tag": "0"
     },
     {
@@ -1385,41 +1404,45 @@
       "role": "named",
       "name": "Dance Theater",
       "town_map_name": "Ecruteak City",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_ECRUTEAK_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_ECRUTEAK_MART_LOCAL_ID",
-      "role": "named",
-      "name": "Ecruteak Mart",
+      "role": "inherit",
       "town_map_name": "Ecruteak City",
-      "floor_tag": "0"
+      "parent_map_id": "JOHTO_ECRUTEAK_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_ECRUTEAK_ITEMFINDER_HOUSE_LOCAL_ID",
       "role": "named",
       "name": "Itemfinder House",
       "town_map_name": "Ecruteak City",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_ECRUTEAK_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID",
       "role": "named",
-      "name": "Tim's House",
       "town_map_name": "Olivine City",
+      "parent_map_id": "JOHTO_OLIVINE_CITY_LOCAL_ID",
+      "name": "Tim's House",
       "floor_tag": "0"
     },
     {
       "id": "JOHTO_OLIVINE_HOUSE_BETA_LOCAL_ID",
       "role": "named",
-      "name": "Unused House",
       "town_map_name": "Olivine City",
+      "parent_map_id": "JOHTO_OLIVINE_CITY_LOCAL_ID",
+      "name": "Olivine House",
       "floor_tag": "0"
     },
     {
       "id": "JOHTO_OLIVINE_PUNISHMENT_SPEECH_HOUSE_LOCAL_ID",
       "role": "named",
-      "name": "Speech House",
       "town_map_name": "Olivine City",
+      "parent_map_id": "JOHTO_OLIVINE_CITY_LOCAL_ID",
+      "name": "Speech House",
       "floor_tag": "0"
     },
     {
@@ -1427,69 +1450,77 @@
       "role": "named",
       "name": "Good Rod House",
       "town_map_name": "Olivine City",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_OLIVINE_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_OLIVINE_CAFE_LOCAL_ID",
       "role": "named",
       "name": "Olivine Cafe",
       "town_map_name": "Olivine City",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_OLIVINE_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_OLIVINE_MART_LOCAL_ID",
-      "role": "named",
-      "name": "Olivine Mart",
+      "role": "inherit",
       "town_map_name": "Olivine City",
-      "floor_tag": "0"
+      "parent_map_id": "JOHTO_OLIVINE_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_ROUTE_39_BARN_LOCAL_ID",
       "role": "named",
       "name": "Moomoo Barn",
       "town_map_name": "Route 39",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_ROUTE_39_LOCAL_ID"
     },
     {
       "id": "JOHTO_ROUTE_39_FARMHOUSE_LOCAL_ID",
       "role": "named",
       "name": "Moomoo Farmhouse",
       "town_map_name": "Route 39",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_ROUTE_39_LOCAL_ID"
     },
     {
       "id": "JOHTO_MANIAS_HOUSE_LOCAL_ID",
       "role": "named",
       "name": "Mania's House",
       "town_map_name": "Cianwood City",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_CIANWOOD_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_CIANWOOD_PHARMACY_LOCAL_ID",
       "role": "named",
       "name": "Pharmacy",
       "town_map_name": "Cianwood City",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_CIANWOOD_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID",
       "role": "named",
       "name": "Photo Studio",
       "town_map_name": "Cianwood City",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_CIANWOOD_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID",
       "role": "named",
-      "name": "Speech House",
       "town_map_name": "Cianwood City",
+      "parent_map_id": "JOHTO_CIANWOOD_CITY_LOCAL_ID",
+      "name": "Speech House",
       "floor_tag": "0"
     },
     {
       "id": "JOHTO_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE_LOCAL_ID",
       "role": "named",
-      "name": "Speech House",
       "town_map_name": "Mahogany Town",
+      "parent_map_id": "JOHTO_MAHOGANY_TOWN_LOCAL_ID",
+      "name": "Speech House",
       "floor_tag": "0"
     },
     {
@@ -1497,42 +1528,46 @@
       "role": "named",
       "name": "Hidden Power House",
       "town_map_name": "Lake of Rage",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_LAKE_OF_RAGE_LOCAL_ID"
     },
     {
       "id": "JOHTO_LAKE_OF_RAGE_MAGIKARP_HOUSE_LOCAL_ID",
       "role": "named",
       "name": "Magikarp House",
       "town_map_name": "Lake of Rage",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_LAKE_OF_RAGE_LOCAL_ID"
     },
     {
       "id": "JOHTO_BLACKTHORN_DRAGON_SPEECH_HOUSE_LOCAL_ID",
       "role": "named",
-      "name": "Dragon Speech Hse",
       "town_map_name": "Blackthorn City",
+      "parent_map_id": "JOHTO_BLACKTHORN_CITY_LOCAL_ID",
+      "name": "Dragon Speech Hse",
       "floor_tag": "0"
     },
     {
       "id": "JOHTO_BLACKTHORN_EMYS_HOUSE_LOCAL_ID",
       "role": "named",
-      "name": "Emy's House",
       "town_map_name": "Blackthorn City",
+      "parent_map_id": "JOHTO_BLACKTHORN_CITY_LOCAL_ID",
+      "name": "Emy's House",
       "floor_tag": "0"
     },
     {
       "id": "JOHTO_BLACKTHORN_MART_LOCAL_ID",
-      "role": "named",
-      "name": "Mart",
+      "role": "inherit",
       "town_map_name": "Blackthorn City",
-      "floor_tag": "0"
+      "parent_map_id": "JOHTO_BLACKTHORN_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_MOVE_DELETERS_HOUSE_LOCAL_ID",
       "role": "named",
       "name": "Move Deleter House",
       "town_map_name": "Blackthorn City",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_BLACKTHORN_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID",

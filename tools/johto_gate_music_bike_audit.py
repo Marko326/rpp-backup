@@ -111,7 +111,8 @@ def audit(root: Path, gold: Path | None = None, overrides: dict[str,str] | None 
         symbols=dict((k, int(v[1:],16) if v.startswith('$') else int(v)) for k,v in
             re.findall(r'(?m)^\s*DEF\s+(JOHTO_\w+_LOCAL_ID)\s+EQU\s+(\$[0-9a-fA-F]+|\d+)\b',ids))
         name_by_value={v:k for k,v in symbols.items()}
-        active_neutral={x['id'] for x in signs['active_maps'] if x['role']=='neutral'}
+        # This audit covers gatehouses with door/music/bike contracts, not the separate Victory Road transition map.
+        active_neutral={x['id'] for x in signs['active_maps'] if x['role']=='neutral' and x['id'].endswith('_GATE_LOCAL_ID') and x['id']!='JOHTO_VICTORY_ROAD_GATE_LOCAL_ID'}
         registered={name_by_value[x['stable_id']]: x for x in gate_rows if x['stable_id'] in name_by_value}
         policies=contract['active_gates']; expected={p['id'] for p in policies}
         check('active_gold_gate_coverage', contract.get('schema')=='johto-gate-music-bike-v1' and

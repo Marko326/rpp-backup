@@ -2,9 +2,9 @@
 ; Crystal-style map-name sign for Red++ / Blue++.
 ;
 ; The sign follows the player's physical map landmark rather than Fly/Town Map POI
-; aliases. Ordinary one-room interiors inherit their surrounding city/route; transit
-; maps keep the previous landmark; Celadon Dept. Store floors are neutral so the
-; rooftop remains distinct until the player actually exits back to Celadon City.
+; aliases. Residential interiors keep their own names; ordinary Marts and Pokecenters
+; inherit the surrounding area; neutral transit maps keep the previous landmark.
+; Named multi-floor sites retain floor identities where they help navigation.
 ; MAPFLOOR-5.19.42 added a separate floor identity without duplicating Town Map names.
 ; MAPFLOOR-5.19.46 expands the same table to Pokemon Tower, Pokemon Mansion, and
 ; Team Rocket HQ, including B1F-B4F basement suffixes while elevators remain neutral.
@@ -181,10 +181,21 @@ UpdateMapNameSign::
 	jr .hide
 
 .mapChanged
+	; REF-408: inspect the previous raw identity BEFORE overwriting it.
+	; The carry result survives the existing identity bookkeeping via AF.
+	call .IsAreaRoomReturn408B
+	push af
 	call .GetIdentityKey
 	ld [wMapNameSignLastMap], a
 	ld a, [wCurRegion]
 	ld [wMapNameSignLastRegion], a
+	pop af
+	jr nc, .normalMapChanged408B
+	; Store the parent area's identity, not the room's: re-entry must show
+	; the room again and an ensuing outdoor transition must compare normally.
+	call .ResolvePhysicalLandmark
+	jp .storeWithoutShowing
+.normalMapChanged408B
 	; MAPSIGN-5.19.41: do not hide an already-visible sign before we know what
 	; the new effective landmark is. If the new map needs another sign, keep the
 	; Window at Y=112 and atomically replace its four rows during VBlank. This
@@ -298,7 +309,7 @@ UpdateMapNameSign::
 	jp nz, .resolveLegacyLandmark
 	ld a, [wCurLocalMapID]
     cp JOHTO_VIOLET_MART_LOCAL_ID
-    jp z, .johtoViolet129399A
+    jp z, .johtoViolet
     cp JOHTO_EARLS_POKEMON_ACADEMY_LOCAL_ID
     jp z, .johtoViolet131399A
     cp JOHTO_VIOLET_NICKNAME_SPEECH_HOUSE_LOCAL_ID
@@ -308,7 +319,7 @@ UpdateMapNameSign::
     cp JOHTO_CHARCOAL_KILN_LOCAL_ID
     jp z, .johtoAzalea136400A
     cp JOHTO_AZALEA_MART_LOCAL_ID
-    jp z, .johtoAzalea137400A
+    jp z, .johtoAzalea
     cp JOHTO_KURTS_HOUSE_LOCAL_ID
     jp z, .johtoAzalea138400A
     cp JOHTO_GOLDENROD_BIKE_SHOP_LOCAL_ID
@@ -332,7 +343,7 @@ UpdateMapNameSign::
     cp JOHTO_DANCE_THEATER_LOCAL_ID
     jp z, .johtoEcruteak162402A
     cp JOHTO_ECRUTEAK_MART_LOCAL_ID
-    jp z, .johtoEcruteak163402A
+    jp z, .johtoEcruteak
     cp JOHTO_ECRUTEAK_ITEMFINDER_HOUSE_LOCAL_ID
     jp z, .johtoEcruteak165402A
     cp JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID
@@ -346,7 +357,7 @@ UpdateMapNameSign::
     cp JOHTO_OLIVINE_CAFE_LOCAL_ID
     jp z, .johtoOlivine36403A
     cp JOHTO_OLIVINE_MART_LOCAL_ID
-    jp z, .johtoOlivine37403A
+    jp z, .johtoOlivine
     cp JOHTO_ROUTE_39_BARN_LOCAL_ID
     jp z, .johtoOlivine38403A
     cp JOHTO_ROUTE_39_FARMHOUSE_LOCAL_ID
@@ -370,13 +381,13 @@ UpdateMapNameSign::
     cp JOHTO_BLACKTHORN_EMYS_HOUSE_LOCAL_ID
     jp z, .johtoBlackthornHouse83406A
     cp JOHTO_BLACKTHORN_MART_LOCAL_ID
-    jp z, .johtoBlackthornHouse84406A
+    jp z, .johtoBlackthorn
     cp JOHTO_MOVE_DELETERS_HOUSE_LOCAL_ID
     jp z, .johtoBlackthornHouse86406A
     cp JOHTO_DAY_CARE_LOCAL_ID
     jp z, .johtoGoldenrod157401A
     cp JOHTO_CHERRYGROVE_MART_LOCAL_ID
-    jp z, .johtoCherry122398A
+    jp z, .johtoCherrygrove
     cp JOHTO_CHERRYGROVE_GYM_SPEECH_HOUSE_LOCAL_ID
     jp z, .johtoCherry124398A
     cp JOHTO_CHERRYGROVE_EVOLUTION_SPEECH_HOUSE_LOCAL_ID
@@ -402,7 +413,7 @@ UpdateMapNameSign::
 	cp JOHTO_CHERRYGROVE_LOCAL_ID
 	jp z, .johtoCherrygrove
 	cp JOHTO_GUIDE_GENTS_HOUSE_LOCAL_ID
-	jp z, .johtoCherrygrove
+	jp z, .johtoGuideGentsHouse408C
 	cp JOHTO_CHERRYGROVE_POKECENTER_1F_LOCAL_ID
 	jp z, .johtoCherrygrove
 	cp JOHTO_ROUTE_30_LOCAL_ID
@@ -471,28 +482,27 @@ UpdateMapNameSign::
 	jp z, .johtoIlex
 	cp JOHTO_ROUTE_34_LOCAL_ID
 	jp z, .johtoRoute34
+    ; REF-408: exterior GYM signage identifies these buildings; inherit the host city.
     cp JOHTO_VIOLET_GYM_LOCAL_ID
-    jp z, .johtoGym130396A
+    jp z, .johtoViolet
     cp JOHTO_AZALEA_GYM_LOCAL_ID
-    jp z, .johtoGym139396A
+    jp z, .johtoAzalea
     cp JOHTO_GOLDENROD_GYM_LOCAL_ID
-    jp z, .johtoGym140396A
+    jp z, .johtoGoldenrod
     cp JOHTO_ECRUTEAK_GYM_LOCAL_ID
-    jp z, .johtoGym164396A
+    jp z, .johtoEcruteak
     cp JOHTO_CIANWOOD_GYM_LOCAL_ID
-    jp z, .johtoGym41396A
+    jp z, .johtoCianwood
     cp JOHTO_OLIVINE_GYM_LOCAL_ID
-    jp z, .johtoGym31396A
+    jp z, .johtoOlivine
     cp JOHTO_MAHOGANY_GYM_LOCAL_ID
-    jp z, .johtoGym76396A
+    jp z, .johtoMahogany
     cp JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID
-    jp z, .johtoGym80396A
+    jp z, .johtoBlackthorn
     cp JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID
-    jp z, .johtoGym81396A
+    jp z, .johtoBlackthorn
     cp JOHTO_OLIVINE_PORT_LOCAL_ID
     jp z, .johtoShip60395A
-    cp JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID
-    jp z, .johtoShip61395A
     cp JOHTO_VERMILION_PORT_LOCAL_ID
     jp z, .johtoShip207395A
     cp JOHTO_FAST_SHIP_1F_LOCAL_ID
@@ -505,8 +515,6 @@ UpdateMapNameSign::
     jp z, .johtoShip211395A
     cp JOHTO_FAST_SHIP_B1F_LOCAL_ID
     jp z, .johtoShip212395A
-    cp JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID
-    jp z, .johtoShip213395A
     cp JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID
     jp z, .johtoDept149394A
     cp JOHTO_GOLDENROD_DEPT_STORE_2F_LOCAL_ID
@@ -519,8 +527,6 @@ UpdateMapNameSign::
     jp z, .johtoDept153394A
     cp JOHTO_GOLDENROD_DEPT_STORE_6F_LOCAL_ID
     jp z, .johtoDept154394A
-    cp JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID
-    jp z, .johtoDept155394A
     cp JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
     jp z, .johtoUnder186393A
     cp JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID
@@ -628,7 +634,7 @@ UpdateMapNameSign::
     cp JOHTO_ROUTE_28_LOCAL_ID
     jp z, .johtoRoute28385B
     cp JOHTO_ROUTE_28_STEEL_WING_HOUSE_LOCAL_ID
-    jp z, .johtoRoute28385B
+    jp z, .johtoRoute28SteelWingHouse408C
     cp JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID
     jp z, .johtoSilver385B
     cp JOHTO_SILVER_CAVE_POKECENTER_1F_LOCAL_ID
@@ -640,13 +646,13 @@ UpdateMapNameSign::
     cp JOHTO_ROUTE_26_LOCAL_ID
     jp z, .johtoRoute26381E
     cp JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID
-    jp z, .johtoRoute26381E
+    jp z, .johtoRoute26HealHouse408C
     cp JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID
-    jp z, .johtoRoute26381E
+    jp z, .johtoDayOfWeekSiblingsHouse408C
     cp JOHTO_ROUTE_27_LOCAL_ID
     jp z, .johtoRoute27380D
     cp JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID
-    jp z, .johtoRoute27House380D
+    jp z, .johtoRoute27SandstormHouse408C
     cp JOHTO_TOHJO_FALLS_LOCAL_ID
     jp z, .johtoTohjoFalls380D
     cp JOHTO_DRAGONS_DEN_1F_LOCAL_ID
@@ -687,6 +693,7 @@ UpdateMapNameSign::
     jp z, .johtoMtMortar2F374O
     cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID
     jp z, .johtoMtMortarB1F374O
+    ; REF-408: the souvenir shop lacks exterior MART lettering.
     cp JOHTO_MAHOGANY_MART_1F_LOCAL_ID
     jp z, .johtoMahoganyMart393C
     cp JOHTO_TEAM_ROCKET_BASE_B1F_LOCAL_ID
@@ -1052,6 +1059,32 @@ UpdateMapNameSign::
     ld b, 0
     ret
 
+; REF-408: residential interiors all get their own room name.
+.johtoGuideGentsHouse408C
+	ld hl, .JohtoGuideGentsHouse408CName
+	ld b, 0
+	ret
+
+.johtoRoute27SandstormHouse408C
+	ld hl, .JohtoRoute27SandstormHouse408CName
+	ld b, 0
+	ret
+
+.johtoRoute26HealHouse408C
+	ld hl, .JohtoRoute26HealHouse408CName
+	ld b, 0
+	ret
+
+.johtoDayOfWeekSiblingsHouse408C
+	ld hl, .JohtoDayOfWeekSiblingsHouse408CName
+	ld b, 0
+	ret
+
+.johtoRoute28SteelWingHouse408C
+	ld hl, .JohtoRoute28SteelWingHouse408CName
+	ld b, 0
+	ret
+
 .johtoGym130396A
     ld hl, .JohtoGym130396AName
     ld b, 0
@@ -1082,7 +1115,7 @@ UpdateMapNameSign::
     ret
 .johtoGym80396A
     ld hl, .JohtoGym80396AName
-    ld b, 1
+    ld b, 0
     ret
 .johtoGym81396A
     ld hl, .JohtoGym81396AName
@@ -1817,10 +1850,9 @@ UpdateMapNameSign::
 	db $ff
 
 .IsNeutralMap
-; P6-GATE-005: this is a neutral transit room. Use BOTH region and
-; stable ID: testing the shared $FC handle alone would hide all Johto towns.
-; Keep the previous landmark and cancel an existing Window popup.
-; Matches the reviewed NPC-5.62.243 gatehouse sign contract.
+; REF-408 neutral policy: gatehouses, elevators and connector passages.
+; Use BOTH region and stable ID: testing the shared $FC handle alone would
+; hide all Johto towns. Preserve the previous landmark and cancel its popup.
 	ld a, [wCurMap]
 	cp JOHTO_RUNTIME_MAP_HANDLE
 	jr nz, .legacyNeutralMap
@@ -1856,6 +1888,12 @@ UpdateMapNameSign::
     ret z
     cp JOHTO_VICTORY_ROAD_GATE_LOCAL_ID
     ret z
+	cp JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID
+	ret z
+	cp JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID
+	ret z
+	cp JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID
+	ret z
 .legacyNeutralMap
 ; Z = set for maps that must not become a new effective map-sign landmark.
 ; Safari rest/secret houses inherit the outdoor Safari area. Once Center/East/North/West
@@ -2346,7 +2384,7 @@ UpdateMapNameSign::
 .JohtoEcruteak163402AName: db "Ecruteak Mart@"
 .JohtoEcruteak165402AName: db "Itemfinder House@"
 .JohtoOlivine32403AName: db "Tim's House@"
-.JohtoOlivine33403AName: db "Unused House@"
+.JohtoOlivine33403AName: db "Olivine House@"
 .JohtoOlivine34403AName: db "Speech House@"
 .JohtoOlivine35403AName: db "Good Rod House@"
 .JohtoOlivine36403AName: db "Olivine Cafe@"
@@ -2362,7 +2400,7 @@ UpdateMapNameSign::
 .JohtoMahoganyHouse79405AName: db "Magikarp House@"
 .JohtoBlackthornHouse82406AName: db "Dragon Speech Hse@"
 .JohtoBlackthornHouse83406AName: db "Emy's House@"
-.JohtoBlackthornHouse84406AName: db "Mart@"
+.JohtoBlackthornHouse84406AName: db "Blackthorn Mart@"
 .JohtoBlackthornHouse86406AName: db "Move Deleter House@"
 .JohtoGoldenrod157401AName: db "Day Care@"
 .JohtoCherry122398AName: db "Cherrygrove Mart@"
@@ -2370,6 +2408,12 @@ UpdateMapNameSign::
 .JohtoCherry126398AName: db "Evolution House@"
 .JohtoCherry127398AName: db "Berry House@"
 .JohtoCherry128398AName: db "Mr.Pokemon's House@"
+; REF-408 residential names for houses that previously inherited the outdoor name.
+.JohtoGuideGentsHouse408CName: db "Guide Gent's House@"
+.JohtoRoute26HealHouse408CName: db "Heal House@"
+.JohtoDayOfWeekSiblingsHouse408CName: db "Day-of-Week House@"
+.JohtoRoute27SandstormHouse408CName: db "Sandstorm House@"
+.JohtoRoute28SteelWingHouse408CName: db "Steel Wing House@"
 .JohtoNewBarkLab397AName: db "Elm's Lab@"
 .JohtoNewBarkHome397AName: db "Player's House@"
 .JohtoNewBarkNeighbor397AName: db "Neighbor's House@"
@@ -2414,3 +2458,172 @@ UpdateMapNameSign::
 .JohtoBlackthornName: db "Blackthorn City@"
 .JohtoRoute45Name: db "Route 45@"
 .JohtoRoute46Name: db "Route 46@"
+
+; REF-408: exact, directional indoor-map -> owning-area pairs.
+; Residential maps, ordinary Marts and named facilities share this policy.
+; Input: old wMapNameSignLastMap/Region and current runtime map identity.
+; Output: carry set only for an exact child-room -> parent-area return.
+; Clobbers A, BC, D, HL. No new RAM or persistent visit history.
+; REF-408: directional return suppression for named and inherited indoor maps.
+; The source map is matched together with the exact destination area. Entering
+; the room is unaffected, so its own name still appears on every entry.
+.IsAreaRoomReturn408B
+	ld a, [wMapNameSignNamePtr + 1]
+	and a
+	ret z ; first Continue / initialization stays on its existing path
+	ld a, [wCurMap]
+	cp JOHTO_RUNTIME_MAP_HANDLE
+	jr nz, .notAreaRoomReturn408B
+	ld a, [wCurRegion]
+	cp MAP_REGION_JOHTO
+	jr nz, .notAreaRoomReturn408B
+	ld a, [wMapNameSignLastRegion]
+	cp MAP_REGION_JOHTO
+	jr nz, .notAreaRoomReturn408B
+	ld a, [wCurLocalMapID]
+	ld b, a ; exact destination parent area
+	ld a, [wMapNameSignLastMap]
+	ld c, a ; exact source indoor map
+	ld hl, .AreaRoomReturns408B
+	ld d, (.AreaRoomReturnsEnd408B - .AreaRoomReturns408B) / 2
+.areaRoomReturnLoop408B
+	ld a, [hli]
+	cp c
+	jr nz, .skipAreaRoomDestination408B
+	ld a, [hli]
+	cp b
+	jr z, .matchedAreaRoomReturn408B
+	jr .nextAreaRoomReturn408B
+.skipAreaRoomDestination408B
+	inc hl
+.nextAreaRoomReturn408B
+	dec d
+	jr nz, .areaRoomReturnLoop408B
+.notAreaRoomReturn408B
+	and a ; clear carry on all non-matches
+	ret
+.matchedAreaRoomReturn408B
+	scf
+	ret
+
+.AreaRoomReturns408B
+	; Return silently to Cherrygrove
+	db JOHTO_GUIDE_GENTS_HOUSE_LOCAL_ID, JOHTO_CHERRYGROVE_LOCAL_ID
+	db JOHTO_CHERRYGROVE_POKECENTER_1F_LOCAL_ID, JOHTO_CHERRYGROVE_LOCAL_ID
+	; Return silently to Route 32
+	db JOHTO_ROUTE_32_POKECENTER_1F_LOCAL_ID, JOHTO_ROUTE_32_LOCAL_ID
+	; Return silently to Azalea Town
+	db JOHTO_AZALEA_POKECENTER_1F_LOCAL_ID, JOHTO_AZALEA_TOWN_LOCAL_ID
+	; Return silently to Violet City
+	db JOHTO_VIOLET_POKECENTER_1F_LOCAL_ID, JOHTO_VIOLET_CITY_LOCAL_ID
+	; Return silently to Goldenrod City
+	db JOHTO_GOLDENROD_POKECENTER_1F_LOCAL_ID, JOHTO_GOLDENROD_CITY_LOCAL_ID
+	; Return silently to Ecruteak City
+	db JOHTO_ECRUTEAK_POKECENTER_1F_LOCAL_ID, JOHTO_ECRUTEAK_CITY_LOCAL_ID
+	; Return silently to Olivine City
+	db JOHTO_OLIVINE_POKECENTER_1F_LOCAL_ID, JOHTO_OLIVINE_CITY_LOCAL_ID
+	; Return silently to Cianwood City
+	db JOHTO_CIANWOOD_POKECENTER_1F_LOCAL_ID, JOHTO_CIANWOOD_CITY_LOCAL_ID
+	; Return silently to Mahogany Town
+	db JOHTO_MAHOGANY_POKECENTER_1F_LOCAL_ID, JOHTO_MAHOGANY_TOWN_LOCAL_ID
+	; Return silently to Blackthorn City
+	db JOHTO_BLACKTHORN_POKECENTER_1F_LOCAL_ID, JOHTO_BLACKTHORN_CITY_LOCAL_ID
+	; Return silently to Route 27
+	db JOHTO_ROUTE_27_SANDSTORM_HOUSE_LOCAL_ID, JOHTO_ROUTE_27_LOCAL_ID
+	; Return silently to Route 26
+	db JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID, JOHTO_ROUTE_26_LOCAL_ID
+	db JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID, JOHTO_ROUTE_26_LOCAL_ID
+	; Return silently to Silver Cave Outside
+	db JOHTO_SILVER_CAVE_POKECENTER_1F_LOCAL_ID, JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID
+	; Return silently to Route 28
+	db JOHTO_ROUTE_28_STEEL_WING_HOUSE_LOCAL_ID, JOHTO_ROUTE_28_LOCAL_ID
+	; Return silently to Mahogany Town
+	db JOHTO_MAHOGANY_MART_1F_LOCAL_ID, JOHTO_MAHOGANY_TOWN_LOCAL_ID
+	; Return silently to Goldenrod City
+	db JOHTO_RADIO_TOWER_1F_LOCAL_ID, JOHTO_GOLDENROD_CITY_LOCAL_ID
+	db JOHTO_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_LOCAL_ID, JOHTO_GOLDENROD_CITY_LOCAL_ID
+	db JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID, JOHTO_GOLDENROD_CITY_LOCAL_ID
+	; Return silently to Violet City
+	db JOHTO_VIOLET_GYM_LOCAL_ID, JOHTO_VIOLET_CITY_LOCAL_ID
+	; Return silently to Azalea Town
+	db JOHTO_AZALEA_GYM_LOCAL_ID, JOHTO_AZALEA_TOWN_LOCAL_ID
+	; Return silently to Goldenrod City
+	db JOHTO_GOLDENROD_GYM_LOCAL_ID, JOHTO_GOLDENROD_CITY_LOCAL_ID
+	; Return silently to Ecruteak City
+	db JOHTO_ECRUTEAK_GYM_LOCAL_ID, JOHTO_ECRUTEAK_CITY_LOCAL_ID
+	; Return silently to Cianwood City
+	db JOHTO_CIANWOOD_GYM_LOCAL_ID, JOHTO_CIANWOOD_CITY_LOCAL_ID
+	; Return silently to Olivine City
+	db JOHTO_OLIVINE_GYM_LOCAL_ID, JOHTO_OLIVINE_CITY_LOCAL_ID
+	; Return silently to Mahogany Town
+	db JOHTO_MAHOGANY_GYM_LOCAL_ID, JOHTO_MAHOGANY_TOWN_LOCAL_ID
+	; Return silently to Blackthorn City
+	db JOHTO_BLACKTHORN_GYM_1F_LOCAL_ID, JOHTO_BLACKTHORN_CITY_LOCAL_ID
+	db JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID, JOHTO_BLACKTHORN_CITY_LOCAL_ID
+	; Return silently to New Bark
+	db JOHTO_ELMS_LAB_LOCAL_ID, JOHTO_NEW_BARK_LOCAL_ID
+	db JOHTO_PLAYERS_HOUSE_1F_LOCAL_ID, JOHTO_NEW_BARK_LOCAL_ID
+	db JOHTO_PLAYERS_HOUSE_2F_LOCAL_ID, JOHTO_NEW_BARK_LOCAL_ID
+	db JOHTO_PLAYERS_NEIGHBORS_HOUSE_LOCAL_ID, JOHTO_NEW_BARK_LOCAL_ID
+	db JOHTO_ELMS_HOUSE_LOCAL_ID, JOHTO_NEW_BARK_LOCAL_ID
+	; Return silently to Cherrygrove
+	db JOHTO_CHERRYGROVE_MART_LOCAL_ID, JOHTO_CHERRYGROVE_LOCAL_ID
+	db JOHTO_CHERRYGROVE_GYM_SPEECH_HOUSE_LOCAL_ID, JOHTO_CHERRYGROVE_LOCAL_ID
+	db JOHTO_CHERRYGROVE_EVOLUTION_SPEECH_HOUSE_LOCAL_ID, JOHTO_CHERRYGROVE_LOCAL_ID
+	; Return silently to Route 30
+	db JOHTO_ROUTE_30_BERRY_HOUSE_LOCAL_ID, JOHTO_ROUTE_30_LOCAL_ID
+	db JOHTO_MR_POKEMONS_HOUSE_LOCAL_ID, JOHTO_ROUTE_30_LOCAL_ID
+	; Return silently to Violet City
+	db JOHTO_VIOLET_MART_LOCAL_ID, JOHTO_VIOLET_CITY_LOCAL_ID
+	db JOHTO_EARLS_POKEMON_ACADEMY_LOCAL_ID, JOHTO_VIOLET_CITY_LOCAL_ID
+	db JOHTO_VIOLET_NICKNAME_SPEECH_HOUSE_LOCAL_ID, JOHTO_VIOLET_CITY_LOCAL_ID
+	db JOHTO_VIOLET_KYLES_HOUSE_LOCAL_ID, JOHTO_VIOLET_CITY_LOCAL_ID
+	; Return silently to Azalea Town
+	db JOHTO_CHARCOAL_KILN_LOCAL_ID, JOHTO_AZALEA_TOWN_LOCAL_ID
+	db JOHTO_AZALEA_MART_LOCAL_ID, JOHTO_AZALEA_TOWN_LOCAL_ID
+	db JOHTO_KURTS_HOUSE_LOCAL_ID, JOHTO_AZALEA_TOWN_LOCAL_ID
+	; Return silently to Goldenrod City
+	db JOHTO_GOLDENROD_BIKE_SHOP_LOCAL_ID, JOHTO_GOLDENROD_CITY_LOCAL_ID
+	db JOHTO_GOLDENROD_HAPPINESS_RATER_LOCAL_ID, JOHTO_GOLDENROD_CITY_LOCAL_ID
+	db JOHTO_BILLS_FAMILYS_HOUSE_LOCAL_ID, JOHTO_GOLDENROD_CITY_LOCAL_ID
+	db JOHTO_GOLDENROD_MAGNET_TRAIN_STATION_LOCAL_ID, JOHTO_GOLDENROD_CITY_LOCAL_ID
+	db JOHTO_GOLDENROD_FLOWER_SHOP_LOCAL_ID, JOHTO_GOLDENROD_CITY_LOCAL_ID
+	db JOHTO_GOLDENROD_PP_SPEECH_HOUSE_LOCAL_ID, JOHTO_GOLDENROD_CITY_LOCAL_ID
+	db JOHTO_GOLDENROD_NAME_RATER_LOCAL_ID, JOHTO_GOLDENROD_CITY_LOCAL_ID
+	db JOHTO_GOLDENROD_GAME_CORNER_LOCAL_ID, JOHTO_GOLDENROD_CITY_LOCAL_ID
+	; Return silently to Route 34
+	db JOHTO_DAY_CARE_LOCAL_ID, JOHTO_ROUTE_34_LOCAL_ID
+	; Return silently to Ecruteak City
+	db JOHTO_ECRUTEAK_LUGIA_SPEECH_HOUSE_LOCAL_ID, JOHTO_ECRUTEAK_CITY_LOCAL_ID
+	db JOHTO_DANCE_THEATER_LOCAL_ID, JOHTO_ECRUTEAK_CITY_LOCAL_ID
+	db JOHTO_ECRUTEAK_MART_LOCAL_ID, JOHTO_ECRUTEAK_CITY_LOCAL_ID
+	db JOHTO_ECRUTEAK_ITEMFINDER_HOUSE_LOCAL_ID, JOHTO_ECRUTEAK_CITY_LOCAL_ID
+	; Return silently to Olivine City
+	db JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID, JOHTO_OLIVINE_CITY_LOCAL_ID
+	db JOHTO_OLIVINE_HOUSE_BETA_LOCAL_ID, JOHTO_OLIVINE_CITY_LOCAL_ID
+	db JOHTO_OLIVINE_PUNISHMENT_SPEECH_HOUSE_LOCAL_ID, JOHTO_OLIVINE_CITY_LOCAL_ID
+	db JOHTO_OLIVINE_GOOD_ROD_HOUSE_LOCAL_ID, JOHTO_OLIVINE_CITY_LOCAL_ID
+	db JOHTO_OLIVINE_CAFE_LOCAL_ID, JOHTO_OLIVINE_CITY_LOCAL_ID
+	db JOHTO_OLIVINE_MART_LOCAL_ID, JOHTO_OLIVINE_CITY_LOCAL_ID
+	; Return silently to Route 39
+	db JOHTO_ROUTE_39_BARN_LOCAL_ID, JOHTO_ROUTE_39_LOCAL_ID
+	db JOHTO_ROUTE_39_FARMHOUSE_LOCAL_ID, JOHTO_ROUTE_39_LOCAL_ID
+	; Return silently to Cianwood City
+	db JOHTO_MANIAS_HOUSE_LOCAL_ID, JOHTO_CIANWOOD_CITY_LOCAL_ID
+	db JOHTO_CIANWOOD_PHARMACY_LOCAL_ID, JOHTO_CIANWOOD_CITY_LOCAL_ID
+	db JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID, JOHTO_CIANWOOD_CITY_LOCAL_ID
+	db JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID, JOHTO_CIANWOOD_CITY_LOCAL_ID
+	; Return silently to Mahogany Town
+	db JOHTO_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE_LOCAL_ID, JOHTO_MAHOGANY_TOWN_LOCAL_ID
+	; Return silently to Lake Of Rage
+	db JOHTO_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE_LOCAL_ID, JOHTO_LAKE_OF_RAGE_LOCAL_ID
+	db JOHTO_LAKE_OF_RAGE_MAGIKARP_HOUSE_LOCAL_ID, JOHTO_LAKE_OF_RAGE_LOCAL_ID
+	; Return silently to Blackthorn City
+	db JOHTO_BLACKTHORN_DRAGON_SPEECH_HOUSE_LOCAL_ID, JOHTO_BLACKTHORN_CITY_LOCAL_ID
+	db JOHTO_BLACKTHORN_EMYS_HOUSE_LOCAL_ID, JOHTO_BLACKTHORN_CITY_LOCAL_ID
+	db JOHTO_BLACKTHORN_MART_LOCAL_ID, JOHTO_BLACKTHORN_CITY_LOCAL_ID
+	db JOHTO_MOVE_DELETERS_HOUSE_LOCAL_ID, JOHTO_BLACKTHORN_CITY_LOCAL_ID
+.AreaRoomReturnsEnd408B
+ASSERT (.AreaRoomReturnsEnd408B - .AreaRoomReturns408B) % 2 == 0
+ASSERT (.AreaRoomReturnsEnd408B - .AreaRoomReturns408B) / 2 > 0
+ASSERT (.AreaRoomReturnsEnd408B - .AreaRoomReturns408B) / 2 < 256
