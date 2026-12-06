@@ -1,0 +1,1911 @@
+{
+  "gate": "Gold NorthSouthGate shared layout; not registered",
+  "indoor": {
+    "asset_sha256": {
+      "BattleTower1F.blk": "a2489718830ccbdd2ef490b81947ddebbaef6559ff1d21142370cdb777b645a8",
+      "BattleTowerBattleRoom.blk": "145adcc8f6d2cb7b5af7afad808cb5856e02f66d005955efc5d4a08522dbe1e0",
+      "BattleTowerElevator.blk": "e5b10587ba43b87322cb0125444df0fa7efb2226f7fd12c102e85c49840c5775",
+      "BattleTowerHallway.blk": "a74b286725e494446216766751f79540d3699527918838a843c1516916d1ffe5",
+      "inside.compact.bin": "111299a478861e9a60afd9c97e28cfc98823b8049a9b29813aa2ba035c9978e3",
+      "inside.metatiles.bin": "b3c6d5a2007d443212c1309ebd5526a6977ffbf403a9e8ad22f264741da31fe7",
+      "inside.palette.asm": "fef24eb085c46ddf927fcc1918d932ba4343c59ae5229c4166f40652838f2ee5"
+    },
+    "shared_keys": 87,
+    "status": "EXACT_CRYSTAL_OFFLINE_ONLY",
+    "tile_remap": {
+      "1": 6,
+      "10": 3,
+      "11": 42,
+      "12": 15,
+      "129": 84,
+      "13": 16,
+      "14": 23,
+      "15": 24,
+      "17": 1,
+      "18": 13,
+      "19": 14,
+      "2": 11,
+      "20": 32,
+      "21": 33,
+      "22": 4,
+      "23": 69,
+      "24": 21,
+      "25": 22,
+      "26": 5,
+      "27": 83,
+      "28": 17,
+      "29": 18,
+      "3": 12,
+      "30": 25,
+      "31": 26,
+      "33": 27,
+      "34": 35,
+      "35": 36,
+      "36": 37,
+      "37": 34,
+      "4": 30,
+      "40": 53,
+      "41": 54,
+      "42": 81,
+      "43": 82,
+      "44": 43,
+      "45": 44,
+      "46": 49,
+      "47": 50,
+      "48": 29,
+      "49": 28,
+      "5": 31,
+      "50": 38,
+      "51": 39,
+      "52": 40,
+      "53": 41,
+      "55": 0,
+      "56": 55,
+      "57": 56,
+      "58": 48,
+      "59": 47,
+      "6": 2,
+      "60": 45,
+      "61": 46,
+      "62": 51,
+      "63": 52,
+      "64": 57,
+      "65": 58,
+      "67": 74,
+      "68": 63,
+      "69": 64,
+      "7": 68,
+      "70": 59,
+      "71": 60,
+      "72": 65,
+      "73": 66,
+      "74": 67,
+      "75": 73,
+      "76": 73,
+      "77": 78,
+      "78": 77,
+      "79": 85,
+      "8": 19,
+      "80": 9,
+      "81": 10,
+      "84": 7,
+      "85": 8,
+      "86": 61,
+      "87": 62,
+      "88": 70,
+      "89": 71,
+      "9": 20,
+      "90": 72,
+      "91": 75,
+      "92": 76,
+      "93": 79,
+      "94": 80,
+      "95": 86
+    }
+  },
+  "live_sha256": {
+    "maps/johto_pilot/Route40.runtime.blk": "501f3d1cd0fb2947510624dc1a923923b0802981112491502529d202559b189d",
+    "maps/johto_pilot/Route40.roles.bin": "ac6724784fb58f5bcb66ee646a2b95dacba71d594698dd292599254ac7cbea4b",
+    "data/johto_west_sea_runtime_299.asm": "651435e32b11a05adf29371a788cfbf8b88a709e3894864260ec5caff5d71306",
+    "data/johto_west_runtime_297.asm": "7e63cd6b4dad9c3eb7191a86e2f71cef67cde0d7e7d578eb1cb0f154509aa508",
+    "engine/johto_pilot_runtime.asm": "fb8158328188a128ba1fa724ed590aea92a7354b55cc1a897a4ae15ead2cf6a1",
+    "constants/johto_fixed_map_ids.asm": "6d52aacc7844d4a9a073010b70fb8903fec4a6e801cf3e641267a0c33d388035",
+    "data/johto_stable_id_slots.asm": "e6c46acace24f977a18b2e0d636fb579355eb47e7c5b308f3d62614be35f4b01",
+    "home/overworld.asm": "7be96a6f1190327b5a26873276db4526d151da9220e9147f2a35af4fb7f1b0b0",
+    "color/data/map_palette_assignments.asm": "8c1a04f0a74c2551afd3de62d19c410df26e887165f2da76fdbd544009563fcd",
+    "data/tileset_headers.asm": "be2e9b39d1ca4747e2b40ac47bd67a03e251fa6efe64aa9e9d8c4dc9d62d594b"
+  },
+  "maps": {
+    "BATTLE_TOWER_1F": {
+      "blocks": 24,
+      "border": 0,
+      "exact_gold_pixel_tag_matches": 0,
+      "exact_keys": 62,
+      "height": 5,
+      "name": "BattleTower1F",
+      "no_exact_gold_pixels": 59,
+      "roles": {
+        "DOOR": 1,
+        "FLOOR": 108,
+        "PC": 1,
+        "WALL": 48,
+        "WARP_CARPET_DOWN": 2
+      },
+      "same_pixels_other_tag": 3,
+      "source_tile_count": 62,
+      "tileset": "battle_tower_inside",
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "BATTLE_TOWER_OUTSIDE",
+          "target_ordinal": 3,
+          "x": 7,
+          "y": 9
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "BATTLE_TOWER_OUTSIDE",
+          "target_ordinal": 4,
+          "x": 8,
+          "y": 9
+        },
+        {
+          "role": "DOOR",
+          "target": "BATTLE_TOWER_ELEVATOR",
+          "target_ordinal": 1,
+          "x": 7,
+          "y": 0
+        }
+      ],
+      "width": 8
+    },
+    "BATTLE_TOWER_BATTLE_ROOM": {
+      "blocks": 15,
+      "border": 0,
+      "exact_gold_pixel_tag_matches": 0,
+      "exact_keys": 26,
+      "height": 4,
+      "name": "BattleTowerBattleRoom",
+      "no_exact_gold_pixels": 25,
+      "roles": {
+        "DOOR": 1,
+        "FLOOR": 50,
+        "WALL": 11,
+        "WARP_CARPET_DOWN": 2
+      },
+      "same_pixels_other_tag": 1,
+      "source_tile_count": 26,
+      "tileset": "battle_tower_inside",
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "BATTLE_TOWER_HALLWAY",
+          "target_ordinal": 4,
+          "x": 3,
+          "y": 7
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "BATTLE_TOWER_HALLWAY",
+          "target_ordinal": 4,
+          "x": 4,
+          "y": 7
+        }
+      ],
+      "width": 4
+    },
+    "BATTLE_TOWER_ELEVATOR": {
+      "blocks": 5,
+      "border": 0,
+      "exact_gold_pixel_tag_matches": 0,
+      "exact_keys": 10,
+      "height": 2,
+      "name": "BattleTowerElevator",
+      "no_exact_gold_pixels": 9,
+      "roles": {
+        "DOOR": 2,
+        "FLOOR": 10,
+        "WALL": 4
+      },
+      "same_pixels_other_tag": 1,
+      "source_tile_count": 10,
+      "tileset": "battle_tower_inside",
+      "warps": [
+        {
+          "role": "DOOR",
+          "target": "BATTLE_TOWER_HALLWAY",
+          "target_ordinal": 1,
+          "x": 1,
+          "y": 3
+        },
+        {
+          "role": "DOOR",
+          "target": "BATTLE_TOWER_HALLWAY",
+          "target_ordinal": 1,
+          "x": 2,
+          "y": 3
+        }
+      ],
+      "width": 2
+    },
+    "BATTLE_TOWER_HALLWAY": {
+      "blocks": 4,
+      "border": 0,
+      "exact_gold_pixel_tag_matches": 0,
+      "exact_keys": 16,
+      "height": 2,
+      "name": "BattleTowerHallway",
+      "no_exact_gold_pixels": 15,
+      "roles": {
+        "DOOR": 11,
+        "FLOOR": 44,
+        "WALL": 33
+      },
+      "same_pixels_other_tag": 1,
+      "source_tile_count": 17,
+      "tileset": "battle_tower_inside",
+      "warps": [
+        {
+          "role": "DOOR",
+          "target": "BATTLE_TOWER_ELEVATOR",
+          "target_ordinal": 1,
+          "x": 11,
+          "y": 1
+        },
+        {
+          "role": "DOOR",
+          "target": "BATTLE_TOWER_BATTLE_ROOM",
+          "target_ordinal": 1,
+          "x": 5,
+          "y": 0
+        },
+        {
+          "role": "DOOR",
+          "target": "BATTLE_TOWER_BATTLE_ROOM",
+          "target_ordinal": 1,
+          "x": 7,
+          "y": 0
+        },
+        {
+          "role": "DOOR",
+          "target": "BATTLE_TOWER_BATTLE_ROOM",
+          "target_ordinal": 1,
+          "x": 9,
+          "y": 0
+        },
+        {
+          "role": "DOOR",
+          "target": "BATTLE_TOWER_BATTLE_ROOM",
+          "target_ordinal": 1,
+          "x": 13,
+          "y": 0
+        },
+        {
+          "role": "DOOR",
+          "target": "BATTLE_TOWER_BATTLE_ROOM",
+          "target_ordinal": 1,
+          "x": 15,
+          "y": 0
+        }
+      ],
+      "width": 11
+    },
+    "BATTLE_TOWER_OUTSIDE": {
+      "blocks": 39,
+      "border": 5,
+      "exact_gold_pixel_tag_matches": 45,
+      "exact_keys": 121,
+      "height": 14,
+      "name": "BattleTowerOutside",
+      "no_exact_gold_pixels": 75,
+      "roles": {
+        "DOOR": 3,
+        "FLOOR": 200,
+        "HEADBUTT_TREE": 34,
+        "WALL": 321,
+        "WARP_CARPET_DOWN": 2
+      },
+      "same_pixels_other_tag": 1,
+      "source_tile_count": 121,
+      "tileset": "battle_tower_outside",
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_40_BATTLE_TOWER_GATE",
+          "target_ordinal": 3,
+          "x": 8,
+          "y": 21
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_40_BATTLE_TOWER_GATE",
+          "target_ordinal": 4,
+          "x": 9,
+          "y": 21
+        },
+        {
+          "role": "DOOR",
+          "target": "BATTLE_TOWER_1F",
+          "target_ordinal": 1,
+          "x": 8,
+          "y": 9
+        },
+        {
+          "role": "DOOR",
+          "target": "BATTLE_TOWER_1F",
+          "target_ordinal": 2,
+          "x": 9,
+          "y": 9
+        }
+      ],
+      "width": 10
+    },
+    "ROUTE_40": {
+      "blocks": 24,
+      "border": 53,
+      "exact_gold_pixel_tag_matches": 45,
+      "exact_keys": 45,
+      "height": 18,
+      "name": "Route40",
+      "no_exact_gold_pixels": 0,
+      "roles": {
+        "BUOY": 50,
+        "DOOR": 1,
+        "FLOOR": 146,
+        "WALL": 91,
+        "WARP_CARPET_DOWN": 2,
+        "WATER": 430
+      },
+      "same_pixels_other_tag": 0,
+      "source_tile_count": 45,
+      "tileset": "johto",
+      "warps": [
+        {
+          "role": "DOOR",
+          "target": "ROUTE_40_BATTLE_TOWER_GATE",
+          "target_ordinal": 1,
+          "x": 9,
+          "y": 5
+        }
+      ],
+      "width": 10
+    },
+    "ROUTE_40_BATTLE_TOWER_GATE": {
+      "blocks": 10,
+      "border": 0,
+      "exact_gold_pixel_tag_matches": 23,
+      "exact_keys": 23,
+      "height": 4,
+      "name": "Route40BattleTowerGate",
+      "no_exact_gold_pixels": 0,
+      "roles": {
+        "COUNTER": 12,
+        "DOOR": 2,
+        "FLOOR": 56,
+        "WALL": 8,
+        "WARP_CARPET_DOWN": 2
+      },
+      "same_pixels_other_tag": 0,
+      "source_tile_count": 23,
+      "tileset": "gate",
+      "warps": [
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_40",
+          "target_ordinal": 1,
+          "x": 4,
+          "y": 7
+        },
+        {
+          "role": "WARP_CARPET_DOWN",
+          "target": "ROUTE_40",
+          "target_ordinal": 1,
+          "x": 5,
+          "y": 7
+        },
+        {
+          "role": "DOOR",
+          "target": "BATTLE_TOWER_OUTSIDE",
+          "target_ordinal": 1,
+          "x": 4,
+          "y": 0
+        },
+        {
+          "role": "DOOR",
+          "target": "BATTLE_TOWER_OUTSIDE",
+          "target_ordinal": 2,
+          "x": 5,
+          "y": 0
+        }
+      ],
+      "width": 5
+    }
+  },
+  "original_routes": [
+    {
+      "destination_role": "WARP_CARPET_DOWN",
+      "destination_xy": [
+        4,
+        7
+      ],
+      "from": "ROUTE_40",
+      "ordinal": 1,
+      "reciprocal_event": true,
+      "role": "DOOR",
+      "target": "ROUTE_40_BATTLE_TOWER_GATE",
+      "target_ordinal": 1,
+      "x": 9,
+      "y": 5
+    },
+    {
+      "destination_role": "DOOR",
+      "destination_xy": [
+        9,
+        5
+      ],
+      "from": "ROUTE_40_BATTLE_TOWER_GATE",
+      "ordinal": 1,
+      "reciprocal_event": true,
+      "role": "WARP_CARPET_DOWN",
+      "target": "ROUTE_40",
+      "target_ordinal": 1,
+      "x": 4,
+      "y": 7
+    },
+    {
+      "destination_role": "DOOR",
+      "destination_xy": [
+        9,
+        5
+      ],
+      "from": "ROUTE_40_BATTLE_TOWER_GATE",
+      "ordinal": 2,
+      "reciprocal_event": false,
+      "role": "WARP_CARPET_DOWN",
+      "target": "ROUTE_40",
+      "target_ordinal": 1,
+      "x": 5,
+      "y": 7
+    },
+    {
+      "destination_role": "WARP_CARPET_DOWN",
+      "destination_xy": [
+        8,
+        21
+      ],
+      "from": "ROUTE_40_BATTLE_TOWER_GATE",
+      "ordinal": 3,
+      "reciprocal_event": true,
+      "role": "DOOR",
+      "target": "BATTLE_TOWER_OUTSIDE",
+      "target_ordinal": 1,
+      "x": 4,
+      "y": 0
+    },
+    {
+      "destination_role": "WARP_CARPET_DOWN",
+      "destination_xy": [
+        9,
+        21
+      ],
+      "from": "ROUTE_40_BATTLE_TOWER_GATE",
+      "ordinal": 4,
+      "reciprocal_event": true,
+      "role": "DOOR",
+      "target": "BATTLE_TOWER_OUTSIDE",
+      "target_ordinal": 2,
+      "x": 5,
+      "y": 0
+    },
+    {
+      "destination_role": "DOOR",
+      "destination_xy": [
+        4,
+        0
+      ],
+      "from": "BATTLE_TOWER_OUTSIDE",
+      "ordinal": 1,
+      "reciprocal_event": true,
+      "role": "WARP_CARPET_DOWN",
+      "target": "ROUTE_40_BATTLE_TOWER_GATE",
+      "target_ordinal": 3,
+      "x": 8,
+      "y": 21
+    },
+    {
+      "destination_role": "DOOR",
+      "destination_xy": [
+        5,
+        0
+      ],
+      "from": "BATTLE_TOWER_OUTSIDE",
+      "ordinal": 2,
+      "reciprocal_event": true,
+      "role": "WARP_CARPET_DOWN",
+      "target": "ROUTE_40_BATTLE_TOWER_GATE",
+      "target_ordinal": 4,
+      "x": 9,
+      "y": 21
+    },
+    {
+      "destination_role": "WARP_CARPET_DOWN",
+      "destination_xy": [
+        7,
+        9
+      ],
+      "from": "BATTLE_TOWER_OUTSIDE",
+      "ordinal": 3,
+      "reciprocal_event": true,
+      "role": "DOOR",
+      "target": "BATTLE_TOWER_1F",
+      "target_ordinal": 1,
+      "x": 8,
+      "y": 9
+    },
+    {
+      "destination_role": "WARP_CARPET_DOWN",
+      "destination_xy": [
+        8,
+        9
+      ],
+      "from": "BATTLE_TOWER_OUTSIDE",
+      "ordinal": 4,
+      "reciprocal_event": true,
+      "role": "DOOR",
+      "target": "BATTLE_TOWER_1F",
+      "target_ordinal": 2,
+      "x": 9,
+      "y": 9
+    },
+    {
+      "destination_role": "DOOR",
+      "destination_xy": [
+        8,
+        9
+      ],
+      "from": "BATTLE_TOWER_1F",
+      "ordinal": 1,
+      "reciprocal_event": true,
+      "role": "WARP_CARPET_DOWN",
+      "target": "BATTLE_TOWER_OUTSIDE",
+      "target_ordinal": 3,
+      "x": 7,
+      "y": 9
+    },
+    {
+      "destination_role": "DOOR",
+      "destination_xy": [
+        9,
+        9
+      ],
+      "from": "BATTLE_TOWER_1F",
+      "ordinal": 2,
+      "reciprocal_event": true,
+      "role": "WARP_CARPET_DOWN",
+      "target": "BATTLE_TOWER_OUTSIDE",
+      "target_ordinal": 4,
+      "x": 8,
+      "y": 9
+    },
+    {
+      "destination_role": "DOOR",
+      "destination_xy": [
+        1,
+        3
+      ],
+      "from": "BATTLE_TOWER_1F",
+      "ordinal": 3,
+      "reciprocal_event": false,
+      "role": "DOOR",
+      "target": "BATTLE_TOWER_ELEVATOR",
+      "target_ordinal": 1,
+      "x": 7,
+      "y": 0
+    },
+    {
+      "destination_role": "DOOR",
+      "destination_xy": [
+        11,
+        1
+      ],
+      "from": "BATTLE_TOWER_ELEVATOR",
+      "ordinal": 1,
+      "reciprocal_event": true,
+      "role": "DOOR",
+      "target": "BATTLE_TOWER_HALLWAY",
+      "target_ordinal": 1,
+      "x": 1,
+      "y": 3
+    },
+    {
+      "destination_role": "DOOR",
+      "destination_xy": [
+        11,
+        1
+      ],
+      "from": "BATTLE_TOWER_ELEVATOR",
+      "ordinal": 2,
+      "reciprocal_event": false,
+      "role": "DOOR",
+      "target": "BATTLE_TOWER_HALLWAY",
+      "target_ordinal": 1,
+      "x": 2,
+      "y": 3
+    },
+    {
+      "destination_role": "DOOR",
+      "destination_xy": [
+        1,
+        3
+      ],
+      "from": "BATTLE_TOWER_HALLWAY",
+      "ordinal": 1,
+      "reciprocal_event": true,
+      "role": "DOOR",
+      "target": "BATTLE_TOWER_ELEVATOR",
+      "target_ordinal": 1,
+      "x": 11,
+      "y": 1
+    },
+    {
+      "destination_role": "WARP_CARPET_DOWN",
+      "destination_xy": [
+        3,
+        7
+      ],
+      "from": "BATTLE_TOWER_HALLWAY",
+      "ordinal": 2,
+      "reciprocal_event": false,
+      "role": "DOOR",
+      "target": "BATTLE_TOWER_BATTLE_ROOM",
+      "target_ordinal": 1,
+      "x": 5,
+      "y": 0
+    },
+    {
+      "destination_role": "WARP_CARPET_DOWN",
+      "destination_xy": [
+        3,
+        7
+      ],
+      "from": "BATTLE_TOWER_HALLWAY",
+      "ordinal": 3,
+      "reciprocal_event": false,
+      "role": "DOOR",
+      "target": "BATTLE_TOWER_BATTLE_ROOM",
+      "target_ordinal": 1,
+      "x": 7,
+      "y": 0
+    },
+    {
+      "destination_role": "WARP_CARPET_DOWN",
+      "destination_xy": [
+        3,
+        7
+      ],
+      "from": "BATTLE_TOWER_HALLWAY",
+      "ordinal": 4,
+      "reciprocal_event": true,
+      "role": "DOOR",
+      "target": "BATTLE_TOWER_BATTLE_ROOM",
+      "target_ordinal": 1,
+      "x": 9,
+      "y": 0
+    },
+    {
+      "destination_role": "WARP_CARPET_DOWN",
+      "destination_xy": [
+        3,
+        7
+      ],
+      "from": "BATTLE_TOWER_HALLWAY",
+      "ordinal": 5,
+      "reciprocal_event": false,
+      "role": "DOOR",
+      "target": "BATTLE_TOWER_BATTLE_ROOM",
+      "target_ordinal": 1,
+      "x": 13,
+      "y": 0
+    },
+    {
+      "destination_role": "WARP_CARPET_DOWN",
+      "destination_xy": [
+        3,
+        7
+      ],
+      "from": "BATTLE_TOWER_HALLWAY",
+      "ordinal": 6,
+      "reciprocal_event": false,
+      "role": "DOOR",
+      "target": "BATTLE_TOWER_BATTLE_ROOM",
+      "target_ordinal": 1,
+      "x": 15,
+      "y": 0
+    },
+    {
+      "destination_role": "DOOR",
+      "destination_xy": [
+        9,
+        0
+      ],
+      "from": "BATTLE_TOWER_BATTLE_ROOM",
+      "ordinal": 1,
+      "reciprocal_event": true,
+      "role": "WARP_CARPET_DOWN",
+      "target": "BATTLE_TOWER_HALLWAY",
+      "target_ordinal": 4,
+      "x": 3,
+      "y": 7
+    },
+    {
+      "destination_role": "DOOR",
+      "destination_xy": [
+        9,
+        0
+      ],
+      "from": "BATTLE_TOWER_BATTLE_ROOM",
+      "ordinal": 2,
+      "reciprocal_event": false,
+      "role": "WARP_CARPET_DOWN",
+      "target": "BATTLE_TOWER_HALLWAY",
+      "target_ordinal": 4,
+      "x": 4,
+      "y": 7
+    }
+  ],
+  "outdoor": {
+    "keys": 121,
+    "status": "BLOCKED",
+    "window": 96
+  },
+  "palette": {
+    "crystal_day_rgb": {
+      "BROWN": [
+        [
+          27,
+          31,
+          27
+        ],
+        [
+          24,
+          18,
+          7
+        ],
+        [
+          20,
+          15,
+          3
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "GRAY": [
+        [
+          27,
+          31,
+          27
+        ],
+        [
+          21,
+          21,
+          21
+        ],
+        [
+          13,
+          13,
+          13
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "GREEN": [
+        [
+          22,
+          31,
+          10
+        ],
+        [
+          12,
+          25,
+          1
+        ],
+        [
+          5,
+          14,
+          0
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "RED": [
+        [
+          27,
+          31,
+          27
+        ],
+        [
+          31,
+          19,
+          24
+        ],
+        [
+          30,
+          10,
+          6
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "ROOF": [
+        [
+          27,
+          31,
+          27
+        ],
+        [
+          15,
+          31,
+          31
+        ],
+        [
+          5,
+          17,
+          31
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "TEXT": [
+        [
+          31,
+          31,
+          16
+        ],
+        [
+          31,
+          31,
+          16
+        ],
+        [
+          14,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "WATER": [
+        [
+          31,
+          31,
+          31
+        ],
+        [
+          8,
+          12,
+          31
+        ],
+        [
+          1,
+          4,
+          31
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "YELLOW": [
+        [
+          27,
+          31,
+          27
+        ],
+        [
+          31,
+          31,
+          7
+        ],
+        [
+          31,
+          16,
+          1
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ]
+    },
+    "crystal_tower_inside_rgb": {
+      "brown": [
+        [
+          26,
+          24,
+          17
+        ],
+        [
+          21,
+          17,
+          7
+        ],
+        [
+          16,
+          13,
+          3
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "gray": [
+        [
+          30,
+          28,
+          26
+        ],
+        [
+          19,
+          19,
+          19
+        ],
+        [
+          13,
+          13,
+          13
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "green": [
+        [
+          18,
+          24,
+          9
+        ],
+        [
+          15,
+          20,
+          1
+        ],
+        [
+          9,
+          13,
+          0
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "red": [
+        [
+          30,
+          28,
+          26
+        ],
+        [
+          31,
+          19,
+          24
+        ],
+        [
+          30,
+          10,
+          6
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "roof": [
+        [
+          5,
+          5,
+          16
+        ],
+        [
+          8,
+          19,
+          28
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          31,
+          31,
+          31
+        ]
+      ],
+      "text": [
+        [
+          31,
+          31,
+          16
+        ],
+        [
+          31,
+          31,
+          16
+        ],
+        [
+          14,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "water (blue)": [
+        [
+          30,
+          28,
+          26
+        ],
+        [
+          15,
+          16,
+          31
+        ],
+        [
+          9,
+          9,
+          31
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "yellow": [
+        [
+          30,
+          28,
+          26
+        ],
+        [
+          31,
+          31,
+          7
+        ],
+        [
+          31,
+          16,
+          1
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ]
+    },
+    "gold_day_rgb": {
+      "BROWN": [
+        [
+          27,
+          31,
+          27
+        ],
+        [
+          24,
+          18,
+          7
+        ],
+        [
+          20,
+          15,
+          3
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "GRAY": [
+        [
+          27,
+          31,
+          27
+        ],
+        [
+          21,
+          21,
+          21
+        ],
+        [
+          13,
+          13,
+          13
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "GREEN": [
+        [
+          22,
+          31,
+          10
+        ],
+        [
+          12,
+          25,
+          1
+        ],
+        [
+          5,
+          14,
+          0
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "RED": [
+        [
+          27,
+          31,
+          27
+        ],
+        [
+          31,
+          19,
+          24
+        ],
+        [
+          30,
+          10,
+          6
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "ROOF": [
+        [
+          27,
+          31,
+          27
+        ],
+        [
+          15,
+          31,
+          31
+        ],
+        [
+          5,
+          17,
+          31
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "TEXT": [
+        [
+          31,
+          31,
+          31
+        ],
+        [
+          31,
+          31,
+          31
+        ],
+        [
+          31,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "WATER": [
+        [
+          31,
+          31,
+          31
+        ],
+        [
+          8,
+          12,
+          31
+        ],
+        [
+          1,
+          4,
+          31
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "YELLOW": [
+        [
+          27,
+          31,
+          27
+        ],
+        [
+          31,
+          31,
+          7
+        ],
+        [
+          31,
+          16,
+          1
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ]
+    },
+    "semantic_gold_priority": "PENDING: pixel/tag matches are candidates, not proof of same material; preserve Gold shared objects and review tower-specific palette"
+  },
+  "reference_sha256": {
+    "crystal/constants/map_constants.asm": "9d1b43a5d25762c7eb8f620d8ec6f507ab86410b03b20fd5c4046d507244da1c",
+    "crystal/data/maps/attributes.asm": "c2f0a0147af31bc7aa5a38845309d78fc8673f889e13a272abb9700216b88def",
+    "crystal/data/maps/blocks.asm": "41b066bfecda242a12a360c257b7902e3813056d933d69723cd6c9281a792b0c",
+    "crystal/data/maps/maps.asm": "183221675217cbb0e36871b57786c80fa731c3cb0c7d24345dfe7d33ec0006cd",
+    "crystal/data/tilesets/battle_tower_inside_collision.asm": "78965f24abaae015952243b7b00bc52247b4acef059f0c164713573ee55e5346",
+    "crystal/data/tilesets/battle_tower_inside_metatiles.bin": "1beb023465038de32dd8338bd885a2ce1fd8e2a8e3b9d37d673c62491f8f4887",
+    "crystal/data/tilesets/battle_tower_outside_collision.asm": "b2f2376fa21482f7ab176eb952f22df3b7d064adcf310b88e4f97c6aec62bb26",
+    "crystal/data/tilesets/battle_tower_outside_metatiles.bin": "37c24026c31cc534db264437ae0e571b59fa4ec17d242bd67f4dda05c4008963",
+    "crystal/data/tilesets/gate_collision.asm": "2495d4702b360e4c2341e05e3ae977f4db40e3b5b283903a73274508335bf9d4",
+    "crystal/data/tilesets/gate_metatiles.bin": "d37be7f5b54915063fd48de900877f9278e2de539badb8d067c6104457ef56b9",
+    "crystal/data/tilesets/johto_collision.asm": "f01ad718e45160f52225973f146502d2df25b13862e671bb9a5f3bd82cb87c4f",
+    "crystal/data/tilesets/johto_metatiles.bin": "4af44f22edf06b8c4dd949c0acfad0a74a05554d63278d8f5791ba0e7bf13017",
+    "crystal/gfx/tilesets/battle_tower_inside.pal": "1f8da04219ac6790ad0e1ff01358a7589e6f96ab8ca60e470a6ba0ea6b724a33",
+    "crystal/gfx/tilesets/battle_tower_inside.png": "0ed3f079d06e255f1cb2c30b5cfbfeb14e7d866eb70dd0a135961407a5fff5b0",
+    "crystal/gfx/tilesets/battle_tower_inside_palette_map.asm": "12b1917db84f90109639126aa6602539295ac73d3ef53974135c11ec10ad18f3",
+    "crystal/gfx/tilesets/battle_tower_outside.png": "1e311d8dfe5df8aa82a3a3b05c8b95d5df3db9e308507f06d9de13f9a1d33708",
+    "crystal/gfx/tilesets/battle_tower_outside_palette_map.asm": "c240fe028ebaa5f8bf92d0084c54e81d05551cc8fd80fc8349c7d2334ad1156d",
+    "crystal/gfx/tilesets/bg_tiles.pal": "83ff1f3f9ab57e9d9cb021acb7689c169a7b1d6ebe78da4a294b8f4f7dc11bed",
+    "crystal/gfx/tilesets/gate.png": "6a709149c3e57f86708944919fb4647b469dd27498a7935efd4976129ccff58b",
+    "crystal/gfx/tilesets/gate_palette_map.asm": "8443c780d4f3a048717e065c382ce314bd616b682e36188781abb55d9bc23f5e",
+    "crystal/gfx/tilesets/johto.png": "1d6ef5d49b5937a1dddeafea52e306544aab210cde10e2e0a7f22d0a6d644f6e",
+    "crystal/gfx/tilesets/johto_palette_map.asm": "4b5e03d4301233d180d1acca89808aefd9dfc7f44c01a1a9fff6319d8536427f",
+    "crystal/maps/BattleTower1F.asm": "7e9e3fabfd6a6f6bf8a5773decf5f52d459af901a60e2d11877261558d073e0f",
+    "crystal/maps/BattleTower1F.blk": "a2489718830ccbdd2ef490b81947ddebbaef6559ff1d21142370cdb777b645a8",
+    "crystal/maps/BattleTowerBattleRoom.asm": "3a2d821dd29a195b022ea55e4c480a2fff5fcf2f7c7a4f42316acb44b537ff96",
+    "crystal/maps/BattleTowerBattleRoom.blk": "145adcc8f6d2cb7b5af7afad808cb5856e02f66d005955efc5d4a08522dbe1e0",
+    "crystal/maps/BattleTowerElevator.asm": "8ed2d5e80e098fde15c4cebbe5cb7bbc552c1cecb3cf21d69604bfb1b60a8688",
+    "crystal/maps/BattleTowerElevator.blk": "e5b10587ba43b87322cb0125444df0fa7efb2226f7fd12c102e85c49840c5775",
+    "crystal/maps/BattleTowerHallway.asm": "e3ce341ccf496903ba7e596ec8f99c48dbdf094b0a5fb0f51dd38b250fedb42a",
+    "crystal/maps/BattleTowerHallway.blk": "a74b286725e494446216766751f79540d3699527918838a843c1516916d1ffe5",
+    "crystal/maps/BattleTowerOutside.asm": "7f1a28e4b00ffe4b35308597c2e6b2cfd3d3804d1c66c252e3e04f3807c6e68c",
+    "crystal/maps/BattleTowerOutside.blk": "a4435db8946a1a6d1d88ab4b26a5a950542c456252b59f45b326a7b3a818ee37",
+    "crystal/maps/NorthSouthGate.blk": "84fea213ad2cd20926551a70174baabfb495e3f150d708b532beba11e84771a2",
+    "crystal/maps/Route40.asm": "e5d347df57203649cc257138e5df352bff08f33405b4a92fc3212229d15d9dd5",
+    "crystal/maps/Route40.blk": "501f3d1cd0fb2947510624dc1a923923b0802981112491502529d202559b189d",
+    "crystal/maps/Route40BattleTowerGate.asm": "80520ae6a6b810f1935f26db4f88461df5c2694bd22fccac3a997cef2c1104c3",
+    "gold/data/tilesets/gate_collision.asm": "e956a27025aba2b7207afd4235e26f754b3d0511973a3f994fa39cf68e51b3af",
+    "gold/data/tilesets/gate_metatiles.bin": "5a80d288f7bbddf7939e61ba2f29ed2cdd5b5def30feb1ff557585dd099a40ad",
+    "gold/data/tilesets/johto_collision.asm": "6c249f0634df7c1daf8dc9be1a9a1f991bcb1f48f32f9885ebc9d2129ce1e33d",
+    "gold/data/tilesets/johto_metatiles.bin": "6b2819162233464b2fe671da41a82ae8a1c65bb9b2ee4393691d896c3708397e",
+    "gold/gfx/tilesets/bg_tiles.pal": "37d320da6d27b5c74dd9c5712941576d90292b352ad93b52cef46a6ccdff00e4",
+    "gold/gfx/tilesets/champions_room.png": "c9bd9d738250f738e78a11dc25dabccb7f17dacc61b2b80aef40330e0810ccfe",
+    "gold/gfx/tilesets/champions_room_palette_map.asm": "f28102ac2867ad447d3eaee106eb8f7e085efaaa4d57cb137b87cb95ff914f15",
+    "gold/gfx/tilesets/facility.png": "123c62b89ca14335b977f8b84a8b7683cf93b6ded2ca825e1f5a5bd74be454d2",
+    "gold/gfx/tilesets/facility_palette_map.asm": "ab6cc12598a19bebb274d506900cac1f4c129544fc5683033c0fc5cc44961454",
+    "gold/gfx/tilesets/gate.png": "af1e4dc436371efc63aa14ea51184369cdb9017ce067fedfa2016a72fd9f3067",
+    "gold/gfx/tilesets/gate_palette_map.asm": "20f08e5d018e4778fda69bea1382eeb0347fdd92747a1367075478aba329eeba",
+    "gold/gfx/tilesets/house.png": "0dd1e94c5d093b9ff6606077fd2f08bf2df6b5e75d0fbbb2f526d90a9180582f",
+    "gold/gfx/tilesets/house_palette_map.asm": "ffaa2f73292de4df12d3693915251092be573c229c45b59c6e6fcd3fa87f73f0",
+    "gold/gfx/tilesets/johto.png": "edfc528b3930157d586e70309a1e3f3b6854e1ced942f424e4e05a4ff1ba9d42",
+    "gold/gfx/tilesets/johto_modern.png": "1317319403ee580ccf4df06b2e083f92df39d8ca43478c4439ce27cdfb57be09",
+    "gold/gfx/tilesets/johto_modern_palette_map.asm": "0e1aa73b7c22280f202ca1da25e7368a31fb500e867d8062ccd2cea0d0d455ec",
+    "gold/gfx/tilesets/johto_palette_map.asm": "8d94945822e772642d8115bc94349124088b8244a1869dcaee4517aedc383ba4",
+    "gold/gfx/tilesets/mart.png": "7f2a09fe36214ea35bbe7b70df56a412348f1e57c06991e11b5bfeea6df6826b",
+    "gold/gfx/tilesets/mart_palette_map.asm": "4bdb30b04faec10f39aafc83bc0d9603342266bef99d8ddd94de9c0729169116",
+    "gold/gfx/tilesets/radio_tower.png": "be2e10950a4a1a99b2848c418e3987131639e62067122eaa7fab900822602336",
+    "gold/gfx/tilesets/radio_tower_palette_map.asm": "bc8a7dd0a9de87fc35d5ba872d6701b453f5d95f02e7d923c9ff2be6a355913d",
+    "gold/maps/NorthSouthGate.blk": "84fea213ad2cd20926551a70174baabfb495e3f150d708b532beba11e84771a2",
+    "gold/maps/Route40.asm": "768b64f32a30c96da0701ccf22a6b8456bdb5eaf51797c6429e893ff5f03911c",
+    "gold/maps/Route40.blk": "968ddf0ea8f39ca55235ad4bedf6670e13b2ee9aee0186ee1d92785e2136b42d"
+  },
+  "route40": {
+    "changes": [
+      {
+        "crystal": 105,
+        "gold": 108,
+        "target_gold_art_collision_equal": true,
+        "x": 1,
+        "y": 0
+      },
+      {
+        "crystal": 105,
+        "gold": 114,
+        "target_gold_art_collision_equal": true,
+        "x": 2,
+        "y": 0
+      },
+      {
+        "crystal": 5,
+        "gold": 114,
+        "target_gold_art_collision_equal": true,
+        "x": 3,
+        "y": 0
+      },
+      {
+        "crystal": 12,
+        "gold": 114,
+        "target_gold_art_collision_equal": true,
+        "x": 4,
+        "y": 0
+      },
+      {
+        "crystal": 13,
+        "gold": 109,
+        "target_gold_art_collision_equal": true,
+        "x": 5,
+        "y": 0
+      },
+      {
+        "crystal": 5,
+        "gold": 113,
+        "target_gold_art_collision_equal": true,
+        "x": 6,
+        "y": 0
+      },
+      {
+        "crystal": 5,
+        "gold": 105,
+        "target_gold_art_collision_equal": true,
+        "x": 7,
+        "y": 0
+      },
+      {
+        "crystal": 105,
+        "gold": 113,
+        "target_gold_art_collision_equal": true,
+        "x": 1,
+        "y": 1
+      },
+      {
+        "crystal": 105,
+        "gold": 113,
+        "target_gold_art_collision_equal": true,
+        "x": 2,
+        "y": 1
+      },
+      {
+        "crystal": 5,
+        "gold": 113,
+        "target_gold_art_collision_equal": true,
+        "x": 3,
+        "y": 1
+      },
+      {
+        "crystal": 24,
+        "gold": 111,
+        "target_gold_art_collision_equal": true,
+        "x": 4,
+        "y": 1
+      },
+      {
+        "crystal": 25,
+        "gold": 114,
+        "target_gold_art_collision_equal": true,
+        "x": 5,
+        "y": 1
+      },
+      {
+        "crystal": 73,
+        "gold": 114,
+        "target_gold_art_collision_equal": true,
+        "x": 6,
+        "y": 1
+      },
+      {
+        "crystal": 73,
+        "gold": 109,
+        "target_gold_art_collision_equal": true,
+        "x": 7,
+        "y": 1
+      },
+      {
+        "crystal": 108,
+        "gold": 104,
+        "target_gold_art_collision_equal": true,
+        "x": 0,
+        "y": 2
+      },
+      {
+        "crystal": 109,
+        "gold": 113,
+        "target_gold_art_collision_equal": true,
+        "x": 1,
+        "y": 2
+      },
+      {
+        "crystal": 105,
+        "gold": 111,
+        "target_gold_art_collision_equal": true,
+        "x": 2,
+        "y": 2
+      },
+      {
+        "crystal": 5,
+        "gold": 114,
+        "target_gold_art_collision_equal": true,
+        "x": 3,
+        "y": 2
+      },
+      {
+        "crystal": 22,
+        "gold": 109,
+        "target_gold_art_collision_equal": true,
+        "x": 4,
+        "y": 2
+      },
+      {
+        "crystal": 30,
+        "gold": 10,
+        "target_gold_art_collision_equal": true,
+        "x": 5,
+        "y": 2
+      },
+      {
+        "crystal": 113,
+        "gold": 104,
+        "target_gold_art_collision_equal": true,
+        "x": 0,
+        "y": 3
+      },
+      {
+        "crystal": 1,
+        "gold": 10,
+        "target_gold_art_collision_equal": true,
+        "x": 3,
+        "y": 3
+      },
+      {
+        "crystal": 114,
+        "gold": 108,
+        "target_gold_art_collision_equal": true,
+        "x": 0,
+        "y": 4
+      },
+      {
+        "crystal": 1,
+        "gold": 88,
+        "target_gold_art_collision_equal": true,
+        "x": 3,
+        "y": 4
+      },
+      {
+        "crystal": 1,
+        "gold": 53,
+        "target_gold_art_collision_equal": true,
+        "x": 4,
+        "y": 4
+      },
+      {
+        "crystal": 1,
+        "gold": 69,
+        "target_gold_art_collision_equal": true,
+        "x": 8,
+        "y": 4
+      },
+      {
+        "crystal": 10,
+        "gold": 118,
+        "target_gold_art_collision_equal": true,
+        "x": 2,
+        "y": 5
+      },
+      {
+        "crystal": 1,
+        "gold": 121,
+        "target_gold_art_collision_equal": true,
+        "x": 3,
+        "y": 5
+      },
+      {
+        "crystal": 1,
+        "gold": 53,
+        "target_gold_art_collision_equal": true,
+        "x": 4,
+        "y": 5
+      },
+      {
+        "crystal": 1,
+        "gold": 53,
+        "target_gold_art_collision_equal": true,
+        "x": 5,
+        "y": 5
+      },
+      {
+        "crystal": 69,
+        "gold": 1,
+        "target_gold_art_collision_equal": true,
+        "x": 7,
+        "y": 5
+      },
+      {
+        "crystal": 1,
+        "gold": 53,
+        "target_gold_art_collision_equal": true,
+        "x": 5,
+        "y": 6
+      },
+      {
+        "crystal": 1,
+        "gold": 53,
+        "target_gold_art_collision_equal": true,
+        "x": 6,
+        "y": 6
+      },
+      {
+        "crystal": 1,
+        "gold": 53,
+        "target_gold_art_collision_equal": true,
+        "x": 7,
+        "y": 6
+      }
+    ],
+    "crystal_rock_xy": [
+      [
+        7,
+        11
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "new_floor": 146,
+    "new_water": 430,
+    "old_floor": 133,
+    "old_floor_or_water_role_changed": [
+      [
+        3,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        13,
+        0
+      ],
+      [
+        14,
+        0
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        14,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        10
+      ],
+      [
+        11,
+        10
+      ],
+      [
+        14,
+        10
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        5,
+        11
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        7,
+        11
+      ],
+      [
+        8,
+        11
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        13,
+        12
+      ],
+      [
+        14,
+        12
+      ],
+      [
+        15,
+        12
+      ],
+      [
+        10,
+        13
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        13,
+        13
+      ],
+      [
+        14,
+        13
+      ],
+      [
+        15,
+        13
+      ]
+    ],
+    "old_rock_xy": [
+      [
+        12,
+        8
+      ],
+      [
+        11,
+        7
+      ],
+      [
+        13,
+        6
+      ]
+    ],
+    "old_water": 466,
+    "status": "NO_LIVE_CHANGE"
+  },
+  "schema": "ref410a-battle-tower-offline-v1",
+  "status": "BLOCKED_NO_LIVE_ACTIVATION"
+}

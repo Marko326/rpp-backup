@@ -138,9 +138,9 @@ def audit(root=ROOT,reference=None):
     fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()
     require(re.findall(r'^DEF JOHTO_WILLS_ROOM_LOCAL_ID EQU (\d+)',fixed,re.M)==['216'],'Will fixed ID drift')
     ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text())
-    require(len(ids)==226 and ids.get(215)==94 and ids.get(216)==95 and ids.get(217)==96,'Will/Koga active slot drift')
+    require(len(ids)==229 and ids.get(215)==94 and ids.get(216)==95 and ids.get(217)==96,'Will/Koga active slot drift')
     routes=registered_routes((root/'engine/johto_pilot_runtime.asm').read_text())
-    require(len(routes)==768 and len(set(routes))==768 and f'MAP_REGION_JOHTO,{LOBBY},3,MAP_REGION_JOHTO,{WILL}' in routes,'Will/Koga Warp drift')
+    require(len(routes)==779 and len(set(routes))==779 and f'MAP_REGION_JOHTO,{LOBBY},3,MAP_REGION_JOHTO,{WILL}' in routes,'Will/Koga Warp drift')
     main=(root/'main.asm').read_text()
     require(str(STAGE) not in main,'premature Will runtime include')
     return c

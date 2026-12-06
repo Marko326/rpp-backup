@@ -307,7 +307,7 @@ def audit(root: Path, gold_root: Path) -> dict:
     # exact role grid and expected Gold WATER cardinality are all present.
     west = (root / 'data/johto_west_sea_runtime_299.asm').read_text(encoding='utf8')
     west_contracts = (
-        ('Route40', 'JOHTO_ROUTE_40_LOCAL_ID', 466),
+        ('Route40', 'JOHTO_ROUTE_40_LOCAL_ID', 430),
         ('Route41', 'JOHTO_ROUTE_41_LOCAL_ID', 1699),
         ('CianwoodCity', 'JOHTO_CIANWOOD_CITY_LOCAL_ID', 519),
     )

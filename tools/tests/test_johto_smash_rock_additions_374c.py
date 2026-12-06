@@ -12,7 +12,7 @@ def test_current_project_passes():
 
 def test_missing_route40_rock_detected():
     src = (ROOT / ROUTE).read_text()
-    assert audit(ROOT, {ROUTE: src.replace('object SPRITE_SMASHABLE_ROCK, 13, 6,', 'object SPRITE_BOULDER, 13, 6,')})
+    assert audit(ROOT, {ROUTE: src.replace('object SPRITE_SMASHABLE_ROCK, 7, 8,', 'object SPRITE_BOULDER, 13, 6,')})
 
 
 def test_wrong_gold_coordinate_detected():
@@ -42,7 +42,7 @@ def test_common_quake_guard_removed_detected():
 
 def test_wrong_land_role_detected():
     roles = bytearray((ROOT / ROUTE_ROLES).read_bytes())
-    roles[8 * 20 + 12] = 1
+    roles[11 * 20 + 7] = 1
     assert audit(ROOT, {ROUTE_ROLES: bytes(roles)})
 
 

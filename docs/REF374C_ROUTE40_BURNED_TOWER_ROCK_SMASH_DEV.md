@@ -47,3 +47,8 @@
 ## 交付约定
 
 本阶段按最高优先级 `RPP_PROJECT_CONTEXT/03_PROJECT_REQUIREMENTS.txt` 只提供一个 ZIP：01 增量（已应用 REF-374B → REF-374C）、02 累计全量（正式 REF-373 HEAD → REF-374C）；**两份互斥，不能叠加**。不提前准备清理反向补丁或提交日志，不 Commit/Push、不擅自 ROM 构建。
+
+
+## REF-410E exception
+
+Route40 now follows Crystal object coordinates: (7,11), (6,9), (7,8). The sprite, movement codec and Gold Rock Smash handling remain unchanged. Other maps in this historical note retain their recorded Gold coordinates.

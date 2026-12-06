@@ -97,7 +97,7 @@ class CoverageTests(unittest.TestCase):
             'Route38': (0, 'NO_WATER'),
             'Route39': (0, 'NO_WATER'),
             'OlivineCity': (406, 'REGISTERED'),
-            'Route40': (466, 'REGISTERED'),
+            'Route40': (430, 'REGISTERED'),
             'Route41': (1699, 'REGISTERED'),
             'CianwoodCity': (519, 'REGISTERED'),
             'Route42EcruteakGate': (0, 'NO_WATER'),

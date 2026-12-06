@@ -60,8 +60,8 @@ def audit(root=ROOT,reference=None):
         ix=GoldCollisionIndex(gold)
         for host,x,y,*_ in DOORS:
             name='AzaleaTown';require(ix.role_at(name,x,y)=='DOOR' and ix.role_at(name,x,y+1)=='FLOOR','Gold door and landing')
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==226 and all(ids.get(i)==188+j for j,(_,_,i,*_) in enumerate(MAPS)),'active roster')
-    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==768,'global route inventory');expected=set();steps=0;cells=0
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==229 and all(ids.get(i)==188+j for j,(_,_,i,*_) in enumerate(MAPS)),'active roster')
+    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==779,'global route inventory');expected=set();steps=0;cells=0
     outdoor=(root/'data/johto_south_runtime.asm').read_text();city=objects(outdoor,'JohtoSouthAzaleaTownRuntimeObjects');require(city[:5]==[(10,2,2),(11,2,3),(9,15,0),(7,31,0),(15,10,0)],'old Azalea warp ordinals');require(len(city)==8,'outdoor object count')
     south=(root/'engine/johto_south_portals.asm').read_text()
     # Trace actual southern dispatcher instructions over the entire town, not just selected door cells.

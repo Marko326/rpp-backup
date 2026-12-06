@@ -306,7 +306,7 @@ def audit(root=ROOT, reference=None):
     fixed=(root/'constants/johto_fixed_map_ids.asm').read_text(); pilot=(root/'engine/johto_pilot_runtime.asm').read_text()
     ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text())
     rr=registered_routes(pilot)
-    require(len(ids)==226 and len(rr)==len(set(rr))==768,'live roster/routes changed')
+    require(len(ids)==229 and len(rr)==len(set(rr))==779,'live roster/routes changed')
     for name in json.loads(sources['source/events.json']):
         if name.endswith(('_ITEM_ROOM','_WORD_ROOM')):
             require('JOHTO_'+name+'_LOCAL_ID' not in fixed and 'JOHTO_'+name+'_LOCAL_ID' not in pilot,'unreviewed live activation '+name)

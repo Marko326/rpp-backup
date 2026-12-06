@@ -20,7 +20,7 @@ except ImportError:
     from tools.johto_gold_door_audit import GoldCollisionIndex
 
 MAPS = (
-    ("Route40", "JOHTO_ROUTE_40_LOCAL_ID", "JOHTO_ROUTE_40", 27, 10, 18, 466, "JohtoRoute40"),
+    ("Route40", "JOHTO_ROUTE_40_LOCAL_ID", "JOHTO_ROUTE_40", 27, 10, 18, 430, "JohtoRoute40"),
     ("Route41", "JOHTO_ROUTE_41_LOCAL_ID", "JOHTO_ROUTE_41", 28, 25, 27, 1699, "JohtoRoute41"),
     ("CianwoodCity", "JOHTO_CIANWOOD_CITY_LOCAL_ID", "JOHTO_CIANWOOD_CITY", 29, 15, 27, 519, "JohtoCianwoodCity"),
 )
@@ -243,7 +243,7 @@ def _core(root: Path, gold_root: Path, reference_root: Path,
            "Route40/41 remain sealed; Cianwood only Gold center door #3 open")
         ck("route41_no_signs", re.search(r"db 0\s+db 0\s*$", r41_obj.strip()) is not None)
         ck("route40_sign_object_exact",
-           re.search(r"db 1\s+db 8, 16, 1\s+db 0\s*$", r40_obj.strip()) is not None,
+           re.search(r"db 1\s+db 10, 14, 1\s+db 0\s*$", r40_obj.strip()) is not None,
            "Gold route sign at x16/y8; no trainer objects")
         ck("cianwood_sign_objects_exact",
            all(row in cw_obj for row in ("db 34, 20, 1", "db 45, 7, 2", "db 43, 24, 3",

@@ -1,0 +1,315 @@
+{
+  "outside_original_slots": 121,
+  "outside_static_slots": 96,
+  "outdoor_palette": "Gold DAY with Route40 roof",
+  "route40": {
+    "changes": [
+      {
+        "x": 3,
+        "y": 0,
+        "gold": 114,
+        "crystal": 5
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "gold": 114,
+        "crystal": 12
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "gold": 109,
+        "crystal": 13
+      },
+      {
+        "x": 6,
+        "y": 0,
+        "gold": 113,
+        "crystal": 5
+      },
+      {
+        "x": 7,
+        "y": 0,
+        "gold": 105,
+        "crystal": 5
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "gold": 113,
+        "crystal": 5
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "gold": 111,
+        "crystal": 24
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "gold": 114,
+        "crystal": 25
+      },
+      {
+        "x": 6,
+        "y": 1,
+        "gold": 114,
+        "crystal": 73
+      },
+      {
+        "x": 7,
+        "y": 1,
+        "gold": 109,
+        "crystal": 73
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "gold": 114,
+        "crystal": 5
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "gold": 109,
+        "crystal": 22
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "gold": 10,
+        "crystal": 30
+      }
+    ],
+    "water_cells": 466,
+    "rocks": [
+      [
+        11,
+        7
+      ],
+      [
+        12,
+        8
+      ],
+      [
+        13,
+        6
+      ]
+    ],
+    "door": [
+      9,
+      5
+    ],
+    "approach": [
+      9,
+      6
+    ],
+    "reachable_east_lanes": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "old_floor_now_blocked": [
+      [
+        6,
+        0
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        13,
+        0
+      ],
+      [
+        14,
+        0
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        14,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        8,
+        4
+      ]
+    ],
+    "candidate_sha256": "993785b4ee15687c375e1281469ef588002885782f6ae0103a2f839888ee9b5e",
+    "status": "HISTORICAL_410B_LOCALIZED_CANDIDATE_NOT_RUNTIME"
+  },
+  "lobby_static_slots": 62,
+  "assets": {
+    "Outside.meta.bin": "a1d72b80c5e382eaeb261c0b1a70c4ee926e55f6be676b99dc538858ed89e74b",
+    "Lobby.palette.asm": "aaddbfe02d19c4a60487dccc928d3e545c17627a6bdfd73f2df8ef338bec8d3a",
+    "Route40.roles.bin": "ac6724784fb58f5bcb66ee646a2b95dacba71d594698dd292599254ac7cbea4b",
+    "Outside.gfx.bin": "b5c532cc908a93a2597255801bf27dfd84892d15c5777b755d7d76f47e6d0fa5",
+    "Route40.runtime.blk": "501f3d1cd0fb2947510624dc1a923923b0802981112491502529d202559b189d",
+    "Outside.roles.bin": "369fc4677ec5a5066c756dd128cef781532b58124597163dba4c40098e17919c",
+    "Outside.palette.asm": "52c9cd94ec8f6f57e53256c75bd22bdfc7d4823947378e66d2a0020a48d0e02d",
+    "Lobby.gfx.bin": "24d3f708107e6655a2b05424ae9fbfa08f80321ff850af3dcad1568dcda0d928",
+    "Gate.roles.bin": "97f521b76546ce3bcf5416f01de20655fe926fdd49e4e18354555a78a1eda03e",
+    "Lobby.meta.bin": "f042b046c339645f96d3160bbb2f57fe82b3c4deb8a3e41f4def8f88cd315a56",
+    "Lobby.roles.bin": "b3c65bebf2bb1b94854ba949acaaa45024f98dfc72f20a1283ecb9104ce8288a",
+    "Route40BattleTowerGate.crystal.blk": "84fea213ad2cd20926551a70174baabfb495e3f150d708b532beba11e84771a2",
+    "BattleTowerOutside.crystal.blk": "a4435db8946a1a6d1d88ab4b26a5a950542c456252b59f45b326a7b3a818ee37",
+    "BattleTower1F.crystal.blk": "a2489718830ccbdd2ef490b81947ddebbaef6559ff1d21142370cdb777b645a8"
+  },
+  "facade_410d": {
+    "policy": "architectural_bands_410d",
+    "slots": 96,
+    "original_slots": 121,
+    "changed_tile_positions": 156,
+    "changed_metatile_ids": [
+      8,
+      9,
+      11,
+      14,
+      15,
+      18,
+      21,
+      23,
+      26,
+      27
+    ],
+    "gold_water_rgb": [
+      [
+        31,
+        31,
+        31
+      ],
+      [
+        8,
+        12,
+        31
+      ],
+      [
+        1,
+        4,
+        31
+      ],
+      [
+        7,
+        7,
+        7
+      ]
+    ],
+    "gold_roof_rgb": [
+      [
+        27,
+        31,
+        27
+      ],
+      [
+        15,
+        10,
+        31
+      ],
+      [
+        7,
+        5,
+        15
+      ],
+      [
+        7,
+        7,
+        7
+      ]
+    ],
+    "assets": {
+      "Outside.gfx.bin": "b5c532cc908a93a2597255801bf27dfd84892d15c5777b755d7d76f47e6d0fa5",
+      "Outside.meta.bin": "a1d72b80c5e382eaeb261c0b1a70c4ee926e55f6be676b99dc538858ed89e74b",
+      "Outside.palette.asm": "52c9cd94ec8f6f57e53256c75bd22bdfc7d4823947378e66d2a0020a48d0e02d"
+    }
+  },
+  "route40_410e": {
+    "layout": "Crystal Route40 full 180 metatiles",
+    "changed_metatiles_vs_Gold": 34,
+    "water_cells": 430,
+    "smashable_rocks_xy": [
+      [
+        7,
+        11
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "sign_xy": [
+      14,
+      10
+    ],
+    "hidden_item_xy": [
+      7,
+      8
+    ],
+    "hidden_item_runtime": "DEFERRED: overlaps Crystal rock at (7,8); requires post-smash item event implementation",
+    "npc_events": "DEFERRED: Crystal NPC/trainer scripts and event flags not yet integrated",
+    "graphics_policy": "Gold Johto graphics/palette/collision; all 34 changed Crystal metatiles verified byte-identical in Gold/Crystal metatile definitions and art",
+    "status": "CURRENT_RUNTIME"
+  }
+}

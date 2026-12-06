@@ -3198,6 +3198,39 @@
       "source_reference": "data/johto_cianwood_stage/seer409c_contract.json",
       "audit_test_file": "tools/tests/test_ref409c_seer.py",
       "audit_test_function": "test_live_seer"
+    },
+    {
+      "stable_id": 226,
+      "map": "JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "410C exact door UP + DOWN arrival, carpets collision-only and paired lanes; no elevator Warp.",
+      "source_reference": "data/johto_battle_tower_stage/runtime/manifest.json",
+      "audit_test_file": "tools/tests/test_ref410c_tower.py",
+      "audit_test_function": "test_live_tower"
+    },
+    {
+      "stable_id": 227,
+      "map": "JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID",
+      "bike_policy": "OUTDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "410C exact door UP + DOWN arrival, carpets collision-only and paired lanes; no elevator Warp.",
+      "source_reference": "data/johto_battle_tower_stage/runtime/manifest.json",
+      "audit_test_file": "tools/tests/test_ref410c_tower.py",
+      "audit_test_function": "test_live_tower"
+    },
+    {
+      "stable_id": 228,
+      "map": "JOHTO_BATTLE_TOWER_1F_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "410C exact door UP + DOWN arrival, carpets collision-only and paired lanes; no elevator Warp.",
+      "source_reference": "data/johto_battle_tower_stage/runtime/manifest.json",
+      "audit_test_file": "tools/tests/test_ref410c_tower.py",
+      "audit_test_function": "test_live_tower"
     }
   ],
   "approved_route_groups": [
@@ -6667,6 +6700,90 @@
           "from": "JOHTO_POKE_SEERS_HOUSE_LOCAL_ID",
           "ordinal": 1,
           "to": "JOHTO_CIANWOOD_CITY_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "crystal_battle_tower_410c",
+      "audit_test_file": "tools/tests/test_ref410c_tower.py",
+      "audit_test_function": "test_live_tower",
+      "rows": [
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ROUTE_40_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ROUTE_40_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_ROUTE_40_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_BATTLE_TOWER_1F_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_BATTLE_TOWER_1F_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_BATTLE_TOWER_1F_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_BATTLE_TOWER_1F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID"
         }
       ]
     }

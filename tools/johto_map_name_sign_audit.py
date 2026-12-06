@@ -18,6 +18,8 @@ CONTRACT = 'tools/johto_map_name_sign_contracts.json'
 # A location card can use the host city while the physical room popup uses its
 # own name. Keep these exceptions explicit: never permit an arbitrary mismatch.
 TOWN_MAP_HOST_EXCEPTIONS = {
+ 'JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID': ('Battle Tower', 'Route 40'),
+ 'JOHTO_BATTLE_TOWER_1F_LOCAL_ID': ('Battle Tower', 'Route 40'),
  'JOHTO_POKE_SEERS_HOUSE_LOCAL_ID': ("Poke Seer's House", "Cianwood City"),
  'JOHTO_GOLDENROD_DEPT_STORE_ROOF_LOCAL_ID': ('Dept Store Roof', 'Goldenrod City'),'JOHTO_EARLS_POKEMON_ACADEMY_LOCAL_ID': ('Pokemon Academy', 'Violet City'),
  'JOHTO_CHARCOAL_KILN_LOCAL_ID': ('Charcoal Kiln', 'Azalea Town'),

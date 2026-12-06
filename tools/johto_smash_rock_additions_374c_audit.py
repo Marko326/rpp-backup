@@ -21,7 +21,7 @@ VERSION = 'data/game_version.asm'
 ROUTE_ROLES = 'maps/johto_pilot/Route40.roles.bin'
 TOWER_ROLES = 'maps/johto_pilot/BurnedTower1F.gold_roles.bin'
 ORIGINAL = {
-    ROUTE: [(12, 8), (11, 7), (13, 6)],
+    ROUTE: [(7, 11), (6, 9), (7, 8)],
     TOWER: [(4, 3), (16, 13)],
 }
 OBJECT_RE = re.compile(
@@ -60,7 +60,7 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None,
 
     for path, source, symbol, end, expected, marker, fallback, role_path, w, h, text_id in (
         (ROUTE, route, 'JohtoRoute40RuntimeObjects::', 'JohtoRoute41RuntimeObjects::', ORIGINAL[ROUTE],
-         'db 3 ; REF-374C: Gold Route40 breakable rocks', 'dw JohtoRoute40SmashRockText374C', ROUTE_ROLES, 20, 36, '$2'),
+         'db 3 ; Crystal Route40 rock positions, retain Gold smashable-rock object', 'dw JohtoRoute40SmashRockText374C', ROUTE_ROLES, 20, 36, '$2'),
         (TOWER, tower, 'JohtoBurnedTower1FRuntimeObjects::', '; Original Gold 16x16 role grid:', ORIGINAL[TOWER],
          'db 2 ; Gold breakable rocks only', 'dw JohtoBurnedTower1FSmashRockText374C', TOWER_ROLES, 20, 18, '$1'),
     ):
@@ -81,8 +81,8 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None,
                 require(grid[y * w + x] == 0, path + f' Gold rock at {(x,y)} no longer on FLOOR')
 
     route_obj = segment(route, 'JohtoRoute40RuntimeObjects::', 'JohtoRoute41RuntimeObjects::')
-    require('db 0 ; Route40 has no warp object' in route_obj and 'db 1 ; existing Gold sign' in route_obj and
-            'db 8, 16, 1' in route_obj, 'Route40 original warp/sign contract changed')
+    require('db 1 ; Crystal Battle Tower entrance' in route_obj and 'db 1 ; Crystal Route40 sign position' in route_obj and
+            'db 10, 14, 1' in route_obj, 'Route40 Crystal entrance/sign position contract changed')
     tower_obj = segment(tower, 'JohtoBurnedTower1FRuntimeObjects::', '; Original Gold 16x16 role grid:')
     require('db 14 ; Gold order:' in tower_obj and len(re.findall(r'JOHTO_REGISTERED_WARP_SELECTOR', tower_obj)) == 14,
             'Burned Tower original 14 warp ordinals changed')

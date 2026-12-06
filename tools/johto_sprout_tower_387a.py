@@ -62,7 +62,7 @@ def check(root=ROOT, reference=None, override=None):
     require(re.search(r'^\s*cp JOHTO_ROUTE_31_LOCAL_ID\n\s*jp z, \.route31$',gate,re.M),
             'Route31 gate long branch required')
     ids=active_ids(text('data/johto_stable_id_slots.asm'))
-    require(len(ids)==226 and [ids.get(m[2]) for m in MAPS]==[109,110,111],'tower slots')
+    require(len(ids)==229 and [ids.get(m[2]) for m in MAPS]==[109,110,111],'tower slots')
     routes=registered_routes(pilot)
     expected=['MAP_REGION_JOHTO,JOHTO_VIOLET_CITY_LOCAL_ID,3,MAP_REGION_JOHTO,JOHTO_SPROUT_TOWER_1F_LOCAL_ID']
     for sym,name,ident,*_ in MAPS:
@@ -83,7 +83,7 @@ def check(root=ROOT, reference=None, override=None):
             require(trace_arrival(pilot,text('data/johto_vertical_gate_runtime_314.asm'),text('constants/johto_fixed_map_ids.asm')+'\n'+text('constants/region_map_constants.asm'),f'JOHTO_{sym}_LOCAL_ID',x,y)==0,'ladder/carpet arrival must stand still')
         require(rows==want,'runtime warp coordinates or ordinal '+name)
         require(f'INCBIN "{STAGE}/{name}.gold.blk"' in runtime and f'INCBIN "{STAGE}/{name}.gold_roles.bin"' in runtime,'runtime geometry binding')
-    require(len(routes)==768 and set(r for r in routes if 'SPROUT_TOWER' in r)==set(expected),'tower route inventory')
+    require(len(routes)==779 and set(r for r in routes if 'SPROUT_TOWER' in r)==set(expected),'tower route inventory')
     require(trace_arrival(pilot,text('data/johto_vertical_gate_runtime_314.asm'),text('constants/johto_fixed_map_ids.asm')+'\n'+text('constants/region_map_constants.asm'),'JOHTO_VIOLET_CITY_LOCAL_ID',23,5)==1,'city door arrival')
     require('db 5, 23, 0, JOHTO_REGISTERED_WARP_SELECTOR' in text('data/johto_pilot_map_headers.asm'),'Violet door object')
     require('cp JOHTO_TOWER\n    jp z, .shore' in text('engine/johto_violet_field_skills.asm'),'Surf denial')

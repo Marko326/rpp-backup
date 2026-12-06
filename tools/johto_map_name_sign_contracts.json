@@ -1590,6 +1590,26 @@
       "parent_map_id": "JOHTO_CIANWOOD_CITY_LOCAL_ID",
       "name": "Poke Seer's House",
       "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID",
+      "role": "neutral",
+      "town_map_name": "Route 40",
+      "neutral_reason": "Tower gate is a transit map."
+    },
+    {
+      "id": "JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID",
+      "role": "named",
+      "name": "Battle Tower",
+      "town_map_name": "Route 40",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_BATTLE_TOWER_1F_LOCAL_ID",
+      "role": "named",
+      "name": "Battle Tower",
+      "town_map_name": "Route 40",
+      "floor_tag": "0"
     }
   ]
 }

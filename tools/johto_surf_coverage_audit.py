@@ -155,6 +155,9 @@ def read_active_maps(root: Path) -> list[dict]:
     goldenrod401 = root/'data/johto_goldenrod_city_stage/runtime.asm'
     if goldenrod401.is_file():
         labels.update(dict(re.findall(r'(?m)^(Johto\w+RuntimeBlocks)::\s*INCBIN\s+"(data/johto_goldenrod_city_stage/\w+\.gold\.blk)"',goldenrod401.read_text())))
+    tower410c = root/'data/johto_battle_tower_stage/runtime/runtime.asm'
+    if tower410c.is_file():
+        labels.update(dict(re.findall(r'(?m)^(Johto\w+(?:Runtime|Crystal)Blocks)::\s*INCBIN\s+"(data/johto_battle_tower_stage/runtime/\w+\.crystal\.blk)"', tower410c.read_text())))
     section = src.split('JohtoPilotSourceRecords::' , 1)[-1].split('JohtoPilotSourceRecordsEnd::', 1)[0]
     rows = re.findall(r'(?m)^\s*db\s+MAP_REGION_JOHTO\s*,\s*(JOHTO_\w+_LOCAL_ID)\s*,[^\n]*\n\s*dw\s+(\w+)', section)
     if len(rows) != count:
@@ -201,6 +204,9 @@ def read_active_maps(root: Path) -> list[dict]:
 def reference_cells(root, item, gold):
     if not item['source_asset'].endswith('.crystal.blk'):
         return gold.cells(item['map'])
+    if item['source_asset'].startswith('data/johto_battle_tower_stage/runtime/'):
+        from johto_battle_tower_410c import reference_cells as tower_cells
+        return tower_cells(root, item['map'])
     if item['map'] == 'PokeSeersHouse':
         from johto_seer_409c import reference_cells as seer_cells
         return seer_cells(root)

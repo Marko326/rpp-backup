@@ -102,7 +102,7 @@ def audit(root, reference=None):
     fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()
     require(re.findall(rf'^DEF JOHTO_{SYMBOL}_LOCAL_ID EQU (\d+)',fixed,re.M)==['215'],'fixed ID drift')
     ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text())
-    require(ids.get(ID)==94 and len(ids)==226,'lobby active slot mismatch')
+    require(ids.get(ID)==94 and len(ids)==229,'lobby active slot mismatch')
     routes=registered_routes((root/'engine/johto_pilot_runtime.asm').read_text())
     lobby='JOHTO_'+SYMBOL+'_LOCAL_ID'; route='JOHTO_ROUTE_23_LOCAL_ID'
     expected={f'MAP_REGION_JOHTO,{src},{i},MAP_REGION_JOHTO,{dst}' for src,dst in ((lobby,route),(route,lobby)) for i in (0,1)}

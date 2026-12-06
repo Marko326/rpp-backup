@@ -96,8 +96,8 @@ def audit(root=ROOT,reference=None):
         for (k,*_),(x,y,o,a) in zip(MAPS,DOORS):
             require(re.search(rf'warp_event\s+{x},\s*{y},\s*{k},\s*{a+1}\b',source),'Gold city Warp '+k)
             require(ix.role_at('EcruteakCity',x,y)=='DOOR' and ix.role_at('EcruteakCity',x,y+1)=='FLOOR','Gold city door/landing '+k)
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==226 and all(ids.get(i)==200+j for j,(_,_,i,*_) in enumerate(MAPS)),'active roster')
-    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==768,'route inventory')
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==229 and all(ids.get(i)==200+j for j,(_,_,i,*_) in enumerate(MAPS)),'active roster')
+    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==779,'route inventory')
     city=objects((root/'data/johto_corridor_runtime_294.asm').read_text(),'JohtoEcruteakRuntimeObjects');require(city==OLD_OBJECTS+[(y,x,a) for x,y,o,a in DOORS],'preserve eleven old objects and new exact ordinals')
     table=(root/'data/johto_cherrygrove_stage/runtime.asm').read_text().rsplit('\n.doors\n',1)[1]
     require(re.findall(r'^\s*db '+CITY+r', (\d+), (\d+)\s*$',table,re.M)==[(str(x),str(y)) for x,y,*_ in DOORS],'exact city door matcher')
