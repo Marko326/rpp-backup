@@ -944,6 +944,11 @@ JohtoRegisteredWarpRoutes::
     db MAP_REGION_JOHTO, JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_ROUTE_36_NATIONAL_PARK_GATE_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_ROUTE_35_NATIONAL_PARK_GATE_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_ROUTE_35_NATIONAL_PARK_GATE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_6F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_ROOF_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_ROOF_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_6F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_CIANWOOD_CITY_LOCAL_ID, 6, MAP_REGION_JOHTO, JOHTO_POKE_SEERS_HOUSE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_POKE_SEERS_HOUSE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_CIANWOOD_CITY_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_POKE_SEERS_HOUSE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_CIANWOOD_CITY_LOCAL_ID
 JohtoRegisteredWarpRoutesEnd::
 DEF JOHTO_REGISTERED_WARP_COUNT EQU (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) / JOHTO_REGISTERED_WARP_RECORD_BYTES
 ASSERT (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) % JOHTO_REGISTERED_WARP_RECORD_BYTES == 0
@@ -1481,6 +1486,8 @@ JohtoPilotMapProfiles::
     johto_map_profile 0, 39, MUSIC_CITIES1, 0 ; slot221 BLACKTHORN_MART
     johto_map_profile 0, 39, MUSIC_CITIES1, 0 ; slot222 MOVE_DELETERS_HOUSE
     johto_map_profile 1, 18, MUSIC_SAFARI_ZONE, 0 ; slot223 contest park
+    johto_map_profile 0, 15, MUSIC_CITIES1, 0 ; slot224 GOLDENROD_DEPT_STORE_ROOF
+    johto_map_profile 0, 31, MUSIC_CITIES1, 0 ; slot225 POKE_SEERS_HOUSE
 JohtoPilotMapProfilesEnd::
 ASSERT JohtoPilotMapProfilesEnd - JohtoPilotMapProfiles == NUM_JOHTO_ACTIVE_MAPS * JOHTO_MAP_PROFILE_BYTES
 
@@ -1788,6 +1795,8 @@ JohtoPilotIsClosedOutdoorEdge::
     jp z, JohtoNewBarkEdgeGateway397A
     cp JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID
     jp z, JohtoNewBarkEdgeGateway397A
+    cp JOHTO_POKE_SEERS_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkEdgeGateway397A
     cp JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID
     jp z, JohtoNewBarkEdgeGateway397A
     cp JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID
@@ -1854,6 +1863,8 @@ JohtoPilotIsClosedOutdoorEdge::
     cp JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID + 1
     jp c, JohtoShipEdgeGateway395A
 .notShip395A
+    cp JOHTO_GOLDENROD_DEPT_STORE_ROOF_LOCAL_ID
+    jp z, JohtoDeptEdgeGateway394A
     cp JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID
     jr c, .notDept394A
     cp JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID + 1
@@ -2723,6 +2734,8 @@ JohtoPilotGateArrivalStep::
     ret z
     cp JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID
     ret z
+    cp JOHTO_POKE_SEERS_HOUSE_LOCAL_ID
+    ret z
     cp JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID
     ret z
     cp JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID
@@ -2798,6 +2811,8 @@ JohtoPilotGateArrivalStep::
     cp JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID + 1
     jp c, .shipArrival395A
 .notShip395A
+    cp JOHTO_GOLDENROD_DEPT_STORE_ROOF_LOCAL_ID
+    jp z, .deptRoofArrival409A
     cp JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID
     jr c, .notDept394A
     cp JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID
@@ -3412,11 +3427,26 @@ JohtoPilotGateArrivalStep::
 ; Reused by the Warp executor with matching target coordinate AFTER step.
 ; Never weakens neighbouring scenery or Kanto collision.
 
+.deptRoofArrival409A
+    ld a, [wYCoord]
+    cp 1
+    ret nz
+    ld a, [wXCoord]
+    cp 13
+    jp z, .down
+    ret
 .deptStairs394A
     ld a, [wYCoord]
     and a
     ret nz
     ld a, [wXCoord]
+    cp 13
+    jr nz, .deptOtherStairs409A
+    ld a, [wCurLocalMapID]
+    cp JOHTO_GOLDENROD_DEPT_STORE_6F_LOCAL_ID
+    jp z, .down
+    ret
+.deptOtherStairs409A
     cp 2
     jp z, .down
     cp 15
@@ -3633,6 +3663,13 @@ JohtoPilotGateArrivalStep::
     jp z, .down
     jr .gymCityReload4396A
 .cianwoodNewDoors404A
+    cp 17
+    jr nz, .cianwoodOldDoors409C
+    ld a, [wXCoord]
+    cp 5
+    jp z, .down
+    jr .gymCityReload4396A
+.cianwoodOldDoors409C
     cp 41
     jr nz, .cianwoodPhoto404A
     ld a, [wXCoord]
@@ -3939,6 +3976,8 @@ JohtoPilotGateDoorApproachAllowed::
     jp z, .gymNoApproach396A
     cp JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID
     jp z, .gymNoApproach396A
+    cp JOHTO_POKE_SEERS_HOUSE_LOCAL_ID
+    jp z, .gymNoApproach396A
     cp JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID
     jp z, .gymNoApproach396A
     cp JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID
@@ -4069,6 +4108,8 @@ JohtoPilotGateDoorApproachAllowed::
     cp JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID + 1
     jp c, .shipNoApproach395A
 .notShip395A
+    cp JOHTO_GOLDENROD_DEPT_STORE_ROOF_LOCAL_ID
+    ret z
     cp JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID
     jr c, .notDept394A
     cp JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID + 1
@@ -4517,6 +4558,8 @@ JohtoPilotGateDoorWarpMatched::
     jp z, JohtoNewBarkModeGateway397A
     cp JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID
     jp z, JohtoNewBarkModeGateway397A
+    cp JOHTO_POKE_SEERS_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkModeGateway397A
     cp JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID
     jp z, JohtoNewBarkModeGateway397A
     cp JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID
@@ -4647,6 +4690,8 @@ JohtoPilotGateDoorWarpMatched::
     cp JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID + 1
     jp c, JohtoShipModeGateway395A
 .notShip395A
+    cp JOHTO_GOLDENROD_DEPT_STORE_ROOF_LOCAL_ID
+    jp z, JohtoDeptModeGateway394A
     cp JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID
     jr c, .notDept394A
     cp JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID + 1
@@ -5250,6 +5295,8 @@ JohtoPilotGateExteriorCollisionAllowed::
     jp z, JohtoNewBarkCarpetGateway397A
     cp JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID
     jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_POKE_SEERS_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
     cp JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID
     jp z, JohtoNewBarkCarpetGateway397A
     cp JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID
@@ -5338,6 +5385,8 @@ JohtoPilotGateExteriorCollisionAllowed::
     cp JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID + 1
     jp c, JohtoShipCarpetGateway395A
 .notShip395A
+    cp JOHTO_GOLDENROD_DEPT_STORE_ROOF_LOCAL_ID
+    jp z, JohtoDeptCarpetGateway394A
     cp JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID
     jr c, .notDept394A
     cp JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID + 1
@@ -5695,6 +5744,8 @@ JohtoPilotGateCollisionExitAllowed::
     jp z, JohtoNewBarkCarpetGateway397A
     cp JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID
     jp z, JohtoNewBarkCarpetGateway397A
+    cp JOHTO_POKE_SEERS_HOUSE_LOCAL_ID
+    jp z, JohtoNewBarkCarpetGateway397A
     cp JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID
     jp z, JohtoNewBarkCarpetGateway397A
     cp JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID
@@ -5783,6 +5834,8 @@ JohtoPilotGateCollisionExitAllowed::
     cp JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID + 1
     jp c, JohtoShipCarpetGateway395A
 .notShip395A
+    cp JOHTO_GOLDENROD_DEPT_STORE_ROOF_LOCAL_ID
+    jp z, JohtoDeptCarpetGateway394A
     cp JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID
     jr c, .notDept394A
     cp JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID + 1

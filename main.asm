@@ -3750,6 +3750,14 @@ JohtoGameCorner401APalette::
 INCLUDE "data/johto_goldenrod_city_stage/game_corner.gold_palette_map.asm"
 ASSERT @ - JohtoGameCorner401APalette == $60
 
+JohtoDept6FPalette409A::
+INCLUDE "data/johto_dept_store_crystal_stage/6F.palette.asm"
+ASSERT @ - JohtoDept6FPalette409A == $60
+
+JohtoDeptRoofPalette409A::
+INCLUDE "data/johto_dept_store_crystal_stage/Roof.palette.asm"
+ASSERT @ - JohtoDeptRoofPalette409A == $60
+
 SECTION "Johto native tower 387A", ROMX, BANK[$5D]
 JohtoTowerRuntimeStart387A::
 INCLUDE "data/johto_sprout_tower_stage/runtime.asm"
@@ -3844,3 +3852,13 @@ ASSERT @ - JohtoGameCorner401AMeta == $400
 
 ; REF-401A: relocate unchanged legacy palette assignments out of full bank $2C.
 INCLUDE "color/data/map_palette_assignments.asm"
+
+SECTION "Johto isolated department roof art 409A", ROMX, BANK[$6A]
+JohtoDept6FGFX409A:: INCBIN "data/johto_dept_store_crystal_stage/6F.compact.bin"
+ASSERT @ - JohtoDept6FGFX409A == $600
+JohtoDept6FMeta409A:: INCBIN "data/johto_dept_store_crystal_stage/6F.metatiles.bin"
+ASSERT @ - JohtoDept6FMeta409A == $400
+JohtoDeptRoofGFX409A:: INCBIN "data/johto_dept_store_crystal_stage/Roof.compact.bin"
+ASSERT @ - JohtoDeptRoofGFX409A == $600
+JohtoDeptRoofMeta409A:: INCBIN "data/johto_dept_store_crystal_stage/Roof.metatiles.bin"
+ASSERT @ - JohtoDeptRoofMeta409A == $400

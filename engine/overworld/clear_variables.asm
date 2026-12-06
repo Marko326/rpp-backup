@@ -69,6 +69,8 @@ ClearVariablesOnEnterMap:
     jp z, .arm380D
     cp JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID
     jp z, .arm380D
+    cp JOHTO_POKE_SEERS_HOUSE_LOCAL_ID
+    jp z, .arm380D
     cp JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID
     jp z, .arm380D
     cp JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID
@@ -152,6 +154,10 @@ ClearVariablesOnEnterMap:
     cp JOHTO_TOWER
     jr z, .arm380D
     cp JOHTO_PORT
+    jp z, .arm380D
+    cp JOHTO_DEPT_6F_409A
+    jp z, .arm380D
+    cp JOHTO_DEPT_ROOF_409A
     jp z, .arm380D
     cp JOHTO_DEPT_STORE
     jr z, .arm380D

@@ -70,3 +70,5 @@ const_value = 0
 	const JOHTO_PLAYERS_ROOM ; 66
 	const JOHTO_MAGNET_STATION ; 67
 	const JOHTO_GAME_CORNER ; 68
+	const JOHTO_DEPT_6F_409A ; 69 isolated 6F
+	const JOHTO_DEPT_ROOF_409A ; 70 isolated Crystal roof

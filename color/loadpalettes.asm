@@ -111,6 +111,8 @@ LoadTilesetPalette:
     dw JohtoNewBarkPlayersRoomPalette397A
     dw JohtoMagnetStation401APalette
     dw JohtoGameCorner401APalette
+    dw JohtoDept6FPalette409A
+    dw JohtoDeptRoofPalette409A
 .legacyAssignments385C
 	ld hl,$0000
 	cp $00

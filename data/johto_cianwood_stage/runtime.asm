@@ -75,3 +75,24 @@ JohtoCianwoodLugiaSpeechHouseRuntimeObjects::
     db 0, 0
 JohtoCianwoodLugiaSpeechHouseRuntimeRoles:: INCBIN "data/johto_cianwood_stage/CianwoodLugiaSpeechHouse.gold_roles.bin"
 ASSERT @ - JohtoCianwoodLugiaSpeechHouseRuntimeRoles == 64
+
+; REF-409C: Crystal-only Seer house, shared Gold house layout/tileset.
+JohtoPokeSeersHouseRuntimeBlocks:: INCBIN "data/johto_cianwood_stage/PokeSeersHouse.crystal.blk"
+ASSERT @ - JohtoPokeSeersHouseRuntimeBlocks == 16
+JohtoPokeSeersHouseRuntimeHeader::
+    db JOHTO_SILVER_HOUSE
+    db 4, 4
+    dw JohtoPokeSeersHouseRuntimeBlocks
+    dw JohtoNewBarkInteriorScript397A
+    dw JohtoNewBarkInteriorScript397A
+    db 0
+    dw JohtoPokeSeersHouseRuntimeObjects
+ASSERT @ - JohtoPokeSeersHouseRuntimeHeader == 12
+JohtoPokeSeersHouseRuntimeObjects::
+    db $00
+    db 2
+    db 7, 2, 6, JOHTO_REGISTERED_WARP_SELECTOR
+    db 7, 3, 6, JOHTO_REGISTERED_WARP_SELECTOR
+    db 0, 0
+JohtoPokeSeersHouseRuntimeRoles:: INCBIN "data/johto_cianwood_stage/PokeSeersHouse.gold_roles.bin"
+ASSERT @ - JohtoPokeSeersHouseRuntimeRoles == 64

@@ -124,13 +124,14 @@ JohtoRoute41RuntimeObjects::
 
 JohtoCianwoodRuntimeObjects::
     db $35 ; Gold coastal water border
-    db 6 ; preserve original center and gym ordinals; append four Gold doors
+    db 7 ; preserve existing six doors; append Crystal Seer house
     db 43, 23, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold Cianwood #3 Center
     db 43, 8, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold gym door REF-396A
     db 41, 17, 0, JOHTO_REGISTERED_WARP_SELECTOR ; MANIAS_HOUSE
     db 47, 15, 0, JOHTO_REGISTERED_WARP_SELECTOR ; CIANWOOD_PHARMACY
     db 31, 9, 0, JOHTO_REGISTERED_WARP_SELECTOR ; CIANWOOD_PHOTO_STUDIO
     db 37, 15, 0, JOHTO_REGISTERED_WARP_SELECTOR ; CIANWOOD_LUGIA_SPEECH_HOUSE
+    db 17, 5, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Crystal Seer house
     db 5
     db 34, 20, 1
     db 45, 7, 2
@@ -143,7 +144,7 @@ JohtoCianwoodRuntimeObjects::
     object SPRITE_SMASHABLE_ROCK, 6, 24, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $6
     object SPRITE_SMASHABLE_ROCK, 5, 29, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $6
     object SPRITE_SMASHABLE_ROCK, 10, 27, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $6
-    object SPRITE_SMASHABLE_ROCK, 7, 17, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $6
+    object SPRITE_SMASHABLE_ROCK, 9, 17, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $6
 
 JohtoRoute40TextPointers:
     dw JohtoRoute40SignText

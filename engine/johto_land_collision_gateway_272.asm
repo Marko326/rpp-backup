@@ -51,6 +51,8 @@ JohtoOverworldSouthLandDecision::
     jp z, .newBark397A
     cp JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID
     jp z, .newBark397A
+    cp JOHTO_POKE_SEERS_HOUSE_LOCAL_ID
+    jp z, .newBark397A
     cp JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID
     jp z, .newBark397A
     cp JOHTO_OLIVINE_TIMS_HOUSE_LOCAL_ID
@@ -117,6 +119,8 @@ JohtoOverworldSouthLandDecision::
     cp JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID + 1
     jp c, .ship395A
 .notShip395A
+    cp JOHTO_GOLDENROD_DEPT_STORE_ROOF_LOCAL_ID
+    jp z, .dept394A
     cp JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID
     jr c, .notDept394A
     cp JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID + 1

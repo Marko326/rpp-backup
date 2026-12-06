@@ -368,6 +368,8 @@ UpdateMapNameSign::
     jp z, .johtoCianwood43404A
     cp JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID
     jp z, .johtoCianwood44404A
+    cp JOHTO_POKE_SEERS_HOUSE_LOCAL_ID
+    jp z, .johtoSeer409C
     cp JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID
     jp z, .johtoCianwood45404A
     cp JOHTO_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE_LOCAL_ID
@@ -525,6 +527,8 @@ UpdateMapNameSign::
     jp z, .johtoDept152394A
     cp JOHTO_GOLDENROD_DEPT_STORE_5F_LOCAL_ID
     jp z, .johtoDept153394A
+    cp JOHTO_GOLDENROD_DEPT_STORE_ROOF_LOCAL_ID
+    jp z, .johtoDeptRoof409A
     cp JOHTO_GOLDENROD_DEPT_STORE_6F_LOCAL_ID
     jp z, .johtoDept154394A
     cp JOHTO_GOLDENROD_UNDERGROUND_LOCAL_ID
@@ -969,6 +973,11 @@ UpdateMapNameSign::
     ld b, 0
     ret
 
+.johtoSeer409C
+    ld hl, .JohtoSeer409CName
+    ld b, 0
+    ret
+
 .johtoCianwood45404A
     ld hl, .JohtoCianwood45404AName
     ld b, 0
@@ -1176,6 +1185,10 @@ UpdateMapNameSign::
 .johtoDept153394A
     ld hl, .JohtoDeptStore393AName
     ld b, 5
+    ret
+.johtoDeptRoof409A
+    ld hl, .JohtoDeptRoof409AName
+    ld b, 0
     ret
 .johtoDept154394A
     ld hl, .JohtoDeptStore393AName
@@ -2363,6 +2376,7 @@ UpdateMapNameSign::
 .JohtoRoute34Name: db "Route 34@"
 .JohtoUnderground393AName: db "Underground@"
 .JohtoDeptStore393AName: db "Dept Store@"
+.JohtoDeptRoof409AName: db "Dept Store Roof@"
 .JohtoDeptElevator394AName: db "Dept Elevator@"
 .JohtoViolet129399AName: db "Violet Mart@"
 .JohtoViolet131399AName: db "Pokemon Academy@"
@@ -2394,6 +2408,7 @@ UpdateMapNameSign::
 .JohtoCianwood40404AName: db "Mania's House@"
 .JohtoCianwood43404AName: db "Pharmacy@"
 .JohtoCianwood44404AName: db "Photo Studio@"
+.JohtoSeer409CName: db "Poke Seer's House@"
 .JohtoCianwood45404AName: db "Speech House@"
 .JohtoMahoganyHouse75405AName: db "Speech House@"
 .JohtoMahoganyHouse78405AName: db "Hidden Power House@"
@@ -2623,6 +2638,7 @@ UpdateMapNameSign::
 	db JOHTO_BLACKTHORN_EMYS_HOUSE_LOCAL_ID, JOHTO_BLACKTHORN_CITY_LOCAL_ID
 	db JOHTO_BLACKTHORN_MART_LOCAL_ID, JOHTO_BLACKTHORN_CITY_LOCAL_ID
 	db JOHTO_MOVE_DELETERS_HOUSE_LOCAL_ID, JOHTO_BLACKTHORN_CITY_LOCAL_ID
+	db JOHTO_POKE_SEERS_HOUSE_LOCAL_ID, JOHTO_CIANWOOD_CITY_LOCAL_ID
 .AreaRoomReturnsEnd408B
 ASSERT (.AreaRoomReturnsEnd408B - .AreaRoomReturns408B) % 2 == 0
 ASSERT (.AreaRoomReturnsEnd408B - .AreaRoomReturns408B) / 2 > 0

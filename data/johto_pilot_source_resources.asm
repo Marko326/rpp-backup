@@ -4,7 +4,7 @@
 ; dispatcher (the Route31/Violet outdoor seam is preview-only; the gate uses
 ; registered Warps). Runtime blocks and headers remain separate in bank $43.
 ; Format: region (1), stable ID (1), width (1), height (1), source .blk ptr (2), ROM bank (1).
-DEF JOHTO_PILOT_SOURCE_COUNT EQU 224
+DEF JOHTO_PILOT_SOURCE_COUNT EQU 226
 DEF JOHTO_PILOT_SOURCE_RECORD_BYTES EQU 7
 DEF JOHTO_PILOT_SOURCE_CONNECTION_COUNT EQU 58
 DEF JOHTO_PILOT_CONNECTION_BYTES EQU 5
@@ -607,8 +607,8 @@ JohtoPilotSourceRecords::
     dw JohtoGoldenrodDeptStore5FRuntimeBlocks
     db BANK(JohtoGoldenrodDeptStore5FRuntimeBlocks)
     db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_6F_LOCAL_ID, 8, 4
-    dw JohtoGoldenrodDeptStore6FRuntimeBlocks
-    db BANK(JohtoGoldenrodDeptStore6FRuntimeBlocks)
+    dw JohtoGoldenrodDeptStore6FGoldOriginal409A
+    db BANK(JohtoGoldenrodDeptStore6FGoldOriginal409A)
     db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID, 2, 2
     dw JohtoGoldenrodDeptStoreElevatorRuntimeBlocks
     db BANK(JohtoGoldenrodDeptStoreElevatorRuntimeBlocks)
@@ -816,6 +816,12 @@ JohtoPilotSourceRecords::
     db MAP_REGION_JOHTO, JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID, JOHTO_NATIONAL_PARK_WIDTH, JOHTO_NATIONAL_PARK_HEIGHT
     dw JohtoParkGoldBlocks
     db BANK(JohtoParkGoldBlocks)
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_DEPT_STORE_ROOF_LOCAL_ID, 8, 4
+    dw JohtoGoldenrodDeptStoreRoofRuntimeBlocks
+    db BANK(JohtoGoldenrodDeptStoreRoofRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_POKE_SEERS_HOUSE_LOCAL_ID, 4, 4
+    dw JohtoPokeSeersHouseRuntimeBlocks
+    db BANK(JohtoPokeSeersHouseRuntimeBlocks)
 JohtoPilotSourceRecordsEnd::
 ASSERT JohtoPilotSourceRecordsEnd - JohtoPilotSourceRecords == JOHTO_PILOT_SOURCE_COUNT * JOHTO_PILOT_SOURCE_RECORD_BYTES
 

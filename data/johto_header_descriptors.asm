@@ -468,6 +468,10 @@ JohtoBlackthornGym1FHeaderDescriptor396D::
     db BANK(JohtoMoveDeletersHouseRuntimeHeader)
     dw JohtoParkContestRuntimeHeader
     db BANK(JohtoParkContestRuntimeHeader)
+    dw JohtoGoldenrodDeptStoreRoofRuntimeHeader
+    db BANK(JohtoGoldenrodDeptStoreRoofRuntimeHeader)
+    dw JohtoPokeSeersHouseRuntimeHeader
+    db BANK(JohtoPokeSeersHouseRuntimeHeader)
 JohtoHeaderDescriptorsEnd::
 ASSERT JohtoHeaderDescriptorsEnd - JohtoHeaderDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_HEADER_DESCRIPTOR_BYTES
 ASSERT JOHTO_HEADER_DESCRIPTOR_BYTES == 3

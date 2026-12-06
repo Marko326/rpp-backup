@@ -7,7 +7,7 @@ ASSERT JOHTO_PILOT == 28
 ; P5-002 activates five source-audited outdoor maps; other stable IDs remain gated.
 ASSERT JOHTO_NEW_BARK_LOCAL_ID == 0
 ASSERT JOHTO_ROUTE_29_LOCAL_ID == 1
-ASSERT NUM_JOHTO_ACTIVE_MAPS == 224
+ASSERT NUM_JOHTO_ACTIVE_MAPS == 226
 
 JohtoPilot_GFX:: INCBIN "gfx/tilesets/johto.2bpp"
 JohtoPilot_Block:: INCBIN "gfx/blocksets/johto.bst"
@@ -703,7 +703,7 @@ JohtoGoldenrodDeptStore5FRuntimeDescriptor::
     dw JohtoGoldenrodDeptStore5FRuntimeBlocks
     db BANK(JohtoGoldenrodDeptStore5FRuntimeBlocks)
 JohtoGoldenrodDeptStore6FRuntimeDescriptor::
-    db JOHTO_GOLDENROD_DEPT_STORE_6F_LOCAL_ID, JOHTO_DEPT_STORE, 8, 4
+    db JOHTO_GOLDENROD_DEPT_STORE_6F_LOCAL_ID, JOHTO_DEPT_6F_409A, 8, 4
     dw JohtoGoldenrodDeptStore6FRuntimeBlocks
     db BANK(JohtoGoldenrodDeptStore6FRuntimeBlocks)
 JohtoGoldenrodDeptStoreElevatorRuntimeDescriptor::
@@ -982,6 +982,14 @@ JohtoParkContestDescriptor::
     db JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID, JOHTO_PARK, JOHTO_NATIONAL_PARK_WIDTH, JOHTO_NATIONAL_PARK_HEIGHT
     dw JohtoParkBlocks
     db BANK(JohtoParkBlocks)
+JohtoGoldenrodDeptStoreRoofRuntimeDescriptor::
+    db JOHTO_GOLDENROD_DEPT_STORE_ROOF_LOCAL_ID, JOHTO_DEPT_ROOF_409A, 8, 4
+    dw JohtoGoldenrodDeptStoreRoofRuntimeBlocks
+    db BANK(JohtoGoldenrodDeptStoreRoofRuntimeBlocks)
+JohtoPokeSeersHouseRuntimeDescriptor::
+    db JOHTO_POKE_SEERS_HOUSE_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
+    dw JohtoPokeSeersHouseRuntimeBlocks
+    db BANK(JohtoPokeSeersHouseRuntimeBlocks)
 JohtoPilotRuntimeResourceDescriptorsEnd::
 ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_PILOT_RUNTIME_RECORD_SIZE
 
@@ -1036,6 +1044,8 @@ JohtoPilotGetRuntimeResourceDescriptor::
     jp z, .cianwood43404A
     cp JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID
     jp z, .cianwood44404A
+    cp JOHTO_POKE_SEERS_HOUSE_LOCAL_ID
+    jp z, .seer409C
     cp JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID
     jp z, .cianwood45404A
     cp JOHTO_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE_LOCAL_ID
@@ -1124,6 +1134,8 @@ JohtoPilotGetRuntimeResourceDescriptor::
     jp z, .ship212395A
     cp JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID
     jp z, .ship213395A
+    cp JOHTO_GOLDENROD_DEPT_STORE_ROOF_LOCAL_ID
+    jp z, .deptRoof409A
     cp JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID
     jr c, .notDept394A
     cp JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID + 1
@@ -1762,6 +1774,10 @@ JohtoPilotGetRuntimeResourceDescriptor::
     ld hl, JohtoCianwoodPhotoStudioRuntimeDescriptor
     ld d, BANK(JohtoCianwoodPhotoStudioRuntimeDescriptor)
     ret
+.seer409C
+    ld hl, JohtoPokeSeersHouseRuntimeDescriptor
+    ld d, BANK(JohtoPokeSeersHouseRuntimeDescriptor)
+    ret
 .cianwood45404A
     ld hl, JohtoCianwoodLugiaSpeechHouseRuntimeDescriptor
     ld d, BANK(JohtoCianwoodLugiaSpeechHouseRuntimeDescriptor)
@@ -1892,6 +1908,9 @@ JohtoPilotGetRuntimeResourceDescriptor::
     jp .valid
 .ship213395A
     ld hl, JohtoVermilionPortPassageRuntimeDescriptor
+    jp .valid
+.deptRoof409A
+    ld hl, JohtoGoldenrodDeptStoreRoofRuntimeDescriptor
     jp .valid
 .dept394A
     sub JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID

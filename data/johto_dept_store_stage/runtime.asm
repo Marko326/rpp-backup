@@ -100,10 +100,11 @@ JohtoGoldenrodDeptStore5FRuntimeObjects::
     db 0, 0
 JohtoGoldenrodDeptStore5FRuntimeRoles:: INCBIN "data/johto_dept_store_stage/GoldenrodDeptStore5F.gold_roles.bin"
 ASSERT @ - JohtoGoldenrodDeptStore5FRuntimeRoles == 128
-JohtoGoldenrodDeptStore6FRuntimeBlocks:: INCBIN "data/johto_dept_store_stage/GoldenrodDeptStore6F.gold.blk"
+JohtoGoldenrodDeptStore6FGoldOriginal409A:: INCBIN "data/johto_dept_store_stage/GoldenrodDeptStore6F.gold.blk"
+JohtoGoldenrodDeptStore6FRuntimeBlocks:: INCBIN "data/johto_dept_store_crystal_stage/GoldenrodDeptStore6F.runtime.blk"
 ASSERT @ - JohtoGoldenrodDeptStore6FRuntimeBlocks == 32
 JohtoGoldenrodDeptStore6FRuntimeHeader::
-    db JOHTO_DEPT_STORE
+    db JOHTO_DEPT_6F_409A
     db 4, 8
     dw JohtoGoldenrodDeptStore6FRuntimeBlocks
     dw JohtoDeptText394A
@@ -113,11 +114,12 @@ JohtoGoldenrodDeptStore6FRuntimeHeader::
 ASSERT @ - JohtoGoldenrodDeptStore6FRuntimeHeader == 12
 JohtoGoldenrodDeptStore6FRuntimeObjects::
     db $00
-    db 2
+    db 3
     db 0, 15, 1, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #1 STAIRCASE
     db 0, 2, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #2 STAIRCASE
+    db 0, 13, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Crystal #3 roof
     db 0, 0
-JohtoGoldenrodDeptStore6FRuntimeRoles:: INCBIN "data/johto_dept_store_stage/GoldenrodDeptStore6F.gold_roles.bin"
+JohtoGoldenrodDeptStore6FRuntimeRoles:: INCBIN "data/johto_dept_store_crystal_stage/6F.roles.bin"
 ASSERT @ - JohtoGoldenrodDeptStore6FRuntimeRoles == 128
 JohtoGoldenrodDeptStoreElevatorRuntimeBlocks:: INCBIN "data/johto_dept_store_stage/GoldenrodDeptStoreElevator.gold.blk"
 ASSERT @ - JohtoGoldenrodDeptStoreElevatorRuntimeBlocks == 4
@@ -140,12 +142,31 @@ JohtoGoldenrodDeptStoreElevatorRuntimeObjects::
     db 0
 JohtoGoldenrodDeptStoreElevatorRuntimeRoles:: INCBIN "data/johto_dept_store_stage/GoldenrodDeptStoreElevator.gold_roles.bin"
 ASSERT @ - JohtoGoldenrodDeptStoreElevatorRuntimeRoles == 16
+JohtoGoldenrodDeptStoreRoofRuntimeBlocks:: INCBIN "data/johto_dept_store_crystal_stage/GoldenrodDeptStoreRoof.crystal.blk"
+ASSERT @ - JohtoGoldenrodDeptStoreRoofRuntimeBlocks == 32
+JohtoGoldenrodDeptStoreRoofRuntimeHeader::
+    db JOHTO_DEPT_ROOF_409A, 4, 8
+    dw JohtoGoldenrodDeptStoreRoofRuntimeBlocks
+    dw JohtoDeptText394A
+    dw JohtoDeptScript394A
+    db 0
+    dw JohtoGoldenrodDeptStoreRoofRuntimeObjects
+ASSERT @ - JohtoGoldenrodDeptStoreRoofRuntimeHeader == 12
+JohtoGoldenrodDeptStoreRoofRuntimeObjects::
+    db $24
+    db 1
+    db 1, 13, 2, JOHTO_REGISTERED_WARP_SELECTOR ; Crystal #1 to 6F #3
+    db 0, 0
+JohtoGoldenrodDeptStoreRoofRuntimeRoles:: INCBIN "data/johto_dept_store_crystal_stage/Roof.roles.bin"
+ASSERT @ - JohtoGoldenrodDeptStoreRoofRuntimeRoles == 128
 JohtoDeptText394A:
 JohtoDeptScript394A:
     call EnableAutoTextBoxDrawing
     ret
 JohtoDeptGrid394A:
     ld a, [wCurLocalMapID]
+    cp JOHTO_GOLDENROD_DEPT_STORE_ROOF_LOCAL_ID
+    jr z, .roof409A
     cp JOHTO_GOLDENROD_DEPT_STORE_1F_LOCAL_ID
     jr z, .map149
     cp JOHTO_GOLDENROD_DEPT_STORE_2F_LOCAL_ID
@@ -195,6 +216,11 @@ JohtoDeptGrid394A:
 .map155
     ld hl, JohtoGoldenrodDeptStoreElevatorRuntimeRoles
     ld de, $0404
+    scf
+    ret
+.roof409A
+    ld hl, JohtoGoldenrodDeptStoreRoofRuntimeRoles
+    ld de, $1008
     scf
     ret
 JohtoDeptTarget394A:
@@ -284,6 +310,9 @@ JohtoDeptLand394A::
     ret
 JohtoDeptMode394A::
     ld e, 1 ; directional carpets never trigger on entering cell
+    ld a, [wCurLocalMapID]
+    cp JOHTO_GOLDENROD_DEPT_STORE_ROOF_LOCAL_ID
+    jp z, .roof409A
     ld a, [wYCoord]
     and a
     ret nz
@@ -346,11 +375,20 @@ JohtoDeptMode394A::
     ret
 .map154
     ld a, [wXCoord]
+    cp 13
+    jp z, .warp
     cp 15
     jp z, .warp
     cp 2
     jp z, .warp
     ret
+.roof409A
+    ld a, [wYCoord]
+    cp 1
+    ret nz
+    ld a, [wXCoord]
+    cp 13
+    ret nz
 .warp
     ld e, 2
     ret

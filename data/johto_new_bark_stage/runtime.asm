@@ -192,6 +192,8 @@ JohtoNewBarkGrid397A:
     jp z, .map43
     cp JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID
     jp z, .map44
+    cp JOHTO_POKE_SEERS_HOUSE_LOCAL_ID
+    jp z, .seer409C
     cp JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID
     jp z, .map45
     cp JOHTO_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE_LOCAL_ID
@@ -414,6 +416,11 @@ JohtoNewBarkGrid397A:
     ret
 .map44
     ld hl, JohtoCianwoodPhotoStudioRuntimeRoles
+    ld de, $0808
+    scf
+    ret
+.seer409C
+    ld hl, JohtoPokeSeersHouseRuntimeRoles
     ld de, $0808
     scf
     ret
