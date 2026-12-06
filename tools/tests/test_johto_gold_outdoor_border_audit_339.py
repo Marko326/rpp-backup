@@ -21,9 +21,9 @@ class ActiveGoldBorders339(unittest.TestCase):
     def test_full_active_maps_and_all_shared_borders(self):
         r=self.clean
         self.assertEqual('PASS_STATIC_ONLY',r['status'],r['errors'])
-        self.assertEqual(224,r['active_maps'])
-        self.assertEqual(224,len(r['rows']))
-        self.assertEqual(list(range(224)), [row['slot'] for row in r['rows']])
+        self.assertEqual(226,r['active_maps'])
+        self.assertEqual(226,len(r['rows']))
+        self.assertEqual(list(range(226)), [row['slot'] for row in r['rows']])
         self.assertEqual(
             ['EcruteakLugiaSpeechHouse', 'DanceTheater', 'EcruteakMart', 'EcruteakItemfinderHouse',
              'OlivineTimsHouse', 'OlivineHouseBeta', 'OlivinePunishmentSpeechHouse',

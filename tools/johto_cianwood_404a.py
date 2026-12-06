@@ -24,7 +24,7 @@ def grid(root,rt,dispatch,k,n,i,t,w,h):
     raw=(root/STAGE/(n+'.gold_roles.bin')).read_bytes();require(len(raw)==d*e and all(v<len(ROLES) for v in raw),'grid byte count '+k)
     return d,e,tuple(ROLES[v] for v in raw)
 def exterior_objects(west):
-    require(objects(west,'JohtoCianwoodRuntimeObjects')==OLD_CITY+[(y,x,a) for city,x,y,o,a in DOORS],'preserve center and gym ordinals; append exact Gold doors')
+    require(objects(west,'JohtoCianwoodRuntimeObjects')==OLD_CITY+[(y,x,a) for city,x,y,o,a in DOORS]+[(17,5,0)],'preserve center and gym ordinals; append exact Gold doors')
 def warp_detector_bank(root, main):
     require(main.count('INCLUDE "engine/johto_pilot_warp_tiles.asm"')==1,'single warp detector include')
     require('SECTION "Relocated Warp Tile Detector 404A", ROMX, BANK[$44]\nINCLUDE "engine/johto_pilot_warp_tiles.asm"' in main,'detector bank $44')
@@ -54,12 +54,12 @@ def audit(root=ROOT,reference=None):
             city,x,y,o,a=door;n='CianwoodCity';source=(gold/f'maps/{n}.asm').read_text()
             require(re.search(rf'warp_event\s+{x},\s*{y},\s*{k},\s*{a+1}\b',source),'Gold exterior Warp '+k)
             require(ix.role_at(n,x,y)=='DOOR' and ix.role_at(n,x,y+1)=='FLOOR','Gold exterior door/landing '+k)
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==224 and all(ids.get(i)==212+j for j,(_,_,i,*_) in enumerate(MAPS)),'active roster')
-    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==763,'route inventory')
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==226 and all(ids.get(i)==212+j for j,(_,_,i,*_) in enumerate(MAPS)),'active roster')
+    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==768,'route inventory')
     sea=(root/'data/johto_west_sea_runtime_299.asm').read_text();exterior_objects(sea);west=(root/'data/johto_west_runtime_297.asm').read_text()
     table=(root/'data/johto_cherrygrove_stage/runtime.asm').read_text().rsplit('\n.doors\n',1)[1]
     for city in ('CIANWOOD_CITY',):
-        require(re.findall(r'^\s*db '+sym(city)+r', (\d+), (\d+)\s*$',table,re.M)==[(str(x),str(y)) for d in DOORS if d and d[0]==city for _,x,y,*_ in [d]],'exact exterior door matcher '+city)
+        require(re.findall(r'^\s*db '+sym(city)+r', (\d+), (\d+)\s*$',table,re.M)==[(str(x),str(y)) for d in DOORS if d and d[0]==city for _,x,y,*_ in [d]]+[('5','17')],'exact exterior door matcher '+city)
     for tag in ('Before','After'):
         require(f'cp JOHTO_CIANWOOD_CITY_LOCAL_ID\n    jr nz, .notCianwoodDoor{tag}404A\n    callab JohtoNewBarkDoor{tag}397A\n    ld a, e\n    and a\n    ret nz' in pilot,'actual exterior dispatch '+tag)
     expected=set();cells=0;arrivals=0

@@ -16,9 +16,9 @@ def live():
 
 def test_active_route26_family(live):
     audit(ROOT)
-    ids=active_ids((ROOT/'data/johto_stable_id_slots.asm').read_text());assert len(ids)==224
+    ids=active_ids((ROOT/'data/johto_stable_id_slots.asm').read_text());assert len(ids)==226
     assert [ids[i] for i in (192,194,195,223)]==[88,89,90,91]
-    assert len(registered_routes((ROOT/'engine/johto_pilot_runtime.asm').read_text()))==763
+    assert len(registered_routes((ROOT/'engine/johto_pilot_runtime.asm').read_text()))==768
     headers=(ROOT/'data/johto_header_descriptors.asm').read_text()
     for label in ('JohtoRoute27ConnectedHeader381D','JohtoRoute26ConnectedHeader381D','JohtoRoute26HealHouseRuntimeHeader381B','JohtoRoute26SiblingsHouseRuntimeHeader381B','JohtoVictoryRoadGateRuntimeHeader381B'):
         assert headers.count('dw '+label+'\n')==1 and headers.count('db BANK('+label+')')==1
@@ -56,7 +56,7 @@ def test_live_edge_land_warp_and_bike(live,profile,ident):
                     assert s.run('JohtoRoute26Carpet381E',memory=state)[0]['e']==(1 if warp==1 else 0)
                     assert s.run('JohtoRoute26Approach381E',memory=state)[0]['e']==int(d==8 and ref==0 and (profile==0 and (x,y-1) in active or profile==3 and (x,y-1) in {(9,0),(10,0)}))
 
-@pytest.mark.parametrize('ident,region,handle',[(192,0,0xfc),(194,1,1),(0,1,0xfc),(224,1,0xfc)])
+@pytest.mark.parametrize('ident,region,handle',[(192,0,0xfc),(194,1,1),(0,1,0xfc),(225,1,0xfc)])
 def test_wrong_map_identity(live,ident,region,handle):
     state=live.world(ident,7,6,8,0,region=region,handle=handle)
     assert live.run('JohtoRoute26Edge381E',memory=state)[0]['e']==1

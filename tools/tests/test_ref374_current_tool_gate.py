@@ -21,11 +21,13 @@ def test_current_gate_runs_real_source_checks_including_warp_and_waterfall(monke
 
     monkeypatch.setattr(gate, 'run_command', record)
     assert gate.main(['--skip-pytest']) == 0
-    assert len(observed) == 64
+    assert len(observed) == 67
     for tool in (
         'tools/johto_ecruteak_402a.py', 'tools/johto_olivine_403a.py',
         'tools/johto_cianwood_404a.py', 'tools/johto_mahogany_405a.py',
         'tools/johto_blackthorn_406a.py', 'tools/johto_park_contest_407a.py',
+        'tools/johto_dept_roof_409a.py', 'tools/johto_seer_409c.py',
+        'tools/johto_alph_crystal_409e.py',
     ):
         assert any(tool in command for _, command in observed), tool
     assert any("tools/johto_tin_tower_388_source.py" in command for _, command in observed)
@@ -175,3 +177,19 @@ def test_current_gate_requires_real_version_section_and_label(monkeypatch, tmp_p
     monkeypatch.setattr(gate, 'run_command', unexpected)
     assert gate.main(['--skip-pytest']) == 1
     assert 'invalid project identity' in capsys.readouterr().err
+
+
+def test_verified_dual_reference_root_is_propagated(monkeypatch, tmp_path):
+    for edition in ('gold', 'crystal'):
+        (tmp_path / edition / 'maps').mkdir(parents=True)
+    observed = []
+    def record(label, command, env):
+        observed.append((command, env.copy()))
+        return label, 0, 'routing only'
+    monkeypatch.setattr(gate, 'run_command', record)
+    assert gate.main(['--skip-pytest', '--reference-root', str(tmp_path)]) == 0
+    for command, env in observed:
+        assert env['RPP_MAP_REFERENCE_ROOT'] == str(tmp_path.resolve())
+        assert env['GOLD_SOURCE_ROOT'] == env['JOHTO_GOLD_SOURCE'] == str(tmp_path.resolve() / 'gold')
+        assert env['CRYSTAL_SOURCE_ROOT'] == str(tmp_path.resolve() / 'crystal')
+    assert any('tools/johto_alph_crystal_409e.py' in command for command, _ in observed)

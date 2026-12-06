@@ -23,19 +23,19 @@ class MapNameSignPolicy408Tests(unittest.TestCase):
         cls.maps = {m['id']: m for m in cls.contract['active_maps']}
         cls.sign = SIGN.read_text(encoding='utf-8')
 
-    def test_full_224_map_policy_audit(self):
+    def test_full_active_map_policy_audit(self):
         report = audit(ROOT)
         self.assertEqual(report['status'], 'PASS_STATIC_ONLY', report['errors'])
-        self.assertEqual(len(self.maps), 224)
+        self.assertEqual(len(self.maps), 226)
         self.assertEqual({r: sum(m['role'] == r for m in self.maps.values())
                           for r in ('named', 'inherit', 'neutral')},
-                         {'named': 180, 'inherit': 27, 'neutral': 17})
+                         {'named': 182, 'inherit': 27, 'neutral': 17})
 
     def test_every_residential_map_has_its_own_name_and_parent(self):
         residences = [m for m in self.maps.values() if any(token in m['id']
                       for token in ('_HOUSE_', '_HOME_', 'FAMILYS', 'BARN', 'FARMHOUSE'))
                       and 'LIGHTHOUSE' not in m['id'] and 'WAREHOUSE' not in m['id']]
-        self.assertEqual(len(residences), 34)
+        self.assertEqual(len(residences), 35)
         for entry in residences:
             self.assertEqual(entry['role'], 'named', entry['id'])
             self.assertTrue(entry.get('name'), entry['id'])

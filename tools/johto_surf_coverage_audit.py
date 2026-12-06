@@ -116,6 +116,8 @@ def read_active_maps(root: Path) -> list[dict]:
     dept = root/'data/johto_dept_store_stage/runtime.asm'
     if dept.is_file():
         labels.update(dict(re.findall(r'(?m)^(JohtoGoldenrodDeptStore\w+RuntimeBlocks)::\s*INCBIN\s+"(data/johto_dept_store_stage/\w+\.gold\.blk)"', dept.read_text())))
+        labels.update(dict(re.findall(r'(?m)^(JohtoGoldenrodDeptStore6FGoldOriginal409A)::\s*INCBIN\s+"(data/johto_dept_store_stage/\w+\.gold\.blk)"', dept.read_text())))
+        labels.update(dict(re.findall(r'(?m)^(JohtoGoldenrodDeptStoreRoofRuntimeBlocks)::\s*INCBIN\s+"(data/johto_dept_store_crystal_stage/\w+\.crystal\.blk)"', dept.read_text())))
     underground = root/'data/johto_goldenrod_underground_stage/runtime.asm'
     if underground.is_file():
         labels.update(dict(re.findall(r'(?m)^(JohtoGoldenrod\w+(?:Original|Runtime)Blocks)::\s*INCBIN\s+"(data/johto_goldenrod_underground_stage/\w+\.gold\.blk)"', underground.read_text())))
@@ -140,6 +142,7 @@ def read_active_maps(root: Path) -> list[dict]:
     cianwood404 = root/'data/johto_cianwood_stage/runtime.asm'
     if cianwood404.exists():
         labels.update(dict(re.findall(r'(?m)^(Johto\w+RuntimeBlocks)::\s*INCBIN\s+"(data/johto_cianwood_stage/\w+\.gold\.blk)"', cianwood404.read_text())))
+        labels.update(dict(re.findall(r'(?m)^(JohtoPokeSeersHouseRuntimeBlocks)::\s*INCBIN\s+"(data/johto_cianwood_stage/PokeSeersHouse\.crystal\.blk)"', cianwood404.read_text())))
     mahogany405 = root/'data/johto_mahogany_stage/runtime.asm'
     if mahogany405.exists():
         labels.update(dict(re.findall(r'(?m)^(Johto\w+RuntimeBlocks)::\s*INCBIN\s+"(data/johto_mahogany_stage/\w+\.gold\.blk)"', mahogany405.read_text())))
@@ -198,6 +201,12 @@ def read_active_maps(root: Path) -> list[dict]:
 def reference_cells(root, item, gold):
     if not item['source_asset'].endswith('.crystal.blk'):
         return gold.cells(item['map'])
+    if item['map'] == 'PokeSeersHouse':
+        from johto_seer_409c import reference_cells as seer_cells
+        return seer_cells(root)
+    if item['map'] == 'GoldenrodDeptStoreRoof':
+        from johto_dept_roof_409a import reference_cells as roof_cells
+        return roof_cells(root)
     if item['source_asset'].startswith('data/johto_route27_stage/'):
         from johto_route27_380a_stage import crystal_cells
     elif item['source_asset'].startswith('data/johto_route26_stage/'):

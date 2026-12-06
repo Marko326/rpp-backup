@@ -17,7 +17,9 @@ from pathlib import Path
 CONTRACT = 'tools/johto_map_name_sign_contracts.json'
 # A location card can use the host city while the physical room popup uses its
 # own name. Keep these exceptions explicit: never permit an arbitrary mismatch.
-TOWN_MAP_HOST_EXCEPTIONS = {'JOHTO_EARLS_POKEMON_ACADEMY_LOCAL_ID': ('Pokemon Academy', 'Violet City'),
+TOWN_MAP_HOST_EXCEPTIONS = {
+ 'JOHTO_POKE_SEERS_HOUSE_LOCAL_ID': ("Poke Seer's House", "Cianwood City"),
+ 'JOHTO_GOLDENROD_DEPT_STORE_ROOF_LOCAL_ID': ('Dept Store Roof', 'Goldenrod City'),'JOHTO_EARLS_POKEMON_ACADEMY_LOCAL_ID': ('Pokemon Academy', 'Violet City'),
  'JOHTO_CHARCOAL_KILN_LOCAL_ID': ('Charcoal Kiln', 'Azalea Town'),
  'JOHTO_KURTS_HOUSE_LOCAL_ID': ("Kurt's House", 'Azalea Town'),
  'JOHTO_GOLDENROD_BIKE_SHOP_LOCAL_ID': ('Bike Shop', 'Goldenrod City'),
@@ -472,7 +474,7 @@ def audit(root: Path) -> dict:
         residential = [m for m in maps if any(token in m['id'] for token in
                        ('_HOUSE_', '_HOME_', 'FAMILYS', 'BARN', 'FARMHOUSE')) and
                        'LIGHTHOUSE' not in m['id'] and 'WAREHOUSE' not in m['id']]
-        check('all_residences_named', len(residential) == 34 and
+        check('all_residences_named', len(residential) == 35 and
               all(m['role'] == 'named' and bool(m.get('name')) and bool(m.get('parent_map_id'))
                   for m in residential),
               f'residential maps={len(residential)}; every house/barn/farmhouse must have its own name and exact parent')
@@ -486,7 +488,7 @@ def audit(root: Path) -> dict:
 
         dept_elevator = next((m for m in maps if m['id'] == 'JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID'), {})
         dept_floors = [m for m in maps if m['id'].startswith('JOHTO_GOLDENROD_DEPT_STORE_') and
-                       m['id'] != 'JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID']
+                       m['id'] not in ('JOHTO_GOLDENROD_DEPT_STORE_ELEVATOR_LOCAL_ID', 'JOHTO_GOLDENROD_DEPT_STORE_ROOF_LOCAL_ID')]
         check('dept_store_floor_signs_preserved',
               dept_elevator.get('role') == 'neutral' and len(dept_floors) == 7 and
               all(m['role'] == 'named' and m.get('name') == 'Dept Store' for m in dept_floors),

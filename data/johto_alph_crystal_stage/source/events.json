@@ -1,0 +1,441 @@
+{
+  "RUINS_OF_ALPH_AERODACTYL_CHAMBER": {
+    "closed_block": 46,
+    "name": "RuinsOfAlphAerodactylChamber",
+    "open_block": 48,
+    "warps": [
+      {
+        "target": "RUINS_OF_ALPH_OUTSIDE",
+        "target_ordinal": 4,
+        "x": 3,
+        "y": 9
+      },
+      {
+        "target": "RUINS_OF_ALPH_OUTSIDE",
+        "target_ordinal": 4,
+        "x": 4,
+        "y": 9
+      },
+      {
+        "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+        "target_ordinal": 8,
+        "x": 3,
+        "y": 3
+      },
+      {
+        "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+        "target_ordinal": 9,
+        "x": 4,
+        "y": 3
+      },
+      {
+        "target": "RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM",
+        "target_ordinal": 1,
+        "x": 4,
+        "y": 0
+      }
+    ]
+  },
+  "RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM": {
+    "height_blocks": 5,
+    "layout": "ItemRoom",
+    "name": "RuinsOfAlphAerodactylItemRoom",
+    "warps": [
+      {
+        "target": "RUINS_OF_ALPH_AERODACTYL_CHAMBER",
+        "target_ordinal": 5,
+        "x": 3,
+        "y": 9
+      },
+      {
+        "target": "RUINS_OF_ALPH_AERODACTYL_CHAMBER",
+        "target_ordinal": 5,
+        "x": 4,
+        "y": 9
+      },
+      {
+        "target": "RUINS_OF_ALPH_AERODACTYL_WORD_ROOM",
+        "target_ordinal": 1,
+        "x": 3,
+        "y": 1
+      },
+      {
+        "target": "RUINS_OF_ALPH_AERODACTYL_WORD_ROOM",
+        "target_ordinal": 2,
+        "x": 4,
+        "y": 1
+      }
+    ],
+    "width_blocks": 4
+  },
+  "RUINS_OF_ALPH_AERODACTYL_WORD_ROOM": {
+    "height_blocks": 7,
+    "layout": "AerodactylWordRoom",
+    "name": "RuinsOfAlphAerodactylWordRoom",
+    "warps": [
+      {
+        "target": "RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM",
+        "target_ordinal": 3,
+        "x": 9,
+        "y": 5
+      },
+      {
+        "target": "RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM",
+        "target_ordinal": 4,
+        "x": 10,
+        "y": 5
+      },
+      {
+        "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+        "target_ordinal": 8,
+        "x": 17,
+        "y": 11
+      }
+    ],
+    "width_blocks": 10
+  },
+  "RUINS_OF_ALPH_HO_OH_CHAMBER": {
+    "closed_block": 46,
+    "name": "RuinsOfAlphHoOhChamber",
+    "open_block": 48,
+    "warps": [
+      {
+        "target": "RUINS_OF_ALPH_OUTSIDE",
+        "target_ordinal": 1,
+        "x": 3,
+        "y": 9
+      },
+      {
+        "target": "RUINS_OF_ALPH_OUTSIDE",
+        "target_ordinal": 1,
+        "x": 4,
+        "y": 9
+      },
+      {
+        "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+        "target_ordinal": 2,
+        "x": 3,
+        "y": 3
+      },
+      {
+        "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+        "target_ordinal": 3,
+        "x": 4,
+        "y": 3
+      },
+      {
+        "target": "RUINS_OF_ALPH_HO_OH_ITEM_ROOM",
+        "target_ordinal": 1,
+        "x": 4,
+        "y": 0
+      }
+    ]
+  },
+  "RUINS_OF_ALPH_HO_OH_ITEM_ROOM": {
+    "height_blocks": 5,
+    "layout": "ItemRoom",
+    "name": "RuinsOfAlphHoOhItemRoom",
+    "warps": [
+      {
+        "target": "RUINS_OF_ALPH_HO_OH_CHAMBER",
+        "target_ordinal": 5,
+        "x": 3,
+        "y": 9
+      },
+      {
+        "target": "RUINS_OF_ALPH_HO_OH_CHAMBER",
+        "target_ordinal": 5,
+        "x": 4,
+        "y": 9
+      },
+      {
+        "target": "RUINS_OF_ALPH_HO_OH_WORD_ROOM",
+        "target_ordinal": 1,
+        "x": 3,
+        "y": 1
+      },
+      {
+        "target": "RUINS_OF_ALPH_HO_OH_WORD_ROOM",
+        "target_ordinal": 2,
+        "x": 4,
+        "y": 1
+      }
+    ],
+    "width_blocks": 4
+  },
+  "RUINS_OF_ALPH_HO_OH_WORD_ROOM": {
+    "height_blocks": 12,
+    "layout": "HoOhWordRoom",
+    "name": "RuinsOfAlphHoOhWordRoom",
+    "warps": [
+      {
+        "target": "RUINS_OF_ALPH_HO_OH_ITEM_ROOM",
+        "target_ordinal": 3,
+        "x": 9,
+        "y": 9
+      },
+      {
+        "target": "RUINS_OF_ALPH_HO_OH_ITEM_ROOM",
+        "target_ordinal": 4,
+        "x": 10,
+        "y": 9
+      },
+      {
+        "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+        "target_ordinal": 2,
+        "x": 17,
+        "y": 21
+      }
+    ],
+    "width_blocks": 10
+  },
+  "RUINS_OF_ALPH_INNER_CHAMBER": {
+    "name": "RuinsOfAlphInnerChamber",
+    "warps": [
+      {
+        "target": "RUINS_OF_ALPH_OUTSIDE",
+        "target_ordinal": 5,
+        "x": 10,
+        "y": 13
+      },
+      {
+        "target": "RUINS_OF_ALPH_HO_OH_CHAMBER",
+        "target_ordinal": 3,
+        "x": 3,
+        "y": 15
+      },
+      {
+        "target": "RUINS_OF_ALPH_HO_OH_CHAMBER",
+        "target_ordinal": 4,
+        "x": 4,
+        "y": 15
+      },
+      {
+        "target": "RUINS_OF_ALPH_KABUTO_CHAMBER",
+        "target_ordinal": 3,
+        "x": 15,
+        "y": 3
+      },
+      {
+        "target": "RUINS_OF_ALPH_KABUTO_CHAMBER",
+        "target_ordinal": 4,
+        "x": 16,
+        "y": 3
+      },
+      {
+        "target": "RUINS_OF_ALPH_OMANYTE_CHAMBER",
+        "target_ordinal": 3,
+        "x": 3,
+        "y": 21
+      },
+      {
+        "target": "RUINS_OF_ALPH_OMANYTE_CHAMBER",
+        "target_ordinal": 4,
+        "x": 4,
+        "y": 21
+      },
+      {
+        "target": "RUINS_OF_ALPH_AERODACTYL_CHAMBER",
+        "target_ordinal": 3,
+        "x": 15,
+        "y": 24
+      },
+      {
+        "target": "RUINS_OF_ALPH_AERODACTYL_CHAMBER",
+        "target_ordinal": 4,
+        "x": 16,
+        "y": 24
+      }
+    ]
+  },
+  "RUINS_OF_ALPH_KABUTO_CHAMBER": {
+    "closed_block": 46,
+    "name": "RuinsOfAlphKabutoChamber",
+    "open_block": 48,
+    "warps": [
+      {
+        "target": "RUINS_OF_ALPH_OUTSIDE",
+        "target_ordinal": 2,
+        "x": 3,
+        "y": 9
+      },
+      {
+        "target": "RUINS_OF_ALPH_OUTSIDE",
+        "target_ordinal": 2,
+        "x": 4,
+        "y": 9
+      },
+      {
+        "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+        "target_ordinal": 4,
+        "x": 3,
+        "y": 3
+      },
+      {
+        "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+        "target_ordinal": 5,
+        "x": 4,
+        "y": 3
+      },
+      {
+        "target": "RUINS_OF_ALPH_KABUTO_ITEM_ROOM",
+        "target_ordinal": 1,
+        "x": 4,
+        "y": 0
+      }
+    ]
+  },
+  "RUINS_OF_ALPH_KABUTO_ITEM_ROOM": {
+    "height_blocks": 5,
+    "layout": "ItemRoom",
+    "name": "RuinsOfAlphKabutoItemRoom",
+    "warps": [
+      {
+        "target": "RUINS_OF_ALPH_KABUTO_CHAMBER",
+        "target_ordinal": 5,
+        "x": 3,
+        "y": 9
+      },
+      {
+        "target": "RUINS_OF_ALPH_KABUTO_CHAMBER",
+        "target_ordinal": 5,
+        "x": 4,
+        "y": 9
+      },
+      {
+        "target": "RUINS_OF_ALPH_KABUTO_WORD_ROOM",
+        "target_ordinal": 1,
+        "x": 3,
+        "y": 1
+      },
+      {
+        "target": "RUINS_OF_ALPH_KABUTO_WORD_ROOM",
+        "target_ordinal": 2,
+        "x": 4,
+        "y": 1
+      }
+    ],
+    "width_blocks": 4
+  },
+  "RUINS_OF_ALPH_KABUTO_WORD_ROOM": {
+    "height_blocks": 7,
+    "layout": "KabutoWordRoom",
+    "name": "RuinsOfAlphKabutoWordRoom",
+    "warps": [
+      {
+        "target": "RUINS_OF_ALPH_KABUTO_ITEM_ROOM",
+        "target_ordinal": 3,
+        "x": 9,
+        "y": 5
+      },
+      {
+        "target": "RUINS_OF_ALPH_KABUTO_ITEM_ROOM",
+        "target_ordinal": 4,
+        "x": 10,
+        "y": 5
+      },
+      {
+        "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+        "target_ordinal": 4,
+        "x": 17,
+        "y": 11
+      }
+    ],
+    "width_blocks": 10
+  },
+  "RUINS_OF_ALPH_OMANYTE_CHAMBER": {
+    "closed_block": 46,
+    "name": "RuinsOfAlphOmanyteChamber",
+    "open_block": 48,
+    "warps": [
+      {
+        "target": "RUINS_OF_ALPH_OUTSIDE",
+        "target_ordinal": 3,
+        "x": 3,
+        "y": 9
+      },
+      {
+        "target": "RUINS_OF_ALPH_OUTSIDE",
+        "target_ordinal": 3,
+        "x": 4,
+        "y": 9
+      },
+      {
+        "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+        "target_ordinal": 6,
+        "x": 3,
+        "y": 3
+      },
+      {
+        "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+        "target_ordinal": 7,
+        "x": 4,
+        "y": 3
+      },
+      {
+        "target": "RUINS_OF_ALPH_OMANYTE_ITEM_ROOM",
+        "target_ordinal": 1,
+        "x": 4,
+        "y": 0
+      }
+    ]
+  },
+  "RUINS_OF_ALPH_OMANYTE_ITEM_ROOM": {
+    "height_blocks": 5,
+    "layout": "ItemRoom",
+    "name": "RuinsOfAlphOmanyteItemRoom",
+    "warps": [
+      {
+        "target": "RUINS_OF_ALPH_OMANYTE_CHAMBER",
+        "target_ordinal": 5,
+        "x": 3,
+        "y": 9
+      },
+      {
+        "target": "RUINS_OF_ALPH_OMANYTE_CHAMBER",
+        "target_ordinal": 5,
+        "x": 4,
+        "y": 9
+      },
+      {
+        "target": "RUINS_OF_ALPH_OMANYTE_WORD_ROOM",
+        "target_ordinal": 1,
+        "x": 3,
+        "y": 1
+      },
+      {
+        "target": "RUINS_OF_ALPH_OMANYTE_WORD_ROOM",
+        "target_ordinal": 2,
+        "x": 4,
+        "y": 1
+      }
+    ],
+    "width_blocks": 4
+  },
+  "RUINS_OF_ALPH_OMANYTE_WORD_ROOM": {
+    "height_blocks": 8,
+    "layout": "OmanyteWordRoom",
+    "name": "RuinsOfAlphOmanyteWordRoom",
+    "warps": [
+      {
+        "target": "RUINS_OF_ALPH_OMANYTE_ITEM_ROOM",
+        "target_ordinal": 3,
+        "x": 9,
+        "y": 7
+      },
+      {
+        "target": "RUINS_OF_ALPH_OMANYTE_ITEM_ROOM",
+        "target_ordinal": 4,
+        "x": 10,
+        "y": 7
+      },
+      {
+        "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+        "target_ordinal": 6,
+        "x": 17,
+        "y": 13
+      }
+    ],
+    "width_blocks": 10
+  }
+}

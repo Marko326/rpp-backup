@@ -66,7 +66,7 @@ def audit(root=ROOT,reference=None):
         require(re.search(r'warp_event\s+24,\s*27,\s*GOLDENROD_DEPT_STORE_1F,\s*1',(gold/'maps/GoldenrodCity.asm').read_text()),'Gold city warp')
     for n,d in contract['assets'].items():require(sha((st/n).read_bytes())==d,'frozen asset '+n)
     require((st/'mart.gold_96tiles.bin').read_bytes()==strict_2bpp(Image.open(st/'mart.gold_96tiles.png'),96),'runtime 2bpp')
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==224 and all(ids.get(i)==i for _,_,i,*_ in MAPS),'stable slot roster')
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==226 and all(ids.get(i)==i for _,_,i,*_ in MAPS),'stable slot roster')
     fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();constants={k:int(v) for k,v in re.findall(r'DEF\s+(JOHTO_\w+_LOCAL_ID)\s+EQU\s+(\d+)',fixed)}
     vert=(root/'data/johto_vertical_gate_runtime_314.asm').read_text()
     require(trace_arrival(pilot,vert,fixed,sym(CITY),24,27)==1,'city auto-step')
@@ -77,7 +77,13 @@ def audit(root=ROOT,reference=None):
     for k,n,i,t,w,h,_ in MAPS:
         blk=(st/(n+'.gold.blk')).read_bytes();grid=[coll[blk[y//2*w+x//2]][2*(y%2)+x%2] for y in range(2*h) for x in range(2*w)]
         require(bytes(ROLES.index(v) for v in grid)==(st/(n+'.gold_roles.bin')).read_bytes(),'role grid '+n);coords+=len(grid)
-        warps=maps[k]['warps'];body=runtime.split('Johto'+n+'RuntimeObjects::',1)[1].split('Johto'+n+'RuntimeRoles::',1)[0]
+        warps=list(maps[k]['warps'])
+        if i==154:
+            from johto_dept_roof_409a import runtime_grid
+            grid=runtime_grid(root,'6F')
+            warps.append(dict(x=13,y=0,target='GOLDENROD_DEPT_STORE_ROOF',target_ordinal=1,role='STAIRCASE'))
+            expected.add(f'MAP_REGION_JOHTO,{sym("GOLDENROD_DEPT_STORE_ROOF")},0,MAP_REGION_JOHTO,{sym(k)}')
+        body=runtime.split('Johto'+n+'RuntimeObjects::',1)[1].split('Johto'+n+'RuntimeRoles::',1)[0]
         actual=[tuple(map(int,r)) for r in re.findall(r'db (\d+), (\d+), (\d+), JOHTO_REGISTERED_WARP_SELECTOR',body)]
         want=[(v['y'],v['x'],5 if v['target']==CITY else 3 if k==ELEV else v['target_ordinal']-1) for v in warps];require(actual==want,'object Warp order '+n)
         for j,v in enumerate(warps):
@@ -93,13 +99,13 @@ def audit(root=ROOT,reference=None):
                     carpet=any(v['x']==x and v['y']==y and v['role']=='WARP_CARPET_DOWN' for v in warps)
                     require(trace_mode(runtime,'JohtoDeptCarpet394A',k,x,y,d)==int(carpet and d=='DOWN'),'exact carpet')
                     directions+=1
-    routes=registered_routes(pilot);interior={sym(k) for k,*_ in MAPS};require(len(routes)==len(set(routes))==763 and {r for r in routes if interior.intersection(r.split(','))}==expected and len(expected)==23,'route set')
-    require(stairs==16,'16 stairs')
+    routes=registered_routes(pilot);interior={sym(k) for k,*_ in MAPS};require(len(routes)==len(set(routes))==768 and {r for r in routes if interior.intersection(r.split(','))}==expected and len(expected)==25,'route set')
+    require(stairs==17,'17 stairs including roof')
     for i in range(256):
         target=i if i in FLOORS else 149
         for ordinal in (0,1):require(trace_resolve(runtime,155,149,i,ordinal,constants)==(target,FLOORS[target],i),'dynamic destination')
     for i in FLOORS:require(trace_resolve(runtime,i,155,0,0,constants)==(155,0,i),'record entering floor')
     require('callab JohtoDeptResolve394A' in pilot and 'ld [wDestinationWarpID], a' in runtime,'live resolver wiring')
     require('wJohtoDeptElevatorFloor394A::\n\tds 1' in (root/'wram.asm').read_text(),'single reused byte')
-    return dict(maps=7,routes=23,roles=coords,stairs=stairs,direction_cases=directions,resolver_cases=519)
+    return dict(maps=7,routes=25,roles=coords,stairs=stairs,direction_cases=directions,resolver_cases=519)
 if __name__=='__main__':print('PASS Goldenrod Dept Store:',audit(reference=os.environ.get('RPP_MAP_REFERENCE_ROOT')))

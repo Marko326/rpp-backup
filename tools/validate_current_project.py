@@ -59,6 +59,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--gold-root', type=Path,
                         help='optional original pokegold-master tree; strengthens the Gold source audit')
+    parser.add_argument('--reference-root', type=Path,
+                        help='verified Gold/Crystal reference pack root; enables both editions for source checks')
     parser.add_argument('--historical', action='store_true',
                         help='run the preserved historical milestone source gates (known incompatible with the released build)')
     parser.add_argument('--full-pytest', action='store_true',
@@ -93,6 +95,15 @@ def main(argv: list[str] | None = None) -> int:
     env = os.environ.copy()
     if timeout is not None:
         env['PYTHONUNBUFFERED'] = '1'
+    if args.reference_root:
+        reference = args.reference_root.resolve()
+        if not all((reference / edition / 'maps').is_dir() for edition in ('gold', 'crystal')):
+            parser.error('--reference-root must contain gold/maps and crystal/maps')
+        if args.gold_root and args.gold_root.resolve() != reference / 'gold':
+            parser.error('--gold-root conflicts with --reference-root/gold')
+        args.gold_root = reference / 'gold'
+        env['RPP_MAP_REFERENCE_ROOT'] = str(reference)
+        env['CRYSTAL_SOURCE_ROOT'] = str(reference / 'crystal')
     if args.gold_root:
         if not args.gold_root.is_dir():
             parser.error(f'--gold-root does not exist: {args.gold_root}')
@@ -261,6 +272,8 @@ def main(argv: list[str] | None = None) -> int:
         ('Gold Azalea interiors and live arrival grids', [sys.executable, 'tools/johto_azalea_400a.py']),
         ('Gold Cherrygrove interiors and live arrival grids', [sys.executable, 'tools/johto_cherrygrove_398a.py']),
         ('Gold New Bark indoor resources and live arrival grids', [sys.executable, 'tools/johto_new_bark_397a.py']),
+        ('Crystal Seer house Gold resource priority', [sys.executable, 'tools/johto_seer_409c.py']),
+        ('Crystal department roof isolated resources and stairs', [sys.executable, 'tools/johto_dept_roof_409a.py']),
         ('Goldenrod Dept Store stairs and dynamic elevator', [sys.executable, 'tools/johto_dept_store_394a.py']),
         ('Gold ports and Fast Ship routes', [sys.executable, 'tools/johto_fast_ship_395a.py']),
         ('Gold gym resources, movement, Cianwood and Blackthorn Strength', [sys.executable, 'tools/johto_gyms_396a.py']),
@@ -269,6 +282,7 @@ def main(argv: list[str] | None = None) -> int:
         ('Goldenrod Underground original geometry and door policies', [sys.executable, 'tools/johto_underground_393a.py']),
         ('Radio Tower original geometry and shutter', [sys.executable, 'tools/johto_radio_392a.py']),
         ('Alph original geometry and unsolved puzzle routing', [sys.executable, 'tools/johto_alph_390a.py']),
+        ('Crystal Alph offline resource compaction and closed-entry scope', [sys.executable, 'tools/johto_alph_crystal_409e.py']),
         ('Lighthouse original geometry and runtime inventory', [sys.executable, 'tools/johto_lighthouse_389a.py']),
         ('Tin Tower original geometry and runtime inventory', [sys.executable, 'tools/johto_tin_tower_388_source.py']),
         ('Sprout Tower native geometry, Warp and animation', [sys.executable, 'tools/johto_sprout_tower_387a.py']),
@@ -410,14 +424,18 @@ def main(argv: list[str] | None = None) -> int:
             'test_ref402a_ecruteak.py',
             'test_ref403a_olivine.py',
             'test_ref404a_cianwood.py',
+            'test_ref409c_seer.py',
             'test_ref405a_mahogany.py',
             'test_ref406a_blackthorn.py',
             'test_ref407a_park_contest.py',
+            'test_ref409a_dept_roof.py',
+            'test_ref394a_dept_store.py',
             'test_johto_lake_of_rage_321.py',
             'test_ref396a_gyms.py',
             'test_ref396d_blackthorn_strength.py',
             'test_ref389a_lighthouse.py',
             'test_ref390a_alph.py',
+            'test_ref409e_alph_crystal_stage.py',
             'test_ref391a_rocket.py',
             'test_ref392a_radio.py',
             'test_ref393a_underground.py',

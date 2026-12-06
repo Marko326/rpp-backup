@@ -1,0 +1,3369 @@
+{
+  "assets": {
+    "candidate/AerodactylWordRoom.blk": "78fe5c818f2f3bc79b61bf000538149fa9427060e509ed04bb218e55c5ff65c9",
+    "candidate/AerodactylWordRoom.compact.bin": "0908681eb7b7d904db564af6840c9b3a968439614273594832c9c48308661545",
+    "candidate/AerodactylWordRoom.compact.png": "0fbdd64170ccda8076627adf4d492adfa029f447377f8098da845c0a3e770b02",
+    "candidate/AerodactylWordRoom.metatiles.bin": "93df995ad68a215556334328dbba4495cd0891f434b33ab25a7730ce0ccdcbfd",
+    "candidate/AerodactylWordRoom.palette.asm": "2bfdd0bc3867e7bc246a3f26cddc04cb632ad8768302c3b842c34be67084f688",
+    "candidate/AerodactylWordRoom.roles.bin": "afe9e5e7ba2dc0cca5aba3bc5f468e955298b8c477d3d7a18832f60d316ece35",
+    "candidate/HoOhWordRoom.blk": "c59e7929b2be374e53e4868836e761462c1ec2db23b2b8dd21bdba0730118950",
+    "candidate/HoOhWordRoom.compact.bin": "fc7cbcb32d8327182e86aa3e1d1c699ea4c63a4d971d16c1ca6c998605613bfd",
+    "candidate/HoOhWordRoom.compact.png": "45a3beac08c16ba89f88fe84df07f681c4702881ceb7ff881b6f4fecaa9a574e",
+    "candidate/HoOhWordRoom.metatiles.bin": "aad3f14611337a4c652d687f663541d3447d8c92b39b12b9043076868cbc4b41",
+    "candidate/HoOhWordRoom.palette.asm": "4d587c01a1db64087cf3991a78b8d71fe9a72a1ab9505542e93daa26b7c5c54c",
+    "candidate/HoOhWordRoom.roles.bin": "4e868f711016de45b81d2e9a8e5d295f7ca1296261877e4f93525cf738415afa",
+    "candidate/ItemRoom.blk": "c4517cc15df5c55b1e0d73cb7d393ba492319ff466676c1cf6fa8c4a56beca73",
+    "candidate/ItemRoom.compact.bin": "c0945f7257dc9e9f433aa9744a3c6a0a64f4ad6e71ce5ad925870eb8eac25d29",
+    "candidate/ItemRoom.compact.png": "6dfee71f10ed04d634d149d28aa03e5b1b27842ac4b62ebef754328664ee83a9",
+    "candidate/ItemRoom.metatiles.bin": "f797a8ac6d2364e342f42b13011e5c1267424b7576bd5e932685bd8ed867aeee",
+    "candidate/ItemRoom.palette.asm": "730a02c35a4e65e3164a36e6ef5a7945073c84563456f5ae561ef8021748d562",
+    "candidate/ItemRoom.roles.bin": "24e62d0c5f96dcfa1086e476b1d12419863237af0b4ccef3e7f593a277acd6fe",
+    "candidate/KabutoWordRoom.blk": "78fe5c818f2f3bc79b61bf000538149fa9427060e509ed04bb218e55c5ff65c9",
+    "candidate/KabutoWordRoom.compact.bin": "14047fcd35cea407d0a2fcf10bfb40edf74bdeaaf9ba600834f3197961a0a1b4",
+    "candidate/KabutoWordRoom.compact.png": "f7c97e26ecde8a6648ecc56b82c4d26f40db720c57d19bd8559f2c3280cc9cca",
+    "candidate/KabutoWordRoom.metatiles.bin": "1d31fa671d6df92f020922205ea71de86840f5c7471935af4b68ced3b4312ab8",
+    "candidate/KabutoWordRoom.palette.asm": "2bfdd0bc3867e7bc246a3f26cddc04cb632ad8768302c3b842c34be67084f688",
+    "candidate/KabutoWordRoom.roles.bin": "afe9e5e7ba2dc0cca5aba3bc5f468e955298b8c477d3d7a18832f60d316ece35",
+    "candidate/OmanyteWordRoom.blk": "f1c21efd0e4e1092c49c9bf94552c4a4c8a8f89e74a59a00d95510a08df07f3f",
+    "candidate/OmanyteWordRoom.compact.bin": "b68e27f348da42b2e279a836f3cea690e658c79191b2e2fa500504073174d132",
+    "candidate/OmanyteWordRoom.compact.png": "9799d018b3eec5e3721527114ccfc878aba64c55d728324f806903c92faaef4b",
+    "candidate/OmanyteWordRoom.metatiles.bin": "f5b0acb3696c2537bb082d59e8542769f95d31551d084ecb5895d4ebb126d240",
+    "candidate/OmanyteWordRoom.palette.asm": "72ea2ec811bab6bfafdfa0a0da1c765bde4229780e351818136a45d798372448",
+    "candidate/OmanyteWordRoom.roles.bin": "e4562cfa0c761a1aa95e8b587e705919d7cee7d94a38123db6d29f769ea2a425",
+    "source/AerodactylWordRoom.blk": "78fe5c818f2f3bc79b61bf000538149fa9427060e509ed04bb218e55c5ff65c9",
+    "source/AerodactylWordRoom.collision.asm": "f07120f1b07280763c75be7af3196bb1c63fb416a4e7d02830fea40ebc5e2a21",
+    "source/AerodactylWordRoom.metatiles.bin": "805a03701c19535fed0ebf158c197ef0997a7fa336b6b1ad5f8360a2e7b9f8a6",
+    "source/AerodactylWordRoom.palette.asm": "de555bbb9a5fc39c1b0ed6b6ac23b365a33f21dc3f0866840c46121ceac822e0",
+    "source/HoOhWordRoom.blk": "c59e7929b2be374e53e4868836e761462c1ec2db23b2b8dd21bdba0730118950",
+    "source/HoOhWordRoom.collision.asm": "f07120f1b07280763c75be7af3196bb1c63fb416a4e7d02830fea40ebc5e2a21",
+    "source/HoOhWordRoom.metatiles.bin": "518e6d7578e48a16a4b96f0a73d472bcfae18a992642968ec39db555de34d452",
+    "source/HoOhWordRoom.palette.asm": "de555bbb9a5fc39c1b0ed6b6ac23b365a33f21dc3f0866840c46121ceac822e0",
+    "source/ItemRoom.blk": "c4517cc15df5c55b1e0d73cb7d393ba492319ff466676c1cf6fa8c4a56beca73",
+    "source/ItemRoom.collision.asm": "c723ae0f45ee8f64e13257240de6b17532ddb49938c4d6167b6b5891ced5ff07",
+    "source/ItemRoom.metatiles.bin": "efa6ad6bbcffd6a2987a47166ca46b633a96da0ac1a7d5f918af5e130f10830f",
+    "source/ItemRoom.palette.asm": "de555bbb9a5fc39c1b0ed6b6ac23b365a33f21dc3f0866840c46121ceac822e0",
+    "source/KabutoWordRoom.blk": "78fe5c818f2f3bc79b61bf000538149fa9427060e509ed04bb218e55c5ff65c9",
+    "source/KabutoWordRoom.collision.asm": "f07120f1b07280763c75be7af3196bb1c63fb416a4e7d02830fea40ebc5e2a21",
+    "source/KabutoWordRoom.metatiles.bin": "3ae910ce6abed26e8fedce55a4e9685f57b840ce2b78159b814fd08db211d5e5",
+    "source/KabutoWordRoom.palette.asm": "de555bbb9a5fc39c1b0ed6b6ac23b365a33f21dc3f0866840c46121ceac822e0",
+    "source/OmanyteWordRoom.blk": "f1c21efd0e4e1092c49c9bf94552c4a4c8a8f89e74a59a00d95510a08df07f3f",
+    "source/OmanyteWordRoom.collision.asm": "f07120f1b07280763c75be7af3196bb1c63fb416a4e7d02830fea40ebc5e2a21",
+    "source/OmanyteWordRoom.metatiles.bin": "0000a994721d86bbf4a301ff73b4fc81cd553ac5220f892379697f484abf7dc1",
+    "source/OmanyteWordRoom.palette.asm": "de555bbb9a5fc39c1b0ed6b6ac23b365a33f21dc3f0866840c46121ceac822e0",
+    "source/PuzzleChamber.blk": "a1a3854494946958f8ce94a0f9a163ed3eb8017f2bf082c62b7c9de5a46bcfdb",
+    "source/crystal_atlas.png": "a67f5b562ea9177d101a51d2787bfeed4f0798416bc798a5fb8434b85ed29895",
+    "source/crystal_day.pal": "83ff1f3f9ab57e9d9cb021acb7689c169a7b1d6ebe78da4a294b8f4f7dc11bed",
+    "source/events.json": "26fcdffb22d5cf0528ddbe9f7731df12ce77944f5d2c480404a9fc0d3c2787b8",
+    "source/gold_day.pal": "37d320da6d27b5c74dd9c5712941576d90292b352ad93b52cef46a6ccdff00e4"
+  },
+  "existing_gold_tiles_verified": [
+    1,
+    2,
+    3,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    20,
+    22,
+    23,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    71,
+    72,
+    73,
+    74
+  ],
+  "existing_puzzle_room_changes_pending": {
+    "closed_wall_block": 46,
+    "gold_to_crystal_block_changes": [
+      [
+        1,
+        6,
+        45
+      ],
+      [
+        2,
+        7,
+        48
+      ]
+    ],
+    "hidden_entry_xy": [
+      4,
+      0
+    ],
+    "open_wall_block": 48,
+    "status": "NO_LIVE_CHANGE"
+  },
+  "gold_day_rgb": {
+    "BROWN": [
+      [
+        27,
+        31,
+        27
+      ],
+      [
+        24,
+        18,
+        7
+      ],
+      [
+        20,
+        15,
+        3
+      ],
+      [
+        7,
+        7,
+        7
+      ]
+    ],
+    "GRAY": [
+      [
+        27,
+        31,
+        27
+      ],
+      [
+        21,
+        21,
+        21
+      ],
+      [
+        13,
+        13,
+        13
+      ],
+      [
+        7,
+        7,
+        7
+      ]
+    ],
+    "GREEN": [
+      [
+        22,
+        31,
+        10
+      ],
+      [
+        12,
+        25,
+        1
+      ],
+      [
+        5,
+        14,
+        0
+      ],
+      [
+        7,
+        7,
+        7
+      ]
+    ],
+    "RED": [
+      [
+        27,
+        31,
+        27
+      ],
+      [
+        31,
+        19,
+        24
+      ],
+      [
+        30,
+        10,
+        6
+      ],
+      [
+        7,
+        7,
+        7
+      ]
+    ],
+    "ROOF": [
+      [
+        27,
+        31,
+        27
+      ],
+      [
+        15,
+        31,
+        31
+      ],
+      [
+        5,
+        17,
+        31
+      ],
+      [
+        7,
+        7,
+        7
+      ]
+    ],
+    "TEXT": [
+      [
+        31,
+        31,
+        31
+      ],
+      [
+        31,
+        31,
+        31
+      ],
+      [
+        31,
+        31,
+        31
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "WATER": [
+      [
+        31,
+        31,
+        31
+      ],
+      [
+        8,
+        12,
+        31
+      ],
+      [
+        1,
+        4,
+        31
+      ],
+      [
+        7,
+        7,
+        7
+      ]
+    ],
+    "YELLOW": [
+      [
+        27,
+        31,
+        27
+      ],
+      [
+        31,
+        31,
+        7
+      ],
+      [
+        31,
+        16,
+        1
+      ],
+      [
+        7,
+        7,
+        7
+      ]
+    ]
+  },
+  "layouts": {
+    "AerodactylWordRoom": {
+      "collision_counts": {
+        "FLOOR": 197,
+        "PIT": 1,
+        "WALL": 82
+      },
+      "compact_tiles": 92,
+      "crystal_slots": 66,
+      "gold_slots": 26,
+      "height_blocks": 7,
+      "slot_sources": {
+        "0": {
+          "edition": "gold",
+          "palette": "GRAY",
+          "source_tile": 1
+        },
+        "1": {
+          "edition": "gold",
+          "palette": "BROWN",
+          "source_tile": 2
+        },
+        "10": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 26
+        },
+        "11": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 27
+        },
+        "12": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 28
+        },
+        "13": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 29
+        },
+        "14": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 32
+        },
+        "15": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 33
+        },
+        "16": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 34
+        },
+        "17": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 35
+        },
+        "18": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 54
+        },
+        "19": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 55
+        },
+        "2": {
+          "edition": "gold",
+          "palette": "BROWN",
+          "source_tile": 3
+        },
+        "20": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 56
+        },
+        "21": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 57
+        },
+        "22": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 64
+        },
+        "23": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 65
+        },
+        "24": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 66
+        },
+        "25": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 67
+        },
+        "26": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 84
+        },
+        "27": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 86
+        },
+        "28": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 88
+        },
+        "29": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 89
+        },
+        "3": {
+          "edition": "gold",
+          "palette": "BROWN",
+          "source_tile": 6
+        },
+        "30": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 128
+        },
+        "31": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 129
+        },
+        "32": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 132
+        },
+        "33": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 133
+        },
+        "34": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 134
+        },
+        "35": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 135
+        },
+        "36": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 136
+        },
+        "37": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 137
+        },
+        "38": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 142
+        },
+        "39": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 143
+        },
+        "4": {
+          "edition": "gold",
+          "palette": "WATER",
+          "source_tile": 8
+        },
+        "40": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 144
+        },
+        "41": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 145
+        },
+        "42": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 148
+        },
+        "43": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 149
+        },
+        "44": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 150
+        },
+        "45": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 151
+        },
+        "46": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 152
+        },
+        "47": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 153
+        },
+        "48": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 158
+        },
+        "49": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 159
+        },
+        "5": {
+          "edition": "gold",
+          "palette": "WATER",
+          "source_tile": 9
+        },
+        "50": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 161
+        },
+        "51": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 165
+        },
+        "52": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 166
+        },
+        "53": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 167
+        },
+        "54": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 168
+        },
+        "55": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 169
+        },
+        "56": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 170
+        },
+        "57": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 171
+        },
+        "58": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 172
+        },
+        "59": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 173
+        },
+        "6": {
+          "edition": "gold",
+          "palette": "WATER",
+          "source_tile": 10
+        },
+        "60": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 174
+        },
+        "61": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 176
+        },
+        "62": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 177
+        },
+        "63": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 181
+        },
+        "64": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 182
+        },
+        "65": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 183
+        },
+        "66": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 184
+        },
+        "67": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 185
+        },
+        "68": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 186
+        },
+        "69": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 187
+        },
+        "7": {
+          "edition": "gold",
+          "palette": "WATER",
+          "source_tile": 11
+        },
+        "70": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 188
+        },
+        "71": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 189
+        },
+        "72": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 190
+        },
+        "73": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 191
+        },
+        "74": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 194
+        },
+        "75": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 196
+        },
+        "76": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 197
+        },
+        "77": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 198
+        },
+        "78": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 199
+        },
+        "79": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 200
+        },
+        "8": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 22
+        },
+        "80": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 201
+        },
+        "81": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 204
+        },
+        "82": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 205
+        },
+        "83": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 211
+        },
+        "84": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 212
+        },
+        "85": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 213
+        },
+        "86": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 214
+        },
+        "87": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 215
+        },
+        "88": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 216
+        },
+        "89": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 217
+        },
+        "9": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 23
+        },
+        "90": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 220
+        },
+        "91": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 221
+        }
+      },
+      "tile_remap": {
+        "1": 0,
+        "10": 6,
+        "11": 7,
+        "128": 30,
+        "129": 31,
+        "132": 32,
+        "133": 33,
+        "134": 34,
+        "135": 35,
+        "136": 36,
+        "137": 37,
+        "142": 38,
+        "143": 39,
+        "144": 40,
+        "145": 41,
+        "148": 42,
+        "149": 43,
+        "150": 44,
+        "151": 45,
+        "152": 46,
+        "153": 47,
+        "158": 48,
+        "159": 49,
+        "160": 34,
+        "161": 50,
+        "164": 34,
+        "165": 51,
+        "166": 52,
+        "167": 53,
+        "168": 54,
+        "169": 55,
+        "170": 56,
+        "171": 57,
+        "172": 58,
+        "173": 59,
+        "174": 60,
+        "175": 53,
+        "176": 61,
+        "177": 62,
+        "180": 61,
+        "181": 63,
+        "182": 64,
+        "183": 65,
+        "184": 66,
+        "185": 67,
+        "186": 68,
+        "187": 69,
+        "188": 70,
+        "189": 71,
+        "190": 72,
+        "191": 73,
+        "194": 74,
+        "195": 53,
+        "196": 75,
+        "197": 76,
+        "198": 77,
+        "199": 78,
+        "2": 1,
+        "200": 79,
+        "201": 80,
+        "204": 81,
+        "205": 82,
+        "210": 72,
+        "211": 83,
+        "212": 84,
+        "213": 85,
+        "214": 86,
+        "215": 87,
+        "216": 88,
+        "217": 89,
+        "22": 8,
+        "220": 90,
+        "221": 91,
+        "23": 9,
+        "26": 10,
+        "27": 11,
+        "28": 12,
+        "29": 13,
+        "3": 2,
+        "32": 14,
+        "33": 15,
+        "34": 16,
+        "35": 17,
+        "54": 18,
+        "55": 19,
+        "56": 20,
+        "57": 21,
+        "6": 3,
+        "64": 22,
+        "65": 23,
+        "66": 24,
+        "67": 25,
+        "8": 4,
+        "84": 26,
+        "86": 27,
+        "88": 28,
+        "89": 29,
+        "9": 5
+      },
+      "used_source_tiles": 98,
+      "width_blocks": 10
+    },
+    "HoOhWordRoom": {
+      "collision_counts": {
+        "FLOOR": 377,
+        "PIT": 1,
+        "WALL": 102
+      },
+      "compact_tiles": 95,
+      "crystal_slots": 69,
+      "gold_slots": 26,
+      "height_blocks": 12,
+      "slot_sources": {
+        "0": {
+          "edition": "gold",
+          "palette": "GRAY",
+          "source_tile": 1
+        },
+        "1": {
+          "edition": "gold",
+          "palette": "BROWN",
+          "source_tile": 2
+        },
+        "10": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 26
+        },
+        "11": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 27
+        },
+        "12": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 28
+        },
+        "13": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 29
+        },
+        "14": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 32
+        },
+        "15": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 33
+        },
+        "16": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 34
+        },
+        "17": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 35
+        },
+        "18": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 54
+        },
+        "19": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 55
+        },
+        "2": {
+          "edition": "gold",
+          "palette": "BROWN",
+          "source_tile": 3
+        },
+        "20": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 56
+        },
+        "21": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 57
+        },
+        "22": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 64
+        },
+        "23": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 65
+        },
+        "24": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 66
+        },
+        "25": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 67
+        },
+        "26": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 77
+        },
+        "27": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 84
+        },
+        "28": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 86
+        },
+        "29": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 88
+        },
+        "3": {
+          "edition": "gold",
+          "palette": "BROWN",
+          "source_tile": 6
+        },
+        "30": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 89
+        },
+        "31": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 91
+        },
+        "32": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 92
+        },
+        "33": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 93
+        },
+        "34": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 128
+        },
+        "35": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 129
+        },
+        "36": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 134
+        },
+        "37": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 135
+        },
+        "38": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 136
+        },
+        "39": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 137
+        },
+        "4": {
+          "edition": "gold",
+          "palette": "WATER",
+          "source_tile": 8
+        },
+        "40": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 138
+        },
+        "41": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 139
+        },
+        "42": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 142
+        },
+        "43": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 143
+        },
+        "44": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 144
+        },
+        "45": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 145
+        },
+        "46": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 150
+        },
+        "47": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 151
+        },
+        "48": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 152
+        },
+        "49": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 153
+        },
+        "5": {
+          "edition": "gold",
+          "palette": "WATER",
+          "source_tile": 9
+        },
+        "50": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 154
+        },
+        "51": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 155
+        },
+        "52": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 158
+        },
+        "53": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 159
+        },
+        "54": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 161
+        },
+        "55": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 165
+        },
+        "56": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 166
+        },
+        "57": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 167
+        },
+        "58": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 168
+        },
+        "59": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 169
+        },
+        "6": {
+          "edition": "gold",
+          "palette": "WATER",
+          "source_tile": 10
+        },
+        "60": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 170
+        },
+        "61": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 171
+        },
+        "62": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 172
+        },
+        "63": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 173
+        },
+        "64": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 176
+        },
+        "65": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 177
+        },
+        "66": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 181
+        },
+        "67": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 182
+        },
+        "68": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 183
+        },
+        "69": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 184
+        },
+        "7": {
+          "edition": "gold",
+          "palette": "WATER",
+          "source_tile": 11
+        },
+        "70": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 185
+        },
+        "71": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 186
+        },
+        "72": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 187
+        },
+        "73": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 188
+        },
+        "74": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 189
+        },
+        "75": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 190
+        },
+        "76": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 191
+        },
+        "77": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 194
+        },
+        "78": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 196
+        },
+        "79": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 197
+        },
+        "8": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 22
+        },
+        "80": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 198
+        },
+        "81": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 199
+        },
+        "82": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 200
+        },
+        "83": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 201
+        },
+        "84": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 204
+        },
+        "85": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 205
+        },
+        "86": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 211
+        },
+        "87": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 212
+        },
+        "88": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 213
+        },
+        "89": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 214
+        },
+        "9": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 23
+        },
+        "90": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 215
+        },
+        "91": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 216
+        },
+        "92": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 217
+        },
+        "93": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 220
+        },
+        "94": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 221
+        }
+      },
+      "tile_remap": {
+        "1": 0,
+        "10": 6,
+        "11": 7,
+        "128": 34,
+        "129": 35,
+        "134": 36,
+        "135": 37,
+        "136": 38,
+        "137": 39,
+        "138": 40,
+        "139": 41,
+        "142": 42,
+        "143": 43,
+        "144": 44,
+        "145": 45,
+        "150": 46,
+        "151": 47,
+        "152": 48,
+        "153": 49,
+        "154": 50,
+        "155": 51,
+        "158": 52,
+        "159": 53,
+        "160": 36,
+        "161": 54,
+        "164": 36,
+        "165": 55,
+        "166": 56,
+        "167": 57,
+        "168": 58,
+        "169": 59,
+        "170": 60,
+        "171": 61,
+        "172": 62,
+        "173": 63,
+        "174": 31,
+        "175": 57,
+        "176": 64,
+        "177": 65,
+        "180": 64,
+        "181": 66,
+        "182": 67,
+        "183": 68,
+        "184": 69,
+        "185": 70,
+        "186": 71,
+        "187": 72,
+        "188": 73,
+        "189": 74,
+        "190": 75,
+        "191": 76,
+        "194": 77,
+        "195": 57,
+        "196": 78,
+        "197": 79,
+        "198": 80,
+        "199": 81,
+        "2": 1,
+        "200": 82,
+        "201": 83,
+        "204": 84,
+        "205": 85,
+        "210": 75,
+        "211": 86,
+        "212": 87,
+        "213": 88,
+        "214": 89,
+        "215": 90,
+        "216": 91,
+        "217": 92,
+        "22": 8,
+        "220": 93,
+        "221": 94,
+        "23": 9,
+        "26": 10,
+        "27": 11,
+        "28": 12,
+        "29": 13,
+        "3": 2,
+        "32": 14,
+        "33": 15,
+        "34": 16,
+        "35": 17,
+        "54": 18,
+        "55": 19,
+        "56": 20,
+        "57": 21,
+        "6": 3,
+        "64": 22,
+        "65": 23,
+        "66": 24,
+        "67": 25,
+        "77": 26,
+        "8": 4,
+        "84": 27,
+        "86": 28,
+        "88": 29,
+        "89": 30,
+        "9": 5,
+        "91": 31,
+        "92": 32,
+        "93": 33
+      },
+      "used_source_tiles": 102,
+      "width_blocks": 10
+    },
+    "ItemRoom": {
+      "collision_counts": {
+        "FLOOR": 40,
+        "PIT": 2,
+        "WALL": 36,
+        "WARP_CARPET_DOWN": 2
+      },
+      "compact_tiles": 42,
+      "crystal_slots": 11,
+      "gold_slots": 31,
+      "height_blocks": 5,
+      "slot_sources": {
+        "0": {
+          "edition": "gold",
+          "palette": "GRAY",
+          "source_tile": 1
+        },
+        "1": {
+          "edition": "gold",
+          "palette": "BROWN",
+          "source_tile": 2
+        },
+        "10": {
+          "edition": "gold",
+          "palette": "GRAY",
+          "source_tile": 14
+        },
+        "11": {
+          "edition": "gold",
+          "palette": "GRAY",
+          "source_tile": 15
+        },
+        "12": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 16
+        },
+        "13": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 17
+        },
+        "14": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 22
+        },
+        "15": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 23
+        },
+        "16": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 26
+        },
+        "17": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 28
+        },
+        "18": {
+          "edition": "gold",
+          "palette": "GRAY",
+          "source_tile": 30
+        },
+        "19": {
+          "edition": "gold",
+          "palette": "GRAY",
+          "source_tile": 31
+        },
+        "2": {
+          "edition": "gold",
+          "palette": "BROWN",
+          "source_tile": 3
+        },
+        "20": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 33
+        },
+        "21": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 34
+        },
+        "22": {
+          "edition": "gold",
+          "palette": "GRAY",
+          "source_tile": 46
+        },
+        "23": {
+          "edition": "gold",
+          "palette": "GRAY",
+          "source_tile": 47
+        },
+        "24": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 49
+        },
+        "25": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 50
+        },
+        "26": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 54
+        },
+        "27": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 55
+        },
+        "28": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 57
+        },
+        "29": {
+          "edition": "gold",
+          "palette": "GRAY",
+          "source_tile": 62
+        },
+        "3": {
+          "edition": "gold",
+          "palette": "BROWN",
+          "source_tile": 6
+        },
+        "30": {
+          "edition": "gold",
+          "palette": "GRAY",
+          "source_tile": 63
+        },
+        "31": {
+          "edition": "crystal",
+          "palette": "YELLOW",
+          "source_tile": 69
+        },
+        "32": {
+          "edition": "crystal",
+          "palette": "GRAY",
+          "source_tile": 80
+        },
+        "33": {
+          "edition": "crystal",
+          "palette": "GRAY",
+          "source_tile": 81
+        },
+        "34": {
+          "edition": "crystal",
+          "palette": "GRAY",
+          "source_tile": 82
+        },
+        "35": {
+          "edition": "crystal",
+          "palette": "GRAY",
+          "source_tile": 83
+        },
+        "36": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 84
+        },
+        "37": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 85
+        },
+        "38": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 86
+        },
+        "39": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 87
+        },
+        "4": {
+          "edition": "gold",
+          "palette": "WATER",
+          "source_tile": 8
+        },
+        "40": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 88
+        },
+        "41": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 89
+        },
+        "5": {
+          "edition": "gold",
+          "palette": "WATER",
+          "source_tile": 9
+        },
+        "6": {
+          "edition": "gold",
+          "palette": "WATER",
+          "source_tile": 10
+        },
+        "7": {
+          "edition": "gold",
+          "palette": "WATER",
+          "source_tile": 11
+        },
+        "8": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 12
+        },
+        "9": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 13
+        }
+      },
+      "tile_remap": {
+        "1": 0,
+        "10": 6,
+        "11": 7,
+        "12": 8,
+        "13": 9,
+        "14": 10,
+        "15": 11,
+        "16": 12,
+        "17": 13,
+        "2": 1,
+        "22": 14,
+        "23": 15,
+        "26": 16,
+        "28": 17,
+        "3": 2,
+        "30": 18,
+        "31": 19,
+        "33": 20,
+        "34": 21,
+        "46": 22,
+        "47": 23,
+        "49": 24,
+        "50": 25,
+        "54": 26,
+        "55": 27,
+        "57": 28,
+        "6": 3,
+        "62": 29,
+        "63": 30,
+        "69": 31,
+        "8": 4,
+        "80": 32,
+        "81": 33,
+        "82": 34,
+        "83": 35,
+        "84": 36,
+        "85": 37,
+        "86": 38,
+        "87": 39,
+        "88": 40,
+        "89": 41,
+        "9": 5
+      },
+      "used_source_tiles": 42,
+      "width_blocks": 4
+    },
+    "KabutoWordRoom": {
+      "collision_counts": {
+        "FLOOR": 197,
+        "PIT": 1,
+        "WALL": 82
+      },
+      "compact_tiles": 92,
+      "crystal_slots": 66,
+      "gold_slots": 26,
+      "height_blocks": 7,
+      "slot_sources": {
+        "0": {
+          "edition": "gold",
+          "palette": "GRAY",
+          "source_tile": 1
+        },
+        "1": {
+          "edition": "gold",
+          "palette": "BROWN",
+          "source_tile": 2
+        },
+        "10": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 26
+        },
+        "11": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 27
+        },
+        "12": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 28
+        },
+        "13": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 29
+        },
+        "14": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 32
+        },
+        "15": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 33
+        },
+        "16": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 34
+        },
+        "17": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 35
+        },
+        "18": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 54
+        },
+        "19": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 55
+        },
+        "2": {
+          "edition": "gold",
+          "palette": "BROWN",
+          "source_tile": 3
+        },
+        "20": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 56
+        },
+        "21": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 57
+        },
+        "22": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 64
+        },
+        "23": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 65
+        },
+        "24": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 66
+        },
+        "25": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 67
+        },
+        "26": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 84
+        },
+        "27": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 86
+        },
+        "28": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 88
+        },
+        "29": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 89
+        },
+        "3": {
+          "edition": "gold",
+          "palette": "BROWN",
+          "source_tile": 6
+        },
+        "30": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 128
+        },
+        "31": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 129
+        },
+        "32": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 134
+        },
+        "33": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 135
+        },
+        "34": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 136
+        },
+        "35": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 137
+        },
+        "36": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 138
+        },
+        "37": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 139
+        },
+        "38": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 140
+        },
+        "39": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 141
+        },
+        "4": {
+          "edition": "gold",
+          "palette": "WATER",
+          "source_tile": 8
+        },
+        "40": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 142
+        },
+        "41": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 143
+        },
+        "42": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 144
+        },
+        "43": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 145
+        },
+        "44": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 150
+        },
+        "45": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 151
+        },
+        "46": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 152
+        },
+        "47": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 153
+        },
+        "48": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 154
+        },
+        "49": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 155
+        },
+        "5": {
+          "edition": "gold",
+          "palette": "WATER",
+          "source_tile": 9
+        },
+        "50": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 156
+        },
+        "51": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 157
+        },
+        "52": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 158
+        },
+        "53": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 159
+        },
+        "54": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 161
+        },
+        "55": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 166
+        },
+        "56": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 167
+        },
+        "57": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 168
+        },
+        "58": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 169
+        },
+        "59": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 170
+        },
+        "6": {
+          "edition": "gold",
+          "palette": "WATER",
+          "source_tile": 10
+        },
+        "60": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 171
+        },
+        "61": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 172
+        },
+        "62": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 173
+        },
+        "63": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 176
+        },
+        "64": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 177
+        },
+        "65": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 182
+        },
+        "66": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 183
+        },
+        "67": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 184
+        },
+        "68": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 185
+        },
+        "69": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 186
+        },
+        "7": {
+          "edition": "gold",
+          "palette": "WATER",
+          "source_tile": 11
+        },
+        "70": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 187
+        },
+        "71": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 188
+        },
+        "72": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 189
+        },
+        "73": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 194
+        },
+        "74": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 196
+        },
+        "75": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 197
+        },
+        "76": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 198
+        },
+        "77": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 199
+        },
+        "78": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 200
+        },
+        "79": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 201
+        },
+        "8": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 22
+        },
+        "80": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 204
+        },
+        "81": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 205
+        },
+        "82": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 210
+        },
+        "83": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 211
+        },
+        "84": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 212
+        },
+        "85": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 213
+        },
+        "86": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 214
+        },
+        "87": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 215
+        },
+        "88": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 216
+        },
+        "89": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 217
+        },
+        "9": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 23
+        },
+        "90": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 220
+        },
+        "91": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 221
+        }
+      },
+      "tile_remap": {
+        "1": 0,
+        "10": 6,
+        "11": 7,
+        "128": 30,
+        "129": 31,
+        "134": 32,
+        "135": 33,
+        "136": 34,
+        "137": 35,
+        "138": 36,
+        "139": 37,
+        "140": 38,
+        "141": 39,
+        "142": 40,
+        "143": 41,
+        "144": 42,
+        "145": 43,
+        "150": 44,
+        "151": 45,
+        "152": 46,
+        "153": 47,
+        "154": 48,
+        "155": 49,
+        "156": 50,
+        "157": 51,
+        "158": 52,
+        "159": 53,
+        "160": 32,
+        "161": 54,
+        "166": 55,
+        "167": 56,
+        "168": 57,
+        "169": 58,
+        "170": 59,
+        "171": 60,
+        "172": 61,
+        "173": 62,
+        "176": 63,
+        "177": 64,
+        "182": 65,
+        "183": 66,
+        "184": 67,
+        "185": 68,
+        "186": 69,
+        "187": 70,
+        "188": 71,
+        "189": 72,
+        "194": 73,
+        "195": 56,
+        "196": 74,
+        "197": 75,
+        "198": 76,
+        "199": 77,
+        "2": 1,
+        "200": 78,
+        "201": 79,
+        "204": 80,
+        "205": 81,
+        "210": 82,
+        "211": 83,
+        "212": 84,
+        "213": 85,
+        "214": 86,
+        "215": 87,
+        "216": 88,
+        "217": 89,
+        "22": 8,
+        "220": 90,
+        "221": 91,
+        "23": 9,
+        "26": 10,
+        "27": 11,
+        "28": 12,
+        "29": 13,
+        "3": 2,
+        "32": 14,
+        "33": 15,
+        "34": 16,
+        "35": 17,
+        "54": 18,
+        "55": 19,
+        "56": 20,
+        "57": 21,
+        "6": 3,
+        "64": 22,
+        "65": 23,
+        "66": 24,
+        "67": 25,
+        "8": 4,
+        "84": 26,
+        "86": 27,
+        "88": 28,
+        "89": 29,
+        "9": 5
+      },
+      "used_source_tiles": 94,
+      "width_blocks": 10
+    },
+    "OmanyteWordRoom": {
+      "collision_counts": {
+        "FLOOR": 233,
+        "PIT": 1,
+        "WALL": 86
+      },
+      "compact_tiles": 93,
+      "crystal_slots": 67,
+      "gold_slots": 26,
+      "height_blocks": 8,
+      "slot_sources": {
+        "0": {
+          "edition": "gold",
+          "palette": "GRAY",
+          "source_tile": 1
+        },
+        "1": {
+          "edition": "gold",
+          "palette": "BROWN",
+          "source_tile": 2
+        },
+        "10": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 26
+        },
+        "11": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 27
+        },
+        "12": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 28
+        },
+        "13": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 29
+        },
+        "14": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 32
+        },
+        "15": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 33
+        },
+        "16": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 34
+        },
+        "17": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 35
+        },
+        "18": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 54
+        },
+        "19": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 55
+        },
+        "2": {
+          "edition": "gold",
+          "palette": "BROWN",
+          "source_tile": 3
+        },
+        "20": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 56
+        },
+        "21": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 57
+        },
+        "22": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 64
+        },
+        "23": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 65
+        },
+        "24": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 66
+        },
+        "25": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 67
+        },
+        "26": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 77
+        },
+        "27": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 84
+        },
+        "28": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 86
+        },
+        "29": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 88
+        },
+        "3": {
+          "edition": "gold",
+          "palette": "BROWN",
+          "source_tile": 6
+        },
+        "30": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 89
+        },
+        "31": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 91
+        },
+        "32": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 92
+        },
+        "33": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 93
+        },
+        "34": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 128
+        },
+        "35": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 129
+        },
+        "36": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 134
+        },
+        "37": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 135
+        },
+        "38": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 136
+        },
+        "39": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 137
+        },
+        "4": {
+          "edition": "gold",
+          "palette": "WATER",
+          "source_tile": 8
+        },
+        "40": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 138
+        },
+        "41": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 139
+        },
+        "42": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 140
+        },
+        "43": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 141
+        },
+        "44": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 142
+        },
+        "45": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 143
+        },
+        "46": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 144
+        },
+        "47": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 145
+        },
+        "48": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 150
+        },
+        "49": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 151
+        },
+        "5": {
+          "edition": "gold",
+          "palette": "WATER",
+          "source_tile": 9
+        },
+        "50": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 152
+        },
+        "51": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 153
+        },
+        "52": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 154
+        },
+        "53": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 155
+        },
+        "54": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 156
+        },
+        "55": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 157
+        },
+        "56": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 158
+        },
+        "57": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 159
+        },
+        "58": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 161
+        },
+        "59": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 166
+        },
+        "6": {
+          "edition": "gold",
+          "palette": "WATER",
+          "source_tile": 10
+        },
+        "60": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 167
+        },
+        "61": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 170
+        },
+        "62": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 171
+        },
+        "63": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 172
+        },
+        "64": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 173
+        },
+        "65": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 176
+        },
+        "66": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 177
+        },
+        "67": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 182
+        },
+        "68": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 183
+        },
+        "69": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 186
+        },
+        "7": {
+          "edition": "gold",
+          "palette": "WATER",
+          "source_tile": 11
+        },
+        "70": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 187
+        },
+        "71": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 188
+        },
+        "72": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 189
+        },
+        "73": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 190
+        },
+        "74": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 191
+        },
+        "75": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 194
+        },
+        "76": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 196
+        },
+        "77": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 197
+        },
+        "78": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 198
+        },
+        "79": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 199
+        },
+        "8": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 22
+        },
+        "80": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 200
+        },
+        "81": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 201
+        },
+        "82": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 204
+        },
+        "83": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 205
+        },
+        "84": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 211
+        },
+        "85": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 212
+        },
+        "86": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 213
+        },
+        "87": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 214
+        },
+        "88": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 215
+        },
+        "89": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 216
+        },
+        "9": {
+          "edition": "gold",
+          "palette": "YELLOW",
+          "source_tile": 23
+        },
+        "90": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 217
+        },
+        "91": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 220
+        },
+        "92": {
+          "edition": "crystal",
+          "palette": "BROWN",
+          "source_tile": 221
+        }
+      },
+      "tile_remap": {
+        "1": 0,
+        "10": 6,
+        "11": 7,
+        "128": 34,
+        "129": 35,
+        "134": 36,
+        "135": 37,
+        "136": 38,
+        "137": 39,
+        "138": 40,
+        "139": 41,
+        "140": 42,
+        "141": 43,
+        "142": 44,
+        "143": 45,
+        "144": 46,
+        "145": 47,
+        "150": 48,
+        "151": 49,
+        "152": 50,
+        "153": 51,
+        "154": 52,
+        "155": 53,
+        "156": 54,
+        "157": 55,
+        "158": 56,
+        "159": 57,
+        "160": 36,
+        "161": 58,
+        "166": 59,
+        "167": 60,
+        "170": 61,
+        "171": 62,
+        "172": 63,
+        "173": 64,
+        "174": 31,
+        "175": 60,
+        "176": 65,
+        "177": 66,
+        "182": 67,
+        "183": 68,
+        "186": 69,
+        "187": 70,
+        "188": 71,
+        "189": 72,
+        "190": 73,
+        "191": 74,
+        "194": 75,
+        "195": 60,
+        "196": 76,
+        "197": 77,
+        "198": 78,
+        "199": 79,
+        "2": 1,
+        "200": 80,
+        "201": 81,
+        "204": 82,
+        "205": 83,
+        "210": 73,
+        "211": 84,
+        "212": 85,
+        "213": 86,
+        "214": 87,
+        "215": 88,
+        "216": 89,
+        "217": 90,
+        "22": 8,
+        "220": 91,
+        "221": 92,
+        "23": 9,
+        "26": 10,
+        "27": 11,
+        "28": 12,
+        "29": 13,
+        "3": 2,
+        "32": 14,
+        "33": 15,
+        "34": 16,
+        "35": 17,
+        "54": 18,
+        "55": 19,
+        "56": 20,
+        "57": 21,
+        "6": 3,
+        "64": 22,
+        "65": 23,
+        "66": 24,
+        "67": 25,
+        "77": 26,
+        "8": 4,
+        "84": 27,
+        "86": 28,
+        "88": 29,
+        "89": 30,
+        "9": 5,
+        "91": 31,
+        "92": 32,
+        "93": 33
+      },
+      "used_source_tiles": 98,
+      "width_blocks": 10
+    }
+  },
+  "new_maps": 8,
+  "offline_role_encoding": [
+    "FLOOR",
+    "WALL",
+    "PIT",
+    "WARP_CARPET_DOWN"
+  ],
+  "routes": [
+    {
+      "from": "RUINS_OF_ALPH_AERODACTYL_CHAMBER",
+      "role": "CONDITIONAL_HIDDEN_WALL",
+      "source_ordinal": 5,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM",
+      "target_ordinal": 1,
+      "target_xy": [
+        3,
+        9
+      ],
+      "x": 4,
+      "y": 0
+    },
+    {
+      "from": "RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM",
+      "role": "WARP_CARPET_DOWN",
+      "source_ordinal": 1,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_AERODACTYL_CHAMBER",
+      "target_ordinal": 5,
+      "target_xy": [
+        4,
+        0
+      ],
+      "x": 3,
+      "y": 9
+    },
+    {
+      "from": "RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM",
+      "role": "WARP_CARPET_DOWN",
+      "source_ordinal": 2,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_AERODACTYL_CHAMBER",
+      "target_ordinal": 5,
+      "target_xy": [
+        4,
+        0
+      ],
+      "x": 4,
+      "y": 9
+    },
+    {
+      "from": "RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM",
+      "role": "PIT",
+      "source_ordinal": 3,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_AERODACTYL_WORD_ROOM",
+      "target_ordinal": 1,
+      "target_xy": [
+        9,
+        5
+      ],
+      "x": 3,
+      "y": 1
+    },
+    {
+      "from": "RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM",
+      "role": "PIT",
+      "source_ordinal": 4,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_AERODACTYL_WORD_ROOM",
+      "target_ordinal": 2,
+      "target_xy": [
+        10,
+        5
+      ],
+      "x": 4,
+      "y": 1
+    },
+    {
+      "from": "RUINS_OF_ALPH_AERODACTYL_WORD_ROOM",
+      "role": "FLOOR",
+      "source_ordinal": 1,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM",
+      "target_ordinal": 3,
+      "target_xy": [
+        3,
+        1
+      ],
+      "x": 9,
+      "y": 5
+    },
+    {
+      "from": "RUINS_OF_ALPH_AERODACTYL_WORD_ROOM",
+      "role": "FLOOR",
+      "source_ordinal": 2,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM",
+      "target_ordinal": 4,
+      "target_xy": [
+        4,
+        1
+      ],
+      "x": 10,
+      "y": 5
+    },
+    {
+      "from": "RUINS_OF_ALPH_AERODACTYL_WORD_ROOM",
+      "role": "PIT",
+      "source_ordinal": 3,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+      "target_ordinal": 8,
+      "target_xy": [
+        15,
+        24
+      ],
+      "x": 17,
+      "y": 11
+    },
+    {
+      "from": "RUINS_OF_ALPH_HO_OH_CHAMBER",
+      "role": "CONDITIONAL_HIDDEN_WALL",
+      "source_ordinal": 5,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_HO_OH_ITEM_ROOM",
+      "target_ordinal": 1,
+      "target_xy": [
+        3,
+        9
+      ],
+      "x": 4,
+      "y": 0
+    },
+    {
+      "from": "RUINS_OF_ALPH_HO_OH_ITEM_ROOM",
+      "role": "WARP_CARPET_DOWN",
+      "source_ordinal": 1,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_HO_OH_CHAMBER",
+      "target_ordinal": 5,
+      "target_xy": [
+        4,
+        0
+      ],
+      "x": 3,
+      "y": 9
+    },
+    {
+      "from": "RUINS_OF_ALPH_HO_OH_ITEM_ROOM",
+      "role": "WARP_CARPET_DOWN",
+      "source_ordinal": 2,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_HO_OH_CHAMBER",
+      "target_ordinal": 5,
+      "target_xy": [
+        4,
+        0
+      ],
+      "x": 4,
+      "y": 9
+    },
+    {
+      "from": "RUINS_OF_ALPH_HO_OH_ITEM_ROOM",
+      "role": "PIT",
+      "source_ordinal": 3,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_HO_OH_WORD_ROOM",
+      "target_ordinal": 1,
+      "target_xy": [
+        9,
+        9
+      ],
+      "x": 3,
+      "y": 1
+    },
+    {
+      "from": "RUINS_OF_ALPH_HO_OH_ITEM_ROOM",
+      "role": "PIT",
+      "source_ordinal": 4,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_HO_OH_WORD_ROOM",
+      "target_ordinal": 2,
+      "target_xy": [
+        10,
+        9
+      ],
+      "x": 4,
+      "y": 1
+    },
+    {
+      "from": "RUINS_OF_ALPH_HO_OH_WORD_ROOM",
+      "role": "FLOOR",
+      "source_ordinal": 1,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_HO_OH_ITEM_ROOM",
+      "target_ordinal": 3,
+      "target_xy": [
+        3,
+        1
+      ],
+      "x": 9,
+      "y": 9
+    },
+    {
+      "from": "RUINS_OF_ALPH_HO_OH_WORD_ROOM",
+      "role": "FLOOR",
+      "source_ordinal": 2,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_HO_OH_ITEM_ROOM",
+      "target_ordinal": 4,
+      "target_xy": [
+        4,
+        1
+      ],
+      "x": 10,
+      "y": 9
+    },
+    {
+      "from": "RUINS_OF_ALPH_HO_OH_WORD_ROOM",
+      "role": "PIT",
+      "source_ordinal": 3,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+      "target_ordinal": 2,
+      "target_xy": [
+        3,
+        15
+      ],
+      "x": 17,
+      "y": 21
+    },
+    {
+      "from": "RUINS_OF_ALPH_KABUTO_CHAMBER",
+      "role": "CONDITIONAL_HIDDEN_WALL",
+      "source_ordinal": 5,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_KABUTO_ITEM_ROOM",
+      "target_ordinal": 1,
+      "target_xy": [
+        3,
+        9
+      ],
+      "x": 4,
+      "y": 0
+    },
+    {
+      "from": "RUINS_OF_ALPH_KABUTO_ITEM_ROOM",
+      "role": "WARP_CARPET_DOWN",
+      "source_ordinal": 1,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_KABUTO_CHAMBER",
+      "target_ordinal": 5,
+      "target_xy": [
+        4,
+        0
+      ],
+      "x": 3,
+      "y": 9
+    },
+    {
+      "from": "RUINS_OF_ALPH_KABUTO_ITEM_ROOM",
+      "role": "WARP_CARPET_DOWN",
+      "source_ordinal": 2,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_KABUTO_CHAMBER",
+      "target_ordinal": 5,
+      "target_xy": [
+        4,
+        0
+      ],
+      "x": 4,
+      "y": 9
+    },
+    {
+      "from": "RUINS_OF_ALPH_KABUTO_ITEM_ROOM",
+      "role": "PIT",
+      "source_ordinal": 3,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_KABUTO_WORD_ROOM",
+      "target_ordinal": 1,
+      "target_xy": [
+        9,
+        5
+      ],
+      "x": 3,
+      "y": 1
+    },
+    {
+      "from": "RUINS_OF_ALPH_KABUTO_ITEM_ROOM",
+      "role": "PIT",
+      "source_ordinal": 4,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_KABUTO_WORD_ROOM",
+      "target_ordinal": 2,
+      "target_xy": [
+        10,
+        5
+      ],
+      "x": 4,
+      "y": 1
+    },
+    {
+      "from": "RUINS_OF_ALPH_KABUTO_WORD_ROOM",
+      "role": "FLOOR",
+      "source_ordinal": 1,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_KABUTO_ITEM_ROOM",
+      "target_ordinal": 3,
+      "target_xy": [
+        3,
+        1
+      ],
+      "x": 9,
+      "y": 5
+    },
+    {
+      "from": "RUINS_OF_ALPH_KABUTO_WORD_ROOM",
+      "role": "FLOOR",
+      "source_ordinal": 2,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_KABUTO_ITEM_ROOM",
+      "target_ordinal": 4,
+      "target_xy": [
+        4,
+        1
+      ],
+      "x": 10,
+      "y": 5
+    },
+    {
+      "from": "RUINS_OF_ALPH_KABUTO_WORD_ROOM",
+      "role": "PIT",
+      "source_ordinal": 3,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+      "target_ordinal": 4,
+      "target_xy": [
+        15,
+        3
+      ],
+      "x": 17,
+      "y": 11
+    },
+    {
+      "from": "RUINS_OF_ALPH_OMANYTE_CHAMBER",
+      "role": "CONDITIONAL_HIDDEN_WALL",
+      "source_ordinal": 5,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_OMANYTE_ITEM_ROOM",
+      "target_ordinal": 1,
+      "target_xy": [
+        3,
+        9
+      ],
+      "x": 4,
+      "y": 0
+    },
+    {
+      "from": "RUINS_OF_ALPH_OMANYTE_ITEM_ROOM",
+      "role": "WARP_CARPET_DOWN",
+      "source_ordinal": 1,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_OMANYTE_CHAMBER",
+      "target_ordinal": 5,
+      "target_xy": [
+        4,
+        0
+      ],
+      "x": 3,
+      "y": 9
+    },
+    {
+      "from": "RUINS_OF_ALPH_OMANYTE_ITEM_ROOM",
+      "role": "WARP_CARPET_DOWN",
+      "source_ordinal": 2,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_OMANYTE_CHAMBER",
+      "target_ordinal": 5,
+      "target_xy": [
+        4,
+        0
+      ],
+      "x": 4,
+      "y": 9
+    },
+    {
+      "from": "RUINS_OF_ALPH_OMANYTE_ITEM_ROOM",
+      "role": "PIT",
+      "source_ordinal": 3,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_OMANYTE_WORD_ROOM",
+      "target_ordinal": 1,
+      "target_xy": [
+        9,
+        7
+      ],
+      "x": 3,
+      "y": 1
+    },
+    {
+      "from": "RUINS_OF_ALPH_OMANYTE_ITEM_ROOM",
+      "role": "PIT",
+      "source_ordinal": 4,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_OMANYTE_WORD_ROOM",
+      "target_ordinal": 2,
+      "target_xy": [
+        10,
+        7
+      ],
+      "x": 4,
+      "y": 1
+    },
+    {
+      "from": "RUINS_OF_ALPH_OMANYTE_WORD_ROOM",
+      "role": "FLOOR",
+      "source_ordinal": 1,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_OMANYTE_ITEM_ROOM",
+      "target_ordinal": 3,
+      "target_xy": [
+        3,
+        1
+      ],
+      "x": 9,
+      "y": 7
+    },
+    {
+      "from": "RUINS_OF_ALPH_OMANYTE_WORD_ROOM",
+      "role": "FLOOR",
+      "source_ordinal": 2,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_OMANYTE_ITEM_ROOM",
+      "target_ordinal": 4,
+      "target_xy": [
+        4,
+        1
+      ],
+      "x": 10,
+      "y": 7
+    },
+    {
+      "from": "RUINS_OF_ALPH_OMANYTE_WORD_ROOM",
+      "role": "PIT",
+      "source_ordinal": 3,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+      "target_ordinal": 6,
+      "target_xy": [
+        3,
+        21
+      ],
+      "x": 17,
+      "y": 13
+    }
+  ],
+  "schema": "ref409e-alph-crystal-offline-v1",
+  "status": "STAGED_NOT_REGISTERED",
+  "unique_layouts": 5
+}

@@ -1,0 +1,138 @@
+{
+  "schema": "ref409c-seer-gold-priority-v1",
+  "city_changed_blocks": [
+    {
+      "x": 1,
+      "y": 7,
+      "gold": 113,
+      "crystal": 111
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "gold": 111,
+      "crystal": 114
+    },
+    {
+      "x": 1,
+      "y": 8,
+      "gold": 113,
+      "crystal": 105
+    },
+    {
+      "x": 2,
+      "y": 8,
+      "gold": 105,
+      "crystal": 20
+    },
+    {
+      "x": 3,
+      "y": 8,
+      "gold": 1,
+      "crystal": 21
+    },
+    {
+      "x": 1,
+      "y": 9,
+      "gold": 113,
+      "crystal": 105
+    },
+    {
+      "x": 2,
+      "y": 9,
+      "gold": 105,
+      "crystal": 1
+    },
+    {
+      "x": 2,
+      "y": 10,
+      "gold": 105,
+      "crystal": 107
+    }
+  ],
+  "previously_passable_now_blocked": [
+    [
+      3,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      3,
+      16
+    ],
+    [
+      4,
+      16
+    ],
+    [
+      6,
+      16
+    ],
+    [
+      7,
+      16
+    ],
+    [
+      3,
+      17
+    ],
+    [
+      4,
+      17
+    ],
+    [
+      6,
+      17
+    ],
+    [
+      7,
+      17
+    ],
+    [
+      3,
+      18
+    ],
+    [
+      3,
+      19
+    ],
+    [
+      4,
+      20
+    ]
+  ],
+  "rock_move": {
+    "from": [
+      7,
+      17
+    ],
+    "to": [
+      9,
+      17
+    ]
+  },
+  "asset_hashes": {
+    "maps/johto_pilot/CianwoodCity.gold.blk": "d7b57ba5cf75aebfaf975f8d7d0eb00f2b521a7bbe9bbc8fdc9aaaa4fb71976f",
+    "maps/johto_pilot/CianwoodCity.runtime.blk": "8a50d40e8bdb26998158b7047f432917c57150a95fd308d33458dcc8a694380a",
+    "maps/johto_pilot/CianwoodCity.roles.bin": "bc88c4b915f6a4d05e25bb0b06f76571f57ff04fe99dd078ffa34b08cccefa66",
+    "data/johto_cianwood_stage/PokeSeersHouse.crystal.blk": "341091faf66b7301a8e60a12ac119adcc2ae0919956156dfd7d5ef24b8bc89b3",
+    "data/johto_cianwood_stage/PokeSeersHouse.gold_roles.bin": "5939a15a1822c7bff8e9b5d5b20c23321613acace4e114a31e9a94e6157195b3",
+    "gfx/blocksets/johto.bst": "25eb9e9db5fccaf48106fa942928081b972719f498627bcfbe5e5a4831600c57",
+    "data/johto_silver_cave_stage/house.gold_96tiles.bin": "7ac3aa372af26f907d1bc9f4304533d9b6ffc622436743c6aaa1d230a67e768f",
+    "data/johto_silver_cave_stage/house.gold_palette_map.asm": "ffaa2f73292de4df12d3693915251092be573c229c45b59c6e6fcd3fa87f73f0",
+    "data/johto_silver_cave_stage/house.gold_metatiles.bin": "d78a6d4069db718796fac89ce4a3998c86291b7b1622e88ce3a393622e844720",
+    "gfx/tilesets/johto.png": "6f7412b166c6081c15f61b6969d40bdc92c8ac27b10c4a1bde4eda5221e87cd2",
+    "gfx/tilesets/johto.tilecoll": "81cfc0f0502409b123374eb8af4948d0d22bb6d86b84219c2b901253ead3874d",
+    "maps/johto_pilot/CianwoodCity.mature_blocked_mask.bin": "977412650893e17dc326d79366e972d28e257dbf6e4dac3dd98ee01a7e502eda",
+    "maps/johto_pilot/CianwoodCity.mature_water_mask.bin": "53b7b0ccc2e8fc0a8b538e823c3ab6a7012a2e8ee8934e6364ec579cb82981e5",
+    "data/johto_silver_cave_stage/house.gold_collision.asm": "ba33dd37f0c3a5699ef299017cfea76482b7606bc5baef1b09a6c6363ec8291d"
+  },
+  "reference_sha256": {
+    "gold_city": "d7b57ba5cf75aebfaf975f8d7d0eb00f2b521a7bbe9bbc8fdc9aaaa4fb71976f",
+    "crystal_city": "0799b1a539ffbd9764e7b837aa3942acd15cc620ceca7c9dc610f448ee1f4c4a",
+    "crystal_house": "341091faf66b7301a8e60a12ac119adcc2ae0919956156dfd7d5ef24b8bc89b3"
+  }
+}

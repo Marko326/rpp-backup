@@ -1575,6 +1575,21 @@
       "name": "National Park",
       "town_map_name": "National Park",
       "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_GOLDENROD_DEPT_STORE_ROOF_LOCAL_ID",
+      "role": "named",
+      "name": "Dept Store Roof",
+      "town_map_name": "Goldenrod City",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_POKE_SEERS_HOUSE_LOCAL_ID",
+      "role": "named",
+      "town_map_name": "Cianwood City",
+      "parent_map_id": "JOHTO_CIANWOOD_CITY_LOCAL_ID",
+      "name": "Poke Seer's House",
+      "floor_tag": "0"
     }
   ]
 }

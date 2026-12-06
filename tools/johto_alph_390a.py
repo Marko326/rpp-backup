@@ -29,7 +29,7 @@ def audit(root=ROOT,reference=None):
     for n,d in c['assets'].items(): require(sha((stage/n).read_bytes())==d,'asset drift '+n)
     for t in ('facility','ruins_of_alph'):
         require((stage/(t+'.gold_96tiles.bin')).read_bytes()==strict_2bpp(Image.open(stage/(t+'.gold_96tiles.png')),96),'runtime 2bpp '+t)
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text()); require(len(ids)==224 and all(ids.get(i)==i+22 for k,n,i,*_ in MAPS),'active slots')
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text()); require(len(ids)==226 and all(ids.get(i)==i+22 for k,n,i,*_ in MAPS),'active slots')
     expected=set(); external=(root/'data/johto_ruins_south_runtime.asm').read_text().split('JohtoPilotAlphOutsideRuntimeObjects::',1)[1]; obj=lambda s:[tuple(map(int,r)) for r in re.findall(r'db (\d+), (\d+), (\d+), JOHTO_REGISTERED_WARP_SELECTOR',s)]
     require(obj(external)[5:]==[(y,x,o-1) for x,y,k,o in ext],'outside object mapping')
     fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text(); vert=(root/'data/johto_vertical_gate_runtime_314.asm').read_text()
@@ -56,6 +56,6 @@ def audit(root=ROOT,reference=None):
             for p in ((x+1,y),(x-1,y),(x,y+1),(x,y-1)):
                 if p in walk and p not in seen: seen.add(p); q.append(p)
         require(seen==walk,'isolated walkable cells '+n); counts[n]=len(seen)
-    rr=registered_routes(pilot); require(len(rr)==len(set(rr))==763,'total routes'); interior={sym(k) for k,*_ in MAPS}; require({r for r in rr if interior.intersection(r.split(','))}==expected and len(expected)==17,'Alph active route set')
+    rr=registered_routes(pilot); require(len(rr)==len(set(rr))==768,'total routes'); interior={sym(k) for k,*_ in MAPS}; require({r for r in rr if interior.intersection(r.split(','))}==expected and len(expected)==17,'Alph active route set')
     return counts
 if __name__=='__main__': print('PASS Alph 6 maps, 17 directional routes, 16 dormant puzzle branches:',audit(reference=os.environ.get('RPP_MAP_REFERENCE_ROOT')))

@@ -5,4 +5,4 @@ from johto_dept_store_394a import audit
 
 def test_live_dept_store():
     result=audit(reference=os.environ.get('RPP_MAP_REFERENCE_ROOT'))
-    assert result['maps']==7 and result['stairs']==16 and result['routes']==23
+    assert result['maps']==7 and result['stairs']==17 and result['routes']==25

@@ -3176,6 +3176,28 @@
       "source_reference": "tools/johto_park_contest_407a_contract.json",
       "audit_test_file": "tools/tests/test_ref407a_park_contest.py",
       "audit_test_function": "test_live_contest"
+    },
+    {
+      "stable_id": 224,
+      "map": "JOHTO_GOLDENROD_DEPT_STORE_ROOF_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Exact Crystal roof staircase (13,1) and 6F staircase (13,0); both DOWN arrival onto floor.",
+      "source_reference": "data/johto_dept_store_crystal_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref409a_dept_roof.py",
+      "audit_test_function": "test_live_roof"
+    },
+    {
+      "stable_id": 225,
+      "map": "JOHTO_POKE_SEERS_HOUSE_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Crystal house entrance (5,17) DOWN onto (5,18); interior carpets (2,7) and (3,7) stationary.",
+      "source_reference": "data/johto_cianwood_stage/seer409c_contract.json",
+      "audit_test_file": "tools/tests/test_ref409c_seer.py",
+      "audit_test_function": "test_live_seer"
     }
   ],
   "approved_route_groups": [
@@ -6596,6 +6618,55 @@
           "from": "JOHTO_NATIONAL_PARK_BUG_CONTEST_LOCAL_ID",
           "ordinal": 3,
           "to": "JOHTO_ROUTE_35_NATIONAL_PARK_GATE_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "crystal_dept_roof_409a",
+      "audit_test_file": "tools/tests/test_ref409a_dept_roof.py",
+      "audit_test_function": "test_live_roof",
+      "rows": [
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_GOLDENROD_DEPT_STORE_6F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_GOLDENROD_DEPT_STORE_ROOF_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_GOLDENROD_DEPT_STORE_ROOF_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_GOLDENROD_DEPT_STORE_6F_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "crystal_seer_409c",
+      "audit_test_file": "tools/tests/test_ref409c_seer.py",
+      "audit_test_function": "test_live_seer",
+      "rows": [
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_CIANWOOD_CITY_LOCAL_ID",
+          "ordinal": 6,
+          "to": "JOHTO_POKE_SEERS_HOUSE_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_POKE_SEERS_HOUSE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_CIANWOOD_CITY_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_POKE_SEERS_HOUSE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_CIANWOOD_CITY_LOCAL_ID"
         }
       ]
     }
