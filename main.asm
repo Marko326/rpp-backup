@@ -3546,7 +3546,7 @@ SECTION "Johto East Runtime 300", ROMX, BANK[$53]
 INCLUDE "data/johto_east_runtime_300.asm"
 INCLUDE "data/johto_route43_mahogany_gate_313.asm"
 ; DEV-314: shared data-driven vertical gate threshold/arrival/edge runtime.
-INCLUDE "data/johto_vertical_gate_runtime_314.asm"
+; Vertical gate runtime relocated to bank $6B in 410C.
 INCLUDE "data/johto_route43_runtime_315.asm"
 INCLUDE "data/johto_route43_gate_319.asm"
 ; DEV-321: exact Gold Lake of Rage outdoor runtime, same roomy Bank $53.
@@ -3757,6 +3757,13 @@ ASSERT @ - JohtoDept6FPalette409A == $60
 JohtoDeptRoofPalette409A::
 INCLUDE "data/johto_dept_store_crystal_stage/Roof.palette.asm"
 ASSERT @ - JohtoDeptRoofPalette409A == $60
+JohtoTowerOutsidePalette410C::
+INCLUDE "data/johto_battle_tower_stage/runtime/Outside.palette.asm"
+ASSERT @ - JohtoTowerOutsidePalette410C == $60
+JohtoTowerLobbyPalette410C::
+INCLUDE "data/johto_battle_tower_stage/runtime/Lobby.palette.asm"
+ASSERT @ - JohtoTowerLobbyPalette410C == $60
+
 
 SECTION "Johto native tower 387A", ROMX, BANK[$5D]
 JohtoTowerRuntimeStart387A::
@@ -3862,3 +3869,7 @@ JohtoDeptRoofGFX409A:: INCBIN "data/johto_dept_store_crystal_stage/Roof.compact.
 ASSERT @ - JohtoDeptRoofGFX409A == $600
 JohtoDeptRoofMeta409A:: INCBIN "data/johto_dept_store_crystal_stage/Roof.metatiles.bin"
 ASSERT @ - JohtoDeptRoofMeta409A == $400
+
+SECTION "Johto Battle Tower physical maps 410C", ROMX, BANK[$6B]
+INCLUDE "data/johto_battle_tower_stage/runtime/runtime.asm"
+INCLUDE "data/johto_vertical_gate_runtime_314.asm"

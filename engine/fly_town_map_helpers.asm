@@ -1333,6 +1333,12 @@ JohtoPilotTownMapEntries::
     dw JohtoPilotSouthGoldenrodName
     db 116, 28 ; slot225 POKE_SEERS_HOUSE
     dw JohtoPilotCianwoodName
+    db 80, 36
+    dw JohtoPilotRoute40Name
+    db 80, 36
+    dw JohtoPilotRoute40Name
+    db 80, 36
+    dw JohtoPilotRoute40Name
 JohtoPilotTownMapEntriesEnd::
 ASSERT JohtoPilotTownMapEntriesEnd - JohtoPilotTownMapEntries == NUM_JOHTO_ACTIVE_MAPS * 4
 
@@ -1515,6 +1521,9 @@ JohtoPilotTownMapBrowseIndexBySlot:
     db 18 ; slot223 contest park shares landmark
     db 15 ; slot224 GOLDENROD_DEPT_STORE_ROOF
     db 31 ; slot225 POKE_SEERS_HOUSE
+    db 28 ; Tower Gate
+    db 28 ; Tower Outside
+    db 28 ; Tower Lobby
 JohtoPilotTownMapBrowseIndexBySlotEnd:
 ASSERT JohtoPilotTownMapBrowseIndexBySlotEnd - JohtoPilotTownMapBrowseIndexBySlot == NUM_JOHTO_ACTIVE_MAPS
 

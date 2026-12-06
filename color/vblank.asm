@@ -862,6 +862,12 @@ GbcVBlankHook:
 	xor a
 	ldh [rSVBK],a ; restore map WRAM before calling animation code
 .worldAnimation382A
+    ; REF-410E: Crystal Battle Tower exterior uses a static dedicated atlas.
+    ; Its tile IDs overlap stock water ($14) and flower ($03) animation slots,
+    ; so skip every generic/cave/sea writer for this map only.
+    ld a, [wCurMapTileset]
+    cp JOHTO_BATTLE_TOWER_OUTSIDE
+    jr z, .afterSea376D
     call JohtoMtMortarAnimateCaveWater374M
     call JohtoSeaAnimationMap376D
     jr nz, .stockMovingBg376D

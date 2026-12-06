@@ -112,6 +112,12 @@ JohtoNewBarkInteriorScript397A:
 ; Width in D, height in E. Header is H,W.
 JohtoNewBarkGrid397A:
     ld a, [wCurLocalMapID]
+    cp JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID
+    jp z, .towerGate410C
+    cp JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID
+    jp z, .towerOutside410C
+    cp JOHTO_BATTLE_TOWER_1F_LOCAL_ID
+    jp z, .towerLobby410C
     cp JOHTO_ELMS_LAB_LOCAL_ID
     jp z, .map117
     cp JOHTO_PLAYERS_HOUSE_1F_LOCAL_ID
@@ -419,6 +425,21 @@ JohtoNewBarkGrid397A:
     ld de, $0808
     scf
     ret
+.towerGate410C
+    ld hl, JohtoRoute40BattleTowerGateRuntimeRoles
+    ld de, $0a08
+    scf
+    ret
+.towerOutside410C
+    ld hl, JohtoBattleTowerOutsideRuntimeRoles
+    ld de, $141c
+    scf
+    ret
+.towerLobby410C
+    ld hl, JohtoBattleTower1FRuntimeRoles
+    ld de, $100a
+    scf
+    ret
 .seer409C
     ld hl, JohtoPokeSeersHouseRuntimeRoles
     ld de, $0808
@@ -659,3 +680,10 @@ JohtoNewBarkDoorMatch397A:
     ret nz
     ld e, 1
     ret
+
+JohtoRoute40BattleTowerGateRuntimeRoles:: INCBIN "data/johto_battle_tower_stage/runtime/Gate.roles.bin"
+ASSERT @ - JohtoRoute40BattleTowerGateRuntimeRoles == 80
+JohtoBattleTowerOutsideRuntimeRoles:: INCBIN "data/johto_battle_tower_stage/runtime/Outside.roles.bin"
+ASSERT @ - JohtoBattleTowerOutsideRuntimeRoles == 560
+JohtoBattleTower1FRuntimeRoles:: INCBIN "data/johto_battle_tower_stage/runtime/Lobby.roles.bin"
+ASSERT @ - JohtoBattleTower1FRuntimeRoles == 160

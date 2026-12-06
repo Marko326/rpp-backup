@@ -70,8 +70,10 @@ WarpTileIDPointers:
     dw JohtoHouseWarpTileIDs ; JOHTO_GAME_CORNER
     dw JohtoHouseWarpTileIDs ; JOHTO_DEPT_6F_409A
     dw JohtoHouseWarpTileIDs ; JOHTO_DEPT_ROOF_409A
+    dw JohtoHouseWarpTileIDs ; JOHTO_BATTLE_TOWER_OUTSIDE
+    dw JohtoHouseWarpTileIDs ; JOHTO_BATTLE_TOWER_LOBBY
 WarpTileIDPointersEnd:
-ASSERT WarpTileIDPointersEnd - WarpTileIDPointers == (JOHTO_DEPT_ROOF_409A + 1) * 2
+ASSERT WarpTileIDPointersEnd - WarpTileIDPointers == (JOHTO_BATTLE_TOWER_LOBBY + 1) * 2
 OverworldWarpTileIDs:
 	db 27,88,$FF
 ForestGateWarpTileIDs:

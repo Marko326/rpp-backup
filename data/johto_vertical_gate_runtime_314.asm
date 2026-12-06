@@ -47,9 +47,26 @@ JohtoVerticalGateBeforeStepProfiles314::
     db JOHTO_ROUTE_43_LOCAL_ID, PLAYER_DIR_DOWN, 18, 30
     db JOHTO_ROUTE_43_LOCAL_ID, PLAYER_DIR_RIGHT, 17, 31
     db JOHTO_ROUTE_43_LOCAL_ID, PLAYER_DIR_LEFT, 18, 31
+    db JOHTO_ROUTE_40_LOCAL_ID, PLAYER_DIR_UP, 9, 6
+    db JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID, PLAYER_DIR_DOWN, 4, 6
+    db JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID, PLAYER_DIR_DOWN, 5, 6
+    db JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID, PLAYER_DIR_UP, 4, 1
+    db JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID, PLAYER_DIR_UP, 5, 1
+    db JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID, PLAYER_DIR_DOWN, 8, 20
+    db JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID, PLAYER_DIR_DOWN, 9, 20
+    db JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID, PLAYER_DIR_UP, 8, 10
+    db JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID, PLAYER_DIR_UP, 9, 10
+    db JOHTO_BATTLE_TOWER_1F_LOCAL_ID, PLAYER_DIR_DOWN, 7, 8
+    db JOHTO_BATTLE_TOWER_1F_LOCAL_ID, PLAYER_DIR_DOWN, 8, 8
+    db JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID, PLAYER_DIR_RIGHT, 4, 7
+    db JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID, PLAYER_DIR_LEFT, 5, 7
+    db JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID, PLAYER_DIR_RIGHT, 8, 21
+    db JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID, PLAYER_DIR_LEFT, 9, 21
+    db JOHTO_BATTLE_TOWER_1F_LOCAL_ID, PLAYER_DIR_RIGHT, 7, 9
+    db JOHTO_BATTLE_TOWER_1F_LOCAL_ID, PLAYER_DIR_LEFT, 8, 9
     db $ff
 JohtoVerticalGateBeforeStepProfilesEnd314::
-ASSERT JohtoVerticalGateBeforeStepProfilesEnd314 - JohtoVerticalGateBeforeStepProfiles314 == 109
+ASSERT JohtoVerticalGateBeforeStepProfilesEnd314 - JohtoVerticalGateBeforeStepProfiles314 == 177
 
 ; After-step rows: map ID, direction, destination X, destination Y, result.
 ; E=2 = exact solid DOOR; E=1 = DOWN collision-only carpet exit;
@@ -86,9 +103,26 @@ JohtoVerticalGateAfterStepProfiles314::
     db JOHTO_ROUTE_43_LOCAL_ID, PLAYER_DIR_DOWN, 18, 31, 1 ; ID66 DOWN collision exit
     db JOHTO_ROUTE_43_LOCAL_ID, PLAYER_DIR_RIGHT, 18, 31, 3 ; ID66 lateral lane change only
     db JOHTO_ROUTE_43_LOCAL_ID, PLAYER_DIR_LEFT, 17, 31, 3 ; ID66 lateral lane change only
+    db JOHTO_ROUTE_40_LOCAL_ID, PLAYER_DIR_UP, 9, 5, 2
+    db JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID, PLAYER_DIR_DOWN, 4, 7, 1
+    db JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID, PLAYER_DIR_DOWN, 5, 7, 1
+    db JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID, PLAYER_DIR_UP, 4, 0, 2
+    db JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID, PLAYER_DIR_UP, 5, 0, 2
+    db JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID, PLAYER_DIR_DOWN, 8, 21, 1
+    db JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID, PLAYER_DIR_DOWN, 9, 21, 1
+    db JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID, PLAYER_DIR_UP, 8, 9, 2
+    db JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID, PLAYER_DIR_UP, 9, 9, 2
+    db JOHTO_BATTLE_TOWER_1F_LOCAL_ID, PLAYER_DIR_DOWN, 7, 9, 1
+    db JOHTO_BATTLE_TOWER_1F_LOCAL_ID, PLAYER_DIR_DOWN, 8, 9, 1
+    db JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID, PLAYER_DIR_RIGHT, 5, 7, 3
+    db JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID, PLAYER_DIR_LEFT, 4, 7, 3
+    db JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID, PLAYER_DIR_RIGHT, 9, 21, 3
+    db JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID, PLAYER_DIR_LEFT, 8, 21, 3
+    db JOHTO_BATTLE_TOWER_1F_LOCAL_ID, PLAYER_DIR_RIGHT, 8, 9, 3
+    db JOHTO_BATTLE_TOWER_1F_LOCAL_ID, PLAYER_DIR_LEFT, 7, 9, 3
     db $ff
 JohtoVerticalGateAfterStepProfilesEnd314::
-ASSERT JohtoVerticalGateAfterStepProfilesEnd314 - JohtoVerticalGateAfterStepProfiles314 == 146
+ASSERT JohtoVerticalGateAfterStepProfilesEnd314 - JohtoVerticalGateAfterStepProfiles314 == 231
 
 ; Arrival rows: map ID, landing X, landing Y, automatic step direction.
 ; Town plus ID65/ID66 upper DOOR landings step south. All carpets stay put.
@@ -107,9 +141,14 @@ JohtoVerticalGateArrivalProfiles314::
     db JOHTO_ROUTE_46_LOCAL_ID, 14, 5, D_DOWN ; emerge from cave then step south
     db JOHTO_ROUTE_29_LOCAL_ID, 27, 1, D_DOWN
     db JOHTO_ROUTE_43_LOCAL_ID, 17, 35, D_DOWN ; arrival from ID66 south carpet onto DOOR
+    db JOHTO_ROUTE_40_LOCAL_ID, 9, 5, D_DOWN
+    db JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID, 4, 0, D_DOWN
+    db JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID, 5, 0, D_DOWN
+    db JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID, 8, 9, D_DOWN
+    db JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID, 9, 9, D_DOWN
     db $ff
 JohtoVerticalGateArrivalProfilesEnd314::
-ASSERT JohtoVerticalGateArrivalProfilesEnd314 - JohtoVerticalGateArrivalProfiles314 == 57
+ASSERT JohtoVerticalGateArrivalProfilesEnd314 - JohtoVerticalGateArrivalProfiles314 == 77
 
 ; Closed-edge rows: map ID, width in 16x16 cells, height in 16x16 cells.
 ; ID65 and ID66 are 10x8 cells; unregistered physical edges stay closed.
@@ -129,9 +168,12 @@ JohtoVerticalGateBoundsProfiles314::
     db JOHTO_CIANWOOD_POKECENTER_1F_LOCAL_ID, 10, 8
     db JOHTO_MAHOGANY_POKECENTER_1F_LOCAL_ID, 10, 8
     db JOHTO_BLACKTHORN_POKECENTER_1F_LOCAL_ID, 10, 8
+    db JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID, 10, 8
+    db JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID, 20, 28
+    db JOHTO_BATTLE_TOWER_1F_LOCAL_ID, 16, 10
     db $ff
 JohtoVerticalGateBoundsProfilesEnd314::
-ASSERT JohtoVerticalGateBoundsProfilesEnd314 - JohtoVerticalGateBoundsProfiles314 == 40
+ASSERT JohtoVerticalGateBoundsProfilesEnd314 - JohtoVerticalGateBoundsProfiles314 == 49
 
 ; In: current map, player direction and standing coordinate before the step.
 ; Out: E=1 only for a configured vertical-gate threshold; otherwise E=0.

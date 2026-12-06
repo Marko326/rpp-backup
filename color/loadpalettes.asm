@@ -113,6 +113,8 @@ LoadTilesetPalette:
     dw JohtoGameCorner401APalette
     dw JohtoDept6FPalette409A
     dw JohtoDeptRoofPalette409A
+    dw JohtoTowerOutsidePalette410C
+    dw JohtoTowerLobbyPalette410C
 .legacyAssignments385C
 	ld hl,$0000
 	cp $00
@@ -209,6 +211,8 @@ ApplyJohtoGoldRoofPalette269:
     cp MAP_REGION_JOHTO
     jp nz,.done
     ld a,[wCurMapTileset]
+    cp JOHTO_BATTLE_TOWER_OUTSIDE
+    jp z,.cianwood
     cp JOHTO_PILOT
     jp z,.select
     cp JOHTO_MODERN

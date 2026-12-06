@@ -368,6 +368,10 @@ UpdateMapNameSign::
     jp z, .johtoCianwood43404A
     cp JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID
     jp z, .johtoCianwood44404A
+    cp JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID
+    jp z, .johtoTower410C
+    cp JOHTO_BATTLE_TOWER_1F_LOCAL_ID
+    jp z, .johtoTower410C
     cp JOHTO_POKE_SEERS_HOUSE_LOCAL_ID
     jp z, .johtoSeer409C
     cp JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID
@@ -1186,6 +1190,10 @@ UpdateMapNameSign::
     ld hl, .JohtoDeptStore393AName
     ld b, 5
     ret
+.johtoTower410C
+    ld hl, .JohtoTower410CName
+    ld b, 0
+    ret
 .johtoDeptRoof409A
     ld hl, .JohtoDeptRoof409AName
     ld b, 0
@@ -1907,6 +1915,8 @@ UpdateMapNameSign::
 	ret z
 	cp JOHTO_VERMILION_PORT_PASSAGE_LOCAL_ID
 	ret z
+    cp JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID
+    ret z
 .legacyNeutralMap
 ; Z = set for maps that must not become a new effective map-sign landmark.
 ; Safari rest/secret houses inherit the outdoor Safari area. Once Center/East/North/West
@@ -2376,6 +2386,7 @@ UpdateMapNameSign::
 .JohtoRoute34Name: db "Route 34@"
 .JohtoUnderground393AName: db "Underground@"
 .JohtoDeptStore393AName: db "Dept Store@"
+.JohtoTower410CName: db "Battle Tower@"
 .JohtoDeptRoof409AName: db "Dept Store Roof@"
 .JohtoDeptElevator394AName: db "Dept Elevator@"
 .JohtoViolet129399AName: db "Violet Mart@"

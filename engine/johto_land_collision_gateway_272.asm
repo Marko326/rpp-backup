@@ -51,6 +51,12 @@ JohtoOverworldSouthLandDecision::
     jp z, .newBark397A
     cp JOHTO_CIANWOOD_PHOTO_STUDIO_LOCAL_ID
     jp z, .newBark397A
+    cp JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID
+    jp z, .newBark397A
+    cp JOHTO_BATTLE_TOWER_1F_LOCAL_ID
+    jp z, .newBark397A
     cp JOHTO_POKE_SEERS_HOUSE_LOCAL_ID
     jp z, .newBark397A
     cp JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID

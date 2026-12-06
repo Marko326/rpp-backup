@@ -7,7 +7,7 @@ ASSERT JOHTO_PILOT == 28
 ; P5-002 activates five source-audited outdoor maps; other stable IDs remain gated.
 ASSERT JOHTO_NEW_BARK_LOCAL_ID == 0
 ASSERT JOHTO_ROUTE_29_LOCAL_ID == 1
-ASSERT NUM_JOHTO_ACTIVE_MAPS == 226
+ASSERT NUM_JOHTO_ACTIVE_MAPS == 229
 
 JohtoPilot_GFX:: INCBIN "gfx/tilesets/johto.2bpp"
 JohtoPilot_Block:: INCBIN "gfx/blocksets/johto.bst"
@@ -990,6 +990,18 @@ JohtoPokeSeersHouseRuntimeDescriptor::
     db JOHTO_POKE_SEERS_HOUSE_LOCAL_ID, JOHTO_SILVER_HOUSE, 4, 4
     dw JohtoPokeSeersHouseRuntimeBlocks
     db BANK(JohtoPokeSeersHouseRuntimeBlocks)
+JohtoRoute40BattleTowerGateRuntimeDescriptor::
+    db JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID, JOHTO_GATE, 5, 4
+    dw JohtoRoute40BattleTowerGateRuntimeBlocks
+    db BANK(JohtoRoute40BattleTowerGateRuntimeBlocks)
+JohtoBattleTowerOutsideRuntimeDescriptor::
+    db JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID, JOHTO_BATTLE_TOWER_OUTSIDE, 10, 14
+    dw JohtoBattleTowerOutsideRuntimeBlocks
+    db BANK(JohtoBattleTowerOutsideRuntimeBlocks)
+JohtoBattleTower1FRuntimeDescriptor::
+    db JOHTO_BATTLE_TOWER_1F_LOCAL_ID, JOHTO_BATTLE_TOWER_LOBBY, 8, 5
+    dw JohtoBattleTower1FRuntimeBlocks
+    db BANK(JohtoBattleTower1FRuntimeBlocks)
 JohtoPilotRuntimeResourceDescriptorsEnd::
 ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_PILOT_RUNTIME_RECORD_SIZE
 
@@ -998,6 +1010,12 @@ ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescri
 ; A/flags are not outputs through callab; this does NOT activate a map.
 JohtoPilotGetRuntimeResourceDescriptor::
     ld a, e
+    cp JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID
+    jp z, .towerGate410C
+    cp JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID
+    jp z, .towerOutside410C
+    cp JOHTO_BATTLE_TOWER_1F_LOCAL_ID
+    jp z, .towerLobby410C
     cp JOHTO_GOLDENROD_BIKE_SHOP_LOCAL_ID
     jp z, .goldenrod141401A
     cp JOHTO_GOLDENROD_HAPPINESS_RATER_LOCAL_ID
@@ -2118,3 +2136,16 @@ JohtoPilotGetRuntimeResourceDescriptor::
 .route26Active3381E
     ld hl, JohtoRoute26ActiveDescriptor3381E
     jp .valid
+
+.towerGate410C
+    ld hl, JohtoRoute40BattleTowerGateRuntimeDescriptor
+    ld d, BANK(JohtoRoute40BattleTowerGateRuntimeDescriptor)
+    ret
+.towerOutside410C
+    ld hl, JohtoBattleTowerOutsideRuntimeDescriptor
+    ld d, BANK(JohtoBattleTowerOutsideRuntimeDescriptor)
+    ret
+.towerLobby410C
+    ld hl, JohtoBattleTower1FRuntimeDescriptor
+    ld d, BANK(JohtoBattleTower1FRuntimeDescriptor)
+    ret

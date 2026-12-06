@@ -72,3 +72,5 @@ const_value = 0
 	const JOHTO_GAME_CORNER ; 68
 	const JOHTO_DEPT_6F_409A ; 69 isolated 6F
 	const JOHTO_DEPT_ROOF_409A ; 70 isolated Crystal roof
+	const JOHTO_BATTLE_TOWER_OUTSIDE ; 71 static exterior
+	const JOHTO_BATTLE_TOWER_LOBBY ; 72

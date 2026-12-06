@@ -1,6 +1,7 @@
-; MAP-299: Olivine west -> Route40 -> Route41 -> Cianwood outdoor sea chain.
-; Gold blocks and mature NPC-243 collision/water roles are preserved. Whirl
-; Islands, trainers, items and deferred indoor Warps stay closed.
+; MAP-299 / REF-410E: Olivine west -> Crystal-layout Route40 -> Route41 -> Cianwood.
+; Route40 uses the complete Crystal 180-metatile layout with Gold-identical art,
+; palette tags and collision. Route41/Cianwood retain their mature Gold layouts.
+; Crystal Route40 NPC/trainer and hidden-item interactions remain deferred.
 ; REF-376A: Whirlpool uses the live block replacement, not a permanent mask.
 
 JohtoRoute40Blocks:: INCBIN "maps/johto_pilot/Route40.runtime.blk"
@@ -101,16 +102,17 @@ ASSERT BANK(JohtoRoute40RuntimeHeader) == BANK(JohtoRoute40Blocks)
 ASSERT BANK(JohtoRoute41RuntimeHeader) == BANK(JohtoRoute41Blocks)
 ASSERT BANK(JohtoCianwoodRuntimeHeader) == BANK(JohtoCianwoodBlocks)
 
-; Gold signs and smash rocks; other NPC/item/indoor content remains deferred.
+; Crystal Route40 sign/rock coordinates; retain Gold sign and Rock Smash art. NPCs and hidden item remain deferred.
 JohtoRoute40RuntimeObjects::
     db $35 ; Gold water border
-    db 0 ; Route40 has no warp object
-    db 1 ; existing Gold sign
-    db 8, 16, 1
-    db 3 ; REF-374C: Gold Route40 breakable rocks, no new trainers/items
-    object SPRITE_SMASHABLE_ROCK, 12, 8, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $2
-    object SPRITE_SMASHABLE_ROCK, 11, 7, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $2
-    object SPRITE_SMASHABLE_ROCK, 13, 6, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $2
+    db 1 ; Crystal Battle Tower entrance
+    db 5, 9, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 1 ; Crystal Route40 sign position, retain Gold sign artwork/text
+    db 10, 14, 1
+    db 3 ; Crystal Route40 rock positions, retain Gold smashable-rock object
+    object SPRITE_SMASHABLE_ROCK, 7, 11, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $2
+    object SPRITE_SMASHABLE_ROCK, 6, 9, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $2
+    object SPRITE_SMASHABLE_ROCK, 7, 8, STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, $2
 
 JohtoRoute41RuntimeObjects::
     db $35 ; Gold water border

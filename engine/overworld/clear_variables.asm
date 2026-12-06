@@ -159,6 +159,10 @@ ClearVariablesOnEnterMap:
     jp z, .arm380D
     cp JOHTO_DEPT_ROOF_409A
     jp z, .arm380D
+    cp JOHTO_BATTLE_TOWER_OUTSIDE
+    jp z, .arm380D
+    cp JOHTO_BATTLE_TOWER_LOBBY
+    jp z, .arm380D
     cp JOHTO_DEPT_STORE
     jr z, .arm380D
     cp JOHTO_GOLDENROD_UNDERGROUND_GATE
