@@ -30,7 +30,7 @@ def audit(root=ROOT,reference=None):
     need('db 10, 14, 1' in section and 'db 5, 9, 0, JOHTO_REGISTERED_WARP_SELECTOR' in section,'Crystal sign/door coordinates')
     need(roles[5*20+9]==1 and roles[6*20+9]==0,'door/approach roles')
     vblank=(root/'color/vblank.asm').read_text()
-    guard=vblank.split('.worldAnimation382A\n',1)[1].split('call JohtoMtMortarAnimateCaveWater374M',1)[0]
+    guard=vblank.split('\n.worldAnimation382A\n',1)[1].split('call JohtoMtMortarAnimateCaveWater374M',1)[0]
     guard='\n'.join(line.split(';',1)[0].strip() for line in guard.splitlines() if line.split(';',1)[0].strip())
     need(guard.startswith('ld a, [wCurMapTileset]\ncp JOHTO_BATTLE_TOWER_OUTSIDE\njr z, .afterSea376D'),'tower animation guard')
     if ref:

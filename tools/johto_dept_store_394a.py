@@ -66,7 +66,7 @@ def audit(root=ROOT,reference=None):
         require(re.search(r'warp_event\s+24,\s*27,\s*GOLDENROD_DEPT_STORE_1F,\s*1',(gold/'maps/GoldenrodCity.asm').read_text()),'Gold city warp')
     for n,d in contract['assets'].items():require(sha((st/n).read_bytes())==d,'frozen asset '+n)
     require((st/'mart.gold_96tiles.bin').read_bytes()==strict_2bpp(Image.open(st/'mart.gold_96tiles.png'),96),'runtime 2bpp')
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==229 and all(ids.get(i)==i for _,_,i,*_ in MAPS),'stable slot roster')
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==232 and all(ids.get(i)==i for _,_,i,*_ in MAPS),'stable slot roster')
     fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();constants={k:int(v) for k,v in re.findall(r'DEF\s+(JOHTO_\w+_LOCAL_ID)\s+EQU\s+(\d+)',fixed)}
     vert=(root/'data/johto_vertical_gate_runtime_314.asm').read_text()
     require(trace_arrival(pilot,vert,fixed,sym(CITY),24,27)==1,'city auto-step')
@@ -99,7 +99,7 @@ def audit(root=ROOT,reference=None):
                     carpet=any(v['x']==x and v['y']==y and v['role']=='WARP_CARPET_DOWN' for v in warps)
                     require(trace_mode(runtime,'JohtoDeptCarpet394A',k,x,y,d)==int(carpet and d=='DOWN'),'exact carpet')
                     directions+=1
-    routes=registered_routes(pilot);interior={sym(k) for k,*_ in MAPS};require(len(routes)==len(set(routes))==779 and {r for r in routes if interior.intersection(r.split(','))}==expected and len(expected)==25,'route set')
+    routes=registered_routes(pilot);interior={sym(k) for k,*_ in MAPS};require(len(routes)==len(set(routes))==790 and {r for r in routes if interior.intersection(r.split(','))}==expected and len(expected)==25,'route set')
     require(stairs==17,'17 stairs including roof')
     for i in range(256):
         target=i if i in FLOORS else 149

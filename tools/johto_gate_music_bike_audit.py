@@ -115,6 +115,8 @@ def audit(root: Path, gold: Path | None = None, overrides: dict[str,str] | None 
         active_neutral={x['id'] for x in signs['active_maps'] if x['role']=='neutral' and x['id'].endswith('_GATE_LOCAL_ID') and x['id']!='JOHTO_VICTORY_ROAD_GATE_LOCAL_ID'}
         registered={name_by_value[x['stable_id']]: x for x in gate_rows if x['stable_id'] in name_by_value}
         policies=contract['active_gates']; expected={p['id'] for p in policies}
+        crystal_fixed={p['id'] for p in contract.get('crystal_fixed_music_gates', [])}
+        active_neutral -= crystal_fixed  # audited by johto_tower_guide_411e.py, not Gold inheritance
         check('active_gold_gate_coverage', contract.get('schema')=='johto-gate-music-bike-v1' and
               set(registered)==active_neutral==expected and expected.issubset(set(active_names)) and
               len(policies)==len(expected),
@@ -155,6 +157,7 @@ def audit(root: Path, gold: Path | None = None, overrides: dict[str,str] | None 
         bike=relief.split('IsBikeRidingAllowed::',1)[1].split('\n.legacyBike\n',1)[0]
         bike_ids=re.findall(r'cp\s+(JOHTO_\w+_LOCAL_ID)\s*\n\s*(?:jr|jp) z,\s*\.allowed',bike)
         permitted={p['id'] for p in policies if p['bike_allowed']}
+        permitted |= {p['id'] for p in contract.get('crystal_fixed_music_gates', []) if p['bike_allowed']}
         # Compact ROM0-safe mask accepts current Gold gates IDs65/66/74,
         # together with the bike-eligible outdoor maps 64,67,72,73.
         # No other current stable ID may alias to this bit mask, especially

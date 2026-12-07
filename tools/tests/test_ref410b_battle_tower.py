@@ -8,7 +8,7 @@ from johto_battle_tower_410b import ROOT,REPORT,GUARDS,allocate,prove,build,audi
 def report():return json.loads((ROOT/REPORT).read_text())
 
 def test_offline_live_guard():
-    assert audit()['active']==229
+    assert audit()['active']==232
 
 def test_all_guard_windows():
     r=report(); rows=[set(v) for v in r['row_tiles']]; border=set(r['border_tiles'])

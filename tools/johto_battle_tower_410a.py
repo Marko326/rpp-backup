@@ -128,11 +128,11 @@ def inspect(root,ref):
 def audit(root=ROOT,reference=None):
     root=Path(root); stored=json.loads((root/REPORT).read_text());require(stored['status']=='BLOCKED_NO_LIVE_ACTIVATION','stage status')
     require(stored['live_sha256']=={str(p):digest((root/p).read_bytes()) for p in LIVE},'live scope changed')
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());rr=registered_routes((root/'engine/johto_pilot_runtime.asm').read_text());require(len(ids)==229 and len(rr)==len(set(rr))==779,'active roster/routes')
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());rr=registered_routes((root/'engine/johto_pilot_runtime.asm').read_text());require(len(ids)==232 and len(rr)==len(set(rr))==790,'active roster/routes')
     require(stored['outdoor']['keys']==121 and stored['outdoor']['window']==96 and stored['indoor']['shared_keys']==87 and len(stored['original_routes'])==22,'capacity/route report')
     if reference:
         report,_,_=inspect(root,reference);require(report==stored,'reference replay mismatch')
-    return {'active':229,'routes':779,'outside_keys':121,'inside_keys':87,'reference_replayed':bool(reference)}
+    return {'active':232,'routes':790,'outside_keys':121,'inside_keys':87,'reference_replayed':bool(reference)}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--project',type=Path,default=ROOT);p.add_argument('--reference',type=Path,default=os.environ.get('RPP_MAP_REFERENCE_ROOT'));p.add_argument('--prepare',action='store_true');p.add_argument('--export',type=Path,help='outside repository: exact Crystal compact indoor candidate')

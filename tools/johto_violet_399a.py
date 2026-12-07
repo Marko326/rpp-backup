@@ -37,8 +37,8 @@ def audit(root=ROOT,reference=None):
         ix=GoldCollisionIndex(gold)
         for host,x,y,*_ in DOORS:
             name='VioletCity';require(ix.role_at(name,x,y)=='DOOR' and ix.role_at(name,x,y+1)=='FLOOR','Gold door and landing')
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==229 and all(ids.get(i)==184+j for j,(_,_,i,*_) in enumerate(MAPS)),'active roster')
-    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==779,'global route inventory');expected=set();steps=0;cells=0
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==232 and all(ids.get(i)==184+j for j,(_,_,i,*_) in enumerate(MAPS)),'active roster')
+    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==790,'global route inventory');expected=set();steps=0;cells=0
     outdoor=(root/'data/johto_pilot_map_headers.asm').read_text();city=objects(outdoor,'JohtoPilotVioletRuntimeObjects');require(city[:5]==[(24,39,0),(25,39,1),(25,31,0),(5,23,0),(17,18,0)],'old Violet warp ordinals');require(len(city)==9,'outdoor object count')
     shared_code=(root/'data/johto_new_bark_stage/runtime.asm').read_text();door_table=(root/'data/johto_cherrygrove_stage/runtime.asm').read_text().rsplit('\n.doors\n',1)[1]
     require('ld a, [wPlayerDirection]\n    cp PLAYER_DIR_UP\n    ret nz' in shared_code,'UP-only shared door guard')

@@ -22,7 +22,7 @@ from johto_surf_coverage_audit import read_active_maps
 
 # Maintainers should review this exception on the *independent* mature forest
 # blockset rather than blindly copying Gold's numeric border block $05.
-REVIEWED_REMAP = {'Route40BattleTowerGate': ('JOHTO_GATE', 0x0d), 'BattleTowerOutside': ('JOHTO_BATTLE_TOWER_OUTSIDE', 5), 'BattleTower1F': ('JOHTO_BATTLE_TOWER_LOBBY', 0), 'PokeSeersHouse': ('JOHTO_SILVER_HOUSE', 0), 'GoldenrodDeptStoreRoof': ('JOHTO_DEPT_ROOF_409A', 0x24), 'GoldenrodDeptStore6F': ('JOHTO_DEPT_6F_409A', 0x00), 'TohjoFalls': ('JOHTO_TOHJO_FALLS', 0x09), 'Route27SandstormHouse': ('JOHTO_ROUTE27_HOUSE', 0x00), 'IlexForest': ('JOHTO_ILEX_FOREST', 0x00), 'DragonShrine': ('JOHTO_DRAGON_SHRINE', 0x00), 'DragonsDenB1F': ('JOHTO_DRAGONS_DEN_CRYSTAL', 0x71)}
+REVIEWED_REMAP = {'Route40BattleTowerGate': ('JOHTO_GATE', 0x0d), 'BattleTowerOutside': ('JOHTO_BATTLE_TOWER_OUTSIDE', 5), 'BattleTower1F': ('JOHTO_BATTLE_TOWER_LOBBY', 0), 'BattleTowerElevator': ('JOHTO_BATTLE_TOWER_LOBBY', 0), 'BattleTowerHallway': ('JOHTO_BATTLE_TOWER_LOBBY', 0), 'BattleTowerBattleRoom': ('JOHTO_BATTLE_TOWER_LOBBY', 0), 'PokeSeersHouse': ('JOHTO_SILVER_HOUSE', 0), 'GoldenrodDeptStoreRoof': ('JOHTO_DEPT_ROOF_409A', 0x24), 'GoldenrodDeptStore6F': ('JOHTO_DEPT_6F_409A', 0x00), 'TohjoFalls': ('JOHTO_TOHJO_FALLS', 0x09), 'Route27SandstormHouse': ('JOHTO_ROUTE27_HOUSE', 0x00), 'IlexForest': ('JOHTO_ILEX_FOREST', 0x00), 'DragonShrine': ('JOHTO_DRAGON_SHRINE', 0x00), 'DragonsDenB1F': ('JOHTO_DRAGONS_DEN_CRYSTAL', 0x71)}
 
 
 def audit(root: Path, gold_root: Path, overrides: dict[str, str] | None = None) -> dict[str, Any]:
@@ -87,7 +87,7 @@ def audit(root: Path, gold_root: Path, overrides: dict[str, str] | None = None) 
             errors.append(f'{name}: missing border byte at {objects}')
             continue
         runtime = int(match_obj[1], 16)
-        expected = 0x24 if name == "GoldenrodDeptStoreRoof" else 0 if name in ("DragonShrine", "PokeSeersHouse") else 5 if name == "BattleTowerOutside" else 0 if name in ("BattleTower1F", "Route40BattleTowerGate") else attrs.get(name)
+        expected = 0x24 if name == "GoldenrodDeptStoreRoof" else 0 if name in ("DragonShrine", "PokeSeersHouse") else 5 if name == "BattleTowerOutside" else 0 if name in ("BattleTower1F", "Route40BattleTowerGate", "BattleTowerElevator", "BattleTowerHallway", "BattleTowerBattleRoom") else attrs.get(name)
         if expected is None:
             errors.append(f'{name}: absent from Gold attributes')
             continue

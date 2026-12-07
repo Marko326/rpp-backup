@@ -142,9 +142,9 @@ def _vertical_step(source: str, name: str, x: int, y: int) -> int:
         raise ValueError('duplicate matching arrival profile')
     if not matches:
         return 0
-    if matches[0] != 'D_DOWN':
+    if matches[0] not in ('D_DOWN','D_UP'):
         raise ValueError(f'arrival direction not yet modelled: {matches[0]}')
-    return 1
+    return {'D_DOWN':1,'D_UP':2}[matches[0]]
 
 
 def trace_arrival(pilot: str, vertical: str, ids_source: str, name: str, x: int, y: int, south=None, west=None) -> int:

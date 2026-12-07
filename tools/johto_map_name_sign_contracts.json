@@ -1610,6 +1610,24 @@
       "name": "Battle Tower",
       "town_map_name": "Route 40",
       "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_BATTLE_TOWER_ELEVATOR_LOCAL_ID",
+      "role": "neutral",
+      "town_map_name": "Route 40",
+      "neutral_reason": "Same Battle Tower interior landmark; preserve prior sign identity."
+    },
+    {
+      "id": "JOHTO_BATTLE_TOWER_HALLWAY_LOCAL_ID",
+      "role": "neutral",
+      "town_map_name": "Route 40",
+      "neutral_reason": "Same Battle Tower interior landmark; preserve prior sign identity."
+    },
+    {
+      "id": "JOHTO_BATTLE_TOWER_BATTLE_ROOM_LOCAL_ID",
+      "role": "neutral",
+      "town_map_name": "Route 40",
+      "neutral_reason": "Same Battle Tower interior landmark; preserve prior sign identity."
     }
   ]
 }

@@ -16,7 +16,7 @@ def require(ok,msg):
 def reference_cells(root,name):
     # These stored grids preserve collision semantics needed by Surf coverage;
     # original collision roles are independently replayed with --reference.
-    n,k,w,h=next(v for v in MAPS.values() if v[0]==name)
+    n,k,w,h=next(v for v in list(MAPS.values())+[('BattleTowerElevator', 'Elevator', 4, 4), ('BattleTowerHallway', 'Hallway', 22, 4), ('BattleTowerBattleRoom', 'BattleRoom', 8, 8)] if v[0]==name)
     b=(Path(root)/ST/(n+'.crystal.blk')).read_bytes(); a=(Path(root)/ST/(k+'.roles.bin')).read_bytes()
     return {(x,y):dict(x=x,y=y,block_id=b[y//2*(w//2)+x//2],role={0:'FLOOR',1:'WALL',3:'WARP_CARPET_DOWN'}[a[y*w+x]]) for y in range(h) for x in range(w)}
 def audit(root=ROOT,reference=None):
@@ -24,12 +24,12 @@ def audit(root=ROOT,reference=None):
     for n,h in manifest['assets'].items():
         p=Path('maps/johto_pilot')/n if n.startswith('Route40.') else ST/n
         require(sha256(blob(p)).hexdigest()==h,'asset digest '+n)
-    require(manifest['outside_static_slots']==96 and manifest['lobby_static_slots']==62,'capacity')
+    require(manifest['outside_static_slots']==96 and manifest['lobby_static_slots']==87,'capacity')
     from johto_battle_tower_facade_410d import audit as facade_audit
     facade_audit(root,reference)
     ids=active_ids(read('data/johto_stable_id_slots.asm')); routes=registered_routes(read('engine/johto_pilot_runtime.asm'))
-    require(all(ids.get(i)==i for i in range(226,229)) and len(ids)==229,'stable activation')
-    require(len(routes)==len(set(routes))==779,'warp registry count')
+    require(all(ids.get(i)==i for i in range(226,232)) and len(ids)==232,'stable activation')
+    require(len(routes)==len(set(routes))==790,'warp registry count')
     pilot=read('engine/johto_pilot_runtime.asm'); vertical=read('data/johto_vertical_gate_runtime_314.asm'); syms=read('constants/johto_fixed_map_ids.asm')+read('constants/region_map_constants.asm')
     actual={}; grids={R:(20,36,blob('maps/johto_pilot/Route40.roles.bin'))}
     for i,(name,k,w,h) in MAPS.items():
@@ -42,7 +42,7 @@ def audit(root=ROOT,reference=None):
         require(sum(len(line.split(','))-1 for line in read(ST/(k+'.palette.asm')).splitlines())==96,'palette '+k)
     for i,ww in WARPS.items():
         source=read('data/johto_west_sea_runtime_299.asm') if i==R else rt; label='JohtoRoute40RuntimeObjects' if i==R else 'Johto'+MAPS[i][0]+'RuntimeObjects';actual[i]=warp_objects(source,label)
-        require(actual[i]==[(x,y,di) for x,y,t,di in ww],'object rows '+i)
+        require(actual[i][:len(ww)]==[(x,y,di) for x,y,t,di in ww] and len(actual[i])==len(ww)+(i==L),'object rows '+i)
         for index,(x,y,to,d) in enumerate(ww):
             require(f'MAP_REGION_JOHTO,{i},{index},MAP_REGION_JOHTO,{to}' in routes,'route missing')
             up=i==R or i==G and y==0 or i==O and y==9; direction='PLAYER_DIR_UP' if up else 'PLAYER_DIR_DOWN'; w,h,a=grids[i]; approach=(x,y+(1 if up else -1)); require(a[approach[1]*w+x]==0,'approach blocked')
@@ -53,7 +53,7 @@ def audit(root=ROOT,reference=None):
     # Verify all two-way destination ordinals and reachable opposite thresholds.
     for i,ww in WARPS.items():
         for x,y,to,d in ww:
-            require(d<len(actual[to]) and WARPS[to][d][2]==i,'reciprocal route')
+            require(d<len(WARPS[to]) and WARPS[to][d][2]==i,'reciprocal route')
     for i in [G,O,L]:
         w,h,a=grids[i]; approaches=[]
         for x,y,to,d in WARPS[i]:

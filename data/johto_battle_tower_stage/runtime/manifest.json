@@ -197,22 +197,28 @@
     "candidate_sha256": "993785b4ee15687c375e1281469ef588002885782f6ae0103a2f839888ee9b5e",
     "status": "HISTORICAL_410B_LOCALIZED_CANDIDATE_NOT_RUNTIME"
   },
-  "lobby_static_slots": 62,
+  "lobby_static_slots": 87,
   "assets": {
     "Outside.meta.bin": "a1d72b80c5e382eaeb261c0b1a70c4ee926e55f6be676b99dc538858ed89e74b",
-    "Lobby.palette.asm": "aaddbfe02d19c4a60487dccc928d3e545c17627a6bdfd73f2df8ef338bec8d3a",
+    "Lobby.palette.asm": "3267042127921ba003dbc238bc803c1e9ded690e209d1066206d2cebffd86705",
     "Route40.roles.bin": "ac6724784fb58f5bcb66ee646a2b95dacba71d594698dd292599254ac7cbea4b",
     "Outside.gfx.bin": "b5c532cc908a93a2597255801bf27dfd84892d15c5777b755d7d76f47e6d0fa5",
     "Route40.runtime.blk": "501f3d1cd0fb2947510624dc1a923923b0802981112491502529d202559b189d",
     "Outside.roles.bin": "369fc4677ec5a5066c756dd128cef781532b58124597163dba4c40098e17919c",
     "Outside.palette.asm": "52c9cd94ec8f6f57e53256c75bd22bdfc7d4823947378e66d2a0020a48d0e02d",
-    "Lobby.gfx.bin": "24d3f708107e6655a2b05424ae9fbfa08f80321ff850af3dcad1568dcda0d928",
+    "Lobby.gfx.bin": "89abc75926d4e9adbdee7de095aa44c31c4f3854e21dc0ea9b1b3d86ac258585",
     "Gate.roles.bin": "97f521b76546ce3bcf5416f01de20655fe926fdd49e4e18354555a78a1eda03e",
-    "Lobby.meta.bin": "f042b046c339645f96d3160bbb2f57fe82b3c4deb8a3e41f4def8f88cd315a56",
+    "Lobby.meta.bin": "97b01fa6522cefbf4ef7668bcdbfd5db0c551dff050af557a66ce34db23f4eff",
     "Lobby.roles.bin": "b3c65bebf2bb1b94854ba949acaaa45024f98dfc72f20a1283ecb9104ce8288a",
     "Route40BattleTowerGate.crystal.blk": "84fea213ad2cd20926551a70174baabfb495e3f150d708b532beba11e84771a2",
     "BattleTowerOutside.crystal.blk": "a4435db8946a1a6d1d88ab4b26a5a950542c456252b59f45b326a7b3a818ee37",
-    "BattleTower1F.crystal.blk": "a2489718830ccbdd2ef490b81947ddebbaef6559ff1d21142370cdb777b645a8"
+    "BattleTower1F.crystal.blk": "a2489718830ccbdd2ef490b81947ddebbaef6559ff1d21142370cdb777b645a8",
+    "Elevator.roles.bin": "11478b8658c238da73c2319b3f2912045d636c80738b2ef5da3892fe11be06e1",
+    "Hallway.roles.bin": "1689b4ec37cfc8e78872c68720f2f7d34b035f702132a23c2eccc055d10f2cfc",
+    "BattleRoom.roles.bin": "39e614a76b751bbd22f4e7c2ee9ed6fa45e7c6ddc3f64f7dd1dc6fd78821870f",
+    "BattleTowerElevator.crystal.blk": "e5b10587ba43b87322cb0125444df0fa7efb2226f7fd12c102e85c49840c5775",
+    "BattleTowerHallway.crystal.blk": "a74b286725e494446216766751f79540d3699527918838a843c1516916d1ffe5",
+    "BattleTowerBattleRoom.crystal.blk": "145adcc8f6d2cb7b5af7afad808cb5856e02f66d005955efc5d4a08522dbe1e0"
   },
   "facade_410d": {
     "policy": "architectural_bands_410d",
@@ -311,5 +317,101 @@
     "npc_events": "DEFERRED: Crystal NPC/trainer scripts and event flags not yet integrated",
     "graphics_policy": "Gold Johto graphics/palette/collision; all 34 changed Crystal metatiles verified byte-identical in Gold/Crystal metatile definitions and art",
     "status": "CURRENT_RUNTIME"
+  },
+  "interior_411a": {
+    "source_slots": 87,
+    "preserved_lobby_slots": 62,
+    "map_ids": {
+      "BattleTowerElevator": 229,
+      "BattleTowerHallway": 230,
+      "BattleTowerBattleRoom": 231
+    },
+    "original_reference_sha256": {
+      "inside.compact.bin": "111299a478861e9a60afd9c97e28cfc98823b8049a9b29813aa2ba035c9978e3",
+      "inside.metatiles.bin": "b3c6d5a2007d443212c1309ebd5526a6977ffbf403a9e8ad22f264741da31fe7",
+      "inside.palette.asm": "fef24eb085c46ddf927fcc1918d932ba4343c59ae5229c4166f40652838f2ee5",
+      "BattleTower1F.blk": "a2489718830ccbdd2ef490b81947ddebbaef6559ff1d21142370cdb777b645a8",
+      "BattleTowerElevator.blk": "e5b10587ba43b87322cb0125444df0fa7efb2226f7fd12c102e85c49840c5775",
+      "BattleTowerHallway.blk": "a74b286725e494446216766751f79540d3699527918838a843c1516916d1ffe5",
+      "BattleTowerBattleRoom.blk": "145adcc8f6d2cb7b5af7afad808cb5856e02f66d005955efc5d4a08522dbe1e0"
+    },
+    "physical_warp_policy": "Elevator left exit lobby, right exit hallway; all five original hall doors share BattleRoom; room exits return central hall door (9,0); no events",
+    "new_direction_warps": 11,
+    "warps": {
+      "JOHTO_BATTLE_TOWER_1F_LOCAL_ID": [
+        [
+          7,
+          0,
+          "JOHTO_BATTLE_TOWER_ELEVATOR_LOCAL_ID",
+          0
+        ]
+      ],
+      "JOHTO_BATTLE_TOWER_ELEVATOR_LOCAL_ID": [
+        [
+          1,
+          3,
+          "JOHTO_BATTLE_TOWER_1F_LOCAL_ID",
+          2
+        ],
+        [
+          2,
+          3,
+          "JOHTO_BATTLE_TOWER_HALLWAY_LOCAL_ID",
+          0
+        ]
+      ],
+      "JOHTO_BATTLE_TOWER_HALLWAY_LOCAL_ID": [
+        [
+          11,
+          1,
+          "JOHTO_BATTLE_TOWER_ELEVATOR_LOCAL_ID",
+          1
+        ],
+        [
+          5,
+          0,
+          "JOHTO_BATTLE_TOWER_BATTLE_ROOM_LOCAL_ID",
+          0
+        ],
+        [
+          7,
+          0,
+          "JOHTO_BATTLE_TOWER_BATTLE_ROOM_LOCAL_ID",
+          0
+        ],
+        [
+          9,
+          0,
+          "JOHTO_BATTLE_TOWER_BATTLE_ROOM_LOCAL_ID",
+          0
+        ],
+        [
+          13,
+          0,
+          "JOHTO_BATTLE_TOWER_BATTLE_ROOM_LOCAL_ID",
+          0
+        ],
+        [
+          15,
+          0,
+          "JOHTO_BATTLE_TOWER_BATTLE_ROOM_LOCAL_ID",
+          0
+        ]
+      ],
+      "JOHTO_BATTLE_TOWER_BATTLE_ROOM_LOCAL_ID": [
+        [
+          3,
+          7,
+          "JOHTO_BATTLE_TOWER_HALLWAY_LOCAL_ID",
+          3
+        ],
+        [
+          4,
+          7,
+          "JOHTO_BATTLE_TOWER_HALLWAY_LOCAL_ID",
+          3
+        ]
+      ]
+    }
   }
 }

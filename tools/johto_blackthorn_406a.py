@@ -58,8 +58,8 @@ def audit(root=ROOT,reference=None):
             city,x,y,o,a=door;n='BlackthornCity';source=(gold/f'maps/{n}.asm').read_text()
             require(re.search(rf'warp_event\s+{x},\s*{y},\s*{k},\s*{a+1}\b',source),'Gold exterior Warp '+k)
             require(ix.role_at(n,x,y)=='DOOR' and ix.role_at(n,x,y+1)=='FLOOR','Gold exterior door/landing '+k)
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==229 and all(ids.get(i)==219+j for j,(_,_,i,*_) in enumerate(MAPS)),'active roster')
-    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==779,'route inventory')
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==232 and all(ids.get(i)==219+j for j,(_,_,i,*_) in enumerate(MAPS)),'active roster')
+    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==790,'route inventory')
     sea=(root/'data/johto_blackthorn_runtime_326.asm').read_text();exterior_objects(sea);west=(root/'data/johto_west_runtime_297.asm').read_text()
     table=(root/'data/johto_cherrygrove_stage/runtime.asm').read_text().rsplit('\n.doors\n',1)[1]
     door_dispatch(pilot,table)

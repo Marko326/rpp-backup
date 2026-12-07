@@ -47,9 +47,9 @@
     "maps/johto_pilot/Route40.roles.bin": "ac6724784fb58f5bcb66ee646a2b95dacba71d594698dd292599254ac7cbea4b",
     "data/johto_west_sea_runtime_299.asm": "651435e32b11a05adf29371a788cfbf8b88a709e3894864260ec5caff5d71306",
     "data/johto_west_runtime_297.asm": "7e63cd6b4dad9c3eb7191a86e2f71cef67cde0d7e7d578eb1cb0f154509aa508",
-    "engine/johto_pilot_runtime.asm": "fb8158328188a128ba1fa724ed590aea92a7354b55cc1a897a4ae15ead2cf6a1",
-    "constants/johto_fixed_map_ids.asm": "6d52aacc7844d4a9a073010b70fb8903fec4a6e801cf3e641267a0c33d388035",
-    "data/johto_stable_id_slots.asm": "e6c46acace24f977a18b2e0d636fb579355eb47e7c5b308f3d62614be35f4b01",
+    "engine/johto_pilot_runtime.asm": "fee3697ccf6df97e5c4a6cf34fa5cf4e37c3b51f0b419a3e0f1c4bdbab6c668d",
+    "constants/johto_fixed_map_ids.asm": "0e77c440f04b10535717f7ae5d3896b987169001f1315f7cdf4887f8be622e57",
+    "data/johto_stable_id_slots.asm": "51744167260e0c684e506b2f32e1f5af1041e5bb1877ecca8462f5f17ad83e18",
     "home/overworld.asm": "7be96a6f1190327b5a26873276db4526d151da9220e9147f2a35af4fb7f1b0b0",
     "color/data/map_palette_assignments.asm": "8c1a04f0a74c2551afd3de62d19c410df26e887165f2da76fdbd544009563fcd",
     "data/tileset_headers.asm": "be2e9b39d1ca4747e2b40ac47bd67a03e251fa6efe64aa9e9d8c4dc9d62d594b",
@@ -58,7 +58,7 @@
     "color/loadpalettes.asm": "c8042fe75a560fede750f895d4fe0f3eaae39a394a1a7cd8457ae140b58b8a61",
     "color/refreshmaps.asm": "85c8a18f03e4f2c43269bf34d51892a7f0defab63b9a929e9d8645d47d6e9bf3",
     "vram.asm": "d4ddc26e13fb9af9d05aa864f2d8ae0f3ec77008533ab0c8fd1c4329aca62ec4",
-    "engine/overworld/map_name_sign.asm": "80f2f0bf0c97a2d0a78722c520fc9eeb5b18dcfd5e6fb4de94b7b6a7205fb1d4",
+    "engine/overworld/map_name_sign.asm": "e02ba068ffbc8939fd4cb724d59f924a0ae597adc4a5767773b5998fa81eb316",
     "gfx/tilesets/johto_olivine_roofs.png": "bc6fe0ec56b36055bef092ce5d2649772265b0c3fcff3f946a470bce102ef188"
   },
   "mapping": {

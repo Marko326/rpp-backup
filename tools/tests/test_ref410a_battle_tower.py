@@ -6,7 +6,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from johto_battle_tower_410a import ROOT,REPORT,LIVE,audit,inspect
 
 def test_live_scope():
-    assert audit()['active']==229
+    assert audit()['active']==232
 
 def test_capacity_and_events():
     r=json.loads((ROOT/REPORT).read_text())
