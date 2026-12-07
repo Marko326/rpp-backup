@@ -868,6 +868,8 @@ GbcVBlankHook:
     ld a, [wCurMapTileset]
     cp JOHTO_BATTLE_TOWER_OUTSIDE
     jr z, .afterSea376D
+    cp JOHTO_BATTLE_TOWER_LOBBY
+    jr z, .afterSea376D
     call JohtoMtMortarAnimateCaveWater374M
     call JohtoSeaAnimationMap376D
     jr nz, .stockMovingBg376D

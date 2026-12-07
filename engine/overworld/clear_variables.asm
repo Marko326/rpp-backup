@@ -17,6 +17,7 @@ ClearVariablesOnEnterMap:
 	ld hl, wWhichTrade
 	ld bc, wStandingOnWarpPadOrHole - wWhichTrade
 	call FillMemory
+    callab JohtoTowerGuideEntry
     ; Moved from near-full Bank $03 to $54; existing far-call callers unchanged.
     ; Arm exact DOWN carpets on entry without adding bytes to ROM0.
     ld a, [wCurMap]

@@ -478,6 +478,12 @@ JohtoBlackthornGym1FHeaderDescriptor396D::
     db BANK(JohtoBattleTowerOutsideRuntimeHeader)
     dw JohtoBattleTower1FRuntimeHeader
     db BANK(JohtoBattleTower1FRuntimeHeader)
+    dw JohtoBattleTowerElevatorRuntimeHeader
+    db BANK(JohtoBattleTowerElevatorRuntimeHeader)
+    dw JohtoBattleTowerHallwayRuntimeHeader
+    db BANK(JohtoBattleTowerHallwayRuntimeHeader)
+    dw JohtoBattleTowerBattleRoomRuntimeHeader
+    db BANK(JohtoBattleTowerBattleRoomRuntimeHeader)
 JohtoHeaderDescriptorsEnd::
 ASSERT JohtoHeaderDescriptorsEnd - JohtoHeaderDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_HEADER_DESCRIPTOR_BYTES
 ASSERT JOHTO_HEADER_DESCRIPTOR_BYTES == 3

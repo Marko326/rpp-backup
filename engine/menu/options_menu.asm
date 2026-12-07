@@ -1539,6 +1539,9 @@ JohtoActiveGSCMusic::
     db MUSIC_GBP_GSC_ROUTE36 ; Tower Gate
     db MUSIC_GBP_GSC_BATTLE_TOWER_THEME ; Tower Outside
     db MUSIC_GBP_GSC_BATTLE_TOWER_LOBBY ; Tower Lobby
+    db MUSIC_GBP_GSC_BATTLE_TOWER_LOBBY ; BattleTowerElevator
+    db MUSIC_GBP_GSC_BATTLE_TOWER_THEME ; BattleTowerHallway
+    db MUSIC_GBP_GSC_BATTLE_TOWER_THEME ; BattleTowerBattleRoom
 JohtoActiveGSCMusicEnd::
 ASSERT JohtoActiveGSCMusicEnd - JohtoActiveGSCMusic == NUM_JOHTO_ACTIVE_MAPS
 POPS

@@ -1607,8 +1607,11 @@ wCurSpriteMovement2:: ; cf14
 ; movement byte 2 of current sprite
 	ds 1
 
-; unused?
-	ds 2
+; Tower escort: reuse two reserved overworld bytes, not saved.
+; High nibble: expected stage 1..4; low nibble: Crystal level group 0..4 (ascending).
+wTowerGuideState:: ds 1
+wTowerGuideStep:: ds 1 ; phase within the current map (0 = pending arrival/start)
+ASSERT wTowerGuideState == $cf15
 
 wNPCMovementScriptSpriteOffset:: ; cf17
 ; sprite offset of sprite being controlled by NPC movement script
@@ -1617,7 +1620,9 @@ wNPCMovementScriptSpriteOffset:: ; cf17
 wScriptedNPCWalkCounter:: ; cf18
 	ds 1
 
-	ds 1
+; Reserved byte adjacent to NPC script state; watchdog, not saved.
+wTowerGuideWait:: ds 1
+ASSERT wTowerGuideWait == $cf19
 
 wGBC:: ; cf1a
 	ds 1

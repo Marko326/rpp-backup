@@ -1339,6 +1339,12 @@ JohtoPilotTownMapEntries::
     dw JohtoPilotRoute40Name
     db 80, 36
     dw JohtoPilotRoute40Name
+    db 80, 36
+    dw JohtoPilotRoute40Name
+    db 80, 36
+    dw JohtoPilotRoute40Name
+    db 80, 36
+    dw JohtoPilotRoute40Name
 JohtoPilotTownMapEntriesEnd::
 ASSERT JohtoPilotTownMapEntriesEnd - JohtoPilotTownMapEntries == NUM_JOHTO_ACTIVE_MAPS * 4
 
@@ -1524,6 +1530,9 @@ JohtoPilotTownMapBrowseIndexBySlot:
     db 28 ; Tower Gate
     db 28 ; Tower Outside
     db 28 ; Tower Lobby
+    db 28 ; BattleTowerElevator
+    db 28 ; BattleTowerHallway
+    db 28 ; BattleTowerBattleRoom
 JohtoPilotTownMapBrowseIndexBySlotEnd:
 ASSERT JohtoPilotTownMapBrowseIndexBySlotEnd - JohtoPilotTownMapBrowseIndexBySlot == NUM_JOHTO_ACTIVE_MAPS
 

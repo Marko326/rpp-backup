@@ -1917,6 +1917,12 @@ UpdateMapNameSign::
 	ret z
     cp JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID
     ret z
+    cp JOHTO_BATTLE_TOWER_ELEVATOR_LOCAL_ID
+    ret z
+    cp JOHTO_BATTLE_TOWER_HALLWAY_LOCAL_ID
+    ret z
+    cp JOHTO_BATTLE_TOWER_BATTLE_ROOM_LOCAL_ID
+    ret z
 .legacyNeutralMap
 ; Z = set for maps that must not become a new effective map-sign landmark.
 ; Safari rest/secret houses inherit the outdoor Safari area. Once Center/East/North/West

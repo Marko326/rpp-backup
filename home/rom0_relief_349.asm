@@ -93,6 +93,9 @@ IsBikeRidingAllowed::
 	; REF-374D: Gold Burned Tower B1F is CAVE; 1F remains DUNGEON.
 	cp JOHTO_BURNED_TOWER_B1F_LOCAL_ID
 	jp z, .burnedTowerBike
+	; Crystal Route40 Battle Tower Gate is GATE, not an indoor tower room.
+	cp JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID
+	jp z, .allowed
 	cp JOHTO_ROUTE31_VIOLET_GATE_LOCAL_ID
 	jp z, .allowed
 	cp JOHTO_ROUTE_32_RUINS_OF_ALPH_GATE_LOCAL_ID

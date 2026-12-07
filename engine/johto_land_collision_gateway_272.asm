@@ -57,6 +57,12 @@ JohtoOverworldSouthLandDecision::
     jp z, .newBark397A
     cp JOHTO_BATTLE_TOWER_1F_LOCAL_ID
     jp z, .newBark397A
+    cp JOHTO_BATTLE_TOWER_ELEVATOR_LOCAL_ID
+    jp z, .tower411A
+    cp JOHTO_BATTLE_TOWER_HALLWAY_LOCAL_ID
+    jp z, .tower411A
+    cp JOHTO_BATTLE_TOWER_BATTLE_ROOM_LOCAL_ID
+    jp z, .tower411A
     cp JOHTO_POKE_SEERS_HOUSE_LOCAL_ID
     jp z, .newBark397A
     cp JOHTO_CIANWOOD_LUGIA_SPEECH_HOUSE_LOCAL_ID
@@ -575,4 +581,8 @@ JohtoOverworldSouthLandDecision::
     ret
 .allowJump
     ld e, 0
+    ret
+
+.tower411A
+    callab JohtoTowerLand411A
     ret

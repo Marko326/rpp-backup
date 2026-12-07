@@ -7,7 +7,7 @@ ASSERT JOHTO_PILOT == 28
 ; P5-002 activates five source-audited outdoor maps; other stable IDs remain gated.
 ASSERT JOHTO_NEW_BARK_LOCAL_ID == 0
 ASSERT JOHTO_ROUTE_29_LOCAL_ID == 1
-ASSERT NUM_JOHTO_ACTIVE_MAPS == 229
+ASSERT NUM_JOHTO_ACTIVE_MAPS == 232
 
 JohtoPilot_GFX:: INCBIN "gfx/tilesets/johto.2bpp"
 JohtoPilot_Block:: INCBIN "gfx/blocksets/johto.bst"
@@ -1002,6 +1002,18 @@ JohtoBattleTower1FRuntimeDescriptor::
     db JOHTO_BATTLE_TOWER_1F_LOCAL_ID, JOHTO_BATTLE_TOWER_LOBBY, 8, 5
     dw JohtoBattleTower1FRuntimeBlocks
     db BANK(JohtoBattleTower1FRuntimeBlocks)
+JohtoBattleTowerElevatorRuntimeDescriptor::
+    db JOHTO_BATTLE_TOWER_ELEVATOR_LOCAL_ID, JOHTO_BATTLE_TOWER_LOBBY, 2, 2
+    dw JohtoBattleTowerElevatorRuntimeBlocks
+    db BANK(JohtoBattleTowerElevatorRuntimeBlocks)
+JohtoBattleTowerHallwayRuntimeDescriptor::
+    db JOHTO_BATTLE_TOWER_HALLWAY_LOCAL_ID, JOHTO_BATTLE_TOWER_LOBBY, 11, 2
+    dw JohtoBattleTowerHallwayRuntimeBlocks
+    db BANK(JohtoBattleTowerHallwayRuntimeBlocks)
+JohtoBattleTowerBattleRoomRuntimeDescriptor::
+    db JOHTO_BATTLE_TOWER_BATTLE_ROOM_LOCAL_ID, JOHTO_BATTLE_TOWER_LOBBY, 4, 4
+    dw JohtoBattleTowerBattleRoomRuntimeBlocks
+    db BANK(JohtoBattleTowerBattleRoomRuntimeBlocks)
 JohtoPilotRuntimeResourceDescriptorsEnd::
 ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_PILOT_RUNTIME_RECORD_SIZE
 
@@ -1016,6 +1028,12 @@ JohtoPilotGetRuntimeResourceDescriptor::
     jp z, .towerOutside410C
     cp JOHTO_BATTLE_TOWER_1F_LOCAL_ID
     jp z, .towerLobby410C
+    cp JOHTO_BATTLE_TOWER_ELEVATOR_LOCAL_ID
+    jp z, .towerElevator411A
+    cp JOHTO_BATTLE_TOWER_HALLWAY_LOCAL_ID
+    jp z, .towerHallway411A
+    cp JOHTO_BATTLE_TOWER_BATTLE_ROOM_LOCAL_ID
+    jp z, .towerBattleRoom411A
     cp JOHTO_GOLDENROD_BIKE_SHOP_LOCAL_ID
     jp z, .goldenrod141401A
     cp JOHTO_GOLDENROD_HAPPINESS_RATER_LOCAL_ID
@@ -2148,4 +2166,19 @@ JohtoPilotGetRuntimeResourceDescriptor::
 .towerLobby410C
     ld hl, JohtoBattleTower1FRuntimeDescriptor
     ld d, BANK(JohtoBattleTower1FRuntimeDescriptor)
+    ret
+
+.towerElevator411A
+    ld hl, JohtoBattleTowerElevatorRuntimeDescriptor
+    ld d, BANK(JohtoBattleTowerElevatorRuntimeDescriptor)
+    ret
+
+.towerHallway411A
+    ld hl, JohtoBattleTowerHallwayRuntimeDescriptor
+    ld d, BANK(JohtoBattleTowerHallwayRuntimeDescriptor)
+    ret
+
+.towerBattleRoom411A
+    ld hl, JohtoBattleTowerBattleRoomRuntimeDescriptor
+    ld d, BANK(JohtoBattleTowerBattleRoomRuntimeDescriptor)
     ret
