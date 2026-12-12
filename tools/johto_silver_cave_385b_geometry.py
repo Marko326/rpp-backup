@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Native Gold geometry reference; runtime authorization separately audited."""
+try:
+    from tools.johto_png_assets import read_asset, write_asset
+except ImportError:
+    from johto_png_assets import read_asset, write_asset
 from pathlib import Path
 import argparse, json, os
 from collections import Counter, deque
@@ -16,7 +20,7 @@ GROUND={'FLOOR','UP_WALL','TALL_GRASS','WARP_CARPET_DOWN','DOOR','CAVE'}|set(HOP
 def derive(root, c):
     stage=root/STAGE; g=c['editions']['gold']; maps=g['maps']; roles=c['role_encoding']; files={}; record={}
     for key,m in maps.items():
-        name=m['name']; w,h=(2*v for v in m['size']); raw=(stage/f'{name}.gold_roles.bin').read_bytes()
+        name=m['name']; w,h=(2*v for v in m['size']); raw=read_asset(stage/f'{name}.gold_roles.bin')
         assert len(raw)==w*h
         r=[roles[i] for i in raw]; land=bytearray(w*h); surf=bytearray(w*h); falls=bytearray(w*h); jumps=[]
         warps={(v['x'],v['y']):v for v in m['warps'] if v['target']!='POKECENTER_2F'}
@@ -57,14 +61,14 @@ def derive(root, c):
 def audit(root=ROOT, reference=None):
     root=Path(root); c=source_audit(root,reference); files,rec=derive(root,c)
     for name,expected in files.items():
-        if (root/STAGE/name).read_bytes()!=expected:raise ValueError('385B candidate geometry mismatch: '+name)
+        if read_asset(root/STAGE/name)!=expected:raise ValueError('385B candidate geometry mismatch: '+name)
     return rec
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--root',type=Path,default=ROOT);p.add_argument('--reference-root',default=os.environ.get('RPP_MAP_REFERENCE_ROOT'));p.add_argument('--generate',action='store_true');a=p.parse_args()
     if a.generate:
         c=source_audit(a.root,a.reference_root);files,rec=derive(a.root,c)
-        for n,b in files.items():(a.root/STAGE/n).write_bytes(b)
+        for n,b in files.items():write_asset(a.root/STAGE/n, b)
     rec=audit(a.root,a.reference_root)
     print('PASS: 8 frozen native geometry tables; land/Surf/Waterfall masks, exact ledge and Cut locations.')
     for k,r in rec.items():print(k,r['land_directions'],r['surf_directions'],r['waterfall_directions'],len(r['hops']),r['cut_tree_cells'])

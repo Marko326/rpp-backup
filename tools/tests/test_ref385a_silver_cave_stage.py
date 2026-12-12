@@ -1,3 +1,7 @@
+try:
+    from tools.johto_png_assets import read_asset, write_asset, source_path
+except ImportError:
+    from johto_png_assets import read_asset, write_asset, source_path
 from pathlib import Path
 import os
 import shutil
@@ -43,13 +47,13 @@ def staged(tmp_path):
                  'engine/johto_pilot_runtime.asm','data/johto_pilot_source_resources.asm','main.asm',
                  'data/johto_route26_stage/REF381B_roles.asm','gfx/blocksets/johto_route23.bst',
                  'gfx/tilesets/johto_route23.bin','color/tilesets/johto_route23.asm'):
-        p=tmp_path/name;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/name,p)
+        p=tmp_path/name;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source_path(ROOT/name),source_path(p))
     return tmp_path
 
 
 @pytest.mark.parametrize('name',[CONTRACT,'Route28.gold.blk','SilverCaveOutside.gold_roles.bin','SilverCaveRoom1.crystal.blk','SilverCaveRoom2.gold_roles.bin','dark_cave.gold_96tiles.png','kanto.gold_palette_map.asm'])
 def test_resource_corruption(staged,name):
-    p=staged/STAGE/name;b=p.read_bytes();p.write_bytes(bytes([b[0]^1])+b[1:]);assert p.read_bytes()!=b
+    p=staged/STAGE/name;b=read_asset(p);write_asset(p, bytes([b[0]^1])+b[1:]);assert read_asset(p)!=b
     with pytest.raises(ValueError,match='drift'):audit(staged)
 
 
@@ -85,12 +89,12 @@ def test_gate_west_stays_closed(staged):
 
 
 def test_runtime_reuse_cannot_be_claimed_on_different_tiles(staged):
-    p=staged/'gfx/tilesets/johto_route23.bin';b=p.read_bytes();p.write_bytes(bytes([b[0]^1])+b[1:])
+    p=staged/'gfx/tilesets/johto_route23.bin';b=read_asset(p);write_asset(p, bytes([b[0]^1])+b[1:])
     with pytest.raises(ValueError,match='KANTO runtime graphics mismatch'):audit(staged)
 
 
 def test_seam_mismatched_row_is_rejected():
-    c=audit(ROOT);m=c['editions']['gold']['maps'];g={sym:[ROLES[v] for v in (ROOT/STAGE/f"{v['name']}.gold_roles.bin").read_bytes()] for sym,v in m.items()}
-    f={f"{v['name']}.gold.blk":(ROOT/STAGE/f"{v['name']}.gold.blk").read_bytes() for v in m.values()}
+    c=audit(ROOT);m=c['editions']['gold']['maps'];g={sym:[ROLES[v] for v in read_asset(ROOT/STAGE/f"{v['name']}.gold_roles.bin")] for sym,v in m.items()}
+    f={f"{v['name']}.gold.blk":read_asset(ROOT/STAGE/f"{v['name']}.gold.blk") for v in m.values()}
     g['ROUTE_28'][12*40]='WALL'
     with pytest.raises(ValueError,match='mismatched seam collision'):seam_contract(m,g,f,'gold')

@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """REF-388 original-source and runtime-inventory audit; no ROM/PPU execution."""
+try:
+    from tools.johto_png_assets import read_asset
+except ImportError:
+    from johto_png_assets import read_asset
 import argparse
 from collections import Counter, defaultdict, deque
 import json
@@ -136,24 +140,24 @@ def audit(root=ROOT, reference=None, overrides=None):
     from PIL import Image
     root=Path(root); overrides=overrides or {}
     def text(p): return overrides[str(p)] if str(p) in overrides else (root/p).read_text()
-    raw=(root/CONTRACT).read_bytes()
+    raw=read_asset(root/CONTRACT)
     require(sha(raw)==FROZEN_SHA,'source contract mismatch')
     if reference:
         require(raw==contract_bytes(snapshot(reference)),'source contract mismatch')
     c=json.loads(raw); stage=CONTRACT.parent
     ids=active_ids(text('data/johto_stable_id_slots.asm'))
-    require(len(ids)==240 and all(ids.get(s[2])==112+i for i,s in enumerate(MAPS)),'active slot mismatch')
+    require(len(ids)==244 and all(ids.get(s[2])==112+i for i,s in enumerate(MAPS)),'active slot mismatch')
     for name,digest in c['assets'].items():
-        require(sha((root/stage/name).read_bytes())==digest,'resource drift '+name)
+        require(sha(read_asset(root/stage/name))==digest,'resource drift '+name)
     for suffix in ('gold_96tiles.png','gold_metatiles.bin','gold_palette_map.asm','gold_collision.asm'):
-        require((root/stage/('tower.'+suffix)).read_bytes()==(root/SPROUT/('tower.'+suffix)).read_bytes(),'shared tower atlas mismatch '+suffix)
+        require(read_asset(root/stage/('tower.'+suffix))==read_asset(root/SPROUT/('tower.'+suffix)),'shared tower atlas mismatch '+suffix)
     runtime=text(stage/'runtime.asm'); pilot=text('engine/johto_pilot_runtime.asm'); ledges=text('engine/overworld/ledges.asm')
     route=registered_routes(pilot); sym=lambda x:'JOHTO_'+x+'_LOCAL_ID'; city={3:6,4:7,5:8,12:9}
     expected=[f'MAP_REGION_JOHTO,{sym(r["source"])},{city[r["ordinal"]] if r["source"]=="ECRUTEAK_CITY" else r["ordinal"]-1},MAP_REGION_JOHTO,{sym(r["target"])}' for r in c['geometry']['routes']]
-    require(len(route)==len(set(route))==814 and set(r for r in route if 'TIN_TOWER' in r)==set(expected),'native warp route inventory')
+    require(len(route)==len(set(route))==835 and set(r for r in route if 'TIN_TOWER' in r)==set(expected),'native warp route inventory')
     fixed=text('constants/johto_fixed_map_ids.asm')+'\n'+text('constants/region_map_constants.asm'); vert=text('data/johto_vertical_gate_runtime_314.asm')
     for key,name,ident,atlas,w,h,_ in MAPS:
-        m=c['gold_maps'][key]; roles=(root/stage/f'{name}.gold_roles.bin').read_bytes(); blocks=(root/stage/f'{name}.gold.blk').read_bytes()
+        m=c['gold_maps'][key]; roles=read_asset(root/stage/f'{name}.gold_roles.bin'); blocks=read_asset(root/stage/f'{name}.gold.blk')
         require(len(roles)==4*w*h and len(blocks)==w*h,'map geometry size '+name)
         coll=[tuple(ROLES.index(v.strip()) if v.strip() in ROLES else 255 for v in row.split(',')) for row in re.findall(r'^\s*tilecoll\s+([^;\n]+)',text(stage/f'{atlas}.gold_collision.asm'),re.M)]
         require(bytes(coll[blocks[(y//2)*w+x//2]][(y%2)*2+x%2] for y in range(h*2) for x in range(w*2))==roles,'native roles '+name)

@@ -4,6 +4,10 @@
 Full physical activation; center 2F and gate east remain closed. Reuse the existing original-map reader, Gold alias resolver,
 Gold cell index, and Route26 viewport model instead of a second generator.
 """
+try:
+    from tools.johto_png_assets import read_asset
+except ImportError:
+    from johto_png_assets import read_asset
 from pathlib import Path
 import argparse
 import json
@@ -107,7 +111,7 @@ def snapshot(reference):
             require(all(v['role'] in ('DOOR','CAVE','WARP_CARPET_DOWN','LADDER') for v in m['warps']), edition+' warp role '+sym)
             require((m['size'][0]+6)*(m['size'][1]+6)<=1300, edition+' buffer size '+sym)
             # Preserve exact original script count; NPC/trigger migration deferred.
-            source=(src/'maps'/f"{m['name']}.asm").read_bytes()
+            source=read_asset(src/'maps'/f"{m['name']}.asm")
             require(len(re.findall(r'^\s*warp_event\s+',source.decode(),re.M))==len(m['warps']),edition+' unparsed warp '+sym)
             require(all(0<=v['x']<m['size'][0]*2 and 0<=v['y']<m['size'][1]*2 for v in m['warps']),edition+' warp out of bounds '+sym)
             m['source_script_sha256']=sha(source)
@@ -155,14 +159,14 @@ def snapshot(reference):
 
 
 def audit(root=ROOT, reference=None):
-    root=Path(root); stage=root/STAGE;raw=(stage/CONTRACT).read_bytes()
+    root=Path(root); stage=root/STAGE;raw=read_asset(stage/CONTRACT)
     require(sha(raw)==CONTRACT_SHA,'Silver Cave frozen contract drift');c=json.loads(raw)
     for name,digest in c['assets'].items():
-        require(sha((stage/name).read_bytes())==digest,'Silver Cave resource drift '+name)
+        require(sha(read_asset(stage/name))==digest,'Silver Cave resource drift '+name)
     if reference:
         fresh,files=snapshot(reference)
         require(contract_bytes(fresh)==raw,'independent Silver Cave contract differs')
-        require(all((stage/name).read_bytes()==b for name,b in files.items()),'independent Silver Cave asset differs')
+        require(all(read_asset(stage/name)==b for name,b in files.items()),'independent Silver Cave asset differs')
     ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()
     symbols={'JOHTO_'+m[0]+'_LOCAL_ID' for m in MAPS}
     main=(root/'main.asm').read_text()
@@ -174,10 +178,10 @@ def audit(root=ROOT, reference=None):
     roles=(root/'data/johto_route26_stage/REF381B_roles.asm').read_text().split('JohtoRoute26GateClosedExits381B::',1)[1]
     actual=re.findall(r'^\s*db\s+(\d+),\s*(\d+)',roles,re.M)
     if live:
-        require(len(ids)==240 and all(ids.get(m[2])==101+i for i,m in enumerate(MAPS)),'Silver Cave active slot mismatch')
-        expected=[f'MAP_REGION_JOHTO,JOHTO_{sym}_LOCAL_ID,{i},MAP_REGION_JOHTO,JOHTO_{v[2]}_LOCAL_ID' for sym,ws in EXPECTED_WARPS.items() for i,v in enumerate(ws) if v[2]!='POKECENTER_2F']
+        require(len(ids)==244 and all(ids.get(m[2])==101+i for i,m in enumerate(MAPS)),'Silver Cave active slot mismatch')
+        expected=[f'MAP_REGION_JOHTO,JOHTO_{sym}_LOCAL_ID,{i},MAP_REGION_JOHTO,JOHTO_{v[2]}_LOCAL_ID' for sym,ws in EXPECTED_WARPS.items() for i,v in enumerate(ws)]
         expected += [f'MAP_REGION_JOHTO,JOHTO_VICTORY_ROAD_GATE_LOCAL_ID,{i},MAP_REGION_JOHTO,JOHTO_ROUTE_28_LOCAL_ID' for i in (6,7)]
-        require(len(routes)==len(set(routes))==814 and set(r for r in routes if symbols.intersection(r.split(',')))==set(expected),'Silver Cave Warp registration mismatch')
+        require(len(routes)==len(set(routes))==835 and set(r for r in routes if symbols.intersection(r.split(',')))==set(expected),'Silver Cave Warp registration mismatch')
         connections=source.split('JohtoPilotSourceConnections::',1)[1].split('JohtoPilotSourceConnectionsEnd::',1)[0]
         matches=[l.strip() for l in connections.splitlines() if any(sym in l for sym in symbols)]
         require(matches==['db MAP_REGION_JOHTO, JOHTO_ROUTE_28_LOCAL_ID, WEST, MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID','db MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID, EAST, MAP_REGION_JOHTO, JOHTO_ROUTE_28_LOCAL_ID'],'Silver Cave source connections mismatch')
@@ -191,14 +195,14 @@ def audit(root=ROOT, reference=None):
         require(actual==[('7','17'),('7','18'),('7','1'),('7','2')],'Victory Road Gate east/west spatial closure')
     # Both outdoor maps can reuse Route23's existing KANTO assets, but verify
     # exact metatiles, pixels and palette assignments before making this claim.
-    require((root/'gfx/blocksets/johto_route23.bst').read_bytes()==(stage/'kanto.gold_metatiles.bin').read_bytes(),'KANTO runtime metatile mismatch')
+    require(read_asset(root/'gfx/blocksets/johto_route23.bst')==read_asset(stage/'kanto.gold_metatiles.bin'),'KANTO runtime metatile mismatch')
     with Image.open(stage/'kanto.gold_96tiles.png') as im:
-        require(strict_2bpp(im,96)==(root/'gfx/tilesets/johto_route23.bin').read_bytes(),'KANTO runtime graphics mismatch')
+        require(strict_2bpp(im,96)==read_asset(root/'gfx/tilesets/johto_route23.bin'),'KANTO runtime graphics mismatch')
     require(palette(root/'color/tilesets/johto_route23.asm')==palette(stage/'kanto.gold_palette_map.asm'),'KANTO runtime palette mismatch')
     # Re-evaluate the stored seam with the actual frozen role and block bytes.
     for ed,record in c['editions'].items():
-        maps=record['maps']; grids={sym:[ROLES[v] for v in (stage/f"{m['name']}.{ed}_roles.bin").read_bytes()] for sym,m in maps.items()}
-        files={f"{m['name']}.{ed}.blk":(stage/f"{m['name']}.{ed}.blk").read_bytes() for m in maps.values()}
+        maps=record['maps']; grids={sym:[ROLES[v] for v in read_asset(stage/f"{m['name']}.{ed}_roles.bin")] for sym,m in maps.items()}
+        files={f"{m['name']}.{ed}.blk":read_asset(stage/f"{m['name']}.{ed}.blk") for m in maps.values()}
         rows,strips=seam_contract(maps,grids,files,ed)
         require(rows==record['seam_rows'] and strips==record['candidate_strips'],'candidate seam drift '+ed)
         require(foot_route_preview(maps,grids)==record['foot_route_preview'],'candidate plain-floor route drift '+ed)

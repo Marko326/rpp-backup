@@ -20,6 +20,11 @@ FILES = (
     'data/johto_pilot_runtime_assets.asm',
     'constants/region_map_constants.asm',
     'constants/johto_fixed_map_ids.asm',
+    'data/johto_pokecenter_2f_stage/runtime.asm',
+    'data/johto_pokecenter_2f_stage/Pokecenter2F.gold.roles.bin',
+    'data/johto_pokecenter_2f_stage/TradeCenter.gold.roles.bin',
+    'data/johto_pokecenter_2f_stage/Colosseum.gold.roles.bin',
+    'data/johto_pokecenter_2f_stage/TimeCapsule.gold.roles.bin',
 )
 
 
@@ -213,11 +218,11 @@ class MapNameSign258Tests(unittest.TestCase):
         path.write_text(json.dumps(data), encoding='utf-8')
         self.expect_fails('contract_policy_JOHTO_WHIRL_ISLAND_SE_LOCAL_ID')
 
-    def test_alph_chamber_cannot_collapse_to_outdoor_identity(self):
+    def test_alph_chamber_cannot_lose_separate_identity(self):
         self.mutate('engine/overworld/map_name_sign.asm',
                     'cp JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID\n    jp z, .johtoAlphKabuto393C',
                     'cp JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID\n    jp z, .johtoRuins')
-        self.expect_fails('distinct_popup_JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID')
+        self.expect_fails('alph_directional_identity')
 
     def test_silver_room_cannot_collapse_to_outside(self):
         self.mutate('engine/overworld/map_name_sign.asm',

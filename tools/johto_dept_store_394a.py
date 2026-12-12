@@ -2,6 +2,10 @@
 """REF-394A original map bytes, staircase and dynamic elevator source audit.
 Source model, not a linked ROM or emulator test.
 """
+try:
+    from tools.johto_png_assets import read_asset
+except ImportError:
+    from johto_png_assets import read_asset
 import json, os, re
 from pathlib import Path
 from PIL import Image
@@ -58,15 +62,15 @@ def audit(root=ROOT,reference=None):
         e=(gold/'maps/GoldenrodDeptStoreElevator.asm').read_text()
         m[ELEV]['warps']=[dict(x=int(x),y=int(y),target=t,target_ordinal=int(o),role='WARP_CARPET_DOWN') for x,y,t,o in re.findall(r'^\s*warp_event\s+(\d+),\s*(\d+),\s*(\w+),\s*(-1)',e,re.M)]
         require(json.loads(json.dumps(m))==maps,'independent Gold maps')
-        for n,v in b.items():require((st/n).read_bytes()==v,'Gold asset '+n)
+        for n,v in b.items():require(read_asset(st/n)==v,'Gold asset '+n)
         floors=[[t,int(o)-1] for o,t in re.findall(r'elevfloor\s+FLOOR_\w+,\s*(\d+),\s*(\w+)',e)]
         require(floors==contract['dynamic_floors'],'Gold dynamic floor table')
         idx=GoldCollisionIndex(gold)
         require(idx.role_at('GoldenrodCity',24,27)=='DOOR' and idx.role_at('GoldenrodCity',24,28)=='FLOOR','city door landing')
         require(re.search(r'warp_event\s+24,\s*27,\s*GOLDENROD_DEPT_STORE_1F,\s*1',(gold/'maps/GoldenrodCity.asm').read_text()),'Gold city warp')
-    for n,d in contract['assets'].items():require(sha((st/n).read_bytes())==d,'frozen asset '+n)
-    require((st/'mart.gold_96tiles.bin').read_bytes()==strict_2bpp(Image.open(st/'mart.gold_96tiles.png'),96),'runtime 2bpp')
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==240 and all(ids.get(i)==i for _,_,i,*_ in MAPS),'stable slot roster')
+    for n,d in contract['assets'].items():require(sha(read_asset(st/n))==d,'frozen asset '+n)
+    require(read_asset(st/'mart.gold_96tiles.bin')==strict_2bpp(Image.open(st/'mart.gold_96tiles.png'),96),'runtime 2bpp')
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==244 and all(ids.get(i)==i for _,_,i,*_ in MAPS),'stable slot roster')
     fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();constants={k:int(v) for k,v in re.findall(r'DEF\s+(JOHTO_\w+_LOCAL_ID)\s+EQU\s+(\d+)',fixed)}
     vert=(root/'data/johto_vertical_gate_runtime_314.asm').read_text()
     require(trace_arrival(pilot,vert,fixed,sym(CITY),24,27)==1,'city auto-step')
@@ -75,8 +79,8 @@ def audit(root=ROOT,reference=None):
     # Derive every collision role from original blocks and collision table.
     coll=[tuple(x.strip() for x in v.split(',')) for v in re.findall(r'^\s*tilecoll\s+([^;\n]+)',(st/'mart.gold_collision.asm').read_text(),re.M)]
     for k,n,i,t,w,h,_ in MAPS:
-        blk=(st/(n+'.gold.blk')).read_bytes();grid=[coll[blk[y//2*w+x//2]][2*(y%2)+x%2] for y in range(2*h) for x in range(2*w)]
-        require(bytes(ROLES.index(v) for v in grid)==(st/(n+'.gold_roles.bin')).read_bytes(),'role grid '+n);coords+=len(grid)
+        blk=read_asset(st/(n+'.gold.blk'));grid=[coll[blk[y//2*w+x//2]][2*(y%2)+x%2] for y in range(2*h) for x in range(2*w)]
+        require(bytes(ROLES.index(v) for v in grid)==read_asset(st/(n+'.gold_roles.bin')),'role grid '+n);coords+=len(grid)
         warps=list(maps[k]['warps'])
         if i==154:
             from johto_dept_roof_409a import runtime_grid
@@ -99,7 +103,7 @@ def audit(root=ROOT,reference=None):
                     carpet=any(v['x']==x and v['y']==y and v['role']=='WARP_CARPET_DOWN' for v in warps)
                     require(trace_mode(runtime,'JohtoDeptCarpet394A',k,x,y,d)==int(carpet and d=='DOWN'),'exact carpet')
                     directions+=1
-    routes=registered_routes(pilot);interior={sym(k) for k,*_ in MAPS};require(len(routes)==len(set(routes))==814 and {r for r in routes if interior.intersection(r.split(','))}==expected and len(expected)==25,'route set')
+    routes=registered_routes(pilot);interior={sym(k) for k,*_ in MAPS};require(len(routes)==len(set(routes))==835 and {r for r in routes if interior.intersection(r.split(','))}==expected and len(expected)==25,'route set')
     require(stairs==17,'17 stairs including roof')
     for i in range(256):
         target=i if i in FLOORS else 149

@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Original Gold resources and live five-interior grid/door/arrival audit."""
+try:
+    from tools.johto_png_assets import read_asset
+except ImportError:
+    from johto_png_assets import read_asset
 import io,json,os,re
 from pathlib import Path
 from collections import deque
@@ -22,23 +26,23 @@ def grid(root,rt,dispatch,k,n,i,t,w,h):
     d,e=divmod(int(m[2],16),256);require((d,e)==(2*w,2*h),'live DE width/height '+k)
     require(re.search(r'Johto'+n+r'RuntimeHeader::\s*\n\s*db '+SHARED[t][1]+r'\s*\n\s*db '+str(h)+', '+str(w)+r'\b',rt),'header H,W '+k)
     require(m[1]+':: INCBIN "'+str(STAGE/(n+'.gold_roles.bin'))+'"' in rt,'live INCBIN '+k)
-    raw=(root/STAGE/(n+'.gold_roles.bin')).read_bytes();require(len(raw)==d*e and all(v<len(ROLES) for v in raw),'grid byte count '+k)
+    raw=read_asset(root/STAGE/(n+'.gold_roles.bin'));require(len(raw)==d*e and all(v<len(ROLES) for v in raw),'grid byte count '+k)
     return d,e,tuple(ROLES[v] for v in raw)
 def audit(root=ROOT,reference=None):
     root=Path(root);st=root/STAGE;contract=json.loads((st/'source_contract.json').read_text());rt=(st/'runtime.asm').read_text();maps=contract['maps'];require(contract['roles']==list(ROLES),'role encoding');require(contract['doors']==[list(d) for d in DOORS],'door contract')
     dispatch=(root/'data/johto_new_bark_stage/runtime.asm').read_text().split('JohtoNewBarkGrid397A:',1)[1].split('JohtoNewBarkTarget397A:',1)[0]
-    for n,v in contract['source_hashes'].items():require(sha((st/n).read_bytes())==v,'asset '+n)
-    for t,(folder,_) in SHARED.items():require(sha((root/'data'/folder/(t+'.gold_96tiles.bin')).read_bytes())==contract['atlases'][t]['encoded_2bpp_sha256'],'shared atlas '+t)
+    for n,v in contract['source_hashes'].items():require(sha(read_asset(st/n))==v,'asset '+n)
+    for t,(folder,_) in SHARED.items():require(sha(read_asset(root/'data'/folder/(t+'.gold_96tiles.bin')))==contract['atlases'][t]['encoded_2bpp_sha256'],'shared atlas '+t)
     if reference:
         gold=Path(reference);orig,_,atlases,assets,_=extract_crystal_maps(gold,MAPS,ROLES,edition='gold');require(json.loads(json.dumps(orig))==maps,'independent Gold maps');require(atlases==contract['atlases'],'independent atlas digest')
         for n,v in assets.items():
-            if n.endswith(('.blk','_roles.bin')):require((st/n).read_bytes()==v,'independent map asset '+n)
-            elif n.endswith(('metatiles.bin','palette_map.asm','collision.asm')):require((root/'data'/SHARED[n.split('.')[0]][0]/n).read_bytes()==v,'independent reused atlas '+n)
+            if n.endswith(('.blk','_roles.bin')):require(read_asset(st/n)==v,'independent map asset '+n)
+            elif n.endswith(('metatiles.bin','palette_map.asm','collision.asm')):require(read_asset(root/'data'/SHARED[n.split('.')[0]][0]/n)==v,'independent reused atlas '+n)
         ix=GoldCollisionIndex(gold)
         for host,x,y,*_ in DOORS:
             name='CherrygroveCity' if host=='CHERRYGROVE' else 'Route30';require(ix.role_at(name,x,y)=='DOOR' and ix.role_at(name,x,y+1)=='FLOOR','Gold door and landing')
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==240 and all(ids.get(i)==179+j for j,(_,_,i,*_) in enumerate(MAPS)),'active roster')
-    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==814,'global route inventory');expected=set();steps=0;cells=0
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==244 and all(ids.get(i)==179+j for j,(_,_,i,*_) in enumerate(MAPS)),'active roster')
+    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==835,'global route inventory');expected=set();steps=0;cells=0
     outdoor=(root/'data/johto_pilot_map_headers.asm').read_text();city=objects(outdoor,'JohtoPilotCherrygroveRuntimeObjects');r30=objects(outdoor,'JohtoPilotRoute30RuntimeObjects');require(city[:2]==[(9,25,0),(3,29,0)],'old city warp ordinals');require(len(city)==5 and len(r30)==2,'outdoor object count')
     live_doors=rt.rsplit('\n.doors\n',1)[1]
     require(re.findall(r' db (JOHTO_\w+_LOCAL_ID), (\d+), (\d+)',live_doors)==[(sym(h),str(x),str(y)) for h,x,y,*_ in DOORS]+[(sym('CHERRYGROVE'),'25','9'),(sym('CHERRYGROVE'),'29','3')]+[(sym('VIOLET_CITY'),str(x),str(y)) for x,y in ((9,17),(30,17),(3,15),(21,29),(23,5),(31,25))]+[(sym('ECRUTEAK_CITY'),str(x),str(y)) for x,y in ((5,21),(23,21),(29,21),(13,27))]+[(sym('OLIVINE_CITY'),str(x),str(y)) for x,y in ((25,11),(29,11),(13,15),(7,21),(19,17))]+[(sym('ROUTE_39'),str(x),str(y)) for x,y in ((1,3),(5,3))]+[(sym('CIANWOOD_CITY'),str(x),str(y)) for x,y in ((17,41),(15,47),(9,31),(15,37),(5,17))]+[(sym('MAHOGANY_TOWN'),'17','7'),(sym('LAKE_OF_RAGE'),'7','3'),(sym('LAKE_OF_RAGE'),'27','31')]+[(sym('BLACKTHORN_CITY'),str(x),str(y)) for x,y in ((13,21),(29,23),(15,29),(9,31))],'live before/after door table')
@@ -50,7 +54,7 @@ def audit(root=ROOT,reference=None):
     for j,(k,n,i,t,w,h,_) in enumerate(MAPS):
         host,x,y,o,a=DOORS[j];d,e,g=grid(root,rt,dispatch,k,n,i,t,w,h);cells+=d*e
         coll=[tuple(z.strip() for z in line.split(',')) for line in re.findall(r'^\s*tilecoll\s+([^;\n]+)',(root/'data'/SHARED[t][0]/(t+'.gold_collision.asm')).read_text(),re.M)]
-        blk=(st/(n+'.gold.blk')).read_bytes();require(tuple(coll[blk[yy//2*w+xx//2]][2*(yy%2)+xx%2] for yy in range(e) for xx in range(d))==g,'live decoded roles '+k)
+        blk=read_asset(st/(n+'.gold.blk'));require(tuple(coll[blk[yy//2*w+xx//2]][2*(yy%2)+xx%2] for yy in range(e) for xx in range(d))==g,'live decoded roles '+k)
         require((city if host=='CHERRYGROVE' else r30)[o]==(y,x,a),'outdoor ordinal '+k)
         require(trace_arrival(pilot,vertical,fixed,sym(host),x,y)==1,'outdoor arrival '+k);require(trace_arrival(pilot,vertical,fixed,sym(host),x,y+1)==0,'ordinary exterior floor stationary');steps+=1
         expected.add(','.join(('MAP_REGION_JOHTO',sym(host),str(o),'MAP_REGION_JOHTO',sym(k))))

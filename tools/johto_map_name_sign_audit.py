@@ -17,7 +17,19 @@ from pathlib import Path
 CONTRACT = 'tools/johto_map_name_sign_contracts.json'
 # A location card can use the host city while the physical room popup uses its
 # own name. Keep these exceptions explicit: never permit an arbitrary mismatch.
+ALPH_HIDDEN_NAMES_413G = {
+    f'JOHTO_RUINS_OF_ALPH_{family}_{kind}_ROOM_LOCAL_ID': (f'Alph {kind.title()} Room', 'Ruins Of Alph')
+    for family in ('KABUTO', 'OMANYTE', 'AERODACTYL', 'HO_OH')
+    for kind in ('ITEM', 'WORD')
+}
 TOWN_MAP_HOST_EXCEPTIONS = {
+ **ALPH_HIDDEN_NAMES_413G,
+ 'JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID': ('Alph Research Ctr', 'Ruins Of Alph'),
+ 'JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID': ('Kabuto Chamber', 'Ruins Of Alph'),
+ 'JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID': ('Omanyte Chamber', 'Ruins Of Alph'),
+ 'JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID': ('Aerodactyl Chamber', 'Ruins Of Alph'),
+ 'JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID': ('Ho-Oh Chamber', 'Ruins Of Alph'),
+ 'JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID': ('Alph Inner Chamber', 'Ruins Of Alph'),
  'JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID': ('Battle Tower', 'Route 40'),
  'JOHTO_BATTLE_TOWER_1F_LOCAL_ID': ('Battle Tower', 'Route 40'),
  'JOHTO_POKE_SEERS_HOUSE_LOCAL_ID': ("Poke Seer's House", "Cianwood City"),
@@ -58,12 +70,6 @@ TOWN_MAP_HOST_EXCEPTIONS = {
  'JOHTO_GOLDENROD_DEPT_STORE_4F_LOCAL_ID': ('Dept Store', 'Goldenrod City'),
  'JOHTO_GOLDENROD_DEPT_STORE_5F_LOCAL_ID': ('Dept Store', 'Goldenrod City'),
  'JOHTO_GOLDENROD_DEPT_STORE_6F_LOCAL_ID': ('Dept Store', 'Goldenrod City'),
- 'JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID': ('Alph Research Ctr', 'Ruins Of Alph'),
- 'JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID': ('Kabuto Chamber', 'Ruins Of Alph'),
- 'JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID': ('Omanyte Chamber', 'Ruins Of Alph'),
- 'JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID': ('Aerodactyl Chamber', 'Ruins Of Alph'),
- 'JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID': ('Ho-Oh Chamber', 'Ruins Of Alph'),
- 'JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID': ('Alph Inner Chamber', 'Ruins Of Alph'),
  'JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID': ('Silver Cave Room 1', 'Silver Cave'),
  'JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID': ('Silver Cave Room 2', 'Silver Cave'),
  'JOHTO_SILVER_CAVE_ROOM_3_LOCAL_ID': ('Silver Cave Room 3', 'Silver Cave'),
@@ -205,6 +211,7 @@ def audit(root: Path) -> dict:
                 'named': {'id', 'role', 'name', 'town_map_name', 'floor_tag'},
                 'inherit': {'id', 'role', 'town_map_name'},
                 'neutral': {'id', 'role', 'town_map_name', 'neutral_reason'},
+                'dynamic_center': {'id', 'role', 'town_map_name'},
             }.get(role, set())
             expected_keys = allowed | ({'parent_map_id'} if 'parent_map_id' in m else set())
             parent_ok = ('parent_map_id' not in m or m.get('parent_map_id') in set(ids))
@@ -213,7 +220,7 @@ def audit(root: Path) -> dict:
                                  (isinstance(m.get('neutral_reason'), str) and bool(m['neutral_reason'].strip())))
             inherit_ok = (role != 'inherit' or 'name' not in m and 'floor_tag' not in m)
             check('contract_policy_' + m['id'],
-                  set(m) == expected_keys and role in ('named', 'inherit', 'neutral') and
+                  set(m) == expected_keys and role in ('named', 'inherit', 'neutral', 'dynamic_center') and
                   parent_ok and gate_ok and neutral_reason_ok and inherit_ok,
                   'each active map must be explicitly named, inherit a parent identity, or be neutral; '
                   'gatehouses must remain neutral and parent IDs must be active')
@@ -365,10 +372,49 @@ def audit(root: Path) -> dict:
                       identity_ok and actual_floor == '0',
                       f'target={target}, label={label}, popup={actual_name!r}, floor={actual_floor!r}; '
                       f'{expected_detail}')
+            elif entry['role'] == 'dynamic_center':
+                # The fallback table is only a bounds-safe entry. Verify every valid
+                # saved anchor resolves to an explicitly audited 1F sign identity.
+                from johto_pokecenter_413b import cpu, PARENT_SYMBOLS, ANCHORS, symbol
+                run,vals=cpu(root); ok=ident in {symbol(n) for n in ('POKECENTER_2F','TRADE_CENTER','COLOSSEUM','TIME_CAPSULE')}
+                for parent,anchor in zip(PARENT_SYMBOLS,ANCHORS):
+                    actual=run('JohtoCenterLocation413',e=vals[ident],variables={'wLastLocalMapID':vals[symbol(anchor)]})[0]
+                    ok=ok and actual==vals[symbol(parent)] and symbol(parent) in dispatch
+                check('dynamic_center_identity_'+ident,ok and 'callab JohtoCenterLocation413' in resolve and fly.count('callab JohtoCenterLocation413')>=2,'must use original 1F identity for sign and saved geographic location')
             else:
                 check('neutral_has_no_named_dispatch_' + ident, ident not in dispatch,
                       f'neutral map {ident} must preserve the previous landmark and have no named dispatch')
 
+        alph = [m['id'] for m in maps if m['id'].startswith('JOHTO_RUINS_OF_ALPH_')]
+        alph_rooms = {i for i in REQUIRED_DISTINCT_393C if i.startswith('JOHTO_RUINS_OF_ALPH_')}
+        alph_parent = 'JOHTO_RUINS_OF_ALPH_LOCAL_ID'
+        hidden = set(ALPH_HIDDEN_NAMES_413G)
+        check('alph_directional_identity', len(alph) == 15 and len(alph_rooms) == 6 and
+            set(alph) == alph_rooms | hidden | {alph_parent} and
+            all(dispatch.get(i) != '.johtoRuins' for i in alph_rooms | hidden) and
+            dispatch.get(alph_parent) == '.johtoRuins' and
+            all(m.get('parent_map_id') == alph_parent for m in maps if m['id'] in alph_rooms | hidden),
+            'preserve six independent room names, two hidden-room identities and exact outdoor returns')
+        for kind, expected in (('ITEM', 'Alph Item Room'), ('WORD', 'Alph Word Room')):
+            members = {i for i in hidden if i.endswith(f'_{kind}_ROOM_LOCAL_ID')}
+            labels = {label_targets.get(dispatch.get(i, '')) for i in members}
+            check('alph_hidden_identity_' + kind, len(members) == 4 and len(labels) == 1 and
+                None not in labels and all(name_text(sign_texts.get(label, '')) == name_text(expected) for label in labels) and
+                {i for i, target in dispatch.items() if label_targets.get(target) in labels} == members and
+                all(returned_floor(dispatch.get(i, '')) == '0' for i in members),
+                'four rooms of this type share one exclusive no-floor popup pointer')
+        legacy_table = section(sign, '.LegacyAreaRoomReturns413E', '.LegacyAreaRoomReturnsEnd413E')
+        legacy_pairs = re.findall(r'(?m)^\s*db\s+(\w+),\s*(\w+)\s*$', legacy_table)
+        legacy_expected = [('MUSEUM_1F','PEWTER_CITY'),('CELADON_MART_1','CELADON_CITY'),
+            ('CELADON_MANSION_1','CELADON_CITY'),('GAME_CORNER','CELADON_CITY'),
+            ('POKEMONTOWER_1','LAVENDER_TOWN'),('MANSION_1','CINNABAR_ISLAND'),('SILPH_CO_1F','SAFFRON_CITY')]
+        legacy_code = section(sign, '.legacyAreaRoomReturn413E', '.AreaRoomReturns408B')
+        check('legacy_local_returns', legacy_pairs == legacy_expected == [tuple(v) for v in contract['legacy_local_returns']] and
+            'ld a, [wCurRegion]\n\tcp MAP_REGION_KANTO\n\tjr nz, .notAreaRoomReturn408B' in legacy_code and
+            'ld a, [wMapNameSignLastRegion]\n\tcp MAP_REGION_KANTO\n\tjr nz, .notAreaRoomReturn408B' in legacy_code and
+            'jr .areaRoomReturnLoop408B' in legacy_code and
+            'cp JOHTO_RUNTIME_MAP_HANDLE\n\tjr nz, .legacyAreaRoomReturn413E' in sign,
+            'legacy return whitelist uses exact source/destination and both region guards')
         # Check actual pointer identity, not just the displayed name or a dispatch count.
         for ident in sorted(REQUIRED_DISTINCT_393C):
             label = label_targets.get(dispatch.get(ident, ''))
@@ -431,7 +477,7 @@ def audit(root: Path) -> dict:
                   bool(parent_target) and target == parent_target and returned_floor(target) == '0',
                   f'role={entry.get("role")}, parent={entry.get("parent_map_id")}, target={target}, parent target={parent_target}')
 
-        pokecenters = [m for m in maps if 'POKECENTER' in m['id']]
+        pokecenters = [m for m in maps if 'POKECENTER_1F' in m['id']]
         check('all_pokecenters_inherit', len(pokecenters) == 12 and
               all(m['role'] == 'inherit' for m in pokecenters),
               f'Pokecenter maps={len(pokecenters)}; all must inherit the outdoor area')

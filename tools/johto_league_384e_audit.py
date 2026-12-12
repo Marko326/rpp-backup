@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Gold-priority league physical map audit. No battle or device claim."""
+try:
+    from tools.johto_png_assets import read_asset
+except ImportError:
+    from johto_png_assets import read_asset
 from pathlib import Path
 import argparse,json,hashlib,re,os
 from johto_warp_field_entry_gate import active_ids, registered_routes
@@ -91,34 +95,34 @@ def audit_arrivals(root,c,reference=None):
 
 
 def audit(root=ROOT,reference=None):
-    root=Path(root);stage=root/STAGE;raw=(stage/'source_contract.json').read_bytes()
+    root=Path(root);stage=root/STAGE;raw=read_asset(stage/'source_contract.json')
     req(hashlib.sha256(raw).hexdigest()==CONTRACT_SHA,'league contract drift'); c=json.loads(raw)
-    for name,digest in c['assets'].items():req(hashlib.sha256((stage/name).read_bytes()).hexdigest()==digest,'league resource drift '+name)
-    roster=active_ids((root/'data/johto_stable_id_slots.asm').read_text());req(len(roster)==240,'league active count')
-    runtime=(stage/'runtime.asm').read_text();pilot=(root/'engine/johto_pilot_runtime.asm').read_text();routes=registered_routes(pilot);req(len(routes)==len(set(routes))==814,'league Warp count or duplicate')
+    for name,digest in c['assets'].items():req(hashlib.sha256(read_asset(stage/name)).hexdigest()==digest,'league resource drift '+name)
+    roster=active_ids((root/'data/johto_stable_id_slots.asm').read_text());req(len(roster)==244,'league active count')
+    runtime=(stage/'runtime.asm').read_text();pilot=(root/'engine/johto_pilot_runtime.asm').read_text();routes=registered_routes(pilot);req(len(routes)==len(set(routes))==835,'league Warp count or duplicate')
     names={m['key']:m for m in c['rooms']};expected={f'MAP_REGION_JOHTO,{LOBBY},3,MAP_REGION_JOHTO,JOHTO_WILLS_ROOM_LOCAL_ID'}
     symbols=set()
     for m in c['rooms']:
         n=m['name'];key=m['key'];symbol='JOHTO_'+key+'_LOCAL_ID';symbols.add(symbol);h=m['height']*2
         req(roster[m['id']]==m['slot'],'league slot '+n)
         for ed in ('gold','crystal'):
-            b=(stage/f'{n}.{ed}.runtime.blk').read_bytes();o=(stage/f'{n}.{ed}.original.blk').read_bytes()
+            b=read_asset(stage/f'{n}.{ed}.runtime.blk');o=read_asset(stage/f'{n}.{ed}.original.blk')
             req(len(b)==len(o)==5*m['height'],'league blocks '+n)
             want=bytearray(o)
             if m['id']<220:want[7]=0x16
             elif m['id']==220:want[2]=0x0b
             req(b==want,'frozen 384E open-door preview drift '+n)
             rows=[tuple(v.strip() for v in line.split(',')) for line in re.findall(r'^\s*tilecoll\s+([^;\n]+)',(stage/f"{m['tileset']}.{ed}_collision.asm").read_text(),re.M)]
-            g=bytes(c['roles'].index(rows[b[y//2*5+x//2]][y%2*2+x%2]) for y in range(h) for x in range(10));req(g==(stage/f'{n}.{ed}.roles.bin').read_bytes(),'league role grid '+n)
-            mask=(stage/f'{n}.{ed}.masks.bin').read_bytes();req(mask==masks(g,10,h,{1,2,3}),'league movement mask '+n)
+            g=bytes(c['roles'].index(rows[b[y//2*5+x//2]][y%2*2+x%2]) for y in range(h) for x in range(10));req(g==read_asset(stage/f'{n}.{ed}.roles.bin'),'league role grid '+n)
+            mask=read_asset(stage/f'{n}.{ed}.masks.bin');req(mask==masks(g,10,h,{1,2,3}),'league movement mask '+n)
             ws=m['warps'] if ed=='gold' else m['crystal_warps'];seen=reach(mask,10,(ws[0]['x'],ws[0]['y']));req(all((v['x'],v['y']) in seen for v in ws),'league disconnected exit '+n)
             if ed=='gold':
-                meta=(stage/f"{m['tileset']}.gold_metatiles.bin").read_bytes();req(max(v for k in set(b)|{0} for v in meta[k*16:k*16+16])<96,'league graphics window '+n)
+                meta=read_asset(stage/f"{m['tileset']}.gold_metatiles.bin");req(max(v for k in set(b)|{0} for v in meta[k*16:k*16+16])<96,'league graphics window '+n)
                 req(len(seen)==m['reachable'],'league reachability '+n)
             if reference:
                 p=Path(reference)/ed
-                req(o==(p/'maps'/f'{n}.blk').read_bytes() and ws==warps(p/'maps'/f'{n}.asm'),'independent original layout/warp '+n)
-                req((stage/f"{m['tileset']}.{ed}_collision.asm").read_bytes()==(p/'data/tilesets'/f"{m['tileset']}_collision.asm").read_bytes(),'independent collision '+n)
+                req(o==read_asset(p/'maps'/f'{n}.blk') and ws==warps(p/'maps'/f'{n}.asm'),'independent original layout/warp '+n)
+                req(read_asset(stage/f"{m['tileset']}.{ed}_collision.asm")==read_asset(p/'data/tilesets'/f"{m['tileset']}_collision.asm"),'independent collision '+n)
         label='Johto'+n+'384E';obj=runtime.split(label+'Objects::',1)[1].split('    db 0, 0',1)[0]
         expected_rows=[f"db {v['y']}, {v['x']}, {v['ordinal']-1}, JOHTO_REGISTERED_WARP_SELECTOR" for v in m['warps']]
         req([a.strip() for a in obj.splitlines() if a.strip()][2:]==expected_rows,'league object ordinal '+n)
@@ -130,8 +134,8 @@ def audit(root=ROOT,reference=None):
         req(f'johto_map_profile 0, 45,' in pilot and f'; slot{m["slot"]} {n}' in pilot,'league profile '+n)
         req(f'dw {label}RuntimeHeader' in (root/'data/johto_header_descriptors.asm').read_text(),'league header '+n)
     actual={v for v in routes if symbols.intersection(v.split(','))};req(actual==expected,'league registered route mismatch')
-    req(not any(v.split(',')[1:3]==[LOBBY,'2'] for v in routes),'lobby second floor incorrectly open')
-    g=bytearray((root/'data/johto_indigo_plateau_stage/IndigoPlateauPokecenter1F.gold_roles.bin').read_bytes());g[3*18+14]=1;mask=(stage/'Lobby.live_masks.bin').read_bytes();req(mask==masks(g,18,14,{1,5}) and (14,3) in reach(mask,18,(5,13)) and mask[13*18]==0,'lobby stair policy')
+    req(f'MAP_REGION_JOHTO,{LOBBY},2,MAP_REGION_JOHTO,JOHTO_POKECENTER_2F_LOCAL_ID' in routes,'lobby second floor missing')
+    g=bytearray(read_asset(root/'data/johto_indigo_plateau_stage/IndigoPlateauPokecenter1F.gold_roles.bin'));g[3*18+14]=1;mask=read_asset(stage/'Lobby.live_masks.bin');req(mask==masks(g,18,14,{1,5}) and (14,3) in reach(mask,18,(5,13)) and mask[13*18]==0,'lobby stair policy')
     req([v['map'] for v in read_active_maps(root)[95:101]]==[m['name'] for m in c['rooms']],'league source registration')
     req('BANK[$59]' in (root/'main.asm').read_text(),'league bank registration')
     audit_arrivals(root,c,reference)

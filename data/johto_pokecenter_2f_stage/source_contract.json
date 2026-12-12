@@ -1,0 +1,853 @@
+{
+  "asset_sha256": {
+    "Colosseum.gold.blk": "042cb494a2214c427d4b719f19b6505700344486923be5db143a3d40490e43d9",
+    "Colosseum.gold.roles.bin": "abe042e54fabe4baf1750a476cc5e0414741861bd24cb21b36ee1720b99a6fbc",
+    "Pokecenter2F.gold.blk": "fcebe45a23d9b36c19162d2a2ddc86d332ce192a85cefe66fe61ddd3643c2b13",
+    "Pokecenter2F.gold.roles.bin": "e6b2b1c61d018fc64a5d208e66d2dbe6ab77d3047452b5d624fcde4209595285",
+    "TimeCapsule.gold.blk": "ea6d0d5be44b8af4bf6a412b16df6044995b840c7ba6e4b88f09cde91bcd062c",
+    "TimeCapsule.gold.roles.bin": "8b877f241d10e6ae531fba2639fedb8b470d94144d09d15a9da4a261fafd4663",
+    "TradeCenter.gold.blk": "ea6d0d5be44b8af4bf6a412b16df6044995b840c7ba6e4b88f09cde91bcd062c",
+    "TradeCenter.gold.roles.bin": "8b877f241d10e6ae531fba2639fedb8b470d94144d09d15a9da4a261fafd4663",
+    "gate.gold.2bpp": "142aca45bc041d048def67067146ad29e65270cd0c8085179d402aff9e8d363a",
+    "gate.gold.collision.asm": "e956a27025aba2b7207afd4235e26f754b3d0511973a3f994fa39cf68e51b3af",
+    "gate.gold.metatiles.bin": "5a80d288f7bbddf7939e61ba2f29ed2cdd5b5def30feb1ff557585dd099a40ad",
+    "gate.gold.palette.asm": "20f08e5d018e4778fda69bea1382eeb0347fdd92747a1367075478aba329eeba",
+    "pokecenter.gold.2bpp": "519d6505cbfa79549237c677d9beeb619f0d2e1e1012f5129927f73e8e0d6df4",
+    "pokecenter.gold.collision.asm": "f356015cbe1a81c82441be0e47a09f5e3965c1885879049a24780a3b0c314d30",
+    "pokecenter.gold.metatiles.bin": "2b31867d91ac56068ce0da909d5bea93ee52b9cfdb7f57aac966f7bd8a8db490",
+    "pokecenter.gold.palette.asm": "396500a7203fb68eddca3b6ddbf6aea2ee6c75795f217fab49723fe24d18168b"
+  },
+  "maps": {
+    "Colosseum": {
+      "border": 0,
+      "candidate_id": 242,
+      "height": 4,
+      "source_layout": "maps/Colosseum.blk",
+      "symbol": "COLOSSEUM",
+      "tileset": "gate",
+      "used_tiles": [
+        0,
+        1,
+        4,
+        16,
+        17,
+        20,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        52,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        92,
+        93
+      ],
+      "warps": [
+        [
+          4,
+          7,
+          "POKECENTER_2F",
+          3
+        ],
+        [
+          5,
+          7,
+          "POKECENTER_2F",
+          3
+        ]
+      ],
+      "width": 5
+    },
+    "Pokecenter2F": {
+      "border": 0,
+      "candidate_id": 240,
+      "height": 4,
+      "source_layout": "maps/Pokecenter2F.blk",
+      "symbol": "POKECENTER_2F",
+      "tileset": "pokecenter",
+      "used_tiles": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        13,
+        14,
+        15,
+        17,
+        19,
+        22,
+        23,
+        24,
+        25,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        45,
+        46,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        61,
+        62,
+        64,
+        65,
+        66,
+        67,
+        70,
+        71,
+        72,
+        73,
+        82,
+        83,
+        86,
+        87,
+        88,
+        89,
+        92
+      ],
+      "warps": [
+        [
+          0,
+          7,
+          "POKECENTER_2F",
+          -1
+        ],
+        [
+          5,
+          0,
+          "TRADE_CENTER",
+          1
+        ],
+        [
+          9,
+          0,
+          "COLOSSEUM",
+          1
+        ],
+        [
+          13,
+          2,
+          "TIME_CAPSULE",
+          1
+        ]
+      ],
+      "width": 8
+    },
+    "TimeCapsule": {
+      "border": 0,
+      "candidate_id": 243,
+      "height": 4,
+      "source_layout": "maps/TradeCenter.blk",
+      "symbol": "TIME_CAPSULE",
+      "tileset": "gate",
+      "used_tiles": [
+        0,
+        1,
+        4,
+        16,
+        17,
+        20,
+        36,
+        37,
+        38,
+        39,
+        48,
+        49,
+        50,
+        51,
+        52,
+        54,
+        55,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        92,
+        93
+      ],
+      "warps": [
+        [
+          4,
+          7,
+          "POKECENTER_2F",
+          4
+        ],
+        [
+          5,
+          7,
+          "POKECENTER_2F",
+          4
+        ]
+      ],
+      "width": 5
+    },
+    "TradeCenter": {
+      "border": 0,
+      "candidate_id": 241,
+      "height": 4,
+      "source_layout": "maps/TradeCenter.blk",
+      "symbol": "TRADE_CENTER",
+      "tileset": "gate",
+      "used_tiles": [
+        0,
+        1,
+        4,
+        16,
+        17,
+        20,
+        36,
+        37,
+        38,
+        39,
+        48,
+        49,
+        50,
+        51,
+        52,
+        54,
+        55,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        92,
+        93
+      ],
+      "warps": [
+        [
+          4,
+          7,
+          "POKECENTER_2F",
+          2
+        ],
+        [
+          5,
+          7,
+          "POKECENTER_2F",
+          2
+        ]
+      ],
+      "width": 5
+    }
+  },
+  "parents": {
+    "AzaleaPokecenter1F": {
+      "height": 4,
+      "original_warps": [
+        [
+          3,
+          7,
+          "AZALEA_TOWN",
+          1
+        ],
+        [
+          4,
+          7,
+          "AZALEA_TOWN",
+          1
+        ],
+        [
+          0,
+          7,
+          "POKECENTER_2F",
+          1
+        ]
+      ],
+      "proposed_arrival": [
+        0,
+        6
+      ],
+      "source_layout": "maps/Pokecenter1F.blk",
+      "source_ordinal": 2,
+      "stable_id": 135,
+      "stair": [
+        0,
+        7
+      ],
+      "width": 5
+    },
+    "BlackthornPokecenter1F": {
+      "height": 4,
+      "original_warps": [
+        [
+          3,
+          7,
+          "BLACKTHORN_CITY",
+          5
+        ],
+        [
+          4,
+          7,
+          "BLACKTHORN_CITY",
+          5
+        ],
+        [
+          0,
+          7,
+          "POKECENTER_2F",
+          1
+        ]
+      ],
+      "proposed_arrival": [
+        0,
+        6
+      ],
+      "source_layout": "maps/Pokecenter1F.blk",
+      "source_ordinal": 2,
+      "stable_id": 85,
+      "stair": [
+        0,
+        7
+      ],
+      "width": 5
+    },
+    "CherrygrovePokecenter1F": {
+      "height": 4,
+      "original_warps": [
+        [
+          3,
+          7,
+          "CHERRYGROVE_CITY",
+          2
+        ],
+        [
+          4,
+          7,
+          "CHERRYGROVE_CITY",
+          2
+        ],
+        [
+          0,
+          7,
+          "POKECENTER_2F",
+          1
+        ]
+      ],
+      "proposed_arrival": [
+        0,
+        6
+      ],
+      "source_layout": "maps/Pokecenter1F.blk",
+      "source_ordinal": 2,
+      "stable_id": 123,
+      "stair": [
+        0,
+        7
+      ],
+      "width": 5
+    },
+    "CianwoodPokecenter1F": {
+      "height": 4,
+      "original_warps": [
+        [
+          3,
+          7,
+          "CIANWOOD_CITY",
+          3
+        ],
+        [
+          4,
+          7,
+          "CIANWOOD_CITY",
+          3
+        ],
+        [
+          0,
+          7,
+          "POKECENTER_2F",
+          1
+        ]
+      ],
+      "proposed_arrival": [
+        0,
+        6
+      ],
+      "source_layout": "maps/Pokecenter1F.blk",
+      "source_ordinal": 2,
+      "stable_id": 42,
+      "stair": [
+        0,
+        7
+      ],
+      "width": 5
+    },
+    "EcruteakPokecenter1F": {
+      "height": 4,
+      "original_warps": [
+        [
+          3,
+          7,
+          "ECRUTEAK_CITY",
+          6
+        ],
+        [
+          4,
+          7,
+          "ECRUTEAK_CITY",
+          6
+        ],
+        [
+          0,
+          7,
+          "POKECENTER_2F",
+          1
+        ]
+      ],
+      "proposed_arrival": [
+        0,
+        6
+      ],
+      "source_layout": "maps/Pokecenter1F.blk",
+      "source_ordinal": 2,
+      "stable_id": 160,
+      "stair": [
+        0,
+        7
+      ],
+      "width": 5
+    },
+    "GoldenrodPokecenter1F": {
+      "height": 4,
+      "original_warps": [
+        [
+          3,
+          7,
+          "GOLDENROD_CITY",
+          7
+        ],
+        [
+          4,
+          7,
+          "GOLDENROD_CITY",
+          7
+        ],
+        [
+          0,
+          7,
+          "POKECENTER_2F",
+          1
+        ]
+      ],
+      "proposed_arrival": [
+        0,
+        6
+      ],
+      "source_layout": "maps/Pokecenter1F.blk",
+      "source_ordinal": 2,
+      "stable_id": 146,
+      "stair": [
+        0,
+        7
+      ],
+      "width": 5
+    },
+    "IndigoPlateauPokecenter1F": {
+      "height": 7,
+      "original_warps": [
+        [
+          5,
+          13,
+          "ROUTE_23",
+          1
+        ],
+        [
+          6,
+          13,
+          "ROUTE_23",
+          2
+        ],
+        [
+          0,
+          13,
+          "POKECENTER_2F",
+          1
+        ],
+        [
+          14,
+          3,
+          "WILLS_ROOM",
+          1
+        ]
+      ],
+      "proposed_arrival": [
+        0,
+        12
+      ],
+      "source_layout": "maps/IndigoPlateauPokecenter1F.blk",
+      "source_ordinal": 2,
+      "stable_id": 215,
+      "stair": [
+        0,
+        13
+      ],
+      "width": 9
+    },
+    "MahoganyPokecenter1F": {
+      "height": 4,
+      "original_warps": [
+        [
+          3,
+          7,
+          "MAHOGANY_TOWN",
+          4
+        ],
+        [
+          4,
+          7,
+          "MAHOGANY_TOWN",
+          4
+        ],
+        [
+          0,
+          7,
+          "POKECENTER_2F",
+          1
+        ]
+      ],
+      "proposed_arrival": [
+        0,
+        6
+      ],
+      "source_layout": "maps/Pokecenter1F.blk",
+      "source_ordinal": 2,
+      "stable_id": 77,
+      "stair": [
+        0,
+        7
+      ],
+      "width": 5
+    },
+    "OlivinePokecenter1F": {
+      "height": 4,
+      "original_warps": [
+        [
+          3,
+          7,
+          "OLIVINE_CITY",
+          1
+        ],
+        [
+          4,
+          7,
+          "OLIVINE_CITY",
+          1
+        ],
+        [
+          0,
+          7,
+          "POKECENTER_2F",
+          1
+        ]
+      ],
+      "proposed_arrival": [
+        0,
+        6
+      ],
+      "source_layout": "maps/Pokecenter1F.blk",
+      "source_ordinal": 2,
+      "stable_id": 30,
+      "stair": [
+        0,
+        7
+      ],
+      "width": 5
+    },
+    "Route32Pokecenter1F": {
+      "height": 4,
+      "original_warps": [
+        [
+          3,
+          7,
+          "ROUTE_32",
+          1
+        ],
+        [
+          4,
+          7,
+          "ROUTE_32",
+          1
+        ],
+        [
+          0,
+          7,
+          "POKECENTER_2F",
+          1
+        ]
+      ],
+      "proposed_arrival": [
+        0,
+        6
+      ],
+      "source_layout": "maps/Pokecenter1F.blk",
+      "source_ordinal": 2,
+      "stable_id": 106,
+      "stair": [
+        0,
+        7
+      ],
+      "width": 5
+    },
+    "SilverCavePokecenter1F": {
+      "height": 4,
+      "original_warps": [
+        [
+          3,
+          7,
+          "SILVER_CAVE_OUTSIDE",
+          1
+        ],
+        [
+          4,
+          7,
+          "SILVER_CAVE_OUTSIDE",
+          1
+        ],
+        [
+          0,
+          7,
+          "POKECENTER_2F",
+          1
+        ]
+      ],
+      "proposed_arrival": [
+        0,
+        6
+      ],
+      "source_layout": "maps/Pokecenter1F.blk",
+      "source_ordinal": 2,
+      "stable_id": 199,
+      "stair": [
+        0,
+        7
+      ],
+      "width": 5
+    },
+    "VioletPokecenter1F": {
+      "height": 4,
+      "original_warps": [
+        [
+          3,
+          7,
+          "VIOLET_CITY",
+          5
+        ],
+        [
+          4,
+          7,
+          "VIOLET_CITY",
+          5
+        ],
+        [
+          0,
+          7,
+          "POKECENTER_2F",
+          1
+        ]
+      ],
+      "proposed_arrival": [
+        0,
+        6
+      ],
+      "source_layout": "maps/Pokecenter1F.blk",
+      "source_ordinal": 2,
+      "stable_id": 133,
+      "stair": [
+        0,
+        7
+      ],
+      "width": 5
+    }
+  },
+  "runtime_active": false,
+  "schema": "ref413a-gold-center-2f-offline-v1",
+  "source_sha256": {
+    "constants/map_constants.asm": "b5ed162d1230385bbb61bcd324b590e2a151bf630d9e2f0d8a5c37766da89716",
+    "data/maps/attributes.asm": "3ee9cbea907efc7f240c4f79a15e9cacab1d97de38ec6c56b2a894562aa99a69",
+    "data/maps/blocks.asm": "7f7d207eaf3572b79162dc810e2ec3f6b0073143bf5ebe6df3fa40210a0c2e1d",
+    "data/maps/maps.asm": "c9d71dddc4ab4bb0ca9981c7483c74f0c620829f38788eb294888db3d26c0f72",
+    "data/tilesets/gate_collision.asm": "e956a27025aba2b7207afd4235e26f754b3d0511973a3f994fa39cf68e51b3af",
+    "data/tilesets/gate_metatiles.bin": "5a80d288f7bbddf7939e61ba2f29ed2cdd5b5def30feb1ff557585dd099a40ad",
+    "data/tilesets/pokecenter_collision.asm": "f356015cbe1a81c82441be0e47a09f5e3965c1885879049a24780a3b0c314d30",
+    "data/tilesets/pokecenter_metatiles.bin": "2b31867d91ac56068ce0da909d5bea93ee52b9cfdb7f57aac966f7bd8a8db490",
+    "gfx/tilesets/gate.png": "af1e4dc436371efc63aa14ea51184369cdb9017ce067fedfa2016a72fd9f3067",
+    "gfx/tilesets/gate_palette_map.asm": "20f08e5d018e4778fda69bea1382eeb0347fdd92747a1367075478aba329eeba",
+    "gfx/tilesets/pokecenter.png": "cc512dc65a6377fa09bf3fc8c55af280749b170f65db00ae98c93468f0fe0dfe",
+    "gfx/tilesets/pokecenter_palette_map.asm": "396500a7203fb68eddca3b6ddbf6aea2ee6c75795f217fab49723fe24d18168b",
+    "maps/AzaleaPokecenter1F.asm": "dd2785096529ebb51d24960409495c06108dabf4477e57d2ed2e1cbb45a3d8cb",
+    "maps/BlackthornPokecenter1F.asm": "434781682c55cb44a625352d19d562d081d09c1ca31b5bb8ce772397e56dc73c",
+    "maps/CherrygrovePokecenter1F.asm": "6adfc442ce52cbfbb09c0ad90218c734d70550e8044e41da9ed5e21d89c6106d",
+    "maps/CianwoodPokecenter1F.asm": "98cd93f6cebd952b294388175d51bbbc5c801e415b471d541ef6871378bdeaee",
+    "maps/Colosseum.asm": "cdc2adae6bac7cf8bcd49bbe32df3bdae3244fffcca3d8ad2f6ac94f4cc2cdf3",
+    "maps/Colosseum.blk": "042cb494a2214c427d4b719f19b6505700344486923be5db143a3d40490e43d9",
+    "maps/EcruteakPokecenter1F.asm": "417ce10f9889e5cba950ef3254f9156265e0fb547b578fed4a03720631d67e71",
+    "maps/GoldenrodPokecenter1F.asm": "d1460c414e43129f48205219c6795b0f006828a2c4aece864bf278e6bf2d7bb2",
+    "maps/IndigoPlateauPokecenter1F.asm": "aa79fb0c8139f06e8cf75b5252ea96a27d0e7df5454d2c2699f4d391feae22a2",
+    "maps/IndigoPlateauPokecenter1F.blk": "b4c85baed54e5423037eb28e0bdbc8a0d6b9ca7dba94e0db4ca1a3bc5de0201f",
+    "maps/MahoganyPokecenter1F.asm": "9de211568636b34ca455f679f026b76bb8df295a2a4b0d6ab907552b36106d0a",
+    "maps/OlivinePokecenter1F.asm": "23c5f50eec2e07714f569bd556e941646816ff4d434a596e6fceba2c00f95bf5",
+    "maps/Pokecenter1F.blk": "119bb73684e043cec6b2dd95be8a9cdabd1cd42e5e138089c865dfff8460b70b",
+    "maps/Pokecenter2F.asm": "f3a1f6811980d2e260b70b7ea6297bd10cd3925e062079a968d92ed8daedd016",
+    "maps/Pokecenter2F.blk": "fcebe45a23d9b36c19162d2a2ddc86d332ce192a85cefe66fe61ddd3643c2b13",
+    "maps/Route32Pokecenter1F.asm": "ec71eefbcb7727abd64c09a5e0cbf5e5396c5f5ad852091d2ef668018c8bffbb",
+    "maps/SilverCavePokecenter1F.asm": "31fc008499366e2c3b12894e126beded958cdf2b187f6735134f5552e00104ba",
+    "maps/TimeCapsule.asm": "927ff0d6cc8f159bae5081eae84244d69db7d17efe72bb7dadf8fcb9af35b4c6",
+    "maps/TradeCenter.asm": "3a9eb371e120246516cc77bbb3bd894ba94e59151f2b487474c19c111f86a0d0",
+    "maps/TradeCenter.blk": "ea6d0d5be44b8af4bf6a412b16df6044995b840c7ba6e4b88f09cde91bcd062c",
+    "maps/VioletPokecenter1F.asm": "6b7b7fe89438e7452db6fc296363291c885366ce2b5e1c23dc83a8f836cc0a90"
+  },
+  "tilesets": {
+    "gate": {
+      "slots": 96,
+      "used_tiles": [
+        0,
+        1,
+        4,
+        16,
+        17,
+        20,
+        36,
+        37,
+        38,
+        39,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        54,
+        55,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        92,
+        93
+      ]
+    },
+    "pokecenter": {
+      "slots": 96,
+      "used_tiles": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        13,
+        14,
+        15,
+        17,
+        19,
+        22,
+        23,
+        24,
+        25,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        45,
+        46,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        61,
+        62,
+        64,
+        65,
+        66,
+        67,
+        70,
+        71,
+        72,
+        73,
+        82,
+        83,
+        86,
+        87,
+        88,
+        89,
+        92
+      ]
+    }
+  }
+}

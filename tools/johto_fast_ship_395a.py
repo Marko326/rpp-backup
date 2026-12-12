@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Gold port/ship source audit, not a ROM or sailing-story test."""
+try:
+    from tools.johto_png_assets import read_asset
+except ImportError:
+    from johto_png_assets import read_asset
 import io,json,os,re
 from pathlib import Path
 from PIL import Image
@@ -19,7 +23,7 @@ def require(ok,message):
 DORMANT={('VERMILION_PORT',1),('VERMILION_PORT_PASSAGE',0),('VERMILION_PORT_PASSAGE',1)}
 def audit(root=ROOT,reference=None):
     root=Path(root);stage=root/STAGE;c=json.loads((stage/'source_contract.json').read_text());maps=c['maps'];runtime=(stage/'runtime.asm').read_text();pilot=(root/'engine/johto_pilot_runtime.asm').read_text();ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text()
-    require(c['roles']==list(ROLES),'role codec');require(len(ids)==240 and all(ids[i]==156+j for j,(k,n,i,*_) in enumerate(MAPS)),'active slots')
+    require(c['roles']==list(ROLES),'role codec');require(len(ids)==244 and all(ids[i]==156+j for j,(k,n,i,*_) in enumerate(MAPS)),'active slots')
     if reference:
         gold=Path(reference)/'gold';m,g,a,b,_=extract_crystal_maps(gold,MAPS,ROLES,edition='gold');w=m['FAST_SHIP_1F']['warps'];require(re.search(r'warp_event\s+25,\s*1,\s*FAST_SHIP_1F,\s*-1',(gold/'maps/FastShip1F.asm').read_text()),'original dynamic exit');w.insert(0,dict(x=25,y=1,target='FAST_SHIP_1F',target_ordinal=-1,role=g['FAST_SHIP_1F'][57]));require(json.loads(json.dumps(m))==maps,'independent map source')
         for name,raw in b.items():
@@ -27,15 +31,15 @@ def audit(root=ROOT,reference=None):
             if name.startswith('lighthouse.'):dest=root/'data/johto_lighthouse_stage'/name
             if name.startswith('underground.'):dest=root/'data/johto_rocket_stage'/name
             if name.endswith('.png'):require(strict_2bpp(Image.open(dest),96)==strict_2bpp(Image.open(io.BytesIO(raw)),96),'atlas '+name)
-            else:require(dest.read_bytes()==raw,'original bytes '+name)
+            else:require(read_asset(dest)==raw,'original bytes '+name)
         idx=GoldCollisionIndex(gold)
         for x in (19,20):require(idx.role_at('OlivineCity',x,27)=='WARP_CARPET_DOWN' and idx.role_at('OlivineCity',x,26)=='FLOOR','city entrance role')
-    for name,digest in c['assets'].items():require(sha((stage/name).read_bytes())==digest,'hash '+name)
-    require((stage/'port.gold_96tiles.bin').read_bytes()==strict_2bpp(Image.open(stage/'port.gold_96tiles.png'),96),'runtime port graphics')
+    for name,digest in c['assets'].items():require(sha(read_asset(stage/name))==digest,'hash '+name)
+    require(read_asset(stage/'port.gold_96tiles.bin')==strict_2bpp(Image.open(stage/'port.gold_96tiles.png'),96),'runtime port graphics')
     expected={'MAP_REGION_JOHTO,JOHTO_OLIVINE_CITY_LOCAL_ID,2,MAP_REGION_JOHTO,JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID','MAP_REGION_JOHTO,JOHTO_OLIVINE_CITY_LOCAL_ID,3,MAP_REGION_JOHTO,JOHTO_OLIVINE_PORT_PASSAGE_LOCAL_ID'}
     stairs=coords=cases=0
     for k,n,i,t,w,h,border in MAPS:
-        src=stage if t=='port' else root/'data'/('johto_lighthouse_stage' if t=='lighthouse' else 'johto_rocket_stage');coll=[tuple(x.strip() for x in v.split(',')) for v in re.findall(r'^\s*tilecoll\s+([^;\n]+)',(src/(t+'.gold_collision.asm')).read_text(),re.M)];blk=(stage/(n+'.gold.blk')).read_bytes();grid=[coll[blk[y//2*w+x//2]][2*(y%2)+x%2] for y in range(2*h) for x in range(2*w)];require(bytes(ROLES.index(v) for v in grid)==(stage/(n+'.gold_roles.bin')).read_bytes(),'role grid '+n);coords+=len(grid)
+        src=stage if t=='port' else root/'data'/('johto_lighthouse_stage' if t=='lighthouse' else 'johto_rocket_stage');coll=[tuple(x.strip() for x in v.split(',')) for v in re.findall(r'^\s*tilecoll\s+([^;\n]+)',(src/(t+'.gold_collision.asm')).read_text(),re.M)];blk=read_asset(stage/(n+'.gold.blk'));grid=[coll[blk[y//2*w+x//2]][2*(y%2)+x%2] for y in range(2*h) for x in range(2*w)];require(bytes(ROLES.index(v) for v in grid)==read_asset(stage/(n+'.gold_roles.bin')),'role grid '+n);coords+=len(grid)
         warps=maps[k]['warps'];actual=[tuple(map(int,r)) for r in re.findall(r'db (\d+), (\d+), (\d+), JOHTO_REGISTERED_WARP_SELECTOR',runtime.split('Johto'+n+'RuntimeObjects::',1)[1].split('Johto'+n+'RuntimeRoles::',1)[0])];want=[];byxy={}
         for j,v in enumerate(warps):
             x,y,role=v['x'],v['y'],v['role'];target=v['target'];ordinal=v['target_ordinal']-1;tr='JOHTO';targetsym=sym(target)
@@ -56,7 +60,7 @@ def audit(root=ROOT,reference=None):
                 for d in ('UP','DOWN','LEFT','RIGHT'):
                     require(trace_mode(runtime,'JohtoShipMode395A',k,x,y,d)==(2 if role in ('LADDER','STAIRCASE') else 1),'mode '+n)
                     require(trace_mode(runtime,'JohtoShipCarpet395A',k,x,y,d)==int(role=='WARP_CARPET_'+d),'carpet '+n);cases+=1
-    rr=registered_routes(pilot);symbols={sym(k) for k,*_ in MAPS};require(len(rr)==len(set(rr))==814 and {r for r in rr if symbols.intersection(r.split(','))}==expected and len(expected)==41,'route inventory')
+    rr=registered_routes(pilot);symbols={sym(k) for k,*_ in MAPS};require(len(rr)==len(set(rr))==835 and {r for r in rr if symbols.intersection(r.split(','))}==expected and len(expected)==41,'route inventory')
     # Live source and object ordinal must fix the exit to Olivine #2, with
     # no saved destination or dynamic resolution left in the actual call path.
     require('MAP_REGION_JOHTO,JOHTO_FAST_SHIP_1F_LOCAL_ID,0,MAP_REGION_JOHTO,JOHTO_OLIVINE_PORT_LOCAL_ID' in rr,'fixed return')

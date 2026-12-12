@@ -3,6 +3,7 @@
 import hashlib,json,os,re
 from pathlib import Path
 from johto_gyms_396a import require,objects
+from johto_png_assets import read_asset
 from johto_warp_field_entry_gate import active_ids,registered_routes,trace_arrival
 from johto_ecruteak_402a import ROLES
 from johto_west_sea_runtime_gate_299 import _mask_roles
@@ -18,7 +19,7 @@ def reference_cells(root):
     return {(x,y):dict(x=x,y=y,block_id=blk[y//2*4+x//2],role=c[blk[y//2*4+x//2]][2*(y%2)+x%2]) for y in range(8) for x in range(8)}
 def audit(root=ROOT,reference=None):
     root=Path(root); c=json.loads((root/ST/'seer409c_contract.json').read_text()); require(c['schema']=='ref409c-seer-gold-priority-v1','schema')
-    for p,h in c['asset_hashes'].items(): require(sha((root/p).read_bytes())==h,'asset '+p)
+    for p,h in c['asset_hashes'].items(): require(sha(read_asset(root/p))==h,'asset '+p)
     old=(root/BASE.with_suffix('.gold.blk')).read_bytes(); new=(root/BASE.with_suffix('.runtime.blk')).read_bytes(); roles=(root/BASE.with_suffix('.roles.bin')).read_bytes()
     changes=[dict(x=i%15,y=i//15,gold=a,crystal=b) for i,(a,b) in enumerate(zip(old,new)) if a!=b]
     require(len(old)==len(new)==405 and len(changes)==8 and changes==c['city_changed_blocks'],'localized eight blocks')
@@ -31,7 +32,7 @@ def audit(root=ROOT,reference=None):
     require({(x,y) for (x,y),v in cells.items() if v['role']=='WARP_CARPET_DOWN'}=={(2,7),(3,7)},'exact exit carpets')
     require(all(cells[x,6]['role']=='FLOOR' for x in (2,3)),'interior entry floor')
     pilot=(root/'engine/johto_pilot_runtime.asm').read_text(); west=(root/'data/johto_west_runtime_297.asm').read_text(); vert=(root/'data/johto_vertical_gate_runtime_314.asm').read_text(); fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text()
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text()); rr=registered_routes(pilot); require(len(ids)==240 and ids[225]==225 and len(rr)==len(set(rr))==814,'roster/routes')
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text()); rr=registered_routes(pilot); require(len(ids)==244 and ids[225]==225 and len(rr)==len(set(rr))==835,'roster/routes')
     require({v for v in rr if HOUSE in v.split(',')}=={f'MAP_REGION_JOHTO,{a},{i},MAP_REGION_JOHTO,{b}' for a,i,b in [(CITY,6,HOUSE),(HOUSE,0,CITY),(HOUSE,1,CITY)]},'exact house routes')
     rt=(root/ST/'runtime.asm').read_text(); sea=(root/'data/johto_west_sea_runtime_299.asm').read_text()
     require(objects(sea,'JohtoCianwoodRuntimeObjects')==[(43,23,0),(43,8,0),(41,17,0),(47,15,0),(31,9,0),(37,15,0),(17,5,0)],'old doors unchanged; append house')

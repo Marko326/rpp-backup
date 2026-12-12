@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Gold Lighthouse source, runtime object and reachability audit (not emulation)."""
+try:
+    from tools.johto_png_assets import read_asset
+except ImportError:
+    from johto_png_assets import read_asset
 import os, json, re
 from pathlib import Path
 from collections import Counter, defaultdict, deque
@@ -58,7 +62,7 @@ def topology(maps,grids):
     require(seen<=back,'reachable no return '+str(sorted(seen-back)[:10]))
     return Counter(k for k,x,y in seen)
 def audit(root=ROOT,reference=None):
-    root=Path(root); stage=root/STAGE; raw=(stage/'source_contract.json').read_bytes(); c=json.loads(raw)
+    root=Path(root); stage=root/STAGE; raw=read_asset(stage/'source_contract.json'); c=json.loads(raw)
     maps=c['maps']; require(c['roles']==list(ROLES),'role encoding')
     if reference:
         ref=Path(reference)/'gold'; m,g,a,b,_=extract_crystal_maps(ref,MAPS,ROLES,edition='gold')
@@ -67,16 +71,16 @@ def audit(root=ROOT,reference=None):
         city=(ref/'maps/OlivineCity.asm').read_text()
         city_warps=re.findall(r'^\s*warp_event\s+(\d+),\s*(\d+),\s*(\w+),\s*(\d+)',city,re.M)
         require(city_warps[8]==('29','27',MAPS[0][0],'1'),'Gold city entry')
-    for n,d in c['assets'].items(): require(sha((stage/n).read_bytes())==d,'asset drift '+n)
-    require((stage/'lighthouse.gold_96tiles.bin').read_bytes()==strict_2bpp(Image.open(stage/'lighthouse.gold_96tiles.png'),96),'runtime 2bpp')
+    for n,d in c['assets'].items(): require(sha(read_asset(stage/n))==d,'asset drift '+n)
+    require(read_asset(stage/'lighthouse.gold_96tiles.bin')==strict_2bpp(Image.open(stage/'lighthouse.gold_96tiles.png'),96),'runtime 2bpp')
     runtime=(stage/'runtime.asm').read_text(); pilot=(root/'engine/johto_pilot_runtime.asm').read_text()
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text()); require(len(ids)==240 and all(ids.get(i)==124+n for n,(_,_,i,*_) in enumerate(MAPS)),'slots')
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text()); require(len(ids)==244 and all(ids.get(i)==124+n for n,(_,_,i,*_) in enumerate(MAPS)),'slots')
     rr=registered_routes(pilot); expected={f'MAP_REGION_JOHTO,{sym(r["source"])},{r["ordinal"]},MAP_REGION_JOHTO,{sym(r["target"])}' for r in routes(maps)}
-    require(len(rr)==len(set(rr))==814 and {r for r in rr if 'OLIVINE_LIGHTHOUSE' in r}==expected,'routes')
+    require(len(rr)==len(set(rr))==835 and {r for r in rr if 'OLIVINE_LIGHTHOUSE' in r}==expected,'routes')
     coll=[tuple(v.strip() for v in r.split(',')) for r in re.findall(r'^\s*tilecoll\s+([^;\n]+)',(stage/'lighthouse.gold_collision.asm').read_text(),re.M)]
     fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text(); vert=(root/'data/johto_vertical_gate_runtime_314.asm').read_text(); grids={}
     for k,n,i,*_ in MAPS:
-        blocks=(stage/(n+'.gold.blk')).read_bytes(); rb=(stage/(n+'.gold_roles.bin')).read_bytes(); require(len(blocks)==90 and len(rb)==360,'dimensions '+n)
+        blocks=read_asset(stage/(n+'.gold.blk')); rb=read_asset(stage/(n+'.gold_roles.bin')); require(len(blocks)==90 and len(rb)==360,'dimensions '+n)
         grids[k]=[ROLES[v] for v in rb]; require(grids[k]==[coll[blocks[y//2*10+x//2]][y%2*2+x%2] for y in range(18) for x in range(20)],'collision '+n)
         body=runtime.split(f'Johto{n}RuntimeObjects::',1)[1].split(f'Johto{n}RuntimeRoles::',1)[0]
         rows=[tuple(map(int,r)) for r in re.findall(r'db (\d+), (\d+), (\d+), JOHTO_REGISTERED_WARP_SELECTOR',body)]

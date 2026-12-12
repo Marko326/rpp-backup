@@ -3,6 +3,10 @@
 No linked assets, active IDs, save flags, or runtime hooks are changed.
 """
 from __future__ import annotations
+try:
+    from tools.johto_png_assets import read_asset, write_asset, source_path
+except ImportError:
+    from johto_png_assets import read_asset, write_asset, source_path
 import argparse
 from collections import Counter, deque
 import json, os
@@ -31,7 +35,7 @@ def reachable(grid, w, h, start, target, terminal):
 def make(root):
     stage=root/STAGE
     prior=json.loads((stage/'contract.json').read_text())
-    sources={k:(stage/k).read_bytes() for k in prior['assets'] if k.startswith('source/')}
+    sources={k:read_asset(stage/k) for k in prior['assets'] if k.startswith('source/')}
     original=sources['source/PuzzleChamber.blk']; coll=collisions(sources['source/ItemRoom.collision.asm'])
     # Pack one atlas across all four state combinations. Gold art wins by exact pixel and tag.
     states={}
@@ -58,7 +62,7 @@ def make(root):
         state_reviews[name]={'wall':b[2],'floor_blocks':list(b[5:7]),'collision_counts':dict(Counter(grid))}
     records=json.loads(sources['source/events.json'])
     fixed=active_ids((root/'data/johto_stable_id_slots.asm').read_text())
-    require(set(fixed.values())==set(range(232)) or (set(fixed)==set(range(240)) and set(fixed.values())==set(range(240)) and all(fixed[i]==i for i in range(232,240))),'REF-411 active slots drift or proposed IDs already occupied')
+    require(set(fixed.values())==set(range(232)) or (set(fixed)==set(range(244)) and set(fixed.values())==set(range(244)) and all(fixed[i]==i for i in range(232,240))),'REF-411 active slots drift or proposed IDs already occupied')
     if set(fixed.values())==set(range(232)):
         require(not set(range(232,240))&set(fixed),'proposed IDs already occupied')
     idmap={BASE_PREFIX+'INNER_CHAMBER':113}
@@ -68,7 +72,7 @@ def make(root):
         for j,kind in enumerate(('ITEM_ROOM','WORD_ROOM')):
             key=BASE_PREFIX+symbol+'_'+kind; mid=232+i*2+j; idmap[key]=mid
             rec=records[key]; layout=rec['layout']; w=rec['width_blocks']*2;h=rec['height_blocks']*2
-            grid=[ROLE_NAMES[v] for v in (stage/'candidate'/f'{layout}.roles.bin').read_bytes()]
+            grid=[ROLE_NAMES[v] for v in read_asset(stage/'candidate'/f'{layout}.roles.bin')]
             require(len(grid)==w*h,'room role dimensions')
             # Independent exits: all arrivals can reach every legal exit without another PIT.
             arrivals=[(v['x'],v['y']) for v in rec['warps'][:2]]
@@ -81,7 +85,7 @@ def make(root):
     inner=records[BASE_PREFIX+'INNER_CHAMBER']
     obj=warp_objects((root/GOLD_STAGE/'runtime.asm').read_text(),'JohtoRuinsOfAlphInnerChamberRuntimeObjects')
     require([(x,y) for x,y,_ in obj]==[(v['x'],v['y']) for v in inner['warps']],'existing inner-chamber ordinal drift')
-    innergrid=[GOLD_ROLES[v] for v in (root/GOLD_STAGE/'RuinsOfAlphInnerChamber.gold_roles.bin').read_bytes()]
+    innergrid=[GOLD_ROLES[v] for v in read_asset(root/GOLD_STAGE/'RuinsOfAlphInnerChamber.gold_roles.bin')]
     routes=[]
     for r in prior['routes']:
         role=r['role']; trigger={'CONDITIONAL_HIDDEN_WALL':'UP_STEP_IF_OPEN','WARP_CARPET_DOWN':'DOWN_ONLY','PIT':'STEP_IN_FALL','FLOOR':'ARRIVAL_ONLY'}[role]
@@ -109,11 +113,11 @@ def make(root):
             amount+=1536+1024+96
             if layout=='PuzzleStates': amount+=4*(20+80)
             else:
-                amount+=len((stage/'candidate'/f'{layout}.blk').read_bytes())+len((stage/'candidate'/f'{layout}.roles.bin').read_bytes())
+                amount+=len(read_asset(stage/'candidate'/f'{layout}.blk'))+len(read_asset(stage/'candidate'/f'{layout}.roles.bin'))
         amount+=512 # header/object budget; not linked measurement
         require(amount+2048<=16384,'candidate bank budget exceeds reserve')
         banks[bank]={'layouts':layouts,'estimated_data_bytes':amount,'reserved_code_bytes':2048,'remaining_after_reserve':16384-amount-2048}
-    require(len(registered_routes((root/'engine/johto_pilot_runtime.asm').read_text()))==814,'live route count drift')
+    require(len(registered_routes((root/'engine/johto_pilot_runtime.asm').read_text()))==835,'live route count drift')
     contract={'status':'PREFLIGHT_NOT_LINKED','base':'REF-411','active_maps':232,'active_routes':790,'proposed_maps':240,'proposed_routes_if_all_triggers_registered':814,
               'proposed_maps_detail':maps,'routes':routes,'puzzle_states':state_reviews,'puzzle_atlas':reviews['PuzzleStates'],'puzzle_role_encoding':PUZZLE_ROLES,
               'bank_budget':banks,'assets':{k:digest(v) for k,v in sorted(outputs.items())}}
@@ -135,9 +139,9 @@ def audit(root=ROOT, reference=None):
     root=Path(root); audit409(root,reference)
     if reference: verify_reference(reference)
     files,contract=make(root); out=root/OUT
-    require((out/'contract.json').read_bytes()==json_bytes(contract),'412A preflight contract drift')
-    require({p.name for p in out.iterdir()}==set(files)|{'contract.json'},'412A unexpected files')
-    for k,v in files.items(): require((out/k).read_bytes()==v,'412A asset drift '+k)
+    require(read_asset(out/'contract.json')==json_bytes(contract),'412A preflight contract drift')
+    require({p.name for p in out.iterdir()}=={source_path(out/k).name for k in files}|{'contract.json'},'412A unexpected files')
+    for k,v in files.items(): require(read_asset(out/k)==v,'412A asset drift '+k)
     for folder in ('data','engine','color','home','maps','scripts'):
         for path in (root/folder).rglob('*.asm'):
             require(str(OUT) not in path.read_text(errors='replace'),'unreviewed 412A live reference '+str(path))
@@ -148,8 +152,8 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--reference',default=os.environ.get('RPP_MAP_REFERENCE_ROOT'));p.add_argument('--write',action='store_true');args=p.parse_args()
     if args.write:
         files,c=make(ROOT); out=ROOT/OUT;out.mkdir(exist_ok=True)
-        for k,v in files.items(): (out/k).write_bytes(v)
-        (out/'contract.json').write_bytes(json_bytes(c))
+        for k,v in files.items(): write_asset(out/k, v)
+        write_asset(out/'contract.json', json_bytes(c))
     c=audit(ROOT,args.reference);print('PASS REF-412A: 4 puzzle states,',c['puzzle_atlas']['compact_tiles'],'/96 tiles; 8 proposed IDs, 24 triggers + 8 arrival-only; historical preflight resources isolated')
 
 if __name__=='__main__': main()

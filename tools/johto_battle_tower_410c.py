@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Static runtime contract for the 410C physical tower, not a CPU emulator."""
+try:
+    from tools.johto_png_assets import read_asset
+except ImportError:
+    from johto_png_assets import read_asset
 from pathlib import Path
 from collections import deque
 import argparse, json, re, os
@@ -17,10 +21,10 @@ def reference_cells(root,name):
     # These stored grids preserve collision semantics needed by Surf coverage;
     # original collision roles are independently replayed with --reference.
     n,k,w,h=next(v for v in list(MAPS.values())+[('BattleTowerElevator', 'Elevator', 4, 4), ('BattleTowerHallway', 'Hallway', 22, 4), ('BattleTowerBattleRoom', 'BattleRoom', 8, 8)] if v[0]==name)
-    b=(Path(root)/ST/(n+'.crystal.blk')).read_bytes(); a=(Path(root)/ST/(k+'.roles.bin')).read_bytes()
+    b=read_asset(Path(root)/ST/(n+'.crystal.blk')); a=read_asset(Path(root)/ST/(k+'.roles.bin'))
     return {(x,y):dict(x=x,y=y,block_id=b[y//2*(w//2)+x//2],role={0:'FLOOR',1:'WALL',3:'WARP_CARPET_DOWN'}[a[y*w+x]]) for y in range(h) for x in range(w)}
 def audit(root=ROOT,reference=None):
-    root=Path(root); read=lambda p:(root/p).read_text(); blob=lambda p:(root/p).read_bytes(); manifest=json.loads(read(ST/'manifest.json'))
+    root=Path(root); read=lambda p:(root/p).read_text(); blob=lambda p:read_asset(root/p); manifest=json.loads(read(ST/'manifest.json'))
     for n,h in manifest['assets'].items():
         p=Path('maps/johto_pilot')/n if n.startswith('Route40.') else ST/n
         require(sha256(blob(p)).hexdigest()==h,'asset digest '+n)
@@ -28,8 +32,8 @@ def audit(root=ROOT,reference=None):
     from johto_battle_tower_facade_410d import audit as facade_audit
     facade_audit(root,reference)
     ids=active_ids(read('data/johto_stable_id_slots.asm')); routes=registered_routes(read('engine/johto_pilot_runtime.asm'))
-    require(all(ids.get(i)==i for i in range(226,232)) and len(ids)==240,'stable activation')
-    require(len(routes)==len(set(routes))==814,'warp registry count')
+    require(all(ids.get(i)==i for i in range(226,232)) and len(ids)==244,'stable activation')
+    require(len(routes)==len(set(routes))==835,'warp registry count')
     pilot=read('engine/johto_pilot_runtime.asm'); vertical=read('data/johto_vertical_gate_runtime_314.asm'); syms=read('constants/johto_fixed_map_ids.asm')+read('constants/region_map_constants.asm')
     actual={}; grids={R:(20,36,blob('maps/johto_pilot/Route40.roles.bin'))}
     for i,(name,k,w,h) in MAPS.items():
@@ -65,13 +69,13 @@ def audit(root=ROOT,reference=None):
                 if 0<=u<w and 0<=v<h and a[v*w+u]==0 and (u,v) not in seen: seen.add((u,v));q.append((u,v))
         require(set(approaches)<=seen,'disconnected approach '+i)
     require(grids[L][2][7]==1,'elevator must be solid')
-    old=blob('maps/johto_pilot/Route40.gold.blk');new=blob('maps/johto_pilot/Route40.runtime.blk');require(new==(Path(reference)/'crystal/maps/Route40.blk').read_bytes() if reference else len(new)==180,'Route40 Crystal layout')
+    old=blob('maps/johto_pilot/Route40.gold.blk');new=blob('maps/johto_pilot/Route40.runtime.blk');require(new==read_asset(Path(reference)/'crystal/maps/Route40.blk') if reference else len(new)==180,'Route40 Crystal layout')
     require(grids[R][2].count(2)==430,'Crystal water count')
     if reference:
         ref=Path(reference)
         for i,(name,k,w,h) in MAPS.items():
             ts={'Gate':'gate','Outside':'battle_tower_outside','Lobby':'battle_tower_inside'}[k]; path='NorthSouthGate' if i==G else name
-            b=(ref/'crystal/maps'/f'{path}.blk').read_bytes();require(b==blob(ST/(name+'.crystal.blk')),'original layout '+name)
+            b=read_asset(ref/'crystal/maps'/f'{path}.blk');require(b==blob(ST/(name+'.crystal.blk')),'original layout '+name)
             c=coll((ref/f'crystal/data/tilesets/{ts}_collision.asm').read_text()); expected=bytes(0 if (v:=role(b,w//2,x,y,c))=='FLOOR' else 3 if v=='WARP_CARPET_DOWN' else 1 for y in range(h) for x in range(w));require(expected==grids[i][2],'original collision '+name)
         c=coll((ref/'gold/data/tilesets/johto_collision.asm').read_text());require({(x,y) for y in range(36) for x in range(20) if role(blob('maps/johto_pilot/Route40.runtime.blk'),10,x,y,c)=='WATER'}=={(x,y) for y in range(36) for x in range(20) if grids[R][2][20*y+x]==2},'Crystal water coordinates')
     return dict(status='PASS_STATIC_ONLY',maps=len(ids),warps=len(routes),new_warps=11,reference_replayed=bool(reference),rom_built=False)

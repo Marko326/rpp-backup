@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Audit the native Indigo Plateau lobby resources and active registration."""
+try:
+    from tools.johto_png_assets import read_asset, runtime_path
+except ImportError:
+    from johto_png_assets import read_asset, runtime_path
 from pathlib import Path
 import argparse
 import os
@@ -17,8 +21,8 @@ DIRECTIONS=((1,1,0),(2,-1,0),(4,0,1),(8,0,-1))
 
 def audit(root=ROOT, reference=None):
     root=Path(root); source_audit(root, reference); stage=root/STAGE
-    g=(stage/f'{NAME}.gold_roles.bin').read_bytes()
-    m=(stage/f'{NAME}.runtime_move_masks.bin').read_bytes()
+    g=read_asset(stage/f'{NAME}.gold_roles.bin')
+    m=read_asset(stage/f'{NAME}.runtime_move_masks.bin')
     require(len(g)==len(m)==252,'lobby grid size')
     def cell(x,y): return g[y*18+x] if 0<=x<18 and 0<=y<14 else 0
     for y in range(14):
@@ -36,9 +40,9 @@ def audit(root=ROOT, reference=None):
     require(len(seen)==117 and (0,13) not in seen and (14,3) not in seen,'closed ladder or reachable floor drift')
     require(sum(v.bit_count() for v in m)==402,'directed lobby movement count')
     rdir=root/'data/johto_route23_stage'
-    raw=(rdir/'Route23.gold_roles.bin').read_bytes()
-    base=(rdir/'Route23.move_masks.bin').read_bytes()
-    candidate=(stage/'Route23.lobby_candidate_move_masks.bin').read_bytes()
+    raw=read_asset(rdir/'Route23.gold_roles.bin')
+    base=read_asset(rdir/'Route23.move_masks.bin')
+    candidate=read_asset(stage/'Route23.lobby_candidate_move_masks.bin')
     require(len(raw)==len(base)==len(candidate)==360,'Route23 movement size')
     for i in range(360):
         want=base[i]
@@ -55,7 +59,7 @@ def audit(root=ROOT, reference=None):
         if suffix=='MoveMasks':
             require(f'INCBIN "data/johto_league_stage/Lobby.live_masks.bin"' in asm,'live lobby mask reference')
             continue
-        require(re.search(rf'^{label}::\s*\n\s*INCBIN "{STAGE}/{re.escape(name)}"$',asm,re.M) is not None and (stage/name).stat().st_size==size,f'{label}: runtime asset mismatch')
+        require(re.search(rf'^{label}::\s*\n\s*INCBIN "{STAGE}/{re.escape(runtime_path(STAGE/name).name)}"$',asm,re.M) is not None and len(read_asset(stage/name))==size,f'{label}: runtime asset mismatch')
     require(body(asm,'JohtoIndigoPlateauPalette384B')==[f'INCLUDE "{STAGE}/pokecenter.gold_palette_map.asm"','ASSERT @ - JohtoIndigoPlateauPalette384B == 96'],'private palette window')
     require('DEF JOHTO_INDIGO_PLATEAU_CANDIDATE_TILESET_384B EQU JOHTO_INDIGO_PLATEAU' in asm and 'ASSERT JOHTO_INDIGO_PLATEAU_CANDIDATE_TILESET_384B == 47' in asm,'proposed tileset index')
     require(body(asm,'JohtoIndigoPlateauRuntimeHeader384B')==instructions('''db JOHTO_INDIGO_PLATEAU_CANDIDATE_TILESET_384B
@@ -167,9 +171,9 @@ JohtoIndigoPlateauCandidateEnd384B::
 ASSERT JohtoIndigoPlateauCandidateEnd384B - JohtoIndigoPlateauCandidateStart384B <= $1000'''
     require(main.count(section)==1 and main.count('BANK[$58]')==1,'private bank reservation mismatch')
     ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text())
-    require(len(ids)==240 and ids.get(214)==93 and ids.get(215)==94,'active slot changed')
+    require(len(ids)==244 and ids.get(214)==93 and ids.get(215)==94,'active slot changed')
     routes=registered_routes((root/'engine/johto_pilot_runtime.asm').read_text())
-    require(len(routes)==814,'live Warp count changed')
+    require(len(routes)==835,'live Warp count changed')
     # Only the reviewed public files may reference the private resource labels.
     allowed={'data/johto_header_descriptors.asm','data/johto_pilot_runtime_assets.asm','data/johto_pilot_source_resources.asm','data/tileset_headers.asm','engine/johto_pilot_runtime.asm','engine/johto_land_collision_gateway_272.asm'}
     symbol=re.compile(r'\b(?:JohtoIndigoPlateau\w*384B|JohtoRoute23Lobby\w*384B|JOHTO_INDIGO_PLATEAU_CANDIDATE_TILESET_384B)\b')

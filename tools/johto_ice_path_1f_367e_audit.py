@@ -5,6 +5,10 @@ No ROM construction: verifies exact Gold 1F materials and an INACTIVE header
 contract; does not equate staged ASM with a live player movement integration.
 """
 from __future__ import annotations
+try:
+    from tools.johto_png_assets import read_asset, source_path
+except ImportError:
+    from johto_png_assets import read_asset, source_path
 
 import argparse
 from collections import deque
@@ -31,19 +35,19 @@ EXPECTED_WARPS = (
 
 def audit(root: Path) -> list[str]:
     issues = []
-    if not (root / SRC).is_file() or not (root / GFX).is_file():
+    if not (root / SRC).is_file() or not source_path(root / GFX).is_file():
         return ['Ice Path 1F header or 2bpp art missing']
     text = (root / SRC).read_text(encoding='utf8')
     # Strip comments; checks must inspect the executable rows, not old prose.
     code = '\n'.join(line.split(';', 1)[0].strip() for line in text.splitlines())
-    role_bytes = (root / 'data/johto_ice_path_stage/IcePath1F.roles.bin').read_bytes()
-    binary = (root / GFX).read_bytes()
+    role_bytes = read_asset(root / 'data/johto_ice_path_stage/IcePath1F.roles.bin')
+    binary = read_asset(root / GFX)
     if len(binary) != 96 * 16 or hashlib.sha256(binary).hexdigest() != GFX_SHA:
         issues.append('1F Gold tile bytes corrupt or wrong converter output')
     if len(role_bytes) != 40 * 36:
         issues.append('1F Gold role table not 40x36')
-    if ((root / 'maps/johto_ice_path_stage/IcePath1F.runtime.blk').read_bytes() !=
-            (root / 'maps/johto_ice_path_stage/IcePath1F.gold.blk').read_bytes()):
+    if (read_asset(root / 'maps/johto_ice_path_stage/IcePath1F.runtime.blk') !=
+            read_asset(root / 'maps/johto_ice_path_stage/IcePath1F.gold.blk')):
         issues.append('1F runtime block layout diverges from Gold')
     for label in ('JohtoIcePath1FGoldGFX367E::', 'JohtoIcePath1FGoldBlocks367E::',
                   'JohtoIcePath1FRuntimeHeader367E::', 'JohtoIcePath1FObjects367E::'):

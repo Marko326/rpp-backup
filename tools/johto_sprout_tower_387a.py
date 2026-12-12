@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """REF-387A: independent Gold/Crystal tower assets and live source contracts."""
+try:
+    from tools.johto_png_assets import read_asset
+except ImportError:
+    from johto_png_assets import read_asset
 from pathlib import Path
 from collections import Counter
 import hashlib, json, os, re, sys
@@ -40,18 +44,18 @@ def check(root=ROOT, reference=None, override=None):
     require(re.search(r'^SECTION "Warp Destination Helpers", ROMX, BANK\[\$5C\]\nINCLUDE "engine/overworld/warp_destination.asm"\nASSERT @ - ReconstructDestinationWarpPosition == \$37$',text('main.asm'),re.M),'warp helper relocation/size guard')
     require(re.search(r'^LoadDestinationWarpPosition::\s*\n\s*jpba ReconstructDestinationWarpPosition\s*$',text('home.asm'),re.M),'warp helper far entry')
     require(re.search(r'^jpba: MACRO\s*\n\s*ld b, BANK\(\\1\)\s*\n\s*ld hl, \\1\s*\n\s*jp Bankswitch\s*\nENDM',text('macros/asm_macros.asm'),re.M),'warp helper dynamic bank ABI')
-    raw=(stage/'source_contract.json').read_bytes()
+    raw=read_asset(stage/'source_contract.json')
     require(hashlib.sha256(raw).hexdigest()=='b699bac76837dcb8cb4128d4e3543be0ff27f6eda0a02d64dcc74927b8e87e56','frozen tower contract drift')
     c=json.loads(raw)
     for name,digest in c['assets'].items():
-        require(hashlib.sha256((stage/name).read_bytes()).hexdigest()==digest,'tower resource drift '+name)
+        require(hashlib.sha256(read_asset(stage/name)).hexdigest()==digest,'tower resource drift '+name)
     if reference:
         for ed in ['gold','crystal']:
             ref=Path(reference)/ed
             maps,grids,atlases,files,_=extract_crystal_maps(ref,MAPS,ROLES,edition=ed)
             require(json.loads(json.dumps(maps))==c["editions"][ed]["maps"] and json.loads(json.dumps(atlases))==c["editions"][ed]["atlases"],'independent map contract mismatch '+ed)
-            for name,b in files.items(): require((stage/name).read_bytes()==b,'independent resource mismatch '+name)
-            for i in range(1,11): require((stage/f'pillar{i}.{ed}.png').read_bytes()==(ref/f'gfx/tilesets/tower-pillar/{i}.png').read_bytes(),'independent pillar mismatch')
+            for name,b in files.items(): require(read_asset(stage/name)==b,'independent resource mismatch '+name)
+            for i in range(1,11): require(read_asset(stage/f'pillar{i}.{ed}.png')==read_asset(ref/f'gfx/tilesets/tower-pillar/{i}.png'),'independent pillar mismatch')
         gold=Path(reference)/'gold'
         anim=(gold/'data/tileset_anims.asm').read_text().split('TilesetTowerAnim:',1)[1].split('UnusedTilesetRocketHouseAnim:',1)[0]
         require(list(map(int,re.findall(r'TowerPillarTilePointer(\d+)',anim)))==ORDER,'Gold animation order drift')
@@ -62,13 +66,13 @@ def check(root=ROOT, reference=None, override=None):
     require(re.search(r'^\s*cp JOHTO_ROUTE_31_LOCAL_ID\n\s*jp z, \.route31$',gate,re.M),
             'Route31 gate long branch required')
     ids=active_ids(text('data/johto_stable_id_slots.asm'))
-    require(len(ids)==240 and [ids.get(m[2]) for m in MAPS]==[109,110,111],'tower slots')
+    require(len(ids)==244 and [ids.get(m[2]) for m in MAPS]==[109,110,111],'tower slots')
     routes=registered_routes(pilot)
     expected=['MAP_REGION_JOHTO,JOHTO_VIOLET_CITY_LOCAL_ID,3,MAP_REGION_JOHTO,JOHTO_SPROUT_TOWER_1F_LOCAL_ID']
     for sym,name,ident,*_ in MAPS:
-        m=c['editions']['gold']['maps'][sym]; roles=(stage/f'{name}.gold_roles.bin').read_bytes(); blocks=(stage/f'{name}.gold.blk').read_bytes()
+        m=c['editions']['gold']['maps'][sym]; roles=read_asset(stage/f'{name}.gold_roles.bin'); blocks=read_asset(stage/f'{name}.gold.blk')
         require(len(roles)==320 and len(blocks)==80 and set(roles)<={0,1,4,14},'tower collision roles')
-        require(roles==(stage/f'{name}.crystal_roles.bin').read_bytes(),'edition role drift')
+        require(roles==read_asset(stage/f'{name}.crystal_roles.bin'),'edition role drift')
         coll=[tuple(ROLES.index(v.strip()) if v.strip() in ROLES else 255 for v in row.split(',')) for row in re.findall(r'^\s*tilecoll\s+([^;\n]+)',(stage/'tower.gold_collision.asm').read_text(),re.M)]
         # The full atlas includes unrelated roles; the tower map only uses native floor/wall/ladder/carpet.
         grid=bytes(coll[blocks[(y//2)*10+x//2]][(y%2)*2+x%2] for y in range(16) for x in range(20))
@@ -83,7 +87,7 @@ def check(root=ROOT, reference=None, override=None):
             require(trace_arrival(pilot,text('data/johto_vertical_gate_runtime_314.asm'),text('constants/johto_fixed_map_ids.asm')+'\n'+text('constants/region_map_constants.asm'),f'JOHTO_{sym}_LOCAL_ID',x,y)==0,'ladder/carpet arrival must stand still')
         require(rows==want,'runtime warp coordinates or ordinal '+name)
         require(f'INCBIN "{STAGE}/{name}.gold.blk"' in runtime and f'INCBIN "{STAGE}/{name}.gold_roles.bin"' in runtime,'runtime geometry binding')
-    require(len(routes)==814 and set(r for r in routes if 'SPROUT_TOWER' in r)==set(expected),'tower route inventory')
+    require(len(routes)==835 and set(r for r in routes if 'SPROUT_TOWER' in r)==set(expected),'tower route inventory')
     require(trace_arrival(pilot,text('data/johto_vertical_gate_runtime_314.asm'),text('constants/johto_fixed_map_ids.asm')+'\n'+text('constants/region_map_constants.asm'),'JOHTO_VIOLET_CITY_LOCAL_ID',23,5)==1,'city door arrival')
     require('db 5, 23, 0, JOHTO_REGISTERED_WARP_SELECTOR' in text('data/johto_pilot_map_headers.asm'),'Violet door object')
     require('cp JOHTO_TOWER\n    jp z, .shore' in text('engine/johto_violet_field_skills.asm'),'Surf denial')
@@ -96,8 +100,8 @@ def check(root=ROOT, reference=None, override=None):
         require(token in a,'animation guard/write/reset '+token)
     require(a.count('ld a, [rLY]\n    cp $90\n    ret c\n    cp $96\n    ret nc\n    ld a, [rSTAT]\n    and 3\n    cp 1\n    ret nz')==2,'animation scanline/mode guard')
     seq=schedule(runtime)
-    for i in range(1,11): require(strict_2bpp(Image.open(stage/f'pillar{i}.gold.png'),5)==(stage/f'pillar{i}.gold.bin').read_bytes(),'pillar 2bpp mismatch')
-    require(strict_2bpp(Image.open(stage/'tower.gold_96tiles.png'),96)==(stage/'tower.gold_96tiles.bin').read_bytes(),'tower atlas encoding')
+    for i in range(1,11): require(strict_2bpp(Image.open(stage/f'pillar{i}.gold.png'),5)==read_asset(stage/f'pillar{i}.gold.bin'),'pillar 2bpp mismatch')
+    require(strict_2bpp(Image.open(stage/'tower.gold_96tiles.png'),96)==read_asset(stage/'tower.gold_96tiles.bin'),'tower atlas encoding')
     return dict(maps=3,roles=960,routes=11,animation_steps=len(seq),tile_writes=sum(v is not None for v in seq))
 
 if __name__=='__main__':

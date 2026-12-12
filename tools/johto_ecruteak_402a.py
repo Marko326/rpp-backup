@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Gold Ecruteak interiors, reciprocal Warp objects and exact stage hop contract."""
+try:
+    from tools.johto_png_assets import read_asset
+except ImportError:
+    from johto_png_assets import read_asset
 import io,json,os,re
 from pathlib import Path
 from PIL import Image
@@ -27,7 +31,7 @@ def grid(root,rt,dispatch,k,n,i,t,w,h):
     d,e=divmod(int(m[2],16),256);require((d,e)==(2*w,2*h),'live DE width/height '+k)
     require(re.search(r'Johto'+n+r'RuntimeHeader::\s*\n\s*db '+SHARED[t][1]+r'\s*\n\s*db '+str(h)+', '+str(w)+r'\b',rt),'header H,W '+k)
     require(m[1]+':: INCBIN "'+str(STAGE/(n+'.gold_roles.bin'))+'"' in rt,'live INCBIN '+k)
-    raw=(root/STAGE/(n+'.gold_roles.bin')).read_bytes();require(len(raw)==d*e and all(v<len(ROLES) for v in raw),'grid byte count '+k)
+    raw=read_asset(root/STAGE/(n+'.gold_roles.bin'));require(len(raw)==d*e and all(v<len(ROLES) for v in raw),'grid byte count '+k)
     return d,e,tuple(ROLES[v] for v in raw)
 def instructions(text):
     return tuple(line.split(';',1)[0].strip() for line in text.splitlines() if line.split(';',1)[0].strip())
@@ -80,24 +84,24 @@ def audit_gold_movement(gold):
 def audit(root=ROOT,reference=None):
     root=Path(root);st=root/STAGE;c=json.loads((st/'source_contract.json').read_text());rt=(st/'runtime.asm').read_text();maps=c['maps'];require(c['roles']==list(ROLES) and c['doors']==[list(d) for d in DOORS],'Gold source contract')
     shared=(root/'data/johto_new_bark_stage/runtime.asm').read_text();dispatch=shared.split('JohtoNewBarkGrid397A:',1)[1].split('JohtoNewBarkTarget397A:',1)[0]
-    for n,v in c['source_hashes'].items():require(sha((st/n).read_bytes())==v,'asset '+n)
+    for n,v in c['source_hashes'].items():require(sha(read_asset(st/n))==v,'asset '+n)
     for t,(folder,_) in SHARED.items():
-        png=root/'data'/folder/(t+'.gold_96tiles.png');raw=png.with_suffix('.bin');encoded=strict_2bpp(Image.open(png),96) if png.exists() else raw.read_bytes()
+        png=root/'data'/folder/(t+'.gold_96tiles.png');raw=png.with_suffix('.bin');encoded=strict_2bpp(Image.open(png),96) if png.exists() else read_asset(raw)
         require(sha(encoded)==c['atlases'][t]['encoded_2bpp_sha256'],'atlas '+t)
-        if raw.exists():require(raw.read_bytes()==encoded,'runtime atlas '+t)
+        if raw.exists():require(read_asset(raw)==encoded,'runtime atlas '+t)
     if reference:
         gold=Path(reference);gold=gold/'gold' if (gold/'gold').is_dir() else gold
         audit_gold_movement(gold)
         orig,_,atlases,assets,_=extract_crystal_maps(gold,MAPS,ROLES,edition='gold');require(json.loads(json.dumps(orig))==maps and atlases==c['atlases'],'independent Gold maps/atlases')
         for n,v in assets.items():
-            if n.endswith(('.blk','_roles.bin')):require((st/n).read_bytes()==v,'independent map '+n)
-            elif n.endswith(('metatiles.bin','palette_map.asm','collision.asm')):require((root/'data'/SHARED[n.split('.')[0]][0]/n).read_bytes()==v,'independent shared atlas '+n)
+            if n.endswith(('.blk','_roles.bin')):require(read_asset(st/n)==v,'independent map '+n)
+            elif n.endswith(('metatiles.bin','palette_map.asm','collision.asm')):require(read_asset(root/'data'/SHARED[n.split('.')[0]][0]/n)==v,'independent shared atlas '+n)
         ix=GoldCollisionIndex(gold);source=(gold/'maps/EcruteakCity.asm').read_text()
         for (k,*_),(x,y,o,a) in zip(MAPS,DOORS):
             require(re.search(rf'warp_event\s+{x},\s*{y},\s*{k},\s*{a+1}\b',source),'Gold city Warp '+k)
             require(ix.role_at('EcruteakCity',x,y)=='DOOR' and ix.role_at('EcruteakCity',x,y+1)=='FLOOR','Gold city door/landing '+k)
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==240 and all(ids.get(i)==200+j for j,(_,_,i,*_) in enumerate(MAPS)),'active roster')
-    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==814,'route inventory')
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==244 and all(ids.get(i)==200+j for j,(_,_,i,*_) in enumerate(MAPS)),'active roster')
+    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==835,'route inventory')
     city=objects((root/'data/johto_corridor_runtime_294.asm').read_text(),'JohtoEcruteakRuntimeObjects');require(city==OLD_OBJECTS+[(y,x,a) for x,y,o,a in DOORS],'preserve eleven old objects and new exact ordinals')
     table=(root/'data/johto_cherrygrove_stage/runtime.asm').read_text().rsplit('\n.doors\n',1)[1]
     require(re.findall(r'^\s*db '+CITY+r', (\d+), (\d+)\s*$',table,re.M)==[(str(x),str(y)) for x,y,*_ in DOORS],'exact city door matcher')
@@ -106,7 +110,7 @@ def audit(root=ROOT,reference=None):
     expected=set();cells=0;arrivals=0;land=(root/'engine/johto_land_collision_gateway_272.asm').read_text()
     for (k,n,i,t,w,h,_),(x,y,o,a) in zip(MAPS,DOORS):
         d,e,g=grid(root,rt,dispatch,k,n,i,t,w,h);cells+=d*e
-        coll=[tuple(z.strip() for z in line.split(',')) for line in re.findall(r'^\s*tilecoll\s+([^;\n]+)',(root/'data'/SHARED[t][0]/(t+'.gold_collision.asm')).read_text(),re.M)];blk=(st/(n+'.gold.blk')).read_bytes();require(tuple(coll[blk[yy//2*w+xx//2]][2*(yy%2)+xx%2] for yy in range(e) for xx in range(d))==g,'decoded grid '+k)
+        coll=[tuple(z.strip() for z in line.split(',')) for line in re.findall(r'^\s*tilecoll\s+([^;\n]+)',(root/'data'/SHARED[t][0]/(t+'.gold_collision.asm')).read_text(),re.M)];blk=read_asset(st/(n+'.gold.blk'));require(tuple(coll[blk[yy//2*w+xx//2]][2*(yy%2)+xx%2] for yy in range(e) for xx in range(d))==g,'decoded grid '+k)
         require(trace_arrival(pilot,vertical,fixed,CITY,x,y)==1,'city arrival '+k);require(trace_arrival(pilot,vertical,fixed,CITY,x,y+1,west=(root/'data/johto_west_runtime_297.asm').read_text())==0,'ordinary floor stationary '+k);arrivals+=2
         expected.add(','.join(('MAP_REGION_JOHTO',CITY,str(o),'MAP_REGION_JOHTO',sym(k))));want=[]
         for j,v in enumerate(maps[k]['warps']):

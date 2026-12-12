@@ -1,3 +1,7 @@
+try:
+    from tools.johto_png_assets import read_asset, write_asset
+except ImportError:
+    from johto_png_assets import read_asset, write_asset
 from pathlib import Path
 import os
 import shutil
@@ -17,7 +21,7 @@ def test_lobby_source_contract():
     assert g['isolated_staff_floor']==[[3,7],[4,7],[11,7],[12,7],[13,7]]
     assert [(w['x'],w['y'],w['role']) for w in g['warps']]==[(5,13,'WARP_CARPET_DOWN'),(6,13,'WARP_CARPET_DOWN'),(0,13,'LADDER'),(14,3,'LADDER')]
     assert c['activation_policy']['2f']==c['activation_policy']['will_room']=='closed'
-    assert len((ROOT/STAGE/'pokecenter.gold_96tiles.bin').read_bytes())==1536
+    assert len(read_asset(ROOT/STAGE/'pokecenter.gold_96tiles.bin'))==1536
 
 
 def test_independent_reference():
@@ -38,7 +42,7 @@ def staged(tmp_path):
 
 @pytest.mark.parametrize('name',[CONTRACT, NAME+'.gold.blk', NAME+'.crystal_roles.bin','pokecenter.gold_96tiles.bin','pokecenter.gold_metatiles.bin','pokecenter.gold_palette_map.asm','pokecenter.gold_collision.asm'])
 def test_resource_mutation(staged,name):
-    p=staged/STAGE/name; b=p.read_bytes();p.write_bytes(bytes([b[0]^1])+b[1:])
+    p=staged/STAGE/name; b=read_asset(p);write_asset(p, bytes([b[0]^1])+b[1:])
     with pytest.raises(ValueError,match='drift'):
         audit(staged)
 

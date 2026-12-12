@@ -7,8 +7,8 @@ import json
 
 def test_live_412b():
     r=audit(reference=os.environ.get('RPP_MAP_REFERENCE_ROOT'))
-    assert r['registered_maps']==240 and r['new_hidden_rooms']==8
-    assert r['active_hidden_room_routes']==24 and r['directional_routes']==814
+    assert r['registered_maps']==244 and r['new_hidden_rooms']==8
+    assert r['active_hidden_room_routes']==24 and r['directional_routes']==835
     assert r['movement_cases']>6000 and not r['rom_built']
 
 def test_pit_wall_bounds_and_carpet():
@@ -26,15 +26,15 @@ def test_412c_live_count_and_receiver_only():
     contract=json.loads((ROOT/'data/johto_alph_crystal_preflight/contract.json').read_text())
     maps=contract['proposed_maps_detail']; routes=contract['routes']
     pilot=(ROOT/'engine/johto_pilot_runtime.asm').read_text()
-    assert 'ASSERT JOHTO_REGISTERED_WARP_COUNT == 814' in pilot
+    assert 'ASSERT JOHTO_REGISTERED_WARP_COUNT == 835' in pilot
     assert 'callab GetJohtoActiveSlot' in pilot.split('JohtoPilotResolveRegisteredWarp412C::',1)[1].split('POPS',1)[0]
     assets=(ROOT/'data/johto_pilot_runtime_assets.asm').read_text()
-    assert 'ASSERT NUM_JOHTO_ACTIVE_MAPS == 240' in assets
+    assert 'ASSERT NUM_JOHTO_ACTIVE_MAPS == 244' in assets
     body=assets.split('JohtoPilotRuntimeResourceDescriptors::',1)[1].split('JohtoPilotRuntimeResourceDescriptorsEnd::',1)[0]
     import re
-    assert len(re.findall(r'^\s*db JOHTO_.*?,.*?,.*?,',body,re.M))==240
-    assert len(re.findall(r'^\s*dw ',body,re.M))==240
-    assert len(re.findall(r'^\s*db BANK\(',body,re.M))==240
+    assert len(re.findall(r'^\s*db JOHTO_.*?,.*?,.*?,',body,re.M))==244
+    assert len(re.findall(r'^\s*dw ',body,re.M))==244
+    assert len(re.findall(r'^\s*db BANK\(',body,re.M))==244
     for build in (False,True):
         cpu=parse_land(ROOT,maps,build)
         for item in maps:

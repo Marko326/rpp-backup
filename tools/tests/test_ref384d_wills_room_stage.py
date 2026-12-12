@@ -1,3 +1,7 @@
+try:
+    from tools.johto_png_assets import read_asset, write_asset
+except ImportError:
+    from johto_png_assets import read_asset, write_asset
 from pathlib import Path
 import os
 import shutil
@@ -37,7 +41,7 @@ def staged(tmp_path):
 
 @pytest.mark.parametrize('name',[CONTRACT,'WillsRoom.gold.entry.blk','WillsRoom.crystal.locked_roles.bin','WillsRoom.gold.victory_move_masks.bin','elite_four_room.gold_96tiles.bin','elite_four_room.crystal_palette_map.asm','elite_four_room.gold_metatiles.bin','elite_four_room.gold_collision.asm'])
 def test_asset_mutation(staged,name):
-    p=staged/STAGE/name;b=p.read_bytes();p.write_bytes(bytes([b[0]^1])+b[1:])
+    p=staged/STAGE/name;b=read_asset(p);write_asset(p, bytes([b[0]^1])+b[1:])
     with pytest.raises(ValueError,match='drift'): audit(staged)
 
 

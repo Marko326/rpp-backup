@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Crystal Route27 family frozen resources and live activation review."""
 from __future__ import annotations
+try:
+    from tools.johto_png_assets import read_asset
+except ImportError:
+    from johto_png_assets import read_asset
 
 import argparse
 from collections import Counter
@@ -80,7 +84,7 @@ def extract_crystal_maps(crystal, specifications, role_encoding, *, edition="cry
             raise ValueError(f'{name}: original tileset')
         # Original block labels can be consecutive aliases (House1.blk).
         source = one(rf'^{name}_Blocks:\s*\n(?:\w+_Blocks:\s*\n)*\s*INCBIN\s+"([^"]+)"', blocks)
-        b = (crystal / source).read_bytes()
+        b = read_asset(crystal / source)
         coll_path = f'data/tilesets/{tileset}_collision.asm'
         meta_path = f'data/tilesets/{tileset}_metatiles.bin'
         palette_path = f'gfx/tilesets/{tileset}_palette_map.asm'
@@ -90,7 +94,7 @@ def extract_crystal_maps(crystal, specifications, role_encoding, *, edition="cry
             coll_path, meta_path = resolved['collision'], resolved['metatiles']
             palette_path = _resolve_after_label((crystal/'gfx/tileset_palette_maps.asm').read_text(), resolved['symbol'] + 'PalMap', 'INCLUDE')
         rows = [tuple(p.strip() for p in r.split(',')) for r in re.findall(r'^\s*tilecoll\s+([^;\n]+)', (crystal/coll_path).read_text(), re.M)]
-        meta = (crystal / meta_path).read_bytes()
+        meta = read_asset(crystal / meta_path)
         if len(b) != w*h or any(len(r)!=4 for r in rows):
             raise ValueError(f'{name}: layout or collision dimensions')
         if not all(v < len(rows) and v*16+16 <= len(meta) for v in set(b)|{border}):
@@ -125,8 +129,8 @@ def extract_crystal_maps(crystal, specifications, role_encoding, *, edition="cry
                 encoded = strict_2bpp(crop, 96)
             assets[f'{tileset}.{edition}_96tiles.png'] = image_bytes.getvalue()
             assets[f'{tileset}.{edition}_metatiles.bin'] = meta
-            assets[f'{tileset}.{edition}_palette_map.asm'] = (crystal/palette_path).read_bytes()
-            assets[f'{tileset}.{edition}_collision.asm'] = (crystal/coll_path).read_bytes()
+            assets[f'{tileset}.{edition}_palette_map.asm'] = read_asset(crystal/palette_path)
+            assets[f'{tileset}.{edition}_collision.asm'] = read_asset(crystal/coll_path)
             atlases[tileset] = dict(window_tiles=96,encoded_2bpp_sha256=sha(encoded))
     return maps, grids, atlases, assets, attrs
 
@@ -160,19 +164,19 @@ def contract_bytes(contract):
 
 def audit(root, crystal=None):
     stage = root / STAGE
-    raw = (stage/'REF380A_crystal_contract.json').read_bytes()
+    raw = read_asset(stage/'REF380A_crystal_contract.json')
     if sha(raw) != CONTRACT_SHA256:
         raise ValueError('frozen Crystal source contract changed')
     contract = json.loads(raw)
     for name,digest in contract['assets'].items():
-        if sha((stage/name).read_bytes()) != digest:
+        if sha(read_asset(stage/name)) != digest:
             raise ValueError(f'staged resource changed: {name}')
     if crystal:
         original, assets = snapshot(crystal)
         if contract_bytes(original) != raw:
             raise ValueError('independent Crystal source differs from frozen contract')
         for name,b in assets.items():
-            if b != (stage/name).read_bytes():
+            if b != read_asset(stage/name):
                 raise ValueError(f'independent Crystal asset differs: {name}')
     ids = active_ids((root/'data/johto_stable_id_slots.asm').read_text())
     if any(ids.get(i)!=slot for i,slot in [(193,85),(196,86),(205,87)]):
@@ -193,7 +197,7 @@ def audit(root, crystal=None):
              '    INCBIN "data/johto_mount_mortar_stage/MountMortar1FInside.gold.blk"\n'
              'ASSERT @ - JohtoMtMortarInsideSourceGoldBlocks374N == 20 * 27\n'
              'ASSERT BANK(JohtoMtMortarInsideSourceGoldBlocks374N) == $54\nPOPS')
-    if moved not in src or len((root/'data/johto_mount_mortar_stage/MountMortar1FInside.gold.blk').read_bytes()) != 540:
+    if moved not in src or len(read_asset(root/'data/johto_mount_mortar_stage/MountMortar1FInside.gold.blk')) != 540:
         raise ValueError('immutable Mt Mortar source relocation lost or changed size')
     if not re.search(r'dw JohtoMtMortarInsideSourceGoldBlocks374N\s+db BANK\(JohtoMtMortarInsideSourceGoldBlocks374N\)', src):
         raise ValueError('relocated source descriptor lost bank-aware pointer')
@@ -211,13 +215,13 @@ def audit_runtime(root, contract):
         return [v.strip() for row in rows for v in row.split(',')]
     # Validate every used 8x8 tile and metatile, including border and original
     # New Bark mirror. Preserve the existing 145-block prefix byte-for-byte.
-    original = (stage/'Route27.crystal.blk').read_bytes()
-    runtime = (stage/'Route27.runtime.blk').read_bytes()
+    original = read_asset(stage/'Route27.crystal.blk')
+    runtime = read_asset(stage/'Route27.runtime.blk')
     check(runtime == bytes(0x91 if v == 6 else v for v in original), 'Route27 runtime block remap')
     outdoor = strict_2bpp(Image.open(root/'gfx/tilesets/johto.png'), 96)
     source = strict_2bpp(Image.open(stage/'johto.crystal_96tiles.png'), 96)
-    original_blocks = (stage/'johto.crystal_metatiles.bin').read_bytes()
-    current_blocks = (root/'gfx/blocksets/johto.bst').read_bytes()
+    original_blocks = read_asset(stage/'johto.crystal_metatiles.bin')
+    current_blocks = read_asset(root/'gfx/blocksets/johto.bst')
     source_pals = palette(stage/'johto.crystal_palette_map.asm')
     runtime_pals = palette(root/'color/tilesets/johto.asm')
     assets = (root/'data/johto_pilot_runtime_assets.asm').read_text()
@@ -228,9 +232,9 @@ def audit_runtime(root, contract):
           'JohtoPilot_BlockEnd380B - JohtoPilot_Block == 146 * 16' in assets, 'shared blockset prefix/length')
     for key in ('NEW_BARK_TOWN','ROUTE_27'):
         m = contract['maps'][key]
-        src_blocks = (stage/f'{m["name"]}.crystal.blk').read_bytes()
+        src_blocks = read_asset(stage/f'{m["name"]}.crystal.blk')
         if key == 'NEW_BARK_TOWN':
-            check((root/'maps/johto_pilot/NewBarkTown.runtime.blk').read_bytes()==src_blocks, 'New Bark mirror mismatch')
+            check(read_asset(root/'maps/johto_pilot/NewBarkTown.runtime.blk')==src_blocks, 'New Bark mirror mismatch')
         for v in set(src_blocks)|{m['border']}:
             art = added_bytes if key=='ROUTE_27' and v==6 else current_blocks[v*16:v*16+16]
             check(art==original_blocks[v*16:v*16+16], f'{key} metatile {v} visual mismatch')
@@ -239,8 +243,8 @@ def audit_runtime(root, contract):
     for src, name in (('house','johto_route27_house'), ('cave','johto_tohjo_falls')):
         atlas = strict_2bpp(Image.open(root/f'gfx/tilesets/{name}.png'),96)
         check(sha(atlas)==contract['atlases'][src]['encoded_2bpp_sha256'], f'{name} original image mismatch')
-        check((root/f'gfx/tilesets/{name}.bin').read_bytes()==atlas, f'{name} encoded image mismatch')
-        check((root/f'gfx/blocksets/{name}.bst').read_bytes()==(stage/f'{src}.crystal_metatiles.bin').read_bytes(),f'{name} metatile mismatch')
+        check(read_asset(root/f'gfx/tilesets/{name}.bin')==atlas, f'{name} encoded image mismatch')
+        check(read_asset(root/f'gfx/blocksets/{name}.bst')==read_asset(stage/f'{src}.crystal_metatiles.bin'),f'{name} metatile mismatch')
         check(palette(root/f'color/tilesets/{name}.asm')==palette(stage/f'{src}.crystal_palette_map.asm'), f'{name} tile palette mismatch')
     asm = (stage/'REF380B_runtime.asm').read_text()
     expected = [('ROUTE_27','JohtoRoute27RuntimeObjects380B'),
@@ -257,7 +261,7 @@ def audit_runtime(root, contract):
         check(lines[2+len(m['warps']):]==['db 0','db 0'],f'{label} unexpected event')
     main=(root/'main.asm').read_text()
     check('SECTION "Johto Crystal Route27 family 380B", ROMX, BANK[$54]\nINCLUDE "data/johto_route27_stage/REF380B_runtime.asm"\nINCLUDE "data/johto_route27_stage/REF380B_roles.asm"' in main,'runtime section not linked')
-    for filename, terminal in [('data/tileset_headers.asm','(JOHTO_ALPH_PUZZLE_ROOM + 1) * 12'),('color/data/map_palette_assignments.asm','(JOHTO_HALL_OF_FAME + 1) * $60'),('color/data/map_palette_sets.asm','(JOHTO_ALPH_PUZZLE_ROOM + 1) * 8'),('data/warp_tile_ids.asm','(JOHTO_ALPH_PUZZLE_ROOM + 1) * 2')]:
+    for filename, terminal in [('data/tileset_headers.asm','(JOHTO_CENTER_LINK_ROOM + 1) * 12'),('color/data/map_palette_assignments.asm','(JOHTO_HALL_OF_FAME + 1) * $60'),('color/data/map_palette_sets.asm','(JOHTO_CENTER_LINK_ROOM + 1) * 8'),('data/warp_tile_ids.asm','(JOHTO_CENTER_LINK_ROOM + 1) * 2')]:
         check(terminal in (root/filename).read_text(),f'{filename} tileset cardinality')
     headers=(root/'data/johto_header_descriptors.asm').read_text()
     for label in ('JohtoRoute27ConnectedHeader381D','JohtoTohjoFallsRuntimeHeader380B','JohtoRoute27HouseRuntimeHeader380B'):
@@ -295,20 +299,20 @@ def audit_dispatch(root):
         return re.findall(r'db\s+(\d+)\s*,\s*(\d+)\s*,\s*(PLAYER_DIR_\w+)',body)
     if hops(STAGE/'REF380B_roles.asm','JohtoRoute27GoldHops380B') != hops('engine/overworld/ledges.asm','JohtoRoute27GoldHops380C'):
         raise ValueError('380C ledge bank-local copy differs from frozen takeoff list')
-    roles=(root/STAGE/'Route27.crystal_roles.bin').read_bytes()
+    roles=read_asset(root/STAGE/'Route27.crystal_roles.bin')
     if any(roles[6*80+x]!=0 for x in (26,36)):
         raise ValueError('Tohjo escape landing not FLOOR')
 
 
 def crystal_cells(root, name):
     stage=root/STAGE
-    raw=(stage/'REF380A_crystal_contract.json').read_bytes()
+    raw=read_asset(stage/'REF380A_crystal_contract.json')
     if sha(raw)!=CONTRACT_SHA256: raise ValueError('Crystal contract drift')
     contract=json.loads(raw)
     rec=next(v for v in contract['maps'].values() if v['name']==name)
     w,h=rec['size']; p=name+'.crystal.blk'; q=name+'.crystal_roles.bin'
-    blocks,roles=(stage/p).read_bytes(),(stage/q).read_bytes()
-    if len(blocks)!=w*h or len(roles)!=w*h*4 or any(sha((stage/x).read_bytes())!=contract['assets'][x] for x in (p,q)):
+    blocks,roles=read_asset(stage/p),read_asset(stage/q)
+    if len(blocks)!=w*h or len(roles)!=w*h*4 or any(sha(read_asset(stage/x))!=contract['assets'][x] for x in (p,q)):
         raise ValueError(name+' Crystal role/layout drift')
     return {(x,y):dict(x=x,y=y,block_id=blocks[y//2*w+x//2],role=ROLES[roles[y*2*w+x]]) for y in range(h*2) for x in range(w*2)}
 

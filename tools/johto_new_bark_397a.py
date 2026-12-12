@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Gold New Bark interior resource, live grid and reciprocal arrival audit."""
+try:
+    from tools.johto_png_assets import read_asset
+except ImportError:
+    from johto_png_assets import read_asset
 import io,json,os,re
 from pathlib import Path
 from collections import deque
@@ -21,22 +25,22 @@ def grid(root,rt,k,n,i,w,h):
     require((d,e)==(2*w,2*h),'live DE width/height '+k)
     require(re.search(r'Johto'+n+r'RuntimeHeader::\s*\n\s*db \w+\s*\n\s*db '+str(h)+', '+str(w)+r'\b',rt),'header H,W '+k)
     require(m[1]+':: INCBIN "'+str(STAGE/(n+'.gold_roles.bin'))+'"' in rt,'live INCBIN '+k)
-    raw=(root/STAGE/(n+'.gold_roles.bin')).read_bytes();require(len(raw)==d*e,'grid byte count '+k)
+    raw=read_asset(root/STAGE/(n+'.gold_roles.bin'));require(len(raw)==d*e,'grid byte count '+k)
     return d,e,tuple(ROLES[v] for v in raw)
 def audit(root=ROOT,reference=None):
     root=Path(root);st=root/STAGE;c=json.loads((st/'source_contract.json').read_text());rt=(st/'runtime.asm').read_text();m=c['maps'];require(c['roles']==list(ROLES),'role encoding')
-    for n,d in c['source_hashes'].items():require(sha((st/n).read_bytes())==d,'asset '+n)
-    for t,v in c['atlases'].items():require(sha((st/(t+'.gold_96tiles.bin')).read_bytes())==v['encoded_2bpp_sha256'],'atlas '+t)
+    for n,d in c['source_hashes'].items():require(sha(read_asset(st/n))==d,'asset '+n)
+    for t,v in c['atlases'].items():require(sha(read_asset(st/(t+'.gold_96tiles.bin')))==v['encoded_2bpp_sha256'],'atlas '+t)
     for kind in ('96tiles.bin','metatiles.bin','palette_map.asm','collision.asm'):
-        n='house.gold_'+kind;require((st/n).read_bytes()==(root/'data/johto_silver_cave_stage'/n).read_bytes(),'shared house '+kind)
+        n='house.gold_'+kind;require(read_asset(st/n)==read_asset(root/'data/johto_silver_cave_stage'/n),'shared house '+kind)
     if reference:
         gold=Path(reference);orig,_,_,assets,_=extract_crystal_maps(gold,MAPS,ROLES,edition='gold');require(json.loads(json.dumps(orig))==m,'independent Gold map contracts')
-        for n,v in assets.items():require((st/n).read_bytes()==v,'independent Gold asset '+n)
+        for n,v in assets.items():require(read_asset(st/n)==v,'independent Gold asset '+n)
         ix=GoldCollisionIndex(gold)
         town=[dict(x=int(x),y=int(y),target=t,target_ordinal=int(o),role=ix.role_at('NewBarkTown',int(x),int(y))) for x,y,t,o in re.findall(r'^\s*warp_event\s+(\d+),\s*(\d+),\s*(\w+),\s*(\d+)',(gold/'maps/NewBarkTown.asm').read_text(),re.M)]
         require(town==c['town_warps'],'independent Gold town doors')
         require(all(ix.role_at('NewBarkTown',v['x'],v['y']+1)=='FLOOR' for v in town),'town step landing')
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==240 and all(ids.get(i)==174+j for j,(_,_,i,*_) in enumerate(MAPS)),'active slots')
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==244 and all(ids.get(i)==174+j for j,(_,_,i,*_) in enumerate(MAPS)),'active slots')
     pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text()
     routes=set(registered_routes(pilot));expected=set();grids={};ends={};nsteps=0
     def route(k,j,t):expected.add(','.join(('MAP_REGION_JOHTO',sym(k),str(j),'MAP_REGION_JOHTO',sym(t))))
@@ -48,7 +52,7 @@ def audit(root=ROOT,reference=None):
     for k,n,i,t,w,h,_ in MAPS:
         d,e,g=grid(root,rt,k,n,i,w,h);grids[k]=(d,e,g)
         coll=[tuple(x.strip() for x in line.split(',')) for line in re.findall(r'^\s*tilecoll\s+([^;\n]+)',(st/(t+'.gold_collision.asm')).read_text(),re.M)]
-        blk=(st/(n+'.gold.blk')).read_bytes();require(tuple(coll[blk[y//2*w+x//2]][2*(y%2)+x%2] for y in range(e) for x in range(d))==g,'live decoded grid '+k)
+        blk=read_asset(st/(n+'.gold.blk'));require(tuple(coll[blk[y//2*w+x//2]][2*(y%2)+x%2] for y in range(e) for x in range(d))==g,'live decoded grid '+k)
         want=[];cells=[]
         for j,v in enumerate(m[k]['warps']):
             x,y=v['x'],v['y'];r=g[y*d+x];require(r==v['role'],'warp role '+k);tgt='NEW_BARK' if v['target']=='NEW_BARK_TOWN' else v['target'];ordinal=v['target_ordinal']-(tgt!='NEW_BARK');want.append((y,x,ordinal));route(k,j,tgt)

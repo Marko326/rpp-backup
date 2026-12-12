@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Gold 1.01 Dragon's Den physical resource and R2 runtime activation gate."""
 from __future__ import annotations
+try:
+    from tools.johto_png_assets import read_asset
+except ImportError:
+    from johto_png_assets import read_asset
 
 import argparse
 import os
@@ -51,7 +55,7 @@ def gold_snapshot(gold):
             raise ValueError(f'{name}: original dimensions differ')
         if not re.search(rf'^\s*map_attributes\s+{name},\s*{sym},\s*\${border:02x}\b', attrs, re.M | re.I):
             raise ValueError(f'{name}: original border differs')
-        b = (gold / 'maps' / f'{name}.blk').read_bytes()
+        b = read_asset(gold / 'maps' / f'{name}.blk')
         table = collision_rows(gold, tileset)
         if len(b) != w*h or any(v >= len(table) for v in b):
             raise ValueError(f'{name}: invalid original block data')
@@ -69,7 +73,7 @@ def gold_snapshot(gold):
                               neighbors={d: role(x+dx, y+dy) for d, dx, dy in
                                          [('north',0,-1),('south',0,1),('west',-1,0),('east',1,0)]}))
         atlas_path = resolve_tileset_resources(gold, tileset)['metatiles']
-        atlases[tileset] = dict(source=atlas_path, sha256=sha((gold / atlas_path).read_bytes()))
+        atlases[tileset] = dict(source=atlas_path, sha256=sha(read_asset(gold / atlas_path)))
         result = dict(id=ident, name=name, tileset=tileset, size_blocks=[w,h],
                       size_cells=[2*w,2*h], border=border, border_roles=list(table[border]),
                       blocks_sha256=sha(b), role_counts=dict(Counter(grid)), warps=warps)
@@ -106,7 +110,7 @@ CRYSTAL_ROLES = ROLES + ('HEADBUTT_TREE',)
 
 
 def crystal_cells(root, name):
-    raw = (root / CRYSTAL_CONTRACT).read_bytes()
+    raw = read_asset(root / CRYSTAL_CONTRACT)
     if sha(raw) != CRYSTAL_SHA256:
         raise ValueError('Crystal contract drift')
     contract = json.loads(raw)
@@ -114,7 +118,7 @@ def crystal_cells(root, name):
     w, h = rec['width'], rec['height']
     p = STAGE / (name + '.crystal.blk')
     q = STAGE / (name + '.crystal_roles.bin')
-    layout, roles = (root/p).read_bytes(), (root/q).read_bytes()
+    layout, roles = read_asset(root/p), read_asset(root/q)
     if (len(layout) != w*h or len(roles) != w*h*4 or
         sha(layout) != contract['assets'][str(p)] or sha(roles) != contract['assets'][str(q)]):
         raise ValueError(name+' Crystal role/layout drift')
@@ -131,7 +135,7 @@ def audit(root, gold=None, overrides=None):
         if path in overrides:
             value = overrides[path]
             return value.encode() if isinstance(value, str) else value
-        return (root / path).read_bytes()
+        return read_asset(root / path)
     def ck(ok, message):
         if not ok:
             errors.append(message)
@@ -166,15 +170,15 @@ def audit(root, gold=None, overrides=None):
                 original = Path(crystal_root)
                 for name, rec in cc['maps'].items():
                     ts=rec['tileset']
-                    ck(read(STAGE/(name+'.crystal.blk')) == (original/'maps'/f'{name}.blk').read_bytes(), name+' independent Crystal layout')
+                    ck(read(STAGE/(name+'.crystal.blk')) == read_asset(original/'maps'/f'{name}.blk'), name+' independent Crystal layout')
                     for path, key in [(f'data/tilesets/{ts}_metatiles.bin','original_metatiles_sha256'),(f'data/tilesets/{ts}_collision.asm','original_collision_sha256'),(f'gfx/tilesets/{ts}.png','original_png_sha256'),(f'gfx/tilesets/{ts}_palette_map.asm','original_palette_sha256')]:
-                        ck(sha((original/path).read_bytes())==rec[key], name+' independent Crystal '+key)
-                    atlas=(original/f'data/tilesets/{ts}_metatiles.bin').read_bytes()
+                        ck(sha(read_asset(original/path))==rec[key], name+' independent Crystal '+key)
+                    atlas=read_asset(original/f'data/tilesets/{ts}_metatiles.bin')
                     output='johto_dragons_den_crystal' if name=='DragonsDenB1F' else 'johto_dragon_shrine'
                     compact=read('gfx/blocksets/'+output+'.bst')
                     ck(all(compact[i*16:i*16+16]==bytes(rec['tile_map'][str(t)] for t in atlas[i*16:i*16+16]) for i in rec['used_blocks']), name+' independent metatile mapping')
                     table=[tuple(v.strip() for v in line.split(',')) for line in re.findall(r'\btilecoll\s+([^;\n]+)', (original/f'data/tilesets/{ts}_collision.asm').read_text())]
-                    layout=(original/'maps'/f'{name}.blk').read_bytes();w,h=rec['width'],rec['height']
+                    layout=read_asset(original/'maps'/f'{name}.blk');w,h=rec['width'],rec['height']
                     roles=bytes(CRYSTAL_ROLES.index(table[layout[y//2*w+x//2]][y%2*2+x%2]) for y in range(h*2) for x in range(w*2))
                     ck(roles==read(STAGE/(name+'.crystal_roles.bin')),name+' independent Crystal collision')
                     from PIL import Image
@@ -268,7 +272,7 @@ def audit(root, gold=None, overrides=None):
             # The shared outdoor atlas has extra RPP blocks; every actual
             # Dragon Den block must still match the corresponding Gold ID.
             atlas = read('gfx/blocksets/johto.bst')
-            original = (gold / 'data/tilesets/johto_metatiles.bin').read_bytes()
+            original = read_asset(gold / 'data/tilesets/johto_metatiles.bin')
             used = set(read(STAGE / 'DragonsDenB1F.gold.blk')) | {0x71, 0x36}
             ck(all(atlas[i*16:i*16+16] == original[i*16:i*16+16] for i in used), 'live Dragon Den JOHTO atlas differs on used blocks')
             for p, value in assets.items():

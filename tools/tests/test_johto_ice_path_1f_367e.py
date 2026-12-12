@@ -1,4 +1,8 @@
 """REF-367E 1F map stage and deliberate fault injection guards."""
+try:
+    from tools.johto_png_assets import read_asset, write_asset
+except ImportError:
+    from johto_png_assets import read_asset, write_asset
 from pathlib import Path
 import shutil
 from tools.johto_ice_path_1f_367e_audit import audit
@@ -14,9 +18,9 @@ def test_wrong_gold_render_bytes_detected(tmp_path):
     shutil.copytree(ROOT, tmp_path / 'r', ignore=shutil.ignore_patterns('.git', '__pycache__', '*.pyc'))
     root = tmp_path / 'r'
     art = root / 'gfx/tilesets/johto_ice_path_gold_96tiles.bin'
-    bad = bytearray(art.read_bytes())
+    bad = bytearray(read_asset(art))
     bad[20] ^= 0x01
-    art.write_bytes(bad)
+    write_asset(art, bad)
     assert any('tile bytes corrupt' in s for s in audit(root))
 
 
@@ -165,7 +169,7 @@ def test_ice_path_bike_illegal_ice_mount_detected(tmp_path):
 
 def test_ice_path_1f_gold_roles_mount_only_on_floor():
     from collections import Counter
-    roles = (ROOT/'data/johto_ice_path_stage/IcePath1F.roles.bin').read_bytes()
+    roles = read_asset(ROOT/'data/johto_ice_path_stage/IcePath1F.roles.bin')
     assert len(roles) == 40*36
     assert Counter(roles)[0] == 815
     assert Counter(roles)[5] == 3

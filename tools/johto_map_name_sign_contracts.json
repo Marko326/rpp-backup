@@ -411,7 +411,8 @@
       "role": "named",
       "name": "Burned Tower",
       "town_map_name": "Ecruteak City",
-      "floor_tag": "1"
+      "floor_tag": "1",
+      "parent_map_id": "JOHTO_ECRUTEAK_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_BURNED_TOWER_B1F_LOCAL_ID",
@@ -719,7 +720,8 @@
       "role": "named",
       "name": "Silver Cave Room 1",
       "town_map_name": "Silver Cave",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID"
     },
     {
       "id": "JOHTO_SILVER_CAVE_ROOM_2_LOCAL_ID",
@@ -747,7 +749,8 @@
       "role": "named",
       "name": "Sprout Tower",
       "town_map_name": "Sprout Tower",
-      "floor_tag": "1"
+      "floor_tag": "1",
+      "parent_map_id": "JOHTO_VIOLET_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_SPROUT_TOWER_2F_LOCAL_ID",
@@ -768,21 +771,24 @@
       "role": "named",
       "name": "Tin Tower Entry",
       "town_map_name": "Ecruteak City",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_ECRUTEAK_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_ECRUTEAK_TIN_TOWER_BACK_ENTRANCE_LOCAL_ID",
       "role": "named",
       "name": "Tin Tower Back",
       "town_map_name": "Ecruteak City",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_ECRUTEAK_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_TIN_TOWER_1F_LOCAL_ID",
       "role": "named",
       "name": "Tin Tower",
       "town_map_name": "Tin Tower",
-      "floor_tag": "1"
+      "floor_tag": "1",
+      "parent_map_id": "JOHTO_ECRUTEAK_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_TIN_TOWER_2F_LOCAL_ID",
@@ -852,7 +858,8 @@
       "role": "named",
       "name": "Lighthouse",
       "town_map_name": "Lighthouse",
-      "floor_tag": "1"
+      "floor_tag": "1",
+      "parent_map_id": "JOHTO_OLIVINE_CITY_LOCAL_ID"
     },
     {
       "id": "JOHTO_OLIVINE_LIGHTHOUSE_2F_LOCAL_ID",
@@ -894,42 +901,48 @@
       "role": "named",
       "name": "Alph Research Ctr",
       "town_map_name": "Ruins Of Alph",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
     },
     {
       "id": "JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID",
       "role": "named",
       "name": "Kabuto Chamber",
       "town_map_name": "Ruins Of Alph",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
     },
     {
       "id": "JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID",
       "role": "named",
       "name": "Omanyte Chamber",
       "town_map_name": "Ruins Of Alph",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
     },
     {
       "id": "JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID",
       "role": "named",
       "name": "Aerodactyl Chamber",
       "town_map_name": "Ruins Of Alph",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
     },
     {
       "id": "JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID",
       "role": "named",
       "name": "Ho-Oh Chamber",
       "town_map_name": "Ruins Of Alph",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
     },
     {
       "id": "JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID",
       "role": "named",
       "name": "Alph Inner Chamber",
       "town_map_name": "Ruins Of Alph",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
     },
     {
       "id": "JOHTO_MAHOGANY_MART_1F_LOCAL_ID",
@@ -1632,58 +1645,116 @@
     {
       "id": "JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID",
       "role": "named",
-      "name": "Ruins Of Alph",
+      "name": "Alph Item Room",
       "town_map_name": "Ruins Of Alph",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
     },
     {
       "id": "JOHTO_RUINS_OF_ALPH_KABUTO_WORD_ROOM_LOCAL_ID",
       "role": "named",
-      "name": "Ruins Of Alph",
+      "name": "Alph Word Room",
       "town_map_name": "Ruins Of Alph",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
     },
     {
       "id": "JOHTO_RUINS_OF_ALPH_OMANYTE_ITEM_ROOM_LOCAL_ID",
       "role": "named",
-      "name": "Ruins Of Alph",
+      "name": "Alph Item Room",
       "town_map_name": "Ruins Of Alph",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
     },
     {
       "id": "JOHTO_RUINS_OF_ALPH_OMANYTE_WORD_ROOM_LOCAL_ID",
       "role": "named",
-      "name": "Ruins Of Alph",
+      "name": "Alph Word Room",
       "town_map_name": "Ruins Of Alph",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
     },
     {
       "id": "JOHTO_RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM_LOCAL_ID",
       "role": "named",
-      "name": "Ruins Of Alph",
+      "name": "Alph Item Room",
       "town_map_name": "Ruins Of Alph",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
     },
     {
       "id": "JOHTO_RUINS_OF_ALPH_AERODACTYL_WORD_ROOM_LOCAL_ID",
       "role": "named",
-      "name": "Ruins Of Alph",
+      "name": "Alph Word Room",
       "town_map_name": "Ruins Of Alph",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
     },
     {
       "id": "JOHTO_RUINS_OF_ALPH_HO_OH_ITEM_ROOM_LOCAL_ID",
       "role": "named",
-      "name": "Ruins Of Alph",
+      "name": "Alph Item Room",
       "town_map_name": "Ruins Of Alph",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
     },
     {
       "id": "JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID",
       "role": "named",
-      "name": "Ruins Of Alph",
+      "name": "Alph Word Room",
       "town_map_name": "Ruins Of Alph",
-      "floor_tag": "0"
+      "floor_tag": "0",
+      "parent_map_id": "JOHTO_RUINS_OF_ALPH_LOCAL_ID"
+    },
+    {
+      "id": "JOHTO_POKECENTER_2F_LOCAL_ID",
+      "role": "dynamic_center",
+      "town_map_name": "Cherrygrove City"
+    },
+    {
+      "id": "JOHTO_TRADE_CENTER_LOCAL_ID",
+      "role": "dynamic_center",
+      "town_map_name": "Cherrygrove City"
+    },
+    {
+      "id": "JOHTO_COLOSSEUM_LOCAL_ID",
+      "role": "dynamic_center",
+      "town_map_name": "Cherrygrove City"
+    },
+    {
+      "id": "JOHTO_TIME_CAPSULE_LOCAL_ID",
+      "role": "dynamic_center",
+      "town_map_name": "Cherrygrove City"
     }
+  ],
+  "legacy_local_returns": [
+    [
+      "MUSEUM_1F",
+      "PEWTER_CITY"
+    ],
+    [
+      "CELADON_MART_1",
+      "CELADON_CITY"
+    ],
+    [
+      "CELADON_MANSION_1",
+      "CELADON_CITY"
+    ],
+    [
+      "GAME_CORNER",
+      "CELADON_CITY"
+    ],
+    [
+      "POKEMONTOWER_1",
+      "LAVENDER_TOWN"
+    ],
+    [
+      "MANSION_1",
+      "CINNABAR_ISLAND"
+    ],
+    [
+      "SILPH_CO_1F",
+      "SAFFRON_CITY"
+    ]
   ]
 }

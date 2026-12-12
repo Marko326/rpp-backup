@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Original Gold Goldenrod city interiors, real grid bindings and south dispatcher trace."""
+try:
+    from tools.johto_png_assets import read_asset
+except ImportError:
+    from johto_png_assets import read_asset
 import io,json,os,re
 from pathlib import Path
 from collections import deque
@@ -22,7 +26,7 @@ def grid(root,rt,dispatch,k,n,i,t,w,h):
     d,e=divmod(int(m[2],16),256);require((d,e)==(2*w,2*h),'live DE width/height '+k)
     require(re.search(r'Johto'+n+r'RuntimeHeader::\s*\n\s*db '+SHARED[t][1]+r'\s*\n\s*db '+str(h)+', '+str(w)+r'\b',rt),'header H,W '+k)
     require(m[1]+':: INCBIN "'+str(STAGE/(n+'.gold_roles.bin'))+'"' in rt,'live INCBIN '+k)
-    raw=(root/STAGE/(n+'.gold_roles.bin')).read_bytes();require(len(raw)==d*e and all(v<len(ROLES) for v in raw),'grid byte count '+k)
+    raw=read_asset(root/STAGE/(n+'.gold_roles.bin'));require(len(raw)==d*e and all(v<len(ROLES) for v in raw),'grid byte count '+k)
     return d,e,tuple(ROLES[v] for v in raw)
 def south_trace(code,x,y,direction,host):
     ops,labels=code;pc=0;a=e=0;z=False;c=False
@@ -51,25 +55,25 @@ def audit(root=ROOT,reference=None):
     root=Path(root);st=root/STAGE;c=json.loads((st/'source_contract.json').read_text());rt=(st/'runtime.asm').read_text();maps=c['maps']
     require(c['roles']==list(ROLES) and c['doors']==[list(d) for d in DOORS],'Gold source contract')
     dispatch=(root/'data/johto_new_bark_stage/runtime.asm').read_text();gdispatch=dispatch.split('JohtoNewBarkGrid397A:',1)[1].split('JohtoNewBarkTarget397A:',1)[0]
-    for n,v in c['source_hashes'].items():require(sha((st/n).read_bytes())==v,'asset '+n)
+    for n,v in c['source_hashes'].items():require(sha(read_asset(st/n))==v,'asset '+n)
     for t,(folder,_) in SHARED.items():
         png=root/'data'/folder/(t+'.gold_96tiles.png');raw=png.with_suffix('.bin')
         if png.exists():encoded=strict_2bpp(Image.open(png),96)
-        else:encoded=raw.read_bytes()
+        else:encoded=read_asset(raw)
         require(sha(encoded)==c['atlases'][t]['encoded_2bpp_sha256'],'atlas '+t)
-        if raw.exists():require(raw.read_bytes()==encoded,'runtime atlas '+t)
+        if raw.exists():require(read_asset(raw)==encoded,'runtime atlas '+t)
     if reference:
         gold=Path(reference);orig,_,atlases,assets,_=extract_crystal_maps(gold,MAPS,ROLES,edition='gold');require(json.loads(json.dumps(orig))==maps,'independent Gold map contracts');require(atlases==c['atlases'],'independent atlas')
         for n,v in assets.items():
-            if n.endswith(('.blk','_roles.bin')):require((st/n).read_bytes()==v,'independent map '+n)
-            elif n.endswith(('metatiles.bin','palette_map.asm','collision.asm')):require((root/'data'/SHARED[n.split('.')[0]][0]/n).read_bytes()==v,'independent atlas '+n)
+            if n.endswith(('.blk','_roles.bin')):require(read_asset(st/n)==v,'independent map '+n)
+            elif n.endswith(('metatiles.bin','palette_map.asm','collision.asm')):require(read_asset(root/'data'/SHARED[n.split('.')[0]][0]/n)==v,'independent atlas '+n)
         ix=GoldCollisionIndex(gold)
         for host,x,y,o,a in DOORS:
             name='GoldenrodCity' if host=='GOLDENROD_CITY' else 'Route34';side=host=='ROUTE_34' and o in (2,3)
             require(ix.role_at(name,x,y)==('WARP_CARPET_RIGHT' if side else 'DOOR'),'Gold exterior role')
             require(ix.role_at(name,x-1 if side else x,y if side else y+1)=='FLOOR','Gold exterior approach')
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==240 and all(ids.get(i)==191+j for j,(_,_,i,*_) in enumerate(MAPS)),'active roster')
-    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==814,'route inventory')
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==244 and all(ids.get(i)==191+j for j,(_,_,i,*_) in enumerate(MAPS)),'active roster')
+    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==835,'route inventory')
     outdoor=(root/'data/johto_south_runtime.asm').read_text();city=objects(outdoor,'JohtoSouthGoldenrodCityRuntimeObjects');road=objects(outdoor,'JohtoSouthRoute34RuntimeObjects')
     require(city[:7]==[(1,19,2),(27,15,0),(15,5,0),(5,9,7),(29,11,4),(27,24,0),(7,24,0)] and len(city)==15,'old Goldenrod Warp ordinals');require(road[:2]==[(37,13,0),(37,14,1)] and len(road)==5,'old Route34 Warp ordinals')
     south=(root/'engine/johto_south_portals.asm').read_text();before=_asm(south,'JohtoSouthPortalBeforeStep::','\x00');after=_asm(south,'JohtoSouthPortalAfterStep::','JohtoSouthPortalCollisionExit::');arrival=_asm(south,'JohtoSouthPortalArrivalStep::','JohtoSouthPortalBeforeStep::')
@@ -91,7 +95,7 @@ def audit(root=ROOT,reference=None):
     for j,(k,n,i,t,w,h,_) in enumerate(MAPS):
         d,e,g=grid(root,rt,gdispatch,k,n,i,t,w,h);cells+=d*e;host='ROUTE_34' if i==157 else 'GOLDENROD_CITY';doors=DOORS[8:] if i==157 else [DOORS[j]];obj=road if i==157 else city
         coll=[tuple(z.strip() for z in line.split(',')) for line in re.findall(r'^\s*tilecoll\s+([^;\n]+)',(root/'data'/SHARED[t][0]/(t+'.gold_collision.asm')).read_text(),re.M)]
-        blk=(st/(n+'.gold.blk')).read_bytes();require(tuple(coll[blk[yy//2*w+xx//2]][2*(yy%2)+xx%2] for yy in range(e) for xx in range(d))==g,'decoded role grid '+k)
+        blk=read_asset(st/(n+'.gold.blk'));require(tuple(coll[blk[yy//2*w+xx//2]][2*(yy%2)+xx%2] for yy in range(e) for xx in range(d))==g,'decoded role grid '+k)
         for _,x,y,o,a in doors:
             require(obj[o]==(y,x,a),'outdoor reciprocal ordinal '+k);expected.add(','.join(('MAP_REGION_JOHTO',sym(host),str(o),'MAP_REGION_JOHTO',sym(k))))
             want=0 if i==157 and o in (2,3) else 1

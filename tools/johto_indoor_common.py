@@ -11,8 +11,7 @@ from pathlib import Path
 import re
 from johto_gold_compat import resolve_gold_root
 
-class ConversionError(ValueError):
-    pass
+from johto_png_codec import ConversionError
 
 
 def safe_roots(rpp: Path, gold: Path, output: Path, gold_profile: str = "auto"):

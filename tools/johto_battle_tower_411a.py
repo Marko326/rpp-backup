@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Actual four-room atlas and map-specific eventless Warp contract; no CPU simulation."""
+try:
+    from tools.johto_png_assets import read_asset
+except ImportError:
+    from johto_png_assets import read_asset
 from pathlib import Path
 from collections import deque
 import argparse, hashlib, json, os, re
@@ -24,7 +28,7 @@ def audit_elevator_lateral(root=ROOT, *, profiles=None):
     """REF-411D: exact source profile contract for door entry, not CPU emulation."""
     root=Path(root)
     vert=profiles if profiles is not None else (root/'data/johto_vertical_gate_runtime_314.asm').read_text()
-    grid=(root/ST/'Elevator.roles.bin').read_bytes()
+    grid=read_asset(root/ST/'Elevator.roles.bin')
     need(len(grid)==16 and tuple(grid[12:])==(0,1,1,0),'elevator bottom FLOOR/DOOR grid')
     def rows(name):
         label='JohtoVerticalGate'+name+'Profiles314'
@@ -55,7 +59,7 @@ def audit_elevator_lateral(root=ROOT, *, profiles=None):
     return 6
 
 def audit(root=ROOT,reference=None):
-    root=Path(root); read=lambda p:(root/p).read_text(); blob=lambda p:(root/p).read_bytes()
+    root=Path(root); read=lambda p:(root/p).read_text(); blob=lambda p:read_asset(root/p)
     # Preserve the entire earlier physical route and original exterior contract.
     audit_old(root,reference)
     audit_elevator_lateral(root)
@@ -72,7 +76,7 @@ def audit(root=ROOT,reference=None):
     for tag in used_tags:
         i=LABELS.index(tag);need([list(v) for v in bands[sets[idx*8+i]]]==rgb[SOURCE[i]],'Crystal RGB '+tag)
     pilot=read('engine/johto_pilot_runtime.asm');vert=read('data/johto_vertical_gate_runtime_314.asm');syms=read('constants/johto_fixed_map_ids.asm')+read('constants/region_map_constants.asm');rt=read(ST/'runtime.asm'); land=read('engine/johto_land_collision_gateway_272.asm'); ids=active_ids(read('data/johto_stable_id_slots.asm'));routes=registered_routes(pilot)
-    need(len(ids)==240 and all(ids.get(i)==i for i in range(226,232)),'stable map registration');need(len(routes)==len(set(routes))==814,'route count')
+    need(len(ids)==244 and all(ids.get(i)==i for i in range(226,232)),'stable map registration');need(len(routes)==len(set(routes))==835,'route count')
     guard=read('color/vblank.asm').split('\n.worldAnimation382A\n',1)[1].split('call JohtoMtMortarAnimateCaveWater374M',1)[0];need('cp JOHTO_BATTLE_TOWER_LOBBY\n    jr z, .afterSea376D' in guard,'indoor animation guard')
     src_records=read('data/johto_pilot_source_resources.asm');runtime_records=read('data/johto_pilot_runtime_assets.asm');header_records=read('data/johto_header_descriptors.asm')
     used=set(); grids={}; count=0; original_rows={}

@@ -7,6 +7,10 @@ All source Warp events are recorded, not activated. Run with --reference to
 re-read the verified original Gold/Crystal source trees.
 """
 from __future__ import annotations
+try:
+    from tools.johto_png_assets import read_asset, write_asset, source_path
+except ImportError:
+    from johto_png_assets import read_asset, write_asset, source_path
 
 import argparse
 from collections import Counter, deque
@@ -95,25 +99,25 @@ def event_rows(text):
 def collect(reference):
     """Extract original, named inputs from the verified reference pack."""
     gold, crystal = Path(reference) / 'gold', Path(reference) / 'crystal'
-    src = {'source/crystal_atlas.png': (crystal/'gfx/tilesets/ruins_of_alph.png').read_bytes(),
-           'source/gold_day.pal': (gold/'gfx/tilesets/bg_tiles.pal').read_bytes(),
-           'source/crystal_day.pal': (crystal/'gfx/tilesets/bg_tiles.pal').read_bytes()}
+    src = {'source/crystal_atlas.png': read_asset(crystal/'gfx/tilesets/ruins_of_alph.png'),
+           'source/gold_day.pal': read_asset(gold/'gfx/tilesets/bg_tiles.pal'),
+           'source/crystal_day.pal': read_asset(crystal/'gfx/tilesets/bg_tiles.pal')}
     atlas = Image.open(BytesIO(src['source/crystal_atlas.png'])).convert('RGBA')
     require(atlas.size == (128, 96), 'Crystal two-bank atlas')
     gfx_source = (crystal/'gfx/tilesets.asm').read_text()
     require(re.search(r'TilesetRuinsOfAlphGFX::\s*TilesetBetaWordRoomGFX::\s*TilesetHoOhWordRoomGFX::\s*TilesetKabutoWordRoomGFX::\s*TilesetOmanyteWordRoomGFX::\s*TilesetAerodactylWordRoomGFX::\s*INCBIN "gfx/tilesets/ruins_of_alph.2bpp.lz"', gfx_source), 'shared original atlas')
     # Actual source uses the same collision table for all Word Rooms.
-    shared_coll = collisions((crystal/'data/tilesets/beta_word_room_collision.asm').read_bytes())
+    shared_coll = collisions(read_asset(crystal/'data/tilesets/beta_word_room_collision.asm'))
     for layout, key, w, h in LAYOUTS:
-        src[f'source/{layout}.blk'] = (crystal/f'maps/RuinsOfAlph{layout}.blk').read_bytes()
-        src[f'source/{layout}.metatiles.bin'] = (crystal/f'data/tilesets/{key}_metatiles.bin').read_bytes()
-        src[f'source/{layout}.collision.asm'] = (crystal/f'data/tilesets/{key}_collision.asm').read_bytes()
-        src[f'source/{layout}.palette.asm'] = (crystal/f'gfx/tilesets/{key}_palette_map.asm').read_bytes()
+        src[f'source/{layout}.blk'] = read_asset(crystal/f'maps/RuinsOfAlph{layout}.blk')
+        src[f'source/{layout}.metatiles.bin'] = read_asset(crystal/f'data/tilesets/{key}_metatiles.bin')
+        src[f'source/{layout}.collision.asm'] = read_asset(crystal/f'data/tilesets/{key}_collision.asm')
+        src[f'source/{layout}.palette.asm'] = read_asset(crystal/f'gfx/tilesets/{key}_palette_map.asm')
         require(Image.open(crystal/f'gfx/tilesets/{key}.png').convert('RGBA').tobytes() == atlas.tobytes(), 'shared atlas ' + layout)
         require(len(src[f'source/{layout}.blk']) == w*h, 'source layout size')
         if layout != 'ItemRoom':
             require(collisions(src[f'source/{layout}.collision.asm']) == shared_coll, 'shared Word collision ' + layout)
-    src['source/PuzzleChamber.blk'] = (crystal/'maps/RuinsOfAlphPuzzleChamber.blk').read_bytes()
+    src['source/PuzzleChamber.blk'] = read_asset(crystal/'maps/RuinsOfAlphPuzzleChamber.blk')
     dims = (crystal/'constants/map_constants.asm').read_text()
     headers = (crystal/'data/maps/maps.asm').read_text()
     attrs = (crystal/'data/maps/attributes.asm').read_text()
@@ -159,12 +163,12 @@ def candidates(root, sources, layouts=LAYOUTS, role_names=ROLE_NAMES):
     cpix = [tile(ci, i) for i in range(192)]
     # Freeze every existing active Gold tile. Different-index pixel aliases are
     # allowed only with matching palette, not guessed from numeric IDs.
-    gm = (gold/'ruins_of_alph.gold_metatiles.bin').read_bytes()
+    gm = read_asset(gold/'ruins_of_alph.gold_metatiles.bin')
     live_blocks = {0}
     for name, _, _ in FAMILIES:
-        live_blocks.update((gold/f'RuinsOfAlph{name}Chamber.runtime.blk').read_bytes())
-        live_blocks.update((gold/f'RuinsOfAlph{name}Chamber.gold.blk').read_bytes())
-    live_blocks.update((gold/'RuinsOfAlphInnerChamber.gold.blk').read_bytes())
+        live_blocks.update(read_asset(gold/f'RuinsOfAlph{name}Chamber.runtime.blk'))
+        live_blocks.update(read_asset(gold/f'RuinsOfAlph{name}Chamber.gold.blk'))
+    live_blocks.update(read_asset(gold/'RuinsOfAlphInnerChamber.gold.blk'))
     active_tiles = {i for b in live_blocks for i in gm[b*16:b*16+16]}
     crystal_common_tags = palette_tags(sources['source/ItemRoom.palette.asm'].decode())
     require(all(gpix[i]==cpix[i] and gp[i]==crystal_common_tags[i] for i in active_tiles), 'existing Gold art/palette drift')
@@ -247,7 +251,7 @@ def plan(root, sources, reviews):
     require(len(routes)==32,'four families x eight original event records')
     require(Counter(r['role'] for r in routes)==Counter({'CONDITIONAL_HIDDEN_WALL':4,'WARP_CARPET_DOWN':8,'PIT':12,'FLOOR':8}),'route role distribution')
     # Check four actual destinations in the currently used Gold inner chamber.
-    current = (root/GOLD_STAGE/'RuinsOfAlphInnerChamber.gold_roles.bin').read_bytes()
+    current = read_asset(root/GOLD_STAGE/'RuinsOfAlphInnerChamber.gold_roles.bin')
     from johto_alph_390a import ROLES
     landings = [r for r in routes if r['target']==BASE_PREFIX+'INNER_CHAMBER']
     require(len(landings)==4 and all(ROLES[current[y*20+x]]=='FLOOR' for x,y in (r['target_xy'] for r in landings)), 'Gold inner-chamber landing floor')
@@ -272,7 +276,7 @@ def plan(root, sources, reviews):
 def build_contract(root,sources):
     outputs,reviews,active_tiles,colors=candidates(root,sources)
     routeplan=plan(root,sources,reviews)
-    old=(root/GOLD_STAGE/'RuinsOfAlphKabutoChamber.gold.blk').read_bytes()
+    old=read_asset(root/GOLD_STAGE/'RuinsOfAlphKabutoChamber.gold.blk')
     native=sources['source/PuzzleChamber.blk']
     require(len(old)==len(native)==20 and [(i,a,b) for i,(a,b) in enumerate(zip(old,native)) if a!=b]==[(1,6,0x2d),(2,7,0x30)], 'original puzzle chamber layout difference')
     pc=collisions(sources['source/ItemRoom.collision.asm'])
@@ -285,10 +289,10 @@ def build_contract(root,sources):
 def audit(root=ROOT, reference=None):
     root=Path(root); stage=root/STAGE
     contract=json.loads((stage/'contract.json').read_text())
-    expected_paths = set(contract['assets']) | {'contract.json'}
+    expected_paths = {source_path(stage/k).relative_to(stage).as_posix() for k in contract['assets']} | {'contract.json'}
     actual_paths = {p.relative_to(stage).as_posix() for p in stage.rglob('*') if p.is_file()}
     require(actual_paths == expected_paths, 'unexpected or missing offline stage files: ' + str(sorted(actual_paths ^ expected_paths)))
-    sources={k:(stage/k).read_bytes() for k in contract['assets'] if k.startswith('source/')}
+    sources={k:read_asset(stage/k) for k in contract['assets'] if k.startswith('source/')}
     if reference:
         require(sources==collect(reference),'verified original reference snapshot drift')
         for name in ('ruins_of_alph.gold_96tiles.png','ruins_of_alph.gold_palette_map.asm','ruins_of_alph.gold_metatiles.bin'):
@@ -297,16 +301,16 @@ def audit(root=ROOT, reference=None):
                 require(Image.open(p).convert('RGBA').tobytes()==Image.open(g/'gfx/tilesets/ruins_of_alph.png').convert('RGBA').tobytes(),'Gold atlas original')
             else:
                 q=g/('gfx/tilesets/ruins_of_alph_palette_map.asm' if 'palette' in name else 'data/tilesets/ruins_of_alph_metatiles.bin')
-                require(p.read_bytes()==q.read_bytes(),'Gold original '+name)
+                require(read_asset(p)==read_asset(q),'Gold original '+name)
     files,expected=build_contract(root,sources)
     require(json.loads(json_bytes(expected))==contract,'offline contract mismatch')
     for k,v in files.items():
-        require((stage/k).read_bytes()==v,'staged asset mismatch '+k)
+        require(read_asset(stage/k)==v,'staged asset mismatch '+k)
     # Verify the live hidden routes against the staged source contract.
     fixed=(root/'constants/johto_fixed_map_ids.asm').read_text(); pilot=(root/'engine/johto_pilot_runtime.asm').read_text()
     ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text())
     rr=registered_routes(pilot)
-    require(set(ids)==set(range(240)) and all(ids[i]==i for i in range(232,240)) and len(rr)==len(set(rr))==814,'live roster/routes changed')
+    require(set(ids)==set(range(244)) and all(ids[i]==i for i in range(232,240)) and len(rr)==len(set(rr))==835,'live roster/routes changed')
     for name in json.loads(sources['source/events.json']):
         if name.endswith(('_ITEM_ROOM','_WORD_ROOM')):
             symbol='JOHTO_'+name+'_LOCAL_ID'
@@ -333,7 +337,7 @@ def main():
         files,contract=build_contract(a.project,collect(a.reference))
         files['contract.json']=json_bytes(contract)
         for k,v in files.items():
-            path=a.project/STAGE/k;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(v)
+            path=a.project/STAGE/k;path.parent.mkdir(parents=True,exist_ok=True);write_asset(path, v)
     print('PASS offline Alph candidates:',audit(a.project,a.reference))
 
 

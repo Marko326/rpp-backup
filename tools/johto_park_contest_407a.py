@@ -22,7 +22,7 @@ def audit(root=ROOT, reference=None, overrides=None):
     require((gold/'data/maps/blocks.asm').is_file(),'Gold reference required')
     for name,h in c['source_sha256'].items():require(hashlib.sha256((gold/name).read_bytes()).hexdigest()==h,'Gold source hash '+name)
     blocks=read('data/johto_park_runtime_286.asm'); src=read('data/johto_pilot_source_resources.asm'); desc=read('data/johto_header_descriptors.asm'); assets=read('data/johto_pilot_runtime_assets.asm'); pilot=read('engine/johto_pilot_runtime.asm')
-    ids=active_ids(read('data/johto_stable_id_slots.asm')); require(ids.get(107)==223 and ids.get(103)==23 and set(ids)==set(range(240)) and set(ids.values())==set(range(240)),'all Gold and Crystal extension IDs independently active')
+    ids=active_ids(read('data/johto_stable_id_slots.asm')); require(ids.get(107)==223 and ids.get(103)==23 and set(ids)==set(range(244)) and set(ids.values())==set(range(244)),'all Gold and Crystal extension IDs independently active')
     require('NationalPark_Blocks:\nNationalParkBugContest_Blocks:\n\tINCBIN "maps/NationalPark.blk"' in (gold/'data/maps/blocks.asm').read_text(),'Gold shared block identity')
     layout=(gold/'maps/NationalPark.blk').read_bytes(); require(len(layout)==540 and all((root/f'maps/johto_pilot/NationalPark.{v}.blk').read_bytes()==layout for v in ('gold','runtime')),'540 exact shared blocks')
     g=GoldCollisionIndex(gold);cells=g.cells('NationalParkBugContest'); require(cells==g.cells('NationalPark') and len(cells)==2160,'identical Gold 40x54 collision')
@@ -37,7 +37,7 @@ def audit(root=ROOT, reference=None, overrides=None):
     src_warps=re.findall(r'warp_event\s+(\d+),\s*(\d+),\s*(\w+),\s*(\d+)',(gold/'maps/NationalParkBugContest.asm').read_text()); require(src_warps==[(str(x),str(y),E.removeprefix('JOHTO_').removesuffix('_LOCAL_ID') if i<2 else S.removeprefix('JOHTO_').removesuffix('_LOCAL_ID'),'1') for i,(y,x,_) in enumerate(ROWS)],'original exit ordinals')
     require(all(cells[x,y]['role']==('WARP_CARPET_RIGHT' if i<2 else 'WARP_CARPET_DOWN') for i,(y,x,_) in enumerate(ROWS)),'outward carpet roles')
     routes=registered_routes(pilot); expected={f'MAP_REGION_JOHTO,{K},{i},MAP_REGION_JOHTO,{E if i<2 else S}' for i in range(4)}
-    require(len(routes)==len(set(routes))==814 and {x for x in routes if K in x.split(',')}==expected,'outward only; no unauthorized contest ingress')
+    require(len(routes)==len(set(routes))==835 and {x for x in routes if K in x.split(',')}==expected,'outward only; no unauthorized contest ingress')
     for gate,ordinals in ((E,(0,1)),(S,(0,1))):
         require(all(f'MAP_REGION_JOHTO,{gate},{i},MAP_REGION_JOHTO,{P}' in routes for i in ordinals),'normal gate routes retained')
     require('db 4, 0, 0, JOHTO_REGISTERED_WARP_SELECTOR' in blocks and 'db 0, 3, 2, JOHTO_REGISTERED_WARP_SELECTOR' in blocks,'gate #1 arrival coordinates retained')

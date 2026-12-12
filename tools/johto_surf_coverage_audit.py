@@ -166,6 +166,9 @@ def read_active_maps(root: Path) -> list[dict]:
             for group, asset in re.findall(r'(?m)((?:^JohtoRuinsOfAlph\w+RoomRuntimeBlocks::\s*\n)+)\s*INCBIN\s+"(data/johto_alph_crystal_runtime/\w+Room\.blk)"', path.read_text()):
                 for label in re.findall(r'(\w+)::', group):
                     labels[label] = asset
+    center413 = root/'data/johto_pokecenter_2f_stage/runtime.asm'
+    if center413.is_file():
+        labels.update(dict(re.findall(r'(?m)^(Johto\w+RuntimeBlocks)::\s*INCBIN\s+"(data/johto_pokecenter_2f_stage/\w+\.gold\.blk)"',center413.read_text())))
     section = src.split('JohtoPilotSourceRecords::' , 1)[-1].split('JohtoPilotSourceRecordsEnd::', 1)[0]
     rows = re.findall(r'(?m)^\s*db\s+MAP_REGION_JOHTO\s*,\s*(JOHTO_\w+_LOCAL_ID)\s*,[^\n]*\n\s*dw\s+(\w+)', section)
     if len(rows) != count:

@@ -26,10 +26,10 @@ class MapNameSignPolicy408Tests(unittest.TestCase):
     def test_full_active_map_policy_audit(self):
         report = audit(ROOT)
         self.assertEqual(report['status'], 'PASS_STATIC_ONLY', report['errors'])
-        self.assertEqual(len(self.maps), 240)
+        self.assertEqual(len(self.maps), 244)
         self.assertEqual({r: sum(m['role'] == r for m in self.maps.values())
-                          for r in ('named', 'inherit', 'neutral')},
-                         {'named': 192, 'inherit': 27, 'neutral': 21})
+                          for r in ('named', 'inherit', 'neutral', 'dynamic_center')},
+                         {'named': 192, 'inherit': 27, 'neutral': 21, 'dynamic_center': 4})
 
     def test_every_residential_map_has_its_own_name_and_parent(self):
         residences = [m for m in self.maps.values() if any(token in m['id']
@@ -55,7 +55,7 @@ class MapNameSignPolicy408Tests(unittest.TestCase):
             self.assertEqual(self.maps[ident]['parent_map_id'], parent, ident)
 
     def test_all_twelve_pokecenters_inherit(self):
-        centers = [m for m in self.maps.values() if 'POKECENTER' in m['id']]
+        centers = [m for m in self.maps.values() if 'POKECENTER_1F' in m['id']]
         self.assertEqual(len(centers), 12)
         self.assertTrue(all(m['role'] == 'inherit' for m in centers))
 
@@ -125,6 +125,11 @@ class MapNameSignPolicy408Tests(unittest.TestCase):
             'data/johto_pilot_runtime_assets.asm',
             'constants/region_map_constants.asm',
             'constants/johto_fixed_map_ids.asm',
+            'data/johto_pokecenter_2f_stage/runtime.asm',
+            'data/johto_pokecenter_2f_stage/Pokecenter2F.gold.roles.bin',
+            'data/johto_pokecenter_2f_stage/TradeCenter.gold.roles.bin',
+            'data/johto_pokecenter_2f_stage/Colosseum.gold.roles.bin',
+            'data/johto_pokecenter_2f_stage/TimeCapsule.gold.roles.bin',
         )
         cases = (
             ('db JOHTO_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE_LOCAL_ID, JOHTO_LAKE_OF_RAGE_LOCAL_ID',

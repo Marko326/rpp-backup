@@ -3,6 +3,10 @@
 Source-level tests only; no ROM execution or RGBDS build.
 """
 from __future__ import annotations
+try:
+    from tools.johto_png_assets import read_asset
+except ImportError:
+    from johto_png_assets import read_asset
 import json, os, re
 from pathlib import Path
 from johto_alph_crystal_412a import ROOT, OUT, audit as audit_preflight
@@ -36,9 +40,9 @@ def parse_land(root, maps, test=False):
     vals={**DIRS,**{symbol(m):m['proposed_id'] for m in maps}}
     mem={}; addr=0x4000
     for n in NAMES:
-        b=(root/RUN/f'{n}.roles.bin').read_bytes();vals[f'JohtoAlph{n}Roles412B']=addr
+        b=read_asset(root/RUN/f'{n}.roles.bin');vals[f'JohtoAlph{n}Roles412B']=addr
         mem.update({addr+i:v for i,v in enumerate(b)});addr+=len(b)
-    b=(root/RUN/('open_unsolved.roles.bin' if test else 'closed_unsolved.roles.bin')).read_bytes();vals['JohtoAlphPuzzleRoles412C']=addr;mem.update({addr+i:v for i,v in enumerate(b)})
+    b=read_asset(root/RUN/('open_unsolved.roles.bin' if test else 'closed_unsolved.roles.bin'));vals['JohtoAlphPuzzleRoles412C']=addr;mem.update({addr+i:v for i,v in enumerate(b)})
     def execute(mid,x,y,direction,entry='JohtoAlphHiddenLand412B',warp=0,destination=0):
         r=dict.fromkeys('abcdehl',0); z=c=False; stack=[];pc=labels[entry]
         variables={'wCurLocalMapID':mid,'wXCoord':x,'wYCoord':y,'wPlayerDirection':direction,'wWarpedFromWhichWarp':warp,'wDestinationWarpID':destination}
@@ -80,15 +84,15 @@ def audit(root=ROOT,reference=None):
     root=Path(root);c=audit_preflight(root,reference);maps=c['proposed_maps_detail']
     read=lambda p:(root/p).read_text(); banks={b:read(RUN/f'bank{b}.asm') for b in ('6c','6d')};asm='\n'.join(banks.values())
     slot=active_ids(read('data/johto_stable_id_slots.asm'));fixed=read('constants/johto_fixed_map_ids.asm');pilot=read('engine/johto_pilot_runtime.asm');routes=registered_routes(pilot)
-    require(set(slot)==set(range(240)) and set(slot.values())==set(range(240)) and all(slot[i]==i for i in range(232,240)),'stable ID roster')
+    require(set(slot)==set(range(244)) and set(slot.values())==set(range(244)) and all(slot[i]==i for i in range(232,240)),'stable ID roster')
     expected={f"MAP_REGION_JOHTO,JOHTO_{a['from']}_LOCAL_ID,{a['source_index']},MAP_REGION_JOHTO,JOHTO_{a['target']}_LOCAL_ID" for a in c['routes'] if a['trigger_policy']!='ARRIVAL_ONLY'}
-    require(len(routes)==len(set(routes))==814 and {row for row in routes if any(symbol(m) in row.split(',') for m in maps)}==expected,'hidden route set')
+    require(len(routes)==len(set(routes))==835 and {row for row in routes if any(symbol(m) in row.split(',') for m in maps)}==expected,'hidden route set')
     hdesc=read('data/johto_header_descriptors.asm');rdesc=read('data/johto_pilot_runtime_assets.asm');sdesc=read('data/johto_pilot_source_resources.asm');main=read('main.asm');tiles=read('data/tileset_headers.asm');pal=read('color/loadpalettes.asm')
     for b in ('6c','6d'):
         require(f'BANK[${b.upper()}]\nINCLUDE "{RUN}/bank{b}.asm"' in main,'bank include '+b)
     for n in NAMES:
         for ext in ('blk','compact.bin','metatiles.bin','palette.asm','roles.bin'):
-            require((root/RUN/f'{n}.{ext}').read_bytes()==(root/STAGE/'candidate'/f'{n}.{ext}').read_bytes(),'runtime asset differs from verified original compaction '+n+'.'+ext)
+            require(read_asset(root/RUN/f'{n}.{ext}')==read_asset(root/STAGE/'candidate'/f'{n}.{ext}'),'runtime asset differs from verified original compaction '+n+'.'+ext)
         require(f'tileset JohtoAlph{n}Meta412B, JohtoAlph{n}GFX412B, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR' in tiles,'tileset header '+n)
         require(f'dw JohtoAlph{n}Palette412B\n' in pal and f'ASSERT BANK(JohtoAlph{n}Palette412B) == BANK(JohtoSilverHousePalette385C)' in main,'palette pointer bank '+n)
         require(f'dw JohtoHouseWarpTileIDs ; {tileset(n)}' in read('data/warp_tile_ids.asm'),'generic tile Warp must remain disabled '+n)
@@ -102,12 +106,13 @@ def audit(root=ROOT,reference=None):
         expected_obj=[(a['x'],a['y'],5 if a['trigger_policy']=='DOWN_ONLY' else a['target_index']) for a in c['routes'] if a['from']==m['symbol']]
         require(warp_objects(body,l+'Objects')==expected_obj,'object ordinals '+s)
         require(f'johto_map_profile 0, 8, MUSIC_DUNGEON2, 0 ; slot{232+i} {m["symbol"]}' in pilot,'map profile '+s)
-        require(f'cp {s}\n    jp z, .johtoRuins' in read('engine/overworld/map_name_sign.asm'),'sign dispatch '+s)
-    require('callab JohtoAlphHiddenLand412B' in read('engine/johto_land_collision_gateway_272.asm'),'collision gateway missing')
+        sign_target = '.johtoAlphWord413G' if s.endswith('_WORD_ROOM_LOCAL_ID') else '.johtoAlphItem413G'
+        require(f'cp {s}\n    jp z, {sign_target}' in read('engine/overworld/map_name_sign.asm'),'sign dispatch '+s)
+    require('callab JohtoCenterOrAlphLand413' in read('engine/johto_land_collision_gateway_272.asm') and 'callab JohtoAlphHiddenLand412B' in read('data/johto_pokecenter_2f_stage/runtime.asm'),'collision gateway missing')
     require('cp JOHTO_ALPH_ITEM_ROOM\n    jr nc, .afterSea376D' in read('color/vblank.asm'),'animation isolation missing')
     cpu=parse_land(root,maps);cases=0
     for m in maps:
-        w,h=m['width_blocks']*2,m['height_blocks']*2;grid=(root/RUN/f'{m["layout"]}.roles.bin').read_bytes();require(len(grid)==w*h and set(grid)<=set(range(4)),'role ABI')
+        w,h=m['width_blocks']*2,m['height_blocks']*2;grid=read_asset(root/RUN/f'{m["layout"]}.roles.bin');require(len(grid)==w*h and set(grid)<=set(range(4)),'role ABI')
         for y in range(h):
             for x in range(w):
                 for d,dx,dy in [(1,1,0),(2,-1,0),(4,0,1),(8,0,-1)]:
@@ -117,7 +122,7 @@ def audit(root=ROOT,reference=None):
         for x,y,d in ((255,0,1),(0,255,4),(w,0,2),(0,h,8),(0,0,0)):
             require(cpu(m['proposed_id'],x,y,d)==1,'invalid coordinate/direction accepted');cases+=1
     for test in (False,True):
-        cpu=parse_land(root,maps,test);grid=(root/RUN/('open_unsolved.roles.bin' if test else 'closed_unsolved.roles.bin')).read_bytes()
+        cpu=parse_land(root,maps,test);grid=read_asset(root/RUN/('open_unsolved.roles.bin' if test else 'closed_unsolved.roles.bin'))
         for y in range(10):
             for x in range(8):
                 for d,dx,dy in [(1,1,0),(2,-1,0),(4,0,1),(8,0,-1)]:
@@ -125,6 +130,6 @@ def audit(root=ROOT,reference=None):
                     if 0<=nx<8 and 0<=ny<10:
                         role=grid[ny*8+nx];expected=0 if role in (0,3) or role==4 and d==8 else 1
                     require(cpu(109,x,y,d,'JohtoAlphPuzzleLand412C')==expected,'puzzle role mismatch');cases+=1
-    return {'status':'PASS_STATIC_ONLY','registered_maps':240,'directional_routes':814,'new_hidden_rooms':8,'active_hidden_room_routes':24,'movement_cases':cases,'rom_built':False}
+    return {'status':'PASS_STATIC_ONLY','registered_maps':244,'directional_routes':835,'new_hidden_rooms':8,'active_hidden_room_routes':24,'movement_cases':cases,'rom_built':False}
 
 if __name__=='__main__':print(json.dumps(audit(reference=os.environ.get('RPP_MAP_REFERENCE_ROOT')),ensure_ascii=False,indent=2))

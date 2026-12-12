@@ -3352,6 +3352,50 @@
       "source_reference": "Crystal RUINS_OF_ALPH_HO_OH_WORD_ROOM; 409E/412A verified original layout and collision",
       "audit_test_file": "tools/tests/test_ref412b_alph_runtime.py",
       "audit_test_function": "test_live_412b"
+    },
+    {
+      "stable_id": 240,
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Original Gold stair/room door/carpet; 12 saved source anchors; TEST-only room doors",
+      "source_reference": "data/johto_pokecenter_2f_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref413b_pokecenter_runtime.py",
+      "audit_test_function": "test_center_2f_runtime",
+      "map": "JOHTO_POKECENTER_2F_LOCAL_ID"
+    },
+    {
+      "stable_id": 241,
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Original Gold stair/room door/carpet; 12 saved source anchors; TEST-only room doors",
+      "source_reference": "data/johto_pokecenter_2f_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref413b_pokecenter_runtime.py",
+      "audit_test_function": "test_center_2f_runtime",
+      "map": "JOHTO_TRADE_CENTER_LOCAL_ID"
+    },
+    {
+      "stable_id": 242,
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Original Gold stair/room door/carpet; 12 saved source anchors; TEST-only room doors",
+      "source_reference": "data/johto_pokecenter_2f_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref413b_pokecenter_runtime.py",
+      "audit_test_function": "test_center_2f_runtime",
+      "map": "JOHTO_COLOSSEUM_LOCAL_ID"
+    },
+    {
+      "stable_id": 243,
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "Original Gold stair/room door/carpet; 12 saved source anchors; TEST-only room doors",
+      "source_reference": "data/johto_pokecenter_2f_stage/source_contract.json",
+      "audit_test_file": "tools/tests/test_ref413b_pokecenter_runtime.py",
+      "audit_test_function": "test_center_2f_runtime",
+      "map": "JOHTO_TIME_CAPSULE_LOCAL_ID"
     }
   ],
   "approved_route_groups": [
@@ -7166,6 +7210,118 @@
           "to": "JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID"
         }
       ]
+    },
+    {
+      "name": "ref413b_center_2f",
+      "rows": [
+        {
+          "from": "JOHTO_OLIVINE_POKECENTER_1F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_POKECENTER_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_CIANWOOD_POKECENTER_1F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_POKECENTER_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_MAHOGANY_POKECENTER_1F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_POKECENTER_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_BLACKTHORN_POKECENTER_1F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_POKECENTER_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ROUTE_32_POKECENTER_1F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_POKECENTER_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_CHERRYGROVE_POKECENTER_1F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_POKECENTER_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_VIOLET_POKECENTER_1F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_POKECENTER_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_AZALEA_POKECENTER_1F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_POKECENTER_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_GOLDENROD_POKECENTER_1F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_POKECENTER_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_ECRUTEAK_POKECENTER_1F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_POKECENTER_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_SILVER_CAVE_POKECENTER_1F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_POKECENTER_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_POKECENTER_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_POKECENTER_2F_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_TRADE_CENTER_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TRADE_CENTER_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_POKECENTER_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TRADE_CENTER_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_POKECENTER_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_POKECENTER_2F_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_COLOSSEUM_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_COLOSSEUM_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_POKECENTER_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_COLOSSEUM_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_POKECENTER_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_POKECENTER_2F_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_TIME_CAPSULE_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIME_CAPSULE_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_POKECENTER_2F_LOCAL_ID"
+        },
+        {
+          "from": "JOHTO_TIME_CAPSULE_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_POKECENTER_2F_LOCAL_ID"
+        }
+      ],
+      "audit_test_file": "tools/tests/test_ref413b_pokecenter_runtime.py",
+      "audit_test_function": "test_center_2f_runtime"
     }
   ]
 }

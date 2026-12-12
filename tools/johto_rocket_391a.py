@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Gold Rocket geometry and callback-open source audit, not ROM emulation."""
+try:
+    from tools.johto_png_assets import read_asset
+except ImportError:
+    from johto_png_assets import read_asset
 import os,re,json
 from pathlib import Path
 from collections import defaultdict,deque
@@ -26,20 +30,20 @@ def audit(root=ROOT,reference=None):
     root=Path(root);st=root/STAGE;c=json.loads((st/'source_contract.json').read_text());maps=c['maps'];runtime=(st/'runtime.asm').read_text();pilot=(root/'engine/johto_pilot_runtime.asm').read_text()
     if reference:
         gold=Path(reference)/'gold'; m,g,a,b,_=extract_crystal_maps(gold,MAPS,ROLES,edition='gold');require(json.loads(json.dumps(m))==maps,'Gold map contract')
-        for n,v in b.items():require((st/n).read_bytes()==v,'Gold asset '+n)
+        for n,v in b.items():require(read_asset(st/n)==v,'Gold asset '+n)
         for k,n,i,t,w,h,_ in MAPS:
             if i in CHANGES:
                 x,y,v=CHANGES[i];require(re.search(rf'changeblock\s+{x},\s*{y},\s*\${v:02x}',(gold/'maps'/f'{n}.asm').read_text()),'original callback '+n)
         idx=GoldCollisionIndex(gold);require(idx.role_at('MahoganyTown',11,7)=='DOOR' and idx.role_at('MahoganyTown',11,8)=='FLOOR','Gold city doorway')
         require(re.search(r'warp_event\s+11,\s*7,\s*MAHOGANY_MART_1F,\s*1',(gold/'maps/MahoganyTown.asm').read_text()),'Gold city ordinal')
     require(c['roles']==list(ROLES),'role encoding');require(c['changes']=={str(k):list(v) for k,v in CHANGES.items()},'callback contract')
-    for n,d in c['assets'].items():require(sha((st/n).read_bytes())==d,'asset drift '+n)
+    for n,d in c['assets'].items():require(sha(read_asset(st/n))==d,'asset drift '+n)
     for t in ('traditional_house','facility','underground'):
-        require((st/(t+'.gold_96tiles.bin')).read_bytes()==strict_2bpp(Image.open(st/(t+'.gold_96tiles.png')),96),'2bpp '+t)
+        require(read_asset(st/(t+'.gold_96tiles.bin'))==strict_2bpp(Image.open(st/(t+'.gold_96tiles.png')),96),'2bpp '+t)
     for t,d in [('traditional_house','data/johto_tin_tower_stage'),('facility','data/johto_alph_stage')]:
         for suffix in ('.gold_96tiles.bin','.gold_metatiles.bin','.gold_palette_map.asm','.gold_collision.asm'):
-            require((st/(t+suffix)).read_bytes()==(root/d/(t+suffix)).read_bytes(),'shared atlas '+t+suffix)
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==240 and all(ids.get(i)==i+49 for k,n,i,*_ in MAPS),'active slots')
+            require(read_asset(st/(t+suffix))==read_asset(root/d/(t+suffix)),'shared atlas '+t+suffix)
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==244 and all(ids.get(i)==i+49 for k,n,i,*_ in MAPS),'active slots')
     expected={f'MAP_REGION_JOHTO,{sym(CITY)},2,MAP_REGION_JOHTO,{sym(MART)}'};grids={};dims={};active={};all_cells=set()
     fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();vert=(root/'data/johto_vertical_gate_runtime_314.asm').read_text()
     require(trace_arrival(pilot,vert,fixed,sym(CITY),11,7)==1,'city emergence');require(trace_arrival(pilot,vert,fixed,sym(CITY),15,13)==0,'preserve old center arrival')
@@ -47,11 +51,11 @@ def audit(root=ROOT,reference=None):
     cityobj=(root/'data/johto_east_runtime_300.asm').read_text().split('JohtoMahoganyRuntimeObjects::',1)[1].split('JohtoRoute42EcruteakGateTextPointers:',1)[0]
     require(obj(cityobj)[:3]==[(1,9,0),(13,15,0),(7,11,0)],'old city ordinals and new entrance')
     for k,n,i,t,w,h,_ in MAPS:
-        raw=(st/(n+'.gold.blk')).read_bytes();blocks=bytearray(raw)
+        raw=read_asset(st/(n+'.gold.blk'));blocks=bytearray(raw)
         if i in CHANGES:
-            x,y,v=CHANGES[i];blocks[y//2*w+x//2]=v;require((st/(n+'.runtime.blk')).read_bytes()==blocks,'callback-open layout '+n)
+            x,y,v=CHANGES[i];blocks[y//2*w+x//2]=v;require(read_asset(st/(n+'.runtime.blk'))==blocks,'callback-open layout '+n)
         coll=[tuple(p.strip() for p in r.split(',')) for r in re.findall(r'^\s*tilecoll\s+([^;\n]+)',(st/(t+'.gold_collision.asm')).read_text(),re.M)]
-        grid=[coll[blocks[y//2*w+x//2]][y%2*2+x%2] for y in range(h*2) for x in range(w*2)];require(bytes(ROLES.index(v) for v in grid)==(st/(n+'.runtime_roles.bin')).read_bytes(),'runtime role grid '+n)
+        grid=[coll[blocks[y//2*w+x//2]][y%2*2+x%2] for y in range(h*2) for x in range(w*2)];require(bytes(ROLES.index(v) for v in grid)==read_asset(st/(n+'.runtime_roles.bin')),'runtime role grid '+n)
         grids[k]=grid;dims[k]=(w*2,h*2);all_cells.update((k,x,y) for y in range(h*2) for x in range(w*2) if grid[y*w*2+x] in PASS)
         warps=maps[k]['warps'];body=runtime.split('Johto'+n+'RuntimeObjects::',1)[1].split('Johto'+n+'RuntimeRoles::',1)[0];require(obj(body)==[(v['y'],v['x'],2 if v['target']==CITY else v['target_ordinal']-1) for v in warps],'object ordinals '+n)
         coords=[]
@@ -64,7 +68,7 @@ def audit(root=ROOT,reference=None):
             tar=v['target'];dest=OUT if tar==CITY else (tar,maps[tar]['warps'][v['target_ordinal']-1]['x'],maps[tar]['warps'][v['target_ordinal']-1]['y']);active[(k,x,y)]=(role,dest)
             if role!='WARP_CARPET_DOWN':coords.append((x,y))
         mode=runtime.split(f'\n.mode{i}\n',1)[1].split('\n    ret\n',1)[0];require([(int(x),int(y)) for x,y in re.findall(r'ld a, \[wXCoord\]\s+cp (\d+)\s+jr nz, [^\n]+\s+ld a, \[wYCoord\]\s+cp (\d+)\s+jp z, \.warp',mode)]==coords,'mode exact '+n)
-    rr=registered_routes(pilot);interior={sym(k) for k,*_ in MAPS};require(len(rr)==len(set(rr))==814 and {r for r in rr if interior.intersection(r.split(','))}==expected and len(expected)==16,'route set')
+    rr=registered_routes(pilot);interior={sym(k) for k,*_ in MAPS};require(len(rr)==len(set(rr))==835 and {r for r in rr if interior.intersection(r.split(','))}==expected and len(expected)==16,'route set')
     require(active[('TEAM_ROCKET_BASE_B1F',5,15)]==('WARP_PANEL',('TEAM_ROCKET_BASE_B1F',25,2)) and ('TEAM_ROCKET_BASE_B1F',25,2) not in active,'panel direction')
     graph=defaultdict(set);graph[OUT].add((MART,3,7))
     for cell in all_cells:

@@ -180,9 +180,9 @@ def trace_arrival(pilot: str, vertical: str, ids_source: str, name: str, x: int,
                 memory = {'[wCurMap]': 252, '[wCurRegion]': 1,
                           '[wCurLocalMapID]': constants[name],
                           '[wXCoord]': x, '[wYCoord]': y}
-                if left not in regs or right not in memory and right not in constants and right not in ('0', 'D_DOWN', 'D_UP'):
+                if left not in regs or right not in memory and right not in constants and right not in regs and right not in ('0', 'D_DOWN', 'D_UP'):
                     raise ValueError(f'unsupported arrival load {arg}')
-                regs[left] = memory.get(right, constants.get(right, {'0': 0, 'D_DOWN': 1, 'D_UP': 2}.get(right)))
+                regs[left] = regs[right] if right in regs else memory.get(right, constants.get(right, {'0': 0, 'D_DOWN': 1, 'D_UP': 2}.get(right)))
             elif op == 'cp':
                 rhs = arg.strip()
                 if rhs.endswith(' + 1'):
@@ -214,7 +214,12 @@ def trace_arrival(pilot: str, vertical: str, ids_source: str, name: str, x: int,
                     raise ValueError(f'unmodeled arrival call {arg}')
                 run(*vertical_ids, depth=depth+1)
             elif op == 'callab':
-                if arg == 'JohtoSouthPortalArrivalStep' and south is not None:
+                if arg == 'JohtoCenterArrival413':
+                    # 413C: Gold LADDER stays; only hall service DOORs step down.
+                    # The helper itself is separately executed by the center audit.
+                    regs['e'] = int(name == 'JOHTO_POKECENTER_2F_LOCAL_ID'
+                                    and (x,y) in ((5,0),(9,0),(13,2)))
+                elif arg == 'JohtoSouthPortalArrivalStep' and south is not None:
                     run(*_asm(south, 'JohtoSouthPortalArrivalStep::', 'JohtoSouthPortalBeforeStep::'), depth=depth+1)
                 elif arg == 'JohtoWestPortalArrivalStep' and west is not None:
                     run(*_asm(west, 'JohtoWestPortalArrivalStep::', 'JohtoWestPortalCollisionExit::'), depth=depth+1)

@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Gold Cianwood live source, collision, and reciprocal door audit."""
+try:
+    from tools.johto_png_assets import read_asset
+except ImportError:
+    from johto_png_assets import read_asset
 import json,os,re
 from pathlib import Path
 from PIL import Image
@@ -21,7 +25,7 @@ def grid(root,rt,dispatch,k,n,i,t,w,h):
     d,e=divmod(int(m[2],16),256);require((d,e)==(2*w,2*h),'live DE width/height '+k)
     require(re.search(r'Johto'+n+r'RuntimeHeader::\s*\n\s*db '+SHARED[t][1]+r'\s*\n\s*db '+str(h)+', '+str(w)+r'\b',rt),'header H,W '+k)
     require(m[1]+':: INCBIN "'+str(STAGE/(n+'.gold_roles.bin'))+'"' in rt,'live INCBIN '+k)
-    raw=(root/STAGE/(n+'.gold_roles.bin')).read_bytes();require(len(raw)==d*e and all(v<len(ROLES) for v in raw),'grid byte count '+k)
+    raw=read_asset(root/STAGE/(n+'.gold_roles.bin'));require(len(raw)==d*e and all(v<len(ROLES) for v in raw),'grid byte count '+k)
     return d,e,tuple(ROLES[v] for v in raw)
 def exterior_objects(west):
     require(objects(west,'JohtoCianwoodRuntimeObjects')==OLD_CITY+[(y,x,a) for city,x,y,o,a in DOORS]+[(17,5,0)],'preserve center and gym ordinals; append exact Gold doors')
@@ -37,25 +41,25 @@ def warp_detector_bank(root, main):
 def audit(root=ROOT,reference=None):
     root=Path(root);warp_detector_bank(root,(root/'main.asm').read_text());st=root/STAGE;c=json.loads((st/'source_contract.json').read_text());rt=(st/'runtime.asm').read_text();maps=c['maps'];require(c['roles']==list(ROLES) and c['doors']==[list(d) if d else None for d in DOORS],'Gold contract')
     shared=(root/'data/johto_new_bark_stage/runtime.asm').read_text();dispatch=shared.split('JohtoNewBarkGrid397A:',1)[1].split('JohtoNewBarkTarget397A:',1)[0]
-    for n,v in c['source_hashes'].items():require(sha((st/n).read_bytes())==v,'asset '+n)
+    for n,v in c['source_hashes'].items():require(sha(read_asset(st/n))==v,'asset '+n)
     for t,(folder,_) in SHARED.items():
-        png=root/'data'/folder/(t+'.gold_96tiles.png');raw=png.with_suffix('.bin');encoded=strict_2bpp(Image.open(png),96) if png.exists() else raw.read_bytes()
+        png=root/'data'/folder/(t+'.gold_96tiles.png');raw=png.with_suffix('.bin');encoded=strict_2bpp(Image.open(png),96) if png.exists() else read_asset(raw)
         require(sha(encoded)==c['atlases'][t]['encoded_2bpp_sha256'],'atlas '+t)
-        if raw.exists():require(raw.read_bytes()==encoded,'runtime atlas '+t)
+        if raw.exists():require(read_asset(raw)==encoded,'runtime atlas '+t)
     if reference:
         gold=Path(reference);gold=gold/'gold' if (gold/'gold').is_dir() else gold
         orig,_,atlases,assets,_=extract_crystal_maps(gold,MAPS,ROLES,edition='gold');require(json.loads(json.dumps(orig))==maps and atlases==c['atlases'],'independent Gold maps/atlases')
         for n,v in assets.items():
-            if n.endswith(('.blk','_roles.bin')):require((st/n).read_bytes()==v,'independent map '+n)
-            elif n.endswith(('metatiles.bin','palette_map.asm','collision.asm')):require((root/'data'/SHARED[n.split('.')[0]][0]/n).read_bytes()==v,'independent atlas '+n)
+            if n.endswith(('.blk','_roles.bin')):require(read_asset(st/n)==v,'independent map '+n)
+            elif n.endswith(('metatiles.bin','palette_map.asm','collision.asm')):require(read_asset(root/'data'/SHARED[n.split('.')[0]][0]/n)==v,'independent atlas '+n)
         ix=GoldCollisionIndex(gold)
         for (k,*_),door in zip(MAPS,DOORS):
             if not door:continue
             city,x,y,o,a=door;n='CianwoodCity';source=(gold/f'maps/{n}.asm').read_text()
             require(re.search(rf'warp_event\s+{x},\s*{y},\s*{k},\s*{a+1}\b',source),'Gold exterior Warp '+k)
             require(ix.role_at(n,x,y)=='DOOR' and ix.role_at(n,x,y+1)=='FLOOR','Gold exterior door/landing '+k)
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==240 and all(ids.get(i)==212+j for j,(_,_,i,*_) in enumerate(MAPS)),'active roster')
-    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==814,'route inventory')
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==244 and all(ids.get(i)==212+j for j,(_,_,i,*_) in enumerate(MAPS)),'active roster')
+    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==835,'route inventory')
     sea=(root/'data/johto_west_sea_runtime_299.asm').read_text();exterior_objects(sea);west=(root/'data/johto_west_runtime_297.asm').read_text()
     table=(root/'data/johto_cherrygrove_stage/runtime.asm').read_text().rsplit('\n.doors\n',1)[1]
     for city in ('CIANWOOD_CITY',):
@@ -65,7 +69,7 @@ def audit(root=ROOT,reference=None):
     expected=set();cells=0;arrivals=0
     for (k,n,i,t,w,h,_),door in zip(MAPS,DOORS):
         d,e,g=grid(root,rt,dispatch,k,n,i,t,w,h);cells+=d*e
-        coll=[tuple(z.strip() for z in line.split(',')) for line in re.findall(r'^\s*tilecoll\s+([^;\n]+)',(root/'data'/SHARED[t][0]/(t+'.gold_collision.asm')).read_text(),re.M)];blk=(st/(n+'.gold.blk')).read_bytes();require(tuple(coll[blk[yy//2*w+xx//2]][2*(yy%2)+xx%2] for yy in range(e) for xx in range(d))==g,'decoded grid '+k)
+        coll=[tuple(z.strip() for z in line.split(',')) for line in re.findall(r'^\s*tilecoll\s+([^;\n]+)',(root/'data'/SHARED[t][0]/(t+'.gold_collision.asm')).read_text(),re.M)];blk=read_asset(st/(n+'.gold.blk'));require(tuple(coll[blk[yy//2*w+xx//2]][2*(yy%2)+xx%2] for yy in range(e) for xx in range(d))==g,'decoded grid '+k)
         for p,token in [('data/johto_header_descriptors.asm','Johto'+n+'RuntimeHeader'),('data/johto_pilot_runtime_assets.asm','Johto'+n+'RuntimeDescriptor'),('data/johto_pilot_source_resources.asm','Johto'+n+'RuntimeBlocks')]:require(token in (root/p).read_text(),'runtime binding '+k)
         if not door:continue
         city,x,y,o,a=door;city=sym(city)

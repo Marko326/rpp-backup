@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Freeze Gold/Crystal Indigo Plateau lobby resources; no live activation in 384A."""
+try:
+    from tools.johto_png_assets import read_asset
+except ImportError:
+    from johto_png_assets import read_asset
 from collections import Counter
 from pathlib import Path
 import argparse
@@ -39,10 +43,10 @@ def snapshot(reference):
         profile = one(rf'^\s*map\s+{NAME},\s*([^\n;]+)', (src/'data/maps/maps.asm').read_text()).strip()
         require(profile == 'TILESET_POKECENTER, INDOOR, LANDMARK_INDIGO_PLATEAU, MUSIC_INDIGO_PLATEAU, FALSE, PALETTE_DAY, FISHGROUP_SHORE', edition+' profile')
         layout_path = one(rf'^{NAME}_Blocks:\s*\n\s*INCBIN\s+"([^"]+)"', (src/'data/maps/blocks.asm').read_text())
-        layout = (src/layout_path).read_bytes()
-        coll = (src/'data/tilesets/pokecenter_collision.asm').read_bytes()
-        palette = (src/'gfx/tilesets/pokecenter_palette_map.asm').read_bytes()
-        meta = (src/'data/tilesets/pokecenter_metatiles.bin').read_bytes()
+        layout = read_asset(src/layout_path)
+        coll = read_asset(src/'data/tilesets/pokecenter_collision.asm')
+        palette = read_asset(src/'gfx/tilesets/pokecenter_palette_map.asm')
+        meta = read_asset(src/'data/tilesets/pokecenter_metatiles.bin')
         rows = [tuple(v.strip() for v in row.split(',')) for row in re.findall(r'^\s*tilecoll\s+([^;\n]+)', coll.decode(), re.M)]
         require(len(layout)==63 and len(meta)==64*16 and len(rows)==64 and all(len(row)==4 for row in rows), edition+' dimensions/resources')
         require(all(n<64 for n in layout) and rows[0]==('WALL',)*4, edition+' invalid block/border')
@@ -89,27 +93,28 @@ def snapshot(reference):
 
 def audit(root, reference=None):
     root=Path(root); stage=root/STAGE
-    raw=(stage/CONTRACT).read_bytes()
+    raw=read_asset(stage/CONTRACT)
     require(sha(raw)==CONTRACT_SHA,'frozen contract drift')
     c=json.loads(raw)
     for path,digest in c['assets'].items():
-        require(sha((stage/path).read_bytes())==digest,'resource drift: '+path)
+        require(sha(read_asset(stage/path))==digest,'resource drift: '+path)
     if reference:
         fresh,assets=snapshot(reference)
         require(contract_bytes(fresh)==raw,'independent reference differs')
         for path,b in assets.items():
-            require((stage/path).read_bytes()==b,'independent resource differs: '+path)
+            require(read_asset(stage/path)==b,'independent resource differs: '+path)
     fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()
     require(re.findall(rf'^DEF JOHTO_{SYMBOL}_LOCAL_ID EQU (\d+)',fixed,re.M)==['215'],'fixed ID drift')
     ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text())
-    require(ids.get(ID)==94 and len(ids)==240,'lobby active slot mismatch')
+    require(ids.get(ID)==94 and len(ids)==244,'lobby active slot mismatch')
     routes=registered_routes((root/'engine/johto_pilot_runtime.asm').read_text())
     lobby='JOHTO_'+SYMBOL+'_LOCAL_ID'; route='JOHTO_ROUTE_23_LOCAL_ID'
     expected={f'MAP_REGION_JOHTO,{src},{i},MAP_REGION_JOHTO,{dst}' for src,dst in ((lobby,route),(route,lobby)) for i in (0,1)}
     expected.add('MAP_REGION_JOHTO,{},3,MAP_REGION_JOHTO,{}'.format(lobby,'JOHTO_WILLS_ROOM_LOCAL_ID'))
     expected.add('MAP_REGION_JOHTO,{},0,MAP_REGION_JOHTO,{}'.format('JOHTO_WILLS_ROOM_LOCAL_ID',lobby))
+    expected.add(f'MAP_REGION_JOHTO,{lobby},2,MAP_REGION_JOHTO,JOHTO_POKECENTER_2F_LOCAL_ID')
     actual=[row for row in routes if lobby in row.split(',') or (row.split(',')[1]==route and row.split(',')[2] in ('0','1'))]
-    require(len(actual)==6 and set(actual)==expected,'lobby Warp mismatch')
+    require(len(actual)==7 and set(actual)==expected,'lobby Warp mismatch')
     includes=re.findall(r'^\s*(?:INCLUDE|INCBIN)\s+"(data/johto_indigo_plateau_stage/[^"\n]+)"',(root/'main.asm').read_text(),re.M)
     require(includes == [str(STAGE/'REF384B_runtime.asm')],'premature runtime include')
     return c

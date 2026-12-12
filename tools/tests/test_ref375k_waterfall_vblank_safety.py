@@ -2,6 +2,10 @@
 
 Source-level plus pure timing/bitplane models only. No ROM/emulator claim.
 """
+try:
+    from tools.johto_png_assets import read_asset
+except ImportError:
+    from johto_png_assets import read_asset
 from tools.rpp_version import version_at_least
 from pathlib import Path
 import re
@@ -287,7 +291,7 @@ class WaterfallSource:
 
 def waterfall_glyphs():
     gold = strict_2bpp(Image.open(ROOT/'gfx/tilesets/johto_dark_cave_violet_gold.png'), 96)[0x400:0x410]
-    crystal = (ROOT/'gfx/tilesets/johto_tohjo_falls.bin').read_bytes()[0x400:0x410]
+    crystal = read_asset(ROOT/'gfx/tilesets/johto_tohjo_falls.bin')[0x400:0x410]
     assert crystal == strict_2bpp(Image.open(ROOT/'gfx/tilesets/johto_tohjo_falls.png'), 96)[0x400:0x410]
     assert reduce(xor, gold) == 0x66 and reduce(xor, crystal) == 0x81
     return gold, crystal
@@ -295,7 +299,7 @@ def waterfall_glyphs():
 
 def glyph_for_map(ident):
     if ident == 202:
-        return (ROOT/'data/johto_silver_cave_stage/cave.gold_96tiles.bin').read_bytes()[0x400:0x410]
+        return read_asset(ROOT/'data/johto_silver_cave_stage/cave.gold_96tiles.bin')[0x400:0x410]
     return waterfall_glyphs()[ident == 205]
 
 
@@ -381,9 +385,9 @@ def test_380g_old_checksum_reproduces_reported_static_crystal_glyph():
 
 def test_380g_tohjo_animated_glyphs_are_only_native_water_cells():
     stage = ROOT/'data/johto_route27_stage'
-    blocks = (stage/'TohjoFalls.crystal.blk').read_bytes()
-    roles = (stage/'TohjoFalls.crystal_roles.bin').read_bytes()
-    metatiles = (ROOT/'gfx/blocksets/johto_tohjo_falls.bst').read_bytes()
+    blocks = read_asset(stage/'TohjoFalls.crystal.blk')
+    roles = read_asset(stage/'TohjoFalls.crystal_roles.bin')
+    metatiles = read_asset(ROOT/'gfx/blocksets/johto_tohjo_falls.bst')
     counts = {0x14: 0, 0x40: 0}
     for y in range(18):
         for x in range(30):
@@ -417,15 +421,15 @@ def test_380g_independent_crystal_cave_animation_schedule():
 
 def test_385e_native_silver_glyph_and_all_four_room_roles():
     stage = ROOT/'data/johto_silver_cave_stage'
-    gfx = (stage/'cave.gold_96tiles.bin').read_bytes()
+    gfx = read_asset(stage/'cave.gold_96tiles.bin')
     assert gfx == strict_2bpp(Image.open(stage/'cave.gold_96tiles.png'), 96)
     assert reduce(xor, gfx[0x400:0x410]) == 0x81
     assert glyph_for_map(202) == gfx[0x400:0x410]
-    metatiles = (stage/'cave.gold_metatiles.bin').read_bytes()
+    metatiles = read_asset(stage/'cave.gold_metatiles.bin')
     for name, width in [('SilverCaveRoom1',10), ('SilverCaveRoom2',15),
                         ('SilverCaveRoom3',10), ('SilverCaveItemRooms',10)]:
-        blocks = (stage/f'{name}.gold.blk').read_bytes()
-        roles = (stage/f'{name}.gold_roles.bin').read_bytes()
+        blocks = read_asset(stage/f'{name}.gold.blk')
+        roles = read_asset(stage/f'{name}.gold_roles.bin')
         counts = {0x14: 0, 0x40: 0}
         for i, role in enumerate(roles):
             y, x = divmod(i,width*2)

@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Gold gym resources and live route/arrival audit; no ROM execution."""
+try:
+    from tools.johto_png_assets import read_asset
+except ImportError:
+    from johto_png_assets import read_asset
 import io, json, os, re
 from pathlib import Path
 from collections import Counter, deque
@@ -42,7 +46,7 @@ def live_gym_grid(root, rt, k, name, width, height, expected_file):
     require(label=='Johto'+name+'RuntimeRoles','live grid role pointer '+k)
     binding=re.search(r'^'+re.escape(label)+r'::\s*INCBIN "([^"\n]+)"',rt,re.M)
     require(binding and binding[1]==str(STAGE/expected_file),'live grid resource '+k)
-    raw=(Path(root)/binding[1]).read_bytes()
+    raw=read_asset(Path(root)/binding[1])
     require(len(raw)==d*e and all(v<len(ROLES) for v in raw),'live grid byte count '+k)
     return d,e,[ROLES[v] for v in raw]
 
@@ -116,15 +120,15 @@ def audit(root=ROOT,reference=None):
     root=Path(root);st=root/STAGE;c=json.loads((st/'source_contract.json').read_text());m=c['maps'];rt=(st/'runtime.asm').read_text();pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text()
     require(c['roles']==list(ROLES) and set(map(tuple,c['dormant']))==DORMANT,'role and dormant contracts');require(set(map(tuple,c['omitted_original_events']))==OMITTED,'omitted Gold event contract')
     require(re.search(r'wWarpEntries::[^\n]*\n(?:;[^\n]*\n)*\s*ds 128\b',(root/'wram.asm').read_text()),'128-byte runtime Warp capacity')
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==240 and all(ids.get(i)==165+j for j,(_,_,i,*_) in enumerate(MAPS)),'stable slot inventory')
-    for n,d in c['assets'].items():require(sha((st/n).read_bytes())==d,'asset drift '+n)
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==244 and all(ids.get(i)==165+j for j,(_,_,i,*_) in enumerate(MAPS)),'stable slot inventory')
+    for n,d in c['assets'].items():require(sha(read_asset(st/n))==d,'asset drift '+n)
     if reference:
         gold=Path(reference)/'gold';orig,grids,atlases,assets,_=extract_crystal_maps(gold,MAPS,ROLES,edition='gold');require(json.loads(json.dumps(orig))==m,'independent original map contract')
         for n,raw in assets.items():
-            if n[0].isupper():require((st/n).read_bytes()==raw,'Gold map bytes '+n);continue
+            if n[0].isupper():require(read_asset(st/n)==raw,'Gold map bytes '+n);continue
             t=n.split('.')[0];folder='johto_sprout_tower_stage' if t=='tower' else 'johto_league_stage';p=root/'data'/folder/n
-            if n.endswith('.png'):require((p.parent/(t+'.gold_96tiles.bin')).read_bytes()==strict_2bpp(Image.open(io.BytesIO(raw)),96),'Gold runtime atlas '+t)
-            else:require(p.read_bytes()==raw,'Gold shared '+n)
+            if n.endswith('.png'):require(read_asset(p.parent/(t+'.gold_96tiles.bin'))==strict_2bpp(Image.open(io.BytesIO(raw)),96),'Gold runtime atlas '+t)
+            else:require(read_asset(p)==raw,'Gold shared '+n)
         idx=GoldCollisionIndex(gold)
         for k,v in c['city_doors'].items():
             x,y=v['x'],v['y'];require(idx.role_at(v['name'],x,y)=='DOOR' and idx.role_at(v['name'],x,y+1)=='FLOOR','Gold door '+k)
@@ -137,14 +141,14 @@ def audit(root=ROOT,reference=None):
         expected.add((sym(k),j,sym(v['gym'])))
     for k,n,i,t,w,h,_ in MAPS:
         folder='johto_sprout_tower_stage' if t=='tower' else 'johto_league_stage';coll=[tuple(x.strip() for x in line.split(',')) for line in re.findall(r'^\s*tilecoll\s+([^;\n]+)',(root/'data'/folder/(t+'.gold_collision.asm')).read_text(),re.M)]
-        blk=bytearray((st/(n+'.gold.blk')).read_bytes());decode=lambda b:[coll[b[y//2*w+x//2]][2*(y%2)+x%2] for y in range(2*h) for x in range(2*w)]
-        original=decode(blk);require(bytes(ROLES.index(v) for v in original)==(st/(n+'.gold_roles.bin')).read_bytes(),'original role grid '+n)
+        blk=bytearray(read_asset(st/(n+'.gold.blk')));decode=lambda b:[coll[b[y//2*w+x//2]][2*(y%2)+x%2] for y in range(2*h) for x in range(2*w)]
+        original=decode(blk);require(bytes(ROLES.index(v) for v in original)==read_asset(st/(n+'.gold_roles.bin')),'original role grid '+n)
         grid=original[:];actualfile=n+'.gold_roles.bin'
         if k=='ECRUTEAK_GYM':require(grid[46]=='PIT','unpaired pit');grid[46]='WALL';actualfile=n+'.runtime_roles.bin'
         if k=='BLACKTHORN_GYM_1F':
             for x,y,b in CHANGES:blk[y//2*w+x//2]=b
-            require(bytes(blk)==(st/(n+'.runtime.blk')).read_bytes(),'solved boulder map');grid=decode(blk);actualfile=n+'.runtime_roles.bin'
-        require(bytes(ROLES.index(v) for v in grid)==(st/actualfile).read_bytes(),'runtime role grid '+n);grids[k]=live_gym_grid(root,rt,k,n,w,h,actualfile);require(grids[k][2]==grid,'live grid role lookup '+n)
+            require(bytes(blk)==read_asset(st/(n+'.runtime.blk')),'solved boulder map');grid=decode(blk);actualfile=n+'.runtime_roles.bin'
+        require(bytes(ROLES.index(v) for v in grid)==read_asset(st/actualfile),'runtime role grid '+n);grids[k]=live_gym_grid(root,rt,k,n,w,h,actualfile);require(grids[k][2]==grid,'live grid role lookup '+n)
         stats.update(grid);want=[]
         for j,v in enumerate(m[k]['warps']):
             x,y,r,target=v['x'],v['y'],v['role'],v['target'];o=doors[target]['ordinal'] if target in doors else v['target_ordinal']-1
@@ -155,7 +159,7 @@ def audit(root=ROOT,reference=None):
             if (k,j) not in DORMANT:expected.add((sym(k),j-1 if k=='ECRUTEAK_GYM' and j>=8 else j,sym(target)));dest[k,j]=(target,o)
             else:require(r=='FLOOR','receiver must be floor')
         require(objects(rt,'Johto'+n+'RuntimeObjects')==want,'live object ordinals '+n)
-    rr=registered_routes(pilot);symbols={sym(k) for k,*_ in MAPS};require(len(rr)==len(set(rr))==814,'global routes');actual=set()
+    rr=registered_routes(pilot);symbols={sym(k) for k,*_ in MAPS};require(len(rr)==len(set(rr))==835,'global routes');actual=set()
     for row in rr:
         a,b,o,d,e=row.split(',')
         if b in symbols or e in symbols:require(a==d=='MAP_REGION_JOHTO','region');actual.add((b,int(o),e))

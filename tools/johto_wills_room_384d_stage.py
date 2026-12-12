@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Freeze Gold/Crystal Will's Room and model its native door states offline."""
+try:
+    from tools.johto_png_assets import read_asset
+except ImportError:
+    from johto_png_assets import read_asset
 import argparse
 from collections import Counter
 import json
@@ -68,10 +72,10 @@ def snapshot(reference):
         profile=one(r'^\s*map\s+WillsRoom,\s*([^\n;]+)',(src/'data/maps/maps.asm').read_text()).strip()
         require(profile==PROFILE,edition+' profile')
         layout_path=one(r'^WillsRoom_Blocks:\s*\n\s*INCBIN\s+"([^"]+)"',(src/'data/maps/blocks.asm').read_text())
-        layout=(src/layout_path).read_bytes()
-        coll=(src/'data/tilesets/elite_four_room_collision.asm').read_bytes()
-        meta=(src/'data/tilesets/elite_four_room_metatiles.bin').read_bytes()
-        pal=(src/'gfx/tilesets/elite_four_room_palette_map.asm').read_bytes()
+        layout=read_asset(src/layout_path)
+        coll=read_asset(src/'data/tilesets/elite_four_room_collision.asm')
+        meta=read_asset(src/'data/tilesets/elite_four_room_metatiles.bin')
+        pal=read_asset(src/'gfx/tilesets/elite_four_room_palette_map.asm')
         rows=[tuple(v.strip() for v in r.split(',')) for r in re.findall(r'^\s*tilecoll\s+([^;\n]+)',coll.decode(),re.M)]
         require(len(layout)==45 and len(rows)==64 and len(meta)==1024 and all(len(row)==4 for row in rows),edition+' layout/tileset size')
         require(max(layout)<64 and rows[0]==('WALL',)*4 and max(meta)<96,edition+' border/tile range')
@@ -117,20 +121,20 @@ def snapshot(reference):
 
 def audit(root=ROOT,reference=None):
     root=Path(root); stage=root/STAGE
-    raw=(stage/CONTRACT).read_bytes()
+    raw=read_asset(stage/CONTRACT)
     require(sha(raw)==CONTRACT_SHA,'frozen Will contract drift')
     c=json.loads(raw)
     for path,digest in c['assets'].items():
-        require(sha((stage/path).read_bytes())==digest,'Will resource drift: '+path)
+        require(sha(read_asset(stage/path))==digest,'Will resource drift: '+path)
     if reference:
         fresh,assets=snapshot(reference)
         require(contract_bytes(fresh)==raw,'independent Will reference differs')
         for path,b in assets.items():
-            require((stage/path).read_bytes()==b,'independent resource differs: '+path)
+            require(read_asset(stage/path)==b,'independent resource differs: '+path)
     for edition in ('gold','crystal'):
         for state,stats in c['editions'][edition]['states'].items():
-            grid=(stage/f'WillsRoom.{edition}.{state}_roles.bin').read_bytes()
-            masks=(stage/f'WillsRoom.{edition}.{state}_move_masks.bin').read_bytes()
+            grid=read_asset(stage/f'WillsRoom.{edition}.{state}_roles.bin')
+            masks=read_asset(stage/f'WillsRoom.{edition}.{state}_move_masks.bin')
             require(len(grid)==len(masks)==180 and all(v<3 for v in grid),'Will grid encoding')
             require(masks==masks_for(grid),'Will movement masks')
             seen=reachable(masks,(5,13))
@@ -138,9 +142,9 @@ def audit(root=ROOT,reference=None):
     fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()
     require(re.findall(r'^DEF JOHTO_WILLS_ROOM_LOCAL_ID EQU (\d+)',fixed,re.M)==['216'],'Will fixed ID drift')
     ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text())
-    require(len(ids)==240 and ids.get(215)==94 and ids.get(216)==95 and ids.get(217)==96,'Will/Koga active slot drift')
+    require(len(ids)==244 and ids.get(215)==94 and ids.get(216)==95 and ids.get(217)==96,'Will/Koga active slot drift')
     routes=registered_routes((root/'engine/johto_pilot_runtime.asm').read_text())
-    require(len(routes)==814 and len(set(routes))==814 and f'MAP_REGION_JOHTO,{LOBBY},3,MAP_REGION_JOHTO,{WILL}' in routes,'Will/Koga Warp drift')
+    require(len(routes)==835 and len(set(routes))==835 and f'MAP_REGION_JOHTO,{LOBBY},3,MAP_REGION_JOHTO,{WILL}' in routes,'Will/Koga Warp drift')
     main=(root/'main.asm').read_text()
     require(str(STAGE) not in main,'premature Will runtime include')
     return c

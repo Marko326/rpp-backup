@@ -1,4 +1,8 @@
 """Route23 Gold outdoor contract: reference and source tests, not CPU execution."""
+try:
+    from tools.johto_png_assets import read_asset
+except ImportError:
+    from johto_png_assets import read_asset
 from pathlib import Path
 import sys, os, json, hashlib, re
 import pytest
@@ -33,10 +37,10 @@ def check_routes(rows):
     assert len(actual)==len(expected) and set(actual)==expected
 
 def test_route23_live():
-    for path,digest in CONTRACT['assets'].items():assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==digest
+    for path,digest in CONTRACT['assets'].items():assert hashlib.sha256(read_asset(ROOT/path)).hexdigest()==digest
     assert active_ids((ROOT/'data/johto_stable_id_slots.asm').read_text())[214]==93
     check_routes(registered_routes((ROOT/'engine/johto_pilot_runtime.asm').read_text()))
-    g=(D/'Route23.gold_roles.bin').read_bytes();m=(D/'Route23.move_masks.bin').read_bytes();check_masks(g,m)
+    g=read_asset(D/'Route23.gold_roles.bin');m=read_asset(D/'Route23.move_masks.bin');check_masks(g,m)
     asm=(D/'REF383E_runtime.asm').read_text()
     assert 'db 5, 9, 0, JOHTO_REGISTERED_WARP_SELECTOR' in asm and 'db 5, 10, 1, JOHTO_REGISTERED_WARP_SELECTOR' in asm
     assert 'db 13, 9, 9, JOHTO_REGISTERED_WARP_SELECTOR' in asm and 'db 13, 10, 9, JOHTO_REGISTERED_WARP_SELECTOR' in asm
@@ -47,19 +51,19 @@ def test_independent_route23_reference():
     if not ref:pytest.skip('independent Gold/Crystal reference unavailable')
     for ed,c in CONTRACT['editions'].items():
         p=Path(ref)/ed
-        for name,digest in c['sha256'].items():assert hashlib.sha256((p/name).read_bytes()).hexdigest()==digest
-        assert (p/'maps/Route23.blk').read_bytes()==(D/'Route23.gold.blk').read_bytes()
-    gold=Path(ref)/'gold';layout=(D/'Route23.gold.blk').read_bytes()
+        for name,digest in c['sha256'].items():assert hashlib.sha256(read_asset(p/name)).hexdigest()==digest
+        assert read_asset(p/'maps/Route23.blk')==read_asset(D/'Route23.gold.blk')
+    gold=Path(ref)/'gold';layout=read_asset(D/'Route23.gold.blk')
     rows=[tuple(t.strip() for t in s.split(',')) for s in re.findall(r'^\s*tilecoll\s+([^;\n]+)',(gold/'data/tilesets/kanto_collision.asm').read_text(),re.M)]
-    assert bytes(CONTRACT['role_encoding'].index(rows[layout[y//2*10+x//2]][y%2*2+x%2]) for y in range(18) for x in range(20))==(D/'Route23.gold_roles.bin').read_bytes()
-    assert (gold/'data/tilesets/kanto_metatiles.bin').read_bytes()==(ROOT/'gfx/blocksets/johto_route23.bst').read_bytes()
-    assert strict_2bpp(Image.open(gold/'gfx/tilesets/kanto.png'),96)==(ROOT/'gfx/tilesets/johto_route23.bin').read_bytes()
+    assert bytes(CONTRACT['role_encoding'].index(rows[layout[y//2*10+x//2]][y%2*2+x%2]) for y in range(18) for x in range(20))==read_asset(D/'Route23.gold_roles.bin')
+    assert read_asset(gold/'data/tilesets/kanto_metatiles.bin')==read_asset(ROOT/'gfx/blocksets/johto_route23.bst')
+    assert strict_2bpp(Image.open(gold/'gfx/tilesets/kanto.png'),96)==read_asset(ROOT/'gfx/tilesets/johto_route23.bin')
 
 def test_reject_room_or_wrong_north_target():
     routes=registered_routes((ROOT/'engine/johto_pilot_runtime.asm').read_text())
     with pytest.raises(AssertionError):check_routes(routes+['MAP_REGION_JOHTO,JOHTO_ROUTE_23_LOCAL_ID,0,MAP_REGION_JOHTO,JOHTO_VICTORY_ROAD_LOCAL_ID'])
     with pytest.raises(AssertionError):check_routes([r for r in routes if r!='MAP_REGION_JOHTO,JOHTO_VICTORY_ROAD_LOCAL_ID,9,MAP_REGION_JOHTO,JOHTO_ROUTE_23_LOCAL_ID'])
-    g=(D/'Route23.gold_roles.bin').read_bytes();m=bytearray((D/'Route23.move_masks.bin').read_bytes());m[109]=4
+    g=read_asset(D/'Route23.gold_roles.bin');m=bytearray(read_asset(D/'Route23.move_masks.bin'));m[109]=4
     with pytest.raises(AssertionError):check_masks(g,m)
 
 def test_escape_entry_signature():
@@ -75,6 +79,6 @@ def test_escape_entry_signature():
         for code in (0,0xc0,0x80):
             w=(v&0x3f)|code
             assert w&0x3f==v&0x3f and w&0xc0==code
-    g=(D/'Route23.gold_roles.bin').read_bytes();m=(D/'Route23.move_masks.bin').read_bytes()
+    g=read_asset(D/'Route23.gold_roles.bin');m=read_asset(D/'Route23.move_masks.bin')
     for x in (9,10):
         assert g[12*20+x]==1 and m[12*20+x]&4 and m[12*20+x]&8
