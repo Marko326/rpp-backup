@@ -276,6 +276,11 @@ JohtoEscapeIsTarget374G::
     cp JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID + 1
     jp c, .allow
 .notRocket391A
+    cp JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID
+    jr c, .notHiddenAlph412C
+    cp JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID + 1
+    jp c, .allow
+.notHiddenAlph412C
     cp JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID
     jr c, .notAlph390A
     cp JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID + 1
@@ -359,6 +364,11 @@ JohtoEscapeAllowed374G::
     cp JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID + 1
     jp c, .allow
 .notRocket391A
+    cp JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID
+    jr c, .notHiddenAlph412C
+    cp JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID + 1
+    jp c, .allow
+.notHiddenAlph412C
     cp JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID
     jr c, .notAlph390A
     cp JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID + 1
@@ -479,6 +489,11 @@ JohtoEscapeApply374G::
     cp JOHTO_TEAM_ROCKET_BASE_B3F_LOCAL_ID + 1
     jp c, .rocket391A
 .notRocket391A
+    cp JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID
+    jr c, .notHiddenAlph412C
+    cp JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID + 1
+    jp c, .alphHidden412C
+.notHiddenAlph412C
     cp JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID
     jr c, .notAlph390A
     cp JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID + 1
@@ -632,6 +647,10 @@ JohtoEscapeApply374G::
     ld a, JOHTO_MAHOGANY_TOWN_LOCAL_ID
     jp .land
 
+.alphHidden412C
+    sub JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID
+    srl a
+    add JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID
 .alph390A
     ld hl, .alphData109390A
     cp JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID

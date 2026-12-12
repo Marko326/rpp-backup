@@ -4,7 +4,7 @@
 ; dispatcher (the Route31/Violet outdoor seam is preview-only; the gate uses
 ; registered Warps). Runtime blocks and headers remain separate in bank $43.
 ; Format: region (1), stable ID (1), width (1), height (1), source .blk ptr (2), ROM bank (1).
-DEF JOHTO_PILOT_SOURCE_COUNT EQU 232
+DEF JOHTO_PILOT_SOURCE_COUNT EQU 240
 DEF JOHTO_PILOT_SOURCE_RECORD_BYTES EQU 7
 DEF JOHTO_PILOT_SOURCE_CONNECTION_COUNT EQU 58
 DEF JOHTO_PILOT_CONNECTION_BYTES EQU 5
@@ -840,6 +840,30 @@ JohtoPilotSourceRecords::
     db MAP_REGION_JOHTO, JOHTO_BATTLE_TOWER_BATTLE_ROOM_LOCAL_ID, 4, 4
     dw JohtoBattleTowerBattleRoomRuntimeBlocks
     db BANK(JohtoBattleTowerBattleRoomRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID, 5, 4
+    dw JohtoRuinsOfAlphKabutoItemRoomRuntimeBlocks
+    db BANK(JohtoRuinsOfAlphKabutoItemRoomRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_KABUTO_WORD_ROOM_LOCAL_ID, 7, 10
+    dw JohtoRuinsOfAlphKabutoWordRoomRuntimeBlocks
+    db BANK(JohtoRuinsOfAlphKabutoWordRoomRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_OMANYTE_ITEM_ROOM_LOCAL_ID, 5, 4
+    dw JohtoRuinsOfAlphOmanyteItemRoomRuntimeBlocks
+    db BANK(JohtoRuinsOfAlphOmanyteItemRoomRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_OMANYTE_WORD_ROOM_LOCAL_ID, 8, 10
+    dw JohtoRuinsOfAlphOmanyteWordRoomRuntimeBlocks
+    db BANK(JohtoRuinsOfAlphOmanyteWordRoomRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM_LOCAL_ID, 5, 4
+    dw JohtoRuinsOfAlphAerodactylItemRoomRuntimeBlocks
+    db BANK(JohtoRuinsOfAlphAerodactylItemRoomRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_AERODACTYL_WORD_ROOM_LOCAL_ID, 7, 10
+    dw JohtoRuinsOfAlphAerodactylWordRoomRuntimeBlocks
+    db BANK(JohtoRuinsOfAlphAerodactylWordRoomRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_HO_OH_ITEM_ROOM_LOCAL_ID, 5, 4
+    dw JohtoRuinsOfAlphHoOhItemRoomRuntimeBlocks
+    db BANK(JohtoRuinsOfAlphHoOhItemRoomRuntimeBlocks)
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID, 12, 10
+    dw JohtoRuinsOfAlphHoOhWordRoomRuntimeBlocks
+    db BANK(JohtoRuinsOfAlphHoOhWordRoomRuntimeBlocks)
 JohtoPilotSourceRecordsEnd::
 ASSERT JohtoPilotSourceRecordsEnd - JohtoPilotSourceRecords == JOHTO_PILOT_SOURCE_COUNT * JOHTO_PILOT_SOURCE_RECORD_BYTES
 

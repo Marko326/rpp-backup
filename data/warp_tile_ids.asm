@@ -72,8 +72,14 @@ WarpTileIDPointers:
     dw JohtoHouseWarpTileIDs ; JOHTO_DEPT_ROOF_409A
     dw JohtoHouseWarpTileIDs ; JOHTO_BATTLE_TOWER_OUTSIDE
     dw JohtoHouseWarpTileIDs ; JOHTO_BATTLE_TOWER_LOBBY
+    dw JohtoHouseWarpTileIDs ; JOHTO_ALPH_ITEM_ROOM
+    dw JohtoHouseWarpTileIDs ; JOHTO_ALPH_KABUTO_WORD_ROOM
+    dw JohtoHouseWarpTileIDs ; JOHTO_ALPH_OMANYTE_WORD_ROOM
+    dw JohtoHouseWarpTileIDs ; JOHTO_ALPH_AERODACTYL_WORD_ROOM
+    dw JohtoHouseWarpTileIDs ; JOHTO_ALPH_HO_OH_WORD_ROOM
+    dw JohtoHouseWarpTileIDs ; JOHTO_ALPH_PUZZLE_ROOM
 WarpTileIDPointersEnd:
-ASSERT WarpTileIDPointersEnd - WarpTileIDPointers == (JOHTO_BATTLE_TOWER_LOBBY + 1) * 2
+ASSERT WarpTileIDPointersEnd - WarpTileIDPointers == (JOHTO_ALPH_PUZZLE_ROOM + 1) * 2
 OverworldWarpTileIDs:
 	db 27,88,$FF
 ForestGateWarpTileIDs:

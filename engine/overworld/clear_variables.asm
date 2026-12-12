@@ -163,7 +163,7 @@ ClearVariablesOnEnterMap:
     cp JOHTO_BATTLE_TOWER_OUTSIDE
     jp z, .arm380D
     cp JOHTO_BATTLE_TOWER_LOBBY
-    jp z, .arm380D
+    jp nc, .arm380D ; REF-412B appended static hidden-room tilesets
     cp JOHTO_DEPT_STORE
     jr z, .arm380D
     cp JOHTO_GOLDENROD_UNDERGROUND_GATE

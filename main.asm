@@ -3765,6 +3765,32 @@ INCLUDE "data/johto_battle_tower_stage/runtime/Lobby.palette.asm"
 ASSERT @ - JohtoTowerLobbyPalette410C == $60
 
 
+JohtoAlphItemRoomPalette412B::
+INCLUDE "data/johto_alph_crystal_runtime/ItemRoom.palette.asm"
+ASSERT @ - JohtoAlphItemRoomPalette412B == $60
+ASSERT BANK(JohtoAlphItemRoomPalette412B) == BANK(JohtoSilverHousePalette385C)
+JohtoAlphKabutoWordRoomPalette412B::
+INCLUDE "data/johto_alph_crystal_runtime/KabutoWordRoom.palette.asm"
+ASSERT @ - JohtoAlphKabutoWordRoomPalette412B == $60
+ASSERT BANK(JohtoAlphKabutoWordRoomPalette412B) == BANK(JohtoSilverHousePalette385C)
+JohtoAlphOmanyteWordRoomPalette412B::
+INCLUDE "data/johto_alph_crystal_runtime/OmanyteWordRoom.palette.asm"
+ASSERT @ - JohtoAlphOmanyteWordRoomPalette412B == $60
+ASSERT BANK(JohtoAlphOmanyteWordRoomPalette412B) == BANK(JohtoSilverHousePalette385C)
+JohtoAlphAerodactylWordRoomPalette412B::
+INCLUDE "data/johto_alph_crystal_runtime/AerodactylWordRoom.palette.asm"
+ASSERT @ - JohtoAlphAerodactylWordRoomPalette412B == $60
+ASSERT BANK(JohtoAlphAerodactylWordRoomPalette412B) == BANK(JohtoSilverHousePalette385C)
+JohtoAlphHoOhWordRoomPalette412B::
+INCLUDE "data/johto_alph_crystal_runtime/HoOhWordRoom.palette.asm"
+ASSERT @ - JohtoAlphHoOhWordRoomPalette412B == $60
+ASSERT BANK(JohtoAlphHoOhWordRoomPalette412B) == BANK(JohtoSilverHousePalette385C)
+
+JohtoAlphPuzzlePalette412C::
+INCLUDE "data/johto_alph_crystal_runtime/PuzzleStates.palette.asm"
+ASSERT @ - JohtoAlphPuzzlePalette412C == $60
+ASSERT BANK(JohtoAlphPuzzlePalette412C) == BANK(JohtoSilverHousePalette385C)
+
 SECTION "Johto native tower 387A", ROMX, BANK[$5D]
 JohtoTowerRuntimeStart387A::
 INCLUDE "data/johto_sprout_tower_stage/runtime.asm"
@@ -3873,3 +3899,9 @@ ASSERT @ - JohtoDeptRoofMeta409A == $400
 SECTION "Johto Battle Tower physical maps 410C", ROMX, BANK[$6B]
 INCLUDE "data/johto_battle_tower_stage/runtime/runtime.asm"
 INCLUDE "data/johto_vertical_gate_runtime_314.asm"
+
+SECTION "Johto Crystal Alph hidden rooms 412B bank 6C", ROMX, BANK[$6C]
+INCLUDE "data/johto_alph_crystal_runtime/bank6c.asm"
+
+SECTION "Johto Crystal Alph hidden rooms 412B bank 6D", ROMX, BANK[$6D]
+INCLUDE "data/johto_alph_crystal_runtime/bank6d.asm"

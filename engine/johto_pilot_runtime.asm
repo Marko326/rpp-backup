@@ -116,6 +116,14 @@ JohtoPilotResolveWarpDestination::
 ; src warp ordinal (zero-based), target region, target local ID. No wildcards.
 ; Do NOT enable an object warp until its target header, objects, destination
 ; warp index, bank, landing tile and reverse route have been verified.
+JohtoPilotResolveRegisteredWarp::
+    callab JohtoPilotResolveRegisteredWarp412C
+    ret
+
+; REF-412C: keep the entire route table and its resolver in one new bank.
+; BANK $41 was near capacity; the previous public entry remains in $41.
+PUSHS
+SECTION "Johto registered Warp routes and resolver 412C", ROMX, BANK[$6E]
 DEF JOHTO_REGISTERED_WARP_RECORD_BYTES EQU 5
 JohtoRegisteredWarpRoutes::
     ; P6-001: Cherrygrove Gold door (9,25) is the city's first enabled
@@ -971,12 +979,39 @@ JohtoRegisteredWarpRoutes::
     db MAP_REGION_JOHTO, JOHTO_BATTLE_TOWER_HALLWAY_LOCAL_ID, 5, MAP_REGION_JOHTO, JOHTO_BATTLE_TOWER_BATTLE_ROOM_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_BATTLE_TOWER_BATTLE_ROOM_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_BATTLE_TOWER_HALLWAY_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_BATTLE_TOWER_BATTLE_ROOM_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_BATTLE_TOWER_HALLWAY_LOCAL_ID
+    ; REF-412C: 4 TEST-only entrances, 8 return carpets, 12 one-way PITs.
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_AERODACTYL_WORD_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_AERODACTYL_WORD_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_AERODACTYL_WORD_ROOM_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_HO_OH_ITEM_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_HO_OH_ITEM_ROOM_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_HO_OH_ITEM_ROOM_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_HO_OH_ITEM_ROOM_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_HO_OH_ITEM_ROOM_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_KABUTO_WORD_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_KABUTO_WORD_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_KABUTO_WORD_ROOM_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_OMANYTE_ITEM_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_OMANYTE_ITEM_ROOM_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_OMANYTE_ITEM_ROOM_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_OMANYTE_ITEM_ROOM_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_OMANYTE_WORD_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_OMANYTE_ITEM_ROOM_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_OMANYTE_WORD_ROOM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_OMANYTE_WORD_ROOM_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID
 JohtoRegisteredWarpRoutesEnd::
 DEF JOHTO_REGISTERED_WARP_COUNT EQU (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) / JOHTO_REGISTERED_WARP_RECORD_BYTES
 ASSERT (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) % JOHTO_REGISTERED_WARP_RECORD_BYTES == 0
 ASSERT BANK(JohtoRegisteredWarpRoutes) == BANK(JohtoRegisteredWarpRoutesEnd)
+ASSERT BANK(JohtoRegisteredWarpRoutes) == BANK(JohtoPilotResolveRegisteredWarp412C)
+ASSERT JOHTO_REGISTERED_WARP_COUNT == 814
 
-JohtoPilotResolveRegisteredWarp::
+JohtoPilotResolveRegisteredWarp412C::
     ; Called only when hWarpDestinationMap = $FB. Source identity is still
     ; current; wLast* may already contain the outdoor return anchor.
     ld a, [wCurMap]
@@ -1119,7 +1154,9 @@ JohtoPilotResolveRegisteredWarp::
     pop bc
 .deptResolved394A
     push de
-    call GetJohtoActiveSlot
+    push bc ; preserve source stable ID
+    callab GetJohtoActiveSlot
+    pop bc
     ld a, e
     cp JOHTO_INVALID_ACTIVE_SLOT
     jp z, SoftReset
@@ -1272,6 +1309,8 @@ JohtoPilotResolveRegisteredWarp::
 .unlitSilver385D
     ld a, 12
     jp .storePalette349
+
+POPS ; restore BANK $41 before map profiles
 
 ; Physical region identity is resolved by the active stable-ID gate. Each
 ; active slot has ONE type/landmark/music descriptor: no ID-range guesses.
@@ -1516,6 +1555,14 @@ JohtoPilotMapProfiles::
     johto_map_profile 0, 28, MUSIC_CITIES1, 0 ; slot229 BattleTowerElevator
     johto_map_profile 0, 28, MUSIC_CITIES1, 0 ; slot230 BattleTowerHallway
     johto_map_profile 0, 28, MUSIC_CITIES1, 0 ; slot231 BattleTowerBattleRoom
+    johto_map_profile 0, 8, MUSIC_DUNGEON2, 0 ; slot232 RUINS_OF_ALPH_KABUTO_ITEM_ROOM
+    johto_map_profile 0, 8, MUSIC_DUNGEON2, 0 ; slot233 RUINS_OF_ALPH_KABUTO_WORD_ROOM
+    johto_map_profile 0, 8, MUSIC_DUNGEON2, 0 ; slot234 RUINS_OF_ALPH_OMANYTE_ITEM_ROOM
+    johto_map_profile 0, 8, MUSIC_DUNGEON2, 0 ; slot235 RUINS_OF_ALPH_OMANYTE_WORD_ROOM
+    johto_map_profile 0, 8, MUSIC_DUNGEON2, 0 ; slot236 RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM
+    johto_map_profile 0, 8, MUSIC_DUNGEON2, 0 ; slot237 RUINS_OF_ALPH_AERODACTYL_WORD_ROOM
+    johto_map_profile 0, 8, MUSIC_DUNGEON2, 0 ; slot238 RUINS_OF_ALPH_HO_OH_ITEM_ROOM
+    johto_map_profile 0, 8, MUSIC_DUNGEON2, 0 ; slot239 RUINS_OF_ALPH_HO_OH_WORD_ROOM
 JohtoPilotMapProfilesEnd::
 ASSERT JohtoPilotMapProfilesEnd - JohtoPilotMapProfiles == NUM_JOHTO_ACTIVE_MAPS * JOHTO_MAP_PROFILE_BYTES
 
@@ -2716,6 +2763,11 @@ JohtoPilotGateArrivalStep::
     ; Gold house DOOR $39; step out using the existing simulated DOWN step.
     ; Do not extend this to Route31's gate carpets or the cave interior.
     ld a, [wCurLocalMapID]
+    cp JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID
+    jr c, .notHidden412C
+    cp JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID + 1
+    ret c
+.notHidden412C
     cp JOHTO_NEW_BARK_LOCAL_ID
     jp z, .newBarkTownArrival397A
     cp JOHTO_CHERRYGROVE_LOCAL_ID
@@ -4551,6 +4603,11 @@ JohtoPilotGateDoorWarpMatched::
     cp MAP_REGION_JOHTO
     jp nz, .notMortarB1F374O
     ld a, [wCurLocalMapID]
+    cp JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID
+    jr c, .notHidden412C
+    cp JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID + 1
+    jp c, JohtoAlphHiddenMode412CGateway
+.notHidden412C
     cp JOHTO_NEW_BARK_LOCAL_ID
     jp z, JohtoNewBarkDoorAfterGateway397A
     cp JOHTO_CHERRYGROVE_LOCAL_ID
@@ -5294,6 +5351,11 @@ JohtoPilotGateExteriorCollisionAllowed::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID
+    jr c, .notHidden412C
+    cp JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID + 1
+    jp c, JohtoAlphHiddenCarpet412CGateway
+.notHidden412C
     cp JOHTO_ELMS_LAB_LOCAL_ID
     jr c, .notNewBarkExterior397A
     cp JOHTO_ELMS_HOUSE_LOCAL_ID + 1
@@ -5743,6 +5805,11 @@ JohtoPilotGateCollisionExitAllowed::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID
+    jr c, .notHidden412C
+    cp JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID + 1
+    jp c, JohtoAlphHiddenCarpet412CGateway
+.notHidden412C
     cp JOHTO_ELMS_LAB_LOCAL_ID
     jr c, .notNewBarkExit397A
     cp JOHTO_ELMS_HOUSE_LOCAL_ID + 1
@@ -6888,4 +6955,11 @@ JohtoNewBarkDoorBeforeGateway397A::
 
 JohtoNewBarkDoorAfterGateway397A::
     callab JohtoNewBarkDoorAfter397A
+    ret
+
+JohtoAlphHiddenMode412CGateway::
+    callab JohtoAlphHiddenMode412C
+    ret
+JohtoAlphHiddenCarpet412CGateway::
+    callab JohtoAlphHiddenCarpet412C
     ret

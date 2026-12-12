@@ -1345,6 +1345,22 @@ JohtoPilotTownMapEntries::
     dw JohtoPilotRoute40Name
     db 80, 36
     dw JohtoPilotRoute40Name
+    db 92, 84 ; slot232 Alph
+    dw JohtoPilotRuinsOfAlphName
+    db 92, 84 ; slot233 Alph
+    dw JohtoPilotRuinsOfAlphName
+    db 92, 84 ; slot234 Alph
+    dw JohtoPilotRuinsOfAlphName
+    db 92, 84 ; slot235 Alph
+    dw JohtoPilotRuinsOfAlphName
+    db 92, 84 ; slot236 Alph
+    dw JohtoPilotRuinsOfAlphName
+    db 92, 84 ; slot237 Alph
+    dw JohtoPilotRuinsOfAlphName
+    db 92, 84 ; slot238 Alph
+    dw JohtoPilotRuinsOfAlphName
+    db 92, 84 ; slot239 Alph
+    dw JohtoPilotRuinsOfAlphName
 JohtoPilotTownMapEntriesEnd::
 ASSERT JohtoPilotTownMapEntriesEnd - JohtoPilotTownMapEntries == NUM_JOHTO_ACTIVE_MAPS * 4
 
@@ -1533,6 +1549,14 @@ JohtoPilotTownMapBrowseIndexBySlot:
     db 28 ; BattleTowerElevator
     db 28 ; BattleTowerHallway
     db 28 ; BattleTowerBattleRoom
+    db 8 ; slot232 Alph
+    db 8 ; slot233 Alph
+    db 8 ; slot234 Alph
+    db 8 ; slot235 Alph
+    db 8 ; slot236 Alph
+    db 8 ; slot237 Alph
+    db 8 ; slot238 Alph
+    db 8 ; slot239 Alph
 JohtoPilotTownMapBrowseIndexBySlotEnd:
 ASSERT JohtoPilotTownMapBrowseIndexBySlotEnd - JohtoPilotTownMapBrowseIndexBySlot == NUM_JOHTO_ACTIVE_MAPS
 

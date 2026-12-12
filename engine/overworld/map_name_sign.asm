@@ -446,6 +446,22 @@ UpdateMapNameSign::
     jp z, .johtoAlphHoOh393C
     cp JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID
     jp z, .johtoAlphInner393C
+    cp JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID
+    jp z, .johtoRuins
+    cp JOHTO_RUINS_OF_ALPH_KABUTO_WORD_ROOM_LOCAL_ID
+    jp z, .johtoRuins
+    cp JOHTO_RUINS_OF_ALPH_OMANYTE_ITEM_ROOM_LOCAL_ID
+    jp z, .johtoRuins
+    cp JOHTO_RUINS_OF_ALPH_OMANYTE_WORD_ROOM_LOCAL_ID
+    jp z, .johtoRuins
+    cp JOHTO_RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM_LOCAL_ID
+    jp z, .johtoRuins
+    cp JOHTO_RUINS_OF_ALPH_AERODACTYL_WORD_ROOM_LOCAL_ID
+    jp z, .johtoRuins
+    cp JOHTO_RUINS_OF_ALPH_HO_OH_ITEM_ROOM_LOCAL_ID
+    jp z, .johtoRuins
+    cp JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID
+    jp z, .johtoRuins
 	cp JOHTO_RUINS_OF_ALPH_LOCAL_ID
 	jp z, .johtoRuins
 	cp JOHTO_ROUTE_36_LOCAL_ID

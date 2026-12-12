@@ -295,6 +295,11 @@ JohtoBurnedTowerMaybeFallWarp::
     cp MAP_REGION_JOHTO
     ret nz
     ld a, [wCurLocalMapID]
+    cp JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID
+    jr c, .notAlph412C
+    cp JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID + 1
+    jp c, .alph412C
+.notAlph412C
     cp JOHTO_ECRUTEAK_GYM_LOCAL_ID
     jp z, .gymEcruteak396A
     cp JOHTO_BLACKTHORN_GYM_2F_LOCAL_ID
@@ -371,6 +376,12 @@ JohtoBurnedTowerMaybeFallWarp::
     ; map loader, but skip the ordinary entry/exit door sound.
     ; Gold plays KINESIS/STRENGTH later during skyfall/landing, not here.
     jp PlaySilentMapChange369V
+.alph412C
+    callab JohtoAlphHiddenFall412C
+    ld a, e
+    and a
+    ret z
+    jp .fall
 
 ; EnterMap calls this banked dispatcher instead of EnterMapAnim directly.
 ; All non-pitfall maps retain the stock animation byte-for-byte.

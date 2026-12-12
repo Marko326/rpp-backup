@@ -115,6 +115,13 @@ LoadTilesetPalette:
     dw JohtoDeptRoofPalette409A
     dw JohtoTowerOutsidePalette410C
     dw JohtoTowerLobbyPalette410C
+    dw JohtoAlphItemRoomPalette412B
+    dw JohtoAlphKabutoWordRoomPalette412B
+    dw JohtoAlphOmanyteWordRoomPalette412B
+    dw JohtoAlphAerodactylWordRoomPalette412B
+    dw JohtoAlphHoOhWordRoomPalette412B
+    dw JohtoAlphPuzzlePalette412C
+
 .legacyAssignments385C
 	ld hl,$0000
 	cp $00

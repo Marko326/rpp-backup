@@ -870,6 +870,8 @@ GbcVBlankHook:
     jr z, .afterSea376D
     cp JOHTO_BATTLE_TOWER_LOBBY
     jr z, .afterSea376D
+    cp JOHTO_ALPH_ITEM_ROOM
+    jr nc, .afterSea376D ; REF-412B static hidden-room atlases
     call JohtoMtMortarAnimateCaveWater374M
     call JohtoSeaAnimationMap376D
     jr nz, .stockMovingBg376D

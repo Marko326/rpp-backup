@@ -281,14 +281,14 @@ JohtoHeaderDescriptors::
     db BANK(JohtoOlivineLighthouse6FRuntimeHeader)
     dw JohtoRuinsOfAlphResearchCenterRuntimeHeader
     db BANK(JohtoRuinsOfAlphResearchCenterRuntimeHeader)
-    dw JohtoRuinsOfAlphKabutoChamberRuntimeHeader
-    db BANK(JohtoRuinsOfAlphKabutoChamberRuntimeHeader)
-    dw JohtoRuinsOfAlphOmanyteChamberRuntimeHeader
-    db BANK(JohtoRuinsOfAlphOmanyteChamberRuntimeHeader)
-    dw JohtoRuinsOfAlphAerodactylChamberRuntimeHeader
-    db BANK(JohtoRuinsOfAlphAerodactylChamberRuntimeHeader)
-    dw JohtoRuinsOfAlphHoOhChamberRuntimeHeader
-    db BANK(JohtoRuinsOfAlphHoOhChamberRuntimeHeader)
+    dw JohtoRuinsOfAlphKabutoChamberCrystal412CHeader
+    db BANK(JohtoRuinsOfAlphKabutoChamberCrystal412CHeader)
+    dw JohtoRuinsOfAlphOmanyteChamberCrystal412CHeader
+    db BANK(JohtoRuinsOfAlphOmanyteChamberCrystal412CHeader)
+    dw JohtoRuinsOfAlphAerodactylChamberCrystal412CHeader
+    db BANK(JohtoRuinsOfAlphAerodactylChamberCrystal412CHeader)
+    dw JohtoRuinsOfAlphHoOhChamberCrystal412CHeader
+    db BANK(JohtoRuinsOfAlphHoOhChamberCrystal412CHeader)
     dw JohtoRuinsOfAlphInnerChamberRuntimeHeader
     db BANK(JohtoRuinsOfAlphInnerChamberRuntimeHeader)
     dw JohtoMahoganyMart1FRuntimeHeader
@@ -484,6 +484,22 @@ JohtoBlackthornGym1FHeaderDescriptor396D::
     db BANK(JohtoBattleTowerHallwayRuntimeHeader)
     dw JohtoBattleTowerBattleRoomRuntimeHeader
     db BANK(JohtoBattleTowerBattleRoomRuntimeHeader)
+    dw JohtoRuinsOfAlphKabutoItemRoomRuntimeHeader
+    db BANK(JohtoRuinsOfAlphKabutoItemRoomRuntimeHeader)
+    dw JohtoRuinsOfAlphKabutoWordRoomRuntimeHeader
+    db BANK(JohtoRuinsOfAlphKabutoWordRoomRuntimeHeader)
+    dw JohtoRuinsOfAlphOmanyteItemRoomRuntimeHeader
+    db BANK(JohtoRuinsOfAlphOmanyteItemRoomRuntimeHeader)
+    dw JohtoRuinsOfAlphOmanyteWordRoomRuntimeHeader
+    db BANK(JohtoRuinsOfAlphOmanyteWordRoomRuntimeHeader)
+    dw JohtoRuinsOfAlphAerodactylItemRoomRuntimeHeader
+    db BANK(JohtoRuinsOfAlphAerodactylItemRoomRuntimeHeader)
+    dw JohtoRuinsOfAlphAerodactylWordRoomRuntimeHeader
+    db BANK(JohtoRuinsOfAlphAerodactylWordRoomRuntimeHeader)
+    dw JohtoRuinsOfAlphHoOhItemRoomRuntimeHeader
+    db BANK(JohtoRuinsOfAlphHoOhItemRoomRuntimeHeader)
+    dw JohtoRuinsOfAlphHoOhWordRoomRuntimeHeader
+    db BANK(JohtoRuinsOfAlphHoOhWordRoomRuntimeHeader)
 JohtoHeaderDescriptorsEnd::
 ASSERT JohtoHeaderDescriptorsEnd - JohtoHeaderDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_HEADER_DESCRIPTOR_BYTES
 ASSERT JOHTO_HEADER_DESCRIPTOR_BYTES == 3

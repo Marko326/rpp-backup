@@ -7,7 +7,7 @@ ASSERT JOHTO_PILOT == 28
 ; P5-002 activates five source-audited outdoor maps; other stable IDs remain gated.
 ASSERT JOHTO_NEW_BARK_LOCAL_ID == 0
 ASSERT JOHTO_ROUTE_29_LOCAL_ID == 1
-ASSERT NUM_JOHTO_ACTIVE_MAPS == 232
+ASSERT NUM_JOHTO_ACTIVE_MAPS == 240 ; REF-412C: 232 + 8 Crystal hidden rooms
 
 JohtoPilot_GFX:: INCBIN "gfx/tilesets/johto.2bpp"
 JohtoPilot_Block:: INCBIN "gfx/blocksets/johto.bst"
@@ -611,21 +611,21 @@ JohtoRuinsOfAlphResearchCenterRuntimeDescriptor::
     dw JohtoRuinsOfAlphResearchCenterRuntimeBlocks
     db BANK(JohtoRuinsOfAlphResearchCenterRuntimeBlocks)
 JohtoRuinsOfAlphKabutoChamberRuntimeDescriptor::
-    db JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID, JOHTO_ALPH_RUINS, 4, 5
-    dw JohtoRuinsOfAlphKabutoChamberRuntimeBlocks
-    db BANK(JohtoRuinsOfAlphKabutoChamberRuntimeBlocks)
+    db JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID, JOHTO_ALPH_PUZZLE_ROOM, 4, 5
+    dw JohtoAlphPuzzleBlocks412C
+    db BANK(JohtoAlphPuzzleBlocks412C)
 JohtoRuinsOfAlphOmanyteChamberRuntimeDescriptor::
-    db JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID, JOHTO_ALPH_RUINS, 4, 5
-    dw JohtoRuinsOfAlphOmanyteChamberRuntimeBlocks
-    db BANK(JohtoRuinsOfAlphOmanyteChamberRuntimeBlocks)
+    db JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID, JOHTO_ALPH_PUZZLE_ROOM, 4, 5
+    dw JohtoAlphPuzzleBlocks412C
+    db BANK(JohtoAlphPuzzleBlocks412C)
 JohtoRuinsOfAlphAerodactylChamberRuntimeDescriptor::
-    db JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID, JOHTO_ALPH_RUINS, 4, 5
-    dw JohtoRuinsOfAlphAerodactylChamberRuntimeBlocks
-    db BANK(JohtoRuinsOfAlphAerodactylChamberRuntimeBlocks)
+    db JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID, JOHTO_ALPH_PUZZLE_ROOM, 4, 5
+    dw JohtoAlphPuzzleBlocks412C
+    db BANK(JohtoAlphPuzzleBlocks412C)
 JohtoRuinsOfAlphHoOhChamberRuntimeDescriptor::
-    db JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID, JOHTO_ALPH_RUINS, 4, 5
-    dw JohtoRuinsOfAlphHoOhChamberRuntimeBlocks
-    db BANK(JohtoRuinsOfAlphHoOhChamberRuntimeBlocks)
+    db JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID, JOHTO_ALPH_PUZZLE_ROOM, 4, 5
+    dw JohtoAlphPuzzleBlocks412C
+    db BANK(JohtoAlphPuzzleBlocks412C)
 JohtoRuinsOfAlphInnerChamberRuntimeDescriptor::
     db JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID, JOHTO_ALPH_RUINS, 10, 14
     dw JohtoRuinsOfAlphInnerChamberRuntimeBlocks
@@ -1014,6 +1014,38 @@ JohtoBattleTowerBattleRoomRuntimeDescriptor::
     db JOHTO_BATTLE_TOWER_BATTLE_ROOM_LOCAL_ID, JOHTO_BATTLE_TOWER_LOBBY, 4, 4
     dw JohtoBattleTowerBattleRoomRuntimeBlocks
     db BANK(JohtoBattleTowerBattleRoomRuntimeBlocks)
+JohtoRuinsOfAlphKabutoItemRoomRuntimeDescriptor::
+    db JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID, JOHTO_ALPH_ITEM_ROOM, 4, 5
+    dw JohtoRuinsOfAlphKabutoItemRoomRuntimeBlocks
+    db BANK(JohtoRuinsOfAlphKabutoItemRoomRuntimeBlocks)
+JohtoRuinsOfAlphKabutoWordRoomRuntimeDescriptor::
+    db JOHTO_RUINS_OF_ALPH_KABUTO_WORD_ROOM_LOCAL_ID, JOHTO_ALPH_KABUTO_WORD_ROOM, 10, 7
+    dw JohtoRuinsOfAlphKabutoWordRoomRuntimeBlocks
+    db BANK(JohtoRuinsOfAlphKabutoWordRoomRuntimeBlocks)
+JohtoRuinsOfAlphOmanyteItemRoomRuntimeDescriptor::
+    db JOHTO_RUINS_OF_ALPH_OMANYTE_ITEM_ROOM_LOCAL_ID, JOHTO_ALPH_ITEM_ROOM, 4, 5
+    dw JohtoRuinsOfAlphOmanyteItemRoomRuntimeBlocks
+    db BANK(JohtoRuinsOfAlphOmanyteItemRoomRuntimeBlocks)
+JohtoRuinsOfAlphOmanyteWordRoomRuntimeDescriptor::
+    db JOHTO_RUINS_OF_ALPH_OMANYTE_WORD_ROOM_LOCAL_ID, JOHTO_ALPH_OMANYTE_WORD_ROOM, 10, 8
+    dw JohtoRuinsOfAlphOmanyteWordRoomRuntimeBlocks
+    db BANK(JohtoRuinsOfAlphOmanyteWordRoomRuntimeBlocks)
+JohtoRuinsOfAlphAerodactylItemRoomRuntimeDescriptor::
+    db JOHTO_RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM_LOCAL_ID, JOHTO_ALPH_ITEM_ROOM, 4, 5
+    dw JohtoRuinsOfAlphAerodactylItemRoomRuntimeBlocks
+    db BANK(JohtoRuinsOfAlphAerodactylItemRoomRuntimeBlocks)
+JohtoRuinsOfAlphAerodactylWordRoomRuntimeDescriptor::
+    db JOHTO_RUINS_OF_ALPH_AERODACTYL_WORD_ROOM_LOCAL_ID, JOHTO_ALPH_AERODACTYL_WORD_ROOM, 10, 7
+    dw JohtoRuinsOfAlphAerodactylWordRoomRuntimeBlocks
+    db BANK(JohtoRuinsOfAlphAerodactylWordRoomRuntimeBlocks)
+JohtoRuinsOfAlphHoOhItemRoomRuntimeDescriptor::
+    db JOHTO_RUINS_OF_ALPH_HO_OH_ITEM_ROOM_LOCAL_ID, JOHTO_ALPH_ITEM_ROOM, 4, 5
+    dw JohtoRuinsOfAlphHoOhItemRoomRuntimeBlocks
+    db BANK(JohtoRuinsOfAlphHoOhItemRoomRuntimeBlocks)
+JohtoRuinsOfAlphHoOhWordRoomRuntimeDescriptor::
+    db JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID, JOHTO_ALPH_HO_OH_WORD_ROOM, 10, 12
+    dw JohtoRuinsOfAlphHoOhWordRoomRuntimeBlocks
+    db BANK(JohtoRuinsOfAlphHoOhWordRoomRuntimeBlocks)
 JohtoPilotRuntimeResourceDescriptorsEnd::
 ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_PILOT_RUNTIME_RECORD_SIZE
 
@@ -1022,6 +1054,25 @@ ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescri
 ; A/flags are not outputs through callab; this does NOT activate a map.
 JohtoPilotGetRuntimeResourceDescriptor::
     ld a, e
+    cp JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID
+    jr c, .old412B
+    cp JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID + 1
+    jr nc, .old412B
+    sub JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID
+    push bc
+    ld c, a
+    add a, a
+    add a, a
+    add a, a
+    sub c ; seven bytes per record
+    ld l, a
+    ld h, 0
+    ld bc, JohtoRuinsOfAlphKabutoItemRoomRuntimeDescriptor
+    add hl, bc
+    pop bc
+    ld d, BANK(JohtoRuinsOfAlphKabutoItemRoomRuntimeDescriptor)
+    ret
+.old412B
     cp JOHTO_ROUTE_40_BATTLE_TOWER_GATE_LOCAL_ID
     jp z, .towerGate410C
     cp JOHTO_BATTLE_TOWER_OUTSIDE_LOCAL_ID

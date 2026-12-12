@@ -268,7 +268,25 @@ JohtoAlphMode390A::
     ld e, 1 ; no step warp on carpet or dormant puzzle records
     ld a, [wCurLocalMapID]
     cp JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID
+    jr z, .inner390A
+IF DEF(BATTLE_TEST_BUILD)
+    cp JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID
+    ret c
+    cp JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID + 1
+    ret nc
+    ld a, [wYCoord]
+    and a
     ret nz
+    ld a, [wXCoord]
+    cp 4
+    ret nz
+    ld a, [wPlayerDirection]
+    cp PLAYER_DIR_UP
+    ret nz
+    ld e, 2 ; TEST only: north step into the open Crystal wall
+ENDC
+    ret
+.inner390A
     ld a, [wXCoord]
     cp 10
     ret nz
