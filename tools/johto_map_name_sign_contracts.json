@@ -1628,6 +1628,62 @@
       "role": "neutral",
       "town_map_name": "Route 40",
       "neutral_reason": "Same Battle Tower interior landmark; preserve prior sign identity."
+    },
+    {
+      "id": "JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID",
+      "role": "named",
+      "name": "Ruins Of Alph",
+      "town_map_name": "Ruins Of Alph",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_RUINS_OF_ALPH_KABUTO_WORD_ROOM_LOCAL_ID",
+      "role": "named",
+      "name": "Ruins Of Alph",
+      "town_map_name": "Ruins Of Alph",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_RUINS_OF_ALPH_OMANYTE_ITEM_ROOM_LOCAL_ID",
+      "role": "named",
+      "name": "Ruins Of Alph",
+      "town_map_name": "Ruins Of Alph",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_RUINS_OF_ALPH_OMANYTE_WORD_ROOM_LOCAL_ID",
+      "role": "named",
+      "name": "Ruins Of Alph",
+      "town_map_name": "Ruins Of Alph",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM_LOCAL_ID",
+      "role": "named",
+      "name": "Ruins Of Alph",
+      "town_map_name": "Ruins Of Alph",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_RUINS_OF_ALPH_AERODACTYL_WORD_ROOM_LOCAL_ID",
+      "role": "named",
+      "name": "Ruins Of Alph",
+      "town_map_name": "Ruins Of Alph",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_RUINS_OF_ALPH_HO_OH_ITEM_ROOM_LOCAL_ID",
+      "role": "named",
+      "name": "Ruins Of Alph",
+      "town_map_name": "Ruins Of Alph",
+      "floor_tag": "0"
+    },
+    {
+      "id": "JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID",
+      "role": "named",
+      "name": "Ruins Of Alph",
+      "town_map_name": "Ruins Of Alph",
+      "floor_tag": "0"
     }
   ]
 }

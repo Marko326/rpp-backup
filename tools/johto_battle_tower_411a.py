@@ -72,7 +72,7 @@ def audit(root=ROOT,reference=None):
     for tag in used_tags:
         i=LABELS.index(tag);need([list(v) for v in bands[sets[idx*8+i]]]==rgb[SOURCE[i]],'Crystal RGB '+tag)
     pilot=read('engine/johto_pilot_runtime.asm');vert=read('data/johto_vertical_gate_runtime_314.asm');syms=read('constants/johto_fixed_map_ids.asm')+read('constants/region_map_constants.asm');rt=read(ST/'runtime.asm'); land=read('engine/johto_land_collision_gateway_272.asm'); ids=active_ids(read('data/johto_stable_id_slots.asm'));routes=registered_routes(pilot)
-    need(len(ids)==232 and all(ids.get(i)==i for i in range(226,232)),'stable map registration');need(len(routes)==len(set(routes))==790,'route count')
+    need(len(ids)==240 and all(ids.get(i)==i for i in range(226,232)),'stable map registration');need(len(routes)==len(set(routes))==814,'route count')
     guard=read('color/vblank.asm').split('\n.worldAnimation382A\n',1)[1].split('call JohtoMtMortarAnimateCaveWater374M',1)[0];need('cp JOHTO_BATTLE_TOWER_LOBBY\n    jr z, .afterSea376D' in guard,'indoor animation guard')
     src_records=read('data/johto_pilot_source_resources.asm');runtime_records=read('data/johto_pilot_runtime_assets.asm');header_records=read('data/johto_header_descriptors.asm')
     used=set(); grids={}; count=0; original_rows={}
@@ -137,6 +137,6 @@ def audit(root=ROOT,reference=None):
             data=blob(ST/(n+'.crystal.blk'));need(data==out[n+'.blk'],'original blk '+n)
             for v in set(data)|{0}:
                 for a,b in zip(meta[v*16:v*16+16],sm[v*16:v*16+16]):need(keys[a]==(sg[b*16:b*16+16],sp[b]),'exact tile art/tag '+n+str(v))
-    return dict(status='PASS_STATIC_REFERENCE' if reference else 'PASS_STATIC_ONLY',reference_replayed=bool(reference),maps=232,warps=790,indoor_maps=4,indoor_slots=87,indoor_warps=count,added_warps=11,original_event_positions=True if reference else None,rom_built=False)
+    return dict(status='PASS_STATIC_REFERENCE' if reference else 'PASS_STATIC_ONLY',reference_replayed=bool(reference),maps=240,warps=814,indoor_maps=4,indoor_slots=87,indoor_warps=count,added_warps=11,original_event_positions=True if reference else None,rom_built=False)
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--project',type=Path,default=ROOT);p.add_argument('--reference',type=Path,default=os.environ.get('RPP_MAP_REFERENCE_ROOT'));a=p.parse_args();print(json.dumps(audit(a.project,a.reference),indent=2))

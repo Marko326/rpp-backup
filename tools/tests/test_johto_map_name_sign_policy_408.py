@@ -26,10 +26,10 @@ class MapNameSignPolicy408Tests(unittest.TestCase):
     def test_full_active_map_policy_audit(self):
         report = audit(ROOT)
         self.assertEqual(report['status'], 'PASS_STATIC_ONLY', report['errors'])
-        self.assertEqual(len(self.maps), 226)
+        self.assertEqual(len(self.maps), 240)
         self.assertEqual({r: sum(m['role'] == r for m in self.maps.values())
                           for r in ('named', 'inherit', 'neutral')},
-                         {'named': 182, 'inherit': 27, 'neutral': 17})
+                         {'named': 192, 'inherit': 27, 'neutral': 21})
 
     def test_every_residential_map_has_its_own_name_and_parent(self):
         residences = [m for m in self.maps.values() if any(token in m['id']

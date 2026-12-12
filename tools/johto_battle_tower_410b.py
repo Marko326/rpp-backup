@@ -208,7 +208,7 @@ def audit(root=ROOT,reference=None):
     require(len(report['route40']['changes'])==13 and report['route40']['water_cells']==466,'route contract')
     if reference:
         r,_=build(root,reference);require(r==report,'reference replay mismatch')
-    return {'slots':89,'phases':5,'transitions':len(report['transitions']),'route_changes':13,'reference_replayed':bool(reference),'active':232,'warps':790}
+    return {'slots':89,'phases':5,'transitions':len(report['transitions']),'route_changes':13,'reference_replayed':bool(reference),'active':240,'warps':814}
 
 
 def main():

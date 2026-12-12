@@ -30,8 +30,8 @@ def test_current_activation_and_high_risk_arrivals_pass():
     result = audit(ROOT)
     assert result['status'] == 'PASS_SOURCE_ONLY', result['errors']
     assert result['passed'] >= 55
-    assert len(registered_routes((ROOT/PILOT).read_text())) == 768
-    assert len(active_ids((ROOT/ROSTER).read_text())) == 226
+    assert len(registered_routes((ROOT/PILOT).read_text())) == 814
+    assert len(active_ids((ROOT/ROSTER).read_text())) == 240
 
 
 def test_removing_real_bike_public_entry_fails():

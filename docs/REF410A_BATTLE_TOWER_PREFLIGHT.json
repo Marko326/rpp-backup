@@ -104,16 +104,16 @@
     }
   },
   "live_sha256": {
-    "maps/johto_pilot/Route40.runtime.blk": "501f3d1cd0fb2947510624dc1a923923b0802981112491502529d202559b189d",
-    "maps/johto_pilot/Route40.roles.bin": "ac6724784fb58f5bcb66ee646a2b95dacba71d594698dd292599254ac7cbea4b",
-    "data/johto_west_sea_runtime_299.asm": "651435e32b11a05adf29371a788cfbf8b88a709e3894864260ec5caff5d71306",
-    "data/johto_west_runtime_297.asm": "7e63cd6b4dad9c3eb7191a86e2f71cef67cde0d7e7d578eb1cb0f154509aa508",
-    "engine/johto_pilot_runtime.asm": "fee3697ccf6df97e5c4a6cf34fa5cf4e37c3b51f0b419a3e0f1c4bdbab6c668d",
-    "constants/johto_fixed_map_ids.asm": "0e77c440f04b10535717f7ae5d3896b987169001f1315f7cdf4887f8be622e57",
-    "data/johto_stable_id_slots.asm": "51744167260e0c684e506b2f32e1f5af1041e5bb1877ecca8462f5f17ad83e18",
-    "home/overworld.asm": "7be96a6f1190327b5a26873276db4526d151da9220e9147f2a35af4fb7f1b0b0",
     "color/data/map_palette_assignments.asm": "8c1a04f0a74c2551afd3de62d19c410df26e887165f2da76fdbd544009563fcd",
-    "data/tileset_headers.asm": "be2e9b39d1ca4747e2b40ac47bd67a03e251fa6efe64aa9e9d8c4dc9d62d594b"
+    "constants/johto_fixed_map_ids.asm": "c3d3460cb4f08bc018dba082b3c49f96758bfbd17da11cf245846e9133a125af",
+    "data/johto_stable_id_slots.asm": "746c4fe985190738cb44769eda3131c3e40e1ad356316085f6ce2bba6382cad5",
+    "data/johto_west_runtime_297.asm": "7e63cd6b4dad9c3eb7191a86e2f71cef67cde0d7e7d578eb1cb0f154509aa508",
+    "data/johto_west_sea_runtime_299.asm": "651435e32b11a05adf29371a788cfbf8b88a709e3894864260ec5caff5d71306",
+    "data/tileset_headers.asm": "1004696f0ad0e7df561451e0289cc908747e5952b611670be84eb18078701c6c",
+    "engine/johto_pilot_runtime.asm": "3c65500ce17be878cf0e1797af14ee26542dea659cd9f9a766fbe3edeca01238",
+    "home/overworld.asm": "7be96a6f1190327b5a26873276db4526d151da9220e9147f2a35af4fb7f1b0b0",
+    "maps/johto_pilot/Route40.roles.bin": "ac6724784fb58f5bcb66ee646a2b95dacba71d594698dd292599254ac7cbea4b",
+    "maps/johto_pilot/Route40.runtime.blk": "501f3d1cd0fb2947510624dc1a923923b0802981112491502529d202559b189d"
   },
   "maps": {
     "BATTLE_TOWER_1F": {

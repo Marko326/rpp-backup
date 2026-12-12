@@ -24,6 +24,15 @@ from johto_surf_coverage_audit import read_active_maps
 # blockset rather than blindly copying Gold's numeric border block $05.
 REVIEWED_REMAP = {'Route40BattleTowerGate': ('JOHTO_GATE', 0x0d), 'BattleTowerOutside': ('JOHTO_BATTLE_TOWER_OUTSIDE', 5), 'BattleTower1F': ('JOHTO_BATTLE_TOWER_LOBBY', 0), 'BattleTowerElevator': ('JOHTO_BATTLE_TOWER_LOBBY', 0), 'BattleTowerHallway': ('JOHTO_BATTLE_TOWER_LOBBY', 0), 'BattleTowerBattleRoom': ('JOHTO_BATTLE_TOWER_LOBBY', 0), 'PokeSeersHouse': ('JOHTO_SILVER_HOUSE', 0), 'GoldenrodDeptStoreRoof': ('JOHTO_DEPT_ROOF_409A', 0x24), 'GoldenrodDeptStore6F': ('JOHTO_DEPT_6F_409A', 0x00), 'TohjoFalls': ('JOHTO_TOHJO_FALLS', 0x09), 'Route27SandstormHouse': ('JOHTO_ROUTE27_HOUSE', 0x00), 'IlexForest': ('JOHTO_ILEX_FOREST', 0x00), 'DragonShrine': ('JOHTO_DRAGON_SHRINE', 0x00), 'DragonsDenB1F': ('JOHTO_DRAGONS_DEN_CRYSTAL', 0x71)}
 
+# Crystal-only rooms have no Gold attributes. Original Crystal border is $00
+# for all eight; require their exact dedicated tileset and runtime border.
+ALPH_CRYSTAL_BORDERS = {
+    'RuinsOfAlph'+family+kind+'Room': (('JOHTO_ALPH_ITEM_ROOM' if kind=='Item' else 'JOHTO_ALPH_'+symbol+'_WORD_ROOM'), 0)
+    for family,symbol in (('Kabuto','KABUTO'),('Omanyte','OMANYTE'),('Aerodactyl','AERODACTYL'),('HoOh','HO_OH'))
+    for kind in ('Item','Word')
+}
+REVIEWED_REMAP.update(ALPH_CRYSTAL_BORDERS)
+
 
 def audit(root: Path, gold_root: Path, overrides: dict[str, str] | None = None) -> dict[str, Any]:
     root, gold_root = Path(root), Path(gold_root)
@@ -41,6 +50,13 @@ def audit(root: Path, gold_root: Path, overrides: dict[str, str] | None = None) 
             r'(?m)^\s*map_attributes\s+(\w+)\s*,\s*[^,]+,\s*\$([\da-fA-F]+)\s*(?:,|;|$)',
             (gold_root / 'data/maps/attributes.asm').read_text(encoding='utf-8'))
     }
+    # Recheck original Crystal attributes when the verified reference pack is available.
+    import os
+    crystal = Path(os.environ.get('CRYSTAL_SOURCE_ROOT', str(gold_root.parent/'crystal')))/'data/maps/attributes.asm'
+    if crystal.is_file():
+        crystal_attrs={m[1]:int(m[2],16) for m in re.finditer(r'(?m)^\s*map_attributes\s+(\w+)\s*,\s*[^,]+,\s*\$([\da-fA-F]+)\s*(?:,|;|$)', crystal.read_text())}
+        for name,(_,border) in ALPH_CRYSTAL_BORDERS.items():
+            if crystal_attrs.get(name)!=border: errors.append(f'{name}: Crystal border differs from frozen reference')
     maps = read_active_maps(root)
     descriptors = read('data/johto_header_descriptors.asm').split('JohtoHeaderDescriptors::', 1)[1].split('JohtoHeaderDescriptorsEnd::', 1)[0]
     # The ABI is [dw pointer, db BANK(pointer)] per active slot. Do not
@@ -88,6 +104,8 @@ def audit(root: Path, gold_root: Path, overrides: dict[str, str] | None = None) 
             continue
         runtime = int(match_obj[1], 16)
         expected = 0x24 if name == "GoldenrodDeptStoreRoof" else 0 if name in ("DragonShrine", "PokeSeersHouse") else 5 if name == "BattleTowerOutside" else 0 if name in ("BattleTower1F", "Route40BattleTowerGate", "BattleTowerElevator", "BattleTowerHallway", "BattleTowerBattleRoom") else attrs.get(name)
+        if name in ALPH_CRYSTAL_BORDERS:
+            expected=ALPH_CRYSTAL_BORDERS[name][1]
         if expected is None:
             errors.append(f'{name}: absent from Gold attributes')
             continue

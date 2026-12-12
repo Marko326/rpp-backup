@@ -3264,6 +3264,94 @@
       "source_reference": "data/johto_battle_tower_stage/runtime/manifest.json",
       "audit_test_file": "tools/tests/test_ref411a_tower.py",
       "audit_test_function": "test_live_411a"
+    },
+    {
+      "stable_id": 232,
+      "map": "JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "REF-412C: TEST-only entry, directed carpets, PITs, receiver-only FLOOR; ordinary build wall closed.",
+      "source_reference": "Crystal RUINS_OF_ALPH_KABUTO_ITEM_ROOM; 409E/412A verified original layout and collision",
+      "audit_test_file": "tools/tests/test_ref412b_alph_runtime.py",
+      "audit_test_function": "test_live_412b"
+    },
+    {
+      "stable_id": 233,
+      "map": "JOHTO_RUINS_OF_ALPH_KABUTO_WORD_ROOM_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "REF-412C: TEST-only entry, directed carpets, PITs, receiver-only FLOOR; ordinary build wall closed.",
+      "source_reference": "Crystal RUINS_OF_ALPH_KABUTO_WORD_ROOM; 409E/412A verified original layout and collision",
+      "audit_test_file": "tools/tests/test_ref412b_alph_runtime.py",
+      "audit_test_function": "test_live_412b"
+    },
+    {
+      "stable_id": 234,
+      "map": "JOHTO_RUINS_OF_ALPH_OMANYTE_ITEM_ROOM_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "REF-412C: TEST-only entry, directed carpets, PITs, receiver-only FLOOR; ordinary build wall closed.",
+      "source_reference": "Crystal RUINS_OF_ALPH_OMANYTE_ITEM_ROOM; 409E/412A verified original layout and collision",
+      "audit_test_file": "tools/tests/test_ref412b_alph_runtime.py",
+      "audit_test_function": "test_live_412b"
+    },
+    {
+      "stable_id": 235,
+      "map": "JOHTO_RUINS_OF_ALPH_OMANYTE_WORD_ROOM_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "REF-412C: TEST-only entry, directed carpets, PITs, receiver-only FLOOR; ordinary build wall closed.",
+      "source_reference": "Crystal RUINS_OF_ALPH_OMANYTE_WORD_ROOM; 409E/412A verified original layout and collision",
+      "audit_test_file": "tools/tests/test_ref412b_alph_runtime.py",
+      "audit_test_function": "test_live_412b"
+    },
+    {
+      "stable_id": 236,
+      "map": "JOHTO_RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "REF-412C: TEST-only entry, directed carpets, PITs, receiver-only FLOOR; ordinary build wall closed.",
+      "source_reference": "Crystal RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM; 409E/412A verified original layout and collision",
+      "audit_test_file": "tools/tests/test_ref412b_alph_runtime.py",
+      "audit_test_function": "test_live_412b"
+    },
+    {
+      "stable_id": 237,
+      "map": "JOHTO_RUINS_OF_ALPH_AERODACTYL_WORD_ROOM_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "REF-412C: TEST-only entry, directed carpets, PITs, receiver-only FLOOR; ordinary build wall closed.",
+      "source_reference": "Crystal RUINS_OF_ALPH_AERODACTYL_WORD_ROOM; 409E/412A verified original layout and collision",
+      "audit_test_file": "tools/tests/test_ref412b_alph_runtime.py",
+      "audit_test_function": "test_live_412b"
+    },
+    {
+      "stable_id": 238,
+      "map": "JOHTO_RUINS_OF_ALPH_HO_OH_ITEM_ROOM_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "REF-412C: TEST-only entry, directed carpets, PITs, receiver-only FLOOR; ordinary build wall closed.",
+      "source_reference": "Crystal RUINS_OF_ALPH_HO_OH_ITEM_ROOM; 409E/412A verified original layout and collision",
+      "audit_test_file": "tools/tests/test_ref412b_alph_runtime.py",
+      "audit_test_function": "test_live_412b"
+    },
+    {
+      "stable_id": 239,
+      "map": "JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID",
+      "bike_policy": "FORBID_INDOOR",
+      "surf_policy": "NO_WATER",
+      "flash_policy": "NOT_APPLICABLE",
+      "warp_arrival_review": "REF-412C: TEST-only entry, directed carpets, PITs, receiver-only FLOOR; ordinary build wall closed.",
+      "source_reference": "Crystal RUINS_OF_ALPH_HO_OH_WORD_ROOM; 409E/412A verified original layout and collision",
+      "audit_test_file": "tools/tests/test_ref412b_alph_runtime.py",
+      "audit_test_function": "test_live_412b"
     }
   ],
   "approved_route_groups": [
@@ -6901,6 +6989,181 @@
           "from": "JOHTO_BATTLE_TOWER_BATTLE_ROOM_LOCAL_ID",
           "ordinal": 1,
           "to": "JOHTO_BATTLE_TOWER_HALLWAY_LOCAL_ID"
+        }
+      ]
+    },
+    {
+      "name": "REF412C_ALPH_PHYSICAL_ROUTES",
+      "audit_test_file": "tools/tests/test_ref412b_alph_runtime.py",
+      "audit_test_function": "test_live_412b",
+      "rows": [
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID",
+          "ordinal": 4,
+          "to": "JOHTO_RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_RUINS_OF_ALPH_AERODACTYL_CHAMBER_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_RUINS_OF_ALPH_AERODACTYL_WORD_ROOM_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_RUINS_OF_ALPH_AERODACTYL_WORD_ROOM_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_RUINS_OF_ALPH_AERODACTYL_WORD_ROOM_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID",
+          "ordinal": 4,
+          "to": "JOHTO_RUINS_OF_ALPH_HO_OH_ITEM_ROOM_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_RUINS_OF_ALPH_HO_OH_ITEM_ROOM_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_RUINS_OF_ALPH_HO_OH_ITEM_ROOM_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_RUINS_OF_ALPH_HO_OH_CHAMBER_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_RUINS_OF_ALPH_HO_OH_ITEM_ROOM_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_RUINS_OF_ALPH_HO_OH_ITEM_ROOM_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID",
+          "ordinal": 4,
+          "to": "JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_RUINS_OF_ALPH_KABUTO_CHAMBER_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_RUINS_OF_ALPH_KABUTO_WORD_ROOM_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_RUINS_OF_ALPH_KABUTO_WORD_ROOM_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_RUINS_OF_ALPH_KABUTO_WORD_ROOM_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID",
+          "ordinal": 4,
+          "to": "JOHTO_RUINS_OF_ALPH_OMANYTE_ITEM_ROOM_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_RUINS_OF_ALPH_OMANYTE_ITEM_ROOM_LOCAL_ID",
+          "ordinal": 0,
+          "to": "JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_RUINS_OF_ALPH_OMANYTE_ITEM_ROOM_LOCAL_ID",
+          "ordinal": 1,
+          "to": "JOHTO_RUINS_OF_ALPH_OMANYTE_CHAMBER_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_RUINS_OF_ALPH_OMANYTE_ITEM_ROOM_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_RUINS_OF_ALPH_OMANYTE_WORD_ROOM_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_RUINS_OF_ALPH_OMANYTE_ITEM_ROOM_LOCAL_ID",
+          "ordinal": 3,
+          "to": "JOHTO_RUINS_OF_ALPH_OMANYTE_WORD_ROOM_LOCAL_ID"
+        },
+        {
+          "from_region": "MAP_REGION_JOHTO",
+          "to_region": "MAP_REGION_JOHTO",
+          "from": "JOHTO_RUINS_OF_ALPH_OMANYTE_WORD_ROOM_LOCAL_ID",
+          "ordinal": 2,
+          "to": "JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID"
         }
       ]
     }

@@ -116,7 +116,7 @@ def audit(root=ROOT,reference=None):
     root=Path(root);st=root/STAGE;c=json.loads((st/'source_contract.json').read_text());m=c['maps'];rt=(st/'runtime.asm').read_text();pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text()
     require(c['roles']==list(ROLES) and set(map(tuple,c['dormant']))==DORMANT,'role and dormant contracts');require(set(map(tuple,c['omitted_original_events']))==OMITTED,'omitted Gold event contract')
     require(re.search(r'wWarpEntries::[^\n]*\n(?:;[^\n]*\n)*\s*ds 128\b',(root/'wram.asm').read_text()),'128-byte runtime Warp capacity')
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==232 and all(ids.get(i)==165+j for j,(_,_,i,*_) in enumerate(MAPS)),'stable slot inventory')
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==240 and all(ids.get(i)==165+j for j,(_,_,i,*_) in enumerate(MAPS)),'stable slot inventory')
     for n,d in c['assets'].items():require(sha((st/n).read_bytes())==d,'asset drift '+n)
     if reference:
         gold=Path(reference)/'gold';orig,grids,atlases,assets,_=extract_crystal_maps(gold,MAPS,ROLES,edition='gold');require(json.loads(json.dumps(orig))==m,'independent original map contract')
@@ -155,7 +155,7 @@ def audit(root=ROOT,reference=None):
             if (k,j) not in DORMANT:expected.add((sym(k),j-1 if k=='ECRUTEAK_GYM' and j>=8 else j,sym(target)));dest[k,j]=(target,o)
             else:require(r=='FLOOR','receiver must be floor')
         require(objects(rt,'Johto'+n+'RuntimeObjects')==want,'live object ordinals '+n)
-    rr=registered_routes(pilot);symbols={sym(k) for k,*_ in MAPS};require(len(rr)==len(set(rr))==790,'global routes');actual=set()
+    rr=registered_routes(pilot);symbols={sym(k) for k,*_ in MAPS};require(len(rr)==len(set(rr))==814,'global routes');actual=set()
     for row in rr:
         a,b,o,d,e=row.split(',')
         if b in symbols or e in symbols:require(a==d=='MAP_REGION_JOHTO','region');actual.add((b,int(o),e))

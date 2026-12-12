@@ -6,7 +6,7 @@ from johto_battle_tower_411a import ROOT,audit,audit_elevator_lateral
 
 def test_live_411a():
     r=audit(ROOT)
-    assert r['maps']==232 and r['warps']==790 and r['indoor_slots']==87 and r['indoor_warps']==13
+    assert r['maps']==240 and r['warps']==814 and r['indoor_slots']==87 and r['indoor_warps']==13
 
 def test_original_411a():
     ref=os.environ.get('RPP_MAP_REFERENCE_ROOT')

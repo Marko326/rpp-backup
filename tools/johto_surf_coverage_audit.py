@@ -158,6 +158,14 @@ def read_active_maps(root: Path) -> list[dict]:
     tower410c = root/'data/johto_battle_tower_stage/runtime/runtime.asm'
     if tower410c.is_file():
         labels.update(dict(re.findall(r'(?m)^(Johto\w+(?:Runtime|Crystal)Blocks)::\s*INCBIN\s+"(data/johto_battle_tower_stage/runtime/\w+\.crystal\.blk)"', tower410c.read_text())))
+    # REF-412: the four item-room labels deliberately alias one physical block
+    # resource. Resolve every live label, not just the last alias before INCBIN.
+    for bank in ('bank6c.asm', 'bank6d.asm'):
+        path = root/'data/johto_alph_crystal_runtime'/bank
+        if path.is_file():
+            for group, asset in re.findall(r'(?m)((?:^JohtoRuinsOfAlph\w+RoomRuntimeBlocks::\s*\n)+)\s*INCBIN\s+"(data/johto_alph_crystal_runtime/\w+Room\.blk)"', path.read_text()):
+                for label in re.findall(r'(\w+)::', group):
+                    labels[label] = asset
     section = src.split('JohtoPilotSourceRecords::' , 1)[-1].split('JohtoPilotSourceRecordsEnd::', 1)[0]
     rows = re.findall(r'(?m)^\s*db\s+MAP_REGION_JOHTO\s*,\s*(JOHTO_\w+_LOCAL_ID)\s*,[^\n]*\n\s*dw\s+(\w+)', section)
     if len(rows) != count:
@@ -185,6 +193,15 @@ def read_active_maps(root: Path) -> list[dict]:
         elif name.endswith('.crystal.blk'):
             name = name.removesuffix('.crystal.blk')
             exact_gold = False
+        elif block_path.startswith('data/johto_alph_crystal_runtime/'):
+            match = re.fullmatch(r'Johto(RuinsOfAlph(?:Kabuto|Omanyte|Aerodactyl|HoOh)(?:Item|Word)Room)RuntimeBlocks', label)
+            if not match:
+                raise ValueError('invalid hidden room block label: '+label)
+            name = match[1]
+            expected = 'ItemRoom.blk' if name.endswith('ItemRoom') else name.removeprefix('RuinsOfAlph')+'.blk'
+            if Path(block_path).name != expected:
+                raise ValueError('hidden room block alias mismatch: '+name)
+            exact_gold = False
         elif name.endswith('.reference.blk'):
             name = name.removesuffix('.reference.blk')
             exact_gold = False  # Compact/remapped house is not Gold byte-identical.
@@ -202,6 +219,15 @@ def read_active_maps(root: Path) -> list[dict]:
 
 
 def reference_cells(root, item, gold):
+    if item['source_asset'].startswith('data/johto_alph_crystal_runtime/'):
+        from johto_alph_crystal_409e import STAGE, LAYOUTS, collisions, roles
+        layout = Path(item['source_asset']).stem
+        _, _, w, h = next(row for row in LAYOUTS if row[0] == layout)
+        source = root/STAGE/'source'
+        blocks = (source/(layout+'.blk')).read_bytes()
+        grid = roles(blocks, w, h, collisions((source/(layout+'.collision.asm')).read_bytes()))
+        return {(x,y):dict(x=x,y=y,block_id=blocks[y//2*w+x//2],role=grid[y*2*w+x])
+                for y in range(2*h) for x in range(2*w)}
     if not item['source_asset'].endswith('.crystal.blk'):
         return gold.cells(item['map'])
     if item['source_asset'].startswith('data/johto_battle_tower_stage/runtime/'):

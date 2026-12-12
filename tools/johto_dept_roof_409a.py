@@ -28,7 +28,7 @@ def audit(root=ROOT,reference=None):
     oldgrid=[ROLES[v] for v in (root/GOLD/'GoldenrodDeptStore6F.gold_roles.bin').read_bytes()]
     newgrid=runtime_grid(root,'6F');require(all(b!='WALL' for a,b in zip(oldgrid,newgrid) if a!='WALL'),'old passable cells remain passable')
     pilot=(root/'engine/johto_pilot_runtime.asm').read_text(); rt=(root/GOLD/'runtime.asm').read_text(); vert=(root/'data/johto_vertical_gate_runtime_314.asm').read_text(); fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text()
-    routes=registered_routes(pilot);ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==232 and ids[224]==224 and len(routes)==len(set(routes))==790,'roster/routes')
+    routes=registered_routes(pilot);ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==240 and ids[224]==224 and len(routes)==len(set(routes))==814,'roster/routes')
     require({v for v in routes if sym(ROOF) in v.split(',')}=={f'MAP_REGION_JOHTO,{sym(SIX)},2,MAP_REGION_JOHTO,{sym(ROOF)}',f'MAP_REGION_JOHTO,{sym(ROOF)},0,MAP_REGION_JOHTO,{sym(SIX)}'},'roof exact routes')
     for name,key,stairs in [('6F',SIX,{(2,0),(15,0),(13,0)}),('Roof',ROOF,{(13,1)})]:
         grid=runtime_grid(root,name);require(bytes(ROLES.index(v) for v in grid)==(st/f'{name}.roles.bin').read_bytes(),'role grid '+name)
@@ -75,5 +75,5 @@ def audit(root=ROOT,reference=None):
     if reference:
         p=Path(reference)/'crystal';require((p/'maps/GoldenrodDeptStoreRoof.blk').read_bytes()==(st/FILES['Roof']).read_bytes() and (p/'maps/DeptStore6F.blk').read_bytes()==cry and (p/'data/tilesets/mart_collision.asm').read_bytes()==(st/'mart.crystal_collision.asm').read_bytes(),'native Crystal source')
         require(re.search(r'warp_event\s+13,\s*1,\s*GOLDENROD_DEPT_STORE_6F,\s*3',(p/'maps/GoldenrodDeptStoreRoof.asm').read_text()) and re.search(r'warp_event\s+13,\s*0,\s*GOLDENROD_DEPT_STORE_ROOF,\s*1',(p/'maps/GoldenrodDeptStore6F.asm').read_text()),'native reciprocal Warp')
-    return dict(maps=2,active=232,routes=790,stair_cells=4,direction_cases=1024,arrival_cases=256)
+    return dict(maps=2,active=240,routes=814,stair_cells=4,direction_cases=1024,arrival_cases=256)
 if __name__=='__main__': print('PASS Crystal department roof:',audit(reference=os.environ.get('RPP_MAP_REFERENCE_ROOT')))

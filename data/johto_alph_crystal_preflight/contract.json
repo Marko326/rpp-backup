@@ -1,0 +1,1380 @@
+{
+  "active_maps": 232,
+  "active_routes": 790,
+  "assets": {
+    "PuzzleStates.compact.bin": "cc37f721163ac7d2dfa7fb8a37284cd3b590fbd6cbbcddad9e1614e813b634cb",
+    "PuzzleStates.compact.png": "2a9e58760f52fa874c24c6398c9301a6de62ae113cc16de70c50fdb8132ff6bf",
+    "PuzzleStates.metatiles.bin": "fd360bcf7bd2ab31a28013ecc70e8a150e693c58b3c618636b99910235446446",
+    "PuzzleStates.palette.asm": "ca8746bf79a2797db4b217992514a9f73bb04044cf2fd10baa6f4d09d25c46c5",
+    "closed_solved.blk": "2c2f479858514c1b51d39d47878914d106bc294b5d5ac7b6a3d772a44746b0f9",
+    "closed_solved.roles.bin": "501f74f9c249f1ba41a13c472d6de98566b61f323cb5512f46a7c5110e560294",
+    "closed_unsolved.blk": "6cc61ba0a786689268c1cda836f276953bc59ea38580441a5555553fe860c181",
+    "closed_unsolved.roles.bin": "0fd395ab86e67b2873808a5af04b03e2d2274702ace195b75e729c0b4cd79448",
+    "open_solved.blk": "a1a3854494946958f8ce94a0f9a163ed3eb8017f2bf082c62b7c9de5a46bcfdb",
+    "open_solved.roles.bin": "888944e8b6dd9b74e25710cfdb4c27b264f2e3202ab7380ed4164e661dced5e1",
+    "open_unsolved.blk": "cd562f6990c984eea17bcf9f7294892e2a1733c09ea2cc82b065fd032f3bd090",
+    "open_unsolved.roles.bin": "df867bffd445de5536498f8b66f3d0caf5519a598a932b1d4ea1967bb9d13777"
+  },
+  "bank_budget": {
+    "$6C": {
+      "estimated_data_bytes": 9330,
+      "layouts": [
+        "PuzzleStates",
+        "ItemRoom",
+        "KabutoWordRoom"
+      ],
+      "remaining_after_reserve": 5006,
+      "reserved_code_bytes": 2048
+    },
+    "$6D": {
+      "estimated_data_bytes": 9830,
+      "layouts": [
+        "OmanyteWordRoom",
+        "AerodactylWordRoom",
+        "HoOhWordRoom"
+      ],
+      "remaining_after_reserve": 4506,
+      "reserved_code_bytes": 2048
+    }
+  },
+  "base": "REF-411",
+  "proposed_maps": 240,
+  "proposed_maps_detail": [
+    {
+      "arrivals": [
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ]
+      ],
+      "exits": [
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "height_blocks": 5,
+      "layout": "ItemRoom",
+      "proposed_id": 232,
+      "proposed_slot": 232,
+      "symbol": "RUINS_OF_ALPH_KABUTO_ITEM_ROOM",
+      "width_blocks": 4
+    },
+    {
+      "arrivals": [
+        [
+          9,
+          5
+        ],
+        [
+          10,
+          5
+        ]
+      ],
+      "exits": [
+        [
+          17,
+          11
+        ]
+      ],
+      "height_blocks": 7,
+      "layout": "KabutoWordRoom",
+      "proposed_id": 233,
+      "proposed_slot": 233,
+      "symbol": "RUINS_OF_ALPH_KABUTO_WORD_ROOM",
+      "width_blocks": 10
+    },
+    {
+      "arrivals": [
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ]
+      ],
+      "exits": [
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "height_blocks": 5,
+      "layout": "ItemRoom",
+      "proposed_id": 234,
+      "proposed_slot": 234,
+      "symbol": "RUINS_OF_ALPH_OMANYTE_ITEM_ROOM",
+      "width_blocks": 4
+    },
+    {
+      "arrivals": [
+        [
+          9,
+          7
+        ],
+        [
+          10,
+          7
+        ]
+      ],
+      "exits": [
+        [
+          17,
+          13
+        ]
+      ],
+      "height_blocks": 8,
+      "layout": "OmanyteWordRoom",
+      "proposed_id": 235,
+      "proposed_slot": 235,
+      "symbol": "RUINS_OF_ALPH_OMANYTE_WORD_ROOM",
+      "width_blocks": 10
+    },
+    {
+      "arrivals": [
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ]
+      ],
+      "exits": [
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "height_blocks": 5,
+      "layout": "ItemRoom",
+      "proposed_id": 236,
+      "proposed_slot": 236,
+      "symbol": "RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM",
+      "width_blocks": 4
+    },
+    {
+      "arrivals": [
+        [
+          9,
+          5
+        ],
+        [
+          10,
+          5
+        ]
+      ],
+      "exits": [
+        [
+          17,
+          11
+        ]
+      ],
+      "height_blocks": 7,
+      "layout": "AerodactylWordRoom",
+      "proposed_id": 237,
+      "proposed_slot": 237,
+      "symbol": "RUINS_OF_ALPH_AERODACTYL_WORD_ROOM",
+      "width_blocks": 10
+    },
+    {
+      "arrivals": [
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ]
+      ],
+      "exits": [
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "height_blocks": 5,
+      "layout": "ItemRoom",
+      "proposed_id": 238,
+      "proposed_slot": 238,
+      "symbol": "RUINS_OF_ALPH_HO_OH_ITEM_ROOM",
+      "width_blocks": 4
+    },
+    {
+      "arrivals": [
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          9
+        ]
+      ],
+      "exits": [
+        [
+          17,
+          21
+        ]
+      ],
+      "height_blocks": 12,
+      "layout": "HoOhWordRoom",
+      "proposed_id": 239,
+      "proposed_slot": 239,
+      "symbol": "RUINS_OF_ALPH_HO_OH_WORD_ROOM",
+      "width_blocks": 10
+    }
+  ],
+  "proposed_routes_if_all_triggers_registered": 814,
+  "puzzle_atlas": {
+    "collision_counts": {
+      "CAVE": 2,
+      "FLOOR": 164,
+      "PIT": 4,
+      "WALL": 142,
+      "WARP_CARPET_DOWN": 8
+    },
+    "compact_tiles": 46,
+    "crystal_slots": 4,
+    "gold_slots": 42,
+    "height_blocks": 20,
+    "slot_sources": {
+      "0": {
+        "edition": "gold",
+        "palette": "GRAY",
+        "source_tile": 1
+      },
+      "1": {
+        "edition": "gold",
+        "palette": "BROWN",
+        "source_tile": 2
+      },
+      "10": {
+        "edition": "gold",
+        "palette": "GRAY",
+        "source_tile": 14
+      },
+      "11": {
+        "edition": "gold",
+        "palette": "GRAY",
+        "source_tile": 15
+      },
+      "12": {
+        "edition": "gold",
+        "palette": "YELLOW",
+        "source_tile": 16
+      },
+      "13": {
+        "edition": "gold",
+        "palette": "YELLOW",
+        "source_tile": 17
+      },
+      "14": {
+        "edition": "gold",
+        "palette": "YELLOW",
+        "source_tile": 20
+      },
+      "15": {
+        "edition": "gold",
+        "palette": "YELLOW",
+        "source_tile": 22
+      },
+      "16": {
+        "edition": "gold",
+        "palette": "YELLOW",
+        "source_tile": 23
+      },
+      "17": {
+        "edition": "gold",
+        "palette": "YELLOW",
+        "source_tile": 26
+      },
+      "18": {
+        "edition": "gold",
+        "palette": "GRAY",
+        "source_tile": 30
+      },
+      "19": {
+        "edition": "gold",
+        "palette": "GRAY",
+        "source_tile": 31
+      },
+      "2": {
+        "edition": "gold",
+        "palette": "BROWN",
+        "source_tile": 3
+      },
+      "20": {
+        "edition": "gold",
+        "palette": "YELLOW",
+        "source_tile": 32
+      },
+      "21": {
+        "edition": "gold",
+        "palette": "YELLOW",
+        "source_tile": 33
+      },
+      "22": {
+        "edition": "gold",
+        "palette": "YELLOW",
+        "source_tile": 35
+      },
+      "23": {
+        "edition": "gold",
+        "palette": "RED",
+        "source_tile": 42
+      },
+      "24": {
+        "edition": "gold",
+        "palette": "RED",
+        "source_tile": 43
+      },
+      "25": {
+        "edition": "gold",
+        "palette": "RED",
+        "source_tile": 44
+      },
+      "26": {
+        "edition": "gold",
+        "palette": "GRAY",
+        "source_tile": 46
+      },
+      "27": {
+        "edition": "gold",
+        "palette": "GRAY",
+        "source_tile": 47
+      },
+      "28": {
+        "edition": "gold",
+        "palette": "YELLOW",
+        "source_tile": 49
+      },
+      "29": {
+        "edition": "gold",
+        "palette": "YELLOW",
+        "source_tile": 50
+      },
+      "3": {
+        "edition": "gold",
+        "palette": "BROWN",
+        "source_tile": 6
+      },
+      "30": {
+        "edition": "gold",
+        "palette": "YELLOW",
+        "source_tile": 51
+      },
+      "31": {
+        "edition": "gold",
+        "palette": "YELLOW",
+        "source_tile": 57
+      },
+      "32": {
+        "edition": "gold",
+        "palette": "RED",
+        "source_tile": 58
+      },
+      "33": {
+        "edition": "gold",
+        "palette": "RED",
+        "source_tile": 59
+      },
+      "34": {
+        "edition": "gold",
+        "palette": "RED",
+        "source_tile": 60
+      },
+      "35": {
+        "edition": "gold",
+        "palette": "GRAY",
+        "source_tile": 62
+      },
+      "36": {
+        "edition": "gold",
+        "palette": "GRAY",
+        "source_tile": 63
+      },
+      "37": {
+        "edition": "gold",
+        "palette": "YELLOW",
+        "source_tile": 66
+      },
+      "38": {
+        "edition": "crystal",
+        "palette": "YELLOW",
+        "source_tile": 69
+      },
+      "39": {
+        "edition": "gold",
+        "palette": "YELLOW",
+        "source_tile": 71
+      },
+      "4": {
+        "edition": "gold",
+        "palette": "WATER",
+        "source_tile": 8
+      },
+      "40": {
+        "edition": "gold",
+        "palette": "YELLOW",
+        "source_tile": 72
+      },
+      "41": {
+        "edition": "gold",
+        "palette": "YELLOW",
+        "source_tile": 73
+      },
+      "42": {
+        "edition": "gold",
+        "palette": "YELLOW",
+        "source_tile": 74
+      },
+      "43": {
+        "edition": "crystal",
+        "palette": "YELLOW",
+        "source_tile": 75
+      },
+      "44": {
+        "edition": "crystal",
+        "palette": "YELLOW",
+        "source_tile": 76
+      },
+      "45": {
+        "edition": "crystal",
+        "palette": "BROWN",
+        "source_tile": 90
+      },
+      "5": {
+        "edition": "gold",
+        "palette": "WATER",
+        "source_tile": 9
+      },
+      "6": {
+        "edition": "gold",
+        "palette": "WATER",
+        "source_tile": 10
+      },
+      "7": {
+        "edition": "gold",
+        "palette": "WATER",
+        "source_tile": 11
+      },
+      "8": {
+        "edition": "gold",
+        "palette": "YELLOW",
+        "source_tile": 12
+      },
+      "9": {
+        "edition": "gold",
+        "palette": "YELLOW",
+        "source_tile": 13
+      }
+    },
+    "tile_remap": {
+      "1": 0,
+      "10": 6,
+      "11": 7,
+      "12": 8,
+      "13": 9,
+      "14": 10,
+      "15": 11,
+      "16": 12,
+      "17": 13,
+      "2": 1,
+      "20": 14,
+      "22": 15,
+      "23": 16,
+      "26": 17,
+      "3": 2,
+      "30": 18,
+      "31": 19,
+      "32": 20,
+      "33": 21,
+      "35": 22,
+      "42": 23,
+      "43": 24,
+      "44": 25,
+      "46": 26,
+      "47": 27,
+      "49": 28,
+      "50": 29,
+      "51": 30,
+      "57": 31,
+      "58": 32,
+      "59": 33,
+      "6": 3,
+      "60": 34,
+      "62": 35,
+      "63": 36,
+      "66": 37,
+      "69": 38,
+      "71": 39,
+      "72": 40,
+      "73": 41,
+      "74": 42,
+      "75": 43,
+      "76": 44,
+      "8": 4,
+      "9": 5,
+      "90": 45
+    },
+    "used_source_tiles": 46,
+    "width_blocks": 4
+  },
+  "puzzle_role_encoding": [
+    "FLOOR",
+    "WALL",
+    "PIT",
+    "WARP_CARPET_DOWN",
+    "CAVE"
+  ],
+  "puzzle_states": {
+    "closed_solved": {
+      "collision_counts": {
+        "FLOOR": 40,
+        "PIT": 2,
+        "WALL": 36,
+        "WARP_CARPET_DOWN": 2
+      },
+      "floor_blocks": [
+        24,
+        25
+      ],
+      "wall": 46
+    },
+    "closed_unsolved": {
+      "collision_counts": {
+        "FLOOR": 42,
+        "WALL": 36,
+        "WARP_CARPET_DOWN": 2
+      },
+      "floor_blocks": [
+        1,
+        2
+      ],
+      "wall": 46
+    },
+    "open_solved": {
+      "collision_counts": {
+        "CAVE": 1,
+        "FLOOR": 40,
+        "PIT": 2,
+        "WALL": 35,
+        "WARP_CARPET_DOWN": 2
+      },
+      "floor_blocks": [
+        24,
+        25
+      ],
+      "wall": 48
+    },
+    "open_unsolved": {
+      "collision_counts": {
+        "CAVE": 1,
+        "FLOOR": 42,
+        "WALL": 35,
+        "WARP_CARPET_DOWN": 2
+      },
+      "floor_blocks": [
+        1,
+        2
+      ],
+      "wall": 48
+    }
+  },
+  "routes": [
+    {
+      "from": "RUINS_OF_ALPH_AERODACTYL_CHAMBER",
+      "proposed_arrival_xy": [
+        3,
+        9
+      ],
+      "role": "CONDITIONAL_HIDDEN_WALL",
+      "source_id": 111,
+      "source_index": 4,
+      "source_ordinal": 5,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM",
+      "target_id": 236,
+      "target_index": 0,
+      "target_ordinal": 1,
+      "target_xy": [
+        3,
+        9
+      ],
+      "trigger_policy": "UP_STEP_IF_OPEN",
+      "x": 4,
+      "y": 0
+    },
+    {
+      "from": "RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM",
+      "proposed_arrival_xy": [
+        4,
+        1
+      ],
+      "role": "WARP_CARPET_DOWN",
+      "source_id": 236,
+      "source_index": 0,
+      "source_ordinal": 1,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_AERODACTYL_CHAMBER",
+      "target_id": 111,
+      "target_index": 4,
+      "target_ordinal": 5,
+      "target_xy": [
+        4,
+        0
+      ],
+      "trigger_policy": "DOWN_ONLY",
+      "x": 3,
+      "y": 9
+    },
+    {
+      "from": "RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM",
+      "proposed_arrival_xy": [
+        4,
+        1
+      ],
+      "role": "WARP_CARPET_DOWN",
+      "source_id": 236,
+      "source_index": 1,
+      "source_ordinal": 2,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_AERODACTYL_CHAMBER",
+      "target_id": 111,
+      "target_index": 4,
+      "target_ordinal": 5,
+      "target_xy": [
+        4,
+        0
+      ],
+      "trigger_policy": "DOWN_ONLY",
+      "x": 4,
+      "y": 9
+    },
+    {
+      "from": "RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM",
+      "proposed_arrival_xy": [
+        9,
+        5
+      ],
+      "role": "PIT",
+      "source_id": 236,
+      "source_index": 2,
+      "source_ordinal": 3,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_AERODACTYL_WORD_ROOM",
+      "target_id": 237,
+      "target_index": 0,
+      "target_ordinal": 1,
+      "target_xy": [
+        9,
+        5
+      ],
+      "trigger_policy": "STEP_IN_FALL",
+      "x": 3,
+      "y": 1
+    },
+    {
+      "from": "RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM",
+      "proposed_arrival_xy": [
+        10,
+        5
+      ],
+      "role": "PIT",
+      "source_id": 236,
+      "source_index": 3,
+      "source_ordinal": 4,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_AERODACTYL_WORD_ROOM",
+      "target_id": 237,
+      "target_index": 1,
+      "target_ordinal": 2,
+      "target_xy": [
+        10,
+        5
+      ],
+      "trigger_policy": "STEP_IN_FALL",
+      "x": 4,
+      "y": 1
+    },
+    {
+      "from": "RUINS_OF_ALPH_AERODACTYL_WORD_ROOM",
+      "proposed_arrival_xy": [
+        3,
+        1
+      ],
+      "role": "FLOOR",
+      "source_id": 237,
+      "source_index": 0,
+      "source_ordinal": 1,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM",
+      "target_id": 236,
+      "target_index": 2,
+      "target_ordinal": 3,
+      "target_xy": [
+        3,
+        1
+      ],
+      "trigger_policy": "ARRIVAL_ONLY",
+      "x": 9,
+      "y": 5
+    },
+    {
+      "from": "RUINS_OF_ALPH_AERODACTYL_WORD_ROOM",
+      "proposed_arrival_xy": [
+        4,
+        1
+      ],
+      "role": "FLOOR",
+      "source_id": 237,
+      "source_index": 1,
+      "source_ordinal": 2,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_AERODACTYL_ITEM_ROOM",
+      "target_id": 236,
+      "target_index": 3,
+      "target_ordinal": 4,
+      "target_xy": [
+        4,
+        1
+      ],
+      "trigger_policy": "ARRIVAL_ONLY",
+      "x": 10,
+      "y": 5
+    },
+    {
+      "from": "RUINS_OF_ALPH_AERODACTYL_WORD_ROOM",
+      "proposed_arrival_xy": [
+        15,
+        24
+      ],
+      "role": "PIT",
+      "source_id": 237,
+      "source_index": 2,
+      "source_ordinal": 3,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+      "target_id": 113,
+      "target_index": 7,
+      "target_ordinal": 8,
+      "target_xy": [
+        15,
+        24
+      ],
+      "trigger_policy": "STEP_IN_FALL",
+      "x": 17,
+      "y": 11
+    },
+    {
+      "from": "RUINS_OF_ALPH_HO_OH_CHAMBER",
+      "proposed_arrival_xy": [
+        3,
+        9
+      ],
+      "role": "CONDITIONAL_HIDDEN_WALL",
+      "source_id": 112,
+      "source_index": 4,
+      "source_ordinal": 5,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_HO_OH_ITEM_ROOM",
+      "target_id": 238,
+      "target_index": 0,
+      "target_ordinal": 1,
+      "target_xy": [
+        3,
+        9
+      ],
+      "trigger_policy": "UP_STEP_IF_OPEN",
+      "x": 4,
+      "y": 0
+    },
+    {
+      "from": "RUINS_OF_ALPH_HO_OH_ITEM_ROOM",
+      "proposed_arrival_xy": [
+        4,
+        1
+      ],
+      "role": "WARP_CARPET_DOWN",
+      "source_id": 238,
+      "source_index": 0,
+      "source_ordinal": 1,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_HO_OH_CHAMBER",
+      "target_id": 112,
+      "target_index": 4,
+      "target_ordinal": 5,
+      "target_xy": [
+        4,
+        0
+      ],
+      "trigger_policy": "DOWN_ONLY",
+      "x": 3,
+      "y": 9
+    },
+    {
+      "from": "RUINS_OF_ALPH_HO_OH_ITEM_ROOM",
+      "proposed_arrival_xy": [
+        4,
+        1
+      ],
+      "role": "WARP_CARPET_DOWN",
+      "source_id": 238,
+      "source_index": 1,
+      "source_ordinal": 2,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_HO_OH_CHAMBER",
+      "target_id": 112,
+      "target_index": 4,
+      "target_ordinal": 5,
+      "target_xy": [
+        4,
+        0
+      ],
+      "trigger_policy": "DOWN_ONLY",
+      "x": 4,
+      "y": 9
+    },
+    {
+      "from": "RUINS_OF_ALPH_HO_OH_ITEM_ROOM",
+      "proposed_arrival_xy": [
+        9,
+        9
+      ],
+      "role": "PIT",
+      "source_id": 238,
+      "source_index": 2,
+      "source_ordinal": 3,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_HO_OH_WORD_ROOM",
+      "target_id": 239,
+      "target_index": 0,
+      "target_ordinal": 1,
+      "target_xy": [
+        9,
+        9
+      ],
+      "trigger_policy": "STEP_IN_FALL",
+      "x": 3,
+      "y": 1
+    },
+    {
+      "from": "RUINS_OF_ALPH_HO_OH_ITEM_ROOM",
+      "proposed_arrival_xy": [
+        10,
+        9
+      ],
+      "role": "PIT",
+      "source_id": 238,
+      "source_index": 3,
+      "source_ordinal": 4,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_HO_OH_WORD_ROOM",
+      "target_id": 239,
+      "target_index": 1,
+      "target_ordinal": 2,
+      "target_xy": [
+        10,
+        9
+      ],
+      "trigger_policy": "STEP_IN_FALL",
+      "x": 4,
+      "y": 1
+    },
+    {
+      "from": "RUINS_OF_ALPH_HO_OH_WORD_ROOM",
+      "proposed_arrival_xy": [
+        3,
+        1
+      ],
+      "role": "FLOOR",
+      "source_id": 239,
+      "source_index": 0,
+      "source_ordinal": 1,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_HO_OH_ITEM_ROOM",
+      "target_id": 238,
+      "target_index": 2,
+      "target_ordinal": 3,
+      "target_xy": [
+        3,
+        1
+      ],
+      "trigger_policy": "ARRIVAL_ONLY",
+      "x": 9,
+      "y": 9
+    },
+    {
+      "from": "RUINS_OF_ALPH_HO_OH_WORD_ROOM",
+      "proposed_arrival_xy": [
+        4,
+        1
+      ],
+      "role": "FLOOR",
+      "source_id": 239,
+      "source_index": 1,
+      "source_ordinal": 2,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_HO_OH_ITEM_ROOM",
+      "target_id": 238,
+      "target_index": 3,
+      "target_ordinal": 4,
+      "target_xy": [
+        4,
+        1
+      ],
+      "trigger_policy": "ARRIVAL_ONLY",
+      "x": 10,
+      "y": 9
+    },
+    {
+      "from": "RUINS_OF_ALPH_HO_OH_WORD_ROOM",
+      "proposed_arrival_xy": [
+        3,
+        15
+      ],
+      "role": "PIT",
+      "source_id": 239,
+      "source_index": 2,
+      "source_ordinal": 3,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+      "target_id": 113,
+      "target_index": 1,
+      "target_ordinal": 2,
+      "target_xy": [
+        3,
+        15
+      ],
+      "trigger_policy": "STEP_IN_FALL",
+      "x": 17,
+      "y": 21
+    },
+    {
+      "from": "RUINS_OF_ALPH_KABUTO_CHAMBER",
+      "proposed_arrival_xy": [
+        3,
+        9
+      ],
+      "role": "CONDITIONAL_HIDDEN_WALL",
+      "source_id": 109,
+      "source_index": 4,
+      "source_ordinal": 5,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_KABUTO_ITEM_ROOM",
+      "target_id": 232,
+      "target_index": 0,
+      "target_ordinal": 1,
+      "target_xy": [
+        3,
+        9
+      ],
+      "trigger_policy": "UP_STEP_IF_OPEN",
+      "x": 4,
+      "y": 0
+    },
+    {
+      "from": "RUINS_OF_ALPH_KABUTO_ITEM_ROOM",
+      "proposed_arrival_xy": [
+        4,
+        1
+      ],
+      "role": "WARP_CARPET_DOWN",
+      "source_id": 232,
+      "source_index": 0,
+      "source_ordinal": 1,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_KABUTO_CHAMBER",
+      "target_id": 109,
+      "target_index": 4,
+      "target_ordinal": 5,
+      "target_xy": [
+        4,
+        0
+      ],
+      "trigger_policy": "DOWN_ONLY",
+      "x": 3,
+      "y": 9
+    },
+    {
+      "from": "RUINS_OF_ALPH_KABUTO_ITEM_ROOM",
+      "proposed_arrival_xy": [
+        4,
+        1
+      ],
+      "role": "WARP_CARPET_DOWN",
+      "source_id": 232,
+      "source_index": 1,
+      "source_ordinal": 2,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_KABUTO_CHAMBER",
+      "target_id": 109,
+      "target_index": 4,
+      "target_ordinal": 5,
+      "target_xy": [
+        4,
+        0
+      ],
+      "trigger_policy": "DOWN_ONLY",
+      "x": 4,
+      "y": 9
+    },
+    {
+      "from": "RUINS_OF_ALPH_KABUTO_ITEM_ROOM",
+      "proposed_arrival_xy": [
+        9,
+        5
+      ],
+      "role": "PIT",
+      "source_id": 232,
+      "source_index": 2,
+      "source_ordinal": 3,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_KABUTO_WORD_ROOM",
+      "target_id": 233,
+      "target_index": 0,
+      "target_ordinal": 1,
+      "target_xy": [
+        9,
+        5
+      ],
+      "trigger_policy": "STEP_IN_FALL",
+      "x": 3,
+      "y": 1
+    },
+    {
+      "from": "RUINS_OF_ALPH_KABUTO_ITEM_ROOM",
+      "proposed_arrival_xy": [
+        10,
+        5
+      ],
+      "role": "PIT",
+      "source_id": 232,
+      "source_index": 3,
+      "source_ordinal": 4,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_KABUTO_WORD_ROOM",
+      "target_id": 233,
+      "target_index": 1,
+      "target_ordinal": 2,
+      "target_xy": [
+        10,
+        5
+      ],
+      "trigger_policy": "STEP_IN_FALL",
+      "x": 4,
+      "y": 1
+    },
+    {
+      "from": "RUINS_OF_ALPH_KABUTO_WORD_ROOM",
+      "proposed_arrival_xy": [
+        3,
+        1
+      ],
+      "role": "FLOOR",
+      "source_id": 233,
+      "source_index": 0,
+      "source_ordinal": 1,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_KABUTO_ITEM_ROOM",
+      "target_id": 232,
+      "target_index": 2,
+      "target_ordinal": 3,
+      "target_xy": [
+        3,
+        1
+      ],
+      "trigger_policy": "ARRIVAL_ONLY",
+      "x": 9,
+      "y": 5
+    },
+    {
+      "from": "RUINS_OF_ALPH_KABUTO_WORD_ROOM",
+      "proposed_arrival_xy": [
+        4,
+        1
+      ],
+      "role": "FLOOR",
+      "source_id": 233,
+      "source_index": 1,
+      "source_ordinal": 2,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_KABUTO_ITEM_ROOM",
+      "target_id": 232,
+      "target_index": 3,
+      "target_ordinal": 4,
+      "target_xy": [
+        4,
+        1
+      ],
+      "trigger_policy": "ARRIVAL_ONLY",
+      "x": 10,
+      "y": 5
+    },
+    {
+      "from": "RUINS_OF_ALPH_KABUTO_WORD_ROOM",
+      "proposed_arrival_xy": [
+        15,
+        3
+      ],
+      "role": "PIT",
+      "source_id": 233,
+      "source_index": 2,
+      "source_ordinal": 3,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+      "target_id": 113,
+      "target_index": 3,
+      "target_ordinal": 4,
+      "target_xy": [
+        15,
+        3
+      ],
+      "trigger_policy": "STEP_IN_FALL",
+      "x": 17,
+      "y": 11
+    },
+    {
+      "from": "RUINS_OF_ALPH_OMANYTE_CHAMBER",
+      "proposed_arrival_xy": [
+        3,
+        9
+      ],
+      "role": "CONDITIONAL_HIDDEN_WALL",
+      "source_id": 110,
+      "source_index": 4,
+      "source_ordinal": 5,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_OMANYTE_ITEM_ROOM",
+      "target_id": 234,
+      "target_index": 0,
+      "target_ordinal": 1,
+      "target_xy": [
+        3,
+        9
+      ],
+      "trigger_policy": "UP_STEP_IF_OPEN",
+      "x": 4,
+      "y": 0
+    },
+    {
+      "from": "RUINS_OF_ALPH_OMANYTE_ITEM_ROOM",
+      "proposed_arrival_xy": [
+        4,
+        1
+      ],
+      "role": "WARP_CARPET_DOWN",
+      "source_id": 234,
+      "source_index": 0,
+      "source_ordinal": 1,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_OMANYTE_CHAMBER",
+      "target_id": 110,
+      "target_index": 4,
+      "target_ordinal": 5,
+      "target_xy": [
+        4,
+        0
+      ],
+      "trigger_policy": "DOWN_ONLY",
+      "x": 3,
+      "y": 9
+    },
+    {
+      "from": "RUINS_OF_ALPH_OMANYTE_ITEM_ROOM",
+      "proposed_arrival_xy": [
+        4,
+        1
+      ],
+      "role": "WARP_CARPET_DOWN",
+      "source_id": 234,
+      "source_index": 1,
+      "source_ordinal": 2,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_OMANYTE_CHAMBER",
+      "target_id": 110,
+      "target_index": 4,
+      "target_ordinal": 5,
+      "target_xy": [
+        4,
+        0
+      ],
+      "trigger_policy": "DOWN_ONLY",
+      "x": 4,
+      "y": 9
+    },
+    {
+      "from": "RUINS_OF_ALPH_OMANYTE_ITEM_ROOM",
+      "proposed_arrival_xy": [
+        9,
+        7
+      ],
+      "role": "PIT",
+      "source_id": 234,
+      "source_index": 2,
+      "source_ordinal": 3,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_OMANYTE_WORD_ROOM",
+      "target_id": 235,
+      "target_index": 0,
+      "target_ordinal": 1,
+      "target_xy": [
+        9,
+        7
+      ],
+      "trigger_policy": "STEP_IN_FALL",
+      "x": 3,
+      "y": 1
+    },
+    {
+      "from": "RUINS_OF_ALPH_OMANYTE_ITEM_ROOM",
+      "proposed_arrival_xy": [
+        10,
+        7
+      ],
+      "role": "PIT",
+      "source_id": 234,
+      "source_index": 3,
+      "source_ordinal": 4,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_OMANYTE_WORD_ROOM",
+      "target_id": 235,
+      "target_index": 1,
+      "target_ordinal": 2,
+      "target_xy": [
+        10,
+        7
+      ],
+      "trigger_policy": "STEP_IN_FALL",
+      "x": 4,
+      "y": 1
+    },
+    {
+      "from": "RUINS_OF_ALPH_OMANYTE_WORD_ROOM",
+      "proposed_arrival_xy": [
+        3,
+        1
+      ],
+      "role": "FLOOR",
+      "source_id": 235,
+      "source_index": 0,
+      "source_ordinal": 1,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_OMANYTE_ITEM_ROOM",
+      "target_id": 234,
+      "target_index": 2,
+      "target_ordinal": 3,
+      "target_xy": [
+        3,
+        1
+      ],
+      "trigger_policy": "ARRIVAL_ONLY",
+      "x": 9,
+      "y": 7
+    },
+    {
+      "from": "RUINS_OF_ALPH_OMANYTE_WORD_ROOM",
+      "proposed_arrival_xy": [
+        4,
+        1
+      ],
+      "role": "FLOOR",
+      "source_id": 235,
+      "source_index": 1,
+      "source_ordinal": 2,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_OMANYTE_ITEM_ROOM",
+      "target_id": 234,
+      "target_index": 3,
+      "target_ordinal": 4,
+      "target_xy": [
+        4,
+        1
+      ],
+      "trigger_policy": "ARRIVAL_ONLY",
+      "x": 10,
+      "y": 7
+    },
+    {
+      "from": "RUINS_OF_ALPH_OMANYTE_WORD_ROOM",
+      "proposed_arrival_xy": [
+        3,
+        21
+      ],
+      "role": "PIT",
+      "source_id": 235,
+      "source_index": 2,
+      "source_ordinal": 3,
+      "status": "STAGED_NOT_REGISTERED",
+      "target": "RUINS_OF_ALPH_INNER_CHAMBER",
+      "target_id": 113,
+      "target_index": 5,
+      "target_ordinal": 6,
+      "target_xy": [
+        3,
+        21
+      ],
+      "trigger_policy": "STEP_IN_FALL",
+      "x": 17,
+      "y": 13
+    }
+  ],
+  "status": "PREFLIGHT_NOT_LINKED"
+}

@@ -67,8 +67,8 @@ def test_active_count_contract_allows_consistent_appended_descriptor():
     count,issues=active_table_contract(lambda p:overrides[p],74)
     assert not issues
     for p,pattern in [(paths[0],r'(?m)^(DEF NUM_JOHTO_ACTIVE_MAPS EQU )([0-9]+)$'),
-                      (paths[1],r'(?m)^(ASSERT NUM_JOHTO_ACTIVE_MAPS == )([0-9]+)$'),
-                      (paths[2],r'(?m)^(ASSERT NUM_JOHTO_ACTIVE_MAPS == )([0-9]+)$'),
+                      (paths[1],r'(?m)^(ASSERT NUM_JOHTO_ACTIVE_MAPS == )([0-9]+)(?=\s*(?:;[^\n]*)?$)'),
+                      (paths[2],r'(?m)^(ASSERT NUM_JOHTO_ACTIVE_MAPS == )([0-9]+)(?=\s*(?:;[^\n]*)?$)'),
                       (paths[3],r'(?m)^(DEF JOHTO_PILOT_SOURCE_COUNT EQU )([0-9]+)$')]:
         overrides[p],n=re.subn(pattern,lambda m:m[1]+str(count+1),overrides[p])
         assert n==1

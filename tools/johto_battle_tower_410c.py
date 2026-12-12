@@ -28,8 +28,8 @@ def audit(root=ROOT,reference=None):
     from johto_battle_tower_facade_410d import audit as facade_audit
     facade_audit(root,reference)
     ids=active_ids(read('data/johto_stable_id_slots.asm')); routes=registered_routes(read('engine/johto_pilot_runtime.asm'))
-    require(all(ids.get(i)==i for i in range(226,232)) and len(ids)==232,'stable activation')
-    require(len(routes)==len(set(routes))==790,'warp registry count')
+    require(all(ids.get(i)==i for i in range(226,232)) and len(ids)==240,'stable activation')
+    require(len(routes)==len(set(routes))==814,'warp registry count')
     pilot=read('engine/johto_pilot_runtime.asm'); vertical=read('data/johto_vertical_gate_runtime_314.asm'); syms=read('constants/johto_fixed_map_ids.asm')+read('constants/region_map_constants.asm')
     actual={}; grids={R:(20,36,blob('maps/johto_pilot/Route40.roles.bin'))}
     for i,(name,k,w,h) in MAPS.items():

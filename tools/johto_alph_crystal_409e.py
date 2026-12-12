@@ -141,7 +141,7 @@ def collect(reference):
     return src
 
 
-def candidates(root, sources):
+def candidates(root, sources, layouts=LAYOUTS, role_names=ROLE_NAMES):
     """Build deterministic compact assets; preserve Gold by exact pixel + palette match."""
     gold = root/GOLD_STAGE
     gi = Image.open(gold/'ruins_of_alph.gold_96tiles.png').convert('RGBA')
@@ -172,7 +172,7 @@ def candidates(root, sources):
     for i in range(96):
         gold_keys.setdefault((gpix[i], gp[i]), i)
     result, reviews = {}, {}
-    for layout, _, w, h in LAYOUTS:
+    for layout, _, w, h in layouts:
         pre = f'source/{layout}'
         b, m = sources[pre+'.blk'], sources[pre+'.metatiles.bin']
         coll = collisions(sources[pre+'.collision.asm'])
@@ -209,7 +209,7 @@ def candidates(root, sources):
         for v in used_blocks:
             meta[v*16:v*16+16] = bytes(mapping[str(t)] for t in m[v*16:v*16+16])
         grid = roles(b,w,h,coll)
-        require(set(grid)<=set(ROLE_NAMES), 'unreviewed collision roles '+layout)
+        require(set(grid)<=set(role_names), 'unreviewed collision roles '+layout)
         for v in used_blocks:
             for j,t in enumerate(m[v*16:v*16+16]):
                 d=meta[v*16+j]; s=src_slot(t)
@@ -220,7 +220,7 @@ def candidates(root, sources):
         result[output+'.compact.bin']=strict_2bpp(atlas,96)
         result[output+'.metatiles.bin']=bytes(meta)
         result[output+'.palette.asm']=(''.join('    tilepal 0, '+', '.join(dest_tags[i:i+8])+'\n' for i in range(0,96,8))).encode()
-        result[output+'.roles.bin']=bytes(ROLE_NAMES.index(v) for v in grid)
+        result[output+'.roles.bin']=bytes(role_names.index(v) for v in grid)
         reviews[layout]={'width_blocks':w,'height_blocks':h,'used_source_tiles':len(used),'compact_tiles':len(packed),'gold_slots':sum(v['edition']=='gold' for v in origin.values()), 'crystal_slots':sum(v['edition']=='crystal' for v in origin.values()),'tile_remap':mapping,'slot_sources':origin,'collision_counts':dict(Counter(grid))}
     return result, reviews, sorted(active_tiles), gold_rgb
 
@@ -302,14 +302,15 @@ def audit(root=ROOT, reference=None):
     require(json.loads(json_bytes(expected))==contract,'offline contract mismatch')
     for k,v in files.items():
         require((stage/k).read_bytes()==v,'staged asset mismatch '+k)
-    # The existing runtime deliberately has no new hidden-room entry or ID.
+    # Verify the live hidden routes against the staged source contract.
     fixed=(root/'constants/johto_fixed_map_ids.asm').read_text(); pilot=(root/'engine/johto_pilot_runtime.asm').read_text()
     ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text())
     rr=registered_routes(pilot)
-    require(len(ids)==232 and len(rr)==len(set(rr))==790,'live roster/routes changed')
+    require(set(ids)==set(range(240)) and all(ids[i]==i for i in range(232,240)) and len(rr)==len(set(rr))==814,'live roster/routes changed')
     for name in json.loads(sources['source/events.json']):
         if name.endswith(('_ITEM_ROOM','_WORD_ROOM')):
-            require('JOHTO_'+name+'_LOCAL_ID' not in fixed and 'JOHTO_'+name+'_LOCAL_ID' not in pilot,'unreviewed live activation '+name)
+            symbol='JOHTO_'+name+'_LOCAL_ID'
+            require(symbol in fixed and any(symbol in route.split(',') for route in rr),'unreviewed hidden-room Warp '+name)
     for folder in ('data','engine','color','home','maps','scripts'):
         for path in (root/folder).rglob('*.asm'):
             if stage in path.parents: continue

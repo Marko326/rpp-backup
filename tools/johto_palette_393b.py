@@ -69,6 +69,10 @@ def roster(root):
     ids={m[1]:int(m[2]) for m in re.finditer(r'DEF\s+(JOHTO_\w+_LOCAL_ID)\s+EQU\s+(\d+)',s)}
     names={int(m[2]):m[3] for m in re.finditer(r'DEF\s+(JOHTO_\w+_LOCAL_ID)\s+EQU\s+(\d+)\s*;\s*(\w+)',s)}
     names.update(dict(enumerate(FIRST21)));names.update({222:'DragonShrine',223:'VictoryRoadGate'})
+    # New hidden-room IDs have no trailing original-name comment; resolve
+    # the original map names from the actual source descriptors.
+    from johto_surf_coverage_audit import read_active_maps
+    names.update({m['stable_id']:m['map'] for m in read_active_maps(root) if m['stable_id']>=232})
     ts=[m[1] for m in re.finditer(r'^\s*const\s+(\w+)',(root/'constants/tilesets.asm').read_text(),re.M)]
     s=(root/'data/johto_pilot_runtime_assets.asm').read_text().split('JohtoPilotRuntimeResourceDescriptors::',1)[1].split('JohtoPilotRuntimeResourceDescriptorsEnd::',1)[0]
     rows=[(ids[k],k,'JOHTO_PILOT' if t=='JOHTO_PILOT_TILESET_ID' else t) for k,t in re.findall(r'^\s*db\s+(JOHTO_\w+_LOCAL_ID),\s*(\w+),',s,re.M)]

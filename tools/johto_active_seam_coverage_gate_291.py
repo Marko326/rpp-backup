@@ -272,8 +272,17 @@ def audit_gold_geometry(project: Path, gold_root: Path | None = None, overrides=
     try:
         maps=read_active_maps(project)
         desc=read('data/johto_header_descriptors.asm')
-        headers=re.findall(r'^\s*dw\s+(\w+(?:(?:Runtime|Connected)Header\w*|385BHeader))\s*$',desc,re.M)
-        if len(headers)!=len(maps): raise ValueError('header cardinality')
+        section=desc.split('JohtoHeaderDescriptors::',1)[1].split('JohtoHeaderDescriptorsEnd::',1)[0]
+        statements=[line.split(';',1)[0].strip() for line in section.splitlines()]
+        statements=[line for line in statements if line and not re.fullmatch(r"\w+::",line)]
+        if len(statements)!=2*len(maps): raise ValueError('header cardinality')
+        headers=[]
+        for pointer,bank in zip(statements[::2],statements[1::2]):
+            match=re.fullmatch(r'dw\s+(\w+)',pointer)
+            if not match or not re.fullmatch(r'db\s+BANK\(\s*'+re.escape(match[1])+r'\s*\)',bank):
+                raise ValueError('header pointer/bank mismatch')
+            headers.append(match[1])
+        if len(set(headers))!=len(headers): raise ValueError('duplicate header pointer')
         combined='\n'.join(read(p.relative_to(project)) for p in sorted([*(project/'data').rglob('*.asm'),*(project/'engine').rglob('*.asm')]))
         by_name={m['map']:label for m,label in zip(maps,headers)}
         bodies={}

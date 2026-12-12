@@ -21,7 +21,7 @@ def audit(root=ROOT,reference=None):
     require(c['roles']==list(ROLES) and c['changes']==[list(x) for x in CHANGES],'role/callback contract')
     for n,d in c['assets'].items():require(sha((st/n).read_bytes())==d,'asset drift '+n)
     require((st/'radio_tower.gold_96tiles.bin').read_bytes()==strict_2bpp(Image.open(st/'radio_tower.gold_96tiles.png'),96),'runtime 2bpp')
-    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==232 and all(ids.get(i)==i-39 for k,n,i,*_ in MAPS),'active slots')
+    ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==240 and all(ids.get(i)==i-39 for k,n,i,*_ in MAPS),'active slots')
     fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();vert=(root/'data/johto_vertical_gate_runtime_314.asm').read_text()
     require(trace_arrival(pilot,vert,fixed,sym(CITY),5,15)==1,'city emergence')
     obj=lambda s:[tuple(map(int,r)) for r in re.findall(r'db (\d+), (\d+), (\d+), JOHTO_REGISTERED_WARP_SELECTOR',s)]
@@ -51,7 +51,7 @@ def audit(root=ROOT,reference=None):
         for yy in range(8):
             for xx in range(18):require(trace_arrival(pilot,vert,fixed,sym(k),xx,yy)==int((xx,yy) in coords),'exact arrival dispatch '+str((k,xx,yy)))
         mode=runtime.split(f'\n.mode{i}\n',1)[1].split('\n    ret\n',1)[0];require([(int(x),int(y)) for x,y in re.findall(r'ld a, \[wXCoord\]\s+cp (\d+)\s+jr nz, [^\n]+\s+ld a, \[wYCoord\]\s+cp (\d+)\s+jp z, \.warp',mode)]==coords,'mode '+n)
-    rr=registered_routes(pilot);interior={sym(k) for k,*_ in MAPS};require(len(rr)==len(set(rr))==790 and {r for r in rr if interior.intersection(r.split(','))}==expected and len(expected)==15,'route inventory')
+    rr=registered_routes(pilot);interior={sym(k) for k,*_ in MAPS};require(len(rr)==len(set(rr))==814 and {r for r in rr if interior.intersection(r.split(','))}==expected and len(expected)==15,'route inventory')
     graph=defaultdict(set);graph[OUT].add((MAPS[0][0],2,7))
     for cell in cells:
         k,x,y=cell
