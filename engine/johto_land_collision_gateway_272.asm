@@ -10,7 +10,7 @@ JohtoOverworldSouthLandDecision::
     ld a, [wCurLocalMapID]
     cp JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID
     jr c, .old412B
-    cp JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID + 1
+    cp JOHTO_TIME_CAPSULE_LOCAL_ID + 1
     jp c, .alph412B
 .old412B
     cp JOHTO_ELMS_LAB_LOCAL_ID
@@ -601,5 +601,5 @@ JohtoOverworldSouthLandDecision::
     ret
 
 .alph412B
-    callab JohtoAlphHiddenLand412B
+    callab JohtoCenterOrAlphLand413
     ret

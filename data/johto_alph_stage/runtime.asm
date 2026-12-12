@@ -425,11 +425,11 @@ JohtoAlphOutsideXY390A:
 .yes
     scf
     ret
-JohtoAlphFacilityGFX390A:: INCBIN "data/johto_alph_stage/facility.gold_96tiles.bin"
+JohtoAlphFacilityGFX390A:: INCBIN "data/johto_alph_stage/facility.gold_96tiles.2bpp"
 ASSERT @ - JohtoAlphFacilityGFX390A == $600
 JohtoAlphFacilityMeta390A:: INCBIN "data/johto_alph_stage/facility.gold_metatiles.bin"
 ASSERT @ - JohtoAlphFacilityMeta390A == $400
-JohtoAlphRuinsGFX390A:: INCBIN "data/johto_alph_stage/ruins_of_alph.gold_96tiles.bin"
+JohtoAlphRuinsGFX390A:: INCBIN "data/johto_alph_stage/ruins_of_alph.gold_96tiles.2bpp"
 ASSERT @ - JohtoAlphRuinsGFX390A == $600
 JohtoAlphRuinsMeta390A:: INCBIN "data/johto_alph_stage/ruins_of_alph.gold_metatiles.bin"
 ASSERT @ - JohtoAlphRuinsMeta390A == $400

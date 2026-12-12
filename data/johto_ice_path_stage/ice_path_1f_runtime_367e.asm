@@ -6,7 +6,7 @@
 ; wild events or NPCs. B1F preview has blocked lower-floor exits.
 
 JohtoIcePath1FGoldGFX367E::
-    INCBIN "gfx/tilesets/johto_ice_path_gold_96tiles.bin"
+    INCBIN "gfx/tilesets/johto_ice_path_gold_96tiles.2bpp"
 ASSERT @ - JohtoIcePath1FGoldGFX367E == 96 * 16
 JohtoIcePath1FGoldBlocks367E::
     INCBIN "gfx/blocksets/johto_ice_path_gold.bst"

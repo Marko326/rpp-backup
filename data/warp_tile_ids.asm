@@ -78,8 +78,9 @@ WarpTileIDPointers:
     dw JohtoHouseWarpTileIDs ; JOHTO_ALPH_AERODACTYL_WORD_ROOM
     dw JohtoHouseWarpTileIDs ; JOHTO_ALPH_HO_OH_WORD_ROOM
     dw JohtoHouseWarpTileIDs ; JOHTO_ALPH_PUZZLE_ROOM
+    dw JohtoHouseWarpTileIDs ; JOHTO_CENTER_LINK_ROOM
 WarpTileIDPointersEnd:
-ASSERT WarpTileIDPointersEnd - WarpTileIDPointers == (JOHTO_ALPH_PUZZLE_ROOM + 1) * 2
+ASSERT WarpTileIDPointersEnd - WarpTileIDPointers == (JOHTO_CENTER_LINK_ROOM + 1) * 2
 OverworldWarpTileIDs:
 	db 27,88,$FF
 ForestGateWarpTileIDs:

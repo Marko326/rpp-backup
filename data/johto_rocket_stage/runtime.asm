@@ -338,7 +338,7 @@ JohtoRocketCarpet391A::
 .yes
     ld e, 1
     ret
-JohtoRocketUndergroundGFX391A:: INCBIN "data/johto_rocket_stage/underground.gold_96tiles.bin"
+JohtoRocketUndergroundGFX391A:: INCBIN "data/johto_rocket_stage/underground.gold_96tiles.2bpp"
 ASSERT @ - JohtoRocketUndergroundGFX391A == $600
 JohtoRocketUndergroundMeta391A:: INCBIN "data/johto_rocket_stage/underground.gold_metatiles.bin"
 ASSERT @ - JohtoRocketUndergroundMeta391A == $400

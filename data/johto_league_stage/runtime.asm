@@ -1,14 +1,14 @@
 ; REF-384H: native locked challenge rooms; no battle or completion events.
 JohtoLeagueEliteFourGFX384E::
-    INCBIN "data/johto_league_stage/elite_four_room.gold_96tiles.bin"
+    INCBIN "data/johto_league_stage/elite_four_room.gold_96tiles.2bpp"
 JohtoLeagueEliteFourMetatiles384E::
     INCBIN "data/johto_league_stage/elite_four_room.gold_metatiles.bin"
 JohtoLeagueChampionGFX384E::
-    INCBIN "data/johto_league_stage/champions_room.gold_96tiles.bin"
+    INCBIN "data/johto_league_stage/champions_room.gold_96tiles.2bpp"
 JohtoLeagueChampionMetatiles384E::
     INCBIN "data/johto_league_stage/champions_room.gold_metatiles.bin"
 JohtoLeagueHallOfFameGFX384E::
-    INCBIN "data/johto_league_stage/ice_path.gold_96tiles.bin"
+    INCBIN "data/johto_league_stage/ice_path.gold_96tiles.2bpp"
 JohtoLeagueHallOfFameMetatiles384E::
     INCBIN "data/johto_league_stage/ice_path.gold_metatiles.bin"
 JohtoWillsRoom384EBlocks:: INCBIN "data/johto_league_stage/WillsRoom.gold.original.blk"

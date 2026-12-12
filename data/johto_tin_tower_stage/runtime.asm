@@ -251,7 +251,7 @@ JohtoTinText388A:
 JohtoTinScript388A:
     call EnableAutoTextBoxDrawing
     ret
-JohtoTinTraditionalGFX388A:: INCBIN "data/johto_tin_tower_stage/traditional_house.gold_96tiles.bin"
+JohtoTinTraditionalGFX388A:: INCBIN "data/johto_tin_tower_stage/traditional_house.gold_96tiles.2bpp"
 ASSERT @ - JohtoTinTraditionalGFX388A == $600
 JohtoTinTraditionalMeta388A:: INCBIN "data/johto_tin_tower_stage/traditional_house.gold_metatiles.bin"
 ASSERT @ - JohtoTinTraditionalMeta388A == 1024

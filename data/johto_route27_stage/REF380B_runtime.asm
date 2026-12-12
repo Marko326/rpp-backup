@@ -1,11 +1,11 @@
 ; REF-380B: Crystal Route27 family executable-format headers and map-local roles.
 ; Activated by REF-380D; original Crystal source remains separate from runtime remap.
 ; Keep all pointer targets and the connection mirror in the same ROMX section.
-JohtoTohjoFalls_GFX380B:: INCBIN "gfx/tilesets/johto_tohjo_falls.bin"
+JohtoTohjoFalls_GFX380B:: INCBIN "gfx/tilesets/johto_tohjo_falls.2bpp"
 ASSERT @ - JohtoTohjoFalls_GFX380B == 96 * 16
 JohtoTohjoFalls_Block380B:: INCBIN "gfx/blocksets/johto_tohjo_falls.bst"
 ASSERT @ - JohtoTohjoFalls_Block380B == 64 * 16
-JohtoRoute27House_GFX380B:: INCBIN "gfx/tilesets/johto_route27_house.bin"
+JohtoRoute27House_GFX380B:: INCBIN "gfx/tilesets/johto_route27_house.2bpp"
 ASSERT @ - JohtoRoute27House_GFX380B == 96 * 16
 JohtoRoute27House_Block380B:: INCBIN "gfx/blocksets/johto_route27_house.bst"
 ASSERT @ - JohtoRoute27House_Block380B == 64 * 16

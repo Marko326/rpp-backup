@@ -353,7 +353,7 @@ JohtoRadioCarpet392A::
 .yes
     ld e, 1
     ret
-JohtoRadioGFX392A:: INCBIN "data/johto_radio_stage/radio_tower.gold_96tiles.bin"
+JohtoRadioGFX392A:: INCBIN "data/johto_radio_stage/radio_tower.gold_96tiles.2bpp"
 ASSERT @ - JohtoRadioGFX392A == $600
 JohtoRadioMeta392A:: INCBIN "data/johto_radio_stage/radio_tower.gold_metatiles.bin"
 ASSERT @ - JohtoRadioMeta392A == $400

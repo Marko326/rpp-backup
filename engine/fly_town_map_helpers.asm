@@ -191,6 +191,7 @@ InitTownMapLocationFromPlayerMap::
 	jr nz, .kantoPlayerMap
 	ld a, [wCurLocalMapID]
 	ld e, a
+	callab JohtoCenterLocation413
 	callab GetJohtoActiveSlot
 	ld a, e
 	cp JOHTO_INVALID_ACTIVE_SLOT
@@ -806,6 +807,7 @@ TryLoadSpecialTownMapEntry::
 	jr nz, .johtoPilotUnknown
 	ld a, [wCurLocalMapID]
 	ld e, a
+	callab JohtoCenterLocation413
 	callab GetJohtoActiveSlot
 	ld a, e
 	cp JOHTO_INVALID_ACTIVE_SLOT
@@ -1361,6 +1363,14 @@ JohtoPilotTownMapEntries::
     dw JohtoPilotRuinsOfAlphName
     db 92, 84 ; slot239 Alph
     dw JohtoPilotRuinsOfAlphName
+    db 116, 108 ; shared 2F fallback, actual source resolved at runtime
+    dw JohtoPilotCherrygroveName
+    db 116, 108 ; shared 2F fallback, actual source resolved at runtime
+    dw JohtoPilotCherrygroveName
+    db 116, 108 ; shared 2F fallback, actual source resolved at runtime
+    dw JohtoPilotCherrygroveName
+    db 116, 108 ; shared 2F fallback, actual source resolved at runtime
+    dw JohtoPilotCherrygroveName
 JohtoPilotTownMapEntriesEnd::
 ASSERT JohtoPilotTownMapEntriesEnd - JohtoPilotTownMapEntries == NUM_JOHTO_ACTIVE_MAPS * 4
 
@@ -1557,6 +1567,7 @@ JohtoPilotTownMapBrowseIndexBySlot:
     db 8 ; slot237 Alph
     db 8 ; slot238 Alph
     db 8 ; slot239 Alph
+    db 2, 2, 2, 2 ; shared 2F fallback only
 JohtoPilotTownMapBrowseIndexBySlotEnd:
 ASSERT JohtoPilotTownMapBrowseIndexBySlotEnd - JohtoPilotTownMapBrowseIndexBySlot == NUM_JOHTO_ACTIVE_MAPS
 

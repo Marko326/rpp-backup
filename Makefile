@@ -116,6 +116,47 @@ gfx/tilesets/%.2bpp: tools/gfx += --trim-whitespace
 gfx/tilesets/whirlpool/%.2bpp: tools/gfx =
 gfx/tilesets/johto_sea_anim/%.2bpp: tools/gfx =
 
+# REF-413D: preserve all 96 slots, including trailing blank tiles.
+data/johto_alph_crystal_runtime/AerodactylWordRoom.compact.2bpp \
+	data/johto_alph_crystal_runtime/HoOhWordRoom.compact.2bpp \
+	data/johto_alph_crystal_runtime/ItemRoom.compact.2bpp \
+	data/johto_alph_crystal_runtime/KabutoWordRoom.compact.2bpp \
+	data/johto_alph_crystal_runtime/OmanyteWordRoom.compact.2bpp \
+	data/johto_alph_crystal_runtime/PuzzleStates.compact.2bpp \
+	data/johto_alph_stage/facility.gold_96tiles.2bpp \
+	data/johto_alph_stage/ruins_of_alph.gold_96tiles.2bpp \
+	data/johto_battle_tower_stage/runtime/Lobby.gfx.2bpp \
+	data/johto_battle_tower_stage/runtime/Outside.gfx.2bpp \
+	data/johto_dept_store_crystal_stage/6F.compact.2bpp \
+	data/johto_dept_store_crystal_stage/Roof.compact.2bpp \
+	data/johto_dept_store_stage/mart.gold_96tiles.2bpp \
+	data/johto_fast_ship_stage/port.gold_96tiles.2bpp \
+	data/johto_goldenrod_city_stage/game_corner.gold_96tiles.2bpp \
+	data/johto_goldenrod_city_stage/train_station.gold_96tiles.2bpp \
+	data/johto_goldenrod_underground_stage/gate.gold_96tiles.2bpp \
+	data/johto_indigo_plateau_stage/pokecenter.gold_96tiles.2bpp \
+	data/johto_league_stage/champions_room.gold_96tiles.2bpp \
+	data/johto_league_stage/elite_four_room.gold_96tiles.2bpp \
+	data/johto_league_stage/ice_path.gold_96tiles.2bpp \
+	data/johto_lighthouse_stage/lighthouse.gold_96tiles.2bpp \
+	data/johto_new_bark_stage/lab.gold_96tiles.2bpp \
+	data/johto_new_bark_stage/players_house.gold_96tiles.2bpp \
+	data/johto_new_bark_stage/players_room.gold_96tiles.2bpp \
+	data/johto_pokecenter_2f_stage/gate.gold.2bpp \
+	data/johto_radio_stage/radio_tower.gold_96tiles.2bpp \
+	data/johto_rocket_stage/underground.gold_96tiles.2bpp \
+	data/johto_silver_cave_stage/cave.gold_96tiles.2bpp \
+	data/johto_silver_cave_stage/house.gold_96tiles.2bpp \
+	data/johto_sprout_tower_stage/tower.gold_96tiles.2bpp \
+	data/johto_tin_tower_stage/traditional_house.gold_96tiles.2bpp \
+	gfx/tilesets/johto_dragon_shrine.2bpp \
+	gfx/tilesets/johto_dragons_den_crystal.2bpp \
+	gfx/tilesets/johto_ice_path_gold_96tiles.2bpp \
+	gfx/tilesets/johto_route23.2bpp \
+	gfx/tilesets/johto_route27_house.2bpp \
+	gfx/tilesets/johto_tohjo_falls.2bpp: tools/gfx =
+
+
 %.png: ;
 
 %.2bpp: %.png

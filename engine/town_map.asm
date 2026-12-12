@@ -241,6 +241,7 @@ DrawJohtoPilotFlyPlayerMarker::
 	; Do not confuse permanent stable IDs with dense active slots.
 	ld a, [wCurLocalMapID]
 	ld e, a
+	callab JohtoCenterLocation413
 	callab GetJohtoActiveSlot
 	ld a, e
 	cp JOHTO_INVALID_ACTIVE_SLOT

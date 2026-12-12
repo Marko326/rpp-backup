@@ -5,7 +5,7 @@ JohtoRuinsOfAlphAerodactylItemRoomRuntimeBlocks::
 JohtoRuinsOfAlphHoOhItemRoomRuntimeBlocks::
     INCBIN "data/johto_alph_crystal_runtime/ItemRoom.blk"
 ASSERT @ - JohtoRuinsOfAlphKabutoItemRoomRuntimeBlocks == 20
-JohtoAlphItemRoomGFX412B:: INCBIN "data/johto_alph_crystal_runtime/ItemRoom.compact.bin"
+JohtoAlphItemRoomGFX412B:: INCBIN "data/johto_alph_crystal_runtime/ItemRoom.compact.2bpp"
 ASSERT @ - JohtoAlphItemRoomGFX412B == $600
 JohtoAlphItemRoomMeta412B:: INCBIN "data/johto_alph_crystal_runtime/ItemRoom.metatiles.bin"
 ASSERT @ - JohtoAlphItemRoomMeta412B == $400
@@ -13,7 +13,7 @@ ASSERT BANK(JohtoAlphItemRoomGFX412B) == BANK(JohtoAlphItemRoomMeta412B)
 JohtoRuinsOfAlphKabutoWordRoomRuntimeBlocks::
     INCBIN "data/johto_alph_crystal_runtime/KabutoWordRoom.blk"
 ASSERT @ - JohtoRuinsOfAlphKabutoWordRoomRuntimeBlocks == 70
-JohtoAlphKabutoWordRoomGFX412B:: INCBIN "data/johto_alph_crystal_runtime/KabutoWordRoom.compact.bin"
+JohtoAlphKabutoWordRoomGFX412B:: INCBIN "data/johto_alph_crystal_runtime/KabutoWordRoom.compact.2bpp"
 ASSERT @ - JohtoAlphKabutoWordRoomGFX412B == $600
 JohtoAlphKabutoWordRoomMeta412B:: INCBIN "data/johto_alph_crystal_runtime/KabutoWordRoom.metatiles.bin"
 ASSERT @ - JohtoAlphKabutoWordRoomMeta412B == $400
@@ -246,7 +246,7 @@ JohtoAlphHiddenLand412B::
 
 ; REF-412C: closed unsolved for production, open unsolved for TEST only.
 ; No WRAM/SRAM/event flag allocation. Solved floor and real riddles follow later.
-JohtoAlphPuzzleGFX412C:: INCBIN "data/johto_alph_crystal_runtime/PuzzleStates.compact.bin"
+JohtoAlphPuzzleGFX412C:: INCBIN "data/johto_alph_crystal_runtime/PuzzleStates.compact.2bpp"
 ASSERT @ - JohtoAlphPuzzleGFX412C == $600
 JohtoAlphPuzzleMeta412C:: INCBIN "data/johto_alph_crystal_runtime/PuzzleStates.metatiles.bin"
 ASSERT @ - JohtoAlphPuzzleMeta412C == $400

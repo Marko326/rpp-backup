@@ -1,5 +1,5 @@
 ; Gold Route23: native Johto stable ID214, independent KANTO art, no room access.
-JohtoRoute23GFX383E:: INCBIN "gfx/tilesets/johto_route23.bin"
+JohtoRoute23GFX383E:: INCBIN "gfx/tilesets/johto_route23.2bpp"
 ASSERT @ - JohtoRoute23GFX383E == 96 * 16
 JohtoRoute23Metatiles383E:: INCBIN "gfx/blocksets/johto_route23.bst"
 ASSERT @ - JohtoRoute23Metatiles383E == 128 * 16

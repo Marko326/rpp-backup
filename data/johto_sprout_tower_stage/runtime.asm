@@ -384,7 +384,7 @@ JohtoTowerPillar9387A:: INCBIN "data/johto_sprout_tower_stage/pillar9.gold.bin"
 ASSERT @ - JohtoTowerPillar9387A == 80
 JohtoTowerPillar10387A:: INCBIN "data/johto_sprout_tower_stage/pillar10.gold.bin"
 ASSERT @ - JohtoTowerPillar10387A == 80
-JohtoTowerGFX387A:: INCBIN "data/johto_sprout_tower_stage/tower.gold_96tiles.bin"
+JohtoTowerGFX387A:: INCBIN "data/johto_sprout_tower_stage/tower.gold_96tiles.2bpp"
 ASSERT @ - JohtoTowerGFX387A == $600
 JohtoTowerMeta387A:: INCBIN "data/johto_sprout_tower_stage/tower.gold_metatiles.bin"
 ASSERT @ - JohtoTowerMeta387A == $400

@@ -292,7 +292,7 @@ JohtoLighthouseCarpet389A::
     ret
 
 
-JohtoLighthouseGFX389A:: INCBIN "data/johto_lighthouse_stage/lighthouse.gold_96tiles.bin"
+JohtoLighthouseGFX389A:: INCBIN "data/johto_lighthouse_stage/lighthouse.gold_96tiles.2bpp"
 ASSERT @ - JohtoLighthouseGFX389A == $600
 JohtoLighthouseMeta389A:: INCBIN "data/johto_lighthouse_stage/lighthouse.gold_metatiles.bin"
 ASSERT @ - JohtoLighthouseMeta389A == $400

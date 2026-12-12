@@ -3406,7 +3406,7 @@ INCLUDE "data/johto_indoor_house.asm"
 
 ; DEV-334: shared Kanto-style center interior and region-safe heal record.
 ; Floating ROMX avoids adding any new ROM0 collision table or crowding Bank $41.
-SECTION "Johto Shared Pokemon Center 334", ROMX
+SECTION "Johto Shared Pokemon Center 334", ROMX, BANK[$6F]
 INCLUDE "engine/johto_shared_pokecenter.asm"
 
 ; DEV-335: separate movable ROMX section for Gold art, does not touch ROM0.
@@ -3597,13 +3597,13 @@ SECTION "Johto 2MB ROM Boundary", ROMX[$7FFF], BANK[$7F]
     db $00
 
 SECTION "Johto Crystal Dragon Den Art 379C", ROMX
-JohtoDragonDenCrystal_GFX:: INCBIN "gfx/tilesets/johto_dragons_den_crystal.bin"
+JohtoDragonDenCrystal_GFX:: INCBIN "gfx/tilesets/johto_dragons_den_crystal.2bpp"
 ASSERT @ - JohtoDragonDenCrystal_GFX == 96 * 16
 JohtoDragonDenCrystal_Block:: INCBIN "gfx/blocksets/johto_dragons_den_crystal.bst"
 ASSERT BANK(JohtoDragonDenCrystal_GFX) == BANK(JohtoDragonDenCrystal_Block)
 
 SECTION "Johto Crystal Dragon Shrine Art 379C", ROMX
-JohtoDragonShrine_GFX:: INCBIN "gfx/tilesets/johto_dragon_shrine.bin"
+JohtoDragonShrine_GFX:: INCBIN "gfx/tilesets/johto_dragon_shrine.2bpp"
 ASSERT @ - JohtoDragonShrine_GFX == 96 * 16
 JohtoDragonShrine_Block:: INCBIN "gfx/blocksets/johto_dragon_shrine.bst"
 ASSERT BANK(JohtoDragonShrine_GFX) == BANK(JohtoDragonShrine_Block)
@@ -3678,7 +3678,7 @@ JohtoSilverCavesEnd385C::
 ASSERT JohtoSilverCavesEnd385C - JohtoSilverCavesStart385C <= $4000
 
 SECTION "Johto Silver cave art 385C", ROMX, BANK[$5C]
-JohtoSilverCaveGFX385C:: INCBIN "data/johto_silver_cave_stage/cave.gold_96tiles.bin"
+JohtoSilverCaveGFX385C:: INCBIN "data/johto_silver_cave_stage/cave.gold_96tiles.2bpp"
 ASSERT @ - JohtoSilverCaveGFX385C == 96 * 16
 JohtoSilverCaveMeta385C:: INCBIN "data/johto_silver_cave_stage/cave.gold_metatiles.bin"
 ASSERT BANK(JohtoSilverCaveGFX385C) == BANK(JohtoSilverCaveMeta385C)
@@ -3790,6 +3790,10 @@ JohtoAlphPuzzlePalette412C::
 INCLUDE "data/johto_alph_crystal_runtime/PuzzleStates.palette.asm"
 ASSERT @ - JohtoAlphPuzzlePalette412C == $60
 ASSERT BANK(JohtoAlphPuzzlePalette412C) == BANK(JohtoSilverHousePalette385C)
+JohtoCenterLinkPalette413::
+    INCLUDE "data/johto_pokecenter_2f_stage/gate.gold.palette.asm"
+ASSERT @ - JohtoCenterLinkPalette413 == $60
+ASSERT BANK(JohtoCenterLinkPalette413) == BANK(JohtoSilverHousePalette385C)
 
 SECTION "Johto native tower 387A", ROMX, BANK[$5D]
 JohtoTowerRuntimeStart387A::
@@ -3874,11 +3878,11 @@ INCLUDE "data/johto_mahogany_stage/runtime.asm"
 INCLUDE "data/johto_blackthorn_stage/runtime.asm"
 
 SECTION "Johto Goldenrod native atlas 401A", ROMX, BANK[$67]
-JohtoMagnetStation401AGFX:: INCBIN "data/johto_goldenrod_city_stage/train_station.gold_96tiles.bin"
+JohtoMagnetStation401AGFX:: INCBIN "data/johto_goldenrod_city_stage/train_station.gold_96tiles.2bpp"
 ASSERT @ - JohtoMagnetStation401AGFX == $600
 JohtoMagnetStation401AMeta:: INCBIN "data/johto_goldenrod_city_stage/train_station.gold_metatiles.bin"
 ASSERT @ - JohtoMagnetStation401AMeta == $400
-JohtoGameCorner401AGFX:: INCBIN "data/johto_goldenrod_city_stage/game_corner.gold_96tiles.bin"
+JohtoGameCorner401AGFX:: INCBIN "data/johto_goldenrod_city_stage/game_corner.gold_96tiles.2bpp"
 ASSERT @ - JohtoGameCorner401AGFX == $600
 JohtoGameCorner401AMeta:: INCBIN "data/johto_goldenrod_city_stage/game_corner.gold_metatiles.bin"
 ASSERT @ - JohtoGameCorner401AMeta == $400
@@ -3887,11 +3891,11 @@ ASSERT @ - JohtoGameCorner401AMeta == $400
 INCLUDE "color/data/map_palette_assignments.asm"
 
 SECTION "Johto isolated department roof art 409A", ROMX, BANK[$6A]
-JohtoDept6FGFX409A:: INCBIN "data/johto_dept_store_crystal_stage/6F.compact.bin"
+JohtoDept6FGFX409A:: INCBIN "data/johto_dept_store_crystal_stage/6F.compact.2bpp"
 ASSERT @ - JohtoDept6FGFX409A == $600
 JohtoDept6FMeta409A:: INCBIN "data/johto_dept_store_crystal_stage/6F.metatiles.bin"
 ASSERT @ - JohtoDept6FMeta409A == $400
-JohtoDeptRoofGFX409A:: INCBIN "data/johto_dept_store_crystal_stage/Roof.compact.bin"
+JohtoDeptRoofGFX409A:: INCBIN "data/johto_dept_store_crystal_stage/Roof.compact.2bpp"
 ASSERT @ - JohtoDeptRoofGFX409A == $600
 JohtoDeptRoofMeta409A:: INCBIN "data/johto_dept_store_crystal_stage/Roof.metatiles.bin"
 ASSERT @ - JohtoDeptRoofMeta409A == $400
@@ -3905,3 +3909,6 @@ INCLUDE "data/johto_alph_crystal_runtime/bank6c.asm"
 
 SECTION "Johto Crystal Alph hidden rooms 412B bank 6D", ROMX, BANK[$6D]
 INCLUDE "data/johto_alph_crystal_runtime/bank6d.asm"
+
+SECTION "Johto Gold Pokecenter shared second floor 413B", ROMX, BANK[$6F]
+INCLUDE "data/johto_pokecenter_2f_stage/runtime.asm"

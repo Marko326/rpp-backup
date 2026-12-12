@@ -95,7 +95,7 @@ JohtoSilver385BScript:
     call EnableAutoTextBoxDrawing
     ret
 JohtoSilverHouse385BGFX::
-    INCBIN "data/johto_silver_cave_stage/house.gold_96tiles.bin"
+    INCBIN "data/johto_silver_cave_stage/house.gold_96tiles.2bpp"
 JohtoSilverHouse385BMeta::
     INCBIN "data/johto_silver_cave_stage/house.gold_metatiles.bin"
 JohtoSilverOutside385CTable:

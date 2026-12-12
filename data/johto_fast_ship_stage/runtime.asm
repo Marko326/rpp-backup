@@ -826,6 +826,6 @@ JohtoShipCityMode395A::
     ld e, 1
     ret
 ; REF-395B: no dynamic sailing target. Ship exit #1 statically returns to Olivine Port #2.
-JohtoPortGFX395A:: INCBIN "data/johto_fast_ship_stage/port.gold_96tiles.bin"
+JohtoPortGFX395A:: INCBIN "data/johto_fast_ship_stage/port.gold_96tiles.2bpp"
 ASSERT @ - JohtoPortGFX395A == $600
 JohtoPortMeta395A:: INCBIN "data/johto_fast_ship_stage/port.gold_metatiles.bin"

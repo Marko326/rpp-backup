@@ -2,7 +2,7 @@
 DEF JOHTO_INDIGO_PLATEAU_CANDIDATE_TILESET_384B EQU JOHTO_INDIGO_PLATEAU
 ASSERT JOHTO_INDIGO_PLATEAU_CANDIDATE_TILESET_384B == 47
 JohtoIndigoPlateauGFX384B::
-    INCBIN "data/johto_indigo_plateau_stage/pokecenter.gold_96tiles.bin"
+    INCBIN "data/johto_indigo_plateau_stage/pokecenter.gold_96tiles.2bpp"
 ASSERT @ - JohtoIndigoPlateauGFX384B == 96 * 16
 JohtoIndigoPlateauMetatiles384B::
     INCBIN "data/johto_indigo_plateau_stage/pokecenter.gold_metatiles.bin"
@@ -32,7 +32,7 @@ JohtoIndigoPlateauObjects384B::
     db 4
     db 13, 5, 0, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #1 -> Route23 #1
     db 13, 6, 1, JOHTO_REGISTERED_WARP_SELECTOR ; Gold #2 -> Route23 #2
-    db 13, 0, 0, JOHTO_REGISTERED_WARP_SELECTOR ; #3 closed, no route
+    db 13, 0, 0, JOHTO_REGISTERED_WARP_SELECTOR ; #3 live shared 2F stair
     db 3, 14, 0, JOHTO_REGISTERED_WARP_SELECTOR ; #4 live Will ladder
     db 0 ; no signs/items
     db 0 ; no NPC/events/services

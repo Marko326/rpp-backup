@@ -91,8 +91,9 @@ Tilesets:
     tileset JohtoAlphAerodactylWordRoomMeta412B, JohtoAlphAerodactylWordRoomGFX412B, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
     tileset JohtoAlphHoOhWordRoomMeta412B, JohtoAlphHoOhWordRoomGFX412B, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
     tileset JohtoAlphPuzzleMeta412C, JohtoAlphPuzzleGFX412C, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
+    tileset JohtoCenterLinkMeta413, JohtoCenterLinkGFX413, JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR
 TilesetsEnd::
-ASSERT TilesetsEnd - Tilesets == (JOHTO_ALPH_PUZZLE_ROOM + 1) * 12
+ASSERT TilesetsEnd - Tilesets == (JOHTO_CENTER_LINK_ROOM + 1) * 12
 ASSERT JOHTO_PILOT == 28
 ASSERT JOHTO_HOUSE == 29
 ASSERT JOHTO_GATE == 30

@@ -1004,12 +1004,34 @@ JohtoRegisteredWarpRoutes::
     db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_OMANYTE_ITEM_ROOM_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_OMANYTE_WORD_ROOM_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_OMANYTE_ITEM_ROOM_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_OMANYTE_WORD_ROOM_LOCAL_ID
     db MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_OMANYTE_WORD_ROOM_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_RUINS_OF_ALPH_INNER_CHAMBER_LOCAL_ID
+    ; REF-413B: 12 upstairs + 3 TEST-only doors + 6 room exits.
+    db MAP_REGION_JOHTO, JOHTO_OLIVINE_POKECENTER_1F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_POKECENTER_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_CIANWOOD_POKECENTER_1F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_POKECENTER_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_MAHOGANY_POKECENTER_1F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_POKECENTER_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_BLACKTHORN_POKECENTER_1F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_POKECENTER_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ROUTE_32_POKECENTER_1F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_POKECENTER_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_CHERRYGROVE_POKECENTER_1F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_POKECENTER_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_VIOLET_POKECENTER_1F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_POKECENTER_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_AZALEA_POKECENTER_1F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_POKECENTER_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_GOLDENROD_POKECENTER_1F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_POKECENTER_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_ECRUTEAK_POKECENTER_1F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_POKECENTER_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_POKECENTER_1F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_POKECENTER_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_POKECENTER_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_POKECENTER_2F_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_TRADE_CENTER_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_TRADE_CENTER_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_POKECENTER_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_TRADE_CENTER_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_POKECENTER_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_POKECENTER_2F_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_COLOSSEUM_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_COLOSSEUM_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_POKECENTER_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_COLOSSEUM_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_POKECENTER_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_POKECENTER_2F_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_TIME_CAPSULE_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_TIME_CAPSULE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_POKECENTER_2F_LOCAL_ID
+    db MAP_REGION_JOHTO, JOHTO_TIME_CAPSULE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_POKECENTER_2F_LOCAL_ID
 JohtoRegisteredWarpRoutesEnd::
 DEF JOHTO_REGISTERED_WARP_COUNT EQU (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) / JOHTO_REGISTERED_WARP_RECORD_BYTES
 ASSERT (JohtoRegisteredWarpRoutesEnd - JohtoRegisteredWarpRoutes) % JOHTO_REGISTERED_WARP_RECORD_BYTES == 0
 ASSERT BANK(JohtoRegisteredWarpRoutes) == BANK(JohtoRegisteredWarpRoutesEnd)
 ASSERT BANK(JohtoRegisteredWarpRoutes) == BANK(JohtoPilotResolveRegisteredWarp412C)
-ASSERT JOHTO_REGISTERED_WARP_COUNT == 814
+ASSERT JOHTO_REGISTERED_WARP_COUNT == 835 ; plus one explicit dynamic 2F return
 
 JohtoPilotResolveRegisteredWarp412C::
     ; Called only when hWarpDestinationMap = $FB. Source identity is still
@@ -1031,6 +1053,18 @@ JohtoPilotResolveRegisteredWarp412C::
     ld c, a
     ld a, [wCurRegion]
     ld b, a
+    ; Dynamic row is not a fake static destination. Only Johto 2F ordinal 0.
+    cp MAP_REGION_JOHTO
+    jr nz, .static413
+    ld a, c
+    cp JOHTO_POKECENTER_2F_LOCAL_ID
+    jr nz, .static413
+    ld a, [wWarpedFromWhichWarp]
+    and a
+    jr nz, .static413
+    callab JohtoCenterReturn413
+    ret
+.static413
     ld hl, JohtoRegisteredWarpRoutes
     ; REF-379C: 257+ records no longer fit an 8-bit counter. Walk to
     ; the actual table end (HL is advanced by exactly five bytes per miss).
@@ -1066,6 +1100,19 @@ JohtoPilotResolveRegisteredWarp412C::
     ld e, [hl]
     ret
 .toJohto
+    ; On actual 1F -> 2F only, derive the saved exterior anchor from source.
+    ld a, [hl]
+    cp JOHTO_POKECENTER_2F_LOCAL_ID
+    jr nz, .notCenter413
+    push hl
+    push bc
+    push de
+    ld d, c
+    callab JohtoCenterRemember413
+    pop de
+    pop bc
+    pop hl
+.notCenter413
     ; REF-374H: Bankswitch uses BC for its ROMX return trampoline, so C
     ; cannot carry the source ID through callab. Pass source in D and target
     ; in E (both survive Bankswitch); preserve the resolver's original DE.
@@ -1563,6 +1610,10 @@ JohtoPilotMapProfiles::
     johto_map_profile 0, 8, MUSIC_DUNGEON2, 0 ; slot237 RUINS_OF_ALPH_AERODACTYL_WORD_ROOM
     johto_map_profile 0, 8, MUSIC_DUNGEON2, 0 ; slot238 RUINS_OF_ALPH_HO_OH_ITEM_ROOM
     johto_map_profile 0, 8, MUSIC_DUNGEON2, 0 ; slot239 RUINS_OF_ALPH_HO_OH_WORD_ROOM
+    johto_map_profile 0, 2, MUSIC_POKECENTER, 0 ; slot240 Pokecenter2F
+    johto_map_profile 0, 2, MUSIC_POKECENTER, 0 ; slot241 TradeCenter
+    johto_map_profile 0, 2, MUSIC_POKECENTER, 0 ; slot242 Colosseum
+    johto_map_profile 0, 2, MUSIC_POKECENTER, 0 ; slot243 TimeCapsule
 JohtoPilotMapProfilesEnd::
 ASSERT JohtoPilotMapProfilesEnd - JohtoPilotMapProfiles == NUM_JOHTO_ACTIVE_MAPS * JOHTO_MAP_PROFILE_BYTES
 
@@ -1599,6 +1650,7 @@ JohtoPilotGetTownMapLandmark::
     jp nz, SoftReset
     ld a, [wCurLocalMapID]
     ld e, a
+    callab JohtoCenterLocation413 ; family only; E=source center, or original E
     call JohtoPilotGetMapProfile
     inc hl
     ld a, [hl]
@@ -2758,6 +2810,10 @@ JohtoPilotGateArrivalStep::
     ld a, [wCurRegion]
     cp MAP_REGION_JOHTO
     ret nz
+    callab JohtoCenterArrival413
+    ld a, e
+    and a
+    ret nz
     ; Route31 Gold Dark Cave warp #3 deposits the player on the cave-mouth
     ; door cell (34,5). Its lower-left 8x8 tile is $56, not the common
     ; Gold house DOOR $39; step out using the existing simulated DOWN step.
@@ -2765,7 +2821,7 @@ JohtoPilotGateArrivalStep::
     ld a, [wCurLocalMapID]
     cp JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID
     jr c, .notHidden412C
-    cp JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID + 1
+    cp JOHTO_TIME_CAPSULE_LOCAL_ID + 1
     ret c
 .notHidden412C
     cp JOHTO_NEW_BARK_LOCAL_ID
@@ -4020,6 +4076,10 @@ JohtoPilotGateDoorApproachAllowed::
     ld a, [wCurRegion]
     cp MAP_REGION_JOHTO
     ret nz
+    callab JohtoCenterStairApproach413
+    ld a, e
+    and a
+    ret nz
     ld a, [wCurLocalMapID]
     cp JOHTO_NEW_BARK_LOCAL_ID
     jp z, JohtoNewBarkDoorBeforeGateway397A
@@ -4605,9 +4665,14 @@ JohtoPilotGateDoorWarpMatched::
     ld a, [wCurLocalMapID]
     cp JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID
     jr c, .notHidden412C
-    cp JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID + 1
+    cp JOHTO_TIME_CAPSULE_LOCAL_ID + 1
     jp c, JohtoAlphHiddenMode412CGateway
 .notHidden412C
+    callab JohtoCenterParentMode413
+    ld a, e
+    and a
+    ret nz
+    ld a, [wCurLocalMapID]
     cp JOHTO_NEW_BARK_LOCAL_ID
     jp z, JohtoNewBarkDoorAfterGateway397A
     cp JOHTO_CHERRYGROVE_LOCAL_ID
@@ -5353,7 +5418,7 @@ JohtoPilotGateExteriorCollisionAllowed::
     ld a, [wCurLocalMapID]
     cp JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID
     jr c, .notHidden412C
-    cp JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID + 1
+    cp JOHTO_TIME_CAPSULE_LOCAL_ID + 1
     jp c, JohtoAlphHiddenCarpet412CGateway
 .notHidden412C
     cp JOHTO_ELMS_LAB_LOCAL_ID
@@ -5807,7 +5872,7 @@ JohtoPilotGateCollisionExitAllowed::
     ld a, [wCurLocalMapID]
     cp JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID
     jr c, .notHidden412C
-    cp JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID + 1
+    cp JOHTO_TIME_CAPSULE_LOCAL_ID + 1
     jp c, JohtoAlphHiddenCarpet412CGateway
 .notHidden412C
     cp JOHTO_ELMS_LAB_LOCAL_ID
@@ -6958,8 +7023,8 @@ JohtoNewBarkDoorAfterGateway397A::
     ret
 
 JohtoAlphHiddenMode412CGateway::
-    callab JohtoAlphHiddenMode412C
+    callab JohtoCenterOrAlphMode413
     ret
 JohtoAlphHiddenCarpet412CGateway::
-    callab JohtoAlphHiddenCarpet412C
+    callab JohtoCenterOrAlphCarpet413
     ret

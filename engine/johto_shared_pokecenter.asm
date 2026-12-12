@@ -153,9 +153,10 @@ JohtoSharedPokecenterNurseText:
 
 JohtoSharedPokecenterRuntimeObjects::
     db $0f ; Gold black interior border
-    db 2
+    db 3
     db 7, 3, 1, JOHTO_REGISTERED_WARP_SELECTOR
     db 7, 4, 1, JOHTO_REGISTERED_WARP_SELECTOR
+    db 7, 0, 0, JOHTO_REGISTERED_WARP_SELECTOR ; #3 upstairs
     db 0 ; signs (PC/storage and upstairs are not exposed this stage)
     db 1 ; just one real, working nurse, no dummy NPCs
     object SPRITE_NURSE, $3, $1, STAY, DOWN, $1 ; Gold and Kanto agree; counter talk needs $15 tile
@@ -164,9 +165,10 @@ JohtoSharedPokecenterRuntimeObjects::
 ; registered here as Route32 runtime ordinal 3 (the first three stay fixed).
 JohtoRoute32PokecenterRuntimeObjects::
     db $0f
-    db 2
+    db 3
     db 7, 3, 3, JOHTO_REGISTERED_WARP_SELECTOR
     db 7, 4, 3, JOHTO_REGISTERED_WARP_SELECTOR
+    db 7, 0, 0, JOHTO_REGISTERED_WARP_SELECTOR ; #3 upstairs
     db 0 ; PC/2F remain closed
     db 1
     object SPRITE_NURSE, $3, $1, STAY, DOWN, $1
@@ -175,72 +177,80 @@ JohtoRoute32PokecenterRuntimeObjects::
 ; Pokecenter doorway (Azalea outdoor source ordinal 2 / Gold warp #1).
 JohtoAzaleaPokecenterRuntimeObjects::
     db $0f
-    db 2
+    db 3
     db 7, 3, 2, JOHTO_REGISTERED_WARP_SELECTOR
     db 7, 4, 2, JOHTO_REGISTERED_WARP_SELECTOR
+    db 7, 0, 0, JOHTO_REGISTERED_WARP_SELECTOR ; #3 upstairs
     db 0 ; PC and 2F are deferred
     db 1
     object SPRITE_NURSE, $3, $1, STAY, DOWN, $1
 
 JohtoVioletPokecenterRuntimeObjects::
     db $0f
-    db 2
+    db 3
     db 7, 3, 2, JOHTO_REGISTERED_WARP_SELECTOR
     db 7, 4, 2, JOHTO_REGISTERED_WARP_SELECTOR
+    db 7, 0, 0, JOHTO_REGISTERED_WARP_SELECTOR ; #3 upstairs
     db 0 ; no PC storage, 2F or side characters yet
     db 1
     object SPRITE_NURSE, $3, $1, STAY, DOWN, $1
 
 JohtoGoldenrodPokecenterRuntimeObjects::
     db $0f
-    db 2
+    db 3
     db 7, 3, 1, JOHTO_REGISTERED_WARP_SELECTOR
     db 7, 4, 1, JOHTO_REGISTERED_WARP_SELECTOR
+    db 7, 0, 0, JOHTO_REGISTERED_WARP_SELECTOR ; #3 upstairs
     db 0 ; no PC storage, 2F or side characters yet
     db 1
     object SPRITE_NURSE, $3, $1, STAY, DOWN, $1
 
 JohtoEcruteakPokecenterRuntimeObjects::
     db $0f
-    db 2
+    db 3
     db 7, 3, 4, JOHTO_REGISTERED_WARP_SELECTOR
     db 7, 4, 4, JOHTO_REGISTERED_WARP_SELECTOR
+    db 7, 0, 0, JOHTO_REGISTERED_WARP_SELECTOR ; #3 upstairs
     db 0 ; PC storage / upstairs / side NPCs deferred
     db 1
     object SPRITE_NURSE, $3, $1, STAY, DOWN, $1
 
 JohtoOlivinePokecenterRuntimeObjects::
     db $0f
-    db 2
+    db 3
     db 7, 3, 0, JOHTO_REGISTERED_WARP_SELECTOR
     db 7, 4, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 7, 0, 0, JOHTO_REGISTERED_WARP_SELECTOR ; #3 upstairs
     db 0 ; PC storage / upstairs / side NPCs deferred
     db 1
     object SPRITE_NURSE, $3, $1, STAY, DOWN, $1
 
 JohtoCianwoodPokecenterRuntimeObjects::
     db $0f
-    db 2
+    db 3
     db 7, 3, 0, JOHTO_REGISTERED_WARP_SELECTOR
     db 7, 4, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 7, 0, 0, JOHTO_REGISTERED_WARP_SELECTOR ; #3 upstairs
     db 0 ; PC storage / upstairs / side NPCs deferred
     db 1
     object SPRITE_NURSE, $3, $1, STAY, DOWN, $1
 
 JohtoMahoganyPokecenterRuntimeObjects::
     db $0f
-    db 2
+    db 3
     db 7, 3, 1, JOHTO_REGISTERED_WARP_SELECTOR
     db 7, 4, 1, JOHTO_REGISTERED_WARP_SELECTOR
+    db 7, 0, 0, JOHTO_REGISTERED_WARP_SELECTOR ; #3 upstairs
     db 0 ; PC storage / upstairs / side NPCs deferred
     db 1
     object SPRITE_NURSE, $3, $1, STAY, DOWN, $1
 
 JohtoBlackthornPokecenterRuntimeObjects::
     db $0f
-    db 2
+    db 3
     db 7, 3, 0, JOHTO_REGISTERED_WARP_SELECTOR
     db 7, 4, 0, JOHTO_REGISTERED_WARP_SELECTOR
+    db 7, 0, 0, JOHTO_REGISTERED_WARP_SELECTOR ; #3 upstairs
     db 0 ; PC storage and upstairs still deferred
     db 1
     object SPRITE_NURSE, $3, $1, STAY, DOWN, $1

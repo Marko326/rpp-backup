@@ -7,7 +7,7 @@ ASSERT JOHTO_PILOT == 28
 ; P5-002 activates five source-audited outdoor maps; other stable IDs remain gated.
 ASSERT JOHTO_NEW_BARK_LOCAL_ID == 0
 ASSERT JOHTO_ROUTE_29_LOCAL_ID == 1
-ASSERT NUM_JOHTO_ACTIVE_MAPS == 240 ; REF-412C: 232 + 8 Crystal hidden rooms
+ASSERT NUM_JOHTO_ACTIVE_MAPS == 244 ; REF-413B: 240 + 4 Gold shared Center rooms
 
 JohtoPilot_GFX:: INCBIN "gfx/tilesets/johto.2bpp"
 JohtoPilot_Block:: INCBIN "gfx/blocksets/johto.bst"
@@ -1046,6 +1046,22 @@ JohtoRuinsOfAlphHoOhWordRoomRuntimeDescriptor::
     db JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID, JOHTO_ALPH_HO_OH_WORD_ROOM, 10, 12
     dw JohtoRuinsOfAlphHoOhWordRoomRuntimeBlocks
     db BANK(JohtoRuinsOfAlphHoOhWordRoomRuntimeBlocks)
+JohtoPokecenter2FRuntimeDescriptor::
+    db JOHTO_POKECENTER_2F_LOCAL_ID, JOHTO_INDIGO_PLATEAU, 8, 4
+    dw JohtoPokecenter2FRuntimeBlocks
+    db BANK(JohtoPokecenter2FRuntimeBlocks)
+JohtoTradeCenterRuntimeDescriptor::
+    db JOHTO_TRADE_CENTER_LOCAL_ID, JOHTO_CENTER_LINK_ROOM, 5, 4
+    dw JohtoTradeCenterRuntimeBlocks
+    db BANK(JohtoTradeCenterRuntimeBlocks)
+JohtoColosseumRuntimeDescriptor::
+    db JOHTO_COLOSSEUM_LOCAL_ID, JOHTO_CENTER_LINK_ROOM, 5, 4
+    dw JohtoColosseumRuntimeBlocks
+    db BANK(JohtoColosseumRuntimeBlocks)
+JohtoTimeCapsuleRuntimeDescriptor::
+    db JOHTO_TIME_CAPSULE_LOCAL_ID, JOHTO_CENTER_LINK_ROOM, 5, 4
+    dw JohtoTimeCapsuleRuntimeBlocks
+    db BANK(JohtoTimeCapsuleRuntimeBlocks)
 JohtoPilotRuntimeResourceDescriptorsEnd::
 ASSERT JohtoPilotRuntimeResourceDescriptorsEnd - JohtoPilotRuntimeResourceDescriptors == NUM_JOHTO_ACTIVE_MAPS * JOHTO_PILOT_RUNTIME_RECORD_SIZE
 
@@ -1056,7 +1072,7 @@ JohtoPilotGetRuntimeResourceDescriptor::
     ld a, e
     cp JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID
     jr c, .old412B
-    cp JOHTO_RUINS_OF_ALPH_HO_OH_WORD_ROOM_LOCAL_ID + 1
+    cp JOHTO_TIME_CAPSULE_LOCAL_ID + 1
     jr nc, .old412B
     sub JOHTO_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_LOCAL_ID
     push bc

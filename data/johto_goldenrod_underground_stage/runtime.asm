@@ -414,7 +414,7 @@ JohtoUndergroundCarpet393A::
 .yes
     ld e, 1
     ret
-JohtoUndergroundGateGFX393A:: INCBIN "data/johto_goldenrod_underground_stage/gate.gold_96tiles.bin"
+JohtoUndergroundGateGFX393A:: INCBIN "data/johto_goldenrod_underground_stage/gate.gold_96tiles.2bpp"
 ASSERT @ - JohtoUndergroundGateGFX393A == $600
 JohtoUndergroundGateMeta393A:: INCBIN "data/johto_goldenrod_underground_stage/gate.gold_metatiles.bin"
 ASSERT @ - JohtoUndergroundGateMeta393A == $400

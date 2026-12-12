@@ -121,6 +121,7 @@ LoadTilesetPalette:
     dw JohtoAlphAerodactylWordRoomPalette412B
     dw JohtoAlphHoOhWordRoomPalette412B
     dw JohtoAlphPuzzlePalette412C
+    dw JohtoCenterLinkPalette413
 
 .legacyAssignments385C
 	ld hl,$0000

@@ -94,15 +94,15 @@ JohtoElmsHouseRuntimeObjects::
     db 0, 0
 JohtoElmsHouseRuntimeRoles:: INCBIN "data/johto_new_bark_stage/ElmsHouse.gold_roles.bin"
 ASSERT @ - JohtoElmsHouseRuntimeRoles == 64
-JohtoNewBarkLabGFX397A:: INCBIN "data/johto_new_bark_stage/lab.gold_96tiles.bin"
+JohtoNewBarkLabGFX397A:: INCBIN "data/johto_new_bark_stage/lab.gold_96tiles.2bpp"
 ASSERT @ - JohtoNewBarkLabGFX397A == $600
 JohtoNewBarkLabMeta397A:: INCBIN "data/johto_new_bark_stage/lab.gold_metatiles.bin"
 ASSERT @ - JohtoNewBarkLabMeta397A == $400
-JohtoNewBarkPlayersHouseGFX397A:: INCBIN "data/johto_new_bark_stage/players_house.gold_96tiles.bin"
+JohtoNewBarkPlayersHouseGFX397A:: INCBIN "data/johto_new_bark_stage/players_house.gold_96tiles.2bpp"
 ASSERT @ - JohtoNewBarkPlayersHouseGFX397A == $600
 JohtoNewBarkPlayersHouseMeta397A:: INCBIN "data/johto_new_bark_stage/players_house.gold_metatiles.bin"
 ASSERT @ - JohtoNewBarkPlayersHouseMeta397A == $400
-JohtoNewBarkPlayersRoomGFX397A:: INCBIN "data/johto_new_bark_stage/players_room.gold_96tiles.bin"
+JohtoNewBarkPlayersRoomGFX397A:: INCBIN "data/johto_new_bark_stage/players_room.gold_96tiles.2bpp"
 ASSERT @ - JohtoNewBarkPlayersRoomGFX397A == $600
 JohtoNewBarkPlayersRoomMeta397A:: INCBIN "data/johto_new_bark_stage/players_room.gold_metatiles.bin"
 ASSERT @ - JohtoNewBarkPlayersRoomMeta397A == $400

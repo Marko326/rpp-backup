@@ -543,7 +543,7 @@ JohtoDeptWhichFloor394A:
     text "Which floor?"
     done
     db "@"
-JohtoDeptGFX394A:: INCBIN "data/johto_dept_store_stage/mart.gold_96tiles.bin"
+JohtoDeptGFX394A:: INCBIN "data/johto_dept_store_stage/mart.gold_96tiles.2bpp"
 ASSERT @ - JohtoDeptGFX394A == $600
 JohtoDeptMeta394A:: INCBIN "data/johto_dept_store_stage/mart.gold_metatiles.bin"
 ASSERT @ - JohtoDeptMeta394A == $400

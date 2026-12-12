@@ -136,6 +136,8 @@ ClearVariablesOnEnterMap:
     jp z, .arm380D
     cp JOHTO_ECRUTEAK_CITY_LOCAL_ID
     jp z, .arm380D
+    cp JOHTO_POKECENTER_2F_LOCAL_ID
+    jp z, .arm380D
     cp JOHTO_ROUTE_28_LOCAL_ID
     jr c, .ordinary385C
     cp JOHTO_SILVER_CAVE_ITEM_ROOMS_LOCAL_ID + 1

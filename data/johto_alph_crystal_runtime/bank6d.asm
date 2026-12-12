@@ -2,7 +2,7 @@
 JohtoRuinsOfAlphOmanyteWordRoomRuntimeBlocks::
     INCBIN "data/johto_alph_crystal_runtime/OmanyteWordRoom.blk"
 ASSERT @ - JohtoRuinsOfAlphOmanyteWordRoomRuntimeBlocks == 80
-JohtoAlphOmanyteWordRoomGFX412B:: INCBIN "data/johto_alph_crystal_runtime/OmanyteWordRoom.compact.bin"
+JohtoAlphOmanyteWordRoomGFX412B:: INCBIN "data/johto_alph_crystal_runtime/OmanyteWordRoom.compact.2bpp"
 ASSERT @ - JohtoAlphOmanyteWordRoomGFX412B == $600
 JohtoAlphOmanyteWordRoomMeta412B:: INCBIN "data/johto_alph_crystal_runtime/OmanyteWordRoom.metatiles.bin"
 ASSERT @ - JohtoAlphOmanyteWordRoomMeta412B == $400
@@ -10,7 +10,7 @@ ASSERT BANK(JohtoAlphOmanyteWordRoomGFX412B) == BANK(JohtoAlphOmanyteWordRoomMet
 JohtoRuinsOfAlphAerodactylWordRoomRuntimeBlocks::
     INCBIN "data/johto_alph_crystal_runtime/AerodactylWordRoom.blk"
 ASSERT @ - JohtoRuinsOfAlphAerodactylWordRoomRuntimeBlocks == 70
-JohtoAlphAerodactylWordRoomGFX412B:: INCBIN "data/johto_alph_crystal_runtime/AerodactylWordRoom.compact.bin"
+JohtoAlphAerodactylWordRoomGFX412B:: INCBIN "data/johto_alph_crystal_runtime/AerodactylWordRoom.compact.2bpp"
 ASSERT @ - JohtoAlphAerodactylWordRoomGFX412B == $600
 JohtoAlphAerodactylWordRoomMeta412B:: INCBIN "data/johto_alph_crystal_runtime/AerodactylWordRoom.metatiles.bin"
 ASSERT @ - JohtoAlphAerodactylWordRoomMeta412B == $400
@@ -18,7 +18,7 @@ ASSERT BANK(JohtoAlphAerodactylWordRoomGFX412B) == BANK(JohtoAlphAerodactylWordR
 JohtoRuinsOfAlphHoOhWordRoomRuntimeBlocks::
     INCBIN "data/johto_alph_crystal_runtime/HoOhWordRoom.blk"
 ASSERT @ - JohtoRuinsOfAlphHoOhWordRoomRuntimeBlocks == 120
-JohtoAlphHoOhWordRoomGFX412B:: INCBIN "data/johto_alph_crystal_runtime/HoOhWordRoom.compact.bin"
+JohtoAlphHoOhWordRoomGFX412B:: INCBIN "data/johto_alph_crystal_runtime/HoOhWordRoom.compact.2bpp"
 ASSERT @ - JohtoAlphHoOhWordRoomGFX412B == $600
 JohtoAlphHoOhWordRoomMeta412B:: INCBIN "data/johto_alph_crystal_runtime/HoOhWordRoom.metatiles.bin"
 ASSERT @ - JohtoAlphHoOhWordRoomMeta412B == $400

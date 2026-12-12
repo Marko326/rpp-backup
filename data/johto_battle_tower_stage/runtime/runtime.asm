@@ -61,11 +61,11 @@ JohtoBattleTower1FRuntimeObjects::
 JohtoTowerScript410C:
     call EnableAutoTextBoxDrawing
     ret
-JohtoTowerOutsideGFX410C:: INCBIN "data/johto_battle_tower_stage/runtime/Outside.gfx.bin"
+JohtoTowerOutsideGFX410C:: INCBIN "data/johto_battle_tower_stage/runtime/Outside.gfx.2bpp"
 ASSERT @ - JohtoTowerOutsideGFX410C == $600
 JohtoTowerOutsideMeta410C:: INCBIN "data/johto_battle_tower_stage/runtime/Outside.meta.bin"
 ASSERT @ - JohtoTowerOutsideMeta410C == $400
-JohtoTowerLobbyGFX410C:: INCBIN "data/johto_battle_tower_stage/runtime/Lobby.gfx.bin"
+JohtoTowerLobbyGFX410C:: INCBIN "data/johto_battle_tower_stage/runtime/Lobby.gfx.2bpp"
 ASSERT @ - JohtoTowerLobbyGFX410C == $600
 JohtoTowerLobbyMeta410C:: INCBIN "data/johto_battle_tower_stage/runtime/Lobby.meta.bin"
 ASSERT @ - JohtoTowerLobbyMeta410C == $400
