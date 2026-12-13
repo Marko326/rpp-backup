@@ -1,0 +1,357 @@
+{
+  "source": "pokecrystal-master.zip",
+  "source_zip_sha256": "a72aeaeb96aef3cadb514e69613b2c325542ca7e3a5dfe866b7e9d14be7647da",
+  "pc_reference_zip_sha256": "4f97aa041607bb05a25d49f1d97fc12a8a176cd125b3325ab4bde613d4613c09",
+  "policy": "Crystal first animation frame, indexed shade -> 255/170/85/0; no resampling; Normal typing retained provisionally. PC reference used for identity architecture and palette cross-check only.",
+  "species": {
+    "snubbull": {
+      "crystal_tmhm": [
+        "DYNAMICPUNCH",
+        "HEADBUTT",
+        "CURSE",
+        "ROAR",
+        "TOXIC",
+        "ZAP_CANNON",
+        "ROCK_SMASH",
+        "HIDDEN_POWER",
+        "SUNNY_DAY",
+        "SNORE",
+        "PROTECT",
+        "RAIN_DANCE",
+        "ENDURE",
+        "FRUSTRATION",
+        "THUNDER",
+        "RETURN",
+        "SHADOW_BALL",
+        "MUD_SLAP",
+        "DOUBLE_TEAM",
+        "ICE_PUNCH",
+        "SWAGGER",
+        "SLEEP_TALK",
+        "SLUDGE_BOMB",
+        "DEFENSE_CURL",
+        "THUNDERPUNCH",
+        "DETECT",
+        "REST",
+        "ATTRACT",
+        "THIEF",
+        "FIRE_PUNCH",
+        "STRENGTH",
+        "THUNDERBOLT"
+      ],
+      "mapped_tmhm": [
+        {
+          "slot": 6,
+          "move": "TOXIC"
+        },
+        {
+          "slot": 24,
+          "move": "THUNDERBOLT"
+        },
+        {
+          "slot": 25,
+          "move": "THUNDER"
+        },
+        {
+          "slot": 30,
+          "move": "SHADOW_BALL"
+        },
+        {
+          "slot": 32,
+          "move": "DOUBLE_TEAM"
+        },
+        {
+          "slot": 34,
+          "move": "HEADBUTT"
+        },
+        {
+          "slot": 44,
+          "move": "REST"
+        },
+        {
+          "slot": 54,
+          "move": "STRENGTH"
+        }
+      ],
+      "mapped_tutors": [
+        {
+          "slot": 9,
+          "move": "THUNDERPUNCH"
+        },
+        {
+          "slot": 10,
+          "move": "FIRE_PUNCH"
+        },
+        {
+          "slot": 11,
+          "move": "ICE_PUNCH"
+        },
+        {
+          "slot": 12,
+          "move": "ROCK_SMASH"
+        }
+      ],
+      "unmapped_tmhm": [
+        "ATTRACT",
+        "CURSE",
+        "DEFENSE_CURL",
+        "DETECT",
+        "DYNAMICPUNCH",
+        "ENDURE",
+        "FRUSTRATION",
+        "HIDDEN_POWER",
+        "MUD_SLAP",
+        "PROTECT",
+        "RAIN_DANCE",
+        "RETURN",
+        "ROAR",
+        "SLEEP_TALK",
+        "SLUDGE_BOMB",
+        "SNORE",
+        "SUNNY_DAY",
+        "SWAGGER",
+        "THIEF",
+        "ZAP_CANNON"
+      ],
+      "source_files": {
+        "pokecrystal-master/data/pokemon/base_stats/snubbull.asm": "1e60dd76b448af7fb0433280287ea103dcf69e617178b8339b24cb429a456c6c",
+        "pokecrystal-master/gfx/pokemon/snubbull/shiny.pal": "2c2897751ed88c5451edf0c1010378e903e52a6b26843243b17ebb46ffa57bfc",
+        "pokecrystal-master/data/pokemon/dex_entries/snubbull.asm": "a9ba9c29c2abeedffe1bfbeb8cb24da9b1adeb94c6beb929fd3f85beae0cd3cf"
+      },
+      "images": {
+        "front": {
+          "source": "pokecrystal-master/gfx/pokemon/snubbull/front.png",
+          "source_sha256": "d0ce4fac3a2aa1c6b1319071c2e9b824d1b9360b1ef0f5838f4988bb34791c0a",
+          "source_dimensions": [
+            48,
+            288
+          ],
+          "dest": "pic/bmon/snubbull.png",
+          "pixel_sha256": "b0d0cf57e751dfef19cee444aa62b6efc4ac6a82e452e43dcb7b4b765df69b70",
+          "png_sha256": "7515c92bee3a816914b614a25e9e0914a5a1e81181bbbe3a6136a24aa531e16d"
+        },
+        "back": {
+          "source": "pokecrystal-master/gfx/pokemon/snubbull/back.png",
+          "source_sha256": "3209b0d1a60fd4be68718d5e2f528b405819b9f1bef56c3c0796aa9e23105460",
+          "source_dimensions": [
+            48,
+            48
+          ],
+          "dest": "pic/monback/snubbull.png",
+          "pixel_sha256": "e3fba7cb9ca002de6919b2eec6c996cfa44428e2a092aec11c3f54f276cffdb9",
+          "png_sha256": "62602a3c0bb948132bc120d8dae8a832456b9421838087cf5e5a9d0c6b6f37b6"
+        }
+      },
+      "normal_palette": [
+        32767,
+        13788,
+        13639,
+        0
+      ],
+      "shiny_palette": [
+        32767,
+        25266,
+        26650,
+        0
+      ],
+      "native_tm_bytes": [
+        32,
+        0,
+        128,
+        161,
+        2,
+        8,
+        32
+      ],
+      "native_tutor_bytes": [
+        0,
+        15,
+        0,
+        0
+      ]
+    },
+    "granbull": {
+      "crystal_tmhm": [
+        "DYNAMICPUNCH",
+        "HEADBUTT",
+        "CURSE",
+        "ROAR",
+        "TOXIC",
+        "ZAP_CANNON",
+        "ROCK_SMASH",
+        "HIDDEN_POWER",
+        "SUNNY_DAY",
+        "SNORE",
+        "HYPER_BEAM",
+        "PROTECT",
+        "RAIN_DANCE",
+        "ENDURE",
+        "FRUSTRATION",
+        "THUNDER",
+        "RETURN",
+        "SHADOW_BALL",
+        "MUD_SLAP",
+        "DOUBLE_TEAM",
+        "ICE_PUNCH",
+        "SWAGGER",
+        "SLEEP_TALK",
+        "SLUDGE_BOMB",
+        "DEFENSE_CURL",
+        "THUNDERPUNCH",
+        "DETECT",
+        "REST",
+        "ATTRACT",
+        "THIEF",
+        "FIRE_PUNCH",
+        "STRENGTH",
+        "THUNDERBOLT"
+      ],
+      "mapped_tmhm": [
+        {
+          "slot": 6,
+          "move": "TOXIC"
+        },
+        {
+          "slot": 15,
+          "move": "HYPER_BEAM"
+        },
+        {
+          "slot": 24,
+          "move": "THUNDERBOLT"
+        },
+        {
+          "slot": 25,
+          "move": "THUNDER"
+        },
+        {
+          "slot": 30,
+          "move": "SHADOW_BALL"
+        },
+        {
+          "slot": 32,
+          "move": "DOUBLE_TEAM"
+        },
+        {
+          "slot": 34,
+          "move": "HEADBUTT"
+        },
+        {
+          "slot": 44,
+          "move": "REST"
+        },
+        {
+          "slot": 54,
+          "move": "STRENGTH"
+        }
+      ],
+      "mapped_tutors": [
+        {
+          "slot": 9,
+          "move": "THUNDERPUNCH"
+        },
+        {
+          "slot": 10,
+          "move": "FIRE_PUNCH"
+        },
+        {
+          "slot": 11,
+          "move": "ICE_PUNCH"
+        },
+        {
+          "slot": 12,
+          "move": "ROCK_SMASH"
+        }
+      ],
+      "unmapped_tmhm": [
+        "ATTRACT",
+        "CURSE",
+        "DEFENSE_CURL",
+        "DETECT",
+        "DYNAMICPUNCH",
+        "ENDURE",
+        "FRUSTRATION",
+        "HIDDEN_POWER",
+        "MUD_SLAP",
+        "PROTECT",
+        "RAIN_DANCE",
+        "RETURN",
+        "ROAR",
+        "SLEEP_TALK",
+        "SLUDGE_BOMB",
+        "SNORE",
+        "SUNNY_DAY",
+        "SWAGGER",
+        "THIEF",
+        "ZAP_CANNON"
+      ],
+      "source_files": {
+        "pokecrystal-master/data/pokemon/base_stats/granbull.asm": "b85fb2c833831d7246a28915ef4e4c36255772fe1ea661747a4aee5743b09b22",
+        "pokecrystal-master/gfx/pokemon/granbull/shiny.pal": "98de90b04ee0e6b73317479d7c0ec6c16f095dbc5c21ed3dc811d7089dd75561",
+        "pokecrystal-master/data/pokemon/dex_entries/granbull.asm": "79e6660e81e1a9c25de2edcf52aa0fb7beb25d7501fac24a0b584f3f9ee0a473"
+      },
+      "images": {
+        "front": {
+          "source": "pokecrystal-master/gfx/pokemon/granbull/front.png",
+          "source_sha256": "5e452722eadc130e055f7bcbf81c5027ced4baa765a5956dab843f9a1df63086",
+          "source_dimensions": [
+            48,
+            144
+          ],
+          "dest": "pic/bmon/granbull.png",
+          "pixel_sha256": "e062c0584903b136450de67060ded6fd16aaf94f2b7d8fca7c0518cdc27fc837",
+          "png_sha256": "59b7f310921837bed489d5e20e8698130d4140266328e91bb898c2e98a741ac0"
+        },
+        "back": {
+          "source": "pokecrystal-master/gfx/pokemon/granbull/back.png",
+          "source_sha256": "6b545fa1cb8d643e58d2ee6e229db2cdb6a95255f0c8b8924c1054e6d90a5db3",
+          "source_dimensions": [
+            48,
+            48
+          ],
+          "dest": "pic/monback/granbull.png",
+          "pixel_sha256": "a06cec4978e639487650c0dcf8333d1210b62f0caae81324099e875c9b348a59",
+          "png_sha256": "1371fa88c2d227e9f347dc867e503922bc50419b8c643f3cbbf859088c358d31"
+        }
+      },
+      "normal_palette": [
+        32767,
+        22935,
+        17551,
+        0
+      ],
+      "shiny_palette": [
+        32767,
+        17043,
+        12686,
+        0
+      ],
+      "native_tm_bytes": [
+        32,
+        64,
+        128,
+        161,
+        2,
+        8,
+        32
+      ],
+      "native_tutor_bytes": [
+        0,
+        15,
+        0,
+        0
+      ]
+    }
+  },
+  "shared_crystal_sources": {
+    "pokecrystal-master/data/pokemon/evos_attacks.asm": "ace4251417a9260c5b898e3fadcdb785cd994f0ac6966767cd8f09f1fecfbfe6",
+    "pokecrystal-master/data/pokemon/cries.asm": "e80ee8a291942c756167361526c143e546e874c2515f7a8792d5a78214afd1b5",
+    "pokecrystal-master/constants/cry_constants.asm": "96c9a803819c78b8f9f12dd9a1420ec45afc5f7139d2b938c9e01bcb682fb578",
+    "pokecrystal-master/constants/move_constants.asm": "daab043684123a9942a476928a69a84aa9231305831fa780d7f41660f1a8cd67"
+  },
+  "pc_sources": {
+    "polishedcrystal-master/constants/pokemon_data_constants.asm": "dbf901faf06638eabf556d447ce0eebdcb80bd543b2665f5b3048caa41aaea30",
+    "polishedcrystal-master/macros/data.asm": "6d5488536507da08228882be789a926b26417300394c4ec82882f048f74efa2d",
+    "polishedcrystal-master/gfx/pokemon/snubbull/normal.pal": "bef8f9400761748e569b640913d0b5e94e7d08f6e1a2dbe68e0d527f3b932a55",
+    "polishedcrystal-master/gfx/pokemon/granbull/normal.pal": "92dfcb2fa74c28dee806963a93c8c0980d46dd73f34df828b3f8cb1711e56b22"
+  }
+}

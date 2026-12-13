@@ -179,7 +179,9 @@ def inspect(project: Path, require_fresh_map: bool = False, minimum_rom0_slack: 
             # Hash of the comment-free, label-preserving REF-376N middle body;
             # the only additional instruction allowed is its new final RET.
             frozen = '93671311b45cd0ae7d826e6f3a4ea8d1945d40b9f75b9497db44d1ef917bb000'
-            if not body.endswith('\nret') or hashlib.sha256(body[:-4].encode()).hexdigest() != frozen:
+            # 414H routes ordinary base rows through the full-identity metadata bridge.
+            checked_414h = 'f2149cf92d3e2b02195fe4d05a74c9044082bf7491f44910acc0ec3d1d877472'
+            if not body.endswith('\nret') or hashlib.sha256(body[:-4].encode()).hexdigest() not in (frozen, checked_414h):
                 issues.append('GetMonHeader banked decoder differs from frozen original middle body')
             if ('ASSERT BANK(GetMonHeaderBanked376O) == BANK(BaseStats)' not in decoder or
                     not re.search(r'SECTION "bank30",ROMX,BANK\[\$30\]\s*\n\s*BaseStats: INCLUDE "data/base_stats.asm"(?:(?!SECTION).)*?INCLUDE "engine/compact_mon_header.asm"', main, re.S)):

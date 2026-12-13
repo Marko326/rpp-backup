@@ -1,0 +1,707 @@
+{
+  "description": "Stable planned internal identities and official Gen II numbers, used by 414S National Dex mapping. Not a runtime registration list; no new species authorized.",
+  "existing_species_count": 208,
+  "target_species_count": 273,
+  "johto": [
+    {
+      "species": "CHIKORITA",
+      "national_dex": 152,
+      "status": "proposed_unregistered",
+      "identity": 209,
+      "dense_ordinal": 209
+    },
+    {
+      "species": "BAYLEEF",
+      "national_dex": 153,
+      "status": "proposed_unregistered",
+      "identity": 210,
+      "dense_ordinal": 210
+    },
+    {
+      "species": "MEGANIUM",
+      "national_dex": 154,
+      "status": "proposed_unregistered",
+      "identity": 211,
+      "dense_ordinal": 211
+    },
+    {
+      "species": "CYNDAQUIL",
+      "national_dex": 155,
+      "status": "proposed_unregistered",
+      "identity": 212,
+      "dense_ordinal": 212
+    },
+    {
+      "species": "QUILAVA",
+      "national_dex": 156,
+      "status": "proposed_unregistered",
+      "identity": 213,
+      "dense_ordinal": 213
+    },
+    {
+      "species": "TYPHLOSION",
+      "national_dex": 157,
+      "status": "proposed_unregistered",
+      "identity": 214,
+      "dense_ordinal": 214
+    },
+    {
+      "species": "TOTODILE",
+      "national_dex": 158,
+      "status": "proposed_unregistered",
+      "identity": 215,
+      "dense_ordinal": 215
+    },
+    {
+      "species": "CROCONAW",
+      "national_dex": 159,
+      "status": "proposed_unregistered",
+      "identity": 216,
+      "dense_ordinal": 216
+    },
+    {
+      "species": "FERALIGATR",
+      "national_dex": 160,
+      "status": "proposed_unregistered",
+      "identity": 217,
+      "dense_ordinal": 217
+    },
+    {
+      "species": "SENTRET",
+      "national_dex": 161,
+      "status": "proposed_unregistered",
+      "identity": 218,
+      "dense_ordinal": 218
+    },
+    {
+      "species": "FURRET",
+      "national_dex": 162,
+      "status": "proposed_unregistered",
+      "identity": 219,
+      "dense_ordinal": 219
+    },
+    {
+      "species": "HOOTHOOT",
+      "national_dex": 163,
+      "status": "proposed_unregistered",
+      "identity": 220,
+      "dense_ordinal": 220
+    },
+    {
+      "species": "NOCTOWL",
+      "national_dex": 164,
+      "status": "proposed_unregistered",
+      "identity": 221,
+      "dense_ordinal": 221
+    },
+    {
+      "species": "LEDYBA",
+      "national_dex": 165,
+      "status": "proposed_unregistered",
+      "identity": 222,
+      "dense_ordinal": 222
+    },
+    {
+      "species": "LEDIAN",
+      "national_dex": 166,
+      "status": "proposed_unregistered",
+      "identity": 223,
+      "dense_ordinal": 223
+    },
+    {
+      "species": "SPINARAK",
+      "national_dex": 167,
+      "status": "proposed_unregistered",
+      "identity": 224,
+      "dense_ordinal": 224
+    },
+    {
+      "species": "ARIADOS",
+      "national_dex": 168,
+      "status": "proposed_unregistered",
+      "identity": 225,
+      "dense_ordinal": 225
+    },
+    {
+      "species": "CROBAT",
+      "national_dex": 169,
+      "status": "existing",
+      "identity": 165,
+      "dense_ordinal": 165
+    },
+    {
+      "species": "CHINCHOU",
+      "national_dex": 170,
+      "status": "existing",
+      "identity": 188,
+      "dense_ordinal": 188
+    },
+    {
+      "species": "LANTURN",
+      "national_dex": 171,
+      "status": "existing",
+      "identity": 189,
+      "dense_ordinal": 189
+    },
+    {
+      "species": "PICHU",
+      "national_dex": 172,
+      "status": "existing",
+      "identity": 197,
+      "dense_ordinal": 197
+    },
+    {
+      "species": "CLEFFA",
+      "national_dex": 173,
+      "status": "existing",
+      "identity": 198,
+      "dense_ordinal": 198
+    },
+    {
+      "species": "IGGLYBUFF",
+      "national_dex": 174,
+      "status": "existing",
+      "identity": 199,
+      "dense_ordinal": 199
+    },
+    {
+      "species": "TOGEPI",
+      "national_dex": 175,
+      "status": "existing",
+      "identity": 179,
+      "dense_ordinal": 179
+    },
+    {
+      "species": "TOGETIC",
+      "national_dex": 176,
+      "status": "existing",
+      "identity": 180,
+      "dense_ordinal": 180
+    },
+    {
+      "species": "NATU",
+      "national_dex": 177,
+      "status": "proposed_unregistered",
+      "identity": 226,
+      "dense_ordinal": 226
+    },
+    {
+      "species": "XATU",
+      "national_dex": 178,
+      "status": "proposed_unregistered",
+      "identity": 227,
+      "dense_ordinal": 227
+    },
+    {
+      "species": "MAREEP",
+      "national_dex": 179,
+      "status": "proposed_unregistered",
+      "identity": 228,
+      "dense_ordinal": 228
+    },
+    {
+      "species": "FLAAFFY",
+      "national_dex": 180,
+      "status": "proposed_unregistered",
+      "identity": 229,
+      "dense_ordinal": 229
+    },
+    {
+      "species": "AMPHAROS",
+      "national_dex": 181,
+      "status": "proposed_unregistered",
+      "identity": 230,
+      "dense_ordinal": 230
+    },
+    {
+      "species": "BELLOSSOM",
+      "national_dex": 182,
+      "status": "existing",
+      "identity": 168,
+      "dense_ordinal": 168
+    },
+    {
+      "species": "MARILL",
+      "national_dex": 183,
+      "status": "proposed_unregistered",
+      "identity": 231,
+      "dense_ordinal": 231
+    },
+    {
+      "species": "AZUMARILL",
+      "national_dex": 184,
+      "status": "proposed_unregistered",
+      "identity": 232,
+      "dense_ordinal": 232
+    },
+    {
+      "species": "SUDOWOODO",
+      "national_dex": 185,
+      "status": "proposed_unregistered",
+      "identity": 233,
+      "dense_ordinal": 233
+    },
+    {
+      "species": "POLITOED",
+      "national_dex": 186,
+      "status": "existing",
+      "identity": 166,
+      "dense_ordinal": 166
+    },
+    {
+      "species": "HOPPIP",
+      "national_dex": 187,
+      "status": "proposed_unregistered",
+      "identity": 234,
+      "dense_ordinal": 234
+    },
+    {
+      "species": "SKIPLOOM",
+      "national_dex": 188,
+      "status": "proposed_unregistered",
+      "identity": 235,
+      "dense_ordinal": 235
+    },
+    {
+      "species": "JUMPLUFF",
+      "national_dex": 189,
+      "status": "proposed_unregistered",
+      "identity": 236,
+      "dense_ordinal": 236
+    },
+    {
+      "species": "AIPOM",
+      "national_dex": 190,
+      "status": "proposed_unregistered",
+      "identity": 237,
+      "dense_ordinal": 237
+    },
+    {
+      "species": "SUNKERN",
+      "national_dex": 191,
+      "status": "proposed_unregistered",
+      "identity": 238,
+      "dense_ordinal": 238
+    },
+    {
+      "species": "SUNFLORA",
+      "national_dex": 192,
+      "status": "proposed_unregistered",
+      "identity": 239,
+      "dense_ordinal": 239
+    },
+    {
+      "species": "YANMA",
+      "national_dex": 193,
+      "status": "proposed_unregistered",
+      "identity": 240,
+      "dense_ordinal": 240
+    },
+    {
+      "species": "WOOPER",
+      "national_dex": 194,
+      "status": "proposed_unregistered",
+      "identity": 241,
+      "dense_ordinal": 241
+    },
+    {
+      "species": "QUAGSIRE",
+      "national_dex": 195,
+      "status": "proposed_unregistered",
+      "identity": 242,
+      "dense_ordinal": 242
+    },
+    {
+      "species": "ESPEON",
+      "national_dex": 196,
+      "status": "existing",
+      "identity": 158,
+      "dense_ordinal": 158
+    },
+    {
+      "species": "UMBREON",
+      "national_dex": 197,
+      "status": "existing",
+      "identity": 159,
+      "dense_ordinal": 159
+    },
+    {
+      "species": "MURKROW",
+      "national_dex": 198,
+      "status": "existing",
+      "identity": 155,
+      "dense_ordinal": 155
+    },
+    {
+      "species": "SLOWKING",
+      "national_dex": 199,
+      "status": "existing",
+      "identity": 167,
+      "dense_ordinal": 167
+    },
+    {
+      "species": "MISDREAVUS",
+      "national_dex": 200,
+      "status": "existing",
+      "identity": 185,
+      "dense_ordinal": 185
+    },
+    {
+      "species": "UNOWN",
+      "national_dex": 201,
+      "status": "proposed_unregistered",
+      "identity": 243,
+      "dense_ordinal": 243
+    },
+    {
+      "species": "WOBBUFFET",
+      "national_dex": 202,
+      "status": "proposed_unregistered",
+      "identity": 244,
+      "dense_ordinal": 244
+    },
+    {
+      "species": "GIRAFARIG",
+      "national_dex": 203,
+      "status": "proposed_unregistered",
+      "identity": 245,
+      "dense_ordinal": 245
+    },
+    {
+      "species": "PINECO",
+      "national_dex": 204,
+      "status": "proposed_unregistered",
+      "identity": 246,
+      "dense_ordinal": 246
+    },
+    {
+      "species": "FORRETRESS",
+      "national_dex": 205,
+      "status": "proposed_unregistered",
+      "identity": 247,
+      "dense_ordinal": 247
+    },
+    {
+      "species": "DUNSPARCE",
+      "national_dex": 206,
+      "status": "proposed_unregistered",
+      "identity": 248,
+      "dense_ordinal": 248
+    },
+    {
+      "species": "GLIGAR",
+      "national_dex": 207,
+      "status": "proposed_unregistered",
+      "identity": 249,
+      "dense_ordinal": 249
+    },
+    {
+      "species": "STEELIX",
+      "national_dex": 208,
+      "status": "existing",
+      "identity": 164,
+      "dense_ordinal": 164
+    },
+    {
+      "species": "SNUBBULL",
+      "national_dex": 209,
+      "status": "proposed_unregistered",
+      "identity": 257,
+      "dense_ordinal": 250
+    },
+    {
+      "species": "GRANBULL",
+      "national_dex": 210,
+      "status": "proposed_unregistered",
+      "identity": 258,
+      "dense_ordinal": 251
+    },
+    {
+      "species": "QWILFISH",
+      "national_dex": 211,
+      "status": "proposed_unregistered",
+      "identity": 259,
+      "dense_ordinal": 252
+    },
+    {
+      "species": "SCIZOR",
+      "national_dex": 212,
+      "status": "existing",
+      "identity": 163,
+      "dense_ordinal": 163
+    },
+    {
+      "species": "SHUCKLE",
+      "national_dex": 213,
+      "status": "proposed_unregistered",
+      "identity": 260,
+      "dense_ordinal": 253
+    },
+    {
+      "species": "HERACROSS",
+      "national_dex": 214,
+      "status": "existing",
+      "identity": 157,
+      "dense_ordinal": 157
+    },
+    {
+      "species": "SNEASEL",
+      "national_dex": 215,
+      "status": "existing",
+      "identity": 182,
+      "dense_ordinal": 182
+    },
+    {
+      "species": "TEDDIURSA",
+      "national_dex": 216,
+      "status": "proposed_unregistered",
+      "identity": 261,
+      "dense_ordinal": 254
+    },
+    {
+      "species": "URSARING",
+      "national_dex": 217,
+      "status": "proposed_unregistered",
+      "identity": 262,
+      "dense_ordinal": 255
+    },
+    {
+      "species": "SLUGMA",
+      "national_dex": 218,
+      "status": "existing",
+      "identity": 190,
+      "dense_ordinal": 190
+    },
+    {
+      "species": "MAGCARGO",
+      "national_dex": 219,
+      "status": "existing",
+      "identity": 191,
+      "dense_ordinal": 191
+    },
+    {
+      "species": "SWINUB",
+      "national_dex": 220,
+      "status": "proposed_unregistered",
+      "identity": 263,
+      "dense_ordinal": 256
+    },
+    {
+      "species": "PILOSWINE",
+      "national_dex": 221,
+      "status": "proposed_unregistered",
+      "identity": 264,
+      "dense_ordinal": 257
+    },
+    {
+      "species": "CORSOLA",
+      "national_dex": 222,
+      "status": "proposed_unregistered",
+      "identity": 265,
+      "dense_ordinal": 258
+    },
+    {
+      "species": "REMORAID",
+      "national_dex": 223,
+      "status": "proposed_unregistered",
+      "identity": 266,
+      "dense_ordinal": 259
+    },
+    {
+      "species": "OCTILLERY",
+      "national_dex": 224,
+      "status": "proposed_unregistered",
+      "identity": 267,
+      "dense_ordinal": 260
+    },
+    {
+      "species": "DELIBIRD",
+      "national_dex": 225,
+      "status": "proposed_unregistered",
+      "identity": 268,
+      "dense_ordinal": 261
+    },
+    {
+      "species": "MANTINE",
+      "national_dex": 226,
+      "status": "proposed_unregistered",
+      "identity": 269,
+      "dense_ordinal": 262
+    },
+    {
+      "species": "SKARMORY",
+      "national_dex": 227,
+      "status": "existing",
+      "identity": 184,
+      "dense_ordinal": 184
+    },
+    {
+      "species": "HOUNDOUR",
+      "national_dex": 228,
+      "status": "existing",
+      "identity": 153,
+      "dense_ordinal": 153
+    },
+    {
+      "species": "HOUNDOOM",
+      "national_dex": 229,
+      "status": "existing",
+      "identity": 154,
+      "dense_ordinal": 154
+    },
+    {
+      "species": "KINGDRA",
+      "national_dex": 230,
+      "status": "existing",
+      "identity": 169,
+      "dense_ordinal": 169
+    },
+    {
+      "species": "PHANPY",
+      "national_dex": 231,
+      "status": "proposed_unregistered",
+      "identity": 270,
+      "dense_ordinal": 263
+    },
+    {
+      "species": "DONPHAN",
+      "national_dex": 232,
+      "status": "proposed_unregistered",
+      "identity": 271,
+      "dense_ordinal": 264
+    },
+    {
+      "species": "PORYGON2",
+      "national_dex": 233,
+      "status": "existing",
+      "identity": 171,
+      "dense_ordinal": 171
+    },
+    {
+      "species": "STANTLER",
+      "national_dex": 234,
+      "status": "proposed_unregistered",
+      "identity": 272,
+      "dense_ordinal": 265
+    },
+    {
+      "species": "SMEARGLE",
+      "national_dex": 235,
+      "status": "proposed_unregistered",
+      "identity": 273,
+      "dense_ordinal": 266
+    },
+    {
+      "species": "TYROGUE",
+      "national_dex": 236,
+      "status": "existing",
+      "identity": 196,
+      "dense_ordinal": 196
+    },
+    {
+      "species": "HITMONTOP",
+      "national_dex": 237,
+      "status": "existing",
+      "identity": 195,
+      "dense_ordinal": 195
+    },
+    {
+      "species": "SMOOCHUM",
+      "national_dex": 238,
+      "status": "existing",
+      "identity": 200,
+      "dense_ordinal": 200
+    },
+    {
+      "species": "ELEKID",
+      "national_dex": 239,
+      "status": "existing",
+      "identity": 201,
+      "dense_ordinal": 201
+    },
+    {
+      "species": "MAGBY",
+      "national_dex": 240,
+      "status": "existing",
+      "identity": 202,
+      "dense_ordinal": 202
+    },
+    {
+      "species": "MILTANK",
+      "national_dex": 241,
+      "status": "existing",
+      "identity": 187,
+      "dense_ordinal": 187
+    },
+    {
+      "species": "BLISSEY",
+      "national_dex": 242,
+      "status": "existing",
+      "identity": 170,
+      "dense_ordinal": 170
+    },
+    {
+      "species": "RAIKOU",
+      "national_dex": 243,
+      "status": "proposed_unregistered",
+      "identity": 274,
+      "dense_ordinal": 267
+    },
+    {
+      "species": "ENTEI",
+      "national_dex": 244,
+      "status": "proposed_unregistered",
+      "identity": 275,
+      "dense_ordinal": 268
+    },
+    {
+      "species": "SUICUNE",
+      "national_dex": 245,
+      "status": "proposed_unregistered",
+      "identity": 276,
+      "dense_ordinal": 269
+    },
+    {
+      "species": "LARVITAR",
+      "national_dex": 246,
+      "status": "proposed_unregistered",
+      "identity": 277,
+      "dense_ordinal": 270
+    },
+    {
+      "species": "PUPITAR",
+      "national_dex": 247,
+      "status": "proposed_unregistered",
+      "identity": 278,
+      "dense_ordinal": 271
+    },
+    {
+      "species": "TYRANITAR",
+      "national_dex": 248,
+      "status": "proposed_unregistered",
+      "identity": 279,
+      "dense_ordinal": 272
+    },
+    {
+      "species": "LUGIA",
+      "national_dex": 249,
+      "status": "existing",
+      "identity": 152,
+      "dense_ordinal": 152
+    },
+    {
+      "species": "HO_OH",
+      "national_dex": 250,
+      "status": "existing",
+      "identity": 208,
+      "dense_ordinal": 208
+    },
+    {
+      "species": "CELEBI",
+      "national_dex": 251,
+      "status": "proposed_unregistered",
+      "identity": 280,
+      "dense_ordinal": 273
+    }
+  ]
+}
