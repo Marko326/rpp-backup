@@ -17,7 +17,7 @@ PrintSafariZoneBattleText:
 	push hl
 	; FORM-5.62.12: restore Catch Rate from the already-resolved enemy form.
 	; Reloading the stock species header here would silently drop a regional form.
-	callba RegionalFormLoadCurrentEnemyHeader
+	callba LoadCurrentEnemyBattleHeader414O
 	ld a, [wMonHCatchRate]
 	ld [wEnemyMonCatchRate], a
 	pop hl

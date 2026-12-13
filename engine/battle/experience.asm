@@ -129,7 +129,7 @@ GainExperience:
 	add hl, bc
 	ld a, [hl] ; species
 	ld [wd0b5], a
-	callba RegionalFormLoadPartyMonHeader
+	callba LoadSelectedPartySpeciesHeader414O
 	ld d, MAX_LEVEL
 	callab CalcExperience ; get max exp
 ; compare max exp with current exp
@@ -175,7 +175,7 @@ GainExperience:
 	ld bc, wPartyMon1Level - wPartyMon1Exp
 	add hl, bc
 	push hl
-	callba CalcLevelFromExperience
+	callba CalcSelectedPartyLevel414O
 	pop hl
 	ld a, [hl] ; current level
 	ld [wTempLevel], a ; store current level
@@ -198,7 +198,7 @@ GainExperience:
 	; caller's real registers outside the far call.
 	push bc
 	push hl
-	callba RegionalFormLoadPartyMonHeader
+	callba LoadSelectedPartySpeciesHeader414O
 	pop hl
 	pop bc
 	ld bc, (wPartyMon1MaxHP + 1) - wPartyMon1Species
@@ -292,7 +292,7 @@ GainExperience:
 	ld [wCurEnemyLVL], a
 	push bc
 	; FORM-5.20.03: suppress #019's stock learnset when this instance is Alolan.
-	callba RegionalFormTryLearnLevelMove
+	callba TryLearnSelectedPartyLevelMove414Q
 	jr c,.levelMoveHandled
 	predef LearnMoveFromLevelUp
 .levelMoveHandled

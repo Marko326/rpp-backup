@@ -72,6 +72,9 @@ ClearBattleBagTransientState::
 	; Called from MainMenu and safe to call at any session boundary. None of this
 	; state is saved, so old .sav bytes can never be interpreted as Battle Bag flags.
 	xor a
+IF DEF(BATTLE_TEST_BUILD)
+	ld [wStagedPreviewOwnsVram414R],a
+ENDC
 	ld [wBagPocketActive], a
 	ld [wBattleBagPocket], a
 	ld hl, wBattleBagSavedPositions

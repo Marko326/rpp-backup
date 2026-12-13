@@ -1,6 +1,7 @@
 ; MOVE-5.62.169: isolated persistence for party extended-move flags.
 ; The existing four move bytes and party/box structures do not change.
-; Called only with MBC1 SRAM bank 1 already enabled by the save loader.
+; Called only with SRAM bank 1 already enabled by the save loader.
+; REF-414E: relocated to the MBC3 $70 identity bank; bank $1c trampolines preserve the call ABI.
 ; No hook in the move-selection path until all identity consumers are ready.
 ;
 ; A two-byte signature and nibble validation prevent interpreting random
@@ -11,7 +12,7 @@ EXT_PARTY_MAGIC_0 EQU $d3
 EXT_PARTY_MAGIC_1 EQU $69
 EXT_PARTY_CHECK_SEED EQU $b7
 
-LoadExtendedPartyFlagsFromSRAM::
+LoadLegacyPartyMoveFlags414E::
 	; Runtime contexts are never restored from SAV; initialize them separately.
 	xor a
 	ld [wExtendedLearningMoveOrdinal], a
@@ -28,7 +29,7 @@ LoadExtendedPartyFlagsFromSRAM::
 	ld c, EXT_PARTY_CHECK_SEED
 .check
 	ld a, [hli]
-	and $f0
+	and MON_SIDECAR_LIVE_REJECT_MASK
 	jr nz, .zero
 	dec hl
 	ld a, [hli]
@@ -49,7 +50,7 @@ LoadExtendedPartyFlagsFromSRAM::
 	ld bc, PARTY_LENGTH
 	jp FillMemory
 
-SaveExtendedPartyFlagsToSRAM::
+SaveLegacyPartyMoveFlags414E::
 	; Invalidate the signature before writing bytes (power-loss safety).
 	xor a
 	ld [sExtendedPartyFlagsMagic0], a
@@ -60,7 +61,7 @@ SaveExtendedPartyFlagsToSRAM::
 	ld c, EXT_PARTY_CHECK_SEED
 .loop
 	ld a, [hli]
-	and $0f
+	and MON_SIDECAR_MOVE_MASK
 	ld [de], a
 	inc de
 	xor c

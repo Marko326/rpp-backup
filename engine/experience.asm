@@ -4,6 +4,7 @@ CalcLevelFromExperience:
 	ld [wd0b5], a
 	; FORM-5.21.00: growth rate is part of the complete form header.
 	callba RegionalFormLoadLoadedMonHeader
+CalcLevelFromExperienceWithHeader414O:
 	ld d, $1 ; init level to 1
 .loop
 	inc d ; increment level

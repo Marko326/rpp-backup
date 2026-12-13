@@ -6,7 +6,7 @@ SetPartyMonTypes:
 	ld a, [wd11e]
 	ld [wd0b5], a
 	push hl
-	callba RegionalFormLoadPartyMonHeader
+	callba LoadSelectedPartySpeciesHeader414O
 	pop hl
 	ld a, [wMonHType1]
 	ld [hli], a

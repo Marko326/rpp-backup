@@ -44,14 +44,10 @@ RegionalDexPokedexOwnedTest::
 	jr c,.tracked
 	ld a,d
 	ld [wd11e],a
-	predef IndexToPokedex
-	ld a,[wd11e]
-	dec a
-	ld c,a
-	ld b,FLAG_TEST
-	ld hl,wPokedexOwned
-	predef FlagActionPredef
-	ld a,c
+	push de
+	callba LegacyDexOwnedTest414H
+	ld a,e
+	pop de
 	and a
 	ret
 .tracked
@@ -131,17 +127,7 @@ RegionalDexMarkEvolvedMonOwned::
 	; Retain the original Species-level Seen/Owned path for the 208 count.
 	ld a,[wEvoNewSpecies]
 	ld [wd11e],a
-	predef IndexToPokedex
-	ld a,[wd11e]
-	dec a
-	ld c,a
-	ld b,FLAG_SET
-	ld hl,wPokedexOwned
-	push bc
-	predef FlagActionPredef
-	pop bc
-	ld hl,wPokedexSeen
-	predef FlagActionPredef
+	callba LegacyDexOwnedSeenSet414H
 	; Read the materialized evolution target, not the source's temporary header.
 	ld a,[wEvoNewSpecies]
 	ld d,a
@@ -295,14 +281,8 @@ RegionalDexPokedexListBallState:
 	bit 0,e
 	jr nz,.registered
 	; Ordinary species: test the original dex-number bit directly.
-	; callba would overwrite HL, which IsPokemonBitSet expects as data.
-	ld a,[wd11e]
-	dec a
-	ld c,a
-	ld b,FLAG_TEST
-	ld hl,wPokedexOwned
-	predef FlagActionPredef
-	ld a,c
+	callba LegacyDexOwnedTest414H
+	ld a,e
 	and a
 	jr z,.none
 	jr .complete
@@ -394,13 +374,7 @@ RegionalDexLoadPartialBallPalette::
 RegionalDexFinalizeCapturedPokedexOwned::
 	ld a,[wEnemyMonSpecies]
 	ld [wd11e],a
-	predef IndexToPokedex
-	ld a,[wd11e]
-	dec a
-	ld c,a
-	ld b,FLAG_SET
-	ld hl,wPokedexOwned
-	predef FlagActionPredef
+	callba LegacyDexOwnedSet414H
 	ld a,[wPokedexViewForm]
 	push af
 	xor a

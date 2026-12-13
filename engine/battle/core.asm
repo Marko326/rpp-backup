@@ -1204,8 +1204,7 @@ RemoveFaintedPlayerMon:
 	and a ; was this called by HandleEnemyMonFainted?
 	ret z ; if so, return
 
-	ld a, [wBattleMonSpecies]
-	call PlayCry
+	callba PlayPlayerFaintedCry414P
 	ld hl, PlayerMonFaintedText
 	jp PrintText
 
@@ -1557,7 +1556,7 @@ EnemySendOutFirstMon:
 	ld a,[wEnemyMonSpecies2]
 	ld [wcf91],a
 	ld [wd0b5],a
-	callba RegionalFormLoadStoredEnemyHeader ; FORM-5.20.03
+	callba LoadStoredEnemyBattleHeader414O ; FORM-5.20.03
 	ld de,vFrontPic
 	call LoadMonFrontSprite
 	ld a,-$31
@@ -1576,8 +1575,7 @@ EnemySendOutFirstMon:
 	ld b, Bank(PlayShinySparkleAnimation)
 	call Bankswitch
 .playCry
-	ld a,[wEnemyMonSpecies2]
-	call PlayCry
+	callba PlayEnemyEntryCry414P
 	call DrawEnemyHUDAndHPBar
 	; First trainer send-out waits until the player's active mon is ready.
 	jpab ImposterOnEnemySendOut
@@ -1780,7 +1778,7 @@ LoadBattleMonFromParty:
 	call CopyData
 	; Every battle-mon load must refresh the sidecar to prevent previous
 	; Party members' extended move identities leaking into this one.
-	callba GetCurrentPartyExtendedMoveMask
+	callba LatchPlayerBattleSpeciesAndMoves414O
 	; MOVE-5.62.182: a party switch must not erase enemy identity bits.
 	ld a, [wExtendedMoveFlagsScratch]
 	ld e, a
@@ -1790,7 +1788,7 @@ LoadBattleMonFromParty:
 	ld [wExtendedActiveMoveOrdinal], a
 	ld a, [wBattleMonSpecies2]
 	ld [wd0b5], a
-	callba RegionalFormLoadBattleMonHeader ; FORM-5.21.00 descriptor-backed persistent form
+	callba LoadPlayerBattleHeader414O ; FORM-5.21.00 descriptor-backed persistent form
 	ld hl, wPartyMonNicks
 	ld a, [wPlayerMonNumber]
 	call SkipFixedLengthTextEntries
@@ -1833,7 +1831,7 @@ LoadEnemyMonFromParty:
 	call CopyData
 	ld a, [wEnemyMonSpecies]
 	ld [wd0b5], a
-	callba RegionalFormLoadStoredEnemyHeader ; FORM-5.20.03
+	callba LoadLegacyLinkEnemyHeader414O ; FORM-5.20.03
 	ld hl, wEnemyMonNicks
 	ld a, [wWhichPokemon]
 	call SkipFixedLengthTextEntries
@@ -1877,7 +1875,7 @@ SendOutMon:
 	; FORM-5.20.03: HUD/text helpers may reload the stock species header after
 	; LoadBattleMonFromParty. Restore the stored form immediately before the
 	; back sprite is decompressed so registered forms use their own rear graphic.
-	callba RegionalFormLoadBattleMonHeader
+	callba LoadPlayerBattleHeader414O
 	predef LoadMonBackPic
 	xor a
 	ld [hStartTileID], a
@@ -1924,8 +1922,7 @@ SendOutMon:
 	ld b, Bank(PlayShinySparkleAnimation)
 	call Bankswitch
 .playCry
-	ld a, [wcf91]
-	call PlayCry
+	callba PlayPlayerSendOutCry414P
 	call PrintEmptyString
 	call SaveScreenTilesToBuffer1
 	; Every player entry (lead, switch, faint replacement) shares this hook.
@@ -4744,7 +4741,7 @@ GetEnemyMonStat:
 	ld [wCurEnemyLVL], a
 	; FORM-5.20.06: critical-hit stat reconstruction must use the active form's
 	; base stats, not the base species header. The helper also sets wd0b5.
-	callba RegionalFormLoadCurrentEnemyHeader
+	callba LoadCurrentEnemyBattleHeader414O
 	ld hl, wEnemyMonDVs
 	ld de, wLoadedMonSpeedExp
 	ld a, [hli]
@@ -6207,7 +6204,7 @@ LoadEnemyMonData:
 	ld a, [wEnemyMonSpecies2]
 	ld [wEnemyMonSpecies], a
 	ld [wd0b5], a
-	callba RegionalFormLoadWildEnemyHeader ; FORM-5.21.00 table-driven wild regional form
+	callba LoadLegacyWildEnemyHeader414O ; FORM-5.21.00 table-driven wild regional form
 	ld a, [wEnemyBattleStatus3]
 	bit Transformed, a ; is enemy mon transformed?
 	ld hl, wTransformedEnemyMonOriginalDVs ; original DVs before transforming
@@ -6352,26 +6349,13 @@ LoadEnemyMonData:
 	inc de
 	ld a, [hl]     ; base exp
 	ld [de], a
-	ld a, [wEnemyMonSpecies2]
-	ld [wd11e], a
-	call GetMonName
+	callba GetEnemyBattleName414P
 	ld hl, wcd6d
 	ld de, wEnemyMonNick
 	ld bc, NAME_LENGTH
 	call CopyData
-	; FORM-5.20.03: forms share the ordinary species Seen bit (#019).
-	ld a, [wEnemyMonSpecies2]
-	ld [wd11e], a
-	predef IndexToPokedex
-	ld a, [wd11e]
-	dec a
-	ld c, a
-	ld b, FLAG_SET
-	ld hl, wPokedexSeen
-	predef FlagActionPredef ; mark this mon as seen in the pokedex
-	; DEX-5.62.116/S2A: also mark the actual enemy form in real battles.
-	; The form state is independent and does not add another species count.
-	callab RegionalDexMarkBattleEnemySeen
+	; REF-414R: original full identity, never the transformed or low-byte alias.
+	callba MarkOriginalEnemySeen414R
 	ld hl, wEnemyMonLevel
 	ld de, wEnemyMonUnmodifiedLevel
 	ld bc, 1 + NUM_STATS * 2

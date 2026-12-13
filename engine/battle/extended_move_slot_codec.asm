@@ -334,7 +334,7 @@ GetCurrentPartyExtendedMoveMask::
 	ld hl, wExtendedPartyMoveFlags
 	add hl, de
 	ld a, [hl]
-	and $0f
+	and MON_SIDECAR_MOVE_MASK
 	jr .done
 .bad
 	xor a
@@ -467,6 +467,9 @@ ShiftExtendedPartyMoveFlagsOnDelete::
 	pop bc
 	ret
 .lowMasks
-	db $00, $01, $03, $07
+	; REF-414A: a move-slot deletion must not shift a future species bit.
+	; Current legal sidecars have bit 4 clear, so their results are unchanged.
+	db MON_SIDECAR_SPECIES_MASK, MON_SIDECAR_SPECIES_MASK | $01
+	db MON_SIDECAR_SPECIES_MASK | $03, MON_SIDECAR_SPECIES_MASK | $07
 .upperMasks
 	db $0e, $0c, $08, $00

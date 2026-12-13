@@ -1,8 +1,8 @@
 DayCareManScript::
 ; Handles breeding the DayCareMon with the Day Care Man's Ditto
 	ld a, [wDayCareInUse]
-	and a
-	jp z, .NoDayCareMon
+	rrca ; Lady occupancy only
+	jp nc, .NoDayCareMon
 	ld hl, DayCareManText1 ; Your (daycare mon) has been hanging out with my Ditto
 	call PrintText
 	call IsABabymon ; Baby Pokemon cannot breed

@@ -110,7 +110,7 @@ Summary_BattlePartyRestoreEnemyFrontPicIfDirty::
 	ld [wcf91], a
 	; FORM-5.20.06: preserve the already-resolved enemy form when Summary
 	; reloads the front sprite. Regional-form core is in the same bank ($34).
-	call RegionalFormLoadCurrentEnemyHeader
+	callba LoadCurrentEnemyBattleHeader414O
 	ld de, vFrontPic
 	jp LoadMonFrontSprite
 .doEnemyMonAnimation

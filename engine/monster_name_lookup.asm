@@ -8,18 +8,11 @@
 ; lives in wd11e just like the legacy GetMonName path.
 GetPackedMonName::
 	ld a,[wd11e]
-	dec a
-	ld c,a
-	and $0f
-	ld b,a ; index inside 16-species block
-	ld a,c
-	and $f0
-	swap a ; block index
-	add a ; 2-byte block pointer
 	ld e,a
 	ld d,0
-	ld hl,MonsterNameBlockPointers
-	add hl,de
+	callba SpeciesNameLocation414H
+	jr c,.invalidLength
+	ld b,d ; index inside 16-species block
 	ld a,[hli]
 	ld h,[hl]
 	ld l,a
@@ -74,3 +67,5 @@ GetPackedMonName::
 	ld a,"@"
 	ld [de],a
 	ret
+
+ASSERT BANK(GetPackedMonName) == BANK(MonsterNameBlockPointers)

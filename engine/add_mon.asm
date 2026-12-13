@@ -112,26 +112,9 @@ _AddPartyMon:
 	; FORM-5.20.03: regional forms intentionally share their species Pokédex bit.
 	ld a, [wcf91]
 	ld [wd11e], a
-	push de
-	predef IndexToPokedex
+	push de ; native destination remains live across the far-call
+	callba LegacyDexAcquire414H
 	pop de
-	ld a, [wd11e]
-	dec a
-	ld c, a
-	ld b, FLAG_TEST
-	ld hl, wPokedexOwned
-	call FlagAction
-	ld a, c ; whether the mon was already flagged as owned
-	ld [wUnusedD153], a ; not read
-	ld a, [wd11e]
-	dec a
-	ld c, a
-	ld b, FLAG_SET
-	push bc
-	call FlagAction
-	pop bc
-	ld hl, wPokedexSeen
-	call FlagAction
 
 	pop hl
 	push hl
@@ -368,17 +351,7 @@ _AddEnemyMonToPlayerParty:
 	call CopyData    ; write new mon's nickname (from an enemy mon)
 	ld a, [wcf91]
 	ld [wd11e], a
-	predef IndexToPokedex
-	ld a, [wd11e]
-	dec a
-	ld c, a
-	ld b, FLAG_SET
-	ld hl, wPokedexOwned
-	push bc
-	call FlagAction ; add to owned pokemon
-	pop bc
-	ld hl, wPokedexSeen
-	call FlagAction ; add to seen pokemon
+	callba LegacyDexOwnedSeenSet414H
 	and a
 	ret                  ; return success
 
@@ -556,5 +529,10 @@ _MoveMon:
 	ld b, $1
 	call CalcStats
 .done
+	push hl
+	push bc
+	callba FinishNativeMoveMon414G
+	pop bc
+	pop hl
 	and a
 	ret

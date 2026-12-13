@@ -108,8 +108,8 @@ BerryReset::
 	ld [hl],a
 	; Added part to mark there being a baby at the Day Care
 	ld a, [wDayCareInUse]
-	and a ; does the Day Care Lady have someone?
-	ret z
+	rrca ; does the Day Care Lady have someone? (bit 0)
+	ret nc
 	ld hl, wExtraFlags
 	set 1, [hl] ; Mark there being a babymon at Day Care
 	ret

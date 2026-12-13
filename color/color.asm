@@ -193,11 +193,11 @@ SetPal_Battle_Common:
 	bit 0, a
 	jr z, .notShiny
 	; FORM-5.20.03: shiny regional forms use the bank-$34 form-aware loader.
-	callba RegionalFormLoadBattleShinyPokemonPalette
+	callba LoadBattleShinyPokemonPalette414Q
 	jr .getEnemyMonPal
 .notShiny
 	; FORM-5.20.03: use the bank-$34 form-aware battle palette path.
-	callba RegionalFormLoadBattlePokemonPalette
+	callba LoadBattlePokemonPalette414Q
 	jr .getEnemyMonPal
 .loadTrainerPal
 	callba LoadTrainerPalette
@@ -272,11 +272,11 @@ SetPal_Battle_Common:
 	bit 0, a
 	jr z, .notShiny2
 	; FORM-5.20.03: shiny regional forms use the bank-$34 form-aware loader.
-	callba RegionalFormLoadBattleShinyPokemonPalette
+	callba LoadBattleShinyPokemonPalette414Q
 	jr .loadLifebarPal
 .notShiny2
 	; FORM-5.20.03: use the bank-$34 form-aware battle palette path.
-	callba RegionalFormLoadBattlePokemonPalette
+	callba LoadBattlePokemonPalette414Q
 	jr .loadLifebarPal
 .loadTrainerPal2
 	callba LoadTrainerPalette

@@ -39,4 +39,4 @@ InitBattleVariables:
 .notSafariBattle
 	; MIRROR-5.19.19: keep this bank size-neutral; the banked helper clears
 	; Mirror Move memory, then starts the same battle music routine.
-	jpab InitMirrorMoveMemoryAndPlayBattleMusic
+	jpab ResetBattleSpeciesAndInitMusic414O

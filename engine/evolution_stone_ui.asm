@@ -10,16 +10,13 @@ EvolutionStoneGetMinimumLevel::
 	; Stock species keep their evolution data in bank $0E. Read the 16-bit table
 	; pointer once, then stream one byte at a time instead of copying a maximum-size
 	; evolution block into wEnemyMon, which crosses the $CFFF WRAM0 boundary.
-	ld hl,EvosMovesPointerTable
-	ld b,0
 	ld a,[wLoadedMonSpecies]
-	dec a
-	add a
-	rl b
-	ld c,a
-	add hl,bc
+	ld e,a
+	ld d,0
+	callba SpeciesEvoLocation414H
+	jr c,.notAble
+	ld a,e
 	ld de,wEvolutionStoneReadPointer
-	ld a,BANK(EvosMovesPointerTable)
 	ld bc,2
 	call FarCopyData2
 .loop

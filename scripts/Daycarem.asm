@@ -7,8 +7,8 @@ DayCareMText1:
 	TX_ASM
 	call SaveScreenTilesToBuffer2
 	ld a, [wDayCareInUse]
-	and a
-	jp nz, .daycareInUse
+	rrca ; Lady occupancy is bit 0, not the packed move flags
+	jp c, .daycareInUse
 	ld hl, DayCareIntroText
 	call PrintTextAndYesNoChoice
 	ld hl, DayCareComeAgainText
@@ -39,22 +39,25 @@ DayCareMText1:
 	ld a, [wWhichPokemon]
 	ld hl, wPartyMonNicks
 	call GetPartyMonName
-	ld hl, DayCareWillLookAfterMonText
-	call PrintText
-	ld a, 1
-	ld [wDayCareInUse], a
 	ld a, PARTY_TO_DAYCARE
 	ld [wMoveMonType], a
 	call MoveMon
+	ld hl, DayCareAllRightThenText
+	jp c, .done
 	xor a
 	ld [wRemoveMonFromBox], a
 	call RemovePokemon
+	ld hl, DayCareWillLookAfterMonText
+	call PrintText
 	ld a, [wcf91]
 	call PlayCry
 	ld hl, DayCareComeSeeMeInAWhileText
 	jp .done
 
 .daycareInUse
+	callba CheckLiveDayCareForLegacy414N
+	ld hl, DayCareAllRightThenText
+	jp c, .done
 	xor a
 	ld hl, wDayCareMonName
 	call GetPartyMonName
@@ -145,14 +148,9 @@ DayCareMText1:
 	jp .leaveMonInDayCare
 
 .enoughMoney
-	xor a
-	ld [wDayCareInUse], a
-	ld hl, wDayCareNumLevelsGrown
-	ld [hli], a
-	inc hl
-	ld de, wPlayerMoney + 2
-	ld c, $3
-	predef SubBCDPredef
+	callba MoveDayCareToPartyAndCharge414N
+	ld hl, DayCareAllRightThenText
+	jp c, .leaveMonInDayCare
 	ld a, SFX_PURCHASE
 	call PlaySoundWaitForCurrent
 	ld a, MONEY_BOX
@@ -160,9 +158,6 @@ DayCareMText1:
 	call DisplayTextBoxID
 	ld hl, DayCareHeresYourMonText
 	call PrintText
-	ld a, DAYCARE_TO_PARTY
-	ld [wMoveMonType], a
-	call MoveMon
 	ld a, [wDayCareMonSpecies]
 	ld [wcf91], a
 	ld a, [wPartyCount]
@@ -181,6 +176,8 @@ DayCareMText1:
 	jr c,.regionalMovesReady
 	predef WriteMonMoves
 .regionalMovesReady
+	xor a
+	ld [wLearningMovesFromDayCare], a
 	pop bc
 	pop af
 

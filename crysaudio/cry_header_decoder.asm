@@ -7,6 +7,12 @@
 ; The caller has already switched to BANK(CryHeaders).
 
 DecodePackedCryHeader::
+	ld a,d
+	and a
+	jr nz,.missing
+	ld a,e
+	cp NUM_POKEMON
+	jr nc,.missing
 	; Preserve a 1-based species key for the sparse full-width override table.
 	ld a, e
 	inc a

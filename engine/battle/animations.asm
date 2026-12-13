@@ -3467,7 +3467,7 @@ AnimationTransformMon:
 	ld a, [wEnemyMonSpecies]
 	ld [wBattleMonSpecies], a
 	ld e, 1
-	callba RegionalFormGetBattleSlotFormIdentity
+	callba CopyTransformSpeciesPageAndForm414O
 	jr nc, .playerNormal
 	ld a, e
 	jr .storePlayerMarker
@@ -3484,7 +3484,7 @@ AnimationTransformMon:
 	ld a, [wBattleMonSpecies]
 	ld [wEnemyMonSpecies], a
 	ld e, 0
-	callba RegionalFormGetBattleSlotFormIdentity
+	callba CopyTransformSpeciesPageAndForm414O
 	jr nc, .enemyNormal
 	ld a, d
 	jr .storeEnemyForm
@@ -3517,11 +3517,10 @@ ChangeMonPicModeReady:
 	jr z, .enemyStockHeader
 	; FORM-5.62.12: active-enemy redraws reuse the runtime form that was already
 	; resolved when this battle instance was created.
-	callba RegionalFormLoadCurrentEnemyHeader
-	jr .enemyHeaderReady
+	callba RedrawCurrentEnemyBattlePic414Q
+	jr .done
 .enemyStockHeader
 	call GetMonHeader
-.enemyHeaderReady
 	coord hl, 12, 0
 	call LoadFrontSpriteByMonIndex
 	jr .done
@@ -3535,7 +3534,7 @@ ChangeMonPicModeReady:
 	and a
 	jr z, .playerStockHeader
 	; FORM-5.62.12: same rule for the active player's back sprite.
-	callba RegionalFormLoadBattleMonHeader
+	callba LoadPlayerBattleHeader414O
 	jr .playerHeaderReady
 .playerStockHeader
 	call GetMonHeader

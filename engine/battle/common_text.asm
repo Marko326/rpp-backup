@@ -21,8 +21,7 @@ PrintBeginningBattleText:
 	ld b, Bank(PlayShinySparkleAnimation)
 	call Bankswitch
 .playCry
-	ld a, [wEnemyMonSpecies2]
-	call PlayCry
+	callba PlayEnemyEntryCry414P
 	ld hl, WildMonAppearedText
 	ld a, [wMoveMissed]
 	and a

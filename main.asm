@@ -2044,9 +2044,9 @@ INCLUDE "engine/in_game_trades.asm"
 INCLUDE "engine/palettes.asm"
 
 INCLUDE "engine/save.asm"
-; Sidecar SRAM helpers must share SaveSAV bank while SRAM banking mode is 1.
-INCLUDE "engine/battle/extended_party_flags.asm"
-INCLUDE "engine/battle/extended_pc_flags.asm"
+; REF-414E: party record trampolines; cartridge MBC3 SRAM selection is independent of ROM bank.
+INCLUDE "engine/species_party_save_hooks_414e.asm"
+INCLUDE "engine/species_box_save_hooks_414f.asm"
  
 BlackTile:
 	REPT 16
@@ -3268,6 +3268,35 @@ SECTION "Experimental Extended Move Prototype", ROMX
 INCLUDE "data/extended_moves.asm"
 INCLUDE "engine/battle/extended_move_loader.asm"
 INCLUDE "engine/battle/extended_move_slot_codec.asm"
+
+; REF-414A: isolated candidate identity codec. No gameplay call sites.
+; Bank $70 was empty in the official REF-413 Red MAP.
+SECTION "Species Identity Codec 414A", ROMX, BANK[$70]
+INCLUDE "engine/species_identity_414a.asm"
+INCLUDE "engine/species_storage_414b.asm"
+INCLUDE "engine/species_metadata_414c.asm"
+INCLUDE "engine/species_native_414d.asm"
+INCLUDE "engine/battle/extended_party_flags.asm"
+INCLUDE "engine/species_party_save_414e.asm"
+INCLUDE "engine/battle/extended_pc_flags.asm"
+INCLUDE "engine/species_box_save_414f.asm"
+INCLUDE "engine/species_box_front_414f.asm"
+INCLUDE "engine/species_daycare_414g.asm"
+INCLUDE "engine/species_daycare_save_414g.asm"
+INCLUDE "engine/species_dex_414h.asm"
+INCLUDE "engine/species_dex_save_414i.asm"
+INCLUDE "engine/species_dex_window_414j.asm"
+INCLUDE "engine/species_catalog_414j.asm"
+INCLUDE "engine/species_native_catalog_414k.asm"
+INCLUDE "engine/species_native_runtime_414l.asm"
+INCLUDE "engine/species_high_snapshot_414m.asm"
+INCLUDE "engine/species_live_transfer_414n.asm"
+INCLUDE "engine/species_battle_identity_414o.asm"
+INCLUDE "engine/species_create_414p.asm"
+INCLUDE "engine/species_battle_display_414p.asm"
+INCLUDE "engine/species_battle_runtime_414q.asm"
+INCLUDE "engine/species_party_admission_414r.asm"
+INCLUDE "engine/species_national_dex_414s.asm"
 
 SECTION "Menu Party Icon Graphics", ROMX, BANK[$38]
 PartyIconRuntimeAtlas:

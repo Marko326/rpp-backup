@@ -161,7 +161,7 @@ GetCompactMonGrowthRate:
 .growthValues
 	db 0,3,4,5
 
-; REF-376O: relocated verbatim from HOME GetMonHeader. The HOME wrapper
+; REF-376O: relocated from HOME GetMonHeader; 414H guards stock row lookup. The HOME wrapper
 ; selects BANK(BaseStats) before calling and restores the original bank after.
 ; Preserve original BC/DE/HL, wd11e, wMonHIndex and fossil/ghost handling.
 GetMonHeaderBanked376O::
@@ -183,12 +183,11 @@ GetMonHeaderBanked376O::
 	ld b,$77 ; size of Aerodactyl fossil sprite
 	cp FOSSIL_AERODACTYL ; Aerodactyl fossil
 	jr z,.specialID
-	predef IndexToPokedex   ; convert pokemon ID in [wd11e] to pokedex number
 	ld a,[wd11e]
-	dec a
-	ld bc,COMPACT_MON_HEADER_SIZE
-	ld hl,BaseStats
-	call AddNTimes
+	ld e,a
+	ld d,0 ; legacy caller; full identity interface will accept the ninth bit later
+	callba SpeciesBaseLocation414H
+	jp c,SoftReset ; invalid identity must not materialize unrelated ROM as a mon
 	; FORM-5.27.00: stock records are compact in ROM. Bank $30 is already
 	; mapped here; rebuild the unchanged 28-byte wMonHeader runtime ABI.
 	call DecodeCompactMonHeader

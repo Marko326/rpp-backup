@@ -51,17 +51,8 @@ Evolution_PartyMonLoop: ; loop over party mons
 	callba RegionalFormTryGetLoadedMonEvolutionPointer
 	jr c,.evolutionDataReady
 	ld a, [wEvoOldSpecies]
-	dec a
-	ld b, 0
-	ld hl, EvosMovesPointerTable
-	add a
-	rl b
-	ld c, a
-	add hl, bc
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	jr .evolutionDataReady
+	call LegacyEvoPointer414H
+	jp c, Evolution_PartyMonLoop
 .evolutionDataReady
 
 .evoEntryLoop ; loop over evolution entries
@@ -295,7 +286,7 @@ Evolution_PartyMonLoop: ; loop over party mons
 	ld [wd11e], a
 	xor a
 	ld [wMonDataLocation], a
-	callba RegionalFormTryLearnLevelMove
+	callba TryLearnSelectedPartyLevelMove414Q
 	jr c,.evolutionLevelMoveHandled
 	call LearnMoveFromLevelUp
 .evolutionLevelMoveHandled
@@ -509,15 +500,8 @@ LearnMoveFromLevelUp:
 	ld [wExtendedLearningMoveOrdinal], a
 	ld a, [wd11e] ; species
 	ld [wcf91], a
-	dec a
-	ld b, 0
-	ld c, a
-	ld hl, EvosMovesPointerTable
-	add hl, bc
-	add hl, bc
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
+	call LegacyEvoPointer414H
+	ret c
 	
 .skipEvolutionDataLoop ; loop to skip past the evolution data, which comes before the move data
 	ld a, [hli]
@@ -559,17 +543,9 @@ WriteMonMoves:
 	push hl
 	push de
 	push bc
-	ld hl, EvosMovesPointerTable
-	ld b, 0
 	ld a, [wcf91]  ; cur mon ID
-	dec a
-	add a
-	rl b
-	ld c, a
-	add hl, bc
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
+	call LegacyEvoPointer414H
+	jp c,.done
 .skipEvoEntriesLoop
 	ld a, [hli]
 	and a
@@ -595,80 +571,14 @@ WriteMonMoves:
 	pop af
 	push hl ; packed cursor
 	push bc ; packed iterator state
-	ld b,a ; current move ID
-
-; check if the move is already known
-	push de
-	ld c, NUM_MOVES
-.alreadyKnowsCheckLoop
-	ld a, [de]
-	inc de
-	cp b
-	jr z, .finishEntryWithDE
-	dec c
-	jr nz, .alreadyKnowsCheckLoop
-
-; try to find an empty move slot
-	pop de
-	push de
-	ld c, NUM_MOVES
-.findEmptySlotLoop
-	ld a, [de]
-	and a
-	jr z, .writeMoveToSlot
-	inc de
-	dec c
-	jr nz, .findEmptySlotLoop
-
-; no empty move slots found
-	pop de
-	push de
-	ld h, d
-	ld l, e
-	call WriteMonMoves_ShiftMoveData ; shift all moves one up (deleting move 1)
-	ld a, [wLearningMovesFromDayCare]
-	and a
-	jr z, .writeMoveToSlot
-
-; shift PP as well if learning moves from day care
-	ld a,b
-	push af ; preserve current move ID while BC is used for the PP offset
-	push de
-	ld bc, wPartyMon1PP - (wPartyMon1Moves + 3)
-	add hl, bc
-	ld d, h
-	ld e, l
-	call WriteMonMoves_ShiftMoveData ; shift all move PP data one up
-	pop de
-	pop af
 	ld b,a
-
-.writeMoveToSlot
+	ld a,[wExtendedMoveFlagsScratch]
+	push af
 	ld a,b
-	ld [de], a
-	ld a, [wLearningMovesFromDayCare]
-	and a
-	jr z, .finishEntryWithDE
-
-; write move PP value if learning moves from day care
-	ld a,b
-	ld hl, wPartyMon1PP - wPartyMon1Moves
-	add hl, de
-	push hl
-	dec a
-	ld hl, Moves
-	ld bc, MoveEnd - Moves
-	call AddNTimes
-	ld de, wBuffer
-	ld a, BANK(Moves)
-	call FarCopyData
-	ld a, [wBuffer + 5]
-	pop hl
-	ld [hl], a
-
-.finishEntryWithDE
-	pop de
-.finishEntry
+	ld [wExtendedMoveFlagsScratch],a
+	callba ApplyGeneratedLegacyMove414G
+	pop af
+	ld [wExtendedMoveFlagsScratch],a
 	pop bc
 	pop hl
 	jr .learnSetLoop
@@ -683,17 +593,6 @@ WriteMonMoves:
 	pop bc
 	pop de
 	pop hl
-	ret
-
-; shifts all move data one up (freeing 4th move slot)
-WriteMonMoves_ShiftMoveData:
-	ld c, NUM_MOVES - 1
-.loop
-	inc de
-	ld a, [de]
-	ld [hli], a
-	dec c
-	jr nz, .loop
 	ret
 
 Evolution_FlagAction:
@@ -767,15 +666,13 @@ PrepareRelearnableMoveList:
 	ld hl, wPartySpecies
 	add hl, bc
 	ld a, [hl]
+	call LegacyEvoPointer414H
+	jr nc,.skipEvoEntriesLoop
+	xor a
+	ld [wRelearnableMoves],a
 	dec a
-	ld c, a
-	ld b, 0
-	ld hl, EvosMovesPointerTable
-	add hl, bc
-	add hl, bc
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
+	ld [wRelearnableMoves + 1],a
+	ret
 .skipEvoEntriesLoop
 	ld a, [hli]
 	and a
@@ -874,5 +771,20 @@ PrepareRelearnableMoveList:
 	; The extended source list is separate; append true EXT rows with
 	; per-row ordinals, then write the normal $ff list terminator.
 	jpba AppendExtendedLevelUpRelearnMoves
+
+; A=legacy species, returns HL=entry in current bank, carry invalid.
+; DE is live in generated-move writing and must be preserved.
+LegacyEvoPointer414H:
+	push de
+	ld e,a
+	ld d,0
+	callba SpeciesEvoLocation414H
+	pop de
+	ret c
+	ld a,[hli]
+	ld h,[hl]
+	ld l,a
+	ret
+ASSERT BANK(LegacyEvoPointer414H) == BANK(EvosMovesPointerTable)
 
 INCLUDE "data/evos_moves.asm"

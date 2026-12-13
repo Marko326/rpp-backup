@@ -64,6 +64,13 @@ LoadSAV0:
 	jp nz, SAVBadCheckSum
 
 .checkSumsMatched
+	callba RejectHighSpeciesMainSave414M
+	jp c,SAVBadCheckSum
+	; Until a full high-page format exists, never load an active ninth-bit Lady.
+	ld a,[sMainData + (wDayCareInUse - wMainDataStart)]
+	and $09
+	cp $09
+	jp z,SAVBadCheckSum
 	ld hl, sPlayerName
 	ld de, wPlayerName
 	ld bc, NAME_LENGTH
@@ -72,6 +79,7 @@ LoadSAV0:
 	ld de, wMainDataStart
 	ld bc, wMainDataEnd - wMainDataStart
 	call CopyData
+	callba LoadDayCareAndResetDex414H
 	; Old saves have no authenticated region key. Normalize only in WRAM.
 	callba JohtoValidateSavedRegionState
 	ld hl, wCurMapTileset
@@ -90,24 +98,7 @@ LoadSAV0:
 	jp SAVGoodChecksum
 
 LoadSAV1:
-	ld a, SRAM_ENABLE
-	ld [MBC1SRamEnable], a
-	ld a, $1
-	ld [MBC1SRamBankingMode], a
-	ld [MBC1SRamBank], a
-	ld hl, sPlayerName ; hero name located in SRAM
-	ld bc, sMainDataCheckSum - sPlayerName  ; but here checks the full SAV
-	call SAVCheckSum
-	ld c, a
-	ld a, [sMainDataCheckSum] ; SAV's checksum
-	cp c
-	jr nz, SAVBadCheckSum
-	ld hl, sCurBoxData
-	ld de, wBoxDataStart
-	ld bc, wBoxDataEnd - wBoxDataStart
-	call CopyData
-	and a
-	jp SAVGoodChecksum
+	jpba LoadSAV1HighGuard414M
 
 LoadSAV2:
 	ld a, SRAM_ENABLE
@@ -122,6 +113,8 @@ LoadSAV2:
 	ld a, [sMainDataCheckSum] ; SAV's checksum
 	cp c
 	jp nz, SAVBadCheckSum
+	callba RejectHighSpeciesMainSave414M
+	jp c,SAVBadCheckSum
 	ld hl, sPartyData
 	ld de, wPartyDataStart
 	ld bc, wPartyDataEnd - wPartyDataStart
@@ -200,7 +193,7 @@ OlderFileWillBeErasedText:
 
 SaveSAVtoSRAM0:
 	; Synchronize Kanto IDs before copying the checked main save block.
-	callba JohtoPrepareRegionStateForSave
+	callba PrepareRegionAndInvalidateDex414I
 	ld a, SRAM_ENABLE
 	ld [MBC1SRamEnable], a
 	ld a, $1
@@ -210,6 +203,8 @@ SaveSAVtoSRAM0:
 	ld de, sPlayerName
 	ld bc, NAME_LENGTH
 	call CopyData
+	xor a
+	ld [sSpeciesDayCareHeader414G],a
 	ld hl, wMainDataStart
 	ld de, sMainData
 	ld bc, wMainDataEnd - wMainDataStart
@@ -218,6 +213,8 @@ SaveSAVtoSRAM0:
 	ld de, sSpriteData
 	ld bc, wSpriteDataEnd - wSpriteDataStart
 	call CopyData
+	xor a
+	ld [sSpeciesCurrentBoxHeader414F], a
 	ld hl, wBoxDataStart
 	ld de, sCurBoxData
 	ld bc, wBoxDataEnd - wBoxDataStart
@@ -228,6 +225,7 @@ SaveSAVtoSRAM0:
 	ld bc, sMainDataCheckSum - sPlayerName
 	call SAVCheckSum
 	ld [sMainDataCheckSum], a
+	callba SealDayCareSnapshot414G
 	xor a
 	ld [MBC1SRamBankingMode], a
 	ld [MBC1SRamEnable], a
@@ -240,6 +238,8 @@ SaveSAVtoSRAM1:
 	ld a, $1
 	ld [MBC1SRamBankingMode], a
 	ld [MBC1SRamBank], a
+	xor a
+	ld [sSpeciesCurrentBoxHeader414F], a
 	ld hl, wBoxDataStart
 	ld de, sCurBoxData
 	ld bc, wBoxDataEnd - wBoxDataStart
@@ -248,6 +248,7 @@ SaveSAVtoSRAM1:
 	ld bc, sMainDataCheckSum - sPlayerName
 	call SAVCheckSum
 	ld [sMainDataCheckSum], a
+	call SealCurrentBoxSnapshotHook414F
 	xor a
 	ld [MBC1SRamBankingMode], a
 	ld [MBC1SRamEnable], a
@@ -259,6 +260,8 @@ SaveSAVtoSRAM2:
 	ld a, $1
 	ld [MBC1SRamBankingMode], a
 	ld [MBC1SRamBank], a
+	; Invalidate the optional identity snapshot before replacing native Party bytes.
+	call InvalidatePartySpeciesSnapshot414E
 	ld hl, wPartyDataStart
 	ld de, sPartyData
 	ld bc, wPartyDataEnd - wPartyDataStart
@@ -274,6 +277,7 @@ SaveSAVtoSRAM2:
 	ld bc, sMainDataCheckSum - sPlayerName
 	call SAVCheckSum
 	ld [sMainDataCheckSum], a
+	call SealPartySpeciesSnapshot414E
 	xor a
 	ld [MBC1SRamBankingMode], a
 	ld [MBC1SRamEnable], a
@@ -360,6 +364,8 @@ ChangeBox::
 	ld hl, WhenYouChangeBoxText
 	call PrintTextAndYesNoChoice
 	ret nz ; return if No was chosen
+	callba RejectHighSpeciesStoredBoxes414M
+	ret c
 	ld hl, wCurrentBoxNum
 	bit 7, [hl] ; is it the first time player is changing the box?
 	call z, EmptyAllSRAMBoxes ; if so, empty all boxes in SRAM
@@ -417,6 +423,14 @@ CopyBoxToOrFromSRAM:
 	ld [MBC1SRamBankingMode], a
 	ld a, b
 	ld [MBC1SRamBank], a
+	bit 6, h ; WRAM source $dxxx on save, SRAM source $axxx/$bxxx on load
+	jr z, .copyNative
+	push hl
+	push de
+	call InvalidateStoredBoxSnapshotHook414F
+	pop de
+	pop hl
+.copyNative
 	ld bc, wBoxDataEnd - wBoxDataStart
 	call CopyData
 	pop hl
@@ -558,6 +572,7 @@ EmptyAllSRAMBoxes:
 
 EmptySRAMBoxesInBank:
 ; marks every box in the current SRAM bank as empty
+	call ClearStoredBoxSnapshotsHook414F
 	ld hl, sBox1 ; sBox7
 	call EmptySRAMBox
 	ld hl, sBox2 ; sBox8

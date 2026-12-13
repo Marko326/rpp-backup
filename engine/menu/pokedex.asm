@@ -77,7 +77,7 @@ ENDC
 	and a
 	jr nz,.setUpGraphics ; START 查看地区后重新初始化图鉴列表界面
 .exitPokedex
-	; Remember the selected Pokémon only in runtime WRAM. MainMenu clears this at
+	; Remember the selected registered display row only in runtime WRAM. MainMenu clears this at
 	; the title/main-menu session boundary, so Continue/new game after a restart
 	; starts the Pokédex from entry 1 and no .sav bytes are involved.
 	ld a,[wListScrollOffset]
@@ -118,19 +118,17 @@ HandlePokedexSideMenu:
 	call PlaceUnfilledArrowMenuCursor
 	ld a,[wCurrentMenuItem]
 	push af
-	ld b,a
 	ld a,[wLastMenuItem]
 	push af
 	ld a,[wListScrollOffset]
 	push af
-	add b
-	inc a
+	callba NationalDexSelectedLegacy414S
+	ld a,e ; zero on invalid, native Seen lookup rejects it
 	ld [wd11e],a
 	ld a,[wd11e]
 	push af
 	ld a,[wDexMaxSeenMon]
 	push af ; this doesn't need to be preserved
-	ld hl,wPokedexSeen
 	call IsPokemonBitSet
 	ld b,2
 	jr z,.exitSideMenu
@@ -236,20 +234,8 @@ HandlePokedexListMenu:
 	call DrawPokedexVerticalLine
 	coord hl, 14, 9
 	call DrawPokedexVerticalLine
-	ld hl,wPokedexSeen
-	ld b,wPokedexSeenEnd - wPokedexSeen
-	call CountSetBits
-	ld de, wNumSetBits
-	coord hl, 16, 3
-	lb bc, 1, 3
-	call PrintNumber ; print number of seen pokemon
-	ld hl,wPokedexOwned
-	ld b,wPokedexOwnedEnd - wPokedexOwned
-	call CountSetBits
-	ld de, wNumSetBits
-	coord hl, 16, 6
-	lb bc, 1, 3
-	call PrintNumber ; print number of owned pokemon
+	; Keep the expanded counter/formatter out of the tight legacy bank $10.
+	callba PrintRegisteredDexCounts414I
 	coord hl, 16, 2
 	ld de,PokedexSeenText
 	call PlaceString
@@ -262,23 +248,7 @@ HandlePokedexListMenu:
 	coord hl, 16, 10
 	ld de,PokedexMenuItemsText
 	call PlaceString
-; find the highest pokedex number among the pokemon the player has seen
-	ld hl,wPokedexSeenEnd - 1
-	ld b,(wPokedexSeenEnd - wPokedexSeen) * 8 + 1
-.maxSeenPokemonLoop
-	ld a,[hld]
-	ld c,8
-.maxSeenPokemonInnerLoop
-	dec b
-	sla a
-	jr c,.storeMaxSeenPokemon
-	dec c
-	jr nz,.maxSeenPokemonInnerLoop
-	jr .maxSeenPokemonLoop
-
-.storeMaxSeenPokemon
-	ld a,b
-	ld [wDexMaxSeenMon],a
+	callba UpdateNationalDexCursor414S
 .loop
 	xor a ; 普通重绘保持原有方向键连发
 	jr .drawList
@@ -312,9 +282,9 @@ HandlePokedexListMenu:
 	push hl
 	ld de,-SCREEN_WIDTH
 	add hl,de
-	ld de,wd11e
-	lb bc, LEADING_ZEROES | 1, 3
-	call PrintNumber ; print the pokedex number
+	ld d,h
+	ld e,l
+	callba PrintNationalDexListRow414S ; row -> native identity, official number
 	ld de,SCREEN_WIDTH
 	add hl,de
 	dec hl
@@ -324,7 +294,6 @@ HandlePokedexListMenu:
 	callab RegionalDexDrawPokedexListBall
 	pop hl
 	push hl
-	ld hl,wPokedexSeen
 	call IsPokemonBitSet
 	jr nz,.getPokemonName ; if the player has seen the pokemon
 	ld de,.dashedLine ; print a dashed line in place of the name if the player hasn't seen the pokemon
@@ -377,7 +346,7 @@ HandlePokedexListMenu:
 	ld [wListScrollOffset],a
 	jp .loop
 .wrapToLastSeenMon
-	; wDexMaxSeenMon 是本次打开图鉴时动态扫描出的最高已见编号。
+	; wDexMaxSeenMon 是本次打开图鉴时动态扫描出的最高已见列表行。
 	; 不写死宝可梦数量，扩充图鉴或已见状态变化后仍会跳到正确末项。
 	ld a,[wDexMaxSeenMon]
 	cp a,7
@@ -402,7 +371,7 @@ HandlePokedexListMenu:
 	ld b,a
 	ld a,[wListScrollOffset]
 	add b
-	inc a ; 当前绝对图鉴编号 = 滚动位置 + 屏幕光标 + 1
+	inc a ; 当前列表行 = 滚动位置 + 屏幕光标 + 1
 	ld b,a
 	ld a,[wDexMaxSeenMon]
 	cp b
@@ -426,49 +395,14 @@ HandlePokedexListMenu:
 .checkIfRightPressed
 	bit 4,a ; was Right pressed?
 	jr z,.checkIfLeftPressed
-.rightPressed ; 按住右键时每次向后移动 7 项，最终停在动态最后一项
-	ld a,[wDexMaxSeenMon]
-	cp a,7
-	jr c,.rightToLastSeenOnFirstPage
-	sub a,7 ; 最后一页的滚动位置 = 最高已见编号 - 7
-	ld b,a
-	ld a,[wListScrollOffset]
-	add a,7
-	cp b
-	jr c,.storeRightPageOffset
-	; 到达或越过最后一页时，同时把光标移到最后一行。
-	; 这样按住右键会真正停在最后一只已见宝可梦，而不是保留原屏幕行。
-	ld a,b
-	ld [wListScrollOffset],a
-	ld a,6
-	ld [wCurrentMenuItem],a
+.rightPressed ; 16-bit viewport arithmetic, legacy storage adapter
+	callba LegacyDexPageRight414J
 	jp .loop
-.storeRightPageOffset
-	ld [wListScrollOffset],a
-	jp .loop
-.rightToLastSeenOnFirstPage
-	; 已见宝可梦不足 7 只时没有滚动页，右键直接落到动态末项。
-	xor a
-	ld [wListScrollOffset],a
-	ld a,[wDexMaxSeenMon]
-	dec a
-	ld [wCurrentMenuItem],a
-	jp .loop
-.checkIfLeftPressed ; 按住左键时每次向前移动 7 项，最终停在第一项
+.checkIfLeftPressed
 	bit 5,a ; was Left pressed?
 	jr z,.checkIfAButtonPressed
 .leftPressed
-	ld a,[wListScrollOffset]
-	sub a,7
-	jr nc,.storeLeftPageOffset
-	; 已经无法再退完整一页时，同时清零滚动位置和屏幕光标。
-	; 例如第 18 项按住左键依次为 18 → 11 → 4 → 1。
-	xor a
-	ld [wListScrollOffset],a
-	ld [wCurrentMenuItem],a
-	jp .loop
-.storeLeftPageOffset
-	ld [wListScrollOffset],a
+	callba LegacyDexPageLeft414J
 	jp .loop
 .checkIfAButtonPressed
 	; A/B 优先于快捷键，避免组合按键改变进入四项菜单或退出图鉴的原行为。
@@ -477,10 +411,15 @@ HandlePokedexListMenu:
 .checkIfSelectPressed
 	bit 2,a ; was SELECT pressed?
 	jr z,.checkIfStartPressed
+IF DEF(BATTLE_TEST_BUILD)
+	callba StagedDexSelectShortcut414K
+	jr c,.reloadListAfterPreview
+ELSE
 	call .getSelectedSeenMonIndex
 	jp z,.loop ; 未见的虚线条目没有可播放的对应叫声
 	ld a,[wd11e]
 	call PlayCry
+ENDC
 	jp .loop
 .checkIfStartPressed
 	bit 3,a ; was START pressed?
@@ -489,6 +428,7 @@ HandlePokedexListMenu:
 	jp z,.loop ; 未见的虚线条目不能查看地区
 	predef LoadTownMap_Nest
 	call ClearScreen
+.reloadListAfterPreview
 	ld b,1 ; 告诉上层重新载入图鉴图块并初始化列表菜单
 	and a
 	ret
@@ -515,14 +455,10 @@ HandlePokedexListMenu:
 	ret
 
 .getSelectedSeenMonIndex
-	; 将当前列表光标换算成图鉴编号，并沿用四项菜单的“仅已见有效”规则。
-	ld a,[wListScrollOffset]
-	ld b,a
-	ld a,[wCurrentMenuItem]
-	add b
-	inc a
+	; 将当前列表光标换算成内部物种身份，并沿用四项菜单的“仅已见有效”规则。
+	callba NationalDexSelectedLegacy414S
+	ld a,e
 	ld [wd11e],a
-	ld hl,wPokedexSeen
 	call IsPokemonBitSet
 	ret z
 	call PokedexToIndex ; wd11e 转换为叫声和地区功能使用的内部编号
@@ -549,7 +485,7 @@ PokedexOwnText:
 	db "Own@"
 
 PokedexContentsText:
-	db "Kanto Pokédex@"
+	db "National Dex@"
 
 PokedexMenuItemsText:
 	db   "Info"
@@ -557,26 +493,20 @@ PokedexMenuItemsText:
 	next "Area"
 	next "Quit@"
 
-; tests if a pokemon's bit is set in the seen or owned pokemon bit fields
-; INPUT:
-; [wd11e] = pokedex number
-; hl = address of bit field
+; Checked species-level Seen test; current three callers supply Seen.
 IsPokemonBitSet:
-	ld a,[wd11e]
-	dec a
+	callba LegacyDexSeenTest414H
+	ld a,e
 	ld c,a
-	ld b,FLAG_TEST
-	predef FlagActionPredef
-	ld a,c
 	and a
 	ret
 
-; ShowPokedexDataInternal returns the final viewed Pokédex number in wd11e.
+; ShowPokedexDataInternal returns the final viewed legacy identity in wd11e.
 ; The side menu has five saved values above its return address; discard the
 ; original selection and rebuild the list cursor around the final entry instead.
 PokedexData_ExitSideMenuAtCurrentEntry:
 	ld a,[wd11e]
-	ld d,a ; DE survives the far-call bank switch; D = final Pokédex number
+	ld d,a ; DE survives the far-call bank switch; D = final legacy identity
 	pop af
 	ld [wDexMaxSeenMon],a
 	pop af ; discard original wd11e
@@ -687,13 +617,11 @@ ShowPokedexDataCommon:
 	coord hl, 9, 2
 	call PlaceString
 
-	ld hl,PokedexEntryPointers
 	ld a,[wd11e]
-	dec a
 	ld e,a
 	ld d,0
-	add hl,de
-	add hl,de
+	callba SpeciesEntryLocation414H
+	jp c,SoftReset
 	ld a,[hli]
 	ld e,a
 	ld d,[hl] ; de = address of pokedex entry
@@ -713,9 +641,9 @@ ShowPokedexDataCommon:
 	ld [hli],a
 	ld a,"⠄"
 	ld [hli],a
-	ld de,wd11e
-	lb bc, LEADING_ZEROES | 1, 3
-	call PrintNumber ; print pokedex number
+	ld d,h
+	ld e,l
+	callba PrintNationalLegacyDexNumber414S ; official number, native ID unchanged
 
 	; Use the current form's independent Owned permission for height,
 	; weight and description. Preserve the stock data pointer and DE.
@@ -870,7 +798,7 @@ ShowPokedexDataCommon:
 	ld a,c
 	and a
 	ret z
-	; Return the final viewed Pokédex number so HandlePokedexSideMenu can move
+	; Return the final viewed legacy identity so HandlePokedexSideMenu can move
 	; the list cursor to the Pokémon the player actually exited from.
 	ld a,[wcf91]
 	ld [wd11e],a
@@ -912,6 +840,7 @@ DrawTileLine:
 	ret
 
 INCLUDE "data/pokedex_entries.asm"
+ASSERT BANK(ShowPokedexDataCommon) == BANK(PokedexEntryPointers)
 
 INCLUDE "data/pokedex_order.asm"
 

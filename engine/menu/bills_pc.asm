@@ -240,11 +240,10 @@ BillsPCDeposit:
 	ld a, PARTY_TO_BOX
 	ld [wMoveMonType], a
 	call MoveMon
-	callba ExtendedPCDepositFlag
+	jr c, BillsPCDeposit ; failed preflight: source remains intact
 	xor a
 	ld [wRemoveMonFromBox], a
-	call RemovePokemon
-	callba ExtendedPCRemovePartyFlag
+	call RemovePokemon ; REF-414B: common wrapper shifts the Party sidecar once
 	call NormalizeBillsPCListCursorAfterRemoval
 	call WaitForSoundToFinish
 	ld hl, wBoxNumString
@@ -297,11 +296,10 @@ BillsPCWithdraw:
 	xor a ; BOX_TO_PARTY
 	ld [wMoveMonType], a
 	call MoveMon
-	callba ExtendedPCWithdrawFlag
+	jr c, BillsPCWithdraw ; failed preflight: source remains intact
 	ld a, 1
 	ld [wRemoveMonFromBox], a
 	call RemovePokemon
-	callba ExtendedPCRemoveBoxFlag
 	call NormalizeBillsPCListCursorAfterRemoval
 	call WaitForSoundToFinish
 	ld hl, MonIsTakenOutText
@@ -357,7 +355,6 @@ BillsPCRelease:
 	inc a
 	ld [wRemoveMonFromBox], a
 	call RemovePokemon
-	callba ExtendedPCRemoveBoxFlag
 	call NormalizeBillsPCListCursorAfterRemoval
 	call WaitForSoundToFinish
 	ld a, [wcf91]

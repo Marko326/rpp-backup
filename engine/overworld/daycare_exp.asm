@@ -1,7 +1,7 @@
 IncrementDayCareMonExp:
 	ld a, [wDayCareInUse]
-	and a
-	ret z
+	rrca ; Lady occupancy only
+	ret nc
 	ld hl, wDayCareMonExp + 2
 	inc [hl]
 	ret nz

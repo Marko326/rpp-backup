@@ -765,8 +765,8 @@ wSuckerPunchAIState:: ; cce0, SP-5.62.34
 ; 0 = normal AI timing; 1 = AI checked/no action; 2 = AI item/switch already used
 	ds 1
 
-; unused?
-	ds 1
+; REF-414R: former padding, TEST-only full-screen preview VRAM ownership.
+wStagedPreviewOwnsVram414R:: ds 1
 
 wEnemyMoveListIndex:: ; cce2
 	ds 1
@@ -2375,7 +2375,10 @@ wSavedTilesetType:: ; d0d7
 ; saved at the start of a battle and then written back at the end of the battle
 	ds 1
 
-	ds 2
+; REF-414O: use one existing padding byte. Not saved; reset at battle init.
+; bits 0/1: active player/enemy page; 2/3: original pages; 4/5: invalid context.
+wBattleSpeciesPages414O:: ds 1
+	ds 1
 
 
 wDamage:: ; d0da
@@ -3826,6 +3829,8 @@ wDayCareInUse:: ; da1b
 ; bit 0 - Mon with Day Care Lady
 ; bit 1 - Mon with Day Care Man
 ; bit 2 - Egg waiting at Day Care
+; REF-414G: bit 3 = reserved ninth species bit, bits 4..7 = move flags.
+; Old Lady saves use 0/1. High species remains disabled until the full format is ready.
 	ds 1
 
 wDayCareMonName:: ds NAME_LENGTH ; Lady
@@ -4225,3 +4230,9 @@ wGBPlayerCursorRow::
 wSelectorCur:: ds 1
 wChannelSelector:: ds 1
 wChannelSelectorSwitches:: ds 8
+
+; REF-414H: CGB-only, volatile candidate Dex extension; separate from bank 1
+; native save/stack and bank 2 color buffers. Not yet serialized.
+SECTION "Species Dex Extension 414H", WRAMX[$d000], BANK[3]
+wSpeciesDexExtraOwned414H:: ds SPECIES_DEX_EXTRA_BYTES_414H
+wSpeciesDexExtraSeen414H:: ds SPECIES_DEX_EXTRA_BYTES_414H

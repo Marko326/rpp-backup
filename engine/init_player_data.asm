@@ -25,7 +25,7 @@ InitPlayerData2:
 	ld [wExtendedLearningMoveOrdinal], a
 	ld [wExtendedStatusMoveFlags], a
 	ld [wExtendedActiveMoveOrdinal], a
-	callba ResetExtendedCurrentBoxFlags
+	callba ResetSpeciesAndCurrentBox414H
 
 ; Initialize the party, bag, PC, etc.
 	ld hl, wPartyCount

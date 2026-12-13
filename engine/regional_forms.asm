@@ -585,107 +585,37 @@ RegionalFormWriteMovesFromLearnset:
 	push hl
 	push de
 	push bc
-	jr .firstMove
-.nextMove
-	pop de
-.nextMove2
-	inc hl
 .firstMove
 	ld a,[hli]
 	and a
-	jp z,.done
+	jr z,.done
 	ld b,a
 	ld a,[wCurEnemyLVL]
 	cp b
-	jp c,.done
+	jr c,.done
 	ld a,[wLearningMovesFromDayCare]
 	and a
-	jr z,.skipMinLevelCheck
+	jr z,.processMove
 	ld a,[wDayCareStartLevel]
 	cp b
-	jr nc,.nextMove2
-.skipMinLevelCheck
-
-	push de
-	ld c,NUM_MOVES
-.alreadyKnowsCheckLoop
-	ld a,[de]
-	inc de
-	cp [hl]
-	jr z,.nextMove
-	dec c
-	jr nz,.alreadyKnowsCheckLoop
-
-	pop de
-	push de
-	ld c,NUM_MOVES
-.findEmptySlotLoop
-	ld a,[de]
-	and a
-	jr z,.writeMoveToSlot2
-	inc de
-	dec c
-	jr nz,.findEmptySlotLoop
-
-	pop de
-	push de
-	push hl
-	ld h,d
-	ld l,e
-	call RegionalFormShiftMoveData
-	ld a,[wLearningMovesFromDayCare]
-	and a
-	jr z,.writeMoveToSlot
-
-	push de
-	ld bc,wPartyMon1PP - (wPartyMon1Moves + 3)
-	add hl,bc
-	ld d,h
-	ld e,l
-	call RegionalFormShiftMoveData
-	pop de
-
-.writeMoveToSlot
-	pop hl
-.writeMoveToSlot2
+	jr nc,.nextMove
+.processMove
+	ld a,[wExtendedMoveFlagsScratch]
+	push af
 	ld a,[hl]
-	ld [de],a
-	ld a,[wLearningMovesFromDayCare]
-	and a
-	jr z,.nextMove
-
+	ld [wExtendedMoveFlagsScratch],a
 	push hl
-	ld a,[hl]
-	ld hl,wPartyMon1PP - wPartyMon1Moves
-	add hl,de
-	push hl
-	dec a
-	ld hl,Moves
-	ld bc,MoveEnd - Moves
-	call AddNTimes
-	ld de,wBuffer
-	ld a,BANK(Moves)
-	call FarCopyData
-	ld a,[wBuffer + 5]
+	callba ApplyGeneratedLegacyMove414G
 	pop hl
-	ld [hl],a
-	pop hl
-	jr .nextMove
-
+	pop af
+	ld [wExtendedMoveFlagsScratch],a
+.nextMove
+	inc hl
+	jr .firstMove
 .done
 	pop bc
 	pop de
 	pop hl
-	ret
-
-RegionalFormShiftMoveData:
-	ld c,NUM_MOVES - 1
-.loop
-	inc de
-	ld a,[de]
-	ld [hli],a
-	dec c
-	jr nz,.loop
 	ret
 
 ; Carry set for every stored regional form with a dedicated learnset, even when

@@ -2,7 +2,7 @@
 ; The stock one-byte move slots and saved Party/Box structures are unchanged.
 ; Each current/stored box slot owns a nibble mask (four extended move flags).
 ; Never call in an interrupt or from a context with SRAM already banked.
-; All routines reside in the SaveSAV ROM bank $1C.
+; Internal 414F: relocated to $70; SaveSAV bank retains direct-call trampolines.
 ;
 ; The old 168 $ff Power Whip sentinel is intentionally NOT converted here.
 ; This code stays inert for extended identities until the 2-move learning path
@@ -43,7 +43,7 @@ EnsureExtendedCurrentBoxFlags:
 	ld c, EXT_BOX_SEED
 .loop
 	ld a, [hli]
-	and $f0
+	and MON_SIDECAR_LIVE_REJECT_MASK
 	jr nz, .clear
 	dec hl
 	ld a, [hli]
@@ -64,6 +64,7 @@ EnsureExtendedCurrentBoxFlags:
 ; Bank 1 enabled. Signature is written after the data/checksum.
 FinalizeExtendedCurrentBoxFlags:
 	xor a
+	ld [sSpeciesCurrentBoxHeader414F], a
 	ld [sExtendedCurrentBoxMagic0], a
 	ld [sExtendedCurrentBoxMagic1], a
 	ld hl, sExtendedCurrentBoxMoveFlags
@@ -71,7 +72,7 @@ FinalizeExtendedCurrentBoxFlags:
 	ld c, EXT_BOX_SEED
 .loop
 	ld a, [hli]
-	and $0f
+	and MON_SIDECAR_MOVE_MASK
 	dec hl
 	ld [hli], a
 	xor c
@@ -113,7 +114,7 @@ ExtendedPCDepositFlag::
 	ld hl, sExtendedCurrentBoxMoveFlags
 	add hl, de
 	ld a, [wExtendedMoveFlagsScratch]
-	and $0f
+	and MON_SIDECAR_MOVE_MASK
 	ld [hl], a
 	call FinalizeExtendedCurrentBoxFlags
 	jp ExtendedPCDisableSRAM
@@ -135,7 +136,7 @@ ExtendedPCWithdrawFlag::
 	ld hl, wExtendedPartyMoveFlags
 	add hl, de
 	ld a, [wExtendedMoveFlagsScratch]
-	and $0f
+	and MON_SIDECAR_MOVE_MASK
 	ld [hl], a
 	jp ExtendedPCDisableSRAM
 
@@ -253,7 +254,7 @@ ValidateExtendedStoredBox:
 	ld c, EXT_BOX_SEED
 .loop
 	ld a, [hli]
-	and $f0
+	and MON_SIDECAR_LIVE_REJECT_MASK
 	jr nz, .invalid
 	dec hl
 	ld a, [hli]
@@ -275,7 +276,7 @@ ValidateExtendedStoredBox:
 
 ; Bank 1 current box flags -> selected bank 2/3 box record.
 ; Called only after the old box's original data was copied to SRAM.
-SaveExtendedCurrentBoxToStoredBox::
+SaveExtendedCurrentBoxToStoredBox414F::
 	call ExtendedPCEnableBank1
 	call EnsureExtendedCurrentBoxFlags
 	call GetExtendedStoredBoxLocation
@@ -299,7 +300,7 @@ SaveExtendedCurrentBoxToStoredBox::
 	ld a, b
 	ld [MBC1SRamBank], a
 	ld a, [wExtendedMoveFlagsScratch]
-	and $0f
+	and MON_SIDECAR_MOVE_MASK
 	ld [hli], a
 	dec c
 	jr nz, .copy
@@ -320,10 +321,11 @@ SaveExtendedCurrentBoxToStoredBox::
 	ld [hli], a
 	ld a, EXT_BOX_MAGIC_1
 	ld [hl], a
+	call SealStoredBoxSnapshot414F
 	jp ExtendedPCDisableSRAM
 
 ; Current box record <- selected saved-box record. Invalid/legacy = zeros.
-LoadExtendedStoredBoxToCurrentBox::
+LoadExtendedStoredBoxToCurrentBox414F::
 	call ExtendedPCEnableBank1
 	call GetExtendedStoredBoxLocation
 	ld a, b
@@ -332,8 +334,34 @@ LoadExtendedStoredBoxToCurrentBox::
 	call ValidateExtendedStoredBox
 	pop bc
 	jr c, .zero
+	; Read the optional binding using WRAM native data, not the emptied SRAM box.
+	; Keep legacy pointer and bank if the snapshot is absent or inconsistent.
+	push bc
+	push hl
+	call ReadStoredBoxSnapshot414F
+	pop de
+	pop bc
+	jr c, .legacy
 	ld d, h
 	ld e, l
+	ld hl, sExtendedCurrentBoxMoveFlags
+	ld c, MONS_PER_BOX
+.copySnapshot
+	ld a, b
+	ld [MBC1SRamBank], a
+	ld a, [de]
+	inc de
+	inc de
+	ld [wExtendedMoveFlagsScratch], a
+	ld a, 1
+	ld [MBC1SRamBank], a
+	ld a, [wExtendedMoveFlagsScratch]
+	ld [hli], a
+	dec c
+	jr nz, .copySnapshot
+	jr .finish
+.legacy
+	; DE is the original legacy flag pointer popped above.
 	ld hl, sExtendedCurrentBoxMoveFlags
 	ld c, MONS_PER_BOX
 .copy
@@ -350,6 +378,7 @@ LoadExtendedStoredBoxToCurrentBox::
 	jr nz, .copy
 	jr .finish
 .zero
+	call InvalidateStoredBoxSnapshot414F
 	ld a, 1
 	ld [MBC1SRamBank], a
 	ld hl, sExtendedCurrentBoxMoveFlags
@@ -361,7 +390,7 @@ LoadExtendedStoredBoxToCurrentBox::
 	call FinalizeExtendedCurrentBoxFlags
 	jp ExtendedPCDisableSRAM
 
-; Summary for an active PC box member, called in bank $1C.
+; Summary for an active PC box member, called via bank trampoline.
 ReadExtendedCurrentBoxStatusMask::
 	call ExtendedPCEnableBank1
 	call EnsureExtendedCurrentBoxFlags
@@ -373,7 +402,7 @@ ReadExtendedCurrentBoxStatusMask::
 	ld hl, sExtendedCurrentBoxMoveFlags
 	add hl, de
 	ld a, [hl]
-	and $0f
+	and MON_SIDECAR_MOVE_MASK
 	jr .write
 .bad
 	xor a

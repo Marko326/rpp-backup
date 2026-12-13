@@ -844,6 +844,14 @@ GbcVBlankHook:
 	ldh a,[hMapLoadVRAMSafeFlag]
 	and a
 	jr nz,.mapLoadMovingBg376D
+IF DEF(BATTLE_TEST_BUILD)
+	; REF-414R: the staged picture uses vTileset/vFrontPic. Skip ALL map
+	; tile writers, even during AutoBG=0 redraws; do not suppress BG copies,
+	; normal palette commits or picture attribute updates.
+	ld a,[wStagedPreviewOwnsVram414R]
+	and a
+	jr nz,.mapLoadMovingBg376D
+ENDC
 	; REF-382: the Window transfer has already spent much of this VBlank.
 	; When it has a pending BG/OBJ palette transaction, skip optional map
 	; animation dispatch for this frame. 376 added map lookups and a WRAM2

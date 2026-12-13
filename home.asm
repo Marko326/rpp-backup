@@ -837,6 +837,15 @@ UncompressMonSprite::
 
 	; HAX: code from Danny-E33's hack
 	; Each pokemon's picture bank is defined with an unused byte in its stats.
+	; REF-414R: a materialized staged header carries index 0 and its own
+	; native bank. It must never use the legacy low-byte fossil/ghost aliases.
+	ld a,[wMonHIndex]
+	and a
+	jr nz,.legacyPictureBank
+	ld a,[wMonHPicBank]
+	cp BANK(StagedSnubbullFront414K)
+	jr z,.GotBank
+.legacyPictureBank
 	ld a, [wcf91] ; get Pokémon ID
 	ld b, BANK(FossilKabutopsPic)
 	cp FOSSIL_KABUTOPS
@@ -3649,7 +3658,7 @@ CopyDataUntil::
 ; [wRemoveMonFromBox] == 0 specifies the party.
 ; [wRemoveMonFromBox] != 0 specifies the current box.
 RemovePokemon::
-	jpab _RemovePokemon
+	jpab RemovePokemonWithPartySidecar414B
 
 AddPartyMon::
 	push hl
@@ -3690,10 +3699,10 @@ AddEnemyMonToPlayerParty::
 MoveMon::
 	ld a, [H_LOADEDROMBANK]
 	push af
-	ld a, BANK(_MoveMon)
+	ld a, BANK(MoveMonChecked414N)
 	ld [H_LOADEDROMBANK], a
 	ld [MBC1RomBank], a
-	call _MoveMon
+	call MoveMonChecked414N
 	pop bc
 	ld a, b
 	ld [H_LOADEDROMBANK], a

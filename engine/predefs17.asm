@@ -7,13 +7,10 @@ StarterDex:
 	; Pokédex-number bit index before touching wPokedexOwned.
 	ld a,[wCapturedMonSpecies]
 	ld [wd11e],a
-	predef IndexToPokedex
-	ld a,[wd11e]
-	dec a
-	ld c,a
-	ld b,FLAG_SET
-	ld hl,wPokedexOwned
-	predef FlagActionPredef
+	callba LegacyDexOwnedTest414H
+	ld a,e
+	push af ; remember actual pre-preview ownership
+	callba LegacyDexOwnedSet414H
 
 	; ShowPokedexData expects the internal Species ID again.
 	ld a,[wCapturedMonSpecies]
@@ -24,13 +21,11 @@ StarterDex:
 	; owned bit so merely inspecting a ball never changes Pokédex progress.
 	ld a,[wCapturedMonSpecies]
 	ld [wd11e],a
-	predef IndexToPokedex
-	ld a,[wd11e]
-	dec a
-	ld c,a
-	ld b,FLAG_RESET
-	ld hl,wPokedexOwned
-	predef FlagActionPredef
+	pop af
+	and a
+	jr nz,.alreadyOwned
+	callba LegacyDexOwnedReset414H
+.alreadyOwned
 	ld a,[wCapturedMonSpecies]
 	ld [wd11e],a
 	ret

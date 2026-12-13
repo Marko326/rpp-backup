@@ -3,12 +3,21 @@
 ; bank $10 sections do not grow. Far-call inputs use DE because Bankswitch
 ; overwrites A/BC/HL before entering the target routine.
 
-; Input: D = final Pokédex number, E = preferred visible row (0..6).
+; Input: D = final legacy species identity, E = preferred visible row (0..6).
 ; Keep the current Pokémon on the same row when possible, clamping only near
 ; the beginning/end of the list so no rows extend beyond wDexMaxSeenMon.
 PokedexData_SelectCurrentListEntry:
 	ld a,d
 	ld [wd11e],a
+	push de
+	ld e,d
+	callba LegacySpeciesToNationalRow414S
+	ld a,e
+	pop de
+	and a
+	jr nz,.validRow
+	inc a ; invalid identity falls back to row one
+.validRow
 	dec a
 	ld c,a ; zero-based absolute list index
 	ld a,[wDexMaxSeenMon]
@@ -472,9 +481,9 @@ PokedexData_RenderSwitchedEntry:
 	ld [wd11e],a
 	predef IndexToPokedex
 	coord hl,4,8
-	ld de,wd11e
-	lb bc,LEADING_ZEROES | 1,3
-	call PrintNumber
+	ld d,h
+	ld e,l
+	callba PrintNationalLegacyDexNumber414S
 	ld a,[wcf91]
 	ld [wd11e],a
 
@@ -1199,15 +1208,13 @@ PokedexBaseStatsTotalText:
 ; Output: HL = entry start.
 PokedexData_GetEntryPointer:
 	ld a,[wcf91]
-	dec a
 	ld e,a
 	ld d,0
-	ld hl,PokedexEntryPointers
-	add hl,de
-	add hl,de
+	callba SpeciesEntryLocation414H
+	jp c,SoftReset
+	ld a,e
 	ld de,wBuffer
 	ld bc,2
-	ld a,BANK(PokedexEntryPointers)
 	call FarCopyData
 	ld a,[wBuffer]
 	ld l,a
@@ -1365,53 +1372,4 @@ PokedexData_ReadDescriptionLine:
 ; Navigation stops at the first/last Seen boundary and never wraps. Unseen
 ; entries between Seen Pokémon are still skipped in the selected direction.
 PokedexData_TryStepSeen:
-	ld a,e
-	ld [wBuffer + 20],a
-	; PlayCry uses wd11e as scratch, so wcf91 is the authoritative current species.
-	ld a,[wcf91]
-	ld [wd11e],a
-	push af
-	predef IndexToPokedex
-.search
-	ld a,[wBuffer + 20]
-	bit BIT_D_UP,a
-	jr z,.down
-.up
-	ld a,[wd11e]
-	cp 1
-	jr z,.noChange
-	dec a
-	jr .candidate
-.down
-	ld a,[wDexMaxSeenMon]
-	ld c,a
-	ld a,[wd11e]
-	cp c
-	jr nc,.noChange
-	inc a
-.candidate
-	ld [wd11e],a
-	ld hl,wPokedexSeen
-	call PokedexData_TestPokemonBit
-	jr z,.search
-	callba PokedexToIndex
-	pop af ; discard saved original internal index
-	scf
-	ret
-.noChange
-	pop af
-	ld [wd11e],a
-	and a
-	ret
-
-; Same bit-test primitive used by bank $10's IsPokemonBitSet, kept local so a
-; far call never needs to pass HL/BC through Bankswitch (which overwrites them).
-PokedexData_TestPokemonBit:
-	ld a,[wd11e]
-	dec a
-	ld c,a
-	ld b,FLAG_TEST
-	predef FlagActionPredef
-	ld a,c
-	and a
-	ret
+	jpba NationalDexStepSeen414S

@@ -33,6 +33,19 @@ sExtendedCurrentBoxChecksum:: ds 1
 sExtendedCurrentBoxMagic0:: ds 1
 sExtendedCurrentBoxMagic1:: ds 1
 
+; REF-414B reserved v2 storage. No writer, reader or format activation yet.
+; Existing save and sidecar addresses remain unchanged.
+sSpeciesIdentityHeader414B:: ds SPECIES_RECORD_HEADER_BYTES
+sSpeciesPartyRecord414B:: ds SPECIES_RECORD_BYTES
+sSpeciesCurrentBoxRecord414B:: ds SPECIES_RECORD_BYTES
+sSpeciesDayCareRecord414B:: ds SPECIES_RECORD_BYTES
+; Optional low-page native-binding CRC headers; append only.
+sSpeciesCurrentBoxHeader414F:: ds 4
+sSpeciesDayCareHeader414G:: ds 4
+; REF-414I candidate Dex record, outside native checksum.
+sSpeciesDexHeader414I:: ds 4
+sSpeciesDexBits414I:: ds SPECIES_DEX_EXTRA_BYTES_414H * 2
+
 
 SECTION "Saved Boxes 1", SRAM, BANK[2]
 
@@ -71,6 +84,15 @@ sStoredBox6FlagsChecksum:: ds 1
 sStoredBox6FlagsMagic0:: ds 1
 sStoredBox6FlagsMagic1:: ds 1
 
+; REF-414B reserved v2 records in the same bank as their native box data.
+sSpeciesStoredBox1Record414B:: ds SPECIES_RECORD_BYTES
+sSpeciesStoredBox2Record414B:: ds SPECIES_RECORD_BYTES
+sSpeciesStoredBox3Record414B:: ds SPECIES_RECORD_BYTES
+sSpeciesStoredBox4Record414B:: ds SPECIES_RECORD_BYTES
+sSpeciesStoredBox5Record414B:: ds SPECIES_RECORD_BYTES
+sSpeciesStoredBox6Record414B:: ds SPECIES_RECORD_BYTES
+sSpeciesStoredBoxHeadersBank2_414F:: ds 4 * (NUM_BOXES / 2)
+
 
 SECTION "Saved Boxes 2", SRAM, BANK[3]
 
@@ -108,3 +130,12 @@ sStoredBox12MoveFlags:: ds MONS_PER_BOX
 sStoredBox12FlagsChecksum:: ds 1
 sStoredBox12FlagsMagic0:: ds 1
 sStoredBox12FlagsMagic1:: ds 1
+
+; REF-414B reserved v2 records in the same bank as their native box data.
+sSpeciesStoredBox7Record414B:: ds SPECIES_RECORD_BYTES
+sSpeciesStoredBox8Record414B:: ds SPECIES_RECORD_BYTES
+sSpeciesStoredBox9Record414B:: ds SPECIES_RECORD_BYTES
+sSpeciesStoredBox10Record414B:: ds SPECIES_RECORD_BYTES
+sSpeciesStoredBox11Record414B:: ds SPECIES_RECORD_BYTES
+sSpeciesStoredBox12Record414B:: ds SPECIES_RECORD_BYTES
+sSpeciesStoredBoxHeadersBank3_414F:: ds 4 * (NUM_BOXES / 2)
