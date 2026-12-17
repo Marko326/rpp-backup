@@ -159,10 +159,12 @@ def audit(root=ROOT):
             counts[ENCODE] += 1
     # Check live persistence gates have not been relaxed, and shift masks
     # preserve bit 4 without leaking it into a move slot.
-    for rel, reject, mask in [('engine/battle/extended_party_flags.asm', 1, 1), ('engine/battle/extended_pc_flags.asm', 2, 5)]:
+    for rel, reject, mask in [('engine/battle/extended_party_flags.asm', 1, 1), ('engine/battle/extended_pc_flags.asm', 2, 2)]:
         text = (root / rel).read_text()
         assert text.count('and MON_SIDECAR_LIVE_REJECT_MASK') == reject
         assert text.count('and MON_SIDECAR_MOVE_MASK') == mask
+    pc=(root/'engine/battle/extended_pc_flags.asm').read_text()
+    assert pc.count('and $1f ; all four move flags and species bit') == 2
     text = (root / 'engine/battle/extended_move_slot_codec.asm').read_text()
     low_masks, upper_masks = text.split('\n.lowMasks\n', 1)[1].split('\n.upperMasks\n', 1)
     def db_values(s):
@@ -182,6 +184,94 @@ def audit(root=ROOT):
     for p in root.rglob('*.asm'):
         if p in (root / CODE, root / "engine/species_storage_414b.asm", root / "engine/species_native_414d.asm", root / "engine/species_daycare_414g.asm", root / "engine/species_high_snapshot_414m.asm"): continue
         s = '\n'.join(x.split(';', 1)[0] for x in p.read_text().splitlines())
+        # 415A authorizes each already validated saved party pair through the
+        # unchanged low-only gate. Do not authorize other codec use here.
+        if p == root / 'engine/species_party_persistence_415a.asm':
+            approved = '    call ResolveRegisteredSpeciesIdentity414A'
+            assert s.count(approved) == 1
+            gate = s.split('AuthorizeHighPartyLoad415A::',1)[1].split('RestoreValidatedHighPartyFlags415A::',1)[0]
+            assert 'call ValidateHighPartySnapshot415A\n    ret c' in gate
+            assert 'call ResolveRegisteredSpeciesIdentity414A\n    pop hl\n    ret c' in gate
+            s = s.replace(approved, '', 1)
+        if p == root / 'engine/species_box_persistence_415b.asm':
+            approved = '    call ResolveRegisteredSpeciesIdentity414A'
+            assert s.count(approved) == 3
+            for label, end in (('AuthorizeHighBoxPairs415B','AuthorizeHighCurrentBox415B'),
+                               ('PreflightLiveCurrentBox415B','PreflightLiveHighParty415B'),
+                               ('PreflightLiveHighParty415B','PreflightSave415B')):
+                gate = s.split(label+'::',1)[1].split(end+'::',1)[0]
+                assert gate.count(approved) == 1
+            s = s.replace(approved,'')
+        if p == root / 'engine/species_live_write_415d.asm':
+            approved = '    call ResolveRegisteredSpeciesIdentity414A'
+            assert s.count(approved) == 1
+            gate=s.split('CheckRegisteredPartyRoster415D::',1)[1].split('CheckRegisteredPartyAppend415D::',1)[0]
+            assert 'call ReadPreparedPartySpecies415T\n    jr c,.bad\n    ld a,l\n'+approved+'\n    jr c,.bad' in gate
+            s=s.replace(approved,'',1)
+        if p == root / 'engine/species_capture_415e.asm':
+            approved = '    call ResolveRegisteredSpeciesIdentity414A'
+            assert s.count(approved) == 1
+            gate = s.split('PreflightHighBall415E::',1)[1].split('CommitHighCapture415E::',1)[0]
+            assert 'ld c,MON_SIDECAR_SPECIES_MASK\n'+approved+'\n    ret c' in gate
+            assert 'call PreflightHighBall415E\n    jp c,.bad' in s
+            s = s.replace(approved,'',1)
+        if p == root / 'engine/species_wild_enemy_415f.asm':
+            approved = '    call ResolveRegisteredSpeciesIdentity414A'
+            assert s.count(approved) == 1
+            gate = s.split('ValidateHighWildTarget415F::',1)[1].split('HighWildSlots415F::',1)[0]
+            assert 'ld c,MON_SIDECAR_SPECIES_MASK\n'+approved+'\n    ret c' in gate
+            assert s.count('call ValidateHighWildTarget415F\n    jr c,') == 2
+            s = s.replace(approved,'',1)
+        if p == root / 'engine/species_evolution_415i.asm':
+            approved = '    call ResolveRegisteredSpeciesIdentity414A'
+            assert s.count(approved) == 1
+            gate = s.split('PrepareHighEvolution415I::',1)[1].split('HighEvolutionPartyPointer415I::',1)[0]
+            assert 'call CheckRegisteredPartyRoster415D\n    ret c' in gate
+            assert 'ld c,MON_SIDECAR_SPECIES_MASK\n'+approved+'\n    pop de\n    jr c,.badPop' in gate
+            s=s.replace(approved,'',1)
+        if p == root / 'engine/species_daycare_415k.asm':
+            approved = '    jp ResolveRegisteredSpeciesIdentity414A'
+            assert s.count(approved) == 2
+            live=s.split('CheckRegisteredDayCare415K::',1)[1].split('AuthorizeSavedDayCare415K::',1)[0]
+            saved=s.split('AuthorizeSavedDayCare415K::',1)[1].split('BeginDayCareSave415K::',1)[0]
+            assert 'call ReadPreparedDayCareSpecies414N\n    ret c\n    ld a,l\n'+approved in live
+            assert 'call ValidateHighSpeciesSnapshot414M\n    ret c' in saved and approved in saved
+            s = s.replace(approved,'')
+        if p == root / 'engine/species_relearn_415l.asm':
+            approved = '    call ResolveRegisteredSpeciesIdentity414A'
+            assert s.count(approved) == 1
+            gate = s.split('ReadRegisteredSelectedParty415L::',1)[1].split('PrepareIdentityRelearnList415L::',1)[0]
+            assert 'call ReadSelectedPartyIdentity414O\n    ret c\n    ld a,l\n'+approved+'\n    ret c' in gate
+            assert 'ret c\n    jp ClassifySelectedSpecies416F' in gate
+            classifier = (root/'engine/species_native_runtime_414l.asm').read_text().split('ClassifySelectedSpecies416F::',1)[1].split('LoadStagedSpeciesPalette414L::',1)[0]
+            assert 'cp SPECIES_IDENTITY_LEGACY_COUNT + 1\n    jr nc,.native' in classifier
+            assert 'call ValidateNativeHeader415U' in classifier and 'jr c,.bad' in classifier
+            locator = (root/'engine/species_native_catalog_414k.asm').read_text().split('ResolveStagedNativeCatalog414K::',1)[1].split('StagedSnubbullNativeRow414K::',1)[0]
+            assert 'cp $40\n    jr c,.bad\n    cp $80\n    jr nc,.bad' in locator
+            s = s.replace(approved,'',1)
+        if p == root / 'engine/species_battle_identity_414o.asm':
+            approved = '    call ResolveRegisteredSpeciesIdentity414A'
+            assert s.count(approved) == 1
+            gate = s.split('LoadLowNativeBattleHeader416H::',1)[1].split('InvalidBattleHeader414O::',1)[0]
+            assert 'ld c,0\n'+approved+'\n    jr c,.done\n    ld d,h\n    ld e,l\n    call MaterializeStagedSpeciesHeader414L' in gate
+            assert s.count('cp SPECIES_IDENTITY_LEGACY_COUNT + 1\n    jr nc,LoadLowNativeBattleHeader416H') == 3
+            assert 'call ReadSelectedPartyIdentity414O\n    ret c\n    jp ClassifySelectedSpecies416F' in s
+            s = s.replace(approved,'',1)
+        if p == root / 'engine/species_battle_display_414p.asm':
+            approved = '    call ResolveRegisteredSpeciesIdentity414A'
+            assert s.count(approved) == 1
+            gate = s.split('ResolveLowBattleDisplay416I::',1)[1].split('SpeciesBattleDisplayEnd414P::',1)[0]
+            assert 'ld c,0\n'+approved+'\n    ret c\n    ld d,h\n    ld e,l' in gate
+            assert 'call ResolveLowBattleDisplay416I\n    jr c,.unknown' in s
+            assert 'call ResolveLowBattleDisplay416I\n    ret c\nPlayNativeBattleCry416I::' in s
+            s = s.replace(approved,'',1)
+        if p == root / 'engine/species_national_rows_415p.asm':
+            approved = '    call ResolveRegisteredSpeciesIdentity414A'
+            assert s.count(approved) == 1
+            gate = s.split('NextRegisteredNationalSpecies415P::',1)[1]
+            assert 'ld a,e\n'+approved+'\n    pop hl\n    pop bc\n    jr c,.loop' in gate
+            assert 'cp 2\n    jr nc,.loop' in gate
+            s = s.replace(approved,'',1)
         assert not re.search(r'\b(?:' + '|'.join((DECODE, ENCODE, RESOLVE)) + r')\b', s), p
         n = len(terms.findall(s))
         if n: consumers[str(p.relative_to(root))] += n

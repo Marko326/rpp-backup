@@ -72,8 +72,8 @@ def test_live_legacy_page_adapter_matches_previous_behavior():
                     assert trace==[(SCROLL,s),(ROW,r)]
                     assert result[4][MAX]==maximum
     menu=(ROOT/'engine/menu/pokedex.asm').read_text()
-    assert 'callba LegacyDexPageRight414J\n\tjp .loop' in menu
-    assert 'callba LegacyDexPageLeft414J\n\tjp .loop' in menu
+    assert 'callba DexPageRight415X\n\tcall DexWriteScroll415X\n\tjp .loop' in menu
+    assert 'callba DexPageLeft415X\n\tcall DexWriteScroll415X\n\tjp .loop' in menu
 
 
 def parse_catalog():
@@ -124,6 +124,9 @@ def test_real_high_catalog_pointer_queries_and_no_low_alias():
             if identity in (257,258):
                 label='Staged'+('Snubbull' if identity==257 else 'Granbull')+field+'414J'
                 assert (got[0],got[1],got[3])==(vals[label],0x70,False)
+            elif identity == 209 and selector in (1,4):
+                label='StagedChikorita'+field+'416D'
+                assert (got[0],got[1],got[3])==(vals[label],0x70,False)
             else:assert (got[0],got[1],got[3])==(0,0,True)
             assert (got[0],got[1],got[3])==(bridge[0],bridge[1],bridge[3])
     for sel in range(6,256):
@@ -167,6 +170,8 @@ def test_reference_data_and_live_gate_remain_distinct():
         allowed = {
             'engine/species_create_414p.asm': ['StagedSpeciesEvolutionLocation414J', 'StagedSpeciesNameLocation414J'],
             'engine/species_battle_display_414p.asm': ['StagedSpeciesNameLocation414J'],
+            'engine/species_battle_consumers_415g.asm': ['StagedSpeciesBaseLocation414J'],
+            'engine/species_evolution_415i.asm': ['StagedSpeciesNameLocation414J'],
         }.get(p.relative_to(ROOT).as_posix(), [])
         found = re.findall(r'\b(?:ResolveStagedSpeciesMetadata414J|StagedSpecies\w+Location414J)\b',src)
         assert sorted(found) == sorted(allowed),(p,found)
@@ -182,10 +187,13 @@ def test_audio_parameter_abi_and_invalid_no_writes():
         if identity in (257,258):
             assert not result[3] and result[1]==66
             assert trace==list(enumerate((18,1,232,0) if identity==257 else (0,0,128,1),0xba08))
+        elif identity==209:
+            assert not result[3] and result[1]==49
+            assert trace==list(enumerate((240,255,176,0),0xba08))
         else:assert result[3] and not trace
     pointers=(ROOT/'crysaudio/cry_pointers.asm').read_text()
     rows=re.findall(r'dbw BANK\((Cry_[0-9A-F]+)\),\s*\1',pointers)
-    assert rows[66]=='Cry_42'
+    assert rows[66]=='Cry_42' and rows[49]=='Cry_31'
     assert 'ld a, [CryPitch]\n\tld [hli], a\n\tld a, [CryEcho]' in (ROOT/'crysaudio/engine.asm').read_text()
 
 
@@ -197,4 +205,4 @@ def test_live_selection_uses_checked_ordinal():
                 result=cpu.run('LegacyDexSelectedOrdinal414J',extra_mem={MAX:maximum,SCROLL:scroll,ROW:row})
                 valid=maximum>0 and row<7 and scroll+row+1<=maximum
                 assert (result[1]&255,result[3])==((scroll+row+1,False) if valid else (0,True))
-    assert (ROOT/'engine/menu/pokedex.asm').read_text().count('callba NationalDexSelectedLegacy414S')==2
+    assert (ROOT/'engine/menu/pokedex.asm').read_text().count('call DexSelectedStatus415X')==3

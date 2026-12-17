@@ -1,4 +1,4 @@
-"""414L native header/palette adapters and eight-page normal/shiny preview."""
+"""414L native header/palette adapters and twelve-page normal/shiny preview."""
 from pathlib import Path
 import re
 import sys
@@ -9,6 +9,13 @@ from ref414_species_metadata_audit import MetadataCPU
 
 K = ROOT / 'engine/species_native_catalog_414k.asm'
 L = ROOT / 'engine/species_native_runtime_414l.asm'
+BATTLE = ROOT / 'engine/species_battle_runtime_414q.asm'
+
+
+def full_palette_copy_source():
+    return 'CopyBattlePalette414Q::' + BATTLE.read_text().split('CopyBattlePalette414Q::', 1)[1].split('UnknownBattlePalette414Q::', 1)[0]
+
+
 DATA = ROOT / 'data/species_native_catalog_414k.asm'
 
 
@@ -30,13 +37,17 @@ FarCopyData::
     dec bc
     jr .copy
 '''
-    cpu = MetadataCPU(ROOT, k + '\n' + page_helper + '\n' + l + '\n' + stub)
+    cpu = MetadataCPU(ROOT, k + '\n' + page_helper + '\n' + l + '\n' + full_palette_copy_source() + '\n' + stub)
     cpu.vals.update({
-        'LOW(STAGED_SNUBBULL_414J)': 1,
+        'STAGED_SPECIES_COUNT_414J': 2, 'LOW(STAGED_SNUBBULL_414J)': 1,
         'LOW(STAGED_GRANBULL_414J)': 2,
         'BANK(StagedSnubbullNativeRow414K)': 0x70,
         'StagedSnubbullNativeRow414K': 0x5000,
         'StagedGranbullNativeRow414K': 0x5008,
+        'StagedLowNativeRows416B': 0x5010,
+        'wMonHPicBank - wMonHeader': 27,
+        'wMonHSpriteDim - wMonHeader': 10,
+        'wMonHBackSprite - wMonHeader': 13,
         'wMonHPicBank + 1 - wMonHeader': 28,
         'wMonHeader': 0xD100,
         'W2_BgPaletteData': 0xD000,
@@ -65,7 +76,7 @@ def make_catalog_memory():
         native = bytes([0, 60 + i * 30, 80 + i * 40, 50 + i * 25, 30 + i * 15,
                         40 + i * 20, 0, 0, 190 - i * 115, 63, 0x66,
                         0x00, 0x61, 0x00, 0x62, 0, 0, 0, 0, 0, 0, 0, 0,
-                        4, 0, 0, 0, 0])
+                        4, 0, 0, 0, 0x72])
         assert len(native) == 28
         put(mem, header, native)
         normal = bytes(range(16 + i * 16, 24 + i * 16))
@@ -117,20 +128,21 @@ def test_palette_loader_selects_normal_and_shiny_and_restores_svbk():
         assert out[4][0xFFFF] == 0x1B
 
 
-def test_eight_preview_pages_resolve_species_facing_and_shiny_independently():
+def test_twelve_preview_pages_resolve_species_facing_and_shiny_independently():
     cpu = runtime_cpu()
     expected = {
         0: (0x101, 0), 1: (0x101, 0),
         2: (0x102, 0), 3: (0x102, 0),
         4: (0x101, 1), 5: (0x101, 1),
         6: (0x102, 1), 7: (0x102, 1),
+        8: (209, 0), 9: (209, 0), 10: (209, 1), 11: (209, 1),
     }
     for page, (identity, shiny) in expected.items():
         out = cpu.run('ResolveStagedPreviewPage414L', de=page)
         assert (out[1], out[6][1], out[3]) == (identity, shiny, False)
         legacy = cpu.run('StagedPreviewPageIdentity414K', de=page)
         assert legacy[1] == identity
-    for page in (8, 0x100, 0xFFFF):
+    for page in (12, 255, 0x100, 0xFFFF):
         out = cpu.run('ResolveStagedPreviewPage414L', de=page)
         assert out[3] is True
 
@@ -143,7 +155,7 @@ def test_preview_is_test_only_and_keeps_high_species_out_of_legacy_consumers():
     assert 'call ResolveStagedPreviewPage414L' in code
     assert 'call LoadStagedSpeciesPalette414L' in code
     assert 'call MaterializeStagedSpeciesHeader414L' in code
-    assert 'and 7' in code
+    assert 'cp 12' in code and 'ld e,11' in code
     assert 'Normal Front@' in code and 'Shiny Front@' in code
     assert 'FarCopyData' in runtime
     assert 'wMonHPicBank + 1 - wMonHeader' in runtime
@@ -158,8 +170,9 @@ def test_preview_is_test_only_and_keeps_high_species_out_of_legacy_consumers():
 
 def test_native_images_and_palette_contract_unchanged():
     text = DATA.read_text()
+    pictures = (ROOT / "data/species_native_pictures_416c.asm").read_text()
     for name in ('Snubbull', 'Granbull'):
         assert f'{name}Palette414K::' in text
-        assert f'{name}Front414K:: INCBIN "pic/bmon/{name.lower()}.pic"' in text
-        assert f'{name}Back414K:: INCBIN "pic/monback/{name.lower()}.pic"' in text
-    assert len(re.findall(r'INCBIN "pic/(?:bmon|monback)/(?:snubbull|granbull)\.pic"', text)) == 6
+        assert f'{name}Front414K:: INCBIN "pic/bmon/{name.lower()}.pic"' in pictures
+        assert f'{name}Back414K:: INCBIN "pic/monback/{name.lower()}.pic"' in pictures
+    assert len(re.findall(r'INCBIN "pic/(?:bmon|monback)/(?:snubbull|granbull)\.pic"', text + pictures)) == 6

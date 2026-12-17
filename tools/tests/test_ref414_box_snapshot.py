@@ -31,7 +31,7 @@ def make_cpu():
         'SPECIES_RECORD_CURRENT_BOX':1,'SPECIES_RECORD_FIRST_STORED':2,
         'BOX_SNAPSHOT_MAGIC0':0xe4,'BOX_SNAPSHOT_MAGIC1':0x42,
         'EXT_BOX_MAGIC_0':0xa7,'EXT_BOX_MAGIC_1':0x51,'EXT_BOX_SEED':0xb7,
-        'sExtendedCurrentBoxMoveFlags':FLAGS,'sSpeciesCurrentBoxRecord414B':RECORD_PTR,
+        'sExtendedCurrentBoxMoveFlags':FLAGS,'sLiveCurrentBoxMoveFlags415D':FLAGS+0x40,'sSpeciesCurrentBoxRecord414B':RECORD_PTR,
         'sSpeciesCurrentBoxHeader414F':HEADER,'sCurBoxData':ROSTER_PTR,
         'wCurrentBoxNum':CURRENT,'NUM_BOXES':12,'NUM_BOXES / 2':6,
         'StoredBoxSnapshotPointerTable414F':TABLE,'sSpeciesStoredBoxHeadersBank2_414F':BOX_HEADERS,
@@ -124,13 +124,16 @@ def test_hook_order_and_legacy_authority():
     save=(ROOT/'engine/save.asm').read_text()
     pc=(ROOT/'engine/battle/extended_pc_flags.asm').read_text()
     block=save.split('SaveSAVtoSRAM1:',1)[1].split('SaveSAVtoSRAM2:',1)[0]
-    assert block.index('ld [sSpeciesCurrentBoxHeader414F], a')<block.index('ld de, sCurBoxData')<block.index('call SealCurrentBoxSnapshotHook414F')
+    assert 'jpba SaveCurrentBoxNative415B' in block
+    live=(ROOT/'engine/species_box_persistence_415b.asm').read_text().split('SaveCurrentBoxNative415B::',1)[1].split('IsHighStoredBoxAt415B::',1)[0]
+    assert live.index('call BeginLiveCurrentBoxSnapshot415D')<live.index('ld de,sCurBoxData')<live.index('call PublishLiveCurrentBoxSnapshot415D')
     block=save.split('CopyBoxToOrFromSRAM:',1)[1].split('DisplayChangeBoxMenu:',1)[0]
     assert block.index('bit 6, h')<block.index('call InvalidateStoredBoxSnapshotHook414F')<block.index('call CopyData')
     block=pc.split('LoadExtendedStoredBoxToCurrentBox414F::',1)[1].split('ReadExtendedCurrentBoxStatusMask::',1)[0]
     assert block.index('call ValidateExtendedStoredBox')<block.index('call ReadStoredBoxSnapshot414F')<block.index('jr c, .legacy')
     assert '.copySnapshot' in block and '.legacy' in block and '.zero' in block
-    assert 'ld [sSpeciesCurrentBoxHeader414F], a' in pc.split('FinalizeExtendedCurrentBoxFlags:',1)[1].split('ResetExtendedCurrentBoxFlags::',1)[0]
+    assert 'jp FinalizeLiveBoxFlags415D' in pc.split('FinalizeExtendedCurrentBoxFlags:',1)[1].split('ResetExtendedCurrentBoxFlags::',1)[0]
+    assert 'sSpeciesCurrentBoxHeader414F' not in pc
 
 
 def test_capture_or_gift_front_insert_moves_every_identity_slot():
@@ -138,13 +141,13 @@ def test_capture_or_gift_front_insert_moves_every_identity_slot():
     for count in range(1,21):
         for mask in range(16):
             flags=bytes((i+3)%16 for i in range(20))
-            m=memory(FLAGS,flags)|{CURRENT+1:count,CURRENT+2:(mask<<4)|7}
+            m=memory(FLAGS+0x40,flags)|{CURRENT+1:count,CURRENT+2:(mask<<4)|7}
             out=run(cpu,'ShiftNewFrontBoxSidecar414F',m)[4]
-            assert get(out,FLAGS,20)==bytes([mask])+flags[:count-1]+bytes(20-count)
+            assert get(out,FLAGS+0x40,20)==bytes([mask])+flags[:count-1]+bytes(20-count)
     for count in (0,21,255):
-        flags=bytes(range(20));m=memory(FLAGS,flags)|{CURRENT+1:count}
+        flags=bytes(range(20));m=memory(FLAGS+0x40,flags)|{CURRENT+1:count}
         out=run(cpu,'ShiftNewFrontBoxSidecar414F',m)[4]
-        assert get(out,FLAGS,20)==flags
+        assert get(out,FLAGS+0x40,20)==flags
     sender=(ROOT/'engine/species_box_front_414f.asm').read_text()
     assert 'jp RecordNewFrontBoxSidecar414F' in sender
     assert 'SendNewMonToBox:\n\tjpba SendNewMonToBox414F' in (ROOT/'engine/items/items.asm').read_text()

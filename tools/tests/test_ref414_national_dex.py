@@ -128,26 +128,33 @@ def test_seen_max_and_cursor_use_sorted_rows_not_native_ids():
 
 
 def test_info_steps_seen_only_and_never_changes_native_bits():
-    cpu,mem=model();_,_,_,rows=reference()
+    # 415Y retired the 8-bit implementation; run the same old behavior
+    # against the actual replacement using closed registration.
+    from test_ref415_national_status import fixture, check
+    _,_,_,rows=reference()
     rng=random.Random(415)
     for subset in ([rows[0],rows[-1]],rows,[rows[i] for i in (151,152,160,180,202)],rng.sample(rows,31)):
-        ordered=sorted(subset,key=rows.index);maximum=rows.index(ordered[-1])+1
+        ordered=sorted(subset,key=rows.index)
+        cpu,mem,_=fixture('closed',subset)
         for idx,s in enumerate(ordered):
-            for direction,delta in [(0x40,-1),(0x80,1)]:
-                m=seen_state(mem,subset)|{CURRENT:s,MAX:maximum};trace=[]
-                out=run(cpu,m,'NationalDexStepSeen414S',de=direction,write_trace=trace)
+            for direction,delta in [(0x8000,-1),(0,1)]:
+                out,_=check(cpu,mem,'StepNationalDexInfo415Y',de=direction|s)
                 n=idx+delta;good=0<=n<len(ordered)
-                assert out[3]==good and out[4][IDENT]==(ordered[n] if good else s)
-                assert not any(OWN<=a<SEEN+26 for a,_ in trace)
+                assert (out[0],out[3])==(ordered[n] if good else 0,not good)
 
 
 def test_real_menu_wiring_and_old_storage_stays_identity_based():
     menu=(ROOT/'engine/menu/pokedex.asm').read_text();info=(ROOT/'engine/menu/pokedex_info.asm').read_text()
-    assert menu.count('callba NationalDexSelectedLegacy414S')==2
-    assert 'callba PrintNationalDexListRow414S' in menu
-    assert 'callba UpdateNationalDexCursor414S' in menu
+    window=(ROOT/'engine/menu/pokedex_window_415x.asm').read_text()
+    assert menu.count('call DexSelectedStatus415X')==3
+    assert 'call DrawNationalDexListRow415X' in menu
+    assert 'call RefreshNationalDexMax415X' in menu
+    assert 'jpba RegisteredNationalDexRowStatus415V' in window
+    assert 'callba SpeciesToNationalDex414S' in window
     assert 'callba PrintNationalLegacyDexNumber414S' in menu and 'callba PrintNationalLegacyDexNumber414S' in info
-    assert 'jpba NationalDexStepSeen414S' in info and 'callba LegacySpeciesToNationalRow414S' in info
-    assert 'call NationalDexSelectedLegacy414S' in (ROOT/'engine/species_native_catalog_414k.asm').read_text()
+    assert 'callba StepNationalDexInfo415Y' in info
+    assert 'NationalDexStepSeen414S::' not in CODE.read_text()
+    assert 'callba RegisteredSpeciesToNationalRow415P' in menu
+    assert 'call NationalDexSelectedLegacy414S' not in (ROOT/'engine/species_native_catalog_414k.asm').read_text()
     assert 'ASSERT PokedexOrderOverrideCount == 0' in (ROOT/'engine/species_metadata_414c.asm').read_text()
     assert 'NUM_POKEMON    EQU 208' in (ROOT/'constants/pokedex_constants.asm').read_text()

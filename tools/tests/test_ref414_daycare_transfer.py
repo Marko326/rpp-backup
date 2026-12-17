@@ -49,6 +49,14 @@ AddNTimes::
 FarCopyData::
     jp CopyData
 '''
+    high=(ROOT/'engine/species_high_snapshot_414m.asm').read_text()
+    high=high.split('IsHighSpeciesHeader414M::',1)[1].split('; Bank 1 selected;',1)[0]
+    box=(ROOT/'engine/species_box_persistence_415b.asm').read_text()
+    detect=box.split('IsHighBoxSidecar415B::',1)[1].split('; HL=flag block.',1)[0]
+    current=box.split('IsHighCurrentBox415B::',1)[1].split('; Called in bank 1',1)[0]
+    close=box.split('CloseBoxPersistence415B::',1)[1].split('SpeciesBoxPersistenceEnd415B::',1)[0]
+    source += '\nValidateHighBoxSidecar415B::'+box.split('ValidateHighBoxSidecar415B::',1)[1].split('; HL=record, BC=flags.',1)[0]+'\n'+(ROOT/'engine/species_live_write_415d.asm').read_text()
+    source += '\nIsHighSpeciesHeader414M::'+high+'\nIsHighBoxSidecar415B::'+detect+'\nIsHighCurrentBox415B::'+current+'\nCloseBoxPersistence415B::'+close
     cpu=NativeCPU(ROOT,source+'\n'+pc+'\n'+helpers+'\nCopyData::\n'+'.fast\n'+copy+'\nFillMemory::'+fill)
     cpu.vals.update({'NUM_MOVES':4,'PARTY_TO_DAYCARE':3,'DAYCARE_TO_PARTY':2,'PARTY_TO_BOX':1,
         'wDayCareInUse':DAY,'wMoveMonType':STATE,'wPartyCount':COUNT,'wPartyMon1Moves':MOVES,
@@ -57,8 +65,12 @@ FarCopyData::
         'Moves':MOVE_TABLE,'MoveEnd - Moves':6,'BANK(Moves)':1,
         'wNumInBox':BOXCOUNT,'wHaltAudio':AUDIO,'MBC1SRamBankingMode':BANKMODE,'MBC1SRamBank':BANKSEL,
         'MBC1SRamEnable':ENABLE,'SRAM_ENABLE':10,'sSpeciesCurrentBoxHeader414F':BOXHEAD,
-        'sExtendedCurrentBoxMoveFlags':PC_FLAGS,'sExtendedCurrentBoxChecksum':PC_FLAGS+20,
-        'sExtendedCurrentBoxMagic0':PC_FLAGS+21,'sExtendedCurrentBoxMagic1':PC_FLAGS+22,
+        'sExtendedCurrentBoxMoveFlags':PC_FLAGS+0x80,'sExtendedCurrentBoxChecksum':PC_FLAGS+0x80+20,
+        'sLiveCurrentBoxMoveFlags415D':PC_FLAGS,'sLiveCurrentBoxChecksum415D':PC_FLAGS+20,
+        'sLiveCurrentBoxMagic0415D':PC_FLAGS+21,'sLiveCurrentBoxMagic1415D':PC_FLAGS+22,
+        'sExtendedCurrentBoxMagic0':PC_FLAGS+0x80+21,'sExtendedCurrentBoxMagic1':PC_FLAGS+0x80+22,
+        'HIGH_BOX_MAGIC0_415B':0xa8,'HIGH_BOX_MAGIC1_415B':0x52,
+        'HIGH_SNAPSHOT_MAGIC0_414M':0xe5,'HIGH_SNAPSHOT_PENDING_414M':0xe6,'HIGH_SNAPSHOT_MAGIC1_414M':0x4d,
         'EXT_BOX_MAGIC_0':0xa7,'EXT_BOX_MAGIC_1':0x51,'EXT_BOX_SEED':0xb7})
     return cpu
 
@@ -75,7 +87,7 @@ def fixture(mask=0, moves=(1,2,3,4), count=4, chosen=0, operation=3, box_count=3
     pp_rows=bytes(v for i in range(1,256) for v in (0,1,2,3,4,5+i%35))
     slot=MOVES+44*(count-1)
     flags=bytearray(range(6));flags[count-1]=mask
-    box=bytes(range(16))+bytes(4)
+    box=bytes(i%16 for i in range(box_count)).ljust(20,b"\0")
     check=0xb7
     for f in box:check^=f
     m=memory(MOVE_TABLE,pp_rows)|memory(FLAG_PTR,flags)|memory(slot,bytes(moves))|memory(slot+PP_OFFSET,b'\x15\x16\x17\x18')|memory(PC_FLAGS,box+bytes([check,0xa7,0x51]))
@@ -145,7 +157,7 @@ def test_repeated_learning_does_not_lose_context_and_bad_pointer_no_write():
         trace=[]
         run(cpu,'ApplyGeneratedLegacyMove414G',m,de=bad_slot,write_trace=trace)
         assert not trace
-    m[FLAG_PTR+3]=0x10
+    m[FLAG_PTR+3]=0x20 # reserved bit is invalid
     trace=[];run(cpu,'ApplyGeneratedLegacyMove414G',m,de=slot,write_trace=trace)
     assert not trace
 
@@ -158,10 +170,11 @@ def test_common_move_and_box_remove_dispatch():
         out=run(cpu,'FinishNativeMoveMon414G',m)[4]
         assert out[PC_FLAGS+2]==m[FLAG_PTR+slot]
     for slot in range(20):
-        m,_=fixture(operation=0,chosen=slot)
+        m,_=fixture(operation=0,chosen=slot,box_count=20)
         out=run(cpu,'FinishNativeMoveMon414G',m)[4]
         assert out[FLAG_PTR+3]==m[PC_FLAGS+slot]
         m[WHICH_PTR]=slot
+        m[BOXCOUNT]=19 # post-native removal
         out=run(cpu,'ExtendedPCRemoveBoxFlag',m)[4]
         old=get(m,PC_FLAGS,20)
         assert get(out,PC_FLAGS,20)==old[:slot]+old[slot+1:]+b'\0'
@@ -188,5 +201,7 @@ def test_save_and_script_source_contract():
     assert '.regionalMovesReady\n\txor a\n\tld [wLearningMovesFromDayCare], a' in script
     for path in ('engine/evos_moves.asm','engine/regional_forms.asm'):
         assert (ROOT/path).read_text().count('callba ApplyGeneratedLegacyMove414G')==1
-    for path in ('scripts/Daycarem.asm','scripts/DayCareManScript.asm','engine/overworld/daycare_exp.asm','engine/overworld/berrytree.asm'):
+    for path in ('scripts/Daycarem.asm','scripts/DayCareManScript.asm','engine/overworld/daycare_exp.asm'):
         assert 'ld a, [wDayCareInUse]\n\trrca' in (ROOT/path).read_text()
+
+    assert 'jpba MarkLegacyDayCareEgg415K' in (ROOT/'engine/overworld/berrytree.asm').read_text()

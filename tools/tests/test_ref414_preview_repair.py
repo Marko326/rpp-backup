@@ -8,6 +8,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from ref414_species_storage_audit import CPU
+from ref414_species_identity_audit import symbols
+from test_ref414_native_runtime import full_palette_copy_source
 
 K = (ROOT / 'engine/species_native_catalog_414k.asm').read_text()
 L = (ROOT / 'engine/species_native_runtime_414l.asm').read_text()
@@ -41,7 +43,7 @@ def test_preview_initializes_the_entire_page_word():
     # Execute the actual entry up to its first render. Balance the saved AF
     # in this isolated harness, without pretending to execute graphics code.
     cpu = isolated('Entry::' + entry + '\n    pop af\n    ret\n', {'wSpriteFlipped': 0xD100})
-    resolver = isolated('ResolveStagedPreviewPage414L::' + L.split('ResolveStagedPreviewPage414L::', 1)[1])
+    resolver = isolated('ResolveStagedPreviewPage414L::' + L.split('ResolveStagedPreviewPage414L::', 1)[1], symbols(ROOT))
     for dirty_d in range(256):
         out = cpu.run('Entry', de=(dirty_d << 8) | 0xA5, extra_mem={0xD100: 1})
         assert out[1] == 0
@@ -51,18 +53,22 @@ def test_preview_initializes_the_entire_page_word():
         page = resolver.run('ResolveStagedPreviewPage414L', de=n)
         assert page[1] == 0x101 + ((n >> 1) & 1)
         assert page[6][1] == ((n >> 2) & 1) and not page[3]
-    for n in (8, 0x100, 0xFFFF):
+    for n in range(8,12):
+        page = resolver.run('ResolveStagedPreviewPage414L', de=n)
+        assert page[1] == 209 and page[6][1] == ((n >> 1) & 1) and not page[3]
+    for n in (12, 0x100, 0xFFFF):
         assert resolver.run('ResolveStagedPreviewPage414L', de=n)[3]
 
 
 def palette_cpu():
     source = K.split('StagedSnubbullNativeRow414K::', 1)[0]
     source += '\nLoadStagedSpeciesPalette414L::' + L.split('LoadStagedSpeciesPalette414L::', 1)[1].split('ResolveStagedPreviewPage414L::', 1)[0]
-    vals = {'LOW(STAGED_SNUBBULL_414J)': 1, 'LOW(STAGED_GRANBULL_414J)': 2,
+    source += '\n' + full_palette_copy_source()
+    vals = {'STAGED_SPECIES_COUNT_414J': 2, 'LOW(STAGED_SNUBBULL_414J)': 1, 'LOW(STAGED_GRANBULL_414J)': 2,
             'BANK(StagedSnubbullNativeRow414K)': 0x70, 'StagedSnubbullNativeRow414K': 0x5000,
             'StagedGranbullNativeRow414K': 0x5008, 'rSVBK': 0xFF70, 'rIE': 0xFFFF,
             'W2_BgPaletteData': 0xD000, 'W2_BgPaletteDataModified': 0xD704}
-    cpu = isolated(source, vals)
+    cpu = isolated(source, symbols(ROOT) | vals)
     mem = {}
     for i in range(2):
         row = 0x5000 + i * 8
@@ -100,7 +106,7 @@ def test_palette_rejects_invalid_inputs_without_any_writes():
 
 
 def test_no_stack_access_between_palette_bank_switches():
-    code = L.split('LoadStagedSpeciesPalette414L::', 1)[1].split('\n.badPop\n', 1)[0]
+    code = full_palette_copy_source()
     code = '\n'.join(x.split(';', 1)[0].strip() for x in code.splitlines())
     switched = code.split('ld [rSVBK],a', 1)[1].split('ld [rSVBK],a', 1)[0]
     assert not re.search(r'\b(?:push|pop|call|callba|ret|reti|rst)\b', switched)

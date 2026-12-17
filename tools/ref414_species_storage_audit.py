@@ -40,23 +40,31 @@ class CPU:
             op, *args = line.split(None, 1)
             self.code.append((scope,op,[v.strip() for v in args[0].split(',')] if args else []))
 
-    def run(self, entry, *, a=0, b=0, c=0, hl=RECORD_PTR, de=ROSTER_PTR, record=b'', roster=b'', flags=b'', removal=0, which=0, extra_mem=None, max_steps=10000, write_trace=None):
+    def run(self, entry, *, a=0, b=0, c=0, hl=RECORD_PTR, de=ROSTER_PTR, record=b'', roster=b'', flags=b'', removal=0, which=0, extra_mem=None, max_steps=10000, write_trace=None, sram_bank_reg=None):
         r = dict(a=a,b=b,c=c,d=de>>8,e=de&255,h=hl>>8,l=hl&255)
         mem = dict(enumerate(record,RECORD_PTR)) | dict(enumerate(roster,ROSTER_PTR)) | dict(enumerate(flags,FLAG_PTR))
         mem.update({REMOVE_PTR:removal, WHICH_PTR:which})
         if extra_mem is not None: mem.update(extra_mem)
         stack, calls = [], []
         z=carry=False
+        # Optional physical SRAM banking for PC source-model tests. Default
+        # remains flat memory for every historical codec test. A physical key
+        # above 64K represents one SRAM bank; CPU addresses never exceed 64K.
+        def physical(addr):
+            if sram_bank_reg is not None and 0xa000 <= addr < 0xc000:
+                return 0x10000 + mem[sram_bank_reg]*0x2000 + addr-0xa000
+            return addr
         def get(v):
             if v in r: return r[v]
             if v in ('hl','bc','de'): return r[v[0]]*256+r[v[1]]
             if v=='af': return r['a']*256+(128 if z else 0)+(16 if carry else 0)
             if v.startswith('['):
-                p=v[1:-1]; addr=get('hl' if p=='hli' else p); out=mem[addr]
+                p=v[1:-1]; addr=get('hl' if p=='hli' else p); out=mem[physical(addr)]
                 if p=='hli': put('hl',(addr+1)&65535)
                 return out
             if v in self.vals: return self.vals[v]
             if v.startswith('$'): return int(v[1:],16)
+            if v.startswith('-') and v[1:] in self.vals: return -self.vals[v[1:]]
             if '+' in v or '-' in v:
                 m=re.fullmatch(r'(.+?)\s*([+-])\s*(\d+)',v)
                 if m: return get(m[1].strip())+(1 if m[2]=='+' else -1)*int(m[3])
@@ -67,7 +75,7 @@ class CPU:
             elif v in ('hl','bc','de'): r[v[0]],r[v[1]]=(n>>8)&255,n&255
             elif v=='af': r['a']=n>>8;z=bool(n&128);carry=bool(n&16)
             elif v.startswith('['):
-                p=v[1:-1];addr=get('hl' if p=='hli' else p);mem[addr]=n&255
+                p=v[1:-1];addr=physical(get('hl' if p=='hli' else p));mem[addr]=n&255
                 if write_trace is not None: write_trace.append((addr,n&255))
                 if p=='hli': put('hl',(addr+1)&65535)
             else: raise AssertionError(v)
@@ -85,15 +93,19 @@ class CPU:
             elif op=='cp': v=get(x[0]);z=r['a']==v;carry=r['a']<v
             elif op=='bit': z=not (get(x[1])&(1<<get(x[0])))
             elif op=='set': put(x[1],get(x[1])|(1<<get(x[0])))
+            elif op=='res': put(x[1],get(x[1])&~(1<<get(x[0])))
             elif op=='scf': carry=True
+            elif op=='cpl': r['a']^=255
             elif op in ('sla','rl'):
                 old=get(x[0]);v=((old<<1)|(int(carry) if op=='rl' else 0))&255;carry=bool(old&128);put(x[0],v);z=v==0
             elif op in ('srl','rr'):
                 old=get(x[0]);v=(old>>1)|((int(carry)<<7) if op=='rr' else 0);carry=bool(old&1);put(x[0],v);z=v==0
             elif op=='swap':
                 old=get(x[0]);v=((old<<4)|(old>>4))&255;put(x[0],v);z=v==0;carry=False
-            elif op=='sub': v=get(x[0]);carry=r['a']<v;r['a']=(r['a']-v)&255;z=r['a']==0
+            elif op in ('sub','sbc'):
+                v=get(x[-1])+(int(carry) if op=='sbc' else 0);carry=r['a']<v;r['a']=(r['a']-v)&255;z=r['a']==0
             elif op=='add':
+                if len(x)==1: x=['a',x[0]]  # RGBDS implicit accumulator syntax
                 v=get(x[0])+get(x[1])
                 if x[0]=='a':
                     carry=v>255;put('a',v&255);z=r['a']==0
@@ -179,13 +191,33 @@ def audit(root=ROOT):
     assert 'callba ExtendedPCRemovePartyFlag' not in (root/'engine/menu/bills_pc.asm').read_text()
     assert 'callba ExtendedPCRemoveBoxFlag' not in (root/'engine/menu/bills_pc.asm').read_text()
     assert 'call ExtendedPCRemoveBoxFlag' in (root/RECORD).read_text()
-    # Only the explicitly audited low-page party save/load bridge may use the reserved records.
+    # Only explicitly audited native/storage/save bridges may use reserved records.
     sram=(root/'sram.asm').read_text()
     assert len(re.findall(r'^sSpecies\w+Record414B:: ds SPECIES_RECORD_BYTES$',sram,re.M))==15
     assert sram.count('sSpeciesIdentityHeader414B:: ds SPECIES_RECORD_HEADER_BYTES')==1
     for p in root.rglob('*.asm'):
         if p in (root/RECORD,root/'sram.asm',root/'engine/species_native_414d.asm',root/'engine/species_party_save_414e.asm',root/'engine/species_party_save_hooks_414e.asm',root/'engine/species_box_save_414f.asm',root/'engine/species_daycare_save_414g.asm',root/'engine/species_high_snapshot_414m.asm'): continue
         s='\n'.join(line.split(';')[0] for line in p.read_text().splitlines())
+        if p == root/'engine/species_party_persistence_415a.asm':
+            # Only the existing party header/record, not a box/daycare record
+            # or a direct legacy storage decoder, may be accessed by 415A.
+            assert s.count('sSpeciesIdentityHeader414B') == 9
+            assert s.count('sSpeciesPartyRecord414B') == 5
+            assert 'call ValidateHighSpeciesSnapshot414M' in s
+            assert 'jp SealHighSpeciesSnapshot414M' in s
+            s = re.sub(r'\bsSpecies(?:IdentityHeader|PartyRecord)414B\b','',s)
+        if p == root/'engine/species_box_persistence_415b.asm':
+            assert s.count('sSpeciesCurrentBoxRecord414B') == 3
+            assert 'call BuildHighSpeciesSnapshot414M' in s
+            assert 'call MatchHighSpeciesSnapshot414M' in s
+            assert 'jp SealHighSpeciesSnapshot414M' in s
+            s = s.replace('sSpeciesCurrentBoxRecord414B','')
+        if p == root/'engine/species_daycare_415k.asm':
+            assert s.count('sSpeciesDayCareRecord414B') == 3
+            assert 'call ValidateHighSpeciesSnapshot414M' in s
+            assert 'call BuildHighSpeciesSnapshot414M' in s
+            assert 'jp SealHighSpeciesSnapshot414M' in s
+            s=s.replace('sSpeciesDayCareRecord414B','')
         assert not re.search(r'\b(?:'+ '|'.join((CRC,VALID,MATCH,READ))+r'|sSpecies\w+414B)\b',s),p
     return counts
 if __name__=='__main__':

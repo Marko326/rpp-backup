@@ -136,5 +136,18 @@ def test_live_hooks_and_banked_critical_regions():
         found=re.findall(r'\bCandidateExtraSpeciesDexAction414H\b',src)
         if p==ROOT/'engine/species_party_admission_414r.asm':
             assert len(found)==1 and 'jp CandidateExtraSpeciesDexAction414H' in src.split('MarkOriginalEnemySeen414R::',1)[1]
+        elif p==ROOT/'engine/species_capture_415e.asm':
+            assert len(found)==1
+            acquire=src.split('.acquired\n',1)[1].split('.legacy\n',1)[0]
+            assert 'ld h,1\n    push hl\n    ld b,0\n    ld c,FLAG_TEST\n    call CandidateExtraSpeciesDexAction414H' in acquire
+            assert 'pop hl\n    push af \n    call MarkCandidateOwnedSeen415T' in acquire
+            assert acquire.index('ld c,FLAG_TEST')<acquire.index('call MarkCandidateOwnedSeen415T')
+            assert src.index('call PublishPreparedStagedParty415E')<src.index('call CandidateExtraSpeciesDexAction414H')
+            assert src.index('call PublishPreparedStagedBox415E')<src.index('call CandidateExtraSpeciesDexAction414H')
+        elif p==ROOT/'engine/species_evolution_415i.asm':
+            assert len(found)==0
+            publish=src.split('.publish\n',2)[-1].split('.badBoth\n',1)[0]
+            assert 'ld [hl],a\n    ld l,a\n    ld h,1' in publish
+            assert 'call MarkCandidateOwnedSeen415T' in publish
         else:assert not found,p
     assert 'NUM_POKEMON    EQU 208' in (ROOT/'constants/pokedex_constants.asm').read_text()

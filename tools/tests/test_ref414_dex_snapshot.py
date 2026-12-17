@@ -116,14 +116,15 @@ def test_native_hook_order_and_no_stack_in_banked_window():
     hooks=(ROOT/'engine/species_party_save_hooks_414e.asm').read_text()
     save=(ROOT/'engine/save.asm').read_text()
     assert 'jpba LoadPartyAndDexSnapshot414I' in hooks and 'jpba CommitPartyAndDexSnapshot414I' in hooks
-    assert 'call CommitPartySpeciesSnapshot414E\n    jp CommitDexSnapshot414I' in s
-    assert 'call LoadPartySpeciesSnapshot414E\n    jp LoadDexSnapshot414I' in s
+    assert 'call CommitPartySnapshot415A' in s and 'call CommitDexSnapshot414I' in s
+    assert 'call IsHighPartySave415A\n    ret c\n.dex' in s
+    assert 'call RestorePartySnapshot415A\n    ret c\n    call LoadDexSnapshot414I' in s
     assert save.index('callba PrepareRegionAndInvalidateDex414I')<save.index('ld de, sMainData')<save.index('call SealPartySpeciesSnapshot414E')
     assert save.index('call LoadExtendedPartyFlagsFromSRAM')<save.index('ld de, wPokedexOwned')
     assert 'sSpeciesDexHeader414I:: ds 4\nsSpeciesDexBits414I:: ds SPECIES_DEX_EXTRA_BYTES_414H * 2' in (ROOT/'sram.asm').read_text()
     window=s.split('CopyDexExtensionToSRAM414I::',1)[1].split('RestoreDexCopyBanks414I::',1)[0]
     assert not re.search(r'^\s*(?:push|pop|call\w*|ret\w*|rst|ei|di)\b',window,re.M)
     menu=(ROOT/'engine/menu/pokedex.asm').read_text()
-    assert 'callba PrintRegisteredDexCounts414I' in menu and 'callba UpdateNationalDexCursor414S' in menu
+    assert 'callba PrintRegisteredDexCounts414I' in menu and 'call RefreshNationalDexMax415X' in menu
     assert 'call HighestRegisteredDexSeen414I' in s and '.maxSeenPokemonInnerLoop' not in menu
     assert s.count('lb bc, 2, 3\n\tcall PrintNumber\n\tpop de')==2

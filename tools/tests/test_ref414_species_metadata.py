@@ -24,7 +24,7 @@ def test_ordinal_boundary_and_dex_bits():
     assert cpu.run(BIT,hl=0x1f9)[:4:2]==(62,2)
 
 def test_bad_high_guard_mutation():
-    s=(ROOT/CODE).read_text().replace('    jr nz,.invalid\n    ld a,l\n    and a\n    jr z,.invalid\n    cp NUM_POKEMON + 1','    nop\n    ld a,l\n    and a\n    jr z,.invalid\n    cp NUM_POKEMON + 1')
+    s=(ROOT/CODE).read_text().replace('    jr nz,.invalid\n    ld a,l\n    and a\n    jr z,.invalid\n    cp SPECIES_IDENTITY_LEGACY_COUNT + 1','    nop\n    ld a,l\n    and a\n    jr z,.invalid\n    cp SPECIES_IDENTITY_LEGACY_COUNT + 1')
     # Replacing guard with a valid no-effect instruction models the bug.
     s=s.replace('    nop\n','    ld a,a\n')
     assert s!=(ROOT/CODE).read_text()

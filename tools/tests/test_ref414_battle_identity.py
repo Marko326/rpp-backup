@@ -34,7 +34,7 @@ def cpu_model():
     cpu.vals.update(native.vals)
     cpu.vals.update({'wBattleSpeciesPages414O':PAGES, 'wPartyCount':PARTY,
         'wExtendedPartyMoveFlags':FLAGS, 'wWhichPokemon':SLOT,
-        'wBattleMonSpecies':PLAYER, 'wEnemyMonSpecies':ENEMY,
+        'wBattleMonSpecies':PLAYER, 'wEnemyMonSpecies':ENEMY, 'wBattleMonSpecies2':0xcfd9,
         'marker':MARK, 'scratch':SCRATCH})
     k = (ROOT/'engine/species_native_catalog_414k.asm').read_text().split('StagedSnubbullNativeRow414K::')[0]
     l = (ROOT/'engine/species_native_runtime_414l.asm').read_text().split('LoadStagedSpeciesPalette414L::')[0]
@@ -101,6 +101,7 @@ def test_switches_keep_enemy_page_and_move_mask_and_distinguish_equal_low_bytes(
         out=cpu.run('LatchPlayerBattleSpeciesAndMoves414O',de=0xabcd,extra_mem=m)
         assert out[1]==0xabcd and out[4][PAGES]==(0x2a|expected)
         assert out[4][SCRATCH]==(15 if slot==1 else 0)
+        assert out[4][0xcfd9]==m[PLAYER]
     # A copied native species that disagrees with the roster must not alias.
     out=cpu.run('LatchPlayerBattleSpeciesAndMoves414O',extra_mem=fixture(slot=1,player=2))
     assert out[4][PAGES]==0x15
@@ -163,7 +164,8 @@ def test_live_hooks_and_layout_size_neutral():
     core=(ROOT/'engine/battle/core.asm').read_text()
     assert core.count('callba LatchPlayerBattleSpeciesAndMoves414O')==1
     assert core.count('callba LoadPlayerBattleHeader414O')==2
-    assert 'callba LoadLegacyWildEnemyHeader414O' in core and 'callba LoadLegacyLinkEnemyHeader414O' in core
+    assert 'callba LoadInitialEnemyHeader415F' in core and 'callba LoadLegacyLinkEnemyHeader414O' in core
+    assert 'call LoadLegacyWildEnemyHeader414O' in (ROOT/'engine/species_wild_enemy_415f.asm').read_text()
     assert 'callba LoadStoredEnemyBattleHeader414O' in core
     assert (ROOT/'engine/battle/animations.asm').read_text().count('callba CopyTransformSpeciesPageAndForm414O')==2
     exp=(ROOT/'engine/battle/experience.asm').read_text()

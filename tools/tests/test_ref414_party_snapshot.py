@@ -101,6 +101,6 @@ def test_commit_marker_last_and_interrupted_snapshot_writes():
     assert not run(cpu,CHECK,partial)[3]
     assert get(partial,HEADER,4)==get(out,HEADER,4)
     save=(ROOT/'engine/save.asm').read_text().split('SaveSAVtoSRAM2:',1)[1].split('\nSaveSAVtoSRAM:',1)[0]
-    assert save.index('call InvalidatePartySpeciesSnapshot414E')<save.index('ld hl, wPartyDataStart')
+    assert save.index('callba InvalidatePartySpeciesSnapshot414E')<save.index('ld hl, wPartyDataStart')
     assert save.index('ld [sMainDataCheckSum], a')<save.index('call SealPartySpeciesSnapshot414E')
     assert 'call LoadExtendedPartyFlagsFromSRAM' in (ROOT/'engine/save.asm').read_text()

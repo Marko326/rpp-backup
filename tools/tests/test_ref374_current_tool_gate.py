@@ -21,7 +21,9 @@ def test_current_gate_runs_real_source_checks_including_warp_and_waterfall(monke
 
     monkeypatch.setattr(gate, 'run_command', record)
     assert gate.main(['--skip-pytest']) == 0
-    assert len(observed) == 73
+    assert len(observed) == 81
+    for audit_name in ('identity', 'metadata', 'native', 'storage'):
+        assert any(f'tools/ref414_species_{audit_name}_audit.py' in command for _, command in observed)
     for tool in (
         'tools/johto_ecruteak_402a.py', 'tools/johto_olivine_403a.py',
         'tools/johto_cianwood_404a.py', 'tools/johto_mahogany_405a.py',
@@ -193,3 +195,30 @@ def test_verified_dual_reference_root_is_propagated(monkeypatch, tmp_path):
         assert env['GOLD_SOURCE_ROOT'] == env['JOHTO_GOLD_SOURCE'] == str(tmp_path.resolve() / 'gold')
         assert env['CRYSTAL_SOURCE_ROOT'] == str(tmp_path.resolve() / 'crystal')
     assert any('tools/johto_alph_crystal_409e.py' in command for command, _ in observed)
+
+
+def test_species_contracts_are_mandatory_in_current_gate(monkeypatch, tmp_path, capsys):
+    version = tmp_path / VERSION
+    version.parent.mkdir()
+    version.write_text((ROOT / VERSION).read_text())
+    tests = tmp_path / 'tools/tests'
+    tests.mkdir(parents=True)
+    names = {p.name for p in (ROOT / 'tools/tests').glob('test_*.py')}
+    for name in names:
+        (tests / name).touch()
+    monkeypatch.setattr(gate, 'ROOT', tmp_path)
+    commands = []
+    def record(label, command, env):
+        commands.append(command)
+        return label, 0, 'routing only'
+    monkeypatch.setattr(gate, 'run_command', record)
+    assert gate.main(['--jobs', '1']) == 0
+    selected = {Path(arg).name for cmd in commands if 'pytest' in cmd for arg in cmd if arg.endswith('.py')}
+    required = {n for n in names if n.startswith(('test_ref414', 'test_ref415', 'test_ref416'))}
+    assert len(required) >= 58 and required <= selected
+    assert 'test_ref364_pokedex_habitat_buffer.py' in selected
+    (tests / 'test_ref416_test_bank_budget.py').unlink()
+    commands.clear()
+    assert gate.main(['--jobs', '1']) == 1
+    assert 'test_ref416_test_bank_budget.py' in capsys.readouterr().err
+    assert not any('pytest' in cmd for cmd in commands)

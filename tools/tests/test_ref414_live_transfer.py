@@ -12,14 +12,15 @@ PFLAGS, BFLAGS, HEADER = 0xc100, 0xa100, 0xa200
 TYPE, SLOT, SELECTED = 0xc200, 0xc201, 0xc202
 AUDIO, ENABLE, MODE, BANK = 0xc203, 0xc204, 0xc205, 0xc206
 MONEY, COST, GROWTH = 0xc210, 0xff9f, 0xc215
-NATIVE, CHARGED, NATIVE_FAIL = 0xc220, 0xc221, 0xc222
+NATIVE, CHARGED, NATIVE_FAIL, RELEASED, REMOVE_BOX = range(0xc220,0xc225)
 PREFLIGHT = 'PreflightNativeMoveMon414N'
 
 
 def cpu_model():
     cpu = make_cpu()
     cpu.vals.update({'wPartyCount':PARTY,'wNumInBox':BOX,'wDayCareInUse':LADY,
-        'wExtendedPartyMoveFlags':PFLAGS,'sExtendedCurrentBoxMoveFlags':BFLAGS,
+        'wExtendedPartyMoveFlags':PFLAGS,'sExtendedCurrentBoxMoveFlags':BFLAGS+0x40,'sLiveCurrentBoxMoveFlags415D':BFLAGS,
+        'sLiveCurrentBoxChecksum415D':BFLAGS+20,'sLiveCurrentBoxMagic0415D':BFLAGS+21,'sLiveCurrentBoxMagic1415D':BFLAGS+22,
         'sExtendedCurrentBoxChecksum':BFLAGS+20,'sExtendedCurrentBoxMagic0':BFLAGS+21,
         'sExtendedCurrentBoxMagic1':BFLAGS+22,'sSpeciesCurrentBoxHeader414F':HEADER,
         'wMoveMonType':TYPE,'wWhichPokemon':SLOT,'wcf91':SELECTED,
@@ -28,7 +29,8 @@ def cpu_model():
         'HIGH_SNAPSHOT_MAGIC0_414M':0xe5,'HIGH_SNAPSHOT_PENDING_414M':0xe6,'HIGH_SNAPSHOT_MAGIC1_414M':0x4d,
         'PARTY_TO_BOX':1,'DAYCARE_TO_PARTY':2,'PARTY_TO_DAYCARE':3,
         'hMoney':COST,'wPlayerMoney':MONEY,'wDayCareNumLevelsGrown':GROWTH,
-        'nativeCalled':NATIVE,'chargeCalled':CHARGED,'nativeFail':NATIVE_FAIL})
+        'nativeCalled':NATIVE,'chargeCalled':CHARGED,'nativeFail':NATIVE_FAIL,
+        'releasedCalled':RELEASED,'wRemoveMonFromBox':REMOVE_BOX})
     pc = (ROOT/'engine/battle/extended_pc_flags.asm').read_text()
     bank = pc[pc.index('ExtendedPCEnableBank1:'):pc.index('; Bank 1 enabled. Validate')]
     validate = pc[pc.index('ValidateExtendedStoredBox:'):pc.index('; Bank 1 current box flags ->')]
@@ -54,12 +56,25 @@ _MoveMon::
     ret
 MoveMon::
     jp MoveMonChecked414N
+RemovePokemon::
+    ld a,1
+    ld [releasedCalled],a
+    ret
 SubBCDPredef::
     ld a,[hl]
     ld [chargeCalled],a
     ret
 '''
-    src = bank+validate+header+live+stubs
+    high_box = (ROOT/'engine/species_box_persistence_415b.asm').read_text()
+    detect = high_box.split('IsHighBoxSidecar415B::',1)[1].split('; HL=flag block.',1)[0]
+    current = high_box.split('IsHighCurrentBox415B::',1)[1].split('; Called in bank 1',1)[0]
+    validate_high = high_box.split('ValidateHighBoxSidecar415B::',1)[1].split('; HL=record, BC=flags.',1)[0]
+    live_preflight = high_box.split('PreflightLiveCurrentBox415B::',1)[1].split('; Preserve the existing ordinary low path.',1)[0]
+    write415d=(ROOT/'engine/species_live_write_415d.asm').read_text()
+    cpu.vals.update(HIGH_BOX_MAGIC0_415B=0xa8,HIGH_BOX_MAGIC1_415B=0x52)
+    live415c = (ROOT/'engine/species_live_read_415c.asm').read_text()
+    lady=(ROOT/'engine/species_daycare_415k.asm').read_text().split('; Do not accept',1)[0]
+    src = lady+'\n'+bank+validate+header+live+live415c+stubs+'\nIsHighBoxSidecar415B::'+detect+'\nIsHighCurrentBox415B::'+current+'\nValidateHighBoxSidecar415B::'+validate_high+'\nPreflightLiveCurrentBox415B::'+live_preflight+'\n'+write415d
     src = re.sub(r'^(\w+):$',r'\1::',src,flags=re.M).replace('jpba _MoveMon','jp _MoveMon').replace('predef SubBCDPredef','call SubBCDPredef')
     scope = ''
     for line in src.splitlines():
@@ -82,14 +97,14 @@ def fixture(op=0, party=((1,3),(208,15)), box=((1,12),), slot=0, lady=(1,5), val
     m=memory(PARTY,roster(0,p))|memory(BOX,roster(1,b))
     m |= memory(PFLAGS,bytes([f for _,f in p]+[0]*(6-len(p))))
     m |= memory(BFLAGS,flags+bytes([check,0xa7 if valid else 0,0x51]))
-    m |= memory(HEADER,b'\0'*4)
+    m |= memory(HEADER,b'\0'*4)|memory(BFLAGS+0x40,flags+bytes([check,0xa7 if valid else 0,0x51]))
     if lady:
         low,f=lady
         m.update({LADY:1|((f&15)<<4)|((f&16)>>1),LADY+23:low})
     else:m.update({LADY:0,LADY+23:0})
     src=b if op==0 else p
     m.update({TYPE:op,SLOT:slot,SELECTED:src[slot][0] if slot<len(src) else 0,
-        AUDIO:7,ENABLE:0,MODE:0,BANK:0,NATIVE:0,CHARGED:0,NATIVE_FAIL:0,GROWTH:4,
+        AUDIO:7,ENABLE:0,MODE:0,BANK:0,NATIVE:0,CHARGED:0,NATIVE_FAIL:0,RELEASED:0,REMOVE_BOX:0,GROWTH:4,
         COST:0,COST+1:5,COST+2:0x25})
     return m
 
@@ -130,9 +145,8 @@ def test_high_page_and_invalid_selected_id_never_reach_native_copy():
     cases=[fixture(1,party=((1,16),(2,0))),fixture(3,party=((1,31),(2,0)),lady=None),
         fixture(0,box=((1,16),)),fixture(2,lady=(1,16)),fixture(0,box=((3,16),)),
         fixture(3,lady=(1,0)),fixture(1,party=((1,0),)),fixture(255)]
-    for magic in (0xe5,0xe6):
-        for op in (0,1):
-            m=fixture(op);m.update({HEADER:magic,HEADER+1:0x4d});cases.append(m)
+    for op in (0,1):
+        m=fixture(op);m.update({BFLAGS+21:0xa8,BFLAGS+22:0x52});cases.append(m)
     for m in cases:
         assert_check(cpu,m,False)
         out,trace=run(cpu,m,'MoveMonChecked414N')
@@ -191,6 +205,6 @@ def test_actual_caller_guards_and_bank_contract():
     deposit=day.split('.daycareInUse\n',1)[0]
     assert 'ld [wDayCareInUse], a' not in deposit
     assert day.index('call MoveMon')<day.index('jp c, .done',day.index('call MoveMon'))<day.index('call RemovePokemon')
-    assert day.index('callba CheckLiveDayCareForLegacy414N')<day.index('call LoadMonData')
+    assert day.index('callba CheckRegisteredDayCare415K')<day.index('call LoadMonData')
     assert day.index('callba MoveDayCareToPartyAndCharge414N')<day.index('call PlaySoundWaitForCurrent')
     assert 'INCLUDE "engine/species_live_transfer_414n.asm"' in (ROOT/'main.asm').read_text()

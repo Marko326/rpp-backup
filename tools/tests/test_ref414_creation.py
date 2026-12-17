@@ -99,7 +99,7 @@ def fixture():
     for move,pp in PP.items(): put(MOVES+(move-1)*6+5,[pp])
     learn=[]
     for i,name in enumerate(('Snubbull','Granbull')):
-        data=(ROOT/'data/species_native_catalog_414k.asm').read_text().split(f'Staged{name}NativeMoves414K::',1)[1].split(f'Staged{name}Front414K::',1)[0]
+        data=(ROOT/'data/species_native_catalog_414k.asm').read_text().split(f'Staged{name}NativeMoves414K::',1)[1].split('    db 0\n',1)[0]+'    db 0\n'
         rows=[(int(lv),IDS[move]) for lv,move in re.findall(r'db (\d+)\s+dw (\w+)',data)]
         learn.append(rows)
         put(0x5180+i*0x100,bytes(v for lv,m in rows for v in (lv,m,0))+b'\0')
@@ -128,7 +128,8 @@ def test_creation_all_levels_real_learnsets_and_pp():
                 assert rec[14:17]==bytes([level,0,level]) # stock EXP ABI sentinel
                 assert rec[1:3]==rec[34:36]==bytes([0,level])
                 assert got[LEVEL]==0x49 and got[HEADER]==0
-                assert 'CalcStats' in out[5] and 'CalcExperience' in out[5]
+                assert 'CalcLoadedMonStats415U' in out[5] and 'CalcExperience' in out[5]
+                assert 'CalcLoadedMonStats415U::\n    ld hl,wLoadedMonHPExp - 1\n    ld de,wLoadedMonMaxHP\n    jp CalcStats' in CODE.read_text()
 
 
 def test_invalid_creation_no_writes():
@@ -247,3 +248,14 @@ def test_actual_battle_cry_routes_original_and_current_pages():
     for call in ('PlayPlayerFaintedCry414P','PlayPlayerSendOutCry414P','PlayEnemyEntryCry414P','GetEnemyBattleName414P'):
         assert 'callba '+call in core
     assert 'callba PlayEnemyEntryCry414P' in (ROOT/'engine/battle/common_text.asm').read_text()
+
+
+def test_evolution_rejects_self_target_and_invalid_native_header():
+    cpu=model();mem,_=fixture()
+    for edits in ({EVO+1:1},{EVO+1:0},{EVO+2:0},{EVO+1:3},{0x5200:1},{EVO:101},{EVO:0}):
+        trace=[]
+        out=cpu.run('ResolveStagedLevelEvolution414P',a=100,de=0x101,extra_mem=mem|edits,write_trace=trace)
+        assert (out[1],out[3])==(0,True) and not trace
+    # Reverse the sample rule in the synthetic table: no code special cases.
+    out=cpu.run('ResolveStagedLevelEvolution414P',a=42,de=0x102,extra_mem=mem|{EVO+3:42,EVO+4:1,EVO+5:1})
+    assert (out[1],out[3])==(0x101,False)

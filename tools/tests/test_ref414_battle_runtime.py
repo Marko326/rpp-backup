@@ -1,6 +1,6 @@
 """414Q source-instruction tests, not a hardware emulator or linked ROM."""
 from pathlib import Path
-from test_ref414_battle_identity import append_source, fixture as roster_fixture, MARK, PAGES, ENEMY
+from test_ref414_battle_identity import append_source, fixture as roster_fixture, MARK, PAGES, ENEMY, PARTY, FLAGS, SLOT
 from test_ref414_creation import model, fixture as creation_fixture, LEVEL
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -14,7 +14,12 @@ def runtime_model():
     cpu = model()
     cpu.vals.update({'wBattleMonSpecies2':PLAYER_ORIGINAL, 'wEnemyMonSpecies2':ENEMY_ORIGINAL,
         'rIE':IE, 'W2_BgPaletteData':PAL, 'W2_BgPaletteDataModified':MOD,
-        'UnknownBattlePalette414Q':UNKNOWN,'wd11e':SPECIES,'learnLog':LOG})
+        'UnknownBattlePalette414Q':UNKNOWN,'wd11e':SPECIES,'learnLog':LOG,
+        'wPlayerMonNumber':0xc139,'wPartySpecies':PARTY+1,'wPartyMons':PARTY+8,'MON_SIDECAR_LIVE_REJECT_MASK':0xf0})
+    source=(ROOT/'engine/species_native_runtime_414l.asm').read_text()
+    append_source(cpu,'ResolveStagedSpeciesPalette415R::'+source.split('ResolveStagedSpeciesPalette415R::',1)[1].split('ResolveStagedPreviewPage414L::',1)[0])
+    display=(ROOT/'engine/species_battle_display_414p.asm').read_text()
+    append_source(cpu,'ResolveLowBattleDisplay416I::'+display.split('ResolveLowBattleDisplay416I::',1)[1].split('SpeciesBattleDisplayEnd414P::',1)[0])
     append_source(cpu, CODE.replace("coord hl,12,0", "ld hl,$c3ac").replace("predef CopyUncompressedPicToTilemap", "call CopyUncompressedPicToTilemap"))
     append_source(cpu, '''RegionalFormLoadBattlePokemonPalette::
     ld a,1
@@ -41,7 +46,8 @@ TryLearnPartyLevelMove::
 
 def memory(pages=0, player=1, enemy=2, bank=2, ie=31):
     mem, _ = creation_fixture()
-    mem.update({PAGES:pages, PLAYER_ORIGINAL:player, ENEMY_ORIGINAL:enemy,
+    mem.update(roster_fixture(pairs=((1,0),(player,16)),slot=0,pages=pages))
+    mem.update({0xc139:1,PAGES:pages, PLAYER_ORIGINAL:3 if pages&4 else player, ENEMY_ORIGINAL:enemy,
                 SVBK:bank, IE:ie, MARK:0x80, MOD:0})
     mem.update(dict(enumerate([0xa5]*16, PAL)))
     mem.update(dict(enumerate(bytes.fromhex('ff7fb5564a290000'), UNKNOWN)))
@@ -120,7 +126,7 @@ def test_live_hooks_and_unchanged_gate_and_bank_safe_regions():
     anim=(ROOT/'engine/battle/animations.asm').read_text()
     assert 'callba RedrawCurrentEnemyBattlePic414Q\n\tjr .done\n.enemyStockHeader\n\tcall GetMonHeader' in anim
     redraw=CODE.split('RedrawCurrentEnemyBattlePic414Q::')[1].split('TryLearnSelectedPartyLevelMove414Q::')[0]
-    high=redraw.split('\n.high\n')[1]
+    high=redraw.split('\n.native\n',1)[1].split('ClassifyCurrentEnemyPicture416J::',1)[0]
     assert 'call StagedSpeciesFrontLocation414K' in high and 'LoadFrontSpriteByMonIndex' not in high
     assert 'predef CopyUncompressedPicToTilemap' in high
     for entry in ('ReadOriginalBattlePaletteIdentity414Q','CopyBattlePalette414Q'):
@@ -130,7 +136,7 @@ def test_live_hooks_and_unchanged_gate_and_bank_safe_regions():
     assert 'NUM_POKEMON    EQU 208' in (ROOT/'constants/pokedex_constants.asm').read_text()
 
 
-def test_active_enemy_redraw_uses_actual_full_pointer_and_dimensions():
+def redraw_model():
     cpu=runtime_model()
     locator=(ROOT/'engine/species_native_catalog_414k.asm').read_text().split('; Native picture locator:',1)[1].split('INCLUDE "data/species_native_catalog_414k.asm"',1)[0]
     append_source(cpu, ';'+locator)
@@ -155,13 +161,18 @@ LoadFrontSpriteByMonIndex::
     ld [renderMarker],a
     ret
 """)
+    return cpu
+
+
+def test_active_enemy_redraw_uses_actual_full_pointer_and_dimensions():
+    cpu=redraw_model()
     for low,ptr,dim in ((1,0x6155,0x55),(2,0x6266,0x66)):
         mem=memory(2,enemy=1);mem[ENEMY]=low
         h=0x5100+(low-1)*0x100
         mem.update({h+10:dim,h+11:ptr&255,h+12:ptr>>8,0xc142:1})
         out=cpu.run('RedrawCurrentEnemyBattlePic414Q',extra_mem=mem); m=out[4]
         assert m[0xc140]|(m[0xc141]<<8)==ptr
-        assert (m[0xc143],m[0xc144],m[0xc145],m[0xc146],m[0xc142],m[0xffa0])==(0x70,dim,0x90,2,0,0)
+        assert (m[0xc143],m[0xc144],m[0xc145],m[0xc146],m[0xc142],m[0xffa0])==(0x72,dim,0x90,2,0,0)
     out=cpu.run('RedrawCurrentEnemyBattlePic414Q',extra_mem={**memory(), ENEMY:1})
     assert out[4][0xc146]==1
     for pages,low in ((0x22,1),(2,3)):

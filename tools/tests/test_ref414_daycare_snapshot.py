@@ -78,7 +78,7 @@ def test_saved_native_binding_and_header_last():
 def test_save_hooks_and_high_page_guard_order():
     source=(ROOT/'engine/save.asm').read_text()
     load=source.split('LoadSAV0:',1)[1].split('LoadSAV1:',1)[0]
-    assert load.index('and $09\n\tcp $09\n\tjp z,SAVBadCheckSum')<load.index('ld de, wMainDataStart')<load.index('callba LoadDayCareAndResetDex414H')
+    assert load.index('callba RejectHighSpeciesMainSave414M')<load.index('ld de, wMainDataStart')<load.index('callba LoadDayCareAndResetDex414H')
     save=source.split('SaveSAVtoSRAM0:',1)[1].split('SaveSAVtoSRAM1:',1)[0]
-    assert save.index('ld [sSpeciesDayCareHeader414G],a')<save.index('ld de, sMainData')<save.index('ld [sMainDataCheckSum], a')<save.index('callba SealDayCareSnapshot414G')
+    assert save.index('callba BeginDayCareSave415K')<save.index('ld de, sMainData')<save.index('ld [sMainDataCheckSum], a')<save.index('callba PublishDayCareSave415K')
     assert 'sSpeciesCurrentBoxHeader414F:: ds 4\nsSpeciesDayCareHeader414G:: ds 4' in (ROOT/'sram.asm').read_text()

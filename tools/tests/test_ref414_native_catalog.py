@@ -33,7 +33,7 @@ def transpose(data,w=6,h=6):
     return b''.join(data[(y*w+x)*16:(y*w+x+1)*16] for x in range(w) for y in range(h))
 
 def test_source_asset_contract_and_native_record_fields():
-    text=DATA.read_text(); assert set(CONTRACT['species'])=={'snubbull','granbull'}
+    text=DATA.read_text(); pictures=(ROOT/'data/species_native_pictures_416c.asm').read_text(); assert set(CONTRACT['species'])=={'snubbull','granbull'}
     tm=re.findall(r'^\s*db\s+(\w+)',(ROOT/'data/tms.asm').read_text(),re.M)
     tutor=re.findall(r'^\s*db\s+(\w+)',(ROOT/'data/move_tutors.asm').read_text(),re.M)
     for name,m in CONTRACT['species'].items():
@@ -55,11 +55,11 @@ def test_source_asset_contract_and_native_record_fields():
             assert im.mode=='L' and im.size==(48,48)
             assert set(im.tobytes())=={0,85,170,255}
             assert sha(im.tobytes())==record['pixel_sha256'] and sha(p.read_bytes())==record['png_sha256']
-            assert f'INCBIN "{record["dest"][:-4]}.pic"' in text
+            assert f'INCBIN "{record["dest"][:-4]}.pic"' in pictures
             assert len(planar2bpp(im))==576
-        learn=text.split(stem+'NativeMoves414K::',1)[1].split(stem+'Front414K::',1)[0]
+        learn, terminator, _=text.split(stem+'NativeMoves414K::',1)[1].partition('    db 0\n')
         assert re.findall(r'^\s*dw (\w+)',learn,re.M)==['TACKLE','TAIL_WHIP','BITE','LICK','ROAR','RAGE','TAKE_DOWN']
-        assert 'db 0' in learn and 'OUTRAGE' not in learn and 'SCARY_FACE' not in learn and 'CHARM' not in learn
+        assert terminator and 'OUTRAGE' not in learn and 'SCARY_FACE' not in learn and 'CHARM' not in learn
     assert 'NUM_POKEMON    EQU 208' in (ROOT/'constants/pokedex_constants.asm').read_text()
     assert 'INCLUDE "engine/species_native_catalog_414k.asm"' in (ROOT/'main.asm').read_text()
 
@@ -90,16 +90,19 @@ def test_full_identity_native_and_pic_lookup():
     source=CODE.read_text().split('StagedSnubbullNativeRow414K::',1)[0]
     pic=CODE.read_text().split('StagedSpeciesFrontLocation414K::',1)[1].split('INCLUDE',1)[0]
     cpu=MetadataCPU(ROOT,source+'\nStagedSpeciesFrontLocation414K::'+pic)
-    cpu.vals.update({'LOW(STAGED_SNUBBULL_414J)':1,'LOW(STAGED_GRANBULL_414J)':2,
-        'BANK(StagedSnubbullNativeRow414K)':0x70,'wMonHSpriteDim - wMonHeader':10,'wMonHBackSprite - wMonHeader':13})
+    cpu.vals.update({'STAGED_SPECIES_COUNT_414J': 2, 'LOW(STAGED_SNUBBULL_414J)':1,'LOW(STAGED_GRANBULL_414J)':2,
+        'BANK(StagedSnubbullNativeRow414K)':0x70,'wMonHSpriteDim - wMonHeader':10,'wMonHBackSprite - wMonHeader':13,
+        'wMonHPicBank - wMonHeader':27,'StagedLowNativeRows416B':0x5010})
     mem={}; expected={}
-    for i,name in enumerate(('Snubbull','Granbull')):
+    for i,name in enumerate(('Snubbull','Granbull','Chikorita')):
         row=0x5000+8*i; header=0x5100+0x100*i; fields=[header,header+32,header+64,header+80]
         cpu.vals['Staged'+name+'NativeRow414K']=row
         mem.update(enumerate(b''.join(v.to_bytes(2,'little') for v in fields),row))
         front,back=0x6400+0x400*i,0x6600+0x400*i
         mem.update(enumerate(bytes(10)+b'\x66'+front.to_bytes(2,'little')+back.to_bytes(2,'little'),header))
-        expected[257+i]=(fields,front,back)
+        bank=0x72
+        mem[header+27]=bank
+        expected[209 if i==2 else 257+i]=(fields,front,back,bank)
     for identity in list(range(512))+[0x201,0x202,0xffff]:
         for sel in range(4):
             got=cpu.run('ResolveStagedNativeCatalog414K',de=identity,a=sel,extra_mem=mem)
@@ -107,7 +110,7 @@ def test_full_identity_native_and_pic_lookup():
             assert (got[0],got[1],got[3])==want
         for facing,method in enumerate(('StagedSpeciesFrontLocation414K','StagedSpeciesBackLocation414K')):
             trace=[];got=cpu.run(method,de=identity,extra_mem=mem,write_trace=trace)
-            want=(expected[identity][facing+1],0x6670,False) if identity in expected else (0,0,True)
+            want=(expected[identity][facing+1],0x6600|expected[identity][3],False) if identity in expected else (0,0,True)
             assert (got[0],got[1],got[3])==want
             assert not trace
     for sel in range(4,256):
@@ -117,14 +120,39 @@ def test_full_identity_native_and_pic_lookup():
 def test_preview_gated_and_uses_full_picture_pointer():
     code=CODE.read_text(); test=code.split('IF DEF(BATTLE_TEST_BUILD)',1)[1]
     menu=(ROOT/'engine/menu/pokedex.asm').read_text()
-    assert 'IF DEF(BATTLE_TEST_BUILD)\n\tcallba StagedDexSelectShortcut414K\n\tjr c,.reloadListAfterPreview\nELSE' in menu
+    assert 'IF DEF(BATTLE_TEST_BUILD)\n\tldh a,[hJoyHeld]\n\tand SELECT | START\n\tcp SELECT | START\n\tjr nz,.normalCry\n\tcallba StagedDexSelectShortcut414K' in menu
+    assert 'call NationalDexSelectedLegacy414S' not in test
     assert 'and SELECT | START\n    cp SELECT | START' in test
     assert 'call StagedSpeciesFrontLocation414K' in test and 'call StagedSpeciesBackLocation414K' in test
-    assert 'call UncompressSpriteData' in test and 'call LoadUncompressedSpriteData' in test
+    assert 'call LoadResolvedNativePicture415S' in test
+    helper=code.split('LoadResolvedNativePicture415S::',1)[1].split('INCLUDE',1)[0]
+    assert 'call UncompressSpriteData' in helper and 'jp LoadUncompressedSpriteData' in helper
     assert 'call LoadStagedSpeciesCryParams414J' in test and 'callba PlayCry_' in test
     for forbidden in ('GetMonHeader','LoadFrontSpriteByMonIndex','AddPartyMon','CandidateExtraSpeciesDexAction','CommitPartySpeciesSnapshot','[wMonHeader]','[wcf91]'):
         assert forbidden not in test
-    assert 'ld a,e\n    and 2\n    srl a\n    inc a\n    ld e,a\n    ld d,1' in CODE.read_text()
+    assert 'push bc\n    call ResolveStagedPreviewPage414L\n    pop bc\n    ret' in test
+    runtime=(ROOT/'engine/species_native_runtime_414l.asm').read_text()
+    assert 'and 2\n    srl a\n    inc a\n    ld e,a\n    ld d,1' in runtime
     # Actual consumer whitelist: no new high-page table entry in any active registration table.
     for p in ('data/base_stats.asm','constants/pokemon_constants.asm','constants/pokedex_constants.asm'):
         assert 'StagedSnubbull' not in (ROOT/p).read_text()
+
+
+def test_dense_native_catalog_future_rows_and_page_bounds():
+    source=CODE.read_text().split('StagedSnubbullNativeRow414K::',1)[0]
+    cpu=MetadataCPU(ROOT,source)
+    cpu.vals.update({'LOW(STAGED_SNUBBULL_414J)':1,'STAGED_SPECIES_COUNT_414J':24,
+        'BANK(StagedSnubbullNativeRow414K)':0x70,'StagedSnubbullNativeRow414K':0x5000})
+    mem={}
+    for i in range(24):
+        for field in range(4):
+            addr=0x6000+i*16+field*2
+            mem.update(enumerate(addr.to_bytes(2,'little'),0x5000+i*8+field*2))
+    for identity in range(0x100,0x11a):
+        for field in range(4):
+            trace=[]
+            out=cpu.run('ResolveStagedNativeCatalog414K',de=identity,a=field,extra_mem=mem,write_trace=trace)
+            want=(0x6000+(identity-0x101)*16+field*2,0x70,False) if 0x101<=identity<=0x118 else (0,0,True)
+            assert (out[0],out[1],out[3])==want and not trace
+    for identity in (1,24,0x201,0xffff):
+        assert cpu.run('ResolveStagedNativeCatalog414K',de=identity,a=0,extra_mem=mem)[3]
