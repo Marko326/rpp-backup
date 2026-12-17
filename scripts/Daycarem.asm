@@ -49,13 +49,12 @@ DayCareMText1:
 	call RemovePokemon
 	ld hl, DayCareWillLookAfterMonText
 	call PrintText
-	ld a, [wcf91]
-	call PlayCry
+	callba PlayDayCareDepositCry415K
 	ld hl, DayCareComeSeeMeInAWhileText
 	jp .done
 
 .daycareInUse
-	callba CheckLiveDayCareForLegacy414N
+	callba CheckRegisteredDayCare415K
 	ld hl, DayCareAllRightThenText
 	jp c, .done
 	xor a
@@ -64,7 +63,7 @@ DayCareMText1:
 	ld a, DAYCARE_DATA
 	ld [wMonDataLocation], a
 	call LoadMonData
-	callab CalcLevelFromExperience
+	callab CalcLevelFromExperienceWithHeader414O
 	ld a, d
 	cp MAX_LEVEL
 	jr c, .skipCalcExp
@@ -172,7 +171,7 @@ DayCareMText1:
 	ld a, 1
 	ld [wLearningMovesFromDayCare], a
 	; FORM-5.21.00: stored registered forms learn from their descriptor learnset.
-	callba RegionalFormTryWriteStoredMonMoves
+	callba TryDayCareReturnMoves415K
 	jr c,.regionalMovesReady
 	predef WriteMonMoves
 .regionalMovesReady
@@ -194,8 +193,7 @@ DayCareMText1:
 	ld a, [hl]
 	ld [de], a
 
-	ld a, [wcf91]
-	call PlayCry
+	callba PlayDayCareReturnCry415K
 	ld hl, DayCareGotMonBackText
 	jr .done
 

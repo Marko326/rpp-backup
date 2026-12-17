@@ -2,6 +2,8 @@
 ; $03/$04. The EV_ITEM layout is item, minimum level, target species.
 
 EvolutionStoneGetMinimumLevel::
+	callba RejectHighStoneEvolution415I
+	ret c
 	; Registered regional forms own their evolution table. Carry from the bank-$34
 	; helper says the instance was handled; E is 0 or the matching minimum level.
 	callba RegionalFormGetEvolutionStoneMinimumLevel

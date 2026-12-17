@@ -116,7 +116,7 @@ TryDoWildEncounter:
 	ld e,a
 	ld a,[wCurMap]
 	ld d,a
-	callba RegionalFormStageWildEncounter
+	callba StageWildSpecies415F
 	xor a
 	ret
 

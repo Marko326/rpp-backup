@@ -27,13 +27,8 @@ CableClub_DoBattleOrTrade:
 
 ; This is called after completing a trade.
 CableClub_DoBattleOrTradeAgain:
-	ld hl, wSerialPlayerDataBlock
-	ld a, SERIAL_PREAMBLE_BYTE
-	ld b, 6
-.writePlayerDataBlockPreambleLoop
-	ld [hli], a
-	dec b
-	jr nz, .writePlayerDataBlockPreambleLoop
+	callba PrepareLegacyLinkTransfer415J
+	ret c ; reject before serializing any native party bytes
 	ld hl, wSerialRandomNumberListBlock
 	ld a, SERIAL_PREAMBLE_BYTE
 	ld b, 7

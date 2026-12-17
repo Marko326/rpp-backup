@@ -761,7 +761,7 @@ LegacyNationalRowToSpeciesTable414S::
     db MUNCHLAX ; row 206, No. 271
     db ZIGZAGOON ; row 207, No. 272
     db LINOONE ; row 208, No. 273
-ASSERT @ - LegacyNationalRowToSpeciesTable414S == NUM_POKEMON
+ASSERT @ - LegacyNationalRowToSpeciesTable414S == SPECIES_IDENTITY_LEGACY_COUNT
 LegacySpeciesToNationalRowTable414S::
     db 1 ; BULBASAUR
     db 2 ; IVYSAUR
@@ -971,4 +971,4 @@ LegacySpeciesToNationalRowTable414S::
     db 207 ; ZIGZAGOON
     db 208 ; LINOONE
     db 186 ; HO_OH
-ASSERT @ - LegacySpeciesToNationalRowTable414S == NUM_POKEMON
+ASSERT @ - LegacySpeciesToNationalRowTable414S == SPECIES_IDENTITY_LEGACY_COUNT

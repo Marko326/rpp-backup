@@ -10,6 +10,11 @@ SpeciesPartyAdmissionStart414R::
 ; No caller is enabled in this version. The existing AddPartyMon stays low-only.
 TryAppendStagedPartyMon414R::
     push af
+    ; Publication still writes a high-page sidecar. A valid low-page native
+    ; scratch record is not permission to publish it into the live roster.
+    ld a,d
+    cp 1
+    jr nz,.badPage
     push de
     push bc
     call CheckStagedPartyAppend414R
@@ -21,6 +26,16 @@ TryAppendStagedPartyMon414R::
     ret c
     call GetStagedSpeciesName414P
     ret c
+    jp PublishPreparedStagedParty415E
+.badStack
+    pop bc
+    pop de
+.badPage
+    pop af
+    scf
+    ret
+
+PublishPreparedStagedParty415E::
     ; From this point on all fallible checks are complete. Copy native record,
     ; OT and name, then list/sidecar, publish the count as the last write.
     ld a,[wPartyCount]
@@ -65,12 +80,6 @@ TryAppendStagedPartyMon414R::
     inc [hl]
     and a
     ret
-.badStack
-    pop bc
-    pop de
-    pop af
-    scf
-    ret
 
 ; Check full active roster (including mixed-page identities), count and exact
 ; terminator. Empty roster allowed; full/invalid roster never written.
@@ -103,10 +112,7 @@ CheckStagedPartyAppend414R::
     ret z
     dec a
     push af
-    ld b,0
-    ld de,wPartyCount
-    ld hl,wExtendedPartyMoveFlags
-    call ReadPreparedRosterSpecies414N
+    call ReadPreparedPartySpecies415T
     jr c,.badSlot
     pop af
     jr .loop

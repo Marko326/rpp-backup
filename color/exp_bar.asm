@@ -114,30 +114,18 @@ CalcEXPBarPixelLength:
 	jr z, .isBattleScreen
 	; FORM-5.62.13: Summary/Status owns a concrete loaded instance. Its growth
 	; rate must come from the same Species + stored-form marker as its other data.
-	callba RegionalFormLoadLoadedMonHeader
-	jr .headerReady
+	callba LoadSummaryExperienceHeader415A
+	jr .checkHeader
 
 .isBattleScreen
-	; get the base exp needed for the current level
-	ld a, [wPlayerBattleStatus3]
-	bit Transformed, a ; transformed mons still earn EXP on their original growth curve
-	jr z, .activeBattleMon
-	; Resolve the original party instance directly: Transform can change the
-	; battle Species, but must not change which stored mon owns the EXP curve.
-	ld hl, wPartyMon1
-	call BattleMonPartyAttr
-	ld a, [hl]
-	ld d, a
-	ld [wd0b5], a
-	ld bc, wPartyMon1CatchRate - wPartyMon1Species
-	add hl, bc
-	ld a, [hl]
-	ld e, a
-	call GetMonHeader
-	callba RegionalFormApplySpeciesMarkerHeader
-	jr .headerReady
-.activeBattleMon
-	callba RegionalFormLoadBattleMonHeader
+	; Original party identity owns growth even after Transform.
+	callba LoadBattleExperienceHeader415A
+.checkHeader
+	jr nc,.headerReady
+	; Never compute a bar from a stale low-page header on rejected high data.
+	xor a
+	ld [H_QUOTIENT + 3],a
+	ret
 .headerReady
 	ld a, [wBattleMonLevel]
 	ld d, a

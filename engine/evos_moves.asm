@@ -41,6 +41,8 @@ Evolution_PartyMonLoop: ; loop over party mons
 	ld a, c
 	and a ; is the mon's bit set?
 	jp z, Evolution_PartyMonLoop ; if not, go to the next mon
+	callba TryHighPartyEvolution415I
+	jp c, Evolution_PartyMonLoop
 	ld a, [wcf91]
 	push af
 	xor a ; PLAYER_PARTY_DATA
@@ -658,7 +660,7 @@ PrepareRelearnableMoveList:
 	ld hl, wExtendedNPCListMoveOrdinals
 	ld bc, MOVE_RELEARNER_MAX_MOVES
 	call FillMemory
-	callba RegionalFormPrepareRelearnableMoveList
+	callba PrepareIdentityRelearnList415L
 	ret c
 	ld a, [wWhichPokemon]
 	ld c, a
@@ -685,29 +687,17 @@ PrepareRelearnableMoveList:
 	call AddNTimes
 	ld a, [hl]
 	ld [wBuffer],a
-	; Get pointer to mon's currently-known moves.
-	ld a, [wWhichPokemon]
-	ld hl, wPartyMon1Moves
-	ld bc, wPartyMon2 - wPartyMon1
-	call AddNTimes
-	ld d, h
-	ld e, l
-	; MOVE-5.62.169: the learnset cursor was ALREADY pushed before loading the
-	; party move pointer. Only DE needs temporary protection here.
-	; A second push hl left an extra word on the stack, so the final ret
-	; jumped into packed learnset data instead of returning to the NPC.
-	push de
-	ld a, [wWhichPokemon]
-	ld e, a
-	ld d, 0
-	ld hl, wExtendedPartyMoveFlags
-	add hl, de
-	ld a, [hl]
-	ld [wExtendedMoveFlagsScratch], a
-	pop de
+	; Cache the selected mon's four ordinary/extended slot identity bits.
+	ld a,[wWhichPokemon]
+	ld e,a
+	ld d,0
+	ld hl,wExtendedPartyMoveFlags
+	add hl,de
+	ld a,[hl]
+	ld [wExtendedMoveFlagsScratch],a
 	pop hl
 	xor a
-	ld [wRelearnableMoves],a ; running output count
+	ld [wRelearnableMoves],a
 	ld b,0 ; previous absolute learn level
 	ld c,0 ; packed iterator state
 .loop
@@ -716,51 +706,13 @@ PrepareRelearnableMoveList:
 	push af ; current move ID
 	ld a,[wBuffer]
 	cp b
-	jr c,.pastCurrentLevel ; sorted learnset: no later move can qualify
+	jr c,.pastCurrentLevel
 	pop af
-	push hl
-	push bc ; preserve packed iterator state
-	ld b,a ; move ID
-	; Check if move is already known by our mon.
-	push de
-	ld a, [wExtendedMoveFlagsScratch]
-	ld [wExtendedActiveMoveOrdinal], a ; synchronous NPC-only bit iterator
-	ld c, NUM_MOVES
-.knowsMoveLoop
-	ld a,[de]
-	inc de
-	cp b
-	jr nz, .nextKnownSlot
-	ld a, [wExtendedActiveMoveOrdinal]
-	and 1
-	jr z, .knowsMove ; same old-table identity, not an expanded slot
-.nextKnownSlot
-	ld a, [wExtendedActiveMoveOrdinal]
-	srl a
-	ld [wExtendedActiveMoveOrdinal], a
-	dec c
-	jr nz,.knowsMoveLoop
-	pop de
-
-	; MOVE-5.62.171: bound the *ordinary* learnset too; it previously
-	; appended without checking the fixed 8-row WRAM scratch and could
-	; overwrite unrelated state before extended candidates were considered.
-	ld a, [wRelearnableMoves]
-	cp MOVE_RELEARNER_MAX_MOVES
-	jr nc, .nextEntry
-	ld c,a
-	ld a,b
-	ld b,0
-	ld hl,wRelearnableMoves + 1
-	add hl,bc
-	ld [hl],a
-	ld hl,wRelearnableMoves
-	inc [hl]
-	jr .nextEntry
-
-.knowsMove
-	pop de
-.nextEntry
+	push hl ; ROM cursor is only valid after the caller's bank is restored
+	push bc ; packed iterator state
+	ld d,a
+	ld e,0 ; preserve historical duplicate-row behavior
+	callba AppendOrdinaryRelearnCandidate415Q
 	pop bc
 	pop hl
 	jr .loop

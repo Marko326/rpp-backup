@@ -20,8 +20,7 @@ ImposterOnPlayerSendOut:
 	; lead's SendOutMon; never attempt this from EnemySendOutFirstMon.
 	call .enemyLead
 .player
-	ld a, [wBattleMonSpecies2]
-	cp DITTO
+	callba IsOriginalPlayerDitto415G
 	ret nz
 	ld a, [wEnemyMonHP]
 	ld b, a
@@ -38,8 +37,7 @@ ImposterOnPlayerSendOut:
 	callba ImposterTransformEffect_
 	jp SaveScreenTilesToBuffer1
 .enemyLead
-	ld a, [wEnemyMonSpecies2]
-	cp DITTO
+	callba IsOriginalEnemyDitto415G
 	ret nz
 	ld a, [wBattleMonHP]
 	ld b, a
@@ -63,15 +61,13 @@ ImposterOnEnemySendOut:
 	bit 0, [hl]
 	jr z, .enemy
 	res 0, [hl]
-	ld a, [wBattleMonSpecies2]
-	cp DITTO
+	callba IsOriginalPlayerDitto415G
 	jr nz, .enemy
 	ld e, 0
 	callba ImposterTransformEffect_
 	call SaveScreenTilesToBuffer1
 .enemy
-	ld a, [wEnemyMonSpecies2]
-	cp DITTO
+	callba IsOriginalEnemyDitto415G
 	ret nz
 	ld a, [wBattleMonHP]
 	ld b, a

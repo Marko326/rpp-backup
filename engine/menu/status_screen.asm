@@ -344,11 +344,8 @@ StatusScreen_DrawPage1:
 	ld a, [wMonHIndex]
 	ld [wd11e], a
 	ld [wd0b5], a
-	predef IndexToPokedex
-	coord hl, 3, 7
-	ld de, wd11e
-	lb bc, LEADING_ZEROES | 1, 3
-	call PrintNumber ; Pokémon no.
+	coord de, 3, 7
+	callba PrintSummaryNationalNumber415A ; display only; native index unchanged
 	coord hl, 11, 10
 	predef PrintMonType
 	; FORM-5.21.00: stock PrintMonType only knows species. If this individual has
@@ -486,7 +483,7 @@ PrintShinySymbol:
 PrintGenderStatusScreen: ; called on status screen
 	; get gender
 	ld de, wLoadedMonDVs
-	callba GetMonGender
+	callba GetSummaryGender415G
 	ld a, [wGenderTemp]
 	and a
 	jr z, .noGender

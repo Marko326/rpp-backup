@@ -16,7 +16,7 @@ CheckSavedDayCareLowPage414G::
     ld a,[sMainData + (wDayCareMon - wMainDataStart)]
     and a
     jr z,.bad
-    cp NUM_POKEMON + 1
+    cp SPECIES_IDENTITY_LEGACY_COUNT + 1
     jr nc,.bad
     ld a,[sMainData + (wDayCareInUse - wMainDataStart)]
     call DecodePackedDayCareSidecar414G

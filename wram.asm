@@ -458,8 +458,8 @@ wStartMenuSavedMenuItem:: ; cc32
 	ds 1
 
 wPokedexSavedSelection:: ; cc33
-; Session-only Pokédex selection as a 1-based Pokédex number. 0 means no saved
-; selection yet. It is outside wMainData, so it never enters .sav.
+; REF-415X: session-only validity latch for wNationalDexSaved415X (bank 3).
+; MainMenu resets it to zero. It is outside wMainData and never enters .sav.
 	ds 1
 
 wMenuJoypadPollCount:: ; cc34
@@ -2377,6 +2377,7 @@ wSavedTilesetType:: ; d0d7
 
 ; REF-414O: use one existing padding byte. Not saved; reset at battle init.
 ; bits 0/1: active player/enemy page; 2/3: original pages; 4/5: invalid context.
+; bit 6: one-shot pending random-wild high page, consumed before enemy stats.
 wBattleSpeciesPages414O:: ds 1
 	ds 1
 
@@ -4236,3 +4237,10 @@ wChannelSelectorSwitches:: ds 8
 SECTION "Species Dex Extension 414H", WRAMX[$d000], BANK[3]
 wSpeciesDexExtraOwned414H:: ds SPECIES_DEX_EXTRA_BYTES_414H
 wSpeciesDexExtraSeen414H:: ds SPECIES_DEX_EXTRA_BYTES_414H
+
+; REF-415X: CGB-only volatile list state, outside all save ranges.
+; wPokedexSavedSelection is the existing title-reset validity latch.
+wNationalDexScroll415X:: ds 2
+wNationalDexMax415X:: ds 2
+wNationalDexSaved415X:: ds 2
+wNativeDexView415X:: ds 2

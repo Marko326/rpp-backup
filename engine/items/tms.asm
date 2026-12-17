@@ -2,11 +2,9 @@
 ; INPUT: wSelectedMachineIndex = 1..55 (TM01..TM50/HM01..HM05)
 ;        wMoveNum = move taught by that machine (kept for the teaching flow)
 CanLearnTM:
-	ld a, [wcf91]
-	ld [wd0b5], a
-	; FORM-5.21.00: TM compatibility comes from the selected individual's
-	; descriptor header when it is a registered regional form.
-	callba RegionalFormLoadPartyMonHeader
+	; Resolve the selected full identity, not the temporary species byte.
+	callba LoadRegisteredTMHeader415M
+	jp c, CannotLearnMachine415M
 	ld hl, wMonHLearnset
 	; OPT-5.28.00: test the real machine slot directly. The old move->first
 	; matching machine lookup was ambiguous when two TMs/HMs taught one move.
@@ -36,12 +34,8 @@ INCLUDE "data/tms.asm"
 
 ; tests if mon [wcf91] can learn move [wMoveNum]
 CanLearnTutor:
-	ld a, [wcf91]
-	ld [wd0b5], a
-	; FORM-5.21.00: tutor compatibility uses the same full descriptor header.
-	callba RegionalFormLoadPartyMonHeader
-	ld hl, wMonHMoves
-	push hl
+	callba LoadRegisteredTutorHeader415M
+	jr c, CannotLearnTutor415M
 	ld a, [wMoveNum]
 	ld b, a
 	ld c, $0
@@ -51,13 +45,22 @@ CanLearnTutor:
 	cp b
 	jr z, .TutorFoundLoop
 	inc c
-	jr .findTutorLoop
+	bit 5,c ; table has exactly 32 entries
+	jr z,.findTutorLoop
+	jr CannotLearnTutor415M
 .TutorFoundLoop
-	pop hl
+	ld hl,wMonHMoves
 	ld b, FLAG_TEST
 	predef FlagActionPredef
 	ld a, c
 	ld [wTempMoveID], a ; bc is not preserved when called from another bank
+	ret
+
+CannotLearnTutor415M:
+	xor a
+	ld [wTempMoveID],a ; far tutor callers cannot rely on C surviving Bankswitch
+CannotLearnMachine415M:
+	ld c,0
 	ret
 
 ; converts Move Tutor number in wd11e into move number
@@ -73,6 +76,7 @@ TutorToMove:
 	ret
 
 INCLUDE "data/move_tutors.asm"
+ASSERT @ - MoveTutorMoves == 32
 
 ; MoveDex 查询技能的固定教学来源。
 ; INPUT:  wd11e = move ID

@@ -1,6 +1,7 @@
 ; MOVE-5.62.169: Bill's PC and switch-box identity sidecars.
 ; The stock one-byte move slots and saved Party/Box structures are unchanged.
-; Each current/stored box slot owns a nibble mask (four extended move flags).
+; Each slot owns four move flags and the ninth species bit.
+; 415D: active-box edits use a separate live record; save publishes it.
 ; Never call in an interrupt or from a context with SRAM already banked.
 ; Internal 414F: relocated to $70; SaveSAV bank retains direct-call trampolines.
 ;
@@ -32,13 +33,16 @@ ExtendedPCDisableSRAM:
 ; Bank 1 enabled. Validate twenty low-nibble bytes and their xor checksum.
 ; If this record is absent or corrupt, initialize zero masks in-place.
 EnsureExtendedCurrentBoxFlags:
-	ld a, [sExtendedCurrentBoxMagic0]
+	; Never initialize/erase a recognized high-format live sidecar.
+	call IsHighLiveCurrentBox415D
+	ret c
+	ld a, [sLiveCurrentBoxMagic0415D]
 	cp EXT_BOX_MAGIC_0
 	jr nz, .clear
-	ld a, [sExtendedCurrentBoxMagic1]
+	ld a, [sLiveCurrentBoxMagic1415D]
 	cp EXT_BOX_MAGIC_1
 	jr nz, .clear
-	ld hl, sExtendedCurrentBoxMoveFlags
+	ld hl, sLiveCurrentBoxMoveFlags415D
 	ld b, MONS_PER_BOX
 	ld c, EXT_BOX_SEED
 .loop
@@ -51,11 +55,13 @@ EnsureExtendedCurrentBoxFlags:
 	ld c, a
 	dec b
 	jr nz, .loop
-	ld a, [sExtendedCurrentBoxChecksum]
+	ld a, [sLiveCurrentBoxChecksum415D]
 	cp c
-	ret z
+	jr nz, .clear
+	and a
+	ret
 .clear
-	ld hl, sExtendedCurrentBoxMoveFlags
+	ld hl, sLiveCurrentBoxMoveFlags415D
 	ld bc, MONS_PER_BOX
 	xor a
 	call FillMemory
@@ -63,34 +69,12 @@ EnsureExtendedCurrentBoxFlags:
 
 ; Bank 1 enabled. Signature is written after the data/checksum.
 FinalizeExtendedCurrentBoxFlags:
-	xor a
-	ld [sSpeciesCurrentBoxHeader414F], a
-	ld [sExtendedCurrentBoxMagic0], a
-	ld [sExtendedCurrentBoxMagic1], a
-	ld hl, sExtendedCurrentBoxMoveFlags
-	ld b, MONS_PER_BOX
-	ld c, EXT_BOX_SEED
-.loop
-	ld a, [hli]
-	and MON_SIDECAR_MOVE_MASK
-	dec hl
-	ld [hli], a
-	xor c
-	ld c, a
-	dec b
-	jr nz, .loop
-	ld a, c
-	ld [sExtendedCurrentBoxChecksum], a
-	ld a, EXT_BOX_MAGIC_1
-	ld [sExtendedCurrentBoxMagic1], a
-	ld a, EXT_BOX_MAGIC_0
-	ld [sExtendedCurrentBoxMagic0], a
-	ret
+	jp FinalizeLiveBoxFlags415D
 
 ; Called once on a new game; prior SRAM content must not leak identities.
 ResetExtendedCurrentBoxFlags::
 	call ExtendedPCEnableBank1
-	ld hl, sExtendedCurrentBoxMoveFlags
+	ld hl, sLiveCurrentBoxMoveFlags415D
 	ld bc, MONS_PER_BOX
 	xor a
 	call FillMemory
@@ -100,7 +84,8 @@ ResetExtendedCurrentBoxFlags::
 ; Called after a successful PARTY_TO_BOX MoveMon (before RemovePokemon).
 ExtendedPCDepositFlag::
 	call ExtendedPCEnableBank1
-	call EnsureExtendedCurrentBoxFlags
+	call PrepareLiveBoxMutation415D
+	jp c, CloseBoxPersistence415B
 	ld a, [wWhichPokemon]
 	ld e, a
 	ld d, 0
@@ -111,22 +96,23 @@ ExtendedPCDepositFlag::
 	ld a, [wNumInBox]
 	dec a
 	ld e, a
-	ld hl, sExtendedCurrentBoxMoveFlags
+	ld hl, sLiveCurrentBoxMoveFlags415D
 	add hl, de
 	ld a, [wExtendedMoveFlagsScratch]
-	and MON_SIDECAR_MOVE_MASK
+	and $1f ; all four move flags and species bit
 	ld [hl], a
-	call FinalizeExtendedCurrentBoxFlags
+	call FinalizeMutatedLiveBox415D
 	jp ExtendedPCDisableSRAM
 
 ; Called after a successful BOX_TO_PARTY MoveMon (before RemovePokemon).
 ExtendedPCWithdrawFlag::
 	call ExtendedPCEnableBank1
-	call EnsureExtendedCurrentBoxFlags
+	call PrepareLiveBoxMutation415D
+	jp c, CloseBoxPersistence415B
 	ld a, [wWhichPokemon]
 	ld e, a
 	ld d, 0
-	ld hl, sExtendedCurrentBoxMoveFlags
+	ld hl, sLiveCurrentBoxMoveFlags415D
 	add hl, de
 	ld a, [hl]
 	ld [wExtendedMoveFlagsScratch], a
@@ -136,7 +122,7 @@ ExtendedPCWithdrawFlag::
 	ld hl, wExtendedPartyMoveFlags
 	add hl, de
 	ld a, [wExtendedMoveFlagsScratch]
-	and MON_SIDECAR_MOVE_MASK
+	and $1f ; all four move flags and species bit
 	ld [hl], a
 	jp ExtendedPCDisableSRAM
 
@@ -170,11 +156,12 @@ ExtendedPCRemovePartyFlag::
 ; Called after Box removal, including release. No stale mask follows a new mon.
 ExtendedPCRemoveBoxFlag::
 	call ExtendedPCEnableBank1
-	call EnsureExtendedCurrentBoxFlags
+	call PrepareLiveBoxMutation415D
+	jp c, CloseBoxPersistence415B
 	ld a, [wWhichPokemon]
 	ld e, a
 	ld d, 0
-	ld hl, sExtendedCurrentBoxMoveFlags
+	ld hl, sLiveCurrentBoxMoveFlags415D
 	add hl, de
 	ld a, e
 	cp MONS_PER_BOX - 1
@@ -194,7 +181,7 @@ ExtendedPCRemoveBoxFlag::
 .last
 	xor a
 	ld [hl], a
-	call FinalizeExtendedCurrentBoxFlags
+	call FinalizeMutatedLiveBox415D
 	jp ExtendedPCDisableSRAM
 
 ; Current box index to bank 2/3 + a 23-byte optional sidecar record.
@@ -278,6 +265,8 @@ ValidateExtendedStoredBox:
 ; Called only after the old box's original data was copied to SRAM.
 SaveExtendedCurrentBoxToStoredBox414F::
 	call ExtendedPCEnableBank1
+	call IsHighLiveCurrentBox415D
+	jp c, SaveHighCurrentBoxToStored415B
 	call EnsureExtendedCurrentBoxFlags
 	call GetExtendedStoredBoxLocation
 	ld a, b
@@ -289,7 +278,7 @@ SaveExtendedCurrentBoxToStoredBox414F::
 	ld [hli], a
 	ld [hl], a
 	pop hl
-	ld de, sExtendedCurrentBoxMoveFlags
+	ld de, sLiveCurrentBoxMoveFlags415D
 	ld c, MONS_PER_BOX
 .copy
 	ld a, 1
@@ -330,6 +319,11 @@ LoadExtendedStoredBoxToCurrentBox414F::
 	call GetExtendedStoredBoxLocation
 	ld a, b
 	ld [MBC1SRamBank], a
+	ld a,[wCurrentBoxNum]
+	and $7f
+	call IsHighStoredBoxAt415B
+	jp c, LoadHighStoredBoxToCurrent415B
+	call GetExtendedStoredBoxLocation
 	push bc
 	call ValidateExtendedStoredBox
 	pop bc
@@ -344,7 +338,7 @@ LoadExtendedStoredBoxToCurrentBox414F::
 	jr c, .legacy
 	ld d, h
 	ld e, l
-	ld hl, sExtendedCurrentBoxMoveFlags
+	ld hl, sLiveCurrentBoxMoveFlags415D
 	ld c, MONS_PER_BOX
 .copySnapshot
 	ld a, b
@@ -362,7 +356,7 @@ LoadExtendedStoredBoxToCurrentBox414F::
 	jr .finish
 .legacy
 	; DE is the original legacy flag pointer popped above.
-	ld hl, sExtendedCurrentBoxMoveFlags
+	ld hl, sLiveCurrentBoxMoveFlags415D
 	ld c, MONS_PER_BOX
 .copy
 	ld a, b
@@ -381,7 +375,7 @@ LoadExtendedStoredBoxToCurrentBox414F::
 	call InvalidateStoredBoxSnapshot414F
 	ld a, 1
 	ld [MBC1SRamBank], a
-	ld hl, sExtendedCurrentBoxMoveFlags
+	ld hl, sLiveCurrentBoxMoveFlags415D
 	ld bc, MONS_PER_BOX
 	xor a
 	call FillMemory
@@ -394,16 +388,23 @@ LoadExtendedStoredBoxToCurrentBox414F::
 ReadExtendedCurrentBoxStatusMask::
 	call ExtendedPCEnableBank1
 	call EnsureExtendedCurrentBoxFlags
+	jr c, .high
 	ld a, [wWhichPokemon]
 	cp MONS_PER_BOX
 	jr nc, .bad
 	ld e, a
 	ld d, 0
-	ld hl, sExtendedCurrentBoxMoveFlags
+	ld hl, sLiveCurrentBoxMoveFlags415D
 	add hl, de
 	ld a, [hl]
+.mask
 	and MON_SIDECAR_MOVE_MASK
 	jr .write
+.high
+	call ReadLoadedBoxPageSelected415C
+	jr c, .bad
+	ld a,c
+	jr .mask
 .bad
 	xor a
 .write

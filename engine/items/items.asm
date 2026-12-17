@@ -322,6 +322,8 @@ ItemUseBall:
 	jp nz,ThrowBallAtTrainerMon
 
 BallAnyway:
+	callba PreflightHighBall415E
+	jp c,ItemUseNotTime
 	ld a,[wPartyCount] ; is party full?
 	cp a,PARTY_LENGTH
 	jr nz,.canUseBall
@@ -634,23 +636,12 @@ BallAnyway:
 	pop af
 	ld [wWhichPokemon],a
 
-; Determine the message to display from the animation.
-	ld a,[wPokeBallAnimData]
-	cp a,$10
-	ld hl,ItemUseBallText00
-	jp z,.printMessage
-	cp a,$20
-	ld hl,ItemUseBallText01
-	jp z,.printMessage
-	cp a,$61
-	ld hl,ItemUseBallText02
-	jp z,.printMessage
-	cp a,$62
-	ld hl,ItemUseBallText03
-	jp z,.printMessage
-	cp a,$63
-	ld hl,ItemUseBallText04
-	jp z,.printMessage
+; Classify failed outcomes in the extension bank, preserving stock messages.
+	callba ResolveBallOutcome415E
+	jp c,.printMessage
+	; High original identity must never enter the legacy reload/dex path.
+	callba CommitHighCapture415E
+	jp c,.highHandled
 
 ; Save current HP.
 	ld hl,wEnemyMonHP
@@ -742,6 +733,9 @@ BallAnyway:
 .printTransferredToPCText
 	call PrintText
 	jr .done
+
+.highHandled
+	jpba FinishHighCapture415H ; flags and DE survive bank switch
 
 .printMessage
 	call PrintText
@@ -1604,29 +1598,13 @@ ItemUseMedicine:
 	; it hidden immediately by the Bag, adding an unnecessary LCD-off map reload.
 	ret
 .useVitamin
+	; D is the actual chosen party slot, wWhichPokemon is the Bag slot.
+	; Reject before changing level, experience, stats or consuming an item.
 	push hl
-	ld a,[hl]
-	ld [wd0b5],a
-	ld [wd11e],a
-	ld bc,wPartyMon1Level - wPartyMon1
-	add hl,bc ; hl now points to level
-	ld a,[hl] ; a = level
-	ld [wCurEnemyLVL],a ; store level
-	; FORM-5.20.05: match GetMonHeader's BC/HL preservation around the far
-	; form-aware header load. wWhichPokemon normally holds the Bag slot here,
-	; while D holds the selected Party slot; temporarily expose the Party slot so
-	; RegionalFormLoadPartyMonHeader resolves the correct stored instance.
-	ld a,[wWhichPokemon]
-	push af
-	ld a,d
-	ld [wWhichPokemon],a
-	push bc
-	push hl
-	callba RegionalFormLoadPartyMonHeader
+	callba PrepareVitaminTarget415M
 	pop hl
-	pop bc
-	pop af
-	ld [wWhichPokemon],a
+	jp c,.healingItemNoEffect
+	push hl
 	push de
 	ld a,d
 	ld hl,wPartyMonNicks

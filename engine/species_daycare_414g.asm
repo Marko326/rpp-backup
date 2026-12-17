@@ -1,6 +1,6 @@
-; REF-414G: low-page Day Care Lady transfer. The original main-save byte
-; reserves the ninth species bit (bit 3) and stores four move flags (4..7).
-; Bits 0..2 retain their occupancy meanings. No high species is enabled.
+; REF-414G/415K: Day Care Lady transfer. The original main-save byte
+; stores the ninth species bit (bit 3) and four move flags (4..7).
+; Bits 0..2 retain their occupancy meanings. Production registration is closed.
 ; Never use reserved second-parent data or change Party/Box struct lengths.
 DayCareSpeciesStart414G::
 
@@ -35,8 +35,14 @@ FinishNativeMoveMon414G::
     ld hl,wExtendedPartyMoveFlags
     add hl,de
     ld a,[hl]
-    and MON_SIDECAR_MOVE_MASK
+    and $1f ; four move bits and ninth species bit
     swap a
+    ld c,a
+    and $f0
+    bit 0,c
+    jr z,.packed
+    or $08
+.packed
     ld c,a
     ld a,[wDayCareInUse]
     and $06 ; preserve reserved Man/egg bits
@@ -55,7 +61,8 @@ FinishNativeMoveMon414G::
     ld d,0
     ld hl,wExtendedPartyMoveFlags
     add hl,de
-    call ReadDayCareMoveMask414G
+    ld a,[wDayCareInUse]
+    call DecodePackedDayCareSidecar414G
     ld [hl],a
     ld a,[wDayCareInUse]
     and $06 ; retain reserved Man/egg state, discard Lady data
@@ -67,7 +74,7 @@ FinishNativeMoveMon414G::
     ret
 
 ; Old saves written by the existing Lady script use 0/1. The upper nibble
-; is now part of the native main save; bit 3 is reserved for ninth species.
+; is now part of the native main save; bit 3 carries the ninth species bit.
 ; A=packed native state -> A=candidate sidecar; BC/DE/HL preserved.
 DecodePackedDayCareSidecar414G::
     push bc
@@ -139,7 +146,7 @@ GetDayCareReturnMaskPointer414G::
     ld hl,wExtendedPartyMoveFlags
     add hl,bc
     ld a,[hl]
-    and MON_SIDECAR_LIVE_REJECT_MASK
+    and MON_SIDECAR_RESERVED_MASK
     jr nz,.bad
     and a
     ret
@@ -209,7 +216,12 @@ ApplyGeneratedLegacyMove414G::
     and a
     jr z,.last
     ld a,[hl]
+    and MON_SIDECAR_MOVE_MASK
     srl a
+    bit MON_SIDECAR_SPECIES_BIT,[hl]
+    jr z,.shifted
+    or MON_SIDECAR_SPECIES_MASK
+.shifted
     ld [hl],a
     push hl
     push de

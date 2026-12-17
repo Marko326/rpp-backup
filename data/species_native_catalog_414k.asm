@@ -1,4 +1,4 @@
-; REF-414K: high-page native-format reference assets. No registration.
+; REF-414K/416B: staged low/high-page native-format assets. No registration.
 ; Header uses legacy 28-byte field layout, but index byte is deliberately 0.
 ; A full DE identity is mandatory; never feed this to a legacy identity consumer.
 StagedSnubbullNativeHeader414K::
@@ -44,13 +44,6 @@ StagedSnubbullNativeMoves414K::
     db 43
     dw TAKE_DOWN
     db 0
-StagedSnubbullFront414K:: INCBIN "pic/bmon/snubbull.pic"
-StagedSnubbullFrontEnd414K::
-StagedSnubbullBack414K:: INCBIN "pic/monback/snubbull.pic"
-StagedSnubbullBackEnd414K::
-ASSERT BANK(StagedSnubbullFront414K) == BANK(StagedSnubbullBack414K)
-ASSERT StagedSnubbullFrontEnd414K - StagedSnubbullFront414K <= $310
-ASSERT StagedSnubbullBackEnd414K - StagedSnubbullBack414K <= $310
 
 StagedGranbullNativeHeader414K::
     db 0 ; invalid legacy index, full identity belongs to descriptor
@@ -95,10 +88,46 @@ StagedGranbullNativeMoves414K::
     db 51
     dw TAKE_DOWN
     db 0
-StagedGranbullFront414K:: INCBIN "pic/bmon/granbull.pic"
-StagedGranbullFrontEnd414K::
-StagedGranbullBack414K:: INCBIN "pic/monback/granbull.pic"
-StagedGranbullBackEnd414K::
-ASSERT BANK(StagedGranbullFront414K) == BANK(StagedGranbullBack414K)
-ASSERT StagedGranbullFrontEnd414K - StagedGranbullFront414K <= $310
-ASSERT StagedGranbullBackEnd414K - StagedGranbullBack414K <= $310
+
+; REF-416B: first low-page native record, planned full identity 209.
+; Stats/type/growth and images from supplied Polished Crystal. Dex text is
+; explicitly provisional; name/cry in 416D reference catalog, no gameplay registration.
+StagedChikoritaNativeHeader416B::
+    db 0 ; invalid legacy index, full identity belongs to descriptor
+    db 45,49,65,45,65, GRASS,GRASS,45,64
+    INCBIN "pic/bmon/chikorita.pic",0,1
+    dw StagedChikoritaFront416B,StagedChikoritaBack416B
+    db 0,0,0,0 ; tutor flags pending
+    db 3 ; medium slow
+    db $a4,$82,$32,$80,$03,$08,$46 ; mapped TM/HM flags
+    db BANK(StagedChikoritaFront416B)
+ASSERT @ - StagedChikoritaNativeHeader416B == wMonHPicBank + 1 - wMonHeader
+StagedChikoritaPalette416B::
+    dw $7fff,$32f5,$0283,$0000
+    dw $7fff,$32fd,$01da,$0000
+ASSERT @ - StagedChikoritaPalette416B == 16
+StagedChikoritaNativeDex416B::
+    db "Leaf@"
+    db 2,11
+    dw 141
+    dw StagedChikoritaDexPending416B,StagedChikoritaDexPending416B
+StagedChikoritaDexPending416B::
+    db "Data pending.@"
+StagedChikoritaNativeMoves416B::
+    db 1
+    dw TACKLE
+    db 1
+    dw GROWL
+    db 6
+    dw RAZOR_LEAF
+    db 9
+    dw POISONPOWDER
+    db 17
+    dw REFLECT
+    db 17
+    dw LIGHT_SCREEN
+    db 34
+    dw BODY_SLAM
+    db 45
+    dw SOLARBEAM
+    db 0

@@ -46,6 +46,13 @@ sSpeciesDayCareHeader414G:: ds 4
 sSpeciesDexHeader414I:: ds 4
 sSpeciesDexBits414I:: ds SPECIES_DEX_EXTRA_BYTES_414H * 2
 
+; REF-415D: session-only current-box sidecar, rebuilt on Continue/new game.
+; Never consulted as saved data. Existing SRAM addresses and native save remain fixed.
+sLiveCurrentBoxMoveFlags415D:: ds MONS_PER_BOX
+sLiveCurrentBoxChecksum415D:: ds 1
+sLiveCurrentBoxMagic0415D:: ds 1
+sLiveCurrentBoxMagic1415D:: ds 1
+
 
 SECTION "Saved Boxes 1", SRAM, BANK[2]
 

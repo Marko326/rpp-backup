@@ -896,9 +896,12 @@ SECTION "bankF",ROMX,BANK[$F]
 INCLUDE "engine/battle/core.asm"
 
 	
-SECTION "bank10",ROMX,BANK[$10]
-
+; REF-415X: relocate the original Dex (including its bank-local entries).
+SECTION "National Dex Menu 415X", ROMX, BANK[$71]
 INCLUDE "engine/menu/pokedex.asm"
+INCLUDE "engine/menu/pokedex_window_415x.asm"
+
+SECTION "bank10",ROMX,BANK[$10]
 INCLUDE "engine/trade.asm"
 INCLUDE "engine/intro.asm"
 INCLUDE "engine/trade2.asm"
@@ -2565,6 +2568,7 @@ INCLUDE "engine/menu/summary_return_helpers.asm"
 ; FORM-5.21.00: table-driven Species + Form runtime/persistence engine.
 ; No separate Pokédex row, Seen/Owned state, numbering, or navigation is added.
 INCLUDE "engine/regional_forms.asm"
+INCLUDE "engine/relearn_common.asm"
 
 ; Pokédex Info browsing helpers and their direct-pre-evolution reverse index live
 ; outside capacity-constrained bank $10 / evolution-data bank $0E.
@@ -3297,6 +3301,26 @@ INCLUDE "engine/species_battle_display_414p.asm"
 INCLUDE "engine/species_battle_runtime_414q.asm"
 INCLUDE "engine/species_party_admission_414r.asm"
 INCLUDE "engine/species_national_dex_414s.asm"
+INCLUDE "engine/species_party_persistence_415a.asm"
+INCLUDE "engine/species_party_summary_415a.asm"
+INCLUDE "engine/species_box_persistence_415b.asm"
+INCLUDE "engine/species_live_read_415c.asm"
+INCLUDE "engine/species_live_write_415d.asm"
+INCLUDE "engine/species_capture_415e.asm"
+INCLUDE "engine/species_wild_enemy_415f.asm"
+INCLUDE "engine/species_battle_consumers_415g.asm"
+INCLUDE "engine/species_capture_ui_415h.asm"
+INCLUDE "engine/species_capture_dex_415h.asm"
+INCLUDE "engine/species_evolution_415i.asm"
+INCLUDE "engine/species_boundaries_415j.asm"
+INCLUDE "engine/species_daycare_415k.asm"
+INCLUDE "engine/species_relearn_415l.asm"
+INCLUDE "engine/species_items_415m.asm"
+INCLUDE "engine/species_national_rows_415p.asm"
+
+; REF-416B: reserve native picture payload outside the tight catalog bank.
+SECTION "Staged Native Pictures 416B", ROMX, BANK[$72]
+INCLUDE "data/species_native_pictures_416c.asm"
 
 SECTION "Menu Party Icon Graphics", ROMX, BANK[$38]
 PartyIconRuntimeAtlas:

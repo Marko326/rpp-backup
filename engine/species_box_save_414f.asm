@@ -156,6 +156,7 @@ ValidateCurrentBoxSnapshot414F::
 StoredBoxSnapshotPointers414F::
     ld a,[wCurrentBoxNum]
     and $7f
+StoredBoxSnapshotPointersForIndex415B::
     cp NUM_BOXES
     jr nc,.bad
     add a,SPECIES_RECORD_FIRST_STORED
@@ -195,6 +196,7 @@ StoredBoxSnapshotPointers414F::
 StoredBoxSnapshotHeaderPointer414F::
     ld a,[wCurrentBoxNum]
     and $7f
+StoredBoxSnapshotHeaderForIndex415B::
     cp NUM_BOXES / 2
     jr c,.index
     sub NUM_BOXES / 2
@@ -325,7 +327,7 @@ ShiftNewFrontBoxSidecar414F::
     dec a
     ld e,a
     ld d,0
-    ld hl,sExtendedCurrentBoxMoveFlags
+    ld hl,sLiveCurrentBoxMoveFlags415D
     add hl,de
     ld b,e
 .shift
@@ -368,9 +370,11 @@ RecordNewFrontBoxSidecar414F::
     ld a,[wHaltAudio]
     push af
     call ExtendedPCEnableBank1
-    call EnsureExtendedCurrentBoxFlags
+    call PrepareLiveBoxMutation415D
+    jr c,.close
     call ShiftNewFrontBoxSidecar414F
     call FinalizeExtendedCurrentBoxFlags
+.close
     call ExtendedPCDisableSRAM
     pop af
     ld [wHaltAudio],a

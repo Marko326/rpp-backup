@@ -308,6 +308,13 @@ RegionalDexDrawPokedexListBall::
 	push de
 	call RegionalDexPokedexListBallState
 	pop de
+	jr DrawResolvedDexListBall415X
+DrawOwnedDexListBall415X::
+	ld a,2
+	jr DrawResolvedDexListBall415X
+DrawEmptyDexListBall415X::
+	xor a
+DrawResolvedDexListBall415X::
 	push af
 	ld h,d
 	ld l,e

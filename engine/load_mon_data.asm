@@ -47,5 +47,5 @@ LoadMonData_:
 	ld bc, wPartyMon2 - wPartyMon1
 	call CopyData
 	; FORM-5.20.03: after the stored bytes arrive, rebuild the form-aware header.
-	callba RegionalFormLoadLoadedMonHeader
+	callba LoadSelectedMonHeader415C
 	ret

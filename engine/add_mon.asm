@@ -515,7 +515,7 @@ _MoveMon:
 	add $2
 	ld [wMonDataLocation], a
 	call LoadMonData
-	callba CalcLevelFromExperience
+	callba CalcLevelFromExperienceWithHeader414O ; LoadMonData already resolved the complete header
 	ld a, d
 	ld [wCurEnemyLVL], a
 	pop hl

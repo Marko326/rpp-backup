@@ -352,9 +352,8 @@ BillsPCRelease:
 	ld hl, OnceReleasedText
 	call PrintTextAndYesNoChoice
 	jr nz, .loop
-	inc a
-	ld [wRemoveMonFromBox], a
-	call RemovePokemon
+	callba TryReleaseCurrentBoxMon415C
+	jr c, .loop ; retain source if identity/list is invalid
 	call NormalizeBillsPCListCursorAfterRemoval
 	call WaitForSoundToFinish
 	ld a, [wcf91]

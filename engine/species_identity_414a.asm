@@ -63,7 +63,7 @@ EncodeCandidateSpeciesIdentity414A::
     scf
     ret
 
-; Current data gate: exactly existing registered species 1..NUM_POKEMON.
+; Current data gate: exactly existing registered species 1..SPECIES_IDENTITY_LEGACY_COUNT.
 ; Same input/output as DecodeCandidateSpeciesIdentity414A. Candidate high
 ; IDs and unregistered low IDs fail closed rather than alias existing data.
 ResolveRegisteredSpeciesIdentity414A::
@@ -73,7 +73,7 @@ ResolveRegisteredSpeciesIdentity414A::
     and a
     jr nz, .invalid
     ld a, l
-    cp NUM_POKEMON + 1
+    cp SPECIES_IDENTITY_LEGACY_COUNT + 1
     jr nc, .invalid
     and a
     ret

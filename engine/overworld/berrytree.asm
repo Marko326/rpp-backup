@@ -107,9 +107,4 @@ BerryReset::
 	ld [hli],a
 	ld [hl],a
 	; Added part to mark there being a baby at the Day Care
-	ld a, [wDayCareInUse]
-	rrca ; does the Day Care Lady have someone? (bit 0)
-	ret nc
-	ld hl, wExtraFlags
-	set 1, [hl] ; Mark there being a babymon at Day Care
-	ret
+	jpba MarkLegacyDayCareEgg415K ; high-page breeding is not implemented

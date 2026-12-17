@@ -3708,19 +3708,15 @@ GetMoveSound:
 	ld a,[hli]
 	ld [wTempoModifier],a
 
-	ld a,[H_WHOSETURN]
-	and a
-	jr nz,.next
-	ld a,[wBattleMonSpecies] ; get number of current monster
-	jr .Continue
-.next
-	ld a,[wEnemyMonSpecies]
-.Continue
-	push af
 	ld a, 1
 	ld [wSFXDontWait], a
-	pop af
-	call PlayCry
+	push bc ; Bankswitch does not preserve B (the animation SFX ID).
+	push de
+	push hl
+	callba PlayActingBattleCry415G
+	pop hl
+	pop de
+	pop bc
 	xor a
 	ld [wSFXDontWait], a
 	ld a, b
@@ -3752,19 +3748,15 @@ PlayExtendedAnimationUserCry:
 	ld [wFrequencyModifier],a
 	ld a,[hl]
 	ld [wTempoModifier],a
-	ld a,[H_WHOSETURN]
-	and a
-	jr nz,.enemy
-	ld a,[wBattleMonSpecies]
-	jr .play
-.enemy
-	ld a,[wEnemyMonSpecies]
-.play
-	push af
 	ld a,1
 	ld [wSFXDontWait],a
-	pop af
-	call PlayCry
+	push bc
+	push de
+	push hl
+	callba PlayActingBattleCry415G
+	pop hl
+	pop de
+	pop bc
 	xor a
 	ld [wSFXDontWait],a
 	ret

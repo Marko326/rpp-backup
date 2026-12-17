@@ -579,6 +579,9 @@ SetPal_Pokedex:
 	ld a, [wcf91]
 	call DeterminePaletteID
 	ld d,a
+; REF-415H: existing frame setup, D is a palette index, not a species.
+; Native capture uses a temporary index and installs its full palette before reveal.
+SetPal_PokedexFrame415H::
 	ld e,0
 
 	ld a,2

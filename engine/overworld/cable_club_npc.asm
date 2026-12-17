@@ -3,8 +3,9 @@ CableClubNPC:
 	; Red++ temporarily returned here because its link data layout was broken.
 	; Continue into the original connection flow after printing the greeting.
 	call PrintText
-	CheckEvent EVENT_GOT_POKEDEX
-	jp nz, .receivedPokedex
+	callba CheckCableClubAdmission415J
+	jp c, .didNotConnect ; explicit incompatible-party message already shown
+	jr nz, .receivedPokedex ; legacy wire format only
 ; if the player hasn't received the pokedex
 	ld c, 60
 	call DelayFrames
@@ -57,6 +58,7 @@ CableClubNPC:
 	and a
 	jr nz, .choseNo
 	callab SaveSAVtoSRAM
+	jr c, .choseNo
 	call WaitForSoundToFinish
 	ld a, SFX_SAVE
 	call PlaySoundWaitForCurrent

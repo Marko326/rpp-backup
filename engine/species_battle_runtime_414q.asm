@@ -17,16 +17,21 @@ LoadBattlePalette414Q::
     jr c,.invalid
     ld a,d
     and a
-    jr z,.legacy
-    call StagedSpeciesPaletteLocation414K
+    jr nz,.native
+    ld a,e
+    cp SPECIES_IDENTITY_LEGACY_COUNT + 1
+    jr c,.legacy
+    call ResolveLowBattleDisplay416I
     jr c,.invalid
+    call ValidateNativeHeader415U
+    jr c,.invalid
+.native
     pop af
-    and a
-    jr z,.copy
-    ld bc,8
-    add hl,bc
-.copy
+    call ResolveStagedSpeciesPalette415R
     pop de
+    jr nc,.copy
+    ld hl,UnknownBattlePalette414Q
+.copy
     jp CopyBattlePalette414Q
 .legacy
     pop af
@@ -42,13 +47,13 @@ LoadBattlePalette414Q::
     ld hl,UnknownBattlePalette414Q
     jp CopyBattlePalette414Q
 
-; E = side. DE = full original identity for high, D=0 for legacy.
+; E = side. DE = full original identity (D=0 for low page).
 ; CY invalid. Preserve SVBK and IE, and never touch the stack or call
 ; anything while bank 1 is temporarily selected from the caller's bank.
 ReadOriginalBattlePaletteIdentity414Q::
     ld a,e
     cp 2
-    jr nc,.bad
+    jp nc,.bad
     ld a,[rIE]
     push af
     xor a
@@ -59,12 +64,88 @@ ReadOriginalBattlePaletteIdentity414Q::
     ld [rSVBK],a
     ld a,e
     and a
-    jr nz,.enemy
+    jp nz,.enemy
     ld a,[wBattleSpeciesPages414O]
     and $14
     ld b,a
-    ld a,[wBattleMonSpecies2]
+    bit 2,b
+    jr z,.playerSlot
+    bit 4,b
+    jr nz,.badPlayer
+.playerSlot
+    ; Species2 can be overwritten by party selection or picture animation.
+    ; Classify the original low identity using the live slot too. Legacy
+    ; palette IDs are still supplied by the caller, not by this reader.
+    ld a,[wPlayerMonNumber]
+    cp PARTY_LENGTH
+    jr nc,.missingSlot
     ld e,a
+    ld d,0
+    ld a,[wPartyCount]
+    cp PARTY_LENGTH + 1
+    jr nc,.missingSlot
+    cp e
+    jr z,.missingSlot
+    jr c,.missingSlot
+    ld hl,wPartySpecies
+    add hl,de
+    ld a,[hl]
+    bit 2,b
+    jr nz,.checkNative
+    cp SPECIES_IDENTITY_LEGACY_COUNT + 1
+    jr c,.legacyList
+    bit 4,b
+    jr nz,.badPlayer
+.checkNative
+    ld hl,wExtendedPartyMoveFlags
+    add hl,de
+    ld a,[hl]
+    and MON_SIDECAR_LIVE_REJECT_MASK
+    bit 2,b
+    jr z,.lowSidecar
+    cp MON_SIDECAR_SPECIES_MASK
+    jr nz,.badPlayer
+    jr .compareList
+.lowSidecar
+    and a
+    jr nz,.badPlayer
+.compareList
+    ld hl,wPartySpecies
+    add hl,de
+    ld b,[hl] ; remember list byte; C still owns the saved WRAM bank
+    ld a,[wPlayerMonNumber]
+    ld hl,wPartyMons
+    ld de,wPartyMon2 - wPartyMon1
+    and a
+    jr z,.compareNative
+.advanceNative
+    add hl,de
+    dec a
+    jr nz,.advanceNative
+.compareNative
+    ld a,[hl]
+    cp b
+    jr nz,.badPlayer
+    ld e,b
+    ld a,[wBattleSpeciesPages414O]
+    and 4
+    ld b,a
+    jr .restore
+.legacyList
+    ld e,a
+    jr .restore
+.missingSlot
+    ; Preserve legacy pre-slot initialization, but never use an unverified
+    ; native low Species2 as an original party identity.
+    bit 2,b
+    jr nz,.badPlayer
+    ld a,[wBattleMonSpecies2]
+    cp SPECIES_IDENTITY_LEGACY_COUNT + 1
+    jr nc,.badPlayer
+    ld e,a
+    jr .restore
+.badPlayer
+    ld b,$14
     jr .restore
 .enemy
     ld a,[wBattleSpeciesPages414O]
@@ -84,13 +165,21 @@ ReadOriginalBattlePaletteIdentity414Q::
     bit 4,b
     jr nz,.bad
     ld d,1
+    jr .valid
 .low
+    ld a,e
+    cp SPECIES_IDENTITY_LEGACY_COUNT + 1
+    jr c,.valid
+    bit 4,b
+    jr nz,.bad
+.valid
     and a
     ret
 .bad
     scf
     ret
 
+; Shared by battle, staged preview and first-capture Dex.
 ; HL = bank-local 8-byte RGB555 record, E = slot. Full four-color copy.
 ; Keep the unrelated slot, WRAM selection and interrupt mask intact.
 CopyBattlePalette414Q::
@@ -130,42 +219,58 @@ UnknownBattlePalette414Q::
 
 ; Active enemy animation redraw (including Transform). Deliberate stock
 ; replacements still use the original animation path, not this entry.
-; Low path preserves the old validated legacy loader. High path never asks
+; Legacy path preserves the old loader. Native paths never ask
 ; IndexToPokedex or the old low-byte picture-bank exceptions to resolve it.
 RedrawCurrentEnemyBattlePic414Q::
-    ld a,[wBattleSpeciesPages414O]
-    bit 1,a
-    jr nz,.high
+    call ClassifyCurrentEnemyPicture416J
+    ret c
+    jr nz,.native
     call LoadCurrentEnemyBattleHeader414O
     coord hl,12,0
     jp LoadFrontSpriteByMonIndex
-.high
-    bit 5,a
-    ret nz
-    ld a,[wEnemyMonSpecies]
-    ld e,a
-    ld d,1
+.native
     call MaterializeStagedSpeciesHeader414L
     ret c
     call StagedSpeciesFrontLocation414K
     ret c
-    ld a,l
-    ld [wSpriteInputPtr],a
-    ld a,h
-    ld [wSpriteInputPtr + 1],a
-    push de
-    ld a,e
-    call UncompressSpriteData
-    pop de
-    ld a,d
-    ld c,a
-    ld de,vFrontPic
-    call LoadUncompressedSpriteData
+    call LoadResolvedNativePicture415S
     xor a
     ld [hStartTileID],a
     ld [wSpriteFlipped],a
     coord hl,12,0
     predef CopyUncompressedPicToTilemap
+    ret
+
+; Shared initial/front redraw selector. CY invalid, Z legacy (DE preserved
+; for the stock destination), NZ native with DE=full identity. The low
+; native path must pass registration before using the picture catalog.
+ClassifyCurrentEnemyPicture416J::
+    ld a,[wBattleSpeciesPages414O]
+    bit 5,a
+    jr nz,.bad
+    bit 1,a
+    jr nz,.high
+    ld a,[wEnemyMonSpecies]
+    cp SPECIES_IDENTITY_LEGACY_COUNT + 1
+    jr c,.legacy
+    call ResolveLowBattleDisplay416I
+    ret c
+    jr .native
+.high
+    ld a,[wEnemyMonSpecies]
+    ld e,a
+    ld d,1
+.native
+    call ValidateNativeHeader415U
+    ret c
+    ld a,1
+    and a
+    ret
+.legacy
+    xor a
+    ret
+.bad
+    scf
     ret
 
 ; Same carry ABI as RegionalFormTryLearnLevelMove: CY means handled
@@ -222,3 +327,5 @@ TryLearnSelectedPartyLevelMove414Q::
     ret
 SpeciesBattleRuntimeEnd414Q::
 ASSERT SpeciesBattleRuntimeEnd414Q - SpeciesBattleRuntimeStart414Q <= $200
+ASSERT BANK(ClassifyCurrentEnemyPicture416J) == BANK(LoadInitialWildFront415F)
+ASSERT BANK(ClassifyCurrentEnemyPicture416J) == BANK(ResolveLowBattleDisplay416I)

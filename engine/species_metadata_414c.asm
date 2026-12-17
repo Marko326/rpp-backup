@@ -106,7 +106,7 @@ ResolveLegacySpeciesMetadata414C::
     ld a,l
     and a
     jr z,.invalid
-    cp NUM_POKEMON + 1
+    cp SPECIES_IDENTITY_LEGACY_COUNT + 1
     jr nc,.invalid
     ld e,l
     ld d,0
@@ -186,4 +186,4 @@ ASSERT SpeciesMetadataEnd414C - SpeciesMetadataStart414C <= $200
 ASSERT COMPACT_MON_HEADER_SIZE == 24
 ASSERT PokedexOrderOverrideCount == 0
 ASSERT SPECIES_IDENTITY_LOW_LIMIT == 250
-ASSERT NUM_POKEMON == 208
+ASSERT SPECIES_IDENTITY_LEGACY_COUNT == 208

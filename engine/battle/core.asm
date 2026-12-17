@@ -6204,7 +6204,8 @@ LoadEnemyMonData:
 	ld a, [wEnemyMonSpecies2]
 	ld [wEnemyMonSpecies], a
 	ld [wd0b5], a
-	callba LoadLegacyWildEnemyHeader414O ; FORM-5.21.00 table-driven wild regional form
+	callba LoadInitialEnemyHeader415F ; full identity or original regional loader
+	ret c ; invalid pending native identity must not fall through to stock stats
 	ld a, [wEnemyBattleStatus3]
 	bit Transformed, a ; is enemy mon transformed?
 	ld hl, wTransformedEnemyMonOriginalDVs ; original DVs before transforming
@@ -6320,14 +6321,14 @@ LoadEnemyMonData:
 	xor a
 	ld [wLearningMovesFromDayCare], a
 	; FORM-5.21.00: registered wild forms use their descriptor learnset.
-	callba RegionalFormTryWriteEnemyMonMoves
+	callba TryWriteWildEnemyMoves415F
 	jr c,.regionalMovesReady
 	predef WriteMonMoves ; get moves based on current level
 .regionalMovesReady
 .loadMovePPs
 	; MOVE-5.62.189: only explicit wild/trainer producers may install
 	; enemy-side extended identities; link battles bypass this loader.
-	callab ApplyNativeEnemyMoveSource
+	callab ApplyEnemyMoveSource415F
 	ld hl, wEnemyMonMoves
 	ld de, wEnemyMonPP - 1
 	predef LoadMovePPs
@@ -6367,6 +6368,7 @@ LoadEnemyMonData:
 	ld [hli], a
 	dec b
 	jr nz, .statModLoop
+	and a ; NC: enemy initialized
 	ret
 
 ; calls BattleTransition to show the battle transition animation and initializes some battle variables
@@ -6830,9 +6832,7 @@ InitBattle:
 	jr z, DetermineWildOpponent
 
 InitOpponent:
-	ld a, [wCurOpponent]
-	ld [wcf91], a
-	ld [wEnemyMonSpecies2], a
+	callba StageLegacyOpponent415F ; explicit opponents are always low-page
 	jr InitBattleCommon
 
 DetermineWildOpponent:
@@ -6894,6 +6894,13 @@ InitWildBattle:
 	; before the first header load, then release the shared HP-bar scratch.
 	callba RegionalFormLatchWildEnemyMarker
 	call LoadEnemyMonData
+	jr nc,.enemyReady
+	pop af
+	ld [wLetterPrintingDelayFlags],a
+	pop af
+	ld [wMapPalOffset],a
+	jpba AbortInitialWildEnemy415F
+.enemyReady
 	; RUN-001: test-ROM-only input configuration after normal wild load.
 IF DEF(BATTLE_TEST_BUILD)
 	callab TestSuite_EnemyReady
@@ -6936,7 +6943,7 @@ ENDC
 	jr .spriteLoaded
 .isNoGhost
 	ld de, vFrontPic
-	call LoadMonFrontSprite ; load mon sprite
+	callba LoadInitialWildFront415F ; full-page native or stock front sprite
 .spriteLoaded
 	xor a
 	ld [wTrainerClass], a

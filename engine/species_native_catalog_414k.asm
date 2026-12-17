@@ -1,4 +1,4 @@
-; REF-414K: native-layout metadata for the two staged high-page identities.
+; REF-416B: native-layout metadata for staged low/high-page identities.
 ; No legacy low-byte identity or native gameplay registration is returned.
 ; DE=complete identity. HL=bank-local pointer, E=bank, CY=invalid.
 StagedSpeciesNativeHeaderLocation414K::
@@ -17,22 +17,43 @@ ResolveStagedNativeCatalog414K::
     jr nc,.bad
     ld c,a
     ld a,d
+    and a
+    jr z,.low
     cp 1
     jr nz,.bad
-    ld hl,StagedSnubbullNativeRow414K
     ld a,e
-    cp LOW(STAGED_SNUBBULL_414J)
-    jr z,.found
-    ld hl,StagedGranbullNativeRow414K
-    cp LOW(STAGED_GRANBULL_414J)
-    jr nz,.bad
-.found
+    sub LOW(STAGED_SNUBBULL_414J)
+    cp STAGED_SPECIES_COUNT_414J
+    jr nc,.bad
+    ld hl,StagedSnubbullNativeRow414K
+    jr .offset
+.low
+    ld a,e
+    sub SPECIES_IDENTITY_LEGACY_COUNT + 1
+    cp SPECIES_IDENTITY_NATIVE_LOW_COUNT
+    jr nc,.bad
+    ld hl,StagedLowNativeRows416B
+.offset
+    ; Up to 41 low-page rows: 8-byte offsets need nine bits.
+    add a,a
+    add a,a
+    add a,a
+    ld e,a
+    ld d,0
+    rl d
+    add hl,de
     ld b,0
     add hl,bc
     add hl,bc
     ld a,[hli]
     ld h,[hl]
     ld l,a
+    ; A missing/unlinked row must not read ROM0 as a native record.
+    ld a,h
+    cp $40
+    jr c,.bad
+    cp $80
+    jr nc,.bad
     ld de,BANK(StagedSnubbullNativeRow414K)
     and a
     ret
@@ -48,11 +69,24 @@ StagedSnubbullNativeRow414K::
 StagedGranbullNativeRow414K::
     dw StagedGranbullNativeHeader414K,StagedGranbullNativeDex414K
     dw StagedGranbullPalette414K,StagedGranbullNativeMoves414K
+StagedNativeRowsEnd415N::
+ASSERT STAGED_GRANBULL_414J == STAGED_SNUBBULL_414J + 1
+ASSERT STAGED_SPECIES_COUNT_414J <= 32 ; high-page planned population fits
+ASSERT SPECIES_IDENTITY_NATIVE_LOW_COUNT <= 41
+ASSERT StagedGranbullNativeRow414K - StagedSnubbullNativeRow414K == 8
+ASSERT StagedNativeRowsEnd415N - StagedSnubbullNativeRow414K == STAGED_SPECIES_COUNT_414J * 8
+
+StagedLowNativeRows416B::
+    dw StagedChikoritaNativeHeader416B,StagedChikoritaNativeDex416B
+    dw StagedChikoritaPalette416B,StagedChikoritaNativeMoves416B
+StagedLowNativeRowsEnd416B::
+ASSERT StagedLowNativeRowsEnd416B - StagedLowNativeRows416B == SPECIES_IDENTITY_NATIVE_LOW_COUNT * 8
+ASSERT BANK(StagedLowNativeRows416B) == BANK(StagedSnubbullNativeRow414K)
 
 ; Native picture locator: DE=full identity; E=bank, D=dimensions, HL=pic.
 ; Return carries invalid. It never reads or writes wcf91 or wMonHeader.
 StagedSpeciesFrontLocation414K::
-    call StagedSpeciesNativeHeaderLocation414K
+    call ResolveNativePictureHeader416B
     ret c
     ld bc,wMonHSpriteDim - wMonHeader
     add hl,bc
@@ -64,16 +98,49 @@ StagedSpeciesFrontLocation414K::
     and a
     ret
 StagedSpeciesBackLocation414K::
-    call StagedSpeciesNativeHeaderLocation414K
+    call ResolveNativePictureHeader416B
     ret c
     ld bc,wMonHBackSprite - wMonHeader
     add hl,bc
-    ld d,$66 ; both native back pictures are exactly 6x6 tiles
+    ld d,$66 ; native back pictures are exactly 6x6 tiles
     ld a,[hli]
     ld h,[hl]
     ld l,a
     and a
     ret
+
+; The native header itself remains in the catalog bank; its picture bank
+; is independent. Read the stored bank, not the descriptor bank.
+ResolveNativePictureHeader416B::
+    call StagedSpeciesNativeHeaderLocation414K
+    ret c
+    push hl
+    ld bc,wMonHPicBank - wMonHeader
+    add hl,bc
+    ld e,[hl]
+    pop hl
+    and a
+    ret
+
+; Shared resolved native picture upload. HL=compressed pointer, E=ROM
+; bank, D=dimensions. Callers validate identity and set facing themselves.
+; Preserve dimensions across stock decompression (DE may be clobbered).
+LoadResolvedNativePicture415S::
+    ld a,l
+    ld [wSpriteInputPtr],a
+    ld a,h
+    ld [wSpriteInputPtr + 1],a
+    push de
+    ld a,e
+    call UncompressSpriteData
+    pop de
+    ld a,d
+    ld c,a
+    ld de,vFrontPic
+    jp LoadUncompressedSpriteData
+ASSERT BANK(LoadResolvedNativePicture415S) == BANK(LoadInitialWildFront415F)
+ASSERT BANK(LoadResolvedNativePicture415S) == BANK(RedrawCurrentEnemyBattlePic414Q)
+ASSERT BANK(LoadResolvedNativePicture415S) == BANK(ShowHighCaptureDex415H)
 
 INCLUDE "data/species_native_catalog_414k.asm"
 
@@ -86,16 +153,7 @@ StagedDexSelectShortcut414K::
     and SELECT | START
     cp SELECT | START
     jr z,.preview
-    call NationalDexSelectedLegacy414S
-    ld a,e
-    ld [wd11e],a
-    call LegacyDexSeenTest414H
-    ld a,e
-    and a
-    ret z
-    ld a,[wd11e]
-    call PlayCry
-    and a
+    and a ; ordinary SELECT is handled by the live full-width list
     ret
 .preview
     ; Hold exclusive picture-tile ownership across BOTH preview subpages,
@@ -114,7 +172,7 @@ StagedDexSelectShortcut414K::
     scf
     ret
 
-; E is a 0..7 page: two species, front/back, normal/shiny palettes.
+; E is a 0..11 page: three species, front/back, normal/shiny palettes.
 ; Retain page only on the stack, no new WRAM or save state.
 ShowStagedDexPreview414K::
     ld a,[wSpriteFlipped]
@@ -140,15 +198,20 @@ ShowStagedDexPreview414K::
     bit 5,a
     jr z,.right
     dec e
-    jr .wrap
+    ld a,e
+    cp $ff
+    jr nz,.page
+    ld e,11
+    jr .page
 .right
     inc e
-.wrap
     ld a,e
-    and 7
-    ld e,a
+    cp 12
+    jr c,.page
+    ld e,0
     jr .page
 .create
+    ; All preview identities can build a scratch record; no roster writes.
     push de
     call ShowStagedCreationTest414P
     pop de
@@ -188,16 +251,14 @@ StagedDexWaitRelease414K::
     ret
 
 StagedPreviewPageIdentity414K::
-    ; Page bit 1 selects the species; bit 0 is facing and bit 2 is palette.
-    ld a,e
-    and 2
-    srl a
-    inc a
-    ld e,a
-    ld d,1
+    ; Creation preview passes packed DVs in BC; preserve them.
+    push bc
+    call ResolveStagedPreviewPage414L
+    pop bc
     ret
 
 RenderStagedDexPreview414K::
+ASSERT BANK(LoadResolvedNativePicture415S) == BANK(RenderStagedDexPreview414K)
     push de
     ; Do not force white on every page refresh. Keep the old frame visible
     ; while rebuilding the tilemap with automatic BG transfers disabled.
@@ -219,7 +280,7 @@ RenderStagedDexPreview414K::
     jp c,.badPic
     call MaterializeStagedSpeciesHeader414L
     jp c,.badPic
-    ; Keep the page separately: bit 0 is facing, bit 2 is shiny.
+    ; Keep the page separately: bit 0 is facing.
     pop de
     push de
     call StagedPreviewPageIdentity414K
@@ -238,18 +299,7 @@ RenderStagedDexPreview414K::
 .picReady
     jp c,.badPic
     ; Directly consume the full-identity pic pointer; no legacy picture lookup.
-    ld a,l
-    ld [wSpriteInputPtr],a
-    ld a,h
-    ld [wSpriteInputPtr + 1],a
-    push de
-    ld a,e
-    call UncompressSpriteData
-    pop de
-    ld a,d
-    ld c,a
-    ld de,vFrontPic
-    call LoadUncompressedSpriteData
+    call LoadResolvedNativePicture415S
     coord hl,1,2
     xor a
     ld b,7
@@ -304,17 +354,17 @@ RenderStagedDexPreview414K::
     pop de
     push de
     call StagedPreviewPageIdentity414K
-    ld h,d
-    ld l,e
-    call SpeciesToDenseOrdinal414C
+    call SpeciesToNationalDex414S
     ld d,h
     ld e,l
     coord hl,13,6
     call PrintStagedPreviewWord414K
     pop de
     push de
-    ld a,e
-    and 4
+    call ResolveStagedPreviewPage414L
+    and a
+    pop de
+    push de
     jr nz,.shinyFacing
     ld a,e
     and 1
@@ -334,30 +384,23 @@ RenderStagedDexPreview414K::
     pop de
     push de
     call StagedPreviewPageIdentity414K
-    call StagedSpeciesNativeDexLocation414K
+    pop bc
+    push bc
+    ld a,c
+    and 1
+    call NativeCaptureDexPage415H
     jr c,.skipDex
-    ; Fixed staged category string "Fairy@" (6), height (2), weight (2).
-    ld bc,10
-    add hl,bc
-    pop de
-    push de
-    bit 0,e
-    jr z,.textPointer
-    inc hl
-    inc hl
-.textPointer
-    ld a,[hli]
-    ld d,[hl]
-    ld e,a
     coord hl,1,10
     call PlaceString
 .skipDex
     pop de
+    push de
     coord hl,1,16
     ld de,.help1
     call PlaceString
-    coord hl,1,17
+    pop de
     ld de,.help2
+    coord hl,1,17
     call PlaceString
     ld a,1
     ld [H_AUTOBGTRANSFERENABLED],a

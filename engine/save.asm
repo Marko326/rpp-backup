@@ -66,11 +66,6 @@ LoadSAV0:
 .checkSumsMatched
 	callba RejectHighSpeciesMainSave414M
 	jp c,SAVBadCheckSum
-	; Until a full high-page format exists, never load an active ninth-bit Lady.
-	ld a,[sMainData + (wDayCareInUse - wMainDataStart)]
-	and $09
-	cp $09
-	jp z,SAVBadCheckSum
 	ld hl, sPlayerName
 	ld de, wPlayerName
 	ld bc, NAME_LENGTH
@@ -122,6 +117,7 @@ LoadSAV2:
 	; MOVE-5.62.169: legacy SAVs load all-zero extension flags.
 	; SRAM bank 1 is still enabled here, and the legacy checksum passed.
 	call LoadExtendedPartyFlagsFromSRAM
+	jr c,SAVBadCheckSum ; mandatory high-format failure, never legacy fallback
 	ld hl, sMainData
 	ld de, wPokedexOwned
 	ld bc, wPokedexSeenEnd - wPokedexOwned
@@ -161,6 +157,7 @@ SaveSAV:
 	ret nz
 .save
 	call SaveSAVtoSRAM
+	ret c ; failed mandatory preflight/commit: no success text or sound
 	ld hl,GameSavedText
 	call PrintText
 	ld a, SFX_SAVE
@@ -203,8 +200,7 @@ SaveSAVtoSRAM0:
 	ld de, sPlayerName
 	ld bc, NAME_LENGTH
 	call CopyData
-	xor a
-	ld [sSpeciesDayCareHeader414G],a
+	callba BeginDayCareSave415K
 	ld hl, wMainDataStart
 	ld de, sMainData
 	ld bc, wMainDataEnd - wMainDataStart
@@ -213,8 +209,7 @@ SaveSAVtoSRAM0:
 	ld de, sSpriteData
 	ld bc, wSpriteDataEnd - wSpriteDataStart
 	call CopyData
-	xor a
-	ld [sSpeciesCurrentBoxHeader414F], a
+	call BeginCurrentBoxSnapshotHook415B
 	ld hl, wBoxDataStart
 	ld de, sCurBoxData
 	ld bc, wBoxDataEnd - wBoxDataStart
@@ -225,43 +220,27 @@ SaveSAVtoSRAM0:
 	ld bc, sMainDataCheckSum - sPlayerName
 	call SAVCheckSum
 	ld [sMainDataCheckSum], a
-	callba SealDayCareSnapshot414G
+	callba PublishDayCareSave415K
+	push af
 	xor a
 	ld [MBC1SRamBankingMode], a
 	ld [MBC1SRamEnable], a
+	pop af
 	ret
 
 SaveSAVtoSRAM1:
-; stored pokémon
-	ld a, SRAM_ENABLE
-	ld [MBC1SRamEnable], a
-	ld a, $1
-	ld [MBC1SRamBankingMode], a
-	ld [MBC1SRamBank], a
-	xor a
-	ld [sSpeciesCurrentBoxHeader414F], a
-	ld hl, wBoxDataStart
-	ld de, sCurBoxData
-	ld bc, wBoxDataEnd - wBoxDataStart
-	call CopyData
-	ld hl, sPlayerName
-	ld bc, sMainDataCheckSum - sPlayerName
-	call SAVCheckSum
-	ld [sMainDataCheckSum], a
-	call SealCurrentBoxSnapshotHook414F
-	xor a
-	ld [MBC1SRamBankingMode], a
-	ld [MBC1SRamEnable], a
-	ret
+	jpba SaveCurrentBoxNative415B
 
 SaveSAVtoSRAM2:
+	callba PreflightLiveHighParty415B
+	ret c
 	ld a, SRAM_ENABLE
 	ld [MBC1SRamEnable], a
 	ld a, $1
 	ld [MBC1SRamBankingMode], a
 	ld [MBC1SRamBank], a
-	; Invalidate the optional identity snapshot before replacing native Party bytes.
-	call InvalidatePartySpeciesSnapshot414E
+	; Begin mandatory high format or invalidate optional legacy snapshot before native bytes.
+	callba InvalidatePartySpeciesSnapshot414E
 	ld hl, wPartyDataStart
 	ld de, sPartyData
 	ld bc, wPartyDataEnd - wPartyDataStart
@@ -278,12 +257,16 @@ SaveSAVtoSRAM2:
 	call SAVCheckSum
 	ld [sMainDataCheckSum], a
 	call SealPartySpeciesSnapshot414E
+	push af
 	xor a
 	ld [MBC1SRamBankingMode], a
 	ld [MBC1SRamEnable], a
+	pop af
 	ret
 
 SaveSAVtoSRAM:
+	callba PreflightSave415B
+	ret c
 	ld a, $2
 	ld [wSaveFileStatus], a
 
@@ -291,12 +274,13 @@ SaveSAVtoSRAM:
 	ld [wHaltAudio], a
 
 	call SaveSAVtoSRAM0
+	jr c,.done
 	call SaveSAVtoSRAM1
+	jr c,.done
 	call SaveSAVtoSRAM2
-
+.done
 	ld a, 0
 	ld [wHaltAudio], a
-
 	ret
 
 SAVCheckSum:
@@ -378,12 +362,16 @@ ChangeBox::
 	res 1, [hl]
 	bit 1, a ; pressed b
 	ret nz
+	ld a,[wCurrentMenuItem]
+	cp NUM_BOXES
+	ret nc
 	call GetBoxSRAMLocation
 	ld e, l
 	ld d, h
 	ld hl, wBoxDataStart
 	call CopyBoxToOrFromSRAM ; copy old box from WRAM to SRAM
 	call SaveExtendedCurrentBoxToStoredBox
+	ret c
 	ld a, [wCurrentMenuItem]
 	set 7, a
 	ld [wCurrentBoxNum], a
@@ -391,6 +379,7 @@ ChangeBox::
 	ld de, wBoxDataStart
 	call CopyBoxToOrFromSRAM ; copy new box from SRAM to WRAM
 	call LoadExtendedStoredBoxToCurrentBox
+	ret c
 	ld hl, wMapTextPtr
 	ld de, wChangeBoxSavedMapTextPointer
 	ld a, [hli]
@@ -400,8 +389,11 @@ ChangeBox::
 	ld [de], a
 	call RestoreMapTextPointer
 	call SaveSAVtoSRAM
+	push af
 	ld hl, wChangeBoxSavedMapTextPointer
 	call SetMapTextPointer
+	pop af
+	ret c
 	ld a, SFX_SAVE
 	call PlaySoundWaitForCurrent
 	call WaitForSoundToFinish

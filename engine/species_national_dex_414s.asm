@@ -66,7 +66,7 @@ LookupLegacyNationalByte414S::
     ld a,e
     and a
     jr z,.bad
-    cp NUM_POKEMON + 1
+    cp SPECIES_IDENTITY_LEGACY_COUNT + 1
     jr nc,.bad
     dec e
     ld d,0
@@ -105,7 +105,7 @@ PrintNationalLegacyDexNumber414S::
     ld a,[wd11e]
     and a
     jr z,.invalid
-    cp NUM_POKEMON + 1
+    cp SPECIES_IDENTITY_LEGACY_COUNT + 1
     jr nc,.invalid
     ld e,a
     ld d,0
@@ -126,7 +126,7 @@ PrintNationalLegacyDexNumber414S::
 HighestNationalLegacySeen414S::
     ld a,[wd11e]
     push af
-    ld a,NUM_POKEMON
+    ld a,SPECIES_IDENTITY_LEGACY_COUNT
 .loop
     push af
     ld e,a
@@ -151,59 +151,7 @@ UpdateNationalDexCursor414S::
     call HighestNationalLegacySeen414S
     jp StoreLegacyDexCursor414I
 
-; E=direction, wcf91=internal species. Keep the previous/next Info page
-; synchronized with the sorted visible list. Never use a row as a native ID.
-NationalDexStepSeen414S::
-    ld a,e
-    ld [wBuffer + 20],a
-    ld a,[wcf91]
-    ld e,a
-    call LegacySpeciesToNationalRow414S
-    jr c,.noChange
-    ld a,e
-.search
-    ld b,a
-    ld a,[wBuffer + 20]
-    bit BIT_D_UP,a
-    ld a,b
-    jr z,.down
-    cp 1
-    jr z,.noChange
-    dec a
-    jr .candidate
-.down
-    ld a,[wDexMaxSeenMon]
-    cp b
-    jr c,.noChange
-    jr z,.noChange
-    ld a,b
-    inc a
-.candidate
-    push af
-    ld e,a
-    call LegacyNationalRowToSpecies414S
-    jr c,.badCandidate
-    ld a,e
-    ld [wd11e],a
-    call LegacyDexSeenTest414H
-    ld a,e
-    and a
-    jr nz,.foundSeen
-    pop af
-    jr .search
-.foundSeen
-    pop af
-    scf
-    ret
-.badCandidate
-    pop af
-.noChange
-    ld a,[wcf91]
-    ld [wd11e],a
-    and a
-    ret
-
 INCLUDE "data/species_national_dex_414s.asm"
 SpeciesNationalDexEnd414S::
 ASSERT SpeciesNationalDexEnd414S - SpeciesNationalDexStart414S <= $800
-ASSERT NUM_POKEMON == 208
+ASSERT SPECIES_IDENTITY_LEGACY_COUNT == 208

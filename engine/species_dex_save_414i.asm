@@ -149,11 +149,22 @@ LoadDexSnapshot414I::
 
 ; Real existing SaveSAV2 / LoadSAV2 trampolines, same footprint in old bank.
 CommitPartyAndDexSnapshot414I::
-    call CommitPartySpeciesSnapshot414E
-    jp CommitDexSnapshot414I
+    call CommitPartySnapshot415A
+    jr nc,.dex
+    ; Legacy snapshots are optional. A mandatory high commit failure must
+    ; propagate; it must never be overwritten by the independent Dex result.
+    call IsHighPartySave415A
+    ret c
+.dex
+    call CommitDexSnapshot414I
+    and a ; optional Dex miss does not invalidate native save
+    ret
 LoadPartyAndDexSnapshot414I::
-    call LoadPartySpeciesSnapshot414E
-    jp LoadDexSnapshot414I
+    call RestorePartySnapshot415A
+    ret c
+    call LoadDexSnapshot414I
+    and a ; missing optional Dex record must not reject a valid native save
+    ret
 
 ; HL points at B bytes, DE running count (16-bit). Zero length valid.
 CountSpeciesDexBits414I::
@@ -191,7 +202,7 @@ CountRegisteredDex414I::
 HighestRegisteredDexSeen414I::
     ld hl,wPokedexSeenEnd - 1
     ld b,SPECIES_DEX_LEGACY_BYTES_414H
-    ld e,NUM_POKEMON
+    ld e,SPECIES_IDENTITY_LEGACY_COUNT
 .byte
     ld a,[hl]
     dec hl

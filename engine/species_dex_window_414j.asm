@@ -176,3 +176,76 @@ LegacyDexSelectedOrdinal414J::
     ld e,0
     scf
     ret
+
+; REF-415X: bank-3 menu words. No stack/CALL/RET while SVBK is changed.
+; DE=word address, HL=result; DE preserved. Only internal menu callers.
+ReadNationalDexWord415X::
+    ld h,d
+    ld l,e
+    ld a,[rIE]
+    ld b,a
+    xor a
+    ld [rIE],a
+    ld a,[rSVBK]
+    ld c,a
+    ld a,3
+    ld [rSVBK],a
+    ld a,[hli]
+    ld h,[hl]
+    ld l,a
+    ld a,c
+    ld [rSVBK],a
+    ld a,b
+    ld [rIE],a
+    ret
+
+WriteNationalDexScroll415X::
+    ld hl,wNationalDexScroll415X
+    jr WriteNationalDexWord415X
+WriteNationalDexMax415X::
+    ld hl,wNationalDexMax415X
+    jr WriteNationalDexWord415X
+WriteNationalDexSaved415X::
+    ld hl,wNationalDexSaved415X
+WriteNationalDexWord415X::
+    ld a,[rIE]
+    ld b,a
+    xor a
+    ld [rIE],a
+    ld a,[rSVBK]
+    ld c,a
+    ld a,3
+    ld [rSVBK],a
+    ld a,e
+    ld [hli],a
+    ld [hl],d
+    ld a,c
+    ld [rSVBK],a
+    ld a,b
+    ld [rIE],a
+    ret
+
+; Far-call inputs are DE=full scroll. Recover HL/B AFTER bank switch;
+; reuse the existing arithmetic instead of passing clobbered registers.
+LoadNationalDexWindow415X::
+    push de
+    ld de,wNationalDexMax415X
+    call ReadNationalDexWord415X
+    pop de
+    ld a,[wCurrentMenuItem]
+    ld b,a
+    ret
+ValidateNationalDexWindow415X::
+    call LoadNationalDexWindow415X
+    jp ValidateSpeciesDexWindow414J
+DexPageRight415X::
+    call LoadNationalDexWindow415X
+    call SpeciesDexPageRight414J
+    jr StoreNationalDexPageRow415X
+DexPageLeft415X::
+    call LoadNationalDexWindow415X
+    call SpeciesDexPageLeft414J
+StoreNationalDexPageRow415X::
+    ld a,b
+    ld [wCurrentMenuItem],a
+    ret

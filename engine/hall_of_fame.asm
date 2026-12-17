@@ -25,17 +25,13 @@ AnimateHallOfFame:
 	ld [wHoFMonOrPlayer], a ; mon
 	inc a
 	ld [H_AUTOBGTRANSFERENABLED], a
-	ld hl, wNumHoFTeams
-	ld a, [hl]
-	inc a
-	jr z, .skipInc ; don't wrap around to 0
-	inc [hl]
-.skipInc
 	ld a, $90
 	ld [hWY], a
 	ld c, 0 ; BANK(Music_HallOfFame)
 	ld a, MUSIC_HALL_OF_FAME
 	call PlayMusic
+	callba BeginLegacyHallOfFameRecord415J
+	jr c, .showPlayer ; high/invalid roster: no legacy team record, still show ending
 	ld hl, wPartySpecies
 	ld c, $ff
 .partyMonLoop
@@ -81,6 +77,7 @@ AnimateHallOfFame:
 	call AddNTimes
 	ld [hl], $ff
 	call SaveHallOfFameTeams
+.showPlayer
 	ld a, [wPlayerGender]
 	and a
 	jr z, .male

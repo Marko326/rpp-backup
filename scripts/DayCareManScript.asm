@@ -3,6 +3,8 @@ DayCareManScript::
 	ld a, [wDayCareInUse]
 	rrca ; Lady occupancy only
 	jp nc, .NoDayCareMon
+	callba CheckLiveDayCareForLegacy414N
+	jp c, .cannotBreed ; never index a legacy breeding table with a high alias
 	ld hl, DayCareManText1 ; Your (daycare mon) has been hanging out with my Ditto
 	call PrintText
 	call IsABabymon ; Baby Pokemon cannot breed
@@ -12,9 +14,8 @@ DayCareManScript::
 	ld hl, wExtraFlags ; Extra Flags
 	bit 1, [hl] ; Check to see if there is a baby
 	jp z, .noEggs
-	ld a, [wPartyCount]
-	cp $06
-	jp z, .partyFull
+	callba CheckRegisteredPartyAppend415D
+	jp c, .partyFull
 	ld hl, DayCareManText2 ; It looks like they had an egg! Do you want the Pokemon that hatched from it?
 	call PrintTextAndYesNoChoice
 	jp nz, .nevermind
@@ -25,6 +26,10 @@ DayCareManScript::
 	ld [wCurEnemyLVL], a
 	call GetDayCareBabyForm
 	callba RegionalFormGivePokemon
+	ret nc ; failed gift: retain egg and do not mutate an existing mon
+	ld a, [wAddedToParty]
+	and a
+	ret z ; no party destination
 	call SetupBabymonStats
 	ld hl, wExtraFlags ; Extra flags
 	res 1, [hl] ; Mark there not being a babymon at Day Care

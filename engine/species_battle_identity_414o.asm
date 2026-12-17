@@ -6,7 +6,8 @@
 SpeciesBattleIdentityStart414O::
 
 ResetBattleSpeciesAndInitMusic414O::
-    xor a
+    ld a,[wBattleSpeciesPages414O]
+    and $40 ; retain only the one-shot random-wild producer marker
     ld [wBattleSpeciesPages414O],a
     jpba InitMirrorMoveMemoryAndPlayBattleMusic
 
@@ -31,14 +32,14 @@ SelectedPartyHighBit414O::
 ; the existing party copy. Do not use wcf91, wd0b5 or a truncated species.
 ReadSelectedPartyIdentity414O::
     ld a,[wWhichPokemon]
-    ld b,0
-    ld de,wPartyCount
-    ld hl,wExtendedPartyMoveFlags
-    jp ReadPreparedRosterSpecies414N
+    jp ReadPreparedPartySpecies415T
 
 ; Hook on every player switch/initial send-out, after native struct copy.
 ; Preserve the old scratch result for SetBattleSideExtendedMoveMask.
 LatchPlayerBattleSpeciesAndMoves414O::
+    ; The copied active record, not a previous menu selection, owns Species2.
+    ld a,[wBattleMonSpecies]
+    ld [wBattleMonSpecies2],a
     push de
     ld a,[wBattleSpeciesPages414O]
     and $ea ; clear player current/original/invalid; preserve enemy bits
@@ -69,7 +70,7 @@ LatchPlayerBattleSpeciesAndMoves414O::
 ; page on every new enemy instance, not on a refresh after Transform.
 ClearEnemyBattleSpeciesPage414O::
     ld a,[wBattleSpeciesPages414O]
-    and $d5
+    and $95 ; clear pending as well as current/original/invalid enemy bits
     ld [wBattleSpeciesPages414O],a
     ret
 
@@ -90,6 +91,9 @@ LoadPlayerBattleHeader414O::
     jr nz,InvalidBattleHeader414O
     bit 0,a
     jr nz,.high
+    ld a,[wBattleMonSpecies]
+    cp SPECIES_IDENTITY_LEGACY_COUNT + 1
+    jr nc,LoadLowNativeBattleHeader416H
     jpba RegionalFormLoadBattleMonHeader
 .high
     ld a,[wBattleMonSpecies]
@@ -101,6 +105,9 @@ LoadCurrentEnemyBattleHeader414O::
     jr nz,InvalidBattleHeader414O
     bit 1,a
     jr nz,.high
+    ld a,[wEnemyMonSpecies]
+    cp SPECIES_IDENTITY_LEGACY_COUNT + 1
+    jr nc,LoadLowNativeBattleHeader416H
     jpba RegionalFormLoadCurrentEnemyHeader
 .high
     ld a,[wEnemyMonSpecies]
@@ -112,6 +119,9 @@ LoadStoredEnemyBattleHeader414O::
     jr nz,InvalidBattleHeader414O
     bit 1,a
     jr nz,.high
+    ld a,[wEnemyMonSpecies]
+    cp SPECIES_IDENTITY_LEGACY_COUNT + 1
+    jr nc,LoadLowNativeBattleHeader416H
     jpba RegionalFormLoadStoredEnemyHeader
 .high
     ld a,[wEnemyMonSpecies]
@@ -121,6 +131,19 @@ LoadHighBattleHeader414O::
     ld e,a
     ld d,1
     call MaterializeStagedSpeciesHeader414L
+    pop de
+    ret
+; Low-page native data must not reach a legacy header index. This path
+; is still gated by the production registration policy (currently 208).
+LoadLowNativeBattleHeader416H::
+    push de
+    ld c,0
+    call ResolveRegisteredSpeciesIdentity414A
+    jr c,.done
+    ld d,h
+    ld e,l
+    call MaterializeStagedSpeciesHeader414L
+.done
     pop de
     ret
 InvalidBattleHeader414O::
@@ -149,6 +172,9 @@ CopyTransformSpeciesPageAndForm414O::
     ld a,c
     and $22
     jr nz,.noForm
+    ld a,[wEnemyMonSpecies]
+    cp SPECIES_IDENTITY_LEGACY_COUNT + 1
+    jr nc,.noForm
     jpba RegionalFormGetBattleSlotFormIdentity
 .targetPlayer
     ld a,[wBattleSpeciesPages414O]
@@ -163,48 +189,59 @@ CopyTransformSpeciesPageAndForm414O::
     ld a,c
     and $11
     jr nz,.noForm
+    ld a,[wBattleMonSpecies]
+    cp SPECIES_IDENTITY_LEGACY_COUNT + 1
+    jr nc,.noForm
     jpba RegionalFormGetBattleSlotFormIdentity
 .noForm
     ld de,0
     and a
     ret
 
-; Party stat/EXP consumers use stored identity, not active transformed page.
-; Keep ordinary region-form resolver unchanged. No implicit high fallback.
+; Party stat/EXP consumers use the stored full identity, not the active
+; transformed page. The prepared reader retains the storage gate.
+; Preserve DE for the legacy wrapper and native materializer alike.
 LoadSelectedPartySpeciesHeader414O::
     push de
-    call SelectedPartyHighBit414O
-    jr nz,.high
+    call ClassifySelectedPartyBattle416H
+    jr c,.done
+    and a
+    jr nz,.native
     pop de
     jpba RegionalFormLoadPartyMonHeader
-.high
+.native
+    ld d,h
+    ld e,l
+    call MaterializeStagedSpeciesHeader414L
+.done
+    pop de
+    ret
+
+ClassifySelectedPartyBattle416H::
     call ReadSelectedPartyIdentity414O
+    ret c
+    jp ClassifySelectedSpecies416F
+
+; Only GainExperience uses this entry. Native identities use the actual
+; growth curve without reloading a legacy header by their low byte.
+CalcSelectedPartyLevel414O::
+    push de
+    call ClassifySelectedPartyBattle416H
     jr c,.bad
+    and a
+    jr nz,.native
+    pop de
+    jpba CalcLevelFromExperience
+.native
     ld d,h
     ld e,l
     call MaterializeStagedSpeciesHeader414L
     pop de
-    ret
-.bad
-    pop de
-    scf
-    ret
-
-; Only GainExperience uses this entry. Other callers may use a loaded box,
-; daycare, enemy or temporary mon and must not infer identity from a party slot.
-; The high route bypasses the loaded-mon legacy header reload, retaining the
-; real growth curve. Ordinary path retains all old behavior and D return ABI.
-CalcSelectedPartyLevel414O::
-    push de
-    call SelectedPartyHighBit414O
-    jr nz,.high
-    pop de
-    jpba CalcLevelFromExperience
-.high
-    pop de
-    call LoadSelectedPartySpeciesHeader414O
     ret c
     jpba CalcLevelFromExperienceWithHeader414O
+.bad
+    pop de
+    ret
 
 SpeciesBattleIdentityEnd414O::
 ASSERT SpeciesBattleIdentityEnd414O - SpeciesBattleIdentityStart414O <= $200

@@ -809,20 +809,7 @@ RegionalFormPrepareRelearnableMoveList:
 	ld bc,wPartyMon2 - wPartyMon1
 	call AddNTimes
 	ld a,[hl]
-	ld b,a ; current level
-	push bc ; preserve B=current level while AddNTimes needs BC as the party stride
-	ld a,[wWhichPokemon]
-	ld hl,wPartyMon1Moves
-	ld bc,wPartyMon2 - wPartyMon1
-	call AddNTimes
-	ld d,h
-	ld e,l ; DE = current moves
-	pop bc ; restore B=current level
-	pop hl ; HL = regional learnset
-	; MOVE-5.62.177: candidate rows are ordinary IDs. Snapshot the
-	; party sidecar for every candidate's four-slot identity comparison.
-	push hl
-	push de
+	push af ; current level
 	ld a,[wWhichPokemon]
 	ld e,a
 	ld d,0
@@ -830,76 +817,31 @@ RegionalFormPrepareRelearnableMoveList:
 	add hl,de
 	ld a,[hl]
 	ld [wExtendedMoveFlagsScratch],a
-	pop de
+	pop af
+	ld b,a
 	pop hl
-	ld c,0 ; relearnable count
+	xor a
+	ld [wRelearnableMoves],a
 .loop
 	ld a,[hli]
 	and a
-	jp z,.done
+	jr z,.done
 	cp b
 	jr c,.candidate
-	jp nz,.done
+	jr nz,.done
 .candidate
 	ld a,[hli]
-	push af ; candidate move
-	push bc ; B = current level, C = relearnable count
-	ld b,a
-	push de
-	ld a,[wExtendedMoveFlagsScratch]
-	ld [wExtendedActiveMoveOrdinal],a ; temporary NPC bit iterator
-	ld c,NUM_MOVES
-.checkKnown
-	ld a,[de]
-	cp b
-	jr nz,.nextKnownSlot
-	ld a,[wExtendedActiveMoveOrdinal]
-	and 1
-	jr z,.known
-.nextKnownSlot
-	inc de
-	ld a,[wExtendedActiveMoveOrdinal]
-	srl a
-	ld [wExtendedActiveMoveOrdinal],a
-	dec c
-	jr nz,.checkKnown
-	pop de
-	pop bc
-	; MOVE-5.62.171: count + up to 32 moves + $ff in the NPC scratch union.
-	ld a,c
-	cp MOVE_RELEARNER_MAX_MOVES
-	jr nc,.discardCandidate
-	pop af ; candidate move
 	push hl
-	; B must remain the current Pokémon level across list indexing.
-	; FORM-5.21.08 zeroed B here and therefore stopped after the first
-	; relearnable move on the next level comparison.
-	push bc
-	ld hl,wRelearnableMoves + 1
-	ld b,0
-	add hl,bc
-	ld [hl],a
+	push bc ; preserve B=current level
+	ld d,a
+	ld e,0 ; preserve historical duplicate-row behavior
+	call AppendOrdinaryRelearnCandidate415Q ; same bank $34
 	pop bc
 	pop hl
-	inc c
-	jp .loop
-.discardCandidate
-	pop af
-	jp .loop
-.known
-	pop de
-	pop bc
-	pop af
-	jp .loop
+	jr .loop
 .done
-	ld b,0
-	ld hl,wRelearnableMoves + 1
-	add hl,bc
-	ld [hl],$ff
-	ld hl,wRelearnableMoves
-	ld [hl],c
-	scf
-	ret
+	jp FinishOrdinaryRelearnList415Q
+
 .notFound
 	and a
 	ret

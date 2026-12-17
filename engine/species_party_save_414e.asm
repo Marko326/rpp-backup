@@ -65,7 +65,7 @@ CheckLowPagePartySnapshot414E::
     ld a,[hli]
     and a
     jr z,.bad
-    cp NUM_POKEMON + 1
+    cp SPECIES_IDENTITY_LEGACY_COUNT + 1
     jr nc,.bad
     ld a,[de]
     cp [hl]

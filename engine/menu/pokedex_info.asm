@@ -3,51 +3,7 @@
 ; bank $10 sections do not grow. Far-call inputs use DE because Bankswitch
 ; overwrites A/BC/HL before entering the target routine.
 
-; Input: D = final legacy species identity, E = preferred visible row (0..6).
-; Keep the current Pokémon on the same row when possible, clamping only near
-; the beginning/end of the list so no rows extend beyond wDexMaxSeenMon.
-PokedexData_SelectCurrentListEntry:
-	ld a,d
-	ld [wd11e],a
-	push de
-	ld e,d
-	callba LegacySpeciesToNationalRow414S
-	ld a,e
-	pop de
-	and a
-	jr nz,.validRow
-	inc a ; invalid identity falls back to row one
-.validRow
-	dec a
-	ld c,a ; zero-based absolute list index
-	ld a,[wDexMaxSeenMon]
-	cp 7
-	jr c,.firstPage
-	sub 7
-	ld d,a ; maximum legal scroll offset
-	ld a,c
-	sub e
-	jr nc,.havePreferredOffset
-	xor a
-.havePreferredOffset
-	cp d
-	jr c,.storeOffset
-	ld a,d
-.storeOffset
-	ld [wListScrollOffset],a
-	ld d,a
-	ld a,c
-	sub d
-	ld [wCurrentMenuItem],a
-	ld [wLastMenuItem],a
-	ret
-.firstPage
-	xor a
-	ld [wListScrollOffset],a
-	ld a,c
-	ld [wCurrentMenuItem],a
-	ld [wLastMenuItem],a
-	ret
+; List return positioning is owned by the full-width menu (415X).
 
 ; Choose the first genuinely Seen form if the current view has not been Seen.
 ; This runs only after wcf91 is set to the selected internal species. Ordinary
@@ -261,6 +217,8 @@ PokedexData_RunInternalInputLoop:
 	ld e,a
 	call PokedexData_TryStepSeen
 	jp nc,.loop
+	bit 0,d ; full identity transition queued: let the caller dispatch it
+	jp nz,.exit
 	; New species chooses its first Seen form, but retains the current facing.
 	xor a
 	ld [wPokedexViewForm],a
@@ -1366,10 +1324,41 @@ PokedexData_ReadDescriptionLine:
 	scf
 	ret
 
-; Input: E = fresh D_UP or D_DOWN press; wcf91 = current internal species.
-; Output: carry set with wd11e changed to the previous/next Seen species;
-; carry clear with the original internal species restored when no target exists.
-; Navigation stops at the first/last Seen boundary and never wraps. Unseen
-; entries between Seen Pokémon are still skipped in the selected direction.
-PokedexData_TryStepSeen:
-	jpba NationalDexStepSeen414S
+; Input E=direction, wcf91=current legacy identity. CY=found, D=0
+; means same legacy renderer (wd11e updated), D=1 means queued native view.
+; On a boundary/unsupported identity leave the current page intact.
+PokedexData_TryStepSeen::
+    ld a,e
+    ld d,0
+    bit BIT_D_UP,a
+    jr z,.directionReady
+    set 7,d
+.directionReady
+    ld a,[wcf91]
+    ld e,a
+    callba StepNationalDexInfo415Y
+    jr c,.noChange
+    ld a,h
+    and a
+    jr nz,.native
+    ld a,l
+    cp SPECIES_IDENTITY_LEGACY_COUNT + 1
+    jr nc,.noChange
+    ld [wd11e],a
+    ld d,0
+    scf
+    ret
+.native
+    cp 1
+    jr nz,.noChange
+    ld d,h
+    ld e,l
+    callba QueueNationalDexTransition415Y
+    ld d,1
+    scf
+    ret
+.noChange
+    ld a,[wcf91]
+    ld [wd11e],a
+    and a
+    ret

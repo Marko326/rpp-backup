@@ -30,10 +30,7 @@ BuildStagedMon414P::
     push de
     ld a,e
     ld [wLoadedMonSpecies],a
-    ld hl,wMonHTypes
-    ld de,wLoadedMonType
-    ld bc,3
-    call CopyData
+    call CopyLoadedHeaderTypes415U
     ld hl,wPlayerID
     ld de,wLoadedMonOTID
     ld bc,2
@@ -53,10 +50,8 @@ BuildStagedMon414P::
     ld de,wLoadedMonExp
     ld bc,3
     call CopyData
-    ld hl,wLoadedMonHPExp - 1
-    ld de,wLoadedMonMaxHP
     ld b,0
-    call CalcStats
+    call CalcLoadedMonStats415U
     ld hl,wLoadedMonMaxHP
     ld de,wLoadedMonHP
     ld bc,2
@@ -64,7 +59,12 @@ BuildStagedMon414P::
     pop af
     ld [wCurEnemyLVL],a
     pop de
+    ; A native record may be low-page. Only identity bit 8 sets the sidecar.
+    ld c,0
+    bit 0,d
+    jr z,.sidecarReady
     ld c,MON_SIDECAR_SPECIES_MASK
+.sidecarReady
     and a
     ret
 .badStack
@@ -166,6 +166,7 @@ ResolveStagedLevelEvolution414P::
     jr z,.bad
     cp 101
     jr nc,.bad
+    push de ; full source identity, not the locator's returned bank
     push af
     call StagedSpeciesEvolutionLocation414J
     jr c,.badPop
@@ -173,25 +174,45 @@ ResolveStagedLevelEvolution414P::
     ld b,a
     ld a,[hli]
     and a
-    jr z,.bad
+    jr z,.badSource
     ld c,a
     ld a,b
     cp c
-    jr c,.bad
+    jr c,.badSource
     ld a,[hli]
     ld e,a
     ld d,[hl]
-    push de
-    call StagedSpeciesNativeHeaderLocation414K
-    pop de
+    pop bc ; source
+    ld a,d
+    cp b
+    jr nz,.validate
+    ld a,e
+    cp c
+    jr z,.bad ; self-evolution cannot publish or retrigger
+.validate
+    call ValidateNativeHeader415U
     ret nc
     jr .bad
 .badPop
     pop af
+.badSource
+    pop de
 .bad
     ld de,0
     scf
     ret
+; Shared scratch adapters for construction and evolution. The caller
+; owns identity, effort policy (B), current level and publication.
+CopyLoadedHeaderTypes415U::
+    ld hl,wMonHTypes
+    ld de,wLoadedMonType
+    ld bc,3
+    jp CopyData
+
+CalcLoadedMonStats415U::
+    ld hl,wLoadedMonHPExp - 1
+    ld de,wLoadedMonMaxHP
+    jp CalcStats
 SpeciesCreateEnd414P::
 ASSERT SpeciesCreateEnd414P - SpeciesCreateStart414P <= $200
 
@@ -199,12 +220,15 @@ IF DEF(BATTLE_TEST_BUILD)
 ; Called only from the existing TEST dex preview, never normal gameplay.
 ; E=picture preview page. Preserve the selected normal/shiny DV state.
 ShowStagedCreationTest414P::
+    call ResolveStagedPreviewPage414L
+    ret c
+    ; The shared page decoder returns the correct shiny selector for BOTH
+    ; page layouts. Bit 2 alone would misclassify the low-page sample.
+    and a
     ld bc,$8888
-    bit 2,e
     jr z,.normal
     ld bc,(ATKDEFDV_SHINY << 8) | SPDSPCDV_SHINY
 .normal
-    call StagedPreviewPageIdentity414K
     ld a,22
 .page
     push af
@@ -299,6 +323,18 @@ RenderStagedCreationTest414P::
     pop de
     coord hl,4,1
     call PrintStagedPreviewWord414K
+    ; All remaining fields are scratch RAM or local text. The far tail
+    ; needs no incoming registers; the caller restores level/DVs/identity.
+    jpba DrawStagedCreationFields416K
+.bad
+    jpba DrawStagedCreationError416K
+.idText: db "ID@"
+
+; TEST-only presentation, outside the full $70 codec. Keep construction,
+; catalog pointer dereference and ID rendering in their original bank.
+PUSHS
+SECTION "Staged Creation Test UI 416K", ROMX, BANK[$73]
+DrawStagedCreationFields416K::
     coord hl,10,1
     ld de,.lvText
     call PlaceString
@@ -376,17 +412,7 @@ RenderStagedCreationTest414P::
     coord hl,1,17
     ld de,.help2
     call PlaceString
-    jr .show
-.bad
-    coord hl,1,0
-    ld de,.badText
-    call PlaceString
-.show
-    ld a,1
-    ld [H_AUTOBGTRANSFERENABLED],a
-    call Delay3
-    jp GBPalNormal
-.idText: db "ID@"
+    jp FinishStagedCreationDraw416K
 .lvText: db "Lv@"
 .hpText: db "HP@"
 .atkText: db "ATK@"
@@ -398,8 +424,18 @@ RenderStagedCreationTest414P::
 .testText: db "TEST - Not saved@"
 .help1: db "L/R:1  U/D:10@"
 .help2: db "A:Evolve B:Back@"
-.badText: db "Invalid species@"
 
+DrawStagedCreationError416K::
+    coord hl,1,0
+    ld de,.badText
+    call PlaceString
+    jr FinishStagedCreationDraw416K
+.badText: db "Invalid species@"
+FinishStagedCreationDraw416K::
+    ld a,1
+    ld [H_AUTOBGTRANSFERENABLED],a
+    call Delay3
+    jp GBPalNormal
 ; HL=row, A=move, DE=PP address. Standard legacy names only.
 PrintStagedCreationMove414P::
     and a
@@ -415,4 +451,13 @@ PrintStagedCreationMove414P::
     add hl,bc
     lb bc,1,2
     jp PrintNumber
+ASSERT BANK(DrawStagedCreationFields416K) == $73
+ASSERT BANK(DrawStagedCreationError416K) == BANK(DrawStagedCreationFields416K)
+ASSERT BANK(PrintStagedCreationMove414P) == BANK(DrawStagedCreationFields416K)
+ASSERT BANK(PlaceString) == 0
+ASSERT BANK(PrintNumber) == 0
+ASSERT BANK(GetMoveName) == 0
+ASSERT BANK(Delay3) == 0
+ASSERT BANK(GBPalNormal) == 0
+POPS
 ENDC

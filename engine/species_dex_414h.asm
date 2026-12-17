@@ -28,7 +28,7 @@ RegisteredSpeciesDexAction414H::
     ld a,l
     and a
     jr z,.bad
-    cp NUM_POKEMON + 1
+    cp SPECIES_IDENTITY_LEGACY_COUNT + 1
     jr nc,.bad
     ld a,d
     cp HIGH(wPokedexOwned)
@@ -70,6 +70,29 @@ ApplySpeciesDexMask414H::
     ld a,[hl]
     and c
     ret
+
+; REF-415V: HL=already registered identity, B=0 Owned / 1 Seen.
+; Only checked list/selection callers may enter. Reuse the original bit
+; operations and the banked extension's IE/SVBK restoration. A=masked bit,
+; Z=unset, CY=invalid. HL/BC/DE scratch. Never write a Dex bit.
+TestRegisteredDexField415V::
+    ld a,h
+    and a
+    jr nz,.extra
+    ld a,l
+    cp SPECIES_DEX_LEGACY_BYTES_414H * 8 + 1
+    jr nc,.extra
+    ld a,b
+    and a
+    ld de,wPokedexOwned
+    jr z,.legacy
+    ld de,wPokedexSeen
+.legacy
+    ld b,FLAG_TEST
+    jp RegisteredSpeciesDexAction414H
+.extra
+    ld c,FLAG_TEST
+    jp CandidateExtraSpeciesDexAction414H
 
 ; Existing callers communicate the original one-byte identity via wd11e.
 ; Bankswitch clobbers A/BC: E and Z/CY are the returned result; DE/HL are
@@ -136,6 +159,19 @@ SpeciesMetadataLocationBridge414H::
     ld e,a
     ld d,c
     ret
+
+; HL=already validated acquired/evolved identity. Publish both extension bits
+; in the same order as the old capture and evolution paths. Callers own
+; registration, successful roster publication and previous-Owned testing.
+MarkCandidateOwnedSeen415T::
+    push hl
+    ld b,0
+    ld c,FLAG_SET
+    call CandidateExtraSpeciesDexAction414H
+    pop hl
+    ld b,1
+    ld c,FLAG_SET
+    jp CandidateExtraSpeciesDexAction414H
 
 ; Separate extension buffer in CGB WRAM bank 3: 37 extra bytes per bitset,
 ; covering dense ordinals 209..498 (the last six bits are padding). This

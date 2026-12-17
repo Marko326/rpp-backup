@@ -4,8 +4,10 @@ SaveExtendedCurrentBoxToStoredBox::
 LoadExtendedStoredBoxToCurrentBox::
     jpba LoadExtendedStoredBoxToCurrentBox414F
 SealCurrentBoxSnapshotHook414F::
-    jpba SealCurrentBoxSnapshot414F
+    jpba SealCurrentBoxSnapshot415B
 InvalidateStoredBoxSnapshotHook414F::
-    jpba InvalidateStoredBoxSnapshot414F
+    jpba BeginOutgoingStoredBox415B
 ClearStoredBoxSnapshotsHook414F::
     jpba ClearStoredBoxSnapshots414F
+BeginCurrentBoxSnapshotHook415B::
+    jpba BeginLiveCurrentBoxSnapshot415D

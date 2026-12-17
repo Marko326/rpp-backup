@@ -25,8 +25,7 @@ ApplyEnemyCandidatePrimaryTypeOverride::
 	cp BITE
 	jr nz, .primaryType
 	push bc ; IsInArray overwrites B/C, including the candidate move ID.
-	ld a, [wEnemyMonSpecies]
-	call IsBugBiteSpecies
+	callba IsEnemyBugBite415G
 	pop bc
 	jr nc, .primaryType
 	ld a, BUG
@@ -36,8 +35,7 @@ ApplyEnemyCandidatePrimaryTypeOverride::
 	ret
 .rockPolish
 	push bc
-	ld a, [wEnemyMonSpecies]
-	call IsRockPolishSpecies
+	callba IsEnemyRockPolish415G
 	pop bc
 	jr nc, .primaryType
 	ld a, ROCK
@@ -150,8 +148,7 @@ ApplyCurrentBugBiteOverride:
 	call GetCurrentMoveID
 	cp BITE
 	ret nz
-	call GetActingBattleSpecies
-	call IsBugBiteSpecies
+	callba IsActingBugBite415G
 	ret nc
 	ldh a, [H_WHOSETURN]
 	and a
@@ -174,8 +171,7 @@ ApplyCurrentRockPolishTypeOverride:
 	call GetCurrentMoveID
 	cp AGILITY
 	ret nz
-	call GetActingBattleSpecies
-	call IsRockPolishSpecies
+	callba IsActingRockPolish415G
 	ret nc
 	ldh a, [H_WHOSETURN]
 	and a
@@ -188,31 +184,6 @@ ApplyCurrentRockPolishTypeOverride:
 	ld [wEnemyMoveType], a
 	ret
 
-; Input: none; output A=the currently acting species. Transform already
-; updates the runtime species, so copied moves follow the current user.
-GetActingBattleSpecies:
-	ldh a, [H_WHOSETURN]
-	and a
-	jr nz, .enemy
-	ld a, [wBattleMonSpecies]
-	ret
-.enemy
-	ld a, [wEnemyMonSpecies]
-	ret
-
-; Carry set for species authorized to reinterpret BITE during battle.
-; Keep this explicit so unrelated Bug-types are not silently affected.
-IsBugBiteSpecies:
-	ld hl, BugBiteSpeciesIDs
-	ld de, 1
-	jp IsInArray
-
-BugBiteSpeciesIDs:
-	db CATERPIE, METAPOD, BUTTERFREE
-	db WEEDLE, KAKUNA, BEEDRILL
-	db PARAS, PARASECT
-	db $ff
-
 ; Call only after the original GetName/GetMoveName has filled wcd6d.
 ; This never changes the global move name or out-of-battle screens.
 GetCurrentBattleMoveNamePointer:
@@ -221,14 +192,12 @@ GetCurrentBattleMoveNamePointer:
 	jr z, .bugBite
 	cp AGILITY
 	jr nz, .normal
-	call GetActingBattleSpecies
-	call IsRockPolishSpecies
+	callba IsActingRockPolish415G
 	jr nc, .normal
 	ld de, RockPolishBattleName
 	ret
 .bugBite
-	call GetActingBattleSpecies
-	call IsBugBiteSpecies
+	callba IsActingBugBite415G
 	jr nc, .normal
 	ld de, BugBiteBattleName
 	ret
@@ -239,18 +208,12 @@ GetCurrentBattleMoveNamePointer:
 ; Only AGILITY is reinterpreted. Preserve ROCK_POLISH ($F0) for old saves
 ; and the separately maintained regional learnsets during this trial.
 IsRockPolishSpecies:
-	ld hl, RockPolishSpeciesIDs
-	ld de, 1
-	jp IsInArray
-
-RockPolishSpeciesIDs:
-	db GEODUDE, GRAVELER, GOLEM, ONIX, STEELIX
-	db $ff
+	ld e, a ; preserve the explicitly selected legacy ID through Bankswitch
+	jpba IsLegacyRockPolishSpecies415G
 
 ; Used by the animation bank through callab; the result is a carry flag.
 IsRockPolishActingUser::
-	call GetActingBattleSpecies
-	jp IsRockPolishSpecies
+	jpba IsActingRockPolish415G
 
 BugBiteBattleName:
 	db "Bug Bite@"
@@ -394,8 +357,7 @@ FormatBugBiteBattleMovesString::
 .checkBite
 	push bc
 	push de ; IsInArray uses DE as its stride and B/C as scratch.
-	ld a, [wBattleMonSpecies]
-	call IsBugBiteSpecies
+	callba IsPlayerBugBite415G
 	pop de
 	pop bc
 	jr nc, .ordinaryBite
@@ -407,8 +369,7 @@ FormatBugBiteBattleMovesString::
 .checkPolish
 	push bc
 	push de
-	ld a, [wBattleMonSpecies]
-	call IsRockPolishSpecies
+	callba IsPlayerRockPolish415G
 	pop de
 	pop bc
 	jr nc, .ordinaryAgility
@@ -570,11 +531,27 @@ MaybeRenameRockPolishLearningMoveName::
 ; No scratch WRAM or menu-row state is introduced.
 GetRockPolishLearningSpecies:
 	ld a, [wWhichPokemon]
+	cp PARTY_LENGTH
+	jr nc, .unknown
 	ld c, a
+	ld a, [wPartyCount]
+	cp PARTY_LENGTH + 1
+	jr nc, .unknown
+	cp c
+	jr z, .unknown
+	jr c, .unknown
 	ld b, 0
+	ld hl, wExtendedPartyMoveFlags
+	add hl, bc
+	ld a, [hl]
+	and MON_SIDECAR_LIVE_REJECT_MASK
+	jr nz, .unknown
 	ld hl, wPartySpecies
 	add hl, bc
 	ld a, [hl]
+	ret
+.unknown
+	xor a
 	ret
 
 ; Move-forget four-row list only. The learned move prompt retains wcf4b;

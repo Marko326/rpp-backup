@@ -218,26 +218,11 @@ TransformEffect_:
 	ret
 
 .sameSpeciesAndForm
-; Return Z only when both active battle slots have the same Species and runtime
-; regional form. Preserve the Transform copy pointers used by the caller.
+; Preserve Transform copy pointers across the bank-$70 full identity check.
 	push bc
 	push de
 	push hl
-	ld a, [wEnemyMonSpecies]
-	ld d, a
-	ld a, [wBattleMonSpecies]
-	cp d
-	jr nz, .identityCompared
-	ld e, 0 ; player battle slot
-	callba RegionalFormGetBattleSlotFormIdentity
-	ld a, d
-	push af
-	ld e, 1 ; enemy battle slot
-	callba RegionalFormGetBattleSlotFormIdentity
-	ld e, d
-	pop af
-	cp e
-.identityCompared
+	callba CompareActiveBattleSpecies415G
 	pop hl
 	pop de
 	pop bc

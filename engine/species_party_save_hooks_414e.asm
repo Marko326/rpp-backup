@@ -4,10 +4,6 @@
 LoadExtendedPartyFlagsFromSRAM::
     jpba LoadPartyAndDexSnapshot414I
 SaveExtendedPartyFlagsToSRAM::
-    jpba SaveLegacyPartyMoveFlags414E
-InvalidatePartySpeciesSnapshot414E::
-    xor a
-    ld [sSpeciesIdentityHeader414B], a
-    ret
+    jpba SavePartyMoveFlags415A
 SealPartySpeciesSnapshot414E::
     jpba CommitPartyAndDexSnapshot414I

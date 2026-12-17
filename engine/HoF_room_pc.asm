@@ -1,5 +1,6 @@
 HallOfFamePC:
-	callba AnimateHallOfFame
+	callba AnimateLegacyHallOfFame415J
+	push af ; retain whether a legacy record was actually made
 	call ClearScreen
 	ld c, 100
 	call DelayFrames
@@ -26,9 +27,17 @@ HallOfFamePC:
 	; HOF-5.27.03: AnimateHallOfFame has already incremented wNumHoFTeams.
 	; Play the full staff credits only for the first clear; repeat clears go
 	; straight to the shared THE END renderer after Oak's Hall of Fame rating.
+	pop af
+	jr nc, .recorded
+	ld a, [wNumHoFTeams]
+	and a
+	jp nz, CreditsShowTheEnd ; previous legacy record exists
+	jr .fullCredits
+.recorded
 	ld a, [wNumHoFTeams]
 	dec a
 	jp nz, CreditsShowTheEnd
+.fullCredits
 	ld c, 0 ; BANK(Music_Credits)
 	ld a, MUSIC_CREDITS
 	call PlayMusic

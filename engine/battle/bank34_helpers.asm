@@ -81,7 +81,7 @@ PrintPlayerMonGender: ; called during battle
 
 PrintGenderCommon:
 	ld [wGenderTemp], a
-	callba GetMonGender
+	callba GetBattleGender415G
 	ld a, [wGenderTemp]
 	and a
 	jr z, .noGender

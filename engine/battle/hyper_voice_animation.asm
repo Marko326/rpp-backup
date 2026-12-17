@@ -153,19 +153,15 @@ PlayRubyHyperVoiceAnimation::
 	ld [wFrequencyModifier],a
 	ld a,$40
 	ld [wTempoModifier],a
-	ld a,[H_WHOSETURN]
-	and a
-	jr nz,.enemyCry
-	ld a,[wBattleMonSpecies]
-	jr .startCry
-.enemyCry
-	ld a,[wEnemyMonSpecies]
-.startCry
-	push af
 	ld a,1
 	ld [wSFXDontWait],a
-	pop af
-	call PlayCry
+	push bc
+	push de
+	push hl
+	callba PlayActingBattleCry415G
+	pop hl
+	pop de
+	pop bc
 	xor a
 	ld [wSFXDontWait],a
 	ret

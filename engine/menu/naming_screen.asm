@@ -81,6 +81,9 @@ DisplayNameRaterScreen:
 	scf
 	ret
 
+DisplayHighCaptureNaming415H::
+	ld h,d
+	ld l,e
 DisplayNamingScreen:
 	push hl
 	ld hl, wd730
@@ -95,7 +98,11 @@ DisplayNamingScreen:
 
 	call LoadHpBarAndStatusTilePatterns
 	call LoadEDTile
+	ld a,[wNamingScreenType]
+	cp NAME_HIGH_CAPTURE_SCREEN
+	jr z,.skipLegacyIconLoad
 	callba LoadMonPartySpriteGfx
+.skipLegacyIconLoad
 	coord hl, 0, 4
 	ld b, 9
 	ld c, 18
@@ -131,7 +138,14 @@ DisplayNamingScreen:
 .inputLoop
 	ld a, [wCurrentMenuItem]
 	push af
+	ld a,[wNamingScreenType]
+	cp NAME_HIGH_CAPTURE_SCREEN
+	jr z,.noLegacyIcon
 	callba AnimatePartyMon_ForceSpeed1
+	jr .iconDone
+.noLegacyIcon
+	call DelayFrame
+.iconDone
 	pop af
 	ld [wCurrentMenuItem], a
 	call JoypadLowSensitivity
@@ -471,45 +485,4 @@ CalcStringLength:
 	jr .loop
 
 PrintNamingText:
-	coord hl, 0, 1
-	ld a, [wNamingScreenType]
-	ld de, YourTextString
-	and a
-	jr z, .notNickname
-	ld de, RivalsTextString
-	dec a
-	jr z, .notNickname
-	ld a, [wcf91]
-	ld [wMonPartySpriteSpecies], a
-	push af
-	callba WriteMonPartySpriteOAMBySpecies
-	pop af
-	ld [wd11e], a
-	call GetMonName
-	coord hl, 4, 1
-	call PlaceString
-	ld hl, $1
-	add hl, bc
-	ld [hl], $7f
-	coord hl, 1, 3
-	ld de, NicknameTextString
-	jr .placeString
-.notNickname
-	call PlaceString
-	ld l, c
-	ld h, b
-	ld de, NameTextString
-.placeString
-	jp PlaceString
-
-YourTextString:
-	db "Your @"
-
-RivalsTextString:
-	db "Rival's @"
-
-NameTextString:
-	db "name?@"
-
-NicknameTextString:
-	db "Nickname?@"
+	jpba PrintNamingText415H

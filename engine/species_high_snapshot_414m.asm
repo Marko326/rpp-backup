@@ -17,7 +17,7 @@ ResolveStorageSpeciesIdentity414M::
     and a
     jr nz,.high
     ld a,l
-    cp NUM_POKEMON + 1
+    cp SPECIES_IDENTITY_LEGACY_COUNT + 1
     jr nc,.bad
     and a
     ret
@@ -281,14 +281,17 @@ IsHighSpeciesHeader414M::
 
 ; Bank 1 selected; called by actual Continue / direct LoadSAV2 before copy.
 RejectHighSpeciesMainSave414M::
-    ld hl,sSpeciesIdentityHeader414B
-    call IsHighSpeciesHeader414M
+    call IsHighPartySave415A
+    jr nc,.box
+    call AuthorizeHighPartyLoad415A
     ret c
-    ld hl,sSpeciesCurrentBoxHeader414F
-    call IsHighSpeciesHeader414M
+.box
+    call IsHighCurrentBox415B
+    jr nc,.daycare
+    call AuthorizeHighCurrentBox415B
     ret c
-    ld hl,sSpeciesDayCareHeader414G
-    jp IsHighSpeciesHeader414M
+.daycare
+    jp AuthorizeSavedDayCare415K
 
 ; Check six 4-byte headers in the already selected SRAM bank. No writes.
 ; CY if any record is committed/pending. Shared by both stored-box banks.
@@ -311,16 +314,29 @@ RejectHighSpeciesStoredBank414M::
 ; Caller has no SRAM bank selected. Preserve audio state, close SRAM on
 ; every path. No writes to any saved box or identity record.
 RejectHighSpeciesStoredBoxes414M::
+    call PreflightLiveHighParty415B
+    ret c
     ld a,[wHaltAudio]
     push af
     call ExtendedPCEnableBank1
+    call PreflightLiveCurrentBox415B
+    jr c,.done
+    ld a,[wCurrentBoxNum]
+    and $7f
+    cp NUM_BOXES
+    jr nc,.badIndex
     ld a,2
     ld [MBC1SRamBank],a
-    call RejectHighSpeciesStoredBank414M
+    xor a
+    call CheckStoredBankForSwitch415B
     jr c,.done
     ld a,3
     ld [MBC1SRamBank],a
-    call RejectHighSpeciesStoredBank414M
+    ld a,NUM_BOXES / 2
+    call CheckStoredBankForSwitch415B
+    jr .done
+.badIndex
+    scf
 .done
     push af
     call ExtendedPCDisableSRAM
@@ -370,7 +386,7 @@ LoadSAV1HighGuard414M::
 	ld de, wBoxDataStart
 	ld bc, wBoxDataEnd - wBoxDataStart
 	call CopyData
-	and a
+	call RestoreLiveCurrentBoxFlags415D
 	jr .close
 .bad
 	scf
@@ -473,6 +489,20 @@ LocatePreparedRosterSlot414N::
     xor a
     scf
     ret
+
+; A=live party or current box slot. Same storage-only ABI as the generic
+; prepared roster reader. Box callers must already select SRAM bank 1.
+; Keep authorization and other domain preflights at their original call sites.
+ReadPreparedPartySpecies415T::
+    ld b,0
+    ld de,wPartyCount
+    ld hl,wExtendedPartyMoveFlags
+    jr ReadPreparedRosterSpecies414N
+ReadPreparedLiveBoxSpecies415T::
+    ld b,1
+    ld de,wNumInBox
+    ld hl,sLiveCurrentBoxMoveFlags415D
+    ; fall through
 
 ; Same input as LocatePreparedRosterSlot414N. Success HL=complete storage
 ; identity, C=all five sidecar bits; invalid HL=0,C=0,CY. Read only.

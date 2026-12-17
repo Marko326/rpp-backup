@@ -1,5 +1,5 @@
-; REF-414N: live transfer preflight. All native gameplay consumers are still
-; low-page. Reject high identities before the native copy, never truncate.
+; REF-414N/415D/415K: live transfer preflight. Party/PC/Lady pairs use
+; the actual registration gate, currently low-only. Breeding remains low-only.
 ; No new WRAM/SRAM. Same-bank helpers in $70; carry is far-call safe.
 SpeciesLiveTransferStart414N::
 
@@ -11,22 +11,17 @@ MoveMonChecked414N::
     jpba _MoveMon
 
 ; A selected live Party slot, with native count/list/struct and full sidecar.
-; HL=identity, C=sidecar. No writes; high page not yet playable.
+; HL=identity, C=sidecar. No writes; registration must authorize all active pairs.
 ReadTransferParty414N::
     ld a,[wPartyCount]
     cp 2 ; never remove the last player mon
     jr c,.bad
-    ld hl,wPartyCount
-    ld b,PARTY_LENGTH
-    call CheckTransferRosterList414N
+    call CheckRegisteredPartyRoster415D
     ret c
     ld a,[wWhichPokemon]
-    ld b,0
-    ld de,wPartyCount
-    ld hl,wExtendedPartyMoveFlags
-    call ReadPreparedRosterSpecies414N
+    call ReadPreparedPartySpecies415T
     ret c
-    jp RequireLegacyTransferSpecies414N
+    ret
 .bad
     scf
     ret
@@ -67,7 +62,7 @@ CheckTransferRosterList414N::
     ld a,[hli]
     and a
     jr z,.bad
-    cp NUM_POKEMON + 1
+    cp SPECIES_IDENTITY_LEGACY_COUNT + 1
     jr nc,.bad
     dec b
     jr .loop
@@ -111,18 +106,19 @@ PreflightNativeMoveMon414N::
     ld a,[wDayCareInUse]
     and $09
     jr nz,.bad
-    jp ReadTransferParty414N
-.dayWithdraw
-    call CheckLiveDayCareForLegacy414N
+    call ReadTransferParty414N
     ret c
-    jr .partyAppend
+    and a
+    ret
+.dayWithdraw
+    call CheckRegisteredDayCare415K
+    ret c
+    jp CheckRegisteredPartyAppend415D ; unrelated registered high slots are safe
 .boxWithdraw
     call CheckCurrentBoxTransfer414N
     ret c
 .partyAppend
-    ld hl,wPartyCount
-    ld b,PARTY_LENGTH
-    jp CheckTransferAppend414N
+    jp CheckRegisteredPartyAppend415D
 .boxDeposit
     call ReadTransferParty414N
     ret c
@@ -144,9 +140,7 @@ PreflightNativeMoveMon414N::
 ; to mean zero, as in the original Ensure routine. No SRAM data is written.
 ; Called only with SRAM closed. Restore original audio flag and close SRAM.
 CheckCurrentBoxTransfer414N::
-    ld hl,wNumInBox
-    ld b,MONS_PER_BOX
-    call CheckTransferRosterList414N
+    call CheckLegacyBoxStructs415C
     ret c
     ld a,[wHaltAudio]
     push af
@@ -162,16 +156,15 @@ CheckCurrentBoxTransfer414N::
     ret
 
 CheckCurrentBoxTransferSelected414N::
-    ld hl,sSpeciesCurrentBoxHeader414F
-    call IsHighSpeciesHeader414M
-    ret c
-    ld a,[sExtendedCurrentBoxMagic0]
+    call IsHighLiveCurrentBox415D
+    jp c,CheckHighLiveBoxTransfer415D
+    ld a,[sLiveCurrentBoxMagic0415D]
     cp EXT_BOX_MAGIC_0
     jr nz,.legacyMissing
-    ld a,[sExtendedCurrentBoxMagic1]
+    ld a,[sLiveCurrentBoxMagic1415D]
     cp EXT_BOX_MAGIC_1
     jr nz,.legacyMissing
-    ld hl,sExtendedCurrentBoxMoveFlags
+    ld hl,sLiveCurrentBoxMoveFlags415D
     ld b,MONS_PER_BOX
 .highLoop
     ld a,[hli]
@@ -179,17 +172,14 @@ CheckCurrentBoxTransferSelected414N::
     jr nz,.bad
     dec b
     jr nz,.highLoop
-    ld hl,sExtendedCurrentBoxMoveFlags
+    ld hl,sLiveCurrentBoxMoveFlags415D
     call ValidateExtendedStoredBox
     jr c,.legacyMissing
     ld a,[wMoveMonType]
     and a
     ret nz ; deposit, record safe for old finalizer
     ld a,[wWhichPokemon]
-    ld b,1
-    ld de,wNumInBox
-    ld hl,sExtendedCurrentBoxMoveFlags
-    call ReadPreparedRosterSpecies414N
+    call ReadPreparedLiveBoxSpecies415T
     jr .checkSource
 .legacyMissing
     ld a,[wMoveMonType]
@@ -198,7 +188,7 @@ CheckCurrentBoxTransferSelected414N::
     ld a,[wWhichPokemon]
     ld b,1
     ld de,wNumInBox
-    ld hl,sExtendedCurrentBoxMoveFlags
+    ld hl,sLiveCurrentBoxMoveFlags415D
     call LocatePreparedRosterSlot414N
     ret c
     ld c,0 ; legacy invalid/missing mask has zero effective move bits

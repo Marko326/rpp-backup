@@ -86,3 +86,7 @@ StagedGranbullMoves414J::
 ASSERT @ - StagedGranbullMoves414J == 9 * 4 + 1
 ASSERT StagedGranbullMoves414J - StagedSnubbullMoves414J == 9 * 4 + 1
 ASSERT BANK(StagedSpeciesCatalog414J) == $70
+
+; REF-416D: Polished Crystal Chikorita cry, matched to RPP Cry_31.
+StagedChikoritaName416D:: db "Chikorita@"
+StagedChikoritaCry416D:: dw $31,$fff0,$00b0

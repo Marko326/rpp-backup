@@ -3103,50 +3103,45 @@ UncompressSpriteFromDE::
 	ld [hl], d
 	jp UncompressSpriteData
 
+; REF-416G: share the screen-copy tails; keep both public buffer APIs.
 SaveScreenTilesToBuffer2::
-	coord hl, 0, 0
 	ld de, wTileMapBackup2
-	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
-	call CopyData
-	ret
+	jr SaveScreenTilesCommon416G
 
 LoadScreenTilesFromBuffer2::
 	call LoadScreenTilesFromBuffer2DisableBGTransfer
+EnableScreenBGTransfer416G::
 	ld a, 1
-	ld [H_AUTOBGTRANSFERENABLED], a
+	ldh [H_AUTOBGTRANSFERENABLED], a
 	ret
 
 ; loads screen tiles stored in wTileMapBackup2 but leaves H_AUTOBGTRANSFERENABLED disabled
 LoadScreenTilesFromBuffer2DisableBGTransfer::
 	xor a
-	ld [H_AUTOBGTRANSFERENABLED], a
+	ldh [H_AUTOBGTRANSFERENABLED], a
 	ld hl, wTileMapBackup2
-	coord de, 0, 0
-	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
-	call CopyData
-	ret
+	jr LoadScreenTilesCommon416G
 
 SaveScreenTilesToBuffer1::
-	coord hl, 0, 0
 	ld de, wTileMapBackup
+SaveScreenTilesCommon416G::
+	coord hl, 0, 0
 	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
 	jp CopyData
 
 LoadScreenTilesFromBuffer1::
 	call LoadScreenTilesFromBuffer1DisableBGTransfer
-	ld a, 1
-	ld [H_AUTOBGTRANSFERENABLED], a
-	ret
+	jr EnableScreenBGTransfer416G
 
 ; loads screen tiles stored in wTileMapBackup but leaves H_AUTOBGTRANSFERENABLED disabled
 LoadScreenTilesFromBuffer1DisableBGTransfer::
 	xor a
-	ld [H_AUTOBGTRANSFERENABLED], a
+	ldh [H_AUTOBGTRANSFERENABLED], a
 	ld hl, wTileMapBackup
+LoadScreenTilesCommon416G::
 	coord de, 0, 0
 	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
-	call CopyData
-	ret
+	jp CopyData
 
 DelayFrames::
 ; wait c frames

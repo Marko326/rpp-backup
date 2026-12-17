@@ -28,6 +28,25 @@ ResolveStagedSpeciesMetadata414J::
     cp 6
     jr nc,.bad
     ld b,a
+    ; Low-page native sample: only name and cry are reference-ready.
+    ld a,d
+    and a
+    jr nz,.high
+    ld a,e
+    cp SPECIES_IDENTITY_LEGACY_COUNT + 1
+    jr nz,.bad
+    ld a,b
+    cp 1
+    ld hl,StagedChikoritaName416D
+    jr z,.direct
+    cp 4
+    jr nz,.bad
+    ld hl,StagedChikoritaCry416D
+.direct
+    ld de,BANK(StagedSpeciesCatalog414J)
+    and a
+    ret
+.high
     ld c,STAGED_SPECIES_COUNT_414J
     ld hl,StagedSpeciesCatalog414J
 .scan
