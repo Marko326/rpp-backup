@@ -18,20 +18,20 @@ def test_clean_lake_contract():
     assert r['lake_water_cells']==300
 
 CASES=[
- ('drop_route43_x0_lane','data/johto_east_runtime_300.asm','and a\n    jp z, .open','and a\n    jp z, .closed','Route43_north_guard_matches_exact_five'),
- ('widen_route43_lane','data/johto_east_runtime_300.asm','cp 8\n    jp c, .closed','cp 7\n    jp c, .closed','Route43_north_guard_matches_exact_five'),
- ('wrong_lake_offset','data/johto_lake_of_rage_321.asm','db -10','db -8','Lake_Gold_south_connection_record'),
+ ('drop_route43_x0_lane','data/johto_east_runtime.asm','and a\n    jp z, .open','and a\n    jp z, .closed','Route43_north_guard_matches_exact_five'),
+ ('widen_route43_lane','data/johto_east_runtime.asm','cp 8\n    jp c, .closed','cp 7\n    jp c, .closed','Route43_north_guard_matches_exact_five'),
+ ('wrong_lake_offset','data/johto_lake_of_rage.asm','db -10','db -8','Lake_Gold_south_connection_record'),
  ('drop_source_reciprocal','data/johto_pilot_source_resources.asm','JOHTO_LAKE_OF_RAGE_LOCAL_ID, SOUTH, MAP_REGION_JOHTO, JOHTO_ROUTE_43_LOCAL_ID','JOHTO_LAKE_OF_RAGE_LOCAL_ID, NORTH, MAP_REGION_JOHTO, JOHTO_ROUTE_43_LOCAL_ID','source_registry_reciprocal_R43_Lake'),
- ('remove_land_dispatch','engine/johto_land_collision_gateway_272.asm','cp JOHTO_LAKE_OF_RAGE_LOCAL_ID\n    jr z, .eastMap','cp JOHTO_LAKE_OF_RAGE_LOCAL_ID\n    jr z, .route33','Lake_land_gateway_uses_exact_east_role_grid'),
+ ('remove_land_dispatch','engine/johto_land_collision_gateway.asm','cp JOHTO_LAKE_OF_RAGE_LOCAL_ID\n    jr z, .eastMap','cp JOHTO_LAKE_OF_RAGE_LOCAL_ID\n    jr z, .route33','Lake_land_gateway_uses_exact_east_role_grid'),
  ('remove_surf_dispatch','engine/johto_violet_field_skills.asm','cp JOHTO_LAKE_OF_RAGE_LOCAL_ID\n    jp z, .eastRoute42','cp JOHTO_LAKE_OF_RAGE_LOCAL_ID\n    jp z, .legacy','Lake_Surf_routes_to_east_spatial'),
  ('remove_cut','engine/johto_violet_field_skills.asm','db JOHTO_LAKE_OF_RAGE_LOCAL_ID, 4, 23, $5b','db JOHTO_LAKE_OF_RAGE_LOCAL_ID, 4, 22, $5b','Lake_five_Cut_trees_and_postCut_walkability'),
  ('remove_hop','engine/overworld/ledges.asm','db 4, 28, PLAYER_DIR_DOWN','db 3, 28, PLAYER_DIR_DOWN','Lake_six_Gold_down_hops'),
- ('invert_spatial_allow_result','data/johto_east_runtime_300.asm','.allow\n    ld e, 0\n    ret','.allow\n    ld e, 1\n    ret','Lake_spatial_step_allow_and_block_return_codes'),
- ('invert_spatial_block_result','data/johto_east_runtime_300.asm','.block\n    ld e, 1\n    ret','.block\n    ld e, 0\n    ret','Lake_spatial_step_allow_and_block_return_codes'),
- ('skip_spatial_allow_branch','data/johto_east_runtime_300.asm','and a\n    jr z, .allow\n    cp 1','and a\n    jr z, .block\n    cp 1','Lake_spatial_step_branches_reach_named_outcomes'),
- ('premature_return_before_role_lookup','data/johto_east_runtime_300.asm','ret c\n    call JohtoMtMortarRoute42Approach374L','ret\n    call JohtoMtMortarRoute42Approach374L','Lake_spatial_step_role_call_and_decision_order'),
- ('mortar_exception_wrong_map','data/johto_east_runtime_300.asm','cp JOHTO_ROUTE_42_LOCAL_ID\n    jr nz, .deny','cp JOHTO_LAKE_OF_RAGE_LOCAL_ID\n    jr nz, .deny','Lake_Mortar_exception_Route42_only'),
- ('ignore_role_grid_result','data/johto_east_runtime_300.asm','call JohtoEastSpatialRoleAhead\n    ld a, e','call JohtoEastSpatialRoleAhead\n    xor a','Lake_spatial_step_role_call_and_decision_order'),
+ ('invert_spatial_allow_result','data/johto_east_runtime.asm','.allow\n    ld e, 0\n    ret','.allow\n    ld e, 1\n    ret','Lake_spatial_step_allow_and_block_return_codes'),
+ ('invert_spatial_block_result','data/johto_east_runtime.asm','.block\n    ld e, 1\n    ret','.block\n    ld e, 0\n    ret','Lake_spatial_step_allow_and_block_return_codes'),
+ ('skip_spatial_allow_branch','data/johto_east_runtime.asm','and a\n    jr z, .allow\n    cp 1','and a\n    jr z, .block\n    cp 1','Lake_spatial_step_branches_reach_named_outcomes'),
+ ('premature_return_before_role_lookup','data/johto_east_runtime.asm','ret c\n    call JohtoMtMortarRoute42Approach374L','ret\n    call JohtoMtMortarRoute42Approach374L','Lake_spatial_step_role_call_and_decision_order'),
+ ('mortar_exception_wrong_map','data/johto_east_runtime.asm','cp JOHTO_ROUTE_42_LOCAL_ID\n    jr nz, .deny','cp JOHTO_LAKE_OF_RAGE_LOCAL_ID\n    jr nz, .deny','Lake_Mortar_exception_Route42_only'),
+ ('ignore_role_grid_result','data/johto_east_runtime.asm','call JohtoEastSpatialRoleAhead\n    ld a, e','call JohtoEastSpatialRoleAhead\n    xor a','Lake_spatial_step_role_call_and_decision_order'),
 ]
 
 @pytest.mark.parametrize('name,path,old,new,detector',CASES,ids=[x[0] for x in CASES])

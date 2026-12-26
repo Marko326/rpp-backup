@@ -99,7 +99,7 @@ def audit(root, reference=None):
     expected += [f'MAP_REGION_JOHTO,{cave},9,MAP_REGION_JOHTO,{route}']+[f'MAP_REGION_JOHTO,{route},{i},MAP_REGION_JOHTO,{cave}' for i in (2,3)]
     require(sorted(r for r in routes if cave in r.split(','))==sorted(expected),'Victory Road Warp registration mismatch')
     includes = re.findall(r'^\s*INCLUDE\s+"(data/johto_victory_road_stage/[^"\n]+)"', (root/'main.asm').read_text(), re.M)
-    allowed = [str(STAGE/'REF383B_runtime.asm')] if (root/STAGE/'REF383B_runtime.asm').is_file() else []
+    allowed = [str(STAGE/'victory_road_runtime.asm')] if (root/STAGE/'victory_road_runtime.asm').is_file() else []
     require(includes==allowed,'premature runtime include')
     return c
 

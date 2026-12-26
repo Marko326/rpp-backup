@@ -5,13 +5,13 @@ Static source audit only; Gold video/device verification remains necessary.
 """
 from pathlib import Path
 
-DUST = 'engine/overworld/johto_gold_strength_dust_369l.asm'
+DUST = 'engine/overworld/johto_gold_strength_dust.asm'
 PUSH = 'engine/overworld/push_boulder.asm'
 WRAM = 'wram.asm'
 OAM = 'engine/overworld/oam.asm'
 START = 'engine/menu/start_menu.asm'
 KANTO = 'engine/overworld/ssanne.asm'
-FALL = 'data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm'
+FALL = 'data/johto_ice_path_stage/ice_path_b1f_runtime.asm'
 VERSION = 'data/game_version.asm'
 
 

@@ -14,7 +14,7 @@ def model(authorize):
         cpu.vals[name]=ptr
         mem.update({ptr+i:raw[ptr+i] for i in range(n)})
     cpu.vals['H_WHOSETURN']=0xc616
-    src=(ROOT/'engine/species_battle_consumers_415g.asm').read_text().split('PlayActingBattleCry415G::',1)[1].split('SpeciesBattleConsumersEnd415G::',1)[0]
+    src=(ROOT/'engine/species_battle_consumers.asm').read_text().split('PlayActingBattleCry415G::',1)[1].split('SpeciesBattleConsumersEnd415G::',1)[0]
     append_source(cpu,'PlayActingBattleCry415G::'+src.replace('ldh ','ld '))
     if authorize:
         cpu.labels['ResolveRegisteredSpeciesIdentity414A']=cpu.labels['DecodeCandidateSpeciesIdentity414A']

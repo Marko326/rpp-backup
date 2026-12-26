@@ -6,7 +6,7 @@ from test_ref414_battle_identity import append_source, cpu_model
 from test_ref414_native_runtime import make_catalog_memory
 
 ROOT = Path(__file__).resolve().parents[2]
-CODE = ROOT/'engine/species_create_414p.asm'
+CODE = ROOT/'engine/species_create.asm'
 MON = 0xcf98
 HEADER = 0xd100
 LEVEL = 0xd12a
@@ -16,7 +16,10 @@ CATALOG = 0x5700
 EVO = 0x5800
 PLAYER = 0xd40a
 IDS = {name:i for i,name in enumerate(re.findall(r'^\s*const\s+(\w+)', (ROOT/'constants/move_constants.asm').read_text().split('NUM_ATTACKS EQU')[0],re.M),1)}
-PP = {IDS[name]:int(pp) for name,pp in re.findall(r'^\s*move\s+(\w+),[^\n]*,\s*(\d+)\s*$',(ROOT/'data/moves.asm').read_text(),re.M) if name in IDS}
+# The first field is an animation alias, NOT the move identity. Index the
+# actual six-byte table by row order, including comments on later rows.
+PP = {i:int(pp) for i,pp in enumerate(re.findall(r'^\s*move\s+[^;\n]*,\s*(\d+)\s*(?:;[^\n]*)?$', (ROOT/'data/moves.asm').read_text(),re.M),1)}
+assert len(PP)==len(IDS)
 FIELDS = {'Species':0,'HP':1,'BoxLevel':3,'Status':4,'Type':5,'CatchRate':7,'Moves':8,'OTID':12,'Exp':14,'HPExp':17,'DVs':27,'PP':29,'Level':33,'MaxHP':34,'Attack':36,'Defense':38,'Speed':40,'Special':42}
 
 
@@ -28,7 +31,7 @@ def model():
                      'NUM_MOVES':4,'EXT_MOVE_SLOT_ESCAPE':255,'Moves + 5':MOVES+5,
                      'MoveEnd - Moves':6,'BANK(Moves)':0x0e,'STAGED_SPECIES_COUNT_414J':2,
                      'StagedSpeciesCatalog414J':CATALOG,'BANK(StagedSpeciesCatalog414J)':0x70})
-    catalog=(ROOT/'engine/species_catalog_414j.asm').read_text().split('StagedSpeciesCatalogStart414J::',1)[1].split('LoadStagedSpeciesCryParams414J::',1)[0]
+    catalog=(ROOT/'engine/species_catalog.asm').read_text().split('StagedSpeciesCatalogStart414J::',1)[1].split('LoadStagedSpeciesCryParams414J::',1)[0]
     append_source(cpu,catalog)
     # Source copies and repeated add mimic their actual instruction semantics.
     # CalcExperience / CalcStats are deliberately distinctive ABI sentinels.
@@ -99,7 +102,7 @@ def fixture():
     for move,pp in PP.items(): put(MOVES+(move-1)*6+5,[pp])
     learn=[]
     for i,name in enumerate(('Snubbull','Granbull')):
-        data=(ROOT/'data/species_native_catalog_414k.asm').read_text().split(f'Staged{name}NativeMoves414K::',1)[1].split('    db 0\n',1)[0]+'    db 0\n'
+        data=(ROOT/'data/species_native_catalog.asm').read_text().split(f'Staged{name}NativeMoves414K::',1)[1].split('    db 0\n',1)[0]+'    db 0\n'
         rows=[(int(lv),IDS[move]) for lv,move in re.findall(r'db (\d+)\s+dw (\w+)',data)]
         learn.append(rows)
         put(0x5180+i*0x100,bytes(v for lv,m in rows for v in (lv,m,0))+b'\0')
@@ -168,20 +171,20 @@ def test_full_identity_evolution_all_levels():
 def test_test_ui_does_not_admit_high_species():
     code=CODE.read_text()
     ui=code.split('IF DEF(BATTLE_TEST_BUILD)',1)[1]
-    preview=(ROOT/'engine/species_native_catalog_414k.asm').read_text()
+    preview=(ROOT/'engine/species_native_catalog.asm').read_text()
     assert 'call ShowStagedCreationTest414P' in preview.split('IF DEF(BATTLE_TEST_BUILD)',1)[1]
     assert 'call BuildStagedMon414P' in ui and 'call ResolveStagedLevelEvolution414P' in ui
     assert 'ld [wParty' not in code and 'ld [wNumInBox' not in code
     assert 'ld [wCurEnemyLVL],a' in code and 'ld [wcf91]' not in code
-    assert 'INCLUDE "engine/species_create_414p.asm"' in (ROOT/'main.asm').read_text()
+    assert 'INCLUDE "engine/species_create.asm"' in (ROOT/'main.asm').read_text()
 
 
 def display_fixture():
     cpu=model();mem,_=fixture()
-    src=(ROOT/'engine/species_battle_display_414p.asm').read_text()
+    src=(ROOT/'engine/species_battle_display.asm').read_text()
     src=re.sub(r'^\.unknownName:.*$', '', src, flags=re.M)
     append_source(cpu,src)
-    cry=(ROOT/'engine/species_catalog_414j.asm').read_text().split('LoadStagedSpeciesCryParams414J::',1)[1].split('StagedSpeciesCatalogCodeEnd414J::',1)[0]
+    cry=(ROOT/'engine/species_catalog.asm').read_text().split('LoadStagedSpeciesCryParams414J::',1)[1].split('StagedSpeciesCatalogCodeEnd414J::',1)[0]
     append_source(cpu,'LoadStagedSpeciesCryParams414J::\n'+cry)
     cpu.vals.update({'NAME_LENGTH':11,'wcd6d':0xcd6d,'"@"':0x50,'wd11e':0xd11e,'wcf91':0xcf91,
                      'wEnemyMonSpecies2':0xc133,'CryPitch':0xc130,'CryEcho':0xc131,'CryLength':0xc134,
@@ -214,6 +217,8 @@ WaitForSoundToFinish::
         mem.update({c+j:v for j,v in enumerate(raw)})
     mem.update({0x5a30+j:chars[ch] for j,ch in enumerate('Unknown@')})
     mem.update({0xc140:0,0xc141:0,0xc142:0,0xc133:1,0xcf91:2,0xd300:1,0xd0d8:0,0xd11e:0})
+    from test_ref416_johto_construction import attach_directory, directory_memory
+    attach_directory(cpu); mem.update(directory_memory()[0])
     return cpu,mem
 
 

@@ -22,7 +22,7 @@ def require(ok,message):
 # the three external Vermilion exits as live map coordinates.
 DORMANT={('VERMILION_PORT',1),('VERMILION_PORT_PASSAGE',0),('VERMILION_PORT_PASSAGE',1)}
 def audit(root=ROOT,reference=None):
-    root=Path(root);stage=root/STAGE;c=json.loads((stage/'source_contract.json').read_text());maps=c['maps'];runtime=(stage/'runtime.asm').read_text();pilot=(root/'engine/johto_pilot_runtime.asm').read_text();ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text()
+    root=Path(root);stage=root/STAGE;c=json.loads((stage/'source_contract.json').read_text());maps=c['maps'];runtime=(stage/'runtime.asm').read_text();pilot=(root/'engine/johto_pilot_runtime.asm').read_text();ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime.asm').read_text()
     require(c['roles']==list(ROLES),'role codec');require(len(ids)==244 and all(ids[i]==156+j for j,(k,n,i,*_) in enumerate(MAPS)),'active slots')
     if reference:
         gold=Path(reference)/'gold';m,g,a,b,_=extract_crystal_maps(gold,MAPS,ROLES,edition='gold');w=m['FAST_SHIP_1F']['warps'];require(re.search(r'warp_event\s+25,\s*1,\s*FAST_SHIP_1F,\s*-1',(gold/'maps/FastShip1F.asm').read_text()),'original dynamic exit');w.insert(0,dict(x=25,y=1,target='FAST_SHIP_1F',target_ordinal=-1,role=g['FAST_SHIP_1F'][57]));require(json.loads(json.dumps(m))==maps,'independent map source')

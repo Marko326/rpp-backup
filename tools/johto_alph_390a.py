@@ -36,7 +36,7 @@ def audit(root=ROOT,reference=None):
     ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text()); require(len(ids)==244 and all(ids.get(i)==i+22 for k,n,i,*_ in MAPS),'active slots')
     expected=set(); external=(root/'data/johto_ruins_south_runtime.asm').read_text().split('JohtoPilotAlphOutsideRuntimeObjects::',1)[1]; obj=lambda s:[tuple(map(int,r)) for r in re.findall(r'db (\d+), (\d+), (\d+), JOHTO_REGISTERED_WARP_SELECTOR',s)]
     require(obj(external)[5:]==[(y,x,o-1) for x,y,k,o in ext],'outside object mapping')
-    fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text(); vert=(root/'data/johto_vertical_gate_runtime_314.asm').read_text()
+    fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text(); vert=(root/'data/johto_vertical_gate_runtime.asm').read_text()
     for j,(x,y,k,o) in enumerate(ext):
         expected.add(f'MAP_REGION_JOHTO,{OUTSIDE},{j+5},MAP_REGION_JOHTO,{sym(k)}'); require(trace_arrival(pilot,vert,fixed,OUTSIDE,x,y)==1,'outdoor step')
     counts={}

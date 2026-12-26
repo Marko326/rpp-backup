@@ -14,10 +14,10 @@ def test_current_and_gold_reference_borders():
 
 
 @pytest.mark.parametrize('rel, old, new, expected', [
-    ('data/johto_route44_runtime_324.asm',
+    ('data/johto_route44_runtime.asm',
      'db $71 ; Gold Route44 map_attributes border: rock, not generic $05 trees',
      'db $05 ; trees mistakenly accepted', 'route44_gold_rock_border'),
-    ('data/johto_blackthorn_runtime_326.asm',
+    ('data/johto_blackthorn_runtime.asm',
      'db $71 ; Gold BlackthornCity map_attributes border: rock, not $05 trees',
      'db $05 ; trees mistakenly accepted', 'blackthorn_gold_rock_border'),
     ('color/loadpalettes.asm',

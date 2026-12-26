@@ -15,7 +15,7 @@ def model(authorize=False):
                     LegacyLinkPartyText415J=0x5000)
     if authorize:
         append_source(cpu,'ResolveRegisteredSpeciesIdentity414A::\n    jp ResolveStorageSpeciesIdentity414M\n')
-    src=(ROOT/'engine/species_boundaries_415j.asm').read_text().split('LegacyLinkPartyText415J:',1)[0]
+    src=(ROOT/'engine/species_boundaries.asm').read_text().split('LegacyLinkPartyText415J:',1)[0]
     src=src.replace('CheckEvent EVENT_GOT_POKEDEX','ld a,[event]\n    bit 5,a').replace('callba ','call ')
     append_source(cpu,src+'''
 CloseLinkConnection::
@@ -116,6 +116,6 @@ def test_actual_entrypoints_fail_closed_and_hof_still_ends():
     hof=read('engine/hall_of_fame.asm');assert hof.index('callba BeginLegacyHallOfFameRecord415J')<hof.index('.partyMonLoop\n')<hof.index('call SaveHallOfFameTeams')<hof.index('.showPlayer\n')
     assert 'jr c, .showPlayer' in hof
     assert 'callba AnimateLegacyHallOfFame415J' in read('engine/HoF_room_pc.asm')
-    preflight=read('engine/species_box_persistence_415b.asm').split('PreflightSave415B::',1)[1];assert preflight.index('call CheckSaveDayCare415J')<preflight.index('call ExtendedPCEnableBank1')
+    preflight=read('engine/species_box_persistence.asm').split('PreflightSave415B::',1)[1];assert preflight.index('call CheckSaveDayCare415J')<preflight.index('call ExtendedPCEnableBank1')
     lady=read('scripts/Daycarem.asm');assert 'callab CalcLevelFromExperienceWithHeader414O' in lady
     man=read('scripts/DayCareManScript.asm');assert man.index('callba CheckLiveDayCareForLegacy414N')<man.index('call IsABabymon');assert man.index('ret nc ; failed gift')<man.index('call SetupBabymonStats')

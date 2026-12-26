@@ -34,13 +34,13 @@ def test_mutation_surftile_dispatch_is_rejected():
     assert check(ROOT,{rel:src.replace('callab JohtoDarkCaveWaterAhead','callab JohtoFakeWaterAhead',1)})
 
 def test_mutation_open_unapproved_exit_is_rejected():
-    rel='data/johto_dark_cave_stage/REF349_stage2_runtime.asm';src=(ROOT/rel).read_text()
+    rel='data/johto_dark_cave_stage/dark_cave_stage2_runtime.asm';src=(ROOT/rel).read_text()
     assert check(ROOT,{rel:src.replace('db $ff, $ff, 0, JOHTO_REGISTERED_WARP_SELECTOR',
                                       'db 1, 17, 0, JOHTO_REGISTERED_WARP_SELECTOR',1)})
 
 
 def test_mutation_untrimmed_graphics_length_assert_is_rejected():
-    rel='data/johto_dark_cave_stage/REF349_stage2_runtime.asm';src=(ROOT/rel).read_text()
+    rel='data/johto_dark_cave_stage/dark_cave_stage2_runtime.asm';src=(ROOT/rel).read_text()
     assert 'ASSERT @ - JohtoDarkCave_GFX == 65 * 16' in src
     assert check(ROOT,{rel:src.replace('== 65 * 16','== 96 * 16',1)})
 
@@ -240,7 +240,7 @@ def test_ledge_gateway_checks_both_bounds():
 
 
 def test_dark_cave_hop_must_run_before_land_collision():
-    p='engine/johto_land_collision_gateway_272.asm'
+    p='engine/johto_land_collision_gateway.asm'
     src=(ROOT/p).read_text()
     old='    callab HandleLedges\n    ld a, [wd736]\n    bit 6, a\n    jr nz, .allowJump\n    callab JohtoDarkCaveLandDecision'
     new='    callab JohtoDarkCaveLandDecision\n    ld a, [wd736]\n    bit 6, a\n    jr nz, .allowJump\n    callab HandleLedges'
@@ -251,7 +251,7 @@ def test_dark_cave_hop_must_run_before_land_collision():
 # REF-349 stage3: physical two-exit Warp and gate behavior regression checks.
 def test_route46_warp_ordinals_and_door_bidirectionality():
     assert not check(ROOT)
-    rel = 'data/johto_south_chain_runtime_328.asm'
+    rel = 'data/johto_south_chain_runtime.asm'
     src = (ROOT / rel).read_text()
     assert check(ROOT, {rel: src.replace('db 5, 14, 2, JOHTO_REGISTERED_WARP_SELECTOR',
                                          'db 5, 14, 1, JOHTO_REGISTERED_WARP_SELECTOR', 1)})
@@ -272,7 +272,7 @@ def test_blackthorn_warp_ordinal_stays_sealed():
 
 def test_route46_door_profile_removal_is_rejected():
     from johto_vertical_gate_runtime_314 import audit
-    rel = 'data/johto_vertical_gate_runtime_314.asm'
+    rel = 'data/johto_vertical_gate_runtime.asm'
     src = (ROOT / rel).read_text()
     row = '    db JOHTO_ROUTE_46_LOCAL_ID, PLAYER_DIR_UP, 14, 6\n'
     assert row in src
@@ -290,21 +290,21 @@ def test_dark_cave_bike_gold_floor_and_cave_state():
 
 
 def test_bike_identity_is_required_not_global_tileset():
-    rel='home/rom0_relief_349.asm'
+    rel='home/rom0_relief.asm'
     s=(ROOT/rel).read_text()
     assert check(ROOT,{rel:s.replace('cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID',
                                      'cp JOHTO_UNION_CAVE_1F_LOCAL_ID',1)})
 
 
 def test_bike_from_indoors_must_keep_existing_mount():
-    rel='home/rom0_relief_349.asm'
+    rel='home/rom0_relief.asm'
     s=(ROOT/rel).read_text()
     assert check(ROOT,{rel:s.replace('cp 1\n\tjr z, .allowed\n\tcallab JohtoDarkCaveBikeFloorAllowed349',
                                      'cp 2\n\tjr z, .allowed\n\tcallab JohtoDarkCaveBikeFloorAllowed349',1)})
 
 
 def test_bike_must_reach_gold_floor_handler():
-    rel='home/rom0_relief_349.asm'
+    rel='home/rom0_relief.asm'
     s=(ROOT/rel).read_text()
     assert check(ROOT,{rel:s.replace('callab JohtoDarkCaveBikeFloorAllowed349',
                                      'callab JohtoDarkCaveWaterAhead',1)})

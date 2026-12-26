@@ -131,6 +131,6 @@ def test_runtime_wiring_and_gate_still_closed():
     pc=(ROOT/'engine/menu/bills_pc.asm').read_text().split('BillsPCRelease:',1)[1].split('BillsPCChangeBox:',1)[0]
     assert 'callba TryReleaseCurrentBoxMon415C\n\tjr c, .loop' in pc
     assert 'call RemovePokemon' not in pc
-    gate=(ROOT/'engine/species_identity_414a.asm').read_text().split('ResolveRegisteredSpeciesIdentity414A::',1)[1]
+    gate=(ROOT/'engine/species_identity.asm').read_text().split('ResolveRegisteredSpeciesIdentity414A::',1)[1]
     assert 'ld a, h\n    and a\n    jr nz, .invalid' in gate
-    assert 'INCLUDE "engine/species_live_read_415c.asm"' in (ROOT/'main.asm').read_text()
+    assert 'INCLUDE "engine/species_live_read.asm"' in (ROOT/'main.asm').read_text()

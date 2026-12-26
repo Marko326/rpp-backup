@@ -25,7 +25,7 @@ def check(root=ROOT):
     move=(root/'engine/overworld/movement.asm').read_text()
     require(move.count('call GetGrassSpritePriority')==2 and 'ld a, [wGrassTile]\n\tcp c\n\tjr z, .inGrass' in move and '.inGrass\n\tld a, $80' in move,'shared player/NPC foot priority')
     pal=(root/'color/tilesets/johto_route23.asm').read_text(); rows=re.findall(r'tilepal 0, (.*)',pal); require(rows[10].split(', ')[2]=='GREEN','native grass color')
-    for filename,label,role,allowed in [('REF385B_runtime.asm','JohtoSilverOutside385CBike','JohtoSilverOutside385CRole',{0,3,5,8,9,10,11,22,23,24}),('REF385C_caves.asm','JohtoSilverCave385CBike','JohtoSilverCave385CRole',{0,3,8,10,14,24})]:
+    for filename,label,role,allowed in [('silver_cave_runtime.asm','JohtoSilverOutside385CBike','JohtoSilverOutside385CRole',{0,3,5,8,9,10,11,22,23,24}),('silver_cave_caves.asm','JohtoSilverCave385CBike','JohtoSilverCave385CRole',{0,3,8,10,14,24})]:
         s=(p/filename).read_text().split(label+'::\n')[1].split('.no\n    and a',1)[0].split('call '+role)[1]
         require('and a ; FLOOR\n    jr z, .yes' in s and {0}|{int(x) for x in re.findall(r'cp (\d+) ;',s)}==allowed,'native bike role set '+label)
     dark=(root/'engine/johto_dark_cave_stage2.asm').read_text()

@@ -12,7 +12,7 @@ def test_legacy_registration_storage_and_metadata_do_not_follow_population():
     vals = symbols(ROOT)
     assert vals['SPECIES_IDENTITY_LEGACY_COUNT'] == 208
     vals['NUM_POKEMON'] = 249
-    cpu = SourceCPU((ROOT/'engine/species_identity_414a.asm').read_text(), vals)
+    cpu = SourceCPU((ROOT/'engine/species_identity.asm').read_text(), vals)
     storage = make_cpu(); storage.vals['NUM_POKEMON'] = 249
     meta = MetadataCPU(ROOT); meta.vals['NUM_POKEMON'] = 249
     for identity in range(512):

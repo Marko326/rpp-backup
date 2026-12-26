@@ -42,7 +42,7 @@ def audit(root: Path, gold_root: Path | None = None, overrides: dict | None = No
         runtime = get('engine/johto_pilot_runtime.asm')
         room = get('engine/johto_shared_pokecenter.asm')
         road = get('data/johto_route32_runtime.asm')
-        healer = get('engine/johto_gold_healing_machine_337.asm')
+        healer = get('engine/johto_gold_healing_machine.asm')
         sign = get('engine/overworld/map_name_sign.asm')
         fly = get('engine/johto_pilot_fly_map.asm')
         browse = get('engine/fly_town_map_helpers.asm')
@@ -83,7 +83,7 @@ def audit(root: Path, gold_root: Path | None = None, overrides: dict | None = No
             'db MAP_REGION_JOHTO, '+NEW+', 0, MAP_REGION_JOHTO, '+ROAD,
             'db MAP_REGION_JOHTO, '+NEW+', 1, MAP_REGION_JOHTO, '+ROAD)))
         # Upward approach must reach the new (11,73) door, not old cave at (6,79).
-        land = get('engine/johto_land_collision_gateway_272.asm')
+        land = get('engine/johto_land_collision_gateway.asm')
         check('north_door_pre_step_and_collision',
               'cp JOHTO_ROUTE_32_LOCAL_ID' in land and 'cp 74' in land and
               'cp 11' in land and

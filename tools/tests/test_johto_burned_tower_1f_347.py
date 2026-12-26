@@ -13,7 +13,7 @@ def read(rel):
 class TestBurnedTower1F347(unittest.TestCase):
     def setUp(self):
         self.roles = (ROOT / 'maps/johto_pilot/BurnedTower1F.gold_roles.bin').read_bytes()
-        self.rt = read('data/johto_burned_tower/REF347_1f_runtime.asm')
+        self.rt = read('data/johto_burned_tower/burned_tower_1f_runtime.asm')
 
     @property
     def active_maps(self):
@@ -67,7 +67,7 @@ class TestBurnedTower1F347(unittest.TestCase):
                              for local, _ in sources),14 if self.active_maps >= 63 else 2)
         basement = [ordinal for local, ordinal in sources if local == 'JOHTO_BURNED_TOWER_B1F_LOCAL_ID']
         self.assertEqual(basement, [5] if self.active_maps >= 63 else [])
-        city=read('data/johto_corridor_runtime_294.asm')
+        city=read('data/johto_corridor_runtime.asm')
         self.assertIn('db 6 ; REF-347',city)
         self.assertIn('db 5, 5, 0, JOHTO_REGISTERED_WARP_SELECTOR',city)
 
@@ -78,7 +78,7 @@ class TestBurnedTower1F347(unittest.TestCase):
         self.assertIn('JOHTO_INVALID_ACTIVE_SLOT, 61, 62' if self.active_maps >= 63 else 'JOHTO_INVALID_ACTIVE_SLOT, 61, JOHTO_INVALID_ACTIVE_SLOT', slots)
         self.assertIn('tileset JohtoBurnedTower1F_Block', read('data/tileset_headers.asm'))
         self.assertIn('INCLUDE "color/tilesets/johto_burned_tower_1f.asm"', read('color/data/map_palette_assignments.asm'))
-        self.assertIn('INCLUDE "data/johto_burned_tower/REF347_1f_runtime.asm"',read('main.asm'))
+        self.assertIn('INCLUDE "data/johto_burned_tower/burned_tower_1f_runtime.asm"',read('main.asm'))
         self.assertNotIn('REF346_runtime_candidate.asm',read('main.asm'))
         version = read('data/game_version.asm')
         match = re.search(r'(?m)^\s*db "REF-(\d{3})([A-Z]?)@"$', version)
@@ -130,7 +130,7 @@ class TestBurnedTower1F347(unittest.TestCase):
         self.assertIn('JohtoBurnedTowerCityBeforeStep',routes)
         self.assertIn('JohtoBurnedTowerCityAfterStep',routes)
         self.assertGreaterEqual(routes.count('JohtoBurnedTower1FDownCarpet'),2)
-        self.assertIn('JohtoBurnedTower1FLandDecision',read('engine/johto_land_collision_gateway_272.asm'))
+        self.assertIn('JohtoBurnedTower1FLandDecision',read('engine/johto_land_collision_gateway.asm'))
         self.assertIn('JohtoBurnedTower1FDownCarpet::',self.rt)
         self.assertIn('cp PLAYER_DIR_DOWN',self.rt)
 

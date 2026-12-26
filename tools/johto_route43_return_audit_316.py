@@ -37,15 +37,15 @@ def audit(root: Path, gold_root: Path, overrides: dict[str, bytes | str] | None 
     original=(gold_root/'maps/Route43.blk').read_bytes()
     ids=txt('constants/region_map_constants.asm')
     live=txt('engine/johto_pilot_runtime.asm')
-    route43=txt('data/johto_route43_runtime_315.asm')
-    gate=txt('data/johto_route43_mahogany_gate_313.asm')
-    vertical=txt('data/johto_vertical_gate_runtime_314.asm')
-    east=txt('data/johto_east_runtime_300.asm')
+    route43=txt('data/johto_route43_runtime.asm')
+    gate=txt('data/johto_route43_mahogany_gate.asm')
+    vertical=txt('data/johto_vertical_gate_runtime.asm')
+    east=txt('data/johto_east_runtime.asm')
     surf=txt('engine/johto_violet_field_skills.asm')
     warp_section=live.split('JohtoRegisteredWarpRoutes::',1)[1].split('JohtoRegisteredWarpRoutesEnd::',1)[0]
     route43_warps=route43.split('JohtoRoute43RuntimeObjects::',1)[1].split('JohtoRoute43TextPointers:',1)[0]
     gate_warps=gate.split('JohtoRoute43MahoganyGateRuntimeObjects::',1)[1]
-    gate66=txt('data/johto_route43_gate_319.asm')
+    gate66=txt('data/johto_route43_gate.asm')
     gate66_warps=gate66.split('JohtoRoute43GateRuntimeObjects::',1)[1]
     count_match=re.search(r'DEF NUM_JOHTO_ACTIVE_MAPS EQU (\d+)', ids)
     test('stable_count_at_least_ID66_generation', bool(count_match) and int(count_match.group(1))>=41)
@@ -125,7 +125,7 @@ def audit(root: Path, gold_root: Path, overrides: dict[str, bytes | str] | None 
     test('Cut_gold_tree', 'db JOHTO_ROUTE_43_LOCAL_ID, 28, 2, $67' in surf)
     ledge=txt('engine/overworld/ledges.asm')
     test('Gold_8_hop_rows',all(f'db {x}, {y}, PLAYER_DIR_DOWN' in ledge.split('JohtoRoute43GoldHops:',1)[1].split('db $ff',1)[0] for y in (32,34) for x in (12,13,14,15)))
-    test('ROMX_bank53_include', 'INCLUDE "data/johto_route43_runtime_315.asm"' in txt('main.asm'))
+    test('ROMX_bank53_include', 'INCLUDE "data/johto_route43_runtime.asm"' in txt('main.asm'))
     town_index = txt('engine/fly_town_map_helpers.asm').split('JohtoPilotTownMapBrowseIndexBySlot:',1)[1].split('JohtoPilotTownMapBrowseIndexBySlotEnd:',1)[0]
     test('town_map_browse_keeps_slot40_ID66', 'slot40 Route43Gate' in txt('engine/fly_town_map_helpers.asm') and len(re.findall(r'\d+',town_index))>=41)
     test('RBY_map_name_and_GSC_music', 'JohtoPilotRoute43Name:: db "Route 43@"' in txt('engine/fly_town_map_helpers.asm') and

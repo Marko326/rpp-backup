@@ -16,7 +16,7 @@ def test_bad_grid_rejected(k,n,i,t,w,h,b):
         grid(ROOT,rt,dispatch.replace(old,f'ld hl, Johto{n}RuntimeRoles\n    ld de, ${2*w+2:02x}{2*h:02x}'),k,n,i,t,w,h)
 
 def test_wrong_mart_destination_rejected():
-    city=(ROOT/'data/johto_blackthorn_runtime_326.asm').read_text()
+    city=(ROOT/'data/johto_blackthorn_runtime.asm').read_text()
     with pytest.raises(AssertionError):exterior_objects(city.replace('db 29, 15, 1, JOHTO_REGISTERED_WARP_SELECTOR','db 29, 15, 0, JOHTO_REGISTERED_WARP_SELECTOR'))
 
 def test_wrong_door_rejected():

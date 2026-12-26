@@ -754,7 +754,7 @@ def audit_project(project: Path, gold_root: Path | None = None, reference_root: 
     # FIX-270: enforce the roof hooks' ROM0 byte budget as part of the
     # central audit, not just an isolated unit test. In partial legacy test
     # fixtures the independent roof source may be intentionally absent.
-    if (project/'engine/johto_south_roofs_269.asm').is_file():
+    if (project/'engine/johto_south_roofs.asm').is_file():
         roof_issues = audit_rom0_roof(project)
         _check(errors, checks, 'johto_rom0_roof_farcall_reuse_270',
                not roof_issues, f'roof issues={roof_issues}; ROM0 saves 12 bytes vs .269')
@@ -766,7 +766,7 @@ def audit_project(project: Path, gold_root: Path | None = None, reference_root: 
     # FIX-275: legacy NPC-243 Ilex land/Cut/palette + safe shoreline and
     # Azalea external border are one atomic mature runtime contract.
     # Optional only for intentionally partial legacy migration test fixtures.
-    if (project/'engine/johto_ilex_mature_runtime_275.asm').is_file():
+    if (project/'engine/johto_ilex_mature_runtime.asm').is_file():
         reuse_issues = audit_mature_reuse_275(project)
         _check(errors, checks, 'johto_ilex_mature_runtime_shore_border_275',
                not reuse_issues, f'mature reuse + negative conditions: {reuse_issues}')
@@ -783,7 +783,7 @@ def audit_project(project: Path, gold_root: Path | None = None, reference_root: 
                    str(pair_report['errors']))
     # MAP-283: a Gold staging pass is not enough: enforce actual Route35
     # ROMX resources, source identity, directional carpets, Cut and Surf.
-    if (project/'data/johto_north_runtime_283.asm').is_file():
+    if (project/'data/johto_north_runtime.asm').is_file():
         north = audit_route35_runtime_283(project, Path(gold_root) if gold_root else None)
         for item in north['checks']:
             _check(errors, checks, 'johto_route35_live_' + item['check'],
@@ -793,7 +793,7 @@ def audit_project(project: Path, gold_root: Path | None = None, reference_root: 
                    str(north['errors']))
     # MAP-286: Park + two gates require their Gold source, actual ROMX warp
     # destination ordinals, collidable directional entrances, music and bike.
-    if (project/'data/johto_park_runtime_286.asm').is_file():
+    if (project/'data/johto_park_runtime.asm').is_file():
         park_report=audit_park_286(project,Path(gold_root) if gold_root else None)
         for item in park_report['checks']:
             _check(errors,checks,'johto_park_live_'+item['check'],
@@ -820,7 +820,7 @@ def audit_project(project: Path, gold_root: Path | None = None, reference_root: 
     # TOOL-291: fail closed if a new live seam is registered without its own
     # visual-coverage review. This is a coverage gate, NOT an emulator or an
     # automatic proof that any particular Gold corner is rendered correctly.
-    if (project/'data/johto_north_runtime_283.asm').is_file() and (project/'data/johto_ruins_north_runtime.asm').is_file():
+    if (project/'data/johto_north_runtime.asm').is_file() and (project/'data/johto_ruins_north_runtime.asm').is_file():
         coverage = audit_seam_coverage_291(project, EXPECTED_ACTIVE_IDS, MAP_LAYOUTS)
         for item in coverage['checks']:
             _check(errors, checks, 'johto_active_seam_coverage291_' + item['check'],
@@ -962,14 +962,14 @@ def audit_project(project: Path, gold_root: Path | None = None, reference_root: 
                '; '.join(centers335['errors']))
     # REF-319: This is part of the active baseline, not an optional command
     # a developer might forget to run after editing movement branches.
-    if (project / 'data/johto_lake_of_rage_321.asm').is_file():
+    if (project / 'data/johto_lake_of_rage.asm').is_file():
         lake_report = audit_current_lake(project)
         for item in lake_report['checks']:
             _check(errors, checks, 'johto_lake_319_' + item['name'],
                    item['passed'], item.get('detail', ''))
 
     # DEV-324 Route44: enforce the exact dry two-way seam and sealed future edges.
-    if (project / 'data/johto_route44_runtime_324.asm').is_file():
+    if (project / 'data/johto_route44_runtime.asm').is_file():
         try:
             from johto_route44_324_audit import audit as audit_route44_324
         except ImportError:
@@ -979,7 +979,7 @@ def audit_project(project: Path, gold_root: Path | None = None, reference_root: 
             _check(errors, checks, 'johto_route44_324_' + item['name'],
                    item['passed'], 'source-level geometry/seam and no-plot contract')
 
-    if (project / 'data/johto_blackthorn_runtime_326.asm').is_file():
+    if (project / 'data/johto_blackthorn_runtime.asm').is_file():
         try:
             from johto_blackthorn_326_audit import audit as audit_blackthorn_326
         except ImportError:
@@ -989,7 +989,7 @@ def audit_project(project: Path, gold_root: Path | None = None, reference_root: 
             _check(errors, checks, 'johto_blackthorn_326_' + item['name'], item['passed'], '')
 
     # REF-323: unconditional border and cross-map roof-color visual guard.
-    if (project / 'data/johto_blackthorn_runtime_326.asm').is_file():
+    if (project / 'data/johto_blackthorn_runtime.asm').is_file():
         try:
             from johto_east_visual_border_palette_327 import audit as audit_visual_327
         except ImportError:
@@ -1011,7 +1011,7 @@ def audit_project(project: Path, gold_root: Path | None = None, reference_root: 
     # DEV-328: compare source Gold blocks, south gate carpet ordinals,
     # Route29 northern viewport, blocked boundary and direct route seams.
     # Live release audit must not rely on developers manually running this.
-    if (project / 'data/johto_south_chain_runtime_328.asm').is_file():
+    if (project / 'data/johto_south_chain_runtime.asm').is_file():
         south_report = audit_current_south_chain(project, Path(gold_root) if gold_root else None)
         for item in south_report['checks']:
             _check(errors, checks, 'johto_south328_' + item['check'],
@@ -1675,7 +1675,7 @@ def audit_project(project: Path, gold_root: Path | None = None, reference_root: 
         # exact Cherrygrove/Y10/X25/UP guard *in the delegated function*.
         # Do not require obsolete inlined ROM0 instructions or accept merely
         # a reference to the banked function somewhere in the project.
-        banked_land = _read(project, "engine/johto_land_collision_gateway_272.asm")
+        banked_land = _read(project, "engine/johto_land_collision_gateway.asm")
         cherry_guard = banked_land.split("JohtoOverworldSouthLandDecision::", 1)[1].split(".southMaps", 1)[0] if "JohtoOverworldSouthLandDecision::" in banked_land else ""
         # The branch reference .southMaps also occurs in conditional jumps;
         # grab through the actual local label (not the first branch operand).
@@ -1872,7 +1872,7 @@ def audit_project(project: Path, gold_root: Path | None = None, reference_root: 
     # MAP-299 mature-reference gate is part of the full reference-backed review.
     # Ordinary source-only CI still runs the structural/Surf checks above and does
     # not pretend it can prove byte identity to an unavailable external reference.
-    if (project/'data/johto_west_sea_runtime_299.asm').is_file() and gold_root and reference_root:
+    if (project/'data/johto_west_sea_runtime.asm').is_file() and gold_root and reference_root:
         try:
             from johto_west_sea_runtime_gate_299 import audit as audit_west_sea_299
             west299 = audit_west_sea_299(project, Path(gold_root).resolve(),
@@ -1882,7 +1882,7 @@ def audit_project(project: Path, gold_root: Path | None = None, reference_root: 
                    'Route40/Route41/Cianwood errors=%s' % west299.get('errors', []))
         except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
             _check(errors, checks, 'west_sea_runtime_299_reference_contract', False, str(exc))
-    if (project/'data/johto_east_runtime_300.asm').is_file() and gold_root:
+    if (project/'data/johto_east_runtime.asm').is_file() and gold_root:
         # The MAP-300 gate needs the historical stage-77 reference.  When the
         # caller supplied the final mature project, fall back to structural/Gold
         # checks here; the dedicated gate is run explicitly in delivery review.

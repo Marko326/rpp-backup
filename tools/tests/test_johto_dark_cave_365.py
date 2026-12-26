@@ -17,7 +17,7 @@ def test_gold_two_regions_and_bidirectional_warps():
 def test_violet_original_smash_rocks_blackthorn_none_and_no_private_move_logic():
     # REF-373 added the original four Violet rocks via the shared handler.
     # The old REF-365 no-object condition is no longer the live contract.
-    run = (ROOT/'data/johto_dark_cave_stage/REF349_stage2_runtime.asm').read_text()
+    run = (ROOT/'data/johto_dark_cave_stage/dark_cave_stage2_runtime.asm').read_text()
     violet, blackthorn = run.split('JohtoDarkCaveObjects:',1)[1].split('JohtoDarkCaveBlackthornObjects:',1)
     coords = re.findall(r'(?m)^\s*object SPRITE_SMASHABLE_ROCK,\s*(\d+),\s*(\d+), STAY, SMASHABLE_ROCK_MOVEMENT_BYTE_2, \$1', violet)
     assert [(int(x),int(y)) for x,y in coords] == [(16,14),(27,6),(7,14),(36,31)]
@@ -30,7 +30,7 @@ def test_route45_active_dispatch_and_south_exit():
     pilot = (ROOT/'engine/johto_pilot_runtime.asm').read_text()
     dispatch = pilot.split('JohtoPilotIsVerticalGatePairMap314::',1)[1].split('JohtoPilotGateArrivalStep::',1)[0]
     assert 'cp JOHTO_ROUTE_45_LOCAL_ID' in dispatch
-    gate = (ROOT/'data/johto_vertical_gate_runtime_314.asm').read_text()
+    gate = (ROOT/'data/johto_vertical_gate_runtime.asm').read_text()
     for needle in ('JOHTO_ROUTE_45_LOCAL_ID, PLAYER_DIR_UP, 2, 6',
                    'JOHTO_ROUTE_45_LOCAL_ID, PLAYER_DIR_UP, 2, 5, 2',
                    'JOHTO_ROUTE_45_LOCAL_ID, 2, 5, D_DOWN'):
@@ -76,7 +76,7 @@ def test_ref365c_internal_landing_and_bike_dispatch_regressions():
     import tempfile
     from tools.johto_dark_cave_365_audit import audit
     source = (ROOT/'engine/johto_pilot_runtime.asm').read_text()
-    bike = (ROOT/'home/rom0_relief_349.asm').read_text()
+    bike = (ROOT/'home/rom0_relief.asm').read_text()
     expected = audit(ROOT)
     assert not expected['errors'], expected['errors']
     checks = {c['check']: c['status'] for c in expected['checks']}
@@ -97,7 +97,7 @@ def test_ref365c_internal_landing_and_bike_dispatch_regressions():
     def altered_read(path, *args, **kwargs):
         if str(path).endswith('engine/johto_pilot_runtime.asm'):
             return broken_arrival
-        if str(path).endswith('home/rom0_relief_349.asm'):
+        if str(path).endswith('home/rom0_relief.asm'):
             return broken_bike
         return original_read(path, *args, **kwargs)
     with unittest.mock.patch.object(Path, 'read_text', altered_read):

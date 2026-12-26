@@ -38,10 +38,10 @@ def audit(root:Path,gold_root:Path|None=None,changes:dict|None=None)->dict:
         version=read('data/game_version.asm')
         headers=read('data/johto_header_descriptors.asm')
         src=read('data/johto_pilot_source_resources.asm')
-        code=read('data/johto_park_runtime_286.asm')
+        code=read('data/johto_park_runtime.asm')
         park=read('engine/johto_south_geometry.asm')
         portals=read('engine/johto_south_portals.asm')
-        gateway=read('engine/johto_land_collision_gateway_272.asm')
+        gateway=read('engine/johto_land_collision_gateway.asm')
         reg=read('engine/johto_pilot_runtime.asm')
         old=read('data/johto_ruins_north_runtime.asm')
         bike=read('data/bike_riding_tilesets.asm')
@@ -77,7 +77,7 @@ def audit(root:Path,gold_root:Path|None=None,changes:dict|None=None)->dict:
         ck('new_warp_pointer_table_in_bounds', 'dw JohtoParkWarpTileIDs' in ptrs and
             'dw JohtoParkGateWarpTileIDs' in ptrs and 'dw JohtoPokecenterWarpTileIDs' in ptrs and '(JOHTO_DARK_CAVE + 1) * 2' in ptrs and 'dw JohtoBurnedTowerB1FWarpTileIDs' in ptrs and 'dw JohtoDarkCaveWarpTileIDs' in ptrs)
         ck('park_and_gate_bank50_mounted', 'SECTION "Johto Park Runtime 286", ROMX, BANK[$50]' in main
-           and 'INCLUDE "data/johto_park_runtime_286.asm"' in main)
+           and 'INCLUDE "data/johto_park_runtime.asm"' in main)
         ck('new_headers_in_final_active_slots', all(x in headers for x in (
             'dw JohtoParkRuntimeHeader','dw JohtoParkSouthGateRuntimeHeader','dw JohtoParkEastGateRuntimeHeader'))
            and 'JohtoParkGoldBlocks' in src and 'JohtoParkEastGateGoldBlocks' in src)

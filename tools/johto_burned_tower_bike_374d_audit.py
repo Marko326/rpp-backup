@@ -17,8 +17,8 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-BIKE = 'home/rom0_relief_349.asm'
-B1F = 'data/johto_burned_tower/REF348_b1f_runtime.asm'
+BIKE = 'home/rom0_relief.asm'
+B1F = 'data/johto_burned_tower/burned_tower_b1f_runtime.asm'
 ROLES = 'maps/johto_pilot/BurnedTowerB1F.gold_roles.bin'
 GOLD_ROLES_SHA = '4938d44658712191e12424efa128537161a2d657e7982183d7fc1fbd18e48b97'
 

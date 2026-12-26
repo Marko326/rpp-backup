@@ -68,7 +68,7 @@ def test_missing_chamber_activation():
     assert any('island active roster' in e for e in audit(ROOT,overrides={p:'\n'.join(lines)}))
 
 def test_route41_mouth_inventory():
-    p='data/johto_west_sea_runtime_299.asm'; s=(ROOT/p).read_text().replace('db 4 ; four original Whirl Islands mouths','db 3',1)
+    p='data/johto_west_sea_runtime.asm'; s=(ROOT/p).read_text().replace('db 4 ; four original Whirl Islands mouths','db 3',1)
     assert any('Route41 four original mouths' in e for e in audit(ROOT,overrides={p:s}))
 
 
@@ -159,7 +159,7 @@ def test_whirl_internal_flash_palette_cannot_reset():
 
 def test_b2f_waterfall_runtime_contract():
     role=(ROOT/'engine/johto_dark_cave_stage2.asm').read_text()
-    executor=(ROOT/'data/johto_mount_mortar_stage/REF374L_1f_outside_runtime.asm').read_text()
+    executor=(ROOT/'data/johto_mount_mortar_stage/mount_mortar_1f_outside_runtime.asm').read_text()
     vb=(ROOT/'color/vblank.asm').read_text()
     guard=(ROOT/'engine/overworld/ledges.asm').read_text().split('.whirlNE376I\n',2)[-1].split('.whirlB1F376I\n',1)[0]
     assert 'callab JohtoSurfBadgeAllowed349\n    ret nc' in guard
@@ -189,24 +189,24 @@ def test_lugia_directional_exit_exact():
 
 
 def test_lugia_no_event_payload():
-    f=str(STAGE/'REF376K_LUGIA_CHAMBER_runtime.asm');s=(ROOT/f).read_text()
+    f=str(STAGE/'lugia_chamber_runtime.asm');s=(ROOT/f).read_text()
     assert any('Lugia empty physical-only' in e for e in audit(ROOT,overrides={f:s.replace('db 0 ; no NPCs/events','db 1 ; no NPCs/events')}))
 
 
 def test_whirl_bike_range_does_not_spill():
     from tools.johto_warp_field_entry_gate import bike_entry
-    f='home/rom0_relief_349.asm';s=(ROOT/f).read_text()
+    f='home/rom0_relief.asm';s=(ROOT/f).read_text()
     assert bike_entry(s,'JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID')
     assert not bike_entry(s.replace('cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID + 1','cp JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID + 2'),'JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID')
 
 @pytest.mark.parametrize('file,old,new,expected',[
-    ('engine/johto_escape_374g.asm','cp JOHTO_ROUTE_41_LOCAL_ID\n    ret nz','cp JOHTO_ROUTE_41_LOCAL_ID\n    nop','exterior-only'),
-    ('engine/johto_escape_374g.asm','cp 4\n    jr nc, .invalid','cp 5\n    jr nc, .invalid','exterior-only'),
-    ('engine/johto_escape_374g.asm','and $83\n    or b','and $00\n    or b','unrelated save bits'),
-    ('engine/johto_escape_374g.asm','cp $64\n    jr c, .deny','cp $60\n    jr c, .deny','old saved anchor'),
-    ('engine/johto_escape_374g.asm','FLYWARP_DATA JOHTO_ROUTE_41_WIDTH, 20, 36','FLYWARP_DATA JOHTO_ROUTE_41_WIDTH, 19, 36','safe outdoor landings'),
-    ('engine/johto_escape_374g.asm','ld de, .whirlLandings376M\n    add hl, de','ld de, .whirlLandings376M\n    nop','table indexing'),
-    ('data/johto_whirl_islands_stage/REF376I_B1F_runtime.asm','object SPRITE_BOULDER, 23, 26','object SPRITE_BOULDER, 24, 26','event isolation'),
+    ('engine/johto_escape.asm','cp JOHTO_ROUTE_41_LOCAL_ID\n    ret nz','cp JOHTO_ROUTE_41_LOCAL_ID\n    nop','exterior-only'),
+    ('engine/johto_escape.asm','cp 4\n    jr nc, .invalid','cp 5\n    jr nc, .invalid','exterior-only'),
+    ('engine/johto_escape.asm','and $83\n    or b','and $00\n    or b','unrelated save bits'),
+    ('engine/johto_escape.asm','cp $64\n    jr c, .deny','cp $60\n    jr c, .deny','old saved anchor'),
+    ('engine/johto_escape.asm','FLYWARP_DATA JOHTO_ROUTE_41_WIDTH, 20, 36','FLYWARP_DATA JOHTO_ROUTE_41_WIDTH, 19, 36','safe outdoor landings'),
+    ('engine/johto_escape.asm','ld de, .whirlLandings376M\n    add hl, de','ld de, .whirlLandings376M\n    nop','table indexing'),
+    ('data/johto_whirl_islands_stage/b1f_runtime.asm','object SPRITE_BOULDER, 23, 26','object SPRITE_BOULDER, 24, 26','event isolation'),
     ('engine/johto_dark_cave_stage2.asm','call JohtoWhirlB1FRoleAt376I\n    and a\n    ret nz\n    ld e, 0','call JohtoWhirlB1FRoleAt376I\n    and a\n    nop\n    ld e, 0','FLOOR-only'),
     ('engine/overworld/map_name_sign.asm','.johtoWhirlB2F376M\n    ld hl, .JohtoWhirlIslandsName\n    ld b, MAP_NAME_SIGN_BASEMENT | 2','.johtoWhirlB2F376M\n    ld hl, .JohtoWhirlIslandsName\n    ld b, MAP_NAME_SIGN_BASEMENT | 1','distinct B2F'),
 ])

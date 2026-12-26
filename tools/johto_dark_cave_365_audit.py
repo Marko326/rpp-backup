@@ -110,11 +110,11 @@ def audit(root:Path,gold_root:Path|None=None)->dict:
   ck('unique_registered_routes_and_byte_count',len(parsed)==len(registered_routes(route)) and 0<len(parsed) and 5*len(parsed)<=0x4000 and "cp HIGH(JohtoRegisteredWarpRoutesEnd)" in route and "cp LOW(JohtoRegisteredWarpRoutesEnd)" in route and len({r[:2] for r in parsed})==len(parsed))
   for a,b,c in ROUTES:
    ck('warp_'+a+'_'+str(b),any(x==a and y==b and z==c for x,y,z in parsed))
-  vio=load('data/johto_dark_cave_stage/REF349_stage2_runtime.asm')
+  vio=load('data/johto_dark_cave_stage/dark_cave_stage2_runtime.asm')
   ck('Violet_Gold_ordinal1_step_in','db 1, 17, 1, JOHTO_REGISTERED_WARP_SELECTOR' in vio)
   ck('Blackthorn_Gold_two_warps',all(q in vio for q in ('db 3, 23, 0, JOHTO_REGISTERED_WARP_SELECTOR','db 25, 3, 1, JOHTO_REGISTERED_WARP_SELECTOR')))
   ck('Blackthorn_no_Rock_Smash_objects', 'JohtoDarkCaveBlackthornObjects:\n    db $09' in vio and 'db 0 ; no signs or Rock Smash objects' in vio)
-  ck('Route45_single_Gold_warp', 'db 5, 2, 0, JOHTO_REGISTERED_WARP_SELECTOR' in load('data/johto_south_chain_runtime_328.asm'))
+  ck('Route45_single_Gold_warp', 'db 5, 2, 0, JOHTO_REGISTERED_WARP_SELECTOR' in load('data/johto_south_chain_runtime.asm'))
   cave=load('engine/johto_dark_cave_stage2.asm')
   ck('two_independent_role_tables',all(x in cave for x in ('JohtoDarkCaveGoldRoles','JohtoDarkCaveBlackthornGoldRoles','add hl, de ; 30y')))
   ck('blackthorn_LR35902_legal_30y_stride',all(blackthorn_role_offset(cave,y,x)==30*y+x for y in range(36) for x in range(30)))
@@ -134,7 +134,7 @@ def audit(root:Path,gold_root:Path|None=None)->dict:
   ck('inside_entrance_CAVE_step_in',all(x in route for x in ('cp 17','cp 1','ld e, 2','; Gold (17,1) is a CAVE tile entered from below')))
   # REF-365C: map permission alone is not enough. IsBikeRidingAllowed
   # must dispatch both stable cave IDs into the Gold FLOOR_TILE checker.
-  bike=load('home/rom0_relief_349.asm').split('IsBikeRidingAllowed::',1)[1].split('INCLUDE "data/bike_riding_tilesets.asm"',1)[0]
+  bike=load('home/rom0_relief.asm').split('IsBikeRidingAllowed::',1)[1].split('INCLUDE "data/bike_riding_tilesets.asm"',1)[0]
   bike_dispatch=bike.split('\n.legacyBike\n',1)[0]
   ck('bike_dispatched_for_both_dark_cave_ids',all(re.search(r'cp\s+'+x+r'\s+jp z, \.darkCaveBike',bike_dispatch) for x in ('JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID','JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID')))
   dark_bike=re.split(r'\n\.\w+\n',bike.split('\n.darkCaveBike\n',1)[1],maxsplit=1)[0]
@@ -153,7 +153,7 @@ def audit(root:Path,gold_root:Path|None=None)->dict:
   ck('Blackthorn_DOWN_exit_direction_guard','JohtoDarkCaveDownCarpet349::' in route and 'cp PLAYER_DIR_DOWN' in route and '.internalCarpet365' in route)
   ck('palette_transition_keeps_flash','jr z, .copyDark365' in route and 'ld a, [wMapPalOffset]' in route)
   ck('Flash_two_regions','JohtoFlashEligibility349::' in cave and 'cp JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID' in cave)
-  ck('route45_entry_and_exit_auto_step',all(x in load('data/johto_vertical_gate_runtime_314.asm') for x in ('JOHTO_ROUTE_45_LOCAL_ID, PLAYER_DIR_UP, 2, 6','JOHTO_ROUTE_45_LOCAL_ID, PLAYER_DIR_UP, 2, 5, 2','JOHTO_ROUTE_45_LOCAL_ID, 2, 5, D_DOWN')))
+  ck('route45_entry_and_exit_auto_step',all(x in load('data/johto_vertical_gate_runtime.asm') for x in ('JOHTO_ROUTE_45_LOCAL_ID, PLAYER_DIR_UP, 2, 6','JOHTO_ROUTE_45_LOCAL_ID, PLAYER_DIR_UP, 2, 5, 2','JOHTO_ROUTE_45_LOCAL_ID, 2, 5, D_DOWN')))
   ck('route45_shared_vertical_gate_allowlist','cp JOHTO_ROUTE_45_LOCAL_ID ; REF-365 exterior Gold cave-mouth profiles' in route.split('JohtoPilotIsVerticalGatePairMap314::',1)[1].split('JohtoPilotGateArrivalStep::',1)[0])
   items=load('engine/items/items.asm');fly=load('engine/fly_town_map_helpers.asm')
   ck('Rope_and_Dig_both_reuse_eligibility','ItemUseEscapeRope:' in items and 'call CanUseEscapeRope' in items and 'callab JohtoDarkCaveEscapeAllowed365' in items)

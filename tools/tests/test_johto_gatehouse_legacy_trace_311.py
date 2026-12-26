@@ -24,7 +24,7 @@ class GatehouseLegacyTrace311(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.constants = _constants(ROOT)
-        cls.gateway = (ROOT / 'engine/johto_land_collision_gateway_272.asm').read_text()
+        cls.gateway = (ROOT / 'engine/johto_land_collision_gateway.asm').read_text()
         cls.home = (ROOT / 'home/overworld.asm').read_text()
         cls.player_state = (ROOT / 'engine/overworld/player_state.asm').read_text()
         cls.passable = (ROOT / 'gfx/tilesets/gate.tilecoll').read_bytes()
@@ -84,7 +84,7 @@ class GatehouseLegacyTrace311(unittest.TestCase):
 
     @unittest.skipIf(GOLD is None, 'set JOHTO_GOLD_SOURCE or GOLD_SOURCE_ROOT')
     def test_legacy_gate_must_not_be_routed_to_south_role_grid(self):
-        relative = 'engine/johto_land_collision_gateway_272.asm'
+        relative = 'engine/johto_land_collision_gateway.asm'
         needle = '.southMaps\n    ; FIX-285: 17 Route35 / 18 Goldenrod north gate were registered after'
         self.assertIn(needle, self.gateway)
         broken = self.gateway.replace(

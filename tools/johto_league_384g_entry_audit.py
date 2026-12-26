@@ -95,7 +95,7 @@ def check_wiring(root):
     req('or c\n    ld [hl], a' in text.split('JohtoLeagueMarkEntry384H:',1)[1].split('JohtoLeagueReset384H::',1)[0],'persist entrance bit')
     req('and %11000000\n    ld [hl], a' in text.split('JohtoLeagueReset384H::',1)[1].split('JohtoLeagueRestoreGates384H::',1)[0],'reset only owned event bits')
     req('cp JOHTO_INDIGO_PLATEAU\n    jr z, .resetLeague384H' in clear and '.resetLeague384H\n    callab JohtoLeagueReset384H\n    jr .arm380D' in clear,'lobby reset hookup')
-    roof=(root/'engine/johto_south_roofs_269.asm').read_text()
+    roof=(root/'engine/johto_south_roofs.asm').read_text()
     req('callab JohtoLeagueRestoreGates384H\n    jp JohtoSouthRoofAfterTilesetLoad' in roof,'pre-view shutter restore hook')
     req('call LoadTileBlockMap\n\tcall LoadTilesetTilePatternData\n\tcall LoadCurrentMapView' in home and 'callba JohtoSouthTilesetGfxFinalizer270' in home,'restore after block load before draw')
     events=(root/'constants/event_constants.asm').read_text()

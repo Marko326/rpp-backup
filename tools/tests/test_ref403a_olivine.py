@@ -17,7 +17,7 @@ def test_bad_grid_rejected(k,n,i,t,w,h,b):
         grid(ROOT,rt,dispatch.replace(old,f'ld hl, Johto{n}RuntimeRoles\n    ld de, ${2*w+2:02x}{2*h:02x}'),k,n,i,t,w,h)
 
 def test_bad_city_ordinal_rejected():
-    s=(ROOT/'data/johto_west_runtime_297.asm').read_text();assert 'db 17, 19, 1, JOHTO_REGISTERED_WARP_SELECTOR' in s
+    s=(ROOT/'data/johto_west_runtime.asm').read_text();assert 'db 17, 19, 1, JOHTO_REGISTERED_WARP_SELECTOR' in s
     with pytest.raises(AssertionError):exterior_objects(s.replace('db 17, 19, 1, JOHTO_REGISTERED_WARP_SELECTOR','db 17, 19, 0, JOHTO_REGISTERED_WARP_SELECTOR'))
 
 def test_beta_warp_rejected():

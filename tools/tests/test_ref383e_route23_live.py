@@ -41,10 +41,10 @@ def test_route23_live():
     assert active_ids((ROOT/'data/johto_stable_id_slots.asm').read_text())[214]==93
     check_routes(registered_routes((ROOT/'engine/johto_pilot_runtime.asm').read_text()))
     g=read_asset(D/'Route23.gold_roles.bin');m=read_asset(D/'Route23.move_masks.bin');check_masks(g,m)
-    asm=(D/'REF383E_runtime.asm').read_text()
+    asm=(D/'route23_runtime.asm').read_text()
     assert 'db 5, 9, 0, JOHTO_REGISTERED_WARP_SELECTOR' in asm and 'db 5, 10, 1, JOHTO_REGISTERED_WARP_SELECTOR' in asm
     assert 'db 13, 9, 9, JOHTO_REGISTERED_WARP_SELECTOR' in asm and 'db 13, 10, 9, JOHTO_REGISTERED_WARP_SELECTOR' in asm
-    for path,token in [('engine/johto_land_collision_gateway_272.asm','callab JohtoRoute23Land383E'),('data/johto_header_descriptors.asm','dw JohtoRoute23RuntimeHeader383E'),('engine/johto_pilot_runtime.asm','JohtoRoute23Mode383E'),('home/rom0_relief_349.asm','callab JohtoRoute23Bike383E')]:assert token in (ROOT/path).read_text(),path
+    for path,token in [('engine/johto_land_collision_gateway.asm','callab JohtoRoute23Land383E'),('data/johto_header_descriptors.asm','dw JohtoRoute23RuntimeHeader383E'),('engine/johto_pilot_runtime.asm','JohtoRoute23Mode383E'),('home/rom0_relief.asm','callab JohtoRoute23Bike383E')]:assert token in (ROOT/path).read_text(),path
 
 def test_independent_route23_reference():
     ref=os.environ.get('RPP_MAP_REFERENCE_ROOT')
@@ -67,7 +67,7 @@ def test_reject_room_or_wrong_north_target():
     with pytest.raises(AssertionError):check_masks(g,m)
 
 def test_escape_entry_signature():
-    s=(ROOT/'engine/johto_escape_374g.asm').read_text()
+    s=(ROOT/'engine/johto_escape.asm').read_text()
     h=s.split('JohtoVictoryEscapeRemember383E::',1)[1]
     assert 'cp JOHTO_ROUTE_23_LOCAL_ID\n    jr z, .north\n    cp JOHTO_VICTORY_ROAD_GATE_LOCAL_ID\n    ret nz' in h
     assert 'cp 4\n    jr z, .south\n    cp 5\n    ret nz' in h

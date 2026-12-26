@@ -20,7 +20,7 @@ GATES = (
     {
         "stable_id": 23,
         "gold_map": "Route38EcruteakGate",
-        "runtime_file": "data/johto_west_runtime_297.asm",
+        "runtime_file": "data/johto_west_runtime.asm",
         "header": "JohtoRoute38EcruteakGateRuntimeHeader",
         "header_end": "JohtoRoute38EcruteakGateHeaderEnd",
         "objects": "JohtoRoute38EcruteakGateRuntimeObjects",
@@ -42,7 +42,7 @@ GATES = (
     {
         "stable_id": 62,
         "gold_map": "Route42EcruteakGate",
-        "runtime_file": "data/johto_east_runtime_300.asm",
+        "runtime_file": "data/johto_east_runtime.asm",
         "header": "JohtoRoute42EcruteakGateRuntimeHeader",
         "header_end": "JohtoRoute42EcruteakGateHeaderEnd",
         "objects": "JohtoRoute42EcruteakGateRuntimeObjects",

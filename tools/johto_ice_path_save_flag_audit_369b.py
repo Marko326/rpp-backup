@@ -15,9 +15,9 @@ except ImportError:
 
 EVENTS = 'constants/event_constants.asm'
 WRAM = 'wram.asm'
-B1 = 'data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm'
-B2 = 'data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime_368a.asm'
-ESCAPE = 'engine/johto_ice_path_escape_368d.asm'
+B1 = 'data/johto_ice_path_stage/ice_path_b1f_runtime.asm'
+B2 = 'data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime.asm'
+ESCAPE = 'engine/johto_ice_path_escape.asm'
 DARK_CAVE = 'engine/johto_dark_cave_stage2.asm'
 VERSION = 'data/game_version.asm'
 

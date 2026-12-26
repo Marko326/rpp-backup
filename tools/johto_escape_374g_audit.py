@@ -36,7 +36,7 @@ COORDS = [
 
 def audit(root: Path) -> list[str]:
     read = lambda name: (root/name).read_text()
-    code=read('engine/johto_escape_374g.asm')
+    code=read('engine/johto_escape.asm')
     constants=read('constants/event_constants.asm')
     runtime=read('engine/johto_pilot_runtime.asm')
     helper=read('engine/fly_town_map_helpers.asm')
@@ -44,7 +44,7 @@ def audit(root: Path) -> list[str]:
     main=read('main.asm')
     errors=[]
     ck=lambda ok,desc: errors.append(desc) if not ok else None
-    ck('INCLUDE "engine/johto_escape_374g.asm"' in main,'floating ROMX helper not included')
+    ck('INCLUDE "engine/johto_escape.asm"' in main,'floating ROMX helper not included')
     ck('SECTION "REF374G Johto Eight-Map Escape", ROMX' in code,'escape helper no ROMX section')
     ck(version_at_least(read('data/game_version.asm'), 'REF-374G'), 'wrong development version')
     for name in EVENTS:

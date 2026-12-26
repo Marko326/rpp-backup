@@ -33,7 +33,7 @@ COLL=parse_gold_collisions()
 BST=(ROOT/'gfx/blocksets/johto_union_cave.bst').read_bytes()
 PASS=set((ROOT/'gfx/tilesets/johto_union_cave.tilecoll').read_bytes())-{0xff}
 FIELD=(ROOT/'engine/johto_violet_field_skills.asm').read_text()
-GATEWAY=(ROOT/'engine/johto_land_collision_gateway_272.asm').read_text()
+GATEWAY=(ROOT/'engine/johto_land_collision_gateway.asm').read_text()
 
 
 def table(label):

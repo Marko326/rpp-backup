@@ -12,7 +12,7 @@ from johto_route34_goldenrod_audit_278 import audit
 
 FILES = (
     'data/johto_south_runtime.asm',
-    'engine/johto_ilex_mature_runtime_275.asm',
+    'engine/johto_ilex_mature_runtime.asm',
     'home/overworld.asm',
     'data/johto_pilot_source_resources.asm',
     'engine/johto_south_geometry.asm',
@@ -122,7 +122,7 @@ class Route34Goldenrod278(unittest.TestCase):
                     'route34_gold_tree_border')
 
     def test_goldenrod_north_buffer_must_match_gold(self):
-        self.mutate('engine/johto_ilex_mature_runtime_275.asm',
+        self.mutate('engine/johto_ilex_mature_runtime.asm',
                     b'db $05, $05, $58, $59, $01, $78, $44, $05, $05, $05',
                     b'db $05, $05, $58, $59, $00, $78, $44, $05, $05, $05',
                     'route35_gold_three_buffer_rows')
@@ -134,7 +134,7 @@ class Route34Goldenrod278(unittest.TestCase):
                     'north_preview_runs_after_full_and_connection_load')
 
     def test_north_preview_must_not_replace_azalea_fix(self):
-        self.mutate('engine/johto_ilex_mature_runtime_275.asm',
+        self.mutate('engine/johto_ilex_mature_runtime.asm',
                     b'call PatchJohtoAzaleaWestGateBorder\n    call PatchJohtoGoldenrodNorthBorder\n    jp PatchJohtoRoute35SouthBorder',
                     b'call PatchJohtoGoldenrodNorthBorder\n    call PatchJohtoGoldenrodNorthBorder\n    jp PatchJohtoRoute35SouthBorder',
                     'preserve_azalea_then_north_preview_same_romx_bank')

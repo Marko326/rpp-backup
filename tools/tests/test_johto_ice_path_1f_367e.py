@@ -27,7 +27,7 @@ def test_wrong_gold_render_bytes_detected(tmp_path):
 def test_wrong_outdoor_exit_coord_detected(tmp_path):
     shutil.copytree(ROOT, tmp_path / 'r', ignore=shutil.ignore_patterns('.git', '__pycache__', '*.pyc'))
     root = tmp_path / 'r'
-    p = root / 'data/johto_ice_path_stage/ice_path_1f_runtime_367e.asm'
+    p = root / 'data/johto_ice_path_stage/ice_path_1f_runtime.asm'
     p.write_text(p.read_text().replace('db 27, 36, 1,', 'db 27, 35, 1,'))
     assert any('Gold warp' in s for s in audit(root))
 
@@ -35,7 +35,7 @@ def test_wrong_outdoor_exit_coord_detected(tmp_path):
 def test_unseal_stair_detected(tmp_path):
     shutil.copytree(ROOT, tmp_path / 'r', ignore=shutil.ignore_patterns('.git', '__pycache__', '*.pyc'))
     root = tmp_path / 'r'
-    p = root / 'data/johto_ice_path_stage/ice_path_1f_runtime_367e.asm'
+    p = root / 'data/johto_ice_path_stage/ice_path_1f_runtime.asm'
     p.write_text(p.read_text().replace('db 5, 37, 0,', 'db $ff, $ff, 0,'))
     assert any('Gold warp' in s for s in audit(root))
 
@@ -52,7 +52,7 @@ def test_cli_audit_works_without_pythonpath():
 
 def test_ice_path_1f_walk_only_new_map_review():
     """Live 1F has Gold objects (2 outdoors + 2 open B1F), ICE walkable."""
-    source=(ROOT / 'data/johto_ice_path_stage/ice_path_1f_runtime_367e.asm').read_text()
+    source=(ROOT / 'data/johto_ice_path_stage/ice_path_1f_runtime.asm').read_text()
     assert 'JohtoIcePath1FLandDecision367F::' in source
     assert 'cp 4 ; Gold LADDER:' in source
     assert 'ld e, 0 ; FLOOR / ICE / carpet / legal ledge is WALKABLE' in source
@@ -142,7 +142,7 @@ def test_ice_path_1f_floor_suffix_and_bike_policy():
     assert audit(ROOT) == []
     sign = (ROOT / 'engine/overworld/map_name_sign.asm').read_text()
     assert '.johtoIcePath\n    ld hl, .JohtoIcePathName\n    ld b, 1' in sign
-    relief = (ROOT / 'home/rom0_relief_349.asm').read_text()
+    relief = (ROOT / 'home/rom0_relief.asm').read_text()
     assert 'cp JOHTO_ICE_PATH_1F_LOCAL_ID\n\tjp z, .icePathBike' in relief
 
 
@@ -154,14 +154,14 @@ def test_ice_path_floor_tag_regression_detected(tmp_path):
 
 
 def test_ice_path_bike_public_entry_regression_detected(tmp_path):
-    issues = _mutated_project(tmp_path, 'home/rom0_relief_349.asm',
+    issues = _mutated_project(tmp_path, 'home/rom0_relief.asm',
         'cp JOHTO_ICE_PATH_1F_LOCAL_ID', 'cp JOHTO_ICE_PATH_B1F_LOCAL_ID')
     assert any('bike-entry stable-ID dispatch' in issue for issue in issues)
 
 
 def test_ice_path_bike_illegal_ice_mount_detected(tmp_path):
     issues = _mutated_project(tmp_path,
-        'data/johto_ice_path_stage/ice_path_1f_runtime_367e.asm',
+        'data/johto_ice_path_stage/ice_path_1f_runtime.asm',
         '    cp 5 ; Gold WARP_CARPET_DOWN also has FLOOR permission',
         '    cp 2 ; bug: allow mounting on ICE')
     assert any('bike-floor predicate' in issue for issue in issues)

@@ -7,7 +7,7 @@ from johto_pokecenter_336_audit import audit
 ROOT=Path(__file__).resolve().parents[2]
 FILES=('data/tileset_headers.asm','data/warp_tile_ids.asm',
  'engine/johto_shared_pokecenter.asm','engine/johto_pilot_runtime.asm',
- 'data/johto_vertical_gate_runtime_314.asm','home/overworld.asm',
+ 'data/johto_vertical_gate_runtime.asm','home/overworld.asm',
  'engine/johto_pilot_warp_tiles.asm','data/mapObjects/ViridianPokecenter.asm',
  'engine/overworld/doors.asm','engine/fly_town_map_helpers.asm','data/game_version.asm',
  'maps/johto_pilot/CherrygrovePokecenter1F.runtime.blk',
@@ -87,7 +87,7 @@ class GoldCenter336(unittest.TestCase):
                     'cp JOHTO_GUIDE_GENTS_HOUSE_LOCAL_ID\n    jr z, .centerCarpetExit',
                     'collision_warp_entry_calls_same_guard')
     def test_remove_bounds_profile_reenables_black_border(self):
-        self.mutate('data/johto_vertical_gate_runtime_314.asm',
+        self.mutate('data/johto_vertical_gate_runtime.asm',
                     '    db JOHTO_CHERRYGROVE_POKECENTER_1F_LOCAL_ID, 10, 8',
                     '    db JOHTO_CHERRYGROVE_POKECENTER_1F_LOCAL_ID, 10, 9',
                     'finite_10x8_Gold_room_boundaries')

@@ -57,7 +57,7 @@ class NewCenters335(unittest.TestCase):
             'JOHTO_GOLDENROD_CITY_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_VIOLET_POKECENTER_1F_LOCAL_ID',
             'goldenrod_two_existing_gatehouses_preserved')
     def test_treatment_stamps_source_id(self):
-        self.reject('engine/johto_gold_healing_machine_337.asm',
+        self.reject('engine/johto_gold_healing_machine.asm',
             'ld a, [wCurLocalMapID]\n    ld [wJohtoLastHealLocalID], a',
             'ld a, JOHTO_CHERRYGROVE_POKECENTER_1F_LOCAL_ID\n    ld [wJohtoLastHealLocalID], a',
             'success_stamps_correct_center')

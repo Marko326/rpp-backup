@@ -108,7 +108,7 @@ def audit(root, crystal=None):
     require(all(rows.count(x)==1 for x in expected_rows) and len(re.findall(pattern,rows))==4,'family source descriptor mismatch')
     links=source.split('JohtoPilotSourceConnections::',1)[1].split('JohtoPilotSourceConnectionsEnd::',1)[0]
     require(sorted(line.strip() for line in links.splitlines() if re.search(pattern,line))==sorted(['db MAP_REGION_JOHTO, JOHTO_ROUTE_27_LOCAL_ID, EAST, MAP_REGION_JOHTO, JOHTO_ROUTE_26_LOCAL_ID','db MAP_REGION_JOHTO, JOHTO_ROUTE_26_LOCAL_ID, WEST, MAP_REGION_JOHTO, JOHTO_ROUTE_27_LOCAL_ID']),'family direct connection mismatch')
-    header=(root/OLD_STAGE/'REF380B_runtime.asm').read_text().split('JohtoRoute27RuntimeHeader380B::',1)[1].split('JohtoRoute27HouseRuntimeHeader380B::',1)[0]
+    header=(root/OLD_STAGE/'route27_runtime.asm').read_text().split('JohtoRoute27RuntimeHeader380B::',1)[1].split('JohtoRoute27HouseRuntimeHeader380B::',1)[0]
     require(re.search(r'^\s*db WEST\s*;',header,re.M) is not None,'Route27 east boundary opened before review')
     return contract
 

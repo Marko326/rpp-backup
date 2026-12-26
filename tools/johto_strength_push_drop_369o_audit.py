@@ -14,8 +14,8 @@ except ImportError:
     from rpp_version import version_at_least
 
 PUSH = 'engine/overworld/push_boulder.asm'
-DUST = 'engine/overworld/johto_gold_strength_dust_369l.asm'
-B1 = 'data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm'
+DUST = 'engine/overworld/johto_gold_strength_dust.asm'
+B1 = 'data/johto_ice_path_stage/ice_path_b1f_runtime.asm'
 MOVEMENT = 'engine/overworld/movement.asm'
 HOME = 'home/overworld.asm'
 DELAY = 'home/vblank.asm'

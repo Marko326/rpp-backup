@@ -45,11 +45,11 @@ def audit(root: Path, gold_root: Path|None=None, overrides: Mapping[str, str|byt
         assets=txt('data/johto_pilot_runtime_assets.asm')
         source=txt('data/johto_pilot_source_resources.asm')
         headers=txt('data/johto_header_descriptors.asm')
-        gold_src=txt('data/johto_south_chain_runtime_328.asm')
-        east=txt('data/johto_east_runtime_300.asm')
+        gold_src=txt('data/johto_south_chain_runtime.asm')
+        east=txt('data/johto_east_runtime.asm')
         edges=txt('data/johto_pilot_map_headers.asm')
         runtime=txt('engine/johto_pilot_runtime.asm')
-        vgate=txt('data/johto_vertical_gate_runtime_314.asm')
+        vgate=txt('data/johto_vertical_gate_runtime.asm')
         test('south_47_retained_plus_3_centers', bool(re.search(r'(?m)^DEF NUM_JOHTO_ACTIVE_MAPS EQU 64$',constants)) and all(x in assets for x in ('JOHTO_CHERRYGROVE_POKECENTER_1F_LOCAL_ID', 'JOHTO_ROUTE_32_POKECENTER_1F_LOCAL_ID', 'JOHTO_AZALEA_POKECENTER_1F_LOCAL_ID')))
         test('no_icepath_or_plot_activation', 'JOHTO_ICE_PATH_LOCAL_ID, JOHTO_PILOT_TILESET_ID' not in assets and
              'JohtoIcePathRuntimeHeader' not in headers and 'db 0 ; dialogue deferred, gate traversable' in gold_src)
@@ -99,7 +99,7 @@ def audit(root: Path, gold_root: Path|None=None, overrides: Mapping[str, str|byt
         test('Route45_Route46_linked_west', all(x in east for x in ('.route45West','.route46East','cp 72','cp 82')))
         test('Route45_Route46_hops_registered',all(x in txt('engine/overworld/ledges.asm') for x in
              ('JohtoRoute45GoldHops:','JohtoRoute46GoldHops:')))
-        test('Gold_gate_music_and_bike_source', 'and $f4' in txt('home/rom0_relief_349.asm') and 'cp JOHTO_MAHOGANY_TOWN_LOCAL_ID' in txt('home/rom0_relief_349.asm') and
+        test('Gold_gate_music_and_bike_source', 'and $f4' in txt('home/rom0_relief.asm') and 'cp JOHTO_MAHOGANY_TOWN_LOCAL_ID' in txt('home/rom0_relief.asm') and
              'cp JOHTO_ROUTE_29_ROUTE_46_GATE_LOCAL_ID' in txt('engine/menu/options_menu.asm') and
              'cp JOHTO_ROUTE_29_ROUTE_46_GATE_LOCAL_ID' in runtime)
     except (KeyError,ValueError,IndexError,OSError,UnicodeError) as e:

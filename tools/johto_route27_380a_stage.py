@@ -246,7 +246,7 @@ def audit_runtime(root, contract):
         check(read_asset(root/f'gfx/tilesets/{name}.bin')==atlas, f'{name} encoded image mismatch')
         check(read_asset(root/f'gfx/blocksets/{name}.bst')==read_asset(stage/f'{src}.crystal_metatiles.bin'),f'{name} metatile mismatch')
         check(palette(root/f'color/tilesets/{name}.asm')==palette(stage/f'{src}.crystal_palette_map.asm'), f'{name} tile palette mismatch')
-    asm = (stage/'REF380B_runtime.asm').read_text()
+    asm = (stage/'route27_runtime.asm').read_text()
     expected = [('ROUTE_27','JohtoRoute27RuntimeObjects380B'),
                 ('ROUTE_27_SANDSTORM_HOUSE','JohtoRoute27HouseRuntimeObjects380B'),
                 ('TOHJO_FALLS','JohtoTohjoFallsRuntimeObjects380B')]
@@ -260,7 +260,7 @@ def audit_runtime(root, contract):
             check(line==f'db {warp["y"]}, {warp["x"]}, {warp["target_ordinal"]-1}, JOHTO_REGISTERED_WARP_SELECTOR',f'{label} Warp ordinal/coordinate')
         check(lines[2+len(m['warps']):]==['db 0','db 0'],f'{label} unexpected event')
     main=(root/'main.asm').read_text()
-    check('SECTION "Johto Crystal Route27 family 380B", ROMX, BANK[$54]\nINCLUDE "data/johto_route27_stage/REF380B_runtime.asm"\nINCLUDE "data/johto_route27_stage/REF380B_roles.asm"' in main,'runtime section not linked')
+    check('SECTION "Johto Crystal Route27 family 380B", ROMX, BANK[$54]\nINCLUDE "data/johto_route27_stage/route27_runtime.asm"\nINCLUDE "data/johto_route27_stage/route27_roles.asm"' in main,'runtime section not linked')
     for filename, terminal in [('data/tileset_headers.asm','(JOHTO_CENTER_LINK_ROOM + 1) * 12'),('color/data/map_palette_assignments.asm','(JOHTO_HALL_OF_FAME + 1) * $60'),('color/data/map_palette_sets.asm','(JOHTO_CENTER_LINK_ROOM + 1) * 8'),('data/warp_tile_ids.asm','(JOHTO_CENTER_LINK_ROOM + 1) * 2')]:
         check(terminal in (root/filename).read_text(),f'{filename} tileset cardinality')
     headers=(root/'data/johto_header_descriptors.asm').read_text()
@@ -276,15 +276,15 @@ def audit_runtime(root, contract):
 def audit_dispatch(root):
     """Check the actual shared-engine call sites for the active family."""
     hooks = {
-        'engine/johto_land_collision_gateway_272.asm': ('callab JohtoRoute27FamilyLandDecision380B', 'callab HandleLedges'),
+        'engine/johto_land_collision_gateway.asm': ('callab JohtoRoute27FamilyLandDecision380B', 'callab HandleLedges'),
         'engine/johto_violet_field_skills.asm': ('callab JohtoRoute27FamilySurfDecision380B', 'callab JohtoRoute27FamilyWaterAhead380B'),
         'engine/johto_pilot_runtime.asm': tuple('callab '+name for name in ('JohtoRoute27FamilyArrivalStep380B','JohtoRoute27FamilyDoorBefore380B','JohtoRoute27FamilyWarpMode380C','JohtoRoute27FamilyCarpetExit380B','JohtoRoute27FamilyEdge380C')),
-        'data/johto_mount_mortar_stage/REF374L_1f_outside_runtime.asm': ('callab JohtoTohjoFallsWaterfallTarget380B','callab JohtoTohjoFallsWaterfallCurrent380C'),
-        'engine/overworld/johto_whirlpool_376a.asm': ('callab JohtoRoute27FamilyRoleAhead380B', 'db 66, 14'),
-        'home/rom0_relief_349.asm': ('callab JohtoRoute27FamilyBike380C',),
+        'data/johto_mount_mortar_stage/mount_mortar_1f_outside_runtime.asm': ('callab JohtoTohjoFallsWaterfallTarget380B','callab JohtoTohjoFallsWaterfallCurrent380C'),
+        'engine/overworld/johto_whirlpool.asm': ('callab JohtoRoute27FamilyRoleAhead380B', 'db 66, 14'),
+        'home/rom0_relief.asm': ('callab JohtoRoute27FamilyBike380C',),
         'color/vblank.asm': ('cp JOHTO_TOHJO_FALLS_LOCAL_ID', 'cp JOHTO_ROUTE_27_LOCAL_ID'),
-        'engine/johto_escape_374g.asm': ('jp z, JohtoTohjoEscapeRemember380C','jp z, JohtoTohjoEscapeAllowed380C','FLYWARP_DATA 40, 6, 26','FLYWARP_DATA 40, 6, 36'),
-        'main.asm': ('INCLUDE "data/johto_route27_stage/REF380C_dispatch.asm"',),
+        'engine/johto_escape.asm': ('jp z, JohtoTohjoEscapeRemember380C','jp z, JohtoTohjoEscapeAllowed380C','FLYWARP_DATA 40, 6, 26','FLYWARP_DATA 40, 6, 36'),
+        'main.asm': ('INCLUDE "data/johto_route27_stage/route27_dispatch.asm"',),
         'home/overworld.asm': ('callab JohtoStaticCaveSurfMount380E',),
         'engine/menu/summary_return_helpers.asm': ('callab JohtoStaticCaveSurfMount380E',),
         'engine/items/items.asm': ('callab JohtoRoute27ManualShore380E', 'jr c, .verifyDarkCaveShore374L'),
@@ -297,7 +297,7 @@ def audit_dispatch(root):
     def hops(path, label):
         body=(root/path).read_text().split(label+'::',1)[1].split('db $ff',1)[0]
         return re.findall(r'db\s+(\d+)\s*,\s*(\d+)\s*,\s*(PLAYER_DIR_\w+)',body)
-    if hops(STAGE/'REF380B_roles.asm','JohtoRoute27GoldHops380B') != hops('engine/overworld/ledges.asm','JohtoRoute27GoldHops380C'):
+    if hops(STAGE/'route27_roles.asm','JohtoRoute27GoldHops380B') != hops('engine/overworld/ledges.asm','JohtoRoute27GoldHops380C'):
         raise ValueError('380C ledge bank-local copy differs from frozen takeoff list')
     roles=read_asset(root/STAGE/'Route27.crystal_roles.bin')
     if any(roles[6*80+x]!=0 for x in (26,36)):

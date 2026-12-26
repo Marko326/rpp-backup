@@ -305,7 +305,7 @@ def audit(root: Path, gold_root: Path) -> dict:
     # MAP-299: Route40/41/Cianwood use the dedicated Bank $52 west-sea
     # role-grid probe. Register only when the live selector, movement branch,
     # exact role grid and expected Gold WATER cardinality are all present.
-    west = (root / 'data/johto_west_sea_runtime_299.asm').read_text(encoding='utf8')
+    west = (root / 'data/johto_west_sea_runtime.asm').read_text(encoding='utf8')
     west_contracts = (
         ('Route40', 'JOHTO_ROUTE_40_LOCAL_ID', 430),
         ('Route41', 'JOHTO_ROUTE_41_LOCAL_ID', 1699),
@@ -322,7 +322,7 @@ def audit(root: Path, gold_root: Path) -> dict:
             surf_maps[map_name] = {'gold_map': map_name, 'dispatch': 'JohtoWestSeaGoldWaterProbe'}
     # MAP-300: Route42's 120 Gold WATER cells use the dedicated Bank $53 east
     # role-grid predicate.  The gate and Mahogany are dry and need no Surf row.
-    east = (root / 'data/johto_east_runtime_300.asm').read_text(encoding='utf8')
+    east = (root / 'data/johto_east_runtime.asm').read_text(encoding='utf8')
     route42_grid = root / 'maps/johto_pilot/Route42.roles.bin'
     if (any(r['map'] == 'Route42' for r in active)
         and 'cp JOHTO_ROUTE_42_LOCAL_ID' in east
@@ -342,8 +342,8 @@ def audit(root: Path, gold_root: Path) -> dict:
         ('Route45', 'JOHTO_ROUTE_45_LOCAL_ID', 16),
     ):
         grid = root / 'maps/johto_pilot' / f'{map_name}.roles.bin'
-        role_source = (east + ((root/'data/johto_blackthorn_runtime_326.asm').read_text() if (root/'data/johto_blackthorn_runtime_326.asm').is_file() else '') +
-                       ((root/'data/johto_south_chain_runtime_328.asm').read_text() if (root/'data/johto_south_chain_runtime_328.asm').is_file() else ''))
+        role_source = (east + ((root/'data/johto_blackthorn_runtime.asm').read_text() if (root/'data/johto_blackthorn_runtime.asm').is_file() else '') +
+                       ((root/'data/johto_south_chain_runtime.asm').read_text() if (root/'data/johto_south_chain_runtime.asm').is_file() else ''))
         if (any(r['map'] == map_name for r in active)
             and f'cp {symbol}' in east
             and f'INCBIN "maps/johto_pilot/{map_name}.roles.bin"' in role_source

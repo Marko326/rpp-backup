@@ -80,7 +80,7 @@ def verify(root):
     active = int(re.search(r'DEF NUM_JOHTO_ACTIVE_MAPS EQU (\d+)', active_count_text).group(1)) >= 21
     # Keep the active-map version gate strict while allowing the roof-budget
     # follow-up: the ROMX FIX-270 wrapper must pair with the FIX-270 label.
-    roofs = root/'engine/johto_south_roofs_269.asm'
+    roofs = root/'engine/johto_south_roofs.asm'
     has_270 = roofs.is_file() and 'JohtoSouthTilesetGfxFinalizer270::' in roofs.read_text()
     version_text = (root/'data/game_version.asm').read_text()
     # Registered active versions must retain the same Gold/ILEX-217 resources.

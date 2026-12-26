@@ -169,7 +169,7 @@ def check(root: Path, gold_root: Path, overrides: dict[str, str | bytes] | None 
             'Gold source maps must total 61')
     require(' 59, 60,' in source('data/johto_stable_id_slots.asm'),
             'Gold physical ID185 should route to compact slot60')
-    require('cp JOHTO_SLOWPOKE_WELL_B2F_LOCAL_ID' in source('engine/johto_land_collision_gateway_272.asm'),
+    require('cp JOHTO_SLOWPOKE_WELL_B2F_LOCAL_ID' in source('engine/johto_land_collision_gateway.asm'),
             'B2F must enter the existing cave collision gateway')
     require('cp JOHTO_SLOWPOKE_WELL_B2F_LOCAL_ID' in field,
             'B2F must enter Gold cave water and direction helper')

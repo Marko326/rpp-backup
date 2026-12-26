@@ -12,11 +12,11 @@ from johto_route26_381a_stage import audit as audit_source, STAGE, OLD_STAGE, re
 from johto_route27_380a_stage import strict_2bpp, sha
 
 ROOT=Path(__file__).resolve().parents[1]
-RUNTIME=STAGE/'REF381B_runtime.asm'
-ROLES=STAGE/'REF381B_roles.asm'
-POLICY=STAGE/'REF381C_policy.asm'
-CONNECTIONS=STAGE/'REF381D_connections.asm'
-ABI=STAGE/'REF381D_abi.asm'
+RUNTIME=STAGE/'route26_runtime.asm'
+ROLES=STAGE/'route26_roles.asm'
+POLICY=STAGE/'route26_policy.asm'
+CONNECTIONS=STAGE/'route26_connections.asm'
+ABI=STAGE/'route26_abi.asm'
 PROFILES=(('ROUTE_26','JohtoRoute26','JOHTO_PILOT','JohtoRoute26Blocks381B'),
           ('ROUTE_26_HEAL_HOUSE','JohtoRoute26HealHouse','JOHTO_ROUTE27_HOUSE','JohtoRoute26HouseBlocks381B'),
           ('DAY_OF_WEEK_SIBLINGS_HOUSE','JohtoRoute26SiblingsHouse','JOHTO_ROUTE27_HOUSE','JohtoRoute26HouseBlocks381B'),
@@ -204,13 +204,13 @@ ret'''),'gate closure helper control flow')
     require('DEF ROUTE26_ROLE_COUNTER EQU 20' in roles_asm and names[20]=='COUNTER','role encoding')
     main=(root/'main.asm').read_text()
     policy=(root/POLICY).read_text()
-    section='SECTION "Johto Crystal Route26 family 381B", ROMX, BANK[$55]\nJohtoRoute26FamilyStart381B::\nINCLUDE "data/johto_route26_stage/REF381B_runtime.asm"\nINCLUDE "data/johto_route26_stage/REF381B_roles.asm"\nINCLUDE "data/johto_route26_stage/REF381C_policy.asm"\nINCLUDE "data/johto_route26_stage/REF381D_abi.asm"\nJohtoRoute26FamilyEnd381B::\nASSERT JohtoRoute26FamilyEnd381B - JohtoRoute26FamilyStart381B <= $1100'
+    section='SECTION "Johto Crystal Route26 family 381B", ROMX, BANK[$55]\nJohtoRoute26FamilyStart381B::\nINCLUDE "data/johto_route26_stage/route26_runtime.asm"\nINCLUDE "data/johto_route26_stage/route26_roles.asm"\nINCLUDE "data/johto_route26_stage/route26_policy.asm"\nINCLUDE "data/johto_route26_stage/route26_abi.asm"\nJohtoRoute26FamilyEnd381B::\nASSERT JohtoRoute26FamilyEnd381B - JohtoRoute26FamilyStart381B <= $1100'
     require(main.count(section)==1,'runtime ROMX section or budget changed')
     # Explicit live ABI/descriptor references; arbitrary candidate calls remain forbidden.
     connections=(root/CONNECTIONS).read_text(); abi=(root/ABI).read_text()
     label_names=set(re.findall(r'^(\w+381[BCD])::?',runtime+'\n'+roles_asm+'\n'+policy+'\n'+connections+'\n'+abi,re.M))
     refs=re.compile(r'\b(?:'+'|'.join(sorted(label_names))+r')\b')
-    allowed={'data/johto_header_descriptors.asm': ['db BANK(JohtoRoute26ConnectedHeader381D)', 'db BANK(JohtoRoute26HealHouseRuntimeHeader381B)', 'db BANK(JohtoRoute26SiblingsHouseRuntimeHeader381B)', 'db BANK(JohtoRoute27ConnectedHeader381D)', 'db BANK(JohtoVictoryRoadGateRuntimeHeader381B)', 'dw JohtoRoute26ConnectedHeader381D', 'dw JohtoRoute26HealHouseRuntimeHeader381B', 'dw JohtoRoute26SiblingsHouseRuntimeHeader381B', 'dw JohtoRoute27ConnectedHeader381D', 'dw JohtoVictoryRoadGateRuntimeHeader381B'], 'data/johto_pilot_source_resources.asm': ['db BANK(JohtoRoute26HouseBlocks381B)', 'db BANK(JohtoRoute26OriginalBlocks381D)', 'db BANK(JohtoVictoryRoadGateBlocks381B)', 'dw JohtoRoute26HouseBlocks381B', 'dw JohtoRoute26OriginalBlocks381D', 'dw JohtoVictoryRoadGateBlocks381B'], 'data/johto_pilot_runtime_assets.asm': ['db BANK(JohtoRoute26ConnectionMirror381D)', 'db BANK(JohtoRoute26HouseBlocks381B)', 'db BANK(JohtoVictoryRoadGateBlocks381B)', 'dw JohtoRoute26ConnectionMirror381D', 'dw JohtoRoute26HouseBlocks381B', 'dw JohtoVictoryRoadGateBlocks381B'], 'engine/johto_violet_field_skills.asm': ['callab JohtoRoute26StepFromState381D'], 'data/johto_route27_stage/REF380C_dispatch.asm': ['callab JohtoRoute26StepFromState381D'], 'data/johto_route26_stage/REF381E_live.asm': ['call JohtoRoute26CandidateStandable381C', 'call JohtoRoute26CandidateWarpMode381C', 'call JohtoRoute26FamilyRoleAt381B', 'call JohtoRoute26GateExternalExit381B', 'call JohtoRoute26LoadCoords381D', 'call JohtoRoute26ProfileFromState381D', 'call JohtoRoute26StepFromState381D', 'call JohtoRoute26WarpFromState381D', 'call JohtoRoute26WestSeam381C']}
+    allowed={'data/johto_header_descriptors.asm': ['db BANK(JohtoRoute26ConnectedHeader381D)', 'db BANK(JohtoRoute26HealHouseRuntimeHeader381B)', 'db BANK(JohtoRoute26SiblingsHouseRuntimeHeader381B)', 'db BANK(JohtoRoute27ConnectedHeader381D)', 'db BANK(JohtoVictoryRoadGateRuntimeHeader381B)', 'dw JohtoRoute26ConnectedHeader381D', 'dw JohtoRoute26HealHouseRuntimeHeader381B', 'dw JohtoRoute26SiblingsHouseRuntimeHeader381B', 'dw JohtoRoute27ConnectedHeader381D', 'dw JohtoVictoryRoadGateRuntimeHeader381B'], 'data/johto_pilot_source_resources.asm': ['db BANK(JohtoRoute26HouseBlocks381B)', 'db BANK(JohtoRoute26OriginalBlocks381D)', 'db BANK(JohtoVictoryRoadGateBlocks381B)', 'dw JohtoRoute26HouseBlocks381B', 'dw JohtoRoute26OriginalBlocks381D', 'dw JohtoVictoryRoadGateBlocks381B'], 'data/johto_pilot_runtime_assets.asm': ['db BANK(JohtoRoute26ConnectionMirror381D)', 'db BANK(JohtoRoute26HouseBlocks381B)', 'db BANK(JohtoVictoryRoadGateBlocks381B)', 'dw JohtoRoute26ConnectionMirror381D', 'dw JohtoRoute26HouseBlocks381B', 'dw JohtoVictoryRoadGateBlocks381B'], 'engine/johto_violet_field_skills.asm': ['callab JohtoRoute26StepFromState381D'], 'data/johto_route27_stage/route27_dispatch.asm': ['callab JohtoRoute26StepFromState381D'], 'data/johto_route26_stage/route26_live.asm': ['call JohtoRoute26CandidateStandable381C', 'call JohtoRoute26CandidateWarpMode381C', 'call JohtoRoute26FamilyRoleAt381B', 'call JohtoRoute26GateExternalExit381B', 'call JohtoRoute26LoadCoords381D', 'call JohtoRoute26ProfileFromState381D', 'call JohtoRoute26StepFromState381D', 'call JohtoRoute26WarpFromState381D', 'call JohtoRoute26WestSeam381C']}
     for path in root.rglob('*.asm'):
         if path in (root/RUNTIME,root/ROLES,root/POLICY,root/CONNECTIONS,root/ABI) or any(part in ('RPP_PROJECT_CONTEXT','RPP_COMMIT_RESTORE') for part in path.relative_to(root).parts):continue
         for line in instructions(path.read_text()):
@@ -223,7 +223,7 @@ ret'''),'gate closure helper control flow')
     require(east[0]==(420,43,12) and west[0]==(37,768,9),'seam full preview geometry mismatch')
     # Real engine-format headers are now selected by active descriptors.
     section54=main.split('SECTION "Johto Crystal Route27 family 380B", ROMX, BANK[$54]',1)[1].split('SECTION ',1)[0]
-    require('JohtoRoute26ConnectionStart381D::\nINCLUDE "data/johto_route26_stage/REF381D_connections.asm"\nJohtoRoute26ConnectionEnd381D::\nASSERT JohtoRoute26ConnectionEnd381D - JohtoRoute26ConnectionStart381D <= $600' in section54,'connected header bank or budget')
+    require('JohtoRoute26ConnectionStart381D::\nINCLUDE "data/johto_route26_stage/route26_connections.asm"\nJohtoRoute26ConnectionEnd381D::\nASSERT JohtoRoute26ConnectionEnd381D - JohtoRoute26ConnectionStart381D <= $600' in section54,'connected header bank or budget')
     require(body(connections,'JohtoRoute26ConnectionMirror381D')==['INCBIN "data/johto_route26_stage/Route26.runtime.blk"','ASSERT @ - JohtoRoute26ConnectionMirror381D == 540'],'connection mirror mismatch')
     # derive engine header values from the independently checked strip geometry
     def strip(block, preview, width, offset, west):

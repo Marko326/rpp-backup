@@ -28,21 +28,26 @@ def test_shared_loader_preserves_dimensions_over_stock_decompression():
 
 def test_all_four_call_sites_share_upload_but_keep_their_own_screen_policy():
     paths={
-        'species_native_catalog_414k':'RenderStagedDexPreview414K',
-        'species_battle_runtime_414q':'RedrawCurrentEnemyBattlePic414Q',
-        'species_wild_enemy_415f':'LoadInitialWildFront415F',
-        'species_capture_dex_415h':'ShowHighCaptureDex415H',
+        'species_native_catalog':'RenderStagedDexPreview414K',
+        'species_battle_runtime':'RedrawCurrentEnemyBattlePic414Q',
+        'species_wild_enemy':'LoadInitialWildFront415F',
+        'species_capture_dex':'ShowHighCaptureDex415H',
     }
     for path,entry in paths.items():
         src=(ROOT/'engine'/f'{path}.asm').read_text()
-        assert src.count('ASSERT BANK(LoadResolvedNativePicture415S) == BANK('+entry+')')==(1 if path=='species_native_catalog_414k' else 0)
-        assert src.count(('jp' if path=='species_wild_enemy_415f' else 'call')+' LoadResolvedNativePicture415S')==1
-        assert src.count('call UncompressSpriteData')==(1 if path=='species_native_catalog_414k' else 0)
-        assert 'call StagedSpeciesFrontLocation414K' in src
-    native=(ROOT/'engine/species_native_catalog_414k.asm').read_text()
+        assert src.count('ASSERT BANK(LoadResolvedNativePicture415S) == BANK('+entry+')')==(1 if path=='species_native_catalog' else 0)
+        assert src.count(('jp' if path=='species_wild_enemy' else 'call')+' LoadResolvedNativePicture415S')==1
+        assert src.count('call UncompressSpriteData')==(1 if path=='species_native_catalog' else 0)
+        if path=='species_battle_runtime':
+            assert 'callba PrepareBattleNativeRedraw416U' in src
+        elif path=='species_wild_enemy':
+            assert 'callba ResolveBattleNativeFront416U' in src
+        else:
+            assert 'call StagedSpeciesFrontLocation414K' in src
+    native=(ROOT/'engine/species_native_catalog.asm').read_text()
     for entry in paths.values():
         assert 'ASSERT BANK(LoadResolvedNativePicture415S) == BANK('+entry+')' in native
     assert 'call StagedSpeciesBackLocation414K' in native
     assert 'coord hl,1,2' in native
-    assert 'coord hl,12,0' in (ROOT/'engine/species_battle_runtime_414q.asm').read_text()
-    assert 'coord hl,1,1' in (ROOT/'engine/species_capture_dex_415h.asm').read_text()
+    assert 'coord hl,12,0' in (ROOT/'engine/species_battle_runtime.asm').read_text()
+    assert 'coord hl,1,1' in (ROOT/'engine/species_capture_dex.asm').read_text()

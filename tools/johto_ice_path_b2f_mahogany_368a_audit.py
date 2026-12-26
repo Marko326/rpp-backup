@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 import re
 
-MAP = 'data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime_368a.asm'
+MAP = 'data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime.asm'
 ROLES = 'data/johto_ice_path_stage/IcePathB2FMahoganySide.roles.bin'
 BLOCK = 'maps/johto_ice_path_stage/IcePathB2FMahoganySide.runtime.blk'
 GOLD = 'maps/johto_ice_path_stage/IcePathB2FMahoganySide.gold.blk'
@@ -95,11 +95,11 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
     bike = asm.split('JohtoIcePathB2FMahoganyBikeFloorAllowed368A::', 1)[-1]
     check('call JohtoIcePathB2FMahoganyRoleAt368A' in bike and 'and a' in bike and
           'jr nz, .no' in bike and 'scf' in bike, 'B2F bike must allow only Gold FLOOR')
-    entry = txt('home/rom0_relief_349.asm')
+    entry = txt('home/rom0_relief.asm')
     check('cp JOHTO_ICE_PATH_B2F_MAHOGANY_SIDE_LOCAL_ID\n\tjp z, .icePathB2FMahoganyBike' in entry and
           'callab JohtoIcePathB2FMahoganyBikeFloorAllowed368A' in entry,
           'B2F bike public item entry missing')
-    land = txt('engine/johto_land_collision_gateway_272.asm')
+    land = txt('engine/johto_land_collision_gateway.asm')
     check('cp JOHTO_ICE_PATH_B2F_MAHOGANY_SIDE_LOCAL_ID' in land and
           'callab JohtoIcePathB2FMahoganyLandDecision368A' in land,
           'B2F live land-collision gateway missing')
@@ -110,7 +110,7 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
     check('dw JohtoIcePathB2FMahoganyRuntimeHeader368A' in headers and
           'JohtoIcePathB2FMahoganyRuntimeDescriptor::' in assets and
           'JohtoIcePathB2FMahoganySourceGoldBlocks368A::' in source and
-          'INCLUDE "data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime_368a.asm"' in txt('main.asm'),
+          'INCLUDE "data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime.asm"' in txt('main.asm'),
           'B2F map/header/resource/main ASM not fully registered')
     check('db 67, 69, 68' in slot and
           'DEF NUM_JOHTO_ACTIVE_MAPS EQU 70' in txt('constants/region_map_constants.asm'),
@@ -121,7 +121,7 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
             ('JOHTO_ICE_PATH_B2F_MAHOGANY_SIDE_LOCAL_ID', 0, 'JOHTO_ICE_PATH_B1F_LOCAL_ID')]:
         check(f'db MAP_REGION_JOHTO, {source_id}, {index}, MAP_REGION_JOHTO, {dest_id}' in pilot,
               f'B1F/B2F reciprocal route missing {source_id}#{index}')
-    b1f = txt('data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm')
+    b1f = txt('data/johto_ice_path_stage/ice_path_b1f_runtime.asm')
     check('db 3, 17, 0, JOHTO_REGISTERED_WARP_SELECTOR' in b1f and '.ladder17' in b1f,
           'B1F Gold #2 source (17,3) not opened with actual walk permission')
     check('cp JOHTO_ICE_PATH_B2F_MAHOGANY_SIDE_LOCAL_ID ; Gold LADDER arrival stands still' in pilot and

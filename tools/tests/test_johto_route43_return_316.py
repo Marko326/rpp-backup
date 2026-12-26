@@ -41,7 +41,7 @@ class TestRoute43Return(unittest.TestCase):
         self.assertIn('registered_bidirectional_warp_routes', result['errors'])
 
     def test_mutation_north_autostep_fails(self):
-        filename = 'data/johto_vertical_gate_runtime_314.asm'
+        filename = 'data/johto_vertical_gate_runtime.asm'
         raw = (ROOT / filename).read_text()
         result = audit(ROOT, Path(GOLD), {filename: raw.replace(
             'db JOHTO_ROUTE_43_MAHOGANY_GATE_LOCAL_ID, 4, 0, D_DOWN',
@@ -49,7 +49,7 @@ class TestRoute43Return(unittest.TestCase):
         self.assertIn('arrival_only_gold_DOORS_not_carpets', result['errors'])
 
     def test_mutation_north_reentry_profile_removed_fails(self):
-        filename = 'data/johto_vertical_gate_runtime_314.asm'
+        filename = 'data/johto_vertical_gate_runtime.asm'
         raw = (ROOT / filename).read_text()
         needle = '    db JOHTO_ROUTE_43_LOCAL_ID, PLAYER_DIR_DOWN, 17, 30\n'
         self.assertIn(needle, raw)
@@ -57,7 +57,7 @@ class TestRoute43Return(unittest.TestCase):
         self.assertIn('north_ID66_carpet_reentry_and_lane_change', result['errors'])
 
     def test_mutation_lane_change_marked_as_collision_exit_fails(self):
-        filename = 'data/johto_vertical_gate_runtime_314.asm'
+        filename = 'data/johto_vertical_gate_runtime.asm'
         raw = (ROOT / filename).read_text()
         needle = 'db JOHTO_ROUTE_43_LOCAL_ID, PLAYER_DIR_RIGHT, 18, 31, 3 ; ID66 lateral lane change only'
         self.assertIn(needle, raw)
@@ -65,7 +65,7 @@ class TestRoute43Return(unittest.TestCase):
         self.assertIn('north_ID66_lane_change_not_collision_exit', result['errors'])
 
     def test_mutation_route43_pre_step_bypass_fails(self):
-        filename = 'data/johto_vertical_gate_runtime_314.asm'
+        filename = 'data/johto_vertical_gate_runtime.asm'
         raw = (ROOT / filename).read_text()
         needle = '    db JOHTO_ROUTE_43_MAHOGANY_GATE_LOCAL_ID, PLAYER_DIR_UP, 5, 1\n'
         self.assertIn(needle, raw)

@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def scopes():
     party = (ROOT / 'engine/menu/start_sub_menus.asm').read_text()
     effects = (ROOT / 'engine/overworld/field_moves.asm').read_text()
-    cave = (ROOT / 'data/johto_mount_mortar_stage/REF374L_1f_outside_runtime.asm').read_text()
+    cave = (ROOT / 'data/johto_mount_mortar_stage/mount_mortar_1f_outside_runtime.asm').read_text()
     lookup = (ROOT / 'engine/menu/text_box.asm').read_text()
     return {
         'success': party.split('\n.waterfall\n', 1)[1].split('\n.goBackToMap\n', 1)[0],

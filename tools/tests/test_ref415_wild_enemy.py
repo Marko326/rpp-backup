@@ -9,7 +9,7 @@ from test_ref414_native_runtime import make_catalog_memory
 from ref414_species_native_audit import memory
 
 ROOT=Path(__file__).resolve().parents[2]
-CODE=(ROOT/'engine/species_wild_enemy_415f.asm').read_text()
+CODE=(ROOT/'engine/species_wild_enemy.asm').read_text()
 ORIG, SPEC, MAP, TILE, OPP, LINK, BATTLE, BANK, FORM, WILD_FORM, MOVES = range(0xc500,0xc50b)
 MOVES=0xc520
 TABLE, LOG, PIC, DIM, DEST, PICBANK=0x5b00,0xc530,0xc531,0xc533,0xc534,0xc536
@@ -26,13 +26,14 @@ def model(authorize=False):
         'SAFARI_ZONE_EAST':SAFARI_START,'SAFARI_ZONE_REST_HOUSE_1':SAFARI_END,
         'wMonHSpriteDim - wMonHeader':10,'wMonHBackSprite - wMonHeader':13,
         'wSpriteInputPtr':PIC,'vFrontPic':0x9000,'log':LOG,'dim':DIM,'dest':DEST,'picbank':PICBANK})
-    locator=(ROOT/'engine/species_native_catalog_414k.asm').read_text().split('; Native picture locator:',1)[1].split('INCLUDE "data/species_native_catalog_414k.asm"',1)[0]
+    locator=(ROOT/'engine/species_native_catalog.asm').read_text().split('; Native picture locator:',1)[1].split('INCLUDE "data/species_native_catalog.asm"',1)[0]
     append_source(cpu,';'+locator)
     src=CODE.split('HighWildSlots415F::',1)[0]+CODE.split('HighWildSlotsEnd415F::',1)[1]
-    append_source(cpu,src)
-    runtime=(ROOT/'engine/species_battle_runtime_414q.asm').read_text()
+    append_source(cpu,src.replace('callba MaterializeBattleNativeHeader416S','call HeaderFarModel_MaterializeBattleNativeHeader416S').replace('callba ResolveBattleNativeFront416U','call HeaderFarModel_ResolveBattleNativeFront416U'))
+    runtime=(ROOT/'engine/species_battle_runtime.asm').read_text()
+    append_source(cpu,'ResolveSampleBattleFront416U::'+runtime.split('ResolveSampleBattleFront416U::',1)[1].split('; E = side.',1)[0])
     append_source(cpu,'ClassifyCurrentEnemyPicture416J::'+runtime.split('ClassifyCurrentEnemyPicture416J::',1)[1].split('; Same carry ABI',1)[0])
-    display=(ROOT/'engine/species_battle_display_414p.asm').read_text()
+    display=(ROOT/'engine/species_battle_display.asm').read_text()
     append_source(cpu,'ResolveLowBattleDisplay416I::'+display.split('ResolveLowBattleDisplay416I::',1)[1].split('SpeciesBattleDisplayEnd414P::',1)[0])
     if authorize:
         append_source(cpu,'ResolveRegisteredSpeciesIdentity414A::\n    jp ResolveStorageSpeciesIdentity414M\n')
@@ -186,6 +187,24 @@ def test_live_wiring_and_no_new_registration_or_encounter_content():
         assert core.count(hook)==1
     assert core.index('jr nc,.enemyReady')<core.index('jpba AbortInitialWildEnemy415F')<core.index('\n.enemyReady\n')
     assert 'callba MarkOriginalEnemySeen414R' in core
-    assert 'INCLUDE "engine/species_wild_enemy_415f.asm"' in (ROOT/'main.asm').read_text()
-    gate=(ROOT/'engine/species_identity_414a.asm').read_text().split('ResolveRegisteredSpeciesIdentity414A::',1)[1]
+    assert 'INCLUDE "engine/species_wild_enemy.asm"' in (ROOT/'main.asm').read_text()
+    gate=(ROOT/'engine/species_identity.asm').read_text().split('ResolveRegisteredSpeciesIdentity414A::',1)[1]
     assert 'ld a, h\n    and a\n    jr nz, .invalid' in gate
+
+
+def test_new_directory_cannot_admit_incomplete_initial_wild_route():
+    from test_ref416_battle_headers import candidate_headers
+    cpu=model()
+    cpu.labels['ResolveRegisteredSpeciesIdentity414A']=cpu.labels['DecodeCandidateSpeciesIdentity414A']
+    data,expected=candidate_headers()
+    cases=0
+    for ident in expected:
+        if ident<259:
+            continue
+        mem,_=fixture(pages=0x40,low=ident&255)
+        mem.update(data)
+        mem.update({BATTLE:1,HEADER:0xa5})
+        out=cpu.run('LoadInitialEnemyHeader415F',extra_mem=mem)
+        assert out[3] and out[4][PAGES]==0x2a and out[4][HEADER]==0xa5 and out[4][MARK]==0
+        cases+=1
+    assert cases==22

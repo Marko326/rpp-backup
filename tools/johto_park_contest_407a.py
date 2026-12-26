@@ -21,7 +21,7 @@ def audit(root=ROOT, reference=None, overrides=None):
     gold=Path(reference or os.environ.get('GOLD_SOURCE_ROOT',''))
     require((gold/'data/maps/blocks.asm').is_file(),'Gold reference required')
     for name,h in c['source_sha256'].items():require(hashlib.sha256((gold/name).read_bytes()).hexdigest()==h,'Gold source hash '+name)
-    blocks=read('data/johto_park_runtime_286.asm'); src=read('data/johto_pilot_source_resources.asm'); desc=read('data/johto_header_descriptors.asm'); assets=read('data/johto_pilot_runtime_assets.asm'); pilot=read('engine/johto_pilot_runtime.asm')
+    blocks=read('data/johto_park_runtime.asm'); src=read('data/johto_pilot_source_resources.asm'); desc=read('data/johto_header_descriptors.asm'); assets=read('data/johto_pilot_runtime_assets.asm'); pilot=read('engine/johto_pilot_runtime.asm')
     ids=active_ids(read('data/johto_stable_id_slots.asm')); require(ids.get(107)==223 and ids.get(103)==23 and set(ids)==set(range(244)) and set(ids.values())==set(range(244)),'all Gold and Crystal extension IDs independently active')
     require('NationalPark_Blocks:\nNationalParkBugContest_Blocks:\n\tINCBIN "maps/NationalPark.blk"' in (gold/'data/maps/blocks.asm').read_text(),'Gold shared block identity')
     layout=(gold/'maps/NationalPark.blk').read_bytes(); require(len(layout)==540 and all((root/f'maps/johto_pilot/NationalPark.{v}.blk').read_bytes()==layout for v in ('gold','runtime')),'540 exact shared blocks')
@@ -41,7 +41,7 @@ def audit(root=ROOT, reference=None, overrides=None):
     for gate,ordinals in ((E,(0,1)),(S,(0,1))):
         require(all(f'MAP_REGION_JOHTO,{gate},{i},MAP_REGION_JOHTO,{P}' in routes for i in ordinals),'normal gate routes retained')
     require('db 4, 0, 0, JOHTO_REGISTERED_WARP_SELECTOR' in blocks and 'db 0, 3, 2, JOHTO_REGISTERED_WARP_SELECTOR' in blocks,'gate #1 arrival coordinates retained')
-    for path,targets in [('engine/johto_pilot_runtime.asm',[('jp','.southClosedEdge',1),('jr','.newNorthSouthMap',5)]),('engine/johto_south_geometry.asm',[('jp','.NationalPark',1),('jp','.park',1)]),('engine/johto_south_portals.asm',[('jp','.park',2)]),('engine/johto_land_collision_gateway_272.asm',[('jr','.activeSouthMap',1)])]:
+    for path,targets in [('engine/johto_pilot_runtime.asm',[('jp','.southClosedEdge',1),('jr','.newNorthSouthMap',5)]),('engine/johto_south_geometry.asm',[('jp','.NationalPark',1),('jp','.park',1)]),('engine/johto_south_portals.asm',[('jp','.park',2)]),('engine/johto_land_collision_gateway.asm',[('jr','.activeSouthMap',1)])]:
         for j,l,n in targets:require(read(path).count(f'cp {K}\n    {j} z, {l}\n    cp {P}\n    {j} z, {l}')==n,'shared physical dispatch '+path+' '+l)
     portal=read('engine/johto_south_portals.asm'); after=portal.split('JohtoSouthPortalAfterStep::',1)[1].split('JohtoSouthPortalCollisionExit::',1)[0]; body=after.split('\n.park\n',1)[1].split('\n.parkSouthGate\n',1)[0]
     require(body=='''    ld a, [wPlayerDirection]

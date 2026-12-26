@@ -36,7 +36,7 @@ def audit(root=ROOT, overrides=None, gold_root=None):
   return (root/p).read_bytes() if v is None else (v.encode() if isinstance(v,str) else v)
  def read(p):return raw(p).decode()
  core=read('engine/johto_pilot_runtime.asm');slot=read('data/johto_stable_id_slots.asm')
- runtime=read(D+'REF374O_deep_floors_runtime.asm');gold=json.loads(read(D+'REF374O_deep_floors_contract.json'))
+ runtime=read(D+'mount_mortar_deep_floors_runtime.asm');gold=json.loads(read(D+'REF374O_deep_floors_contract.json'))
  version=read('data/game_version.asm');head=read('data/johto_header_descriptors.asm')
  resources=read('data/johto_pilot_runtime_assets.asm');src=read('data/johto_pilot_source_resources.asm')
  ck(version_at_least(version, 'REF-374O'),'minimum REF-374O required')
@@ -45,7 +45,7 @@ def audit(root=ROOT, overrides=None, gold_root=None):
  row=next(x for x in slot.splitlines() if '; $50-$5f' in x)
  entries=[x.strip() for x in row.partition(';')[0].split('db',1)[1].split(',')]
  ck(len(entries)==16 and entries[11:16]==['70','71','72','73','66'],'stable 91-94 append 70-73, ID95=66 unchanged')
- ck('REF374O_deep_floors_runtime.asm' in read('main.asm'),'Gold deep-floor runtime missing from main')
+ ck('mount_mortar_deep_floors_runtime.asm' in read('main.asm'),'Gold deep-floor runtime missing from main')
  profiles=core.split('JohtoPilotMapProfiles::',1)[1].split('JohtoPilotMapProfilesEnd::',1)[0]
  rows=[line.split(';',1)[0].strip() for line in profiles.splitlines() if line.split(';',1)[0].strip()]
  # REF-375L corrected all four Mortar landmark IDs from Route42 (32) to 33.
@@ -96,7 +96,7 @@ def audit(root=ROOT, overrides=None, gold_root=None):
   body=runtime.split(label,1)[1].split('    db 0',1)[0] # includes the 2 source rows
   n,x,t=coords
   ck(f'db {n}, {x}, {t}, JOHTO_REGISTERED_WARP_SELECTOR' in body,f'{stage} Gold warp #{idx+1} destination ordinal')
- out=read(D+'REF374L_1f_outside_runtime.asm');inside=read(D+'REF374N_1f_inside_runtime.asm')
+ out=read(D+'mount_mortar_1f_outside_runtime.asm');inside=read(D+'mount_mortar_1f_inside_runtime.asm')
  ck('db 5, 17, 0, JOHTO_REGISTERED_WARP_SELECTOR' in out and 'db 29, 17, 1, JOHTO_REGISTERED_WARP_SELECTOR' in out,'outside Gold #4/#7 enabled without changing others')
  ck('db 19, 3, 0, JOHTO_REGISTERED_WARP_SELECTOR' in inside and 'db 9, 9, 1, JOHTO_REGISTERED_WARP_SELECTOR' in inside,'inside Gold #5/#6 enabled without changing others')
  ck('JohtoMtMortarOutsideInternalAheadAllowed374N::' in inside and 'cp 6 ; Outside #4 -> 2F #1' in inside and '.ladderTarget374U' in inside and 'cp 29' in inside,'outside deep cave/ladder exact approach gating')
@@ -104,15 +104,15 @@ def audit(root=ROOT, overrides=None, gold_root=None):
  ck('JohtoMtMortarDeepRoleAt374O::' in runtime and 'cp 36' in runtime and 'cp 40' in runtime and 'JohtoMtMortarDeepLadderAhead374O::' in runtime,'spatial collision/ladder bounds')
  ck('cp 2 ; WATER: only while Surf is active' in runtime and 'cp 2\n    ret nz' in runtime and 'JohtoMtMortarDeepSurfDecision374O::' in runtime,'Surf/water safe barriers')
  ck('JohtoMtMortarDeepCarpetStand374O::' in runtime and 'JohtoMtMortarDeepDownCarpet374O::' in runtime and 'cp PLAYER_DIR_DOWN' in runtime,'2F exit carpet direction gating')
- ck('callab JohtoMtMortarDeepLandDecision374O' in read('engine/johto_land_collision_gateway_272.asm'),'runtime collision gateway')
+ ck('callab JohtoMtMortarDeepLandDecision374O' in read('engine/johto_land_collision_gateway.asm'),'runtime collision gateway')
  ck('callab JohtoMtMortarDeepWaterAhead374O' in read('engine/johto_violet_field_skills.asm'),'Surf field move entry')
  ck('callab JohtoMtMortarDeepSurfDecision374O' in read('engine/items/items.asm'),'Surf dismount / shore')
- ck('callab JohtoMtMortarDeepBikeFloor374O' in read('home/rom0_relief_349.asm'),'bike dry-floor only')
+ ck('callab JohtoMtMortarDeepBikeFloor374O' in read('home/rom0_relief.asm'),'bike dry-floor only')
  ck('cp JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID' in read('color/vblank.asm') and 'cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID' in read('color/vblank.asm'),'Gold cave water animation active for both deep floors')
  sign=read('engine/overworld/map_name_sign.asm')
  ck('.johtoMtMortar2F374O' in sign and '.johtoMtMortarB1F374O' in sign and 'MAP_NAME_SIGN_BASEMENT | 1' in sign,'2F / B1F map sign and floor suffix')
  ck(re.search(r'cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID\s+jp z, \.johtoMtMortarB1F374O',sign) is not None,'B1F must dispatch to its own basement label')
- escape=read('engine/johto_escape_374g.asm')
+ escape=read('engine/johto_escape.asm')
  if version_at_least(version,'REF-374W'):
   ck(all(re.search(r'cp '+ID(floor)+r'\s+j[pr] z, \.mortar\b',escape) for floor in ('2F_INSIDE','B1F')) and 'cp JOHTO_ROUTE_42_LOCAL_ID' in escape,'deep floor escape requires valid Route42 source anchor')
  else:

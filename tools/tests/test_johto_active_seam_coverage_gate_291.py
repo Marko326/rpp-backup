@@ -35,7 +35,7 @@ class ActiveSeamCoverage291(unittest.TestCase):
                       {x['check'] for x in r['checks'] if x['status']=='FAIL'})
 
     def test_route35_reverts_to_ten_columns_fails(self):
-        rel='data/johto_north_runtime_283.asm'
+        rel='data/johto_north_runtime.asm'
         src=(ROOT/rel).read_text()
         old='db JOHTO_ROUTE35_WIDTH + MAP_BORDER ; 13 visible columns, not 10'
         self.assertIn(old,src)

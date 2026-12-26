@@ -37,7 +37,7 @@ class GoldBurnedTowerFieldSounds(unittest.TestCase):
         self.assertEqual(read("crysaudio/rbsfx.asm").count("dbw BANK(Sfx_Strength), Sfx_Strength"), 1)
 
     def test_pit_dispatch_calls_both_gold_sfx_in_order(self):
-        s = read("data/johto_burned_tower/REF348_b1f_runtime.asm")
+        s = read("data/johto_burned_tower/burned_tower_b1f_runtime.asm")
         section = s.split("JohtoBurnedTowerFallEntryAnim::", 1)[1].split("JohtoBurnedTowerEarthquake16::", 1)[0]
         self.assertIn("ld a, GSSFX_BURNED_TOWER_KINESIS", section)
         self.assertIn("ld a, GSSFX_BURNED_TOWER_STRENGTH", section)
@@ -46,7 +46,7 @@ class GoldBurnedTowerFieldSounds(unittest.TestCase):
         self.assertNotIn("ld a, SFX_BATTLE_26", section)
 
     def test_gold_skyfall_shake_timing_preserved(self):
-        s = read("data/johto_burned_tower/REF348_b1f_runtime.asm")
+        s = read("data/johto_burned_tower/burned_tower_b1f_runtime.asm")
         section = s.split("JohtoBurnedTowerFallEntryAnim::", 1)[1]
         self.assertRegex(section, r"ld c, 16\s+call DelayFrames\s+ld hl, \.SkyfallOffsets\s+ld b, 16")
         self.assertRegex(section, r"call JohtoBurnedTowerEarthquake16\s+ld c, 32")

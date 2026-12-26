@@ -13,8 +13,8 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
 from ref414_species_metadata_audit import MetadataCPU
 
-DATA=ROOT/'data/species_native_catalog_414k.asm'
-CODE=ROOT/'engine/species_native_catalog_414k.asm'
+DATA=ROOT/'data/species_native_catalog.asm'
+CODE=ROOT/'engine/species_native_catalog.asm'
 CONTRACT=json.loads((ROOT/'tools/ref414k_native_catalog_contract.json').read_text())
 
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -33,7 +33,7 @@ def transpose(data,w=6,h=6):
     return b''.join(data[(y*w+x)*16:(y*w+x+1)*16] for x in range(w) for y in range(h))
 
 def test_source_asset_contract_and_native_record_fields():
-    text=DATA.read_text(); pictures=(ROOT/'data/species_native_pictures_416c.asm').read_text(); assert set(CONTRACT['species'])=={'snubbull','granbull'}
+    text=DATA.read_text(); pictures=(ROOT/'data/species_native_pictures_samples.asm').read_text(); assert set(CONTRACT['species'])=={'snubbull','granbull'}
     tm=re.findall(r'^\s*db\s+(\w+)',(ROOT/'data/tms.asm').read_text(),re.M)
     tutor=re.findall(r'^\s*db\s+(\w+)',(ROOT/'data/move_tutors.asm').read_text(),re.M)
     for name,m in CONTRACT['species'].items():
@@ -61,7 +61,7 @@ def test_source_asset_contract_and_native_record_fields():
         assert re.findall(r'^\s*dw (\w+)',learn,re.M)==['TACKLE','TAIL_WHIP','BITE','LICK','ROAR','RAGE','TAKE_DOWN']
         assert terminator and 'OUTRAGE' not in learn and 'SCARY_FACE' not in learn and 'CHARM' not in learn
     assert 'NUM_POKEMON    EQU 208' in (ROOT/'constants/pokedex_constants.asm').read_text()
-    assert 'INCLUDE "engine/species_native_catalog_414k.asm"' in (ROOT/'main.asm').read_text()
+    assert 'INCLUDE "engine/species_native_catalog.asm"' in (ROOT/'main.asm').read_text()
 
 
 def test_picture_compression_roundtrip(tmp_path):
@@ -131,7 +131,7 @@ def test_preview_gated_and_uses_full_picture_pointer():
     for forbidden in ('GetMonHeader','LoadFrontSpriteByMonIndex','AddPartyMon','CandidateExtraSpeciesDexAction','CommitPartySpeciesSnapshot','[wMonHeader]','[wcf91]'):
         assert forbidden not in test
     assert 'push bc\n    call ResolveStagedPreviewPage414L\n    pop bc\n    ret' in test
-    runtime=(ROOT/'engine/species_native_runtime_414l.asm').read_text()
+    runtime=(ROOT/'engine/species_native_runtime.asm').read_text()
     assert 'and 2\n    srl a\n    inc a\n    ld e,a\n    ld d,1' in runtime
     # Actual consumer whitelist: no new high-page table entry in any active registration table.
     for p in ('data/base_stats.asm','constants/pokemon_constants.asm','constants/pokedex_constants.asm'):

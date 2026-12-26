@@ -13,10 +13,10 @@ import argparse
 import re
 from pathlib import Path
 
-B1 = 'data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm'
-B2 = 'data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime_368a.asm'
+B1 = 'data/johto_ice_path_stage/ice_path_b1f_runtime.asm'
+B2 = 'data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime.asm'
 PUSH = 'engine/overworld/player_state.asm'
-DISPATCH = 'data/johto_mount_mortar_stage/REF374N_1f_inside_runtime.asm'
+DISPATCH = 'data/johto_mount_mortar_stage/mount_mortar_1f_inside_runtime.asm'
 
 
 def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[str]:

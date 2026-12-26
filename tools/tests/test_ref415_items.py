@@ -36,7 +36,7 @@ def model(authorize=False):
     scf
     ret
 ''')
-    append_source(cpu,(ROOT/'engine/species_items_415m.asm').read_text())
+    append_source(cpu,(ROOT/'engine/species_items.asm').read_text())
     t=(ROOT/'engine/items/tms.asm').read_text()
     body=t[t.index('CanLearnTM:'):t.index('; converts TM/HM')]+t[t.index('CanLearnTutor:'):t.index('; converts Move Tutor')]
     body=re.sub(r'^(\w+):$',r'\1::',body,flags=re.M).replace('predef_jump FlagActionPredef','jp FlagAction').replace('predef FlagActionPredef','call FlagAction')
@@ -128,4 +128,4 @@ def test_live_item_failure_branch_precedes_all_mutations_and_deduction():
     full=(ROOT/'engine/items/items.asm').read_text()
     assert '.healingItemNoEffect\n\tcall ItemUseNoEffect' in full
     assert 'ItemUseFailed:\n\txor a\n\tld [wActionResultOrTookBattleTurn],a' in full
-    assert 'INCLUDE "engine/species_items_415m.asm"' in (ROOT/'main.asm').read_text()
+    assert 'INCLUDE "engine/species_items.asm"' in (ROOT/'main.asm').read_text()

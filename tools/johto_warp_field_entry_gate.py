@@ -19,39 +19,39 @@ from pathlib import Path
 CONTRACT = 'tools/johto_warp_field_entry_contracts.json'
 ROUTE_SOURCE = 'engine/johto_pilot_runtime.asm'
 SLOT_SOURCE = 'data/johto_stable_id_slots.asm'
-BIKE_SOURCE = 'home/rom0_relief_349.asm'
-GATE_SOURCE = 'data/johto_vertical_gate_runtime_314.asm'
+BIKE_SOURCE = 'home/rom0_relief.asm'
+GATE_SOURCE = 'data/johto_vertical_gate_runtime.asm'
 CAVE_VIOLET = 'data/johto_dark_cave_stage/DarkCaveVioletEntrance.roles.bin'
 CAVE_BLACKTHORN = 'data/johto_dark_cave_stage/DarkCaveBlackthornEntrance.roles.bin'
 FROZEN_ROUTES_HASH = 'b01907270c237275d8bb5d28655ab1d8d329695907eb05c1c6f30ced6eb6f364'
 FROZEN_IDS_HASH = '0570a770cb9d3f89464b8876c911cab19c597a85a20d5b26da6d60067aad2df4'
 OBJECTS = {
-    "JOHTO_DRAGONS_DEN_1F_LOCAL_ID": ("data/johto_dragons_den_stage/REF379B_DragonsDen1F_runtime.asm", "JohtoDragonsDen1FRuntimeObjects379B"),
-    "JOHTO_DRAGON_SHRINE_LOCAL_ID": ("data/johto_dragons_den_stage/REF379C_DragonShrine_runtime.asm", "JohtoDragonShrineRuntimeObjects379C"),
-    "JOHTO_DRAGONS_DEN_B1F_LOCAL_ID": ("data/johto_dragons_den_stage/REF379B_DragonsDenB1F_runtime.asm", "JohtoDragonsDenB1FRuntimeObjects379B"),
-    "JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID": ("data/johto_whirl_islands_stage/REF376K_LUGIA_CHAMBER_runtime.asm", "JohtoWhirlLugiaRuntimeObjects376K"),
-    "JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID": ("data/johto_whirl_islands_stage/REF376J_B2F_runtime.asm", "JohtoWhirlB2FRuntimeObjects376J"),
-    "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID": ("data/johto_whirl_islands_stage/REF376I_B1F_runtime.asm", "JohtoWhirlB1FRuntimeObjects376I"),
-    "JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID": ("data/johto_whirl_islands_stage/REF376I_CAVE_runtime.asm", "JohtoWhirlCaveRuntimeObjects376I"),
-    "JOHTO_WHIRL_ISLAND_SE_LOCAL_ID": ("data/johto_whirl_islands_stage/REF376H_SE_runtime.asm", "JohtoWhirlSERuntimeObjects376H"),
-    "JOHTO_WHIRL_ISLAND_SW_LOCAL_ID": ("data/johto_whirl_islands_stage/REF376H_SW_runtime.asm", "JohtoWhirlSWRuntimeObjects376H"),
-    "JOHTO_WHIRL_ISLAND_NE_LOCAL_ID": ("data/johto_whirl_islands_stage/REF376H_NE_runtime.asm", "JohtoWhirlNERuntimeObjects376H"),
-    "JOHTO_ROUTE_41_LOCAL_ID": ("data/johto_west_sea_runtime_299.asm", "JohtoRoute41RuntimeObjects"),
-    "JOHTO_WHIRL_ISLAND_NW_LOCAL_ID": ("data/johto_whirl_islands_stage/REF376G_NW_runtime.asm", "JohtoWhirlNWRuntimeObjects376G"),
+    "JOHTO_DRAGONS_DEN_1F_LOCAL_ID": ("data/johto_dragons_den_stage/dragons_den_1f_runtime.asm", "JohtoDragonsDen1FRuntimeObjects379B"),
+    "JOHTO_DRAGON_SHRINE_LOCAL_ID": ("data/johto_dragons_den_stage/dragon_shrine_runtime.asm", "JohtoDragonShrineRuntimeObjects379C"),
+    "JOHTO_DRAGONS_DEN_B1F_LOCAL_ID": ("data/johto_dragons_den_stage/dragons_den_b1f_runtime.asm", "JohtoDragonsDenB1FRuntimeObjects379B"),
+    "JOHTO_WHIRL_ISLAND_LUGIA_CHAMBER_LOCAL_ID": ("data/johto_whirl_islands_stage/lugia_chamber_runtime.asm", "JohtoWhirlLugiaRuntimeObjects376K"),
+    "JOHTO_WHIRL_ISLAND_B2F_LOCAL_ID": ("data/johto_whirl_islands_stage/b2f_runtime.asm", "JohtoWhirlB2FRuntimeObjects376J"),
+    "JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID": ("data/johto_whirl_islands_stage/b1f_runtime.asm", "JohtoWhirlB1FRuntimeObjects376I"),
+    "JOHTO_WHIRL_ISLAND_CAVE_LOCAL_ID": ("data/johto_whirl_islands_stage/cave_runtime.asm", "JohtoWhirlCaveRuntimeObjects376I"),
+    "JOHTO_WHIRL_ISLAND_SE_LOCAL_ID": ("data/johto_whirl_islands_stage/southeast_runtime.asm", "JohtoWhirlSERuntimeObjects376H"),
+    "JOHTO_WHIRL_ISLAND_SW_LOCAL_ID": ("data/johto_whirl_islands_stage/southwest_runtime.asm", "JohtoWhirlSWRuntimeObjects376H"),
+    "JOHTO_WHIRL_ISLAND_NE_LOCAL_ID": ("data/johto_whirl_islands_stage/northeast_runtime.asm", "JohtoWhirlNERuntimeObjects376H"),
+    "JOHTO_ROUTE_41_LOCAL_ID": ("data/johto_west_sea_runtime.asm", "JohtoRoute41RuntimeObjects"),
+    "JOHTO_WHIRL_ISLAND_NW_LOCAL_ID": ("data/johto_whirl_islands_stage/northwest_runtime.asm", "JohtoWhirlNWRuntimeObjects376G"),
     'JOHTO_ROUTE_31_LOCAL_ID': ('data/johto_pilot_map_headers.asm', 'JohtoPilotRoute31RuntimeObjects'),
-    'JOHTO_ROUTE_45_LOCAL_ID': ('data/johto_south_chain_runtime_328.asm', 'JohtoRoute45RuntimeObjects'),
-    'JOHTO_ROUTE_46_LOCAL_ID': ('data/johto_south_chain_runtime_328.asm', 'JohtoRoute46RuntimeObjects'),
-    'JOHTO_ROUTE_44_LOCAL_ID': ('data/johto_route44_runtime_324.asm', 'JohtoRoute44RuntimeObjects'),
-    'JOHTO_BLACKTHORN_CITY_LOCAL_ID': ('data/johto_blackthorn_runtime_326.asm', 'JohtoBlackthornRuntimeObjects'),
-    'JOHTO_ICE_PATH_1F_LOCAL_ID': ('data/johto_ice_path_stage/ice_path_1f_runtime_367e.asm', 'JohtoIcePath1FObjects367E'),
-    'JOHTO_ICE_PATH_B1F_LOCAL_ID': ('data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm', 'JohtoIcePathB1FObjects367K'),
-    'JOHTO_ICE_PATH_B2F_MAHOGANY_SIDE_LOCAL_ID': ('data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime_368a.asm', 'JohtoIcePathB2FMahoganyObjects368A'),
-    'JOHTO_ICE_PATH_B2F_BLACKTHORN_SIDE_LOCAL_ID': ('data/johto_ice_path_stage/ice_path_b2f_blackthorn_runtime_368c.asm', 'JohtoIcePathB2FBlackthornObjects368C'),
-    'JOHTO_ICE_PATH_B3F_LOCAL_ID': ('data/johto_ice_path_stage/ice_path_b3f_runtime_368b.asm', 'JohtoIcePathB3FObjects368B'),
+    'JOHTO_ROUTE_45_LOCAL_ID': ('data/johto_south_chain_runtime.asm', 'JohtoRoute45RuntimeObjects'),
+    'JOHTO_ROUTE_46_LOCAL_ID': ('data/johto_south_chain_runtime.asm', 'JohtoRoute46RuntimeObjects'),
+    'JOHTO_ROUTE_44_LOCAL_ID': ('data/johto_route44_runtime.asm', 'JohtoRoute44RuntimeObjects'),
+    'JOHTO_BLACKTHORN_CITY_LOCAL_ID': ('data/johto_blackthorn_runtime.asm', 'JohtoBlackthornRuntimeObjects'),
+    'JOHTO_ICE_PATH_1F_LOCAL_ID': ('data/johto_ice_path_stage/ice_path_1f_runtime.asm', 'JohtoIcePath1FObjects367E'),
+    'JOHTO_ICE_PATH_B1F_LOCAL_ID': ('data/johto_ice_path_stage/ice_path_b1f_runtime.asm', 'JohtoIcePathB1FObjects367K'),
+    'JOHTO_ICE_PATH_B2F_MAHOGANY_SIDE_LOCAL_ID': ('data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime.asm', 'JohtoIcePathB2FMahoganyObjects368A'),
+    'JOHTO_ICE_PATH_B2F_BLACKTHORN_SIDE_LOCAL_ID': ('data/johto_ice_path_stage/ice_path_b2f_blackthorn_runtime.asm', 'JohtoIcePathB2FBlackthornObjects368C'),
+    'JOHTO_ICE_PATH_B3F_LOCAL_ID': ('data/johto_ice_path_stage/ice_path_b3f_runtime.asm', 'JohtoIcePathB3FObjects368B'),
     'JOHTO_RUINS_OF_ALPH_LOCAL_ID': ('data/johto_ruins_south_runtime.asm', 'JohtoPilotAlphOutsideRuntimeObjects'),
     'JOHTO_UNION_CAVE_B1F_LOCAL_ID': ('data/johto_union_cave_runtime.asm', 'JohtoUnionCaveB1FRuntimeObjects'),
-    'JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID': ('data/johto_dark_cave_stage/REF349_stage2_runtime.asm', 'JohtoDarkCaveObjects'),
-    'JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID': ('data/johto_dark_cave_stage/REF349_stage2_runtime.asm', 'JohtoDarkCaveBlackthornObjects'),
+    'JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID': ('data/johto_dark_cave_stage/dark_cave_stage2_runtime.asm', 'JohtoDarkCaveObjects'),
+    'JOHTO_DARK_CAVE_BLACKTHORN_ENTRANCE_LOCAL_ID': ('data/johto_dark_cave_stage/dark_cave_stage2_runtime.asm', 'JohtoDarkCaveBlackthornObjects'),
 }
 
 

@@ -53,7 +53,7 @@ class BatchCenters336(unittest.TestCase):
         self.assertGreaterEqual(int(match.group(1)), 349)
         self.assertNotIn('db "REF-338@"',version)
     def test_ecruteak_entry_uses_left_carpet(self):
-        path='data/johto_corridor_runtime_294.asm'
+        path='data/johto_corridor_runtime.asm'
         source=(ROOT/path).read_text()
         self.assertIn('db 27, 23, 0, JOHTO_REGISTERED_WARP_SELECTOR',source)
         self.assertIn('JOHTO_ECRUTEAK_CITY_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_ECRUTEAK_POKECENTER_1F_LOCAL_ID',
@@ -62,7 +62,7 @@ class BatchCenters336(unittest.TestCase):
                     'db 27, 23, 4, JOHTO_REGISTERED_WARP_SELECTOR',
                     'ecruteak_entry_targets_left_center_carpet_warp_zero')
     def test_mahogany_entry_uses_left_carpet(self):
-        path='data/johto_east_runtime_300.asm'
+        path='data/johto_east_runtime.asm'
         source=(ROOT/path).read_text()
         self.assertIn('db 13, 15, 0, JOHTO_REGISTERED_WARP_SELECTOR',source)
         self.assertIn('JOHTO_MAHOGANY_TOWN_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_MAHOGANY_POKECENTER_1F_LOCAL_ID',
@@ -98,7 +98,7 @@ class BatchCenters336(unittest.TestCase):
             '.startOlivine\n    ld a, 7 ; existing Olivine Fly row',
             'Olivine_healing_and_bounds_and_fly_mapping')
     def test_wrong_success_stamp_rejected(self):
-        self.reject('engine/johto_gold_healing_machine_337.asm',
+        self.reject('engine/johto_gold_healing_machine.asm',
             'ld a, [wCurLocalMapID]\n    ld [wJohtoLastHealLocalID], a',
             'ld a, JOHTO_CHERRYGROVE_POKECENTER_1F_LOCAL_ID\n    ld [wJohtoLastHealLocalID], a',
             'nurse_records_real_local_id_after_success')

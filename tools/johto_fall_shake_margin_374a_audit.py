@@ -15,8 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELD = Path('engine/overworld/field_moves.asm')
-BURNED = Path('data/johto_burned_tower/REF348_b1f_runtime.asm')
-ICE = Path('data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm')
+BURNED = Path('data/johto_burned_tower/burned_tower_b1f_runtime.asm')
+ICE = Path('data/johto_ice_path_stage/ice_path_b1f_runtime.asm')
 VERSION = Path('data/game_version.asm')
 CALL = 'callab RockSmashPrepareVerticalMargins373O'
 

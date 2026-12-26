@@ -94,7 +94,7 @@ def audit(root=ROOT,reference=None):
     require(parents.count('db 7, 0, 0, JOHTO_REGISTERED_WARP_SELECTOR ; #3 upstairs')==10,'ten shared center stairs')
     # Full arrival dispatcher must not apply a different legacy profile.
     ids_source=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text()
-    vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text()
+    vertical=(root/'data/johto_vertical_gate_runtime.asm').read_text()
     for name in PARENT_SYMBOLS+('POKECENTER_2F',):
         if name=='SILVER_CAVE_POKECENTER_1F':continue # separate native role lookup below
         y=13 if name=='INDIGO_PLATEAU_POKECENTER_1F' else 7
@@ -104,7 +104,7 @@ def audit(root=ROOT,reference=None):
     # Silver dispatch is banked and the generic tracer does not interpret its
     # role reader. Verify actual live dispatch, role and exact leaf policy.
     silver=root/'data/johto_silver_cave_stage'
-    silver_asm=(silver/'REF385B_runtime.asm').read_text()
+    silver_asm=(silver/'silver_cave_runtime.asm').read_text()
     require((silver/'SilverCavePokecenter1F.gold_roles.bin').read_bytes()[70]==4,'Silver ladder role')
     require('cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID\n    jp c, JohtoSilverOutside385CArrival' in silver_asm,'Silver parent arrival dispatch')
     require('call JohtoSilverOutside385CRole\n    ld e, 0\n    cp 11\n    jr z, .step\n    cp 10\n    ret nz' in silver_asm,'Silver ladder no step')

@@ -127,7 +127,7 @@ def audit(root: Path, gold_root: Path|None = None, overrides: dict[str,bytes|str
         id_defs=read('constants/johto_fixed_map_ids.asm').decode()
         slots=read('data/johto_stable_id_slots.asm').decode()
         main=read('engine/johto_pilot_runtime.asm').decode()
-        route42=read('data/johto_east_runtime_300.asm').decode()
+        route42=read('data/johto_east_runtime.asm').decode()
         for lid,(name,w,h,nwarps) in DIM.items():
             check(bool(re.search(rf'JOHTO_MOUNT_MORTAR_1F_{"OUTSIDE" if lid=="91" else "INSIDE"}_LOCAL_ID\s+EQU\s+{lid}\b',id_defs)),
                   f'{name}: stable fixed Gold ID drift')

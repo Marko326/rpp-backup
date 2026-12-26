@@ -7,11 +7,11 @@ from tools.johto_warp_field_entry_gate import (
 
 ROOT = Path(__file__).resolve().parents[2]
 PILOT = 'engine/johto_pilot_runtime.asm'
-BIKE = 'home/rom0_relief_349.asm'
+BIKE = 'home/rom0_relief.asm'
 ROSTER = 'data/johto_stable_id_slots.asm'
-GATE = 'data/johto_vertical_gate_runtime_314.asm'
+GATE = 'data/johto_vertical_gate_runtime.asm'
 VIOLET = 'data/johto_dark_cave_stage/DarkCaveVioletEntrance.roles.bin'
-OBJECTS = 'data/johto_dark_cave_stage/REF349_stage2_runtime.asm'
+OBJECTS = 'data/johto_dark_cave_stage/dark_cave_stage2_runtime.asm'
 
 
 def _mutate(path, before, after):

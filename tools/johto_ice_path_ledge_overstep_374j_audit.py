@@ -42,7 +42,7 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
         if not cond: errors.append(msg)
     ledges=read('engine/overworld/ledges.asm')
     home=read('home/overworld.asm')
-    slide=read('engine/johto_ice_path_slide_368f.asm')
+    slide=read('engine/johto_ice_path_slide.asm')
     anim=read('engine/overworld/player_animations.asm')
     start = ledges.split('HandleLedges:', 1)
     end = start[1].split('JohtoSouthHopLandingGuard::', 1)[0] if len(start)==2 else ''

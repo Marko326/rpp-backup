@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-OUTSIDE = 'data/johto_mount_mortar_stage/REF374L_1f_outside_runtime.asm'
+OUTSIDE = 'data/johto_mount_mortar_stage/mount_mortar_1f_outside_runtime.asm'
 
 
 def read(path):
@@ -29,7 +29,7 @@ def parts():
         'menu': read('engine/menu/start_sub_menus.asm'),
         'names': read('engine/menu/text_box.asm'),
         'world': read('home/overworld.asm'),
-        'ice': read('engine/johto_ice_path_slide_368f.asm'),
+        'ice': read('engine/johto_ice_path_slide.asm'),
         'wram': read('wram.asm'),
         'version': read('data/game_version.asm'),
     }

@@ -16,7 +16,7 @@ def test_mount_mortar_new_map_review():
     assert not check(),check()
 
 def test_fault_injection_rejects_wrong_route_coordinate():
-    p='data/johto_east_runtime_300.asm';v=(ROOT/p).read_text()
+    p='data/johto_east_runtime.asm';v=(ROOT/p).read_text()
     assert check({p:v.replace('db 5, 10, 0, JOHTO_REGISTERED_WARP_SELECTOR',
                                'db 5, 11, 0, JOHTO_REGISTERED_WARP_SELECTOR',1)})
 
@@ -26,7 +26,7 @@ def test_fault_injection_rejects_direct_cross_bank_jump():
                                 'jp z, JohtoMtMortarOutsideDownCarpet374L',1)})
 
 def test_fault_injection_rejects_unlisted_internal_stairs():
-    p='data/johto_mount_mortar_stage/REF374L_1f_outside_runtime.asm';v=(ROOT/p).read_text()
+    p='data/johto_mount_mortar_stage/mount_mortar_1f_outside_runtime.asm';v=(ROOT/p).read_text()
     assert check({p:v.replace('db 9 ; preserve all Gold #1-#9 ordinal slots',
                                 'db 10 ; preserve all Gold #1-#9 ordinal slots',1)})
 
@@ -36,7 +36,7 @@ def test_fault_injection_rejects_outdoor_fly():
                                 'johto_map_profile 1, 32, MUSIC_DUNGEON2, 0 ; slot70',1)})
 
 def test_fault_injection_rejects_waterfall_as_surf_water():
-    p='data/johto_mount_mortar_stage/REF374L_1f_outside_runtime.asm';v=(ROOT/p).read_text()
+    p='data/johto_mount_mortar_stage/mount_mortar_1f_outside_runtime.asm';v=(ROOT/p).read_text()
     assert check({p:v.replace('cp 2 ; WATER: only while surfing',
                                 'cp 9 ; WATER: only while surfing',1)})
 

@@ -50,7 +50,7 @@ def test_actual_low_record_and_picture_bank_independence():
         trace=[]; out=cpu.run(entry,de=209,extra_mem=mem,write_trace=trace)
         assert (out[0],out[1],out[3])==(ptr,dim*256+0x72,False) and not trace
         assert cpu.run(entry,de=210,extra_mem=mem)[3]
-    vals=symbols(ROOT);gate=SourceCPU((ROOT/'engine/species_identity_414a.asm').read_text(),vals)
+    vals=symbols(ROOT);gate=SourceCPU((ROOT/'engine/species_identity.asm').read_text(),vals)
     assert vals['SPECIES_IDENTITY_NATIVE_LOW_COUNT']==1
     assert gate.run(RESOLVE,a=209,c=0)[1] # catalog hit does not register species
     plan=json.loads((ROOT/'tools/ref414c_johto_species_plan.json').read_text())

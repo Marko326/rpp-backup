@@ -80,7 +80,7 @@ def test_reject_early_descriptor(candidate):
 
 
 def test_reject_early_connection(candidate):
-    p=candidate/OLD_STAGE/'REF380B_runtime.asm'
+    p=candidate/OLD_STAGE/'route27_runtime.asm'
     p.write_text(p.read_text().replace('db WEST ; Route26','db WEST | EAST ; Route26',1))
     with pytest.raises(ValueError,match='east boundary opened'):
         audit(candidate)

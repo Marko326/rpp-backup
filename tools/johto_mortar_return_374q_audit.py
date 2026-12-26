@@ -27,7 +27,7 @@ def check(root: Path, overrides: dict[str, str] | None = None):
     def read(path):
         return overrides.get(path, (root / path).read_text())
     runtime = read("engine/johto_pilot_runtime.asm")
-    inside = read("data/johto_mount_mortar_stage/REF374N_1f_inside_runtime.asm")
+    inside = read("data/johto_mount_mortar_stage/mount_mortar_1f_inside_runtime.asm")
     enter = read("home/overworld.asm")
     ver = read("data/game_version.asm")
     arrival = chunk(runtime, "JohtoPilotGateArrivalStep::", "JohtoPilotGateDoorApproachAllowed::")
@@ -55,7 +55,7 @@ def check(root: Path, overrides: dict[str, str] | None = None):
       'carpet-rearm-uses-known-engine': 'callba IsPlayerStandingOnWarp' in enter,
       'outside-ladder-target-based': has_all(approach,'.ladder374U','cp PLAYER_DIR_DOWN','cp 13','cp 29','cp 7','cp 33','cp 17','jr nz, .ladderBlocked374U','pop bc'),
       'P-stair-immediate-transfer-kept': has_all(warp,'ld e, 2 ; E=2: immediate STEP_ON','ld e, 2 ; E=2: four return/deep ladders'),
-      'three-cave-mouths-original': has_all(read('data/johto_mount_mortar_stage/REF374L_1f_outside_runtime.asm'),'db 21, 11,', 'db 21, 29,','db 5, 17,'),
+      'three-cave-mouths-original': has_all(read('data/johto_mount_mortar_stage/mount_mortar_1f_outside_runtime.asm'),'db 21, 11,', 'db 21, 29,','db 5, 17,'),
     }
     roles=(root/'data/johto_mount_mortar_stage/MountMortar1FOutside.gold_roles.bin').read_bytes()
     for x,y in [(17,5),(11,21),(29,21)]:

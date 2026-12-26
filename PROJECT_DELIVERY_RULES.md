@@ -1,6 +1,17 @@
+# CLEAN REF-416@ — 本阶段双提交收口
+
+- 正式基线REF-415 HEAD：`b64d06a3430954a5e247f47c44dc778a87673ff1`；当前输入为完整REF-416U工作区ZIP及其相对该HEAD的`current_worktree.patch`。
+- 01为REF-416U工作区→完整REF-416清理态；02为完整REF-416→仅运行功能；03为正式415 HEAD→完整REF-416。01与03互斥，不能叠加。
+- 先应用01或03，再应用02提交第一笔游戏功能；随后执行`git apply -R 02_CLEAN_REF-416_TOOL_REVERSE.patch`恢复工具、测试、审计及维护文档，提交第二笔。
+- 第一笔保留运行ASM、运行资源、构建依赖及正式版号；第二笔包含tools、tests、离线资料、docs及根目录维护文档。用户自行构建、生成MAP、Commit/Push；助手不代编译或提交。
+- 应用前核对真实HEAD、`git status --short`及`git apply --check`，保护导出之外的本地修改。详见`docs/CLEAN_REF416_FINAL_ACCEPTANCE.md`。
+
+---
+
 # CLEAN REF-415@ — 本阶段双提交收口
 
 - 正式414 HEAD `69e94a6296aa9eea686a0a325af1f7ed1bccf082`；用户416L实际导出补丁为清理增量基线，目标正式415。
+- 普通红/蓝正式ROM编译依赖链中的ASM文件名必须使用稳定功能名，不得带REF/开发版本编号；生成器、测试、离线数据和补丁可保留版本编号。仅TEST专用及未启用候选ASM不因本规则强制改名。正式ROM产物名固定为 `rppred.gbc`、`rppblue.gbc`，TEST产物名固定为 `rppredtest.gbc`、`rppbluetest.gbc`。
 - 模式A：01清理增量与03 HEAD全量互斥；应用所选补丁后应用02工具反向隔离，用户提交功能，再 `git apply -R` 02恢复工具/审计/文档并提交第二笔。
 - 第一笔保留全部运行ASM、PNG、游戏scripts及版号；第二笔为tools、测试、根目录维护文档和阶段归档。禁止AI代编译、链接、生成MAP、Commit或Push。
 - 当前阶段验收见 `docs/CLEAN_REF415_FINAL_ACCEPTANCE.md`。下一轮须核验实际新HEAD、完整源码、资源、补丁及匹配MAP，不能将候选版号当作已提交基线。历史415A–416L标签仅作档案，不作为下一阶段版本门禁。
@@ -1361,7 +1372,7 @@ REF-369C 手机复测 Save 后仍花屏，已确认其重载代码放在 Save �
 
 ## FIX-5.62.276｜修复成熟森林运行脚本的链接符号（开发候选）
 
-- 用户本机 Red 构建在 `rgblink` 阶段出现3处 `Unknown symbol`，都来自 `engine/johto_ilex_mature_runtime_275.asm`：`JOHTO_ILEX_FOREST_WIDTH` 一处、`JOHTO_AZALEA_TOWN_WIDTH` 两处；不是 ROM0 / JR 错误。
+- 用户本机 Red 构建在 `rgblink` 阶段出现3处 `Unknown symbol`，都来自 `engine/johto_ilex_mature_runtime.asm`：`JOHTO_ILEX_FOREST_WIDTH` 一处、`JOHTO_AZALEA_TOWN_WIDTH` 两处；不是 ROM0 / JR 错误。
 - 以项目实际定义的 `JOHTO_SOUTH_ILEXFOREST_WIDTH=15` 和 `JOHTO_SOUTH_AZALEATOWN_WIDTH=20` 替换引用，计算方式与运行地图大小不变；不新增 ROM0 逻辑、PNG、2bpp、Bank 或存档字段，不修改用户已验收的 `jp`。
 - 扩展成熟复用审计：解析真正 `DEF/EQU` 宽度定义，拒绝缺失的全局常量；增加两种错误名故障注入测试。原有本地标签预检不检查这类全局符号，之前的“静态通过”不能替代链接。 同时把南线几何检查器的游戏版本硬编码白名单调整为按21张活动地图及ROMX屋顶阶段校验，避免每次升版本后误报。
 - 本机须重新 `make red`，再跑蓝版及最新 MAP（ROM0 安全余量至少64B），同时复测森林 Cut/Surf 和桧皮镇左侧补图。按项目要求未由 AI 自行链接 ROM／提交 Git；`.275→.276` 增量和确认 HEAD→`.276` 累计全量互斥，二选一。

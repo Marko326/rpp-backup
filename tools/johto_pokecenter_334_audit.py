@@ -18,7 +18,7 @@ def audit(root: Path) -> dict:
         if not ok:issues.append(name)
     try:
         room=code('engine/johto_shared_pokecenter.asm')
-        land=code('engine/johto_land_collision_gateway_272.asm')
+        land=code('engine/johto_land_collision_gateway.asm')
         runtime=code('engine/johto_pilot_runtime.asm')
         city=code('data/johto_pilot_map_headers.asm')
         slots=code('data/johto_stable_id_slots.asm')
@@ -30,7 +30,7 @@ def audit(root: Path) -> dict:
         assets=code('data/johto_pilot_runtime_assets.asm')
         names=code('engine/fly_town_map_helpers.asm')
         healed=code('engine/overworld/healing_machine.asm')
-        gold=code('engine/johto_gold_healing_machine_337.asm')
+        gold=code('engine/johto_gold_healing_machine.asm')
         orig=room.split('SetLastBlackoutMapRegional::',1)[1]
         center=room.split('JohtoSharedPokecenterRuntimeObjects::',1)[1].split('JohtoRoute32PokecenterRuntimeObjects::',1)[0]
         routing=runtime.split('JohtoRegisteredWarpRoutes::',1)[1].split('JohtoRegisteredWarpRoutesEnd::',1)[0]

@@ -18,7 +18,7 @@ def check(text):
     return True
 
 if __name__=='__main__':
-    p=ROOT/'data/johto_burned_tower/REF348_b1f_runtime.asm'
+    p=ROOT/'data/johto_burned_tower/burned_tower_b1f_runtime.asm'
     code=p.read_text();check(code)
     for old,new in [('ld c, 2 ; Gold skyfall','ld c, 1 ; Gold skyfall'), ('ld c, 2 ; Gold video shake','ld c, 1 ; Gold video shake'),('ld c, 32 ; Gold step_sleep','ld c, 16 ; Gold step_sleep')]:
         if not (old in code):

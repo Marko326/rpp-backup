@@ -12,22 +12,22 @@ class ParkScriptBank287Tests(unittest.TestCase):
         self.assertEqual('PASS_STATIC_ONLY',r['status'],r['errors'])
         self.assertEqual(68,len(r['checks']))
     def bad(self,old,new,expected):
-        p='data/johto_park_runtime_286.asm';s=(ROOT/p).read_text()
+        p='data/johto_park_runtime.asm';s=(ROOT/p).read_text()
         self.assertIn(old,s)
         r=audit(ROOT,{p:s.replace(old,new,1)})
         self.assertTrue(any(expected in e for e in r['errors']),r['errors'])
     def test_south_gate_cannot_reference_script_in_bank4c(self):
-        p='data/johto_park_runtime_286.asm';s=(ROOT/p).read_text()
+        p='data/johto_park_runtime.asm';s=(ROOT/p).read_text()
         idx=s.index('JohtoParkSouthGateRuntimeHeader::');a=s[:idx];b=s[idx:].replace('dw JohtoParkLocalScript','dw JohtoSouthScript',1)
         r=audit(ROOT,{p:a+b})
         self.assertTrue(any('JohtoParkSouthGateRuntimeHeader_script_in_header_bank' in x for x in r['errors']),r['errors'])
     def test_east_gate_cannot_reference_script_in_bank4c(self):
-        p='data/johto_park_runtime_286.asm';s=(ROOT/p).read_text()
+        p='data/johto_park_runtime.asm';s=(ROOT/p).read_text()
         idx=s.index('JohtoParkEastGateRuntimeHeader::')
         r=audit(ROOT,{p:s[:idx]+s[idx:].replace('dw JohtoParkLocalScript','dw JohtoSouthScript',1)})
         self.assertTrue(any('JohtoParkEastGateRuntimeHeader_script_in_header_bank' in x for x in r['errors']),r['errors'])
     def test_park_cannot_reference_script_in_bank4c(self):
-        p='data/johto_park_runtime_286.asm';s=(ROOT/p).read_text()
+        p='data/johto_park_runtime.asm';s=(ROOT/p).read_text()
         r=audit(ROOT,{p:s.replace('dw JohtoParkLocalScript','dw JohtoSouthScript',1)})
         self.assertTrue(any('JohtoParkRuntimeHeader_script_in_header_bank' in x for x in r['errors']),r['errors'])
     def test_runmapscript_bank_guard_cannot_be_removed(self):

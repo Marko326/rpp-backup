@@ -22,7 +22,7 @@ def test_mutated_warp_role_is_rejected():
     assert audit(ROOT,overrides={path:bytes(b)})
 
 def test_accidental_open_route42_rejected():
-    path='data/johto_east_runtime_300.asm'
+    path='data/johto_east_runtime.asm'
     s=(ROOT/path).read_text().replace('db 5 ; west gate plus all 3 exact Gold Mount Mortar mouths','db 6 ; extra unauthorized cave mouth')
     assert audit(ROOT,overrides={path:s})
 
@@ -36,7 +36,7 @@ def test_premature_active_registration_rejected():
 
 
 def test_rejects_wrong_exterior_coordinate_with_correct_comment():
-    path='data/johto_east_runtime_300.asm'
+    path='data/johto_east_runtime.asm'
     text=(ROOT/path).read_text()
     old='db 5, 10, 0, JOHTO_REGISTERED_WARP_SELECTOR'
     assert text.count(old)==1

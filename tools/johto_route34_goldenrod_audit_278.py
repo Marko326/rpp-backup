@@ -69,7 +69,7 @@ def audit(project: Path, gold_root: Path | None = None) -> dict:
         edge = (project/'engine/johto_pilot_runtime.asm').read_text()
         gate = (project/'engine/johto_south_portals.asm').read_text()
         constants = (project/'constants/region_map_constants.asm').read_text()
-        mature = (project/'engine/johto_ilex_mature_runtime_275.asm').read_text()
+        mature = (project/'engine/johto_ilex_mature_runtime.asm').read_text()
         home = (project/'home/overworld.asm').read_text()
         source_gold = (gold/'data/maps/attributes.asm').read_text() if gold else None
         roles = {}
@@ -136,7 +136,7 @@ def audit(project: Path, gold_root: Path | None = None) -> dict:
         blockmap = home.split('LoadTileBlockMap::', 1)[1].split('LoadNorthSouthConnectionsTileMap::', 1)[0]
         check('north_preview_runs_after_full_and_connection_load', bool(re.search(
             r'(?s)\.done\s+; FIX-279:.*?callab PatchJohtoBordersAfterBlockLoad300\s+ret', blockmap)))
-        wrapper_path = project/'data/johto_east_runtime_300.asm'
+        wrapper_path = project/'data/johto_east_runtime.asm'
         if wrapper_path.exists():
             wrapper = wrapper_path.read_text()
             check('map300_wrapper_preserves_old_preview_dispatch', 'callab PatchJohtoSouthBordersAfterBlockLoad' in wrapper)

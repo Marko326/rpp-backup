@@ -11,27 +11,27 @@ class Route36Seam289(unittest.TestCase):
         result=audit(ROOT,changes={rel:actual.replace(old,new,1)})
         self.assertIn(key,result['errors'],result['errors'])
     def test_route35_north_width_10_rejected(self):
-        self.reject('data/johto_north_runtime_283.asm',
+        self.reject('data/johto_north_runtime.asm',
                     'db JOHTO_ROUTE35_WIDTH + MAP_BORDER ; 13 visible columns, not 10',
                     'db JOHTO_ROUTE35_WIDTH ; only ten overlapping columns',
                     'route35_north_thirteen_column_right_preview')
     def test_route35_north_width_12_rejected(self):
-        self.reject('data/johto_north_runtime_283.asm',
+        self.reject('data/johto_north_runtime.asm',
                     'db JOHTO_ROUTE35_WIDTH + MAP_BORDER ; 13 visible columns, not 10',
                     'db JOHTO_ROUTE35_WIDTH + 2 ; only twelve',
                     'route35_north_display_buffer_exact_capacity')
     def test_route35_north_width_14_overflow_rejected(self):
-        self.reject('data/johto_north_runtime_283.asm',
+        self.reject('data/johto_north_runtime.asm',
                     'db JOHTO_ROUTE35_WIDTH + MAP_BORDER ; 13 visible columns, not 10',
                     'db JOHTO_ROUTE35_WIDTH + 4 ; exceeds right border',
                     'route35_north_display_buffer_exact_capacity')
     def test_route35_north_wrong_source_row_rejected(self):
-        self.reject('data/johto_north_runtime_283.asm',
+        self.reject('data/johto_north_runtime.asm',
                     'JohtoRoute35NorthRoute36Mirror + JOHTO_ROUTE_36_WIDTH * (JOHTO_ROUTE_36_HEIGHT - 3)',
                     'JohtoRoute35NorthRoute36Mirror + JOHTO_ROUTE_36_WIDTH * (JOHTO_ROUTE_36_HEIGHT - 2)',
                     'route35_north_thirteen_column_right_preview')
     def test_route35_north_wrong_destination_col_rejected(self):
-        self.reject('data/johto_north_runtime_283.asm',
+        self.reject('data/johto_north_runtime.asm',
                     'dw wOverworldMap + 3',
                     'dw wOverworldMap + 4',
                     'route35_north_thirteen_column_right_preview')

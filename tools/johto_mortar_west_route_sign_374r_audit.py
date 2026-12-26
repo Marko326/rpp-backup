@@ -16,8 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MAPSIGN = 'engine/overworld/map_name_sign.asm'
 CORE = 'engine/johto_pilot_runtime.asm'
-OUT = 'data/johto_mount_mortar_stage/REF374L_1f_outside_runtime.asm'
-INSIDE = 'data/johto_mount_mortar_stage/REF374N_1f_inside_runtime.asm'
+OUT = 'data/johto_mount_mortar_stage/mount_mortar_1f_outside_runtime.asm'
+INSIDE = 'data/johto_mount_mortar_stage/mount_mortar_1f_inside_runtime.asm'
 DIR = 'data/johto_mount_mortar_stage/'
 
 

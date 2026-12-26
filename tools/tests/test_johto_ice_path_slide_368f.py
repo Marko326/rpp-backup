@@ -3,11 +3,11 @@ from pathlib import Path
 from tools.johto_ice_path_slide_368f_audit import audit
 
 ROOT=Path(__file__).resolve().parents[2]
-SLIDE='engine/johto_ice_path_slide_368f.asm'
+SLIDE='engine/johto_ice_path_slide.asm'
 HOME='home/overworld.asm'
 MAIN='main.asm'
 WRAM='wram.asm'
-B1='data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm'
+B1='data/johto_ice_path_stage/ice_path_b1f_runtime.asm'
 
 
 def fail_when(path: str, original: str, replacement: str):
@@ -24,7 +24,7 @@ def test_live_slide_gold_all_five_floors():
 
 
 def test_missing_live_romx_include_rejected():
-    fail_when(MAIN,'INCLUDE "engine/johto_ice_path_slide_368f.asm"', '; LIVE ICE slide removed')
+    fail_when(MAIN,'INCLUDE "engine/johto_ice_path_slide.asm"', '; LIVE ICE slide removed')
 
 
 def test_joypad_hook_rejected_when_missing():

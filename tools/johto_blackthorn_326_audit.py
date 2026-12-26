@@ -18,7 +18,7 @@ def audit(root, gold_root=None, overrides=None):
     ck('gold_blackthorn_data', len(source)==360 and source==runtime and hashlib.sha256(source).hexdigest()==GOLD_SHA)
     preview=blob('maps/johto_pilot/BlackthornCity.east_preview.blk')
     ck('route44_east_shares_blackthorn_bytes', source==preview and
-       'JohtoBlackthornBlocks:: INCBIN' in txt('data/johto_route44_runtime_324.asm'))
+       'JohtoBlackthornBlocks:: INCBIN' in txt('data/johto_route44_runtime.asm'))
     south=blob('maps/johto_pilot/Route45.south_preview.blk')
     ck('south_preview_original_not_trees', len(south)==450 and hashlib.sha256(south).hexdigest()==ROUTE45_SHA)
     if gold_root:
@@ -26,7 +26,7 @@ def audit(root, gold_root=None, overrides=None):
         ck('original_gold_cross_check', source==(gold/'BlackthornCity.blk').read_bytes() and south==(gold/'Route45.blk').read_bytes())
     roles=blob('maps/johto_pilot/BlackthornCity.roles.bin')
     ck('blackthorn_40x36_roles_80_water',len(roles)==1440 and roles.count(2)==80 and set(roles)<={0,1,2})
-    hdr=txt('data/johto_blackthorn_runtime_326.asm')
+    hdr=txt('data/johto_blackthorn_runtime.asm')
     ck('south_preview_and_west_connection',all(x in hdr for x in (
       'db SOUTH | WEST ; Gold Route45 and Route44 seams physically active',
       'dw JohtoBlackthornSouthRoute45Preview','dw JohtoRoute44Blocks + JOHTO_ROUTE_44_WIDTH - 3',
@@ -34,7 +34,7 @@ def audit(root, gold_root=None, overrides=None):
       'ASSERT JohtoBlackthornHeaderEnd - JohtoBlackthornRuntimeHeader == 34',
       'ASSERT BANK(JohtoBlackthornRuntimeHeader) == BANK(JohtoRoute44Blocks)')))
     ck('only_gold_center_door_open',re.search(r'JohtoBlackthornRuntimeObjects::\s*db \$71[^\n]*\s*db 1[^\n]*\s*db 29, 21, 0, JOHTO_REGISTERED_WARP_SELECTOR[^\n]*\s*db 0[^\n]*\s*db 0',hdr) is not None)
-    east=txt('data/johto_east_runtime_300.asm')
+    east=txt('data/johto_east_runtime.asm')
     ck('collision_and_sealed_south',all(x in east for x in (
      'cp JOHTO_BLACKTHORN_CITY_LOCAL_ID\n    jp z, .blackthorn',
      'cp JOHTO_BLACKTHORN_CITY_HEIGHT * 2 - 1\n    ret c',

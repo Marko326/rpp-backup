@@ -21,8 +21,8 @@ MAGIC=b'\xe4\x42'
 def make_cpu():
     pc=(ROOT/'engine/battle/extended_pc_flags.asm').read_text()
     validator=pc[pc.index('ValidateExtendedStoredBox:'):pc.index('; Bank 1 current box flags')].replace('ValidateExtendedStoredBox:', 'ValidateExtendedStoredBox::',1)
-    bridge=(ROOT/'engine/species_party_save_414e.asm').read_text()
-    box=(ROOT/'engine/species_box_save_414f.asm').read_text()
+    bridge=(ROOT/'engine/species_party_save.asm').read_text()
+    box=(ROOT/'engine/species_box_save.asm').read_text()
     box='\n'.join(line for line in box.splitlines() if not line.startswith('StoredBoxSnapshotPointerTable414F:') and not line.strip().startswith('dw '))
     code='\n'.join([(ROOT/CODE).read_text(),bridge,box,validator])
     code='\n'.join(line for line in code.splitlines() if not line.startswith('DEF '))
@@ -125,7 +125,7 @@ def test_hook_order_and_legacy_authority():
     pc=(ROOT/'engine/battle/extended_pc_flags.asm').read_text()
     block=save.split('SaveSAVtoSRAM1:',1)[1].split('SaveSAVtoSRAM2:',1)[0]
     assert 'jpba SaveCurrentBoxNative415B' in block
-    live=(ROOT/'engine/species_box_persistence_415b.asm').read_text().split('SaveCurrentBoxNative415B::',1)[1].split('IsHighStoredBoxAt415B::',1)[0]
+    live=(ROOT/'engine/species_box_persistence.asm').read_text().split('SaveCurrentBoxNative415B::',1)[1].split('IsHighStoredBoxAt415B::',1)[0]
     assert live.index('call BeginLiveCurrentBoxSnapshot415D')<live.index('ld de,sCurBoxData')<live.index('call PublishLiveCurrentBoxSnapshot415D')
     block=save.split('CopyBoxToOrFromSRAM:',1)[1].split('DisplayChangeBoxMenu:',1)[0]
     assert block.index('bit 6, h')<block.index('call InvalidateStoredBoxSnapshotHook414F')<block.index('call CopyData')
@@ -148,7 +148,7 @@ def test_capture_or_gift_front_insert_moves_every_identity_slot():
         flags=bytes(range(20));m=memory(FLAGS+0x40,flags)|{CURRENT+1:count}
         out=run(cpu,'ShiftNewFrontBoxSidecar414F',m)[4]
         assert get(out,FLAGS+0x40,20)==flags
-    sender=(ROOT/'engine/species_box_front_414f.asm').read_text()
+    sender=(ROOT/'engine/species_box_front.asm').read_text()
     assert 'jp RecordNewFrontBoxSidecar414F' in sender
     assert 'SendNewMonToBox:\n\tjpba SendNewMonToBox414F' in (ROOT/'engine/items/items.asm').read_text()
     assert (ROOT/'engine/give_pokemon.asm').read_text().count('callab SendNewMonToBox')==1

@@ -60,8 +60,8 @@ def audit(root=ROOT,reference=None):
             require(re.search(rf'warp_event\s+{x},\s*{y},\s*{k},\s*{a+1}\b',source),'Gold exterior Warp '+k)
             require(ix.role_at(n,x,y)=='DOOR' and ix.role_at(n,x,y+1)=='FLOOR','Gold exterior door/landing '+k)
     ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==244 and all(ids.get(i)==216+j for j,(_,_,i,*_) in enumerate(MAPS)),'active roster')
-    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==835,'route inventory')
-    east=(root/'data/johto_east_runtime_300.asm').read_text();lake=(root/'data/johto_lake_of_rage_321.asm').read_text();exterior_objects(east,lake);west=(root/'data/johto_west_runtime_297.asm').read_text()
+    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==835,'route inventory')
+    east=(root/'data/johto_east_runtime.asm').read_text();lake=(root/'data/johto_lake_of_rage.asm').read_text();exterior_objects(east,lake);west=(root/'data/johto_west_runtime.asm').read_text()
     table=(root/'data/johto_cherrygrove_stage/runtime.asm').read_text().rsplit('\n.doors\n',1)[1];door_dispatch(pilot,table)
     matcher=(root/'data/johto_new_bark_stage/runtime.asm').read_text()
     require('ld a, [wPlayerDirection]\n    cp PLAYER_DIR_UP\n    ret nz' in matcher.split('JohtoNewBarkDoorMatch397A:',1)[1],'directional door matcher')
@@ -80,7 +80,7 @@ def audit(root=ROOT,reference=None):
             want.append((yy,xx,o));expected.add(','.join(('MAP_REGION_JOHTO',sym(k),str(j),'MAP_REGION_JOHTO',city)))
         require(objects(rt,'Johto'+n+'RuntimeObjects')==want,'reciprocal interior objects '+k)
     require(len(expected)==9 and {r for r in routes if set(sym(k) for k,*_ in MAPS).intersection(r.split(','))}==expected,'exact new route set')
-    for p,targets in [('engine/johto_pilot_runtime.asm',('JohtoNewBarkEdgeGateway397A','.gymNoApproach396A','JohtoNewBarkModeGateway397A','JohtoNewBarkCarpetGateway397A')),('engine/johto_land_collision_gateway_272.asm',('.newBark397A',)),('engine/overworld/clear_variables.asm',('.arm380D',))]:
+    for p,targets in [('engine/johto_pilot_runtime.asm',('JohtoNewBarkEdgeGateway397A','.gymNoApproach396A','JohtoNewBarkModeGateway397A','JohtoNewBarkCarpetGateway397A')),('engine/johto_land_collision_gateway.asm',('.newBark397A',)),('engine/overworld/clear_variables.asm',('.arm380D',))]:
         s=(root/p).read_text()
         for target in targets:
             for k,*_ in MAPS:require(f'cp {sym(k)}\n    jp z, {target}' in s,'live indoor dispatch '+k+' '+target)

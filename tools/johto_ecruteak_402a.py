@@ -101,17 +101,17 @@ def audit(root=ROOT,reference=None):
             require(re.search(rf'warp_event\s+{x},\s*{y},\s*{k},\s*{a+1}\b',source),'Gold city Warp '+k)
             require(ix.role_at('EcruteakCity',x,y)=='DOOR' and ix.role_at('EcruteakCity',x,y+1)=='FLOOR','Gold city door/landing '+k)
     ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==244 and all(ids.get(i)==200+j for j,(_,_,i,*_) in enumerate(MAPS)),'active roster')
-    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==835,'route inventory')
-    city=objects((root/'data/johto_corridor_runtime_294.asm').read_text(),'JohtoEcruteakRuntimeObjects');require(city==OLD_OBJECTS+[(y,x,a) for x,y,o,a in DOORS],'preserve eleven old objects and new exact ordinals')
+    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==835,'route inventory')
+    city=objects((root/'data/johto_corridor_runtime.asm').read_text(),'JohtoEcruteakRuntimeObjects');require(city==OLD_OBJECTS+[(y,x,a) for x,y,o,a in DOORS],'preserve eleven old objects and new exact ordinals')
     table=(root/'data/johto_cherrygrove_stage/runtime.asm').read_text().rsplit('\n.doors\n',1)[1]
     require(re.findall(r'^\s*db '+CITY+r', (\d+), (\d+)\s*$',table,re.M)==[(str(x),str(y)) for x,y,*_ in DOORS],'exact city door matcher')
     for tag in ('Before','After'):
         require(f'cp {CITY}\n    jr nz, .notEcruteak{tag}402A\n    callab JohtoNewBarkDoor{tag}397A\n    ld a, e\n    and a\n    ret nz' in pilot,'actual city dispatch '+tag)
-    expected=set();cells=0;arrivals=0;land=(root/'engine/johto_land_collision_gateway_272.asm').read_text()
+    expected=set();cells=0;arrivals=0;land=(root/'engine/johto_land_collision_gateway.asm').read_text()
     for (k,n,i,t,w,h,_),(x,y,o,a) in zip(MAPS,DOORS):
         d,e,g=grid(root,rt,dispatch,k,n,i,t,w,h);cells+=d*e
         coll=[tuple(z.strip() for z in line.split(',')) for line in re.findall(r'^\s*tilecoll\s+([^;\n]+)',(root/'data'/SHARED[t][0]/(t+'.gold_collision.asm')).read_text(),re.M)];blk=read_asset(st/(n+'.gold.blk'));require(tuple(coll[blk[yy//2*w+xx//2]][2*(yy%2)+xx%2] for yy in range(e) for xx in range(d))==g,'decoded grid '+k)
-        require(trace_arrival(pilot,vertical,fixed,CITY,x,y)==1,'city arrival '+k);require(trace_arrival(pilot,vertical,fixed,CITY,x,y+1,west=(root/'data/johto_west_runtime_297.asm').read_text())==0,'ordinary floor stationary '+k);arrivals+=2
+        require(trace_arrival(pilot,vertical,fixed,CITY,x,y)==1,'city arrival '+k);require(trace_arrival(pilot,vertical,fixed,CITY,x,y+1,west=(root/'data/johto_west_runtime.asm').read_text())==0,'ordinary floor stationary '+k);arrivals+=2
         expected.add(','.join(('MAP_REGION_JOHTO',CITY,str(o),'MAP_REGION_JOHTO',sym(k))));want=[]
         for j,v in enumerate(maps[k]['warps']):
             xx,yy=v['x'],v['y'];require(g[yy*d+xx]=='WARP_CARPET_DOWN' and g[(yy-1)*d+xx]=='FLOOR','carpet and inward floor '+k);require(trace_arrival(pilot,vertical,fixed,sym(k),xx,yy)==0,'stationary carpet '+k);arrivals+=1

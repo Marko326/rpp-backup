@@ -17,10 +17,10 @@ class Route43MahoganyGate316(unittest.TestCase):
     def test_route43_has_registered_ID65_and_ID66_pairs(self):
         constants = (ROOT / 'constants/region_map_constants.asm').read_text()
         version = (ROOT / 'data/game_version.asm').read_text()
-        route43 = (ROOT / 'data/johto_route43_runtime_315.asm').read_text()
-        gate = (ROOT / 'data/johto_route43_mahogany_gate_313.asm').read_text()
-        gate66 = (ROOT / 'data/johto_route43_gate_319.asm').read_text()
-        shared = (ROOT / 'data/johto_vertical_gate_runtime_314.asm').read_text()
+        route43 = (ROOT / 'data/johto_route43_runtime.asm').read_text()
+        gate = (ROOT / 'data/johto_route43_mahogany_gate.asm').read_text()
+        gate66 = (ROOT / 'data/johto_route43_gate.asm').read_text()
+        shared = (ROOT / 'data/johto_vertical_gate_runtime.asm').read_text()
         engine = (ROOT / 'engine/johto_pilot_runtime.asm').read_text()
         self.assertRegex(constants, r'NUM_JOHTO_ACTIVE_MAPS EQU (?:4[1-9]|[5-9][0-9]|[1-9][0-9]{2,})')
         self.assertRegex(version, r'db "REF-\d{3}[A-Z]?@"')
@@ -65,7 +65,7 @@ class Route43MahoganyGate316(unittest.TestCase):
 
     def test_existing_legacy_collision_is_shared(self):
         constants = _constants(ROOT)
-        gateway = (ROOT / 'engine/johto_land_collision_gateway_272.asm').read_text()
+        gateway = (ROOT / 'engine/johto_land_collision_gateway.asm').read_text()
         home = (ROOT / 'home/overworld.asm').read_text()
         for stable in (6, 19, 65, 66, 102):
             with self.subTest(stable=stable):
@@ -83,7 +83,7 @@ class Route43MahoganyGate316(unittest.TestCase):
         self.assertEqual(1, roles[35 * 20 + 17])  # DOOR remains a solid trigger.
         self.assertEqual(1, roles[31 * 20 + 16])  # Gold side walls remain blocked.
         self.assertEqual(1, roles[31 * 20 + 19])
-        shared = (ROOT / 'data/johto_vertical_gate_runtime_314.asm').read_text()
+        shared = (ROOT / 'data/johto_vertical_gate_runtime.asm').read_text()
         for row in (
             'db JOHTO_ROUTE_43_LOCAL_ID, PLAYER_DIR_DOWN, 17, 30',
             'db JOHTO_ROUTE_43_LOCAL_ID, PLAYER_DIR_DOWN, 18, 30',

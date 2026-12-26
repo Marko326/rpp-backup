@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
 from johto_rom0_roof_preflight_270 import audit
 
-FILES=('home/overworld.asm','engine/johto_south_roofs_269.asm','macros/asm_macros.asm','main.asm')
+FILES=('home/overworld.asm','engine/johto_south_roofs.asm','macros/asm_macros.asm','main.asm')
 
 class Rom0Roof270(unittest.TestCase):
     def setUp(self):
@@ -41,12 +41,12 @@ class Rom0Roof270(unittest.TestCase):
             '\tcall LoadTileBlockMap\n\tcallba JohtoSouthConnectionSpritesAndRoofs270', 'order')
 
     def test_snow_wrapper_is_mandatory(self):
-        self.break_code('engine/johto_south_roofs_269.asm',
+        self.break_code('engine/johto_south_roofs.asm',
             '    callba ApplySnowTilesetGfxPatch\n    jp JohtoSouthRoofAfterTilesetLoad',
             '    jp JohtoSouthRoofAfterTilesetLoad', 'Snow')
 
     def test_connection_wrapper_must_initialize_sprites(self):
-        self.break_code('engine/johto_south_roofs_269.asm',
+        self.break_code('engine/johto_south_roofs.asm',
             '    callba InitMapSprites\n    jp JohtoSouthRoofOnConnection',
             '    jp JohtoSouthRoofOnConnection', 'sprite')
 

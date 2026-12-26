@@ -28,7 +28,7 @@ RegionalFormPrepareRelearnableMoveList::
     and a
     ret
 ''')
-    append_source(cpu,(ROOT/'engine/species_relearn_415l.asm').read_text())
+    append_source(cpu,(ROOT/'engine/species_relearn.asm').read_text())
     # Bankswitch does NOT preserve A/BC/HL inputs. Inject that clobber
     # around the real shared body instead of trusting the flat callba model.
     shared=(ROOT/'engine/relearn_common.asm').read_text().replace(
@@ -113,4 +113,4 @@ def test_real_entry_clears_ordinals_and_does_not_fall_through():
     s=(ROOT/'engine/evos_moves.asm').read_text().split('PrepareRelearnableMoveList:',1)[1]
     assert s.index('ld hl, wExtendedNPCListMoveOrdinals')<s.index('callba PrepareIdentityRelearnList415L')
     assert 'callba PrepareIdentityRelearnList415L\n\tret c' in s
-    assert 'INCLUDE "engine/species_relearn_415l.asm"' in (ROOT/'main.asm').read_text()
+    assert 'INCLUDE "engine/species_relearn.asm"' in (ROOT/'main.asm').read_text()

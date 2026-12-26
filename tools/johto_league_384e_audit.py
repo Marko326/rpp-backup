@@ -47,8 +47,8 @@ def audit_arrivals(root,c,reference=None):
     lobby=root/'data/johto_indigo_plateau_stage'; route=root/'data/johto_route23_stage'
     lobby_contract=json.loads((lobby/'REF384A_source_contract.json').read_text())['editions']['gold']['warps']
     route_contract=json.loads((route/'REF383E_source_contract.json').read_text())['editions']['gold']['warps']
-    data={'ROUTE_23':('Route23','JOHTO_ROUTE23',route/'REF383E_runtime.asm','JohtoRoute23Objects383E',route_contract,20),
-          'INDIGO_PLATEAU_POKECENTER_1F':('IndigoPlateauPokecenter1F','JOHTO_INDIGO_PLATEAU',lobby/'REF384B_runtime.asm','JohtoIndigoPlateauObjects384B',lobby_contract,18)}
+    data={'ROUTE_23':('Route23','JOHTO_ROUTE23',route/'route23_runtime.asm','JohtoRoute23Objects383E',route_contract,20),
+          'INDIGO_PLATEAU_POKECENTER_1F':('IndigoPlateauPokecenter1F','JOHTO_INDIGO_PLATEAU',lobby/'indigo_plateau_runtime.asm','JohtoIndigoPlateauObjects384B',lobby_contract,18)}
     for m in c['rooms']:
         tile='JOHTO_ELITE_FOUR_ROOM' if m['id']<220 else 'JOHTO_CHAMPIONS_ROOM' if m['id']==220 else 'JOHTO_HALL_OF_FAME'
         data[m['key']]=(m['name'],tile,stage/'runtime.asm','Johto'+m['name']+'384EObjects',m['warps'],10)

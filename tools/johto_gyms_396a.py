@@ -15,7 +15,7 @@ ROOT=Path(__file__).resolve().parents[1]
 STAGE=Path('data/johto_gym_stage')
 MAPS=(('VIOLET_GYM','VioletGym',130,'elite_four_room',5,8,0),('AZALEA_GYM','AzaleaGym',139,'elite_four_room',5,8,0),('GOLDENROD_GYM','GoldenrodGym',140,'elite_four_room',10,9,0),('ECRUTEAK_GYM','EcruteakGym',164,'tower',5,9,0),('CIANWOOD_GYM','CianwoodGym',41,'tower',5,9,0),('OLIVINE_GYM','OlivineGym',31,'champions_room',5,8,0),('MAHOGANY_GYM','MahoganyGym',76,'elite_four_room',5,9,0),('BLACKTHORN_GYM_1F','BlackthornGym1F',80,'elite_four_room',5,9,0),('BLACKTHORN_GYM_2F','BlackthornGym2F',81,'elite_four_room',5,9,0))
 ROLES=('FLOOR','WALL','ICE','PIT','LADDER','WARP_CARPET_DOWN','UP_WALL')
-CITY_OBJECTS=(('data/johto_pilot_map_headers.asm','JohtoPilotVioletRuntimeObjects'),('data/johto_south_runtime.asm','JohtoSouthAzaleaTownRuntimeObjects'),('data/johto_south_runtime.asm','JohtoSouthGoldenrodCityRuntimeObjects'),('data/johto_corridor_runtime_294.asm','JohtoEcruteakRuntimeObjects'),('data/johto_west_sea_runtime_299.asm','JohtoCianwoodRuntimeObjects'),('data/johto_west_runtime_297.asm','JohtoOlivineRuntimeObjects'),('data/johto_east_runtime_300.asm','JohtoMahoganyRuntimeObjects'),('data/johto_blackthorn_runtime_326.asm','JohtoBlackthornRuntimeObjects'))
+CITY_OBJECTS=(('data/johto_pilot_map_headers.asm','JohtoPilotVioletRuntimeObjects'),('data/johto_south_runtime.asm','JohtoSouthAzaleaTownRuntimeObjects'),('data/johto_south_runtime.asm','JohtoSouthGoldenrodCityRuntimeObjects'),('data/johto_corridor_runtime.asm','JohtoEcruteakRuntimeObjects'),('data/johto_west_sea_runtime.asm','JohtoCianwoodRuntimeObjects'),('data/johto_west_runtime.asm','JohtoOlivineRuntimeObjects'),('data/johto_east_runtime.asm','JohtoMahoganyRuntimeObjects'),('data/johto_blackthorn_runtime.asm','JohtoBlackthornRuntimeObjects'))
 DORMANT={('ECRUTEAK_GYM',2),('ECRUTEAK_GYM',7),('BLACKTHORN_GYM_1F',4),('BLACKTHORN_GYM_1F',5),('BLACKTHORN_GYM_1F',6)}
 OMITTED={('ECRUTEAK_GYM',7)}
 CHANGES=((8,2,0x3b),(2,4,0x3a),(8,6,0x3b))
@@ -64,7 +64,7 @@ def audit_cianwood_strength396c(root, rt, reference=None):
         gold=(Path(reference)/'gold/maps/CianwoodGym.asm').read_text()
         orig=tuple((int(x),int(y)) for x,y in re.findall(r'object_event\s+(\d+),\s*(\d+), SPRITE_BOULDER,',gold))
         require(orig==tuple((x,y) for x,y,_ in objects_),'independent Gold Cianwood boulders')
-    dispatch=(root/'data/johto_mount_mortar_stage/REF374N_1f_inside_runtime.asm').read_text()
+    dispatch=(root/'data/johto_mount_mortar_stage/mount_mortar_1f_inside_runtime.asm').read_text()
     require('cp JOHTO_CIANWOOD_GYM_LOCAL_ID\n\tjr nz, .caveMaps396C\n\tjpab JohtoCianwoodStrengthPush396C' in dispatch,'Cianwood shared push dispatch')
     push=rt.split('JohtoCianwoodStrengthPush396C::',1)[1]
     for token in ('predef GetTileTwoStepsInFrontOfPlayer','call JohtoGymGrid396A','cp e','cp d','call JohtoGymRole396A','and a ; only Gold FLOOR','callba CheckForBoulderCollisionWithSprites','jr c, .blocked','ld [wTileInFrontOfBoulderAndBoulderCollisionResult], a'):
@@ -117,7 +117,7 @@ def audit_cianwood_strength396c(root, rt, reference=None):
     return n
 
 def audit(root=ROOT,reference=None):
-    root=Path(root);st=root/STAGE;c=json.loads((st/'source_contract.json').read_text());m=c['maps'];rt=(st/'runtime.asm').read_text();pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text()
+    root=Path(root);st=root/STAGE;c=json.loads((st/'source_contract.json').read_text());m=c['maps'];rt=(st/'runtime.asm').read_text();pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text()
     require(c['roles']==list(ROLES) and set(map(tuple,c['dormant']))==DORMANT,'role and dormant contracts');require(set(map(tuple,c['omitted_original_events']))==OMITTED,'omitted Gold event contract')
     require(re.search(r'wWarpEntries::[^\n]*\n(?:;[^\n]*\n)*\s*ds 128\b',(root/'wram.asm').read_text()),'128-byte runtime Warp capacity')
     ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==244 and all(ids.get(i)==165+j for j,(_,_,i,*_) in enumerate(MAPS)),'stable slot inventory')
@@ -201,7 +201,7 @@ def audit(root=ROOT,reference=None):
         require(returned and any(y<grids[k][1]//2 for kk,x,y in seen if kk==k),'upper area not reachable '+k)
         if k=='BLACKTHORN_GYM_1F':require(any(kk=='BLACKTHORN_GYM_2F' for kk,x,y in seen),'2F reachable')
     require(stats['ICE']==102 and stats['PIT']==32 and stats['LADDER']==4,'special role count')
-    for name,helper in [('engine/johto_ice_path_slide_368f.asm','JohtoGymIsIce396A'),('engine/johto_land_collision_gateway_272.asm','JohtoGymLand396A'),('data/johto_burned_tower/REF348_b1f_runtime.asm','.gymEcruteak396A')]:require(helper in (root/name).read_text(),'live hookup '+name)
+    for name,helper in [('engine/johto_ice_path_slide.asm','JohtoGymIsIce396A'),('engine/johto_land_collision_gateway.asm','JohtoGymLand396A'),('data/johto_burned_tower/burned_tower_b1f_runtime.asm','.gymEcruteak396A')]:require(helper in (root/name).read_text(),'live hookup '+name)
     strength_checks=audit_cianwood_strength396c(root,rt,reference)
     from johto_blackthorn_strength_396d import audit as audit_blackthorn
     blackthorn=audit_blackthorn(root,reference)

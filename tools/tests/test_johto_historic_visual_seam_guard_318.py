@@ -33,7 +33,7 @@ class HistoricVisualSeamGuard318(unittest.TestCase):
         self.assertIn(expected, result['errors'])
 
     def test_route44_east_preview_must_not_fall_back_to_tree_border(self):
-        self.reject('data/johto_route44_runtime_324.asm',
+        self.reject('data/johto_route44_runtime.asm',
                     'db WEST | EAST ; DEV-326 Gold physical seam; IcePath cave still sealed',
                     'db WEST ; wrong tree-wall regression',
                     'route44_east_gold_preview_not_tree_border')
@@ -53,12 +53,12 @@ class HistoricVisualSeamGuard318(unittest.TestCase):
         self.assertFalse(result['phone_verified'])
 
     def test_azalea_west_roof_half_not_lost(self):
-        self.reject('engine/johto_ilex_mature_runtime_275.asm',
+        self.reject('engine/johto_ilex_mature_runtime.asm',
                     'ld [hl], $08 ; Gold LEFT roof half',
                     'ld [hl], $00 ; lost roof half', 'azalea_two_west_facade_halves')
 
     def test_azalea_west_facade_half_not_lost(self):
-        self.reject('engine/johto_ilex_mature_runtime_275.asm',
+        self.reject('engine/johto_ilex_mature_runtime.asm',
                     'ld [hl], $1c ; Gold LEFT facade half',
                     'ld [hl], $00 ; lost facade half', 'azalea_two_west_facade_halves')
 
@@ -68,7 +68,7 @@ class HistoricVisualSeamGuard318(unittest.TestCase):
                     'db $00 ; accidentally blanked', 'azalea_outdoor_border_05')
 
     def test_post_load_hook_must_reach_old_fixes(self):
-        self.reject('data/johto_east_runtime_300.asm',
+        self.reject('data/johto_east_runtime.asm',
                     'callab PatchJohtoSouthBordersAfterBlockLoad',
                     'callab PatchJohtoMahoganyNorthBorder300', 'preview_post_load_full_dispatch')
 
@@ -78,7 +78,7 @@ class HistoricVisualSeamGuard318(unittest.TestCase):
                     'db $00 ; wrong border', 'goldenrod_outdoor_border_35')
 
     def test_goldenrod_top_three_rows_must_match_real_gold(self):
-        self.reject('engine/johto_ilex_mature_runtime_275.asm',
+        self.reject('engine/johto_ilex_mature_runtime.asm',
                     'db $05, $05, $58, $59, $01, $78, $44, $05, $05, $05',
                     'db $05, $05, $58, $59, $01, $78, $44, $05, $05, $00',
                     'goldenrod_north_three_gold_rows')
@@ -107,32 +107,32 @@ class HistoricVisualSeamGuard318(unittest.TestCase):
                     'route34_north_to_city_display_offset')
 
     def test_route35_south_different_tileset_preview(self):
-        self.reject('engine/johto_ilex_mature_runtime_275.asm',
+        self.reject('engine/johto_ilex_mature_runtime.asm',
                     'db $12, $15, $01, $46, $16, $1e, $44, $01, $01, $12',
                     'db $12, $15, $01, $46, $16, $1e, $44, $01, $01, $00',
                     'route35_south_tileset_safe_three_rows')
 
     def test_route35_north_13_columns_not_10(self):
-        self.reject('data/johto_north_runtime_283.asm',
+        self.reject('data/johto_north_runtime.asm',
                     'db JOHTO_ROUTE35_WIDTH + MAP_BORDER ; 13 visible columns, not 10',
                     'db JOHTO_ROUTE35_WIDTH ; missing three columns',
                     'route35_north_thirteen_visible_columns')
 
     def test_route35_north_mirror_must_be_in_same_bank(self):
-        self.reject('data/johto_north_runtime_283.asm',
+        self.reject('data/johto_north_runtime.asm',
                     'ASSERT BANK(JohtoRoute35NorthRoute36Mirror) == BANK(JohtoNorthRoute35RuntimeHeader)',
                     '; removed bank constraint', 'route35_north_bank_safe_source_mirror')
 
     def test_route43_show_south_neighbor_even_while_sealed(self):
         # Emulates the very omission that produced the user-observed forest.
-        file = 'data/johto_route43_runtime_315.asm'
+        file = 'data/johto_route43_runtime.asm'
         self.assertEqual((ROOT / 'maps/johto_pilot/Route43.runtime.blk').read_bytes(),
                          (self.gold / 'maps/Route43.blk').read_bytes())
         self.reject(file, 'db NORTH | SOUTH', 'db 0 ; neighbor preview lost',
                     'route43_Gold_NORTH_SOUTH_preview_flags')
 
     def test_route43_down_carpet_must_not_skip_collision(self):
-        file = 'data/johto_vertical_gate_runtime_314.asm'
+        file = 'data/johto_vertical_gate_runtime.asm'
         raw = (ROOT / file).read_text()
         marker = 'JohtoVerticalGateBeforeStepProfiles314::\n'
         self.assertIn(marker, raw)

@@ -65,7 +65,7 @@ def audit(root=ROOT,reference=None):
         for host,x,y,*_ in DOORS:
             name='AzaleaTown';require(ix.role_at(name,x,y)=='DOOR' and ix.role_at(name,x,y+1)=='FLOOR','Gold door and landing')
     ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==244 and all(ids.get(i)==188+j for j,(_,_,i,*_) in enumerate(MAPS)),'active roster')
-    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==835,'global route inventory');expected=set();steps=0;cells=0
+    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==835,'global route inventory');expected=set();steps=0;cells=0
     outdoor=(root/'data/johto_south_runtime.asm').read_text();city=objects(outdoor,'JohtoSouthAzaleaTownRuntimeObjects');require(city[:5]==[(10,2,2),(11,2,3),(9,15,0),(7,31,0),(15,10,0)],'old Azalea warp ordinals');require(len(city)==8,'outdoor object count')
     south=(root/'engine/johto_south_portals.asm').read_text()
     # Trace actual southern dispatcher instructions over the entire town, not just selected door cells.
@@ -103,7 +103,7 @@ def audit(root=ROOT,reference=None):
                 if 0<=a1<d and 0<=b1<e and g[b1*d+a1]=='FLOOR' and (a1,b1) not in seen:seen.add((a1,b1));q.append((a1,b1))
         require(set(land)<=seen,'both exit lanes reachable '+k)
         for file,token in [('data/johto_header_descriptors.asm','Johto'+n+'RuntimeHeader'),('data/johto_pilot_runtime_assets.asm','Johto'+n+'RuntimeDescriptor')]:require(token in (root/file).read_text(),'runtime binding '+k)
-        for file,target in [('engine/johto_land_collision_gateway_272.asm','.newBark397A'),('engine/overworld/clear_variables.asm','.arm380D')]:require(f'cp {sym(k)}\n    jp z, {target}' in (root/file).read_text(),'runtime dispatch '+k)
+        for file,target in [('engine/johto_land_collision_gateway.asm','.newBark397A'),('engine/overworld/clear_variables.asm','.arm380D')]:require(f'cp {sym(k)}\n    jp z, {target}' in (root/file).read_text(),'runtime dispatch '+k)
     require(len(expected)==9 and {r for r in routes if set(sym(k) for k,*_ in MAPS).intersection(r.split(','))}==expected,'exact route set')
     return dict(maps=3,roles=cells,routes=len(expected),arrival_checks=steps,source_checked=bool(reference))
 if __name__=='__main__':print('PASS Azalea:',audit(reference=os.environ.get('GOLD_SOURCE_ROOT')))

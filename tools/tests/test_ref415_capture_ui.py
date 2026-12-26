@@ -6,7 +6,7 @@ from ref414_species_native_audit import memory
 
 def ui_model(authorize=True):
     cpu=model(authorize)
-    source=(ROOT/'engine/species_capture_ui_415h.asm').read_text()
+    source=(ROOT/'engine/species_capture_ui.asm').read_text()
     append_source(cpu,source[source.index('RestoreHighCaptureDefaultName415H::'):source.index('HighCaptureCaughtText415H:')].replace('"@"','$50'))
     return cpu
 
@@ -60,7 +60,7 @@ def test_nickname_rejects_low_alias_and_invalid_destination_without_nick_writes(
 
 
 def test_ui_dispatch_restores_item_index_and_skips_legacy_icon():
-    source=(ROOT/'engine/species_capture_ui_415h.asm').read_text()
+    source=(ROOT/'engine/species_capture_ui.asm').read_text()
     naming=(ROOT/'engine/menu/naming_screen.asm').read_text()
     assert 'ld a,[wWhichPokemon]\n    push af' in source
     assert 'ld [wWhichPokemon],a\n    ; Reuse' in source
@@ -76,7 +76,7 @@ def test_ui_dispatch_restores_item_index_and_skips_legacy_icon():
 def test_native_dex_metrics_and_pages_are_resolved_by_full_identity():
     from test_ref414_native_runtime import runtime_cpu, make_catalog_memory, put
     cpu=runtime_cpu()
-    src=(ROOT/'engine/species_capture_dex_415h.asm').read_text()
+    src=(ROOT/'engine/species_capture_dex.asm').read_text()
     append_source(cpu,src[:src.index('ShowHighCaptureDex415H::')].replace('"@"','$50'))
     mem,_=make_catalog_memory()
     for i,cat in enumerate((b'\x80'*5,b'\x81'*10)):
@@ -98,8 +98,8 @@ def test_native_dex_metrics_and_pages_are_resolved_by_full_identity():
 
 
 def test_native_dex_production_wiring_and_cleanup():
-    src=(ROOT/'engine/species_capture_dex_415h.asm').read_text()
-    ui=(ROOT/'engine/species_capture_ui_415h.asm').read_text()
+    src=(ROOT/'engine/species_capture_dex.asm').read_text()
+    ui=(ROOT/'engine/species_capture_ui.asm').read_text()
     assert 'call ShowHighCaptureDex415H\n.nickname' in ui
     assert src.count('call NativeCaptureDexPage415H')==3
     assert 'call LocateSpeciesNationalNumber414S' in src

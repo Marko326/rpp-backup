@@ -37,7 +37,7 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
             errors.append(msg)
 
     anim = read('engine/overworld/player_animations.asm')
-    slide = read('engine/johto_ice_path_slide_368f.asm')
+    slide = read('engine/johto_ice_path_slide.asm')
     ledge = read('engine/overworld/ledges.asm')
     home = read('home/overworld.asm')
     pre = anim.split('_HandleMidJump:', 1)
@@ -58,7 +58,7 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
     func = slide.split('JohtoIcePathArmAfterLedge374I::', 1)
     helper = func[1].split('JohtoIcePathInjectSlideInput368F::', 1)[0] if len(func) == 2 else ''
     ck(len(func) == 2 and slide.count('JohtoIcePathArmAfterLedge374I::') == 1 and
-       'INCLUDE "engine/johto_ice_path_slide_368f.asm"' in read('main.asm') and
+       'INCLUDE "engine/johto_ice_path_slide.asm"' in read('main.asm') and
        'SECTION "Johto Ice Path Auto Slide 368F", ROMX' in read('main.asm'),
        'new handoff must be one linked ROMX function, not a ROM0 expansion')
     for guard in ('cp JOHTO_RUNTIME_MAP_HANDLE\n    ret nz',

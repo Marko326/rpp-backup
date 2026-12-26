@@ -13,7 +13,7 @@ except ImportError:
 ROOT=Path(__file__).resolve().parents[2]
 SOURCES=[
  'engine/johto_shared_pokecenter.asm',
- 'engine/johto_land_collision_gateway_272.asm',
+ 'engine/johto_land_collision_gateway.asm',
  'engine/johto_pilot_runtime.asm',
  'data/johto_pilot_map_headers.asm',
  'data/johto_stable_id_slots.asm',
@@ -27,7 +27,7 @@ SOURCES=[
  'constants/region_map_constants.asm',
  'maps/johto_pilot/CherrygrovePokecenter1F.runtime.blk',
  'engine/overworld/healing_machine.asm', 'engine/overworld/pokecenter.asm',
- 'engine/johto_gold_healing_machine_337.asm',
+ 'engine/johto_gold_healing_machine.asm',
  'data/johto_pilot_source_resources.asm',
  'maps/johto_pilot/CherrygrovePokecenter1F.gold.blk',
  'engine/menu/options_menu.asm',
@@ -70,7 +70,7 @@ class Pokecenter334Tests(unittest.TestCase):
                      'db 7, 3, 0, JOHTO_REGISTERED_WARP_SELECTOR',
                      'nurse_shared_healing')
     def test_no_extra_collision_bypass(self):
-        self.corrupt('engine/johto_land_collision_gateway_272.asm',
+        self.corrupt('engine/johto_land_collision_gateway.asm',
                      'cp 4 ; approach Gold Pokecenter door',
                      'cp 5 ; approach Gold Pokecenter door',
                      'land_exact_up_approach')
@@ -80,11 +80,11 @@ class Pokecenter334Tests(unittest.TestCase):
                      'ld e, 1\n    ret\n.verticalGateDispatch314',
                      'warp_actual_immediate_entry')
     def test_wrong_current_region_must_not_write_saved_heal(self):
-        self.corrupt('engine/johto_gold_healing_machine_337.asm',
+        self.corrupt('engine/johto_gold_healing_machine.asm',
                      'ld [wJohtoLastHealMagic], a','ld [wLastBlackoutMap], a',
                      'healing_only_after_yes_animation')
     def test_invalid_healing_place_does_not_overwrite_kanto(self):
-        self.corrupt('engine/johto_gold_healing_machine_337.asm',
+        self.corrupt('engine/johto_gold_healing_machine.asm',
                      'cp JOHTO_CHERRYGROVE_POKECENTER_1F_LOCAL_ID',
                      'cp JOHTO_CHERRYGROVE_LOCAL_ID',
                      'healing_only_after_yes_animation')

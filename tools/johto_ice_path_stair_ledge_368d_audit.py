@@ -15,11 +15,11 @@ from tools.johto_warp_field_entry_gate import warp_objects, registered_routes
 
 GOLD = 'docs/REF367A_ICE_PATH_GOLD_SOURCE_CONTRACT.json'
 FILES = {
-    'IcePath1F': ('data/johto_ice_path_stage/ice_path_1f_runtime_367e.asm', 'JohtoIcePath1FObjects367E'),
-    'IcePathB1F': ('data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm', 'JohtoIcePathB1FObjects367K'),
-    'IcePathB2FMahoganySide': ('data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime_368a.asm', 'JohtoIcePathB2FMahoganyObjects368A'),
-    'IcePathB2FBlackthornSide': ('data/johto_ice_path_stage/ice_path_b2f_blackthorn_runtime_368c.asm', 'JohtoIcePathB2FBlackthornObjects368C'),
-    'IcePathB3F': ('data/johto_ice_path_stage/ice_path_b3f_runtime_368b.asm', 'JohtoIcePathB3FObjects368B'),
+    'IcePath1F': ('data/johto_ice_path_stage/ice_path_1f_runtime.asm', 'JohtoIcePath1FObjects367E'),
+    'IcePathB1F': ('data/johto_ice_path_stage/ice_path_b1f_runtime.asm', 'JohtoIcePathB1FObjects367K'),
+    'IcePathB2FMahoganySide': ('data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime.asm', 'JohtoIcePathB2FMahoganyObjects368A'),
+    'IcePathB2FBlackthornSide': ('data/johto_ice_path_stage/ice_path_b2f_blackthorn_runtime.asm', 'JohtoIcePathB2FBlackthornObjects368C'),
+    'IcePathB3F': ('data/johto_ice_path_stage/ice_path_b3f_runtime.asm', 'JohtoIcePathB3FObjects368B'),
 }
 # Gold source order: live B1F PIT #3-#6 and B2F receive-only ICE #3-#6.
 DEST_ORDINAL = {
@@ -101,7 +101,7 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
        'B1F Gold #8 (11,27) LADDER wall/collision not explicitly released')
     # All source HOP quadrants, directions and two-cell landings on both maps.
     ledges = txt('engine/overworld/ledges.asm')
-    gateway = txt('engine/johto_land_collision_gateway_272.asm')
+    gateway = txt('engine/johto_land_collision_gateway.asm')
     for name,(label,expected) in LEDGES.items():
         m = gold[name]; roles = get('data/johto_ice_path_stage/' + name + '.roles.bin')
         first = ledges.split(label+':',1)
@@ -138,9 +138,9 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
     for rel, source, target in (
         ('engine/johto_pilot_runtime.asm', pilot_jumps,
          'cp JOHTO_ICE_PATH_B3F_LOCAL_ID\n    jp z, .unionCaveLadder342'),
-        ('engine/johto_land_collision_gateway_272.asm', gateway,
+        ('engine/johto_land_collision_gateway.asm', gateway,
          'callab HandleLedges\n    ld a, [wd736]\n    bit 6, a\n    jp nz, .allowJump\n    callab JohtoEastSpatialStep'),
-        ('engine/johto_land_collision_gateway_272.asm', gateway,
+        ('engine/johto_land_collision_gateway.asm', gateway,
          'callab HandleLedges\n    ld a, [wd736]\n    bit 6, a\n    jp nz, .allowJump\n    callab JohtoRoute33StepPolicy'),
         ('engine/overworld/ledges.asm', ledges,
          'cp JOHTO_MODERN\n\tjp z, .route33Modern'),
@@ -149,7 +149,7 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
     ):
         ck(target in source, 'REF-368 user long-jump hotfix not preserved: ' + rel + ': ' + target.split('\n')[-1])
     # PUBLIC bicycle item/shortcut entry, not an unreferenced role helper.
-    bike = txt('home/rom0_relief_349.asm')
+    bike = txt('home/rom0_relief.asm')
     bike_dispatch = bike.split('IsBikeRidingAllowed::',1)[-1].split('\n.legacyBike\n',1)[0]
     for name, (label,helper) in BIKES.items():
         ck(bool(re.search(rf'cp {IDS[name]}\s+jp z, \.+{label}\b',bike_dispatch)),
@@ -169,8 +169,8 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
         roles=get('maps/johto_pilot/'+n+'.roles.bin')
         ck(roles[iy*width+ix]==1 and roles[oy*width+ox]==0,
            f'{n} Dig/Escape Rope exterior landing not Gold FLOOR below CAVE')
-    rope=txt('engine/johto_ice_path_escape_368d.asm')
-    ck('INCLUDE "engine/johto_ice_path_escape_368d.asm"' in txt('main.asm') and
+    rope=txt('engine/johto_ice_path_escape.asm')
+    ck('INCLUDE "engine/johto_ice_path_escape.asm"' in txt('main.asm') and
        'DEF JOHTO_ICE_PATH_ANCHOR_BYTE EQU EVENT_9CA / 8' in rope and
        'ASSERT (EVENT_9CB % 8) == 3' in rope and 'and $f3' in rope and
        'cp JOHTO_ROUTE_44_LOCAL_ID' in rope and 'cp JOHTO_BLACKTHORN_CITY_LOCAL_ID' in rope and

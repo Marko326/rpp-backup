@@ -119,8 +119,8 @@ def audit(root=ROOT, reference=None):
     require('ld a, c ; override BG family only, retain current tileset assignments' in loader and 'pop af\t; Retrieve wCurMapTileset' in loader,'live selector retains actual tileset assignments')
     for t in NATIVE_DAY:require(actual[t][:7]==DAY,t+' dungeon DAY RGB5')
     for t in NATIVE_INDOOR|{'JOHTO_GATE'}:require(actual[t][:7]==INDOOR,t+' indoor DAY RGB5')
-    helper=(root/'color/johto_bg_family_393b.asm').read_text()
-    require('callab JohtoBGFamily393B' in loader and 'ld c,e' in loader and 'INCLUDE "color/johto_bg_family_393b.asm"' in (root/'main.asm').read_text(),'live far selector wiring')
+    helper=(root/'color/johto_bg_family.asm').read_text()
+    require('callab JohtoBGFamily393B' in loader and 'ld c,e' in loader and 'INCLUDE "color/johto_bg_family.asm"' in (root/'main.asm').read_text(),'live far selector wiring')
     selected={k:select_row(helper,ids,ts,t,i) for i,k,t in rows}
     for i,k,t in rows:
         require(selected[k]==OVERRIDES.get(k,t),'wrong live palette family '+k)

@@ -49,22 +49,22 @@ APPROVED = {
 # The narrow-to-wider cases each require an explicitly inspected runtime width.
 NARROW_SEAM_CONTRACTS = {
     ('Route45','NORTH','BlackthornCity'): (
-        'data/johto_south_chain_runtime_328.asm',
+        'data/johto_south_chain_runtime.asm',
         'JohtoRoute45RuntimeHeader::','JohtoRoute45HeaderEnd::',
         'db JOHTO_ROUTE_45_WIDTH + MAP_BORDER\n    db JOHTO_BLACKTHORN_CITY_WIDTH',
         'dw JohtoBlackthornBlocks + JOHTO_BLACKTHORN_CITY_WIDTH * (JOHTO_BLACKTHORN_CITY_HEIGHT - 3)'),
     ('Route46','SOUTH','Route29'): (
-        'data/johto_south_chain_runtime_328.asm',
+        'data/johto_south_chain_runtime.asm',
         'JohtoRoute46RuntimeHeader::','JohtoRoute46HeaderEnd::',
         'db JOHTO_ROUTE_46_WIDTH\n    db JOHTO_ROUTE_29_WIDTH',
         'dw JohtoRoute29Mirror + 10'),
     ('Route37','SOUTH','Route36'): (
-        'data/johto_corridor_runtime_294.asm',
+        'data/johto_corridor_runtime.asm',
         'JohtoRoute37RuntimeHeader::','JohtoRoute37HeaderEnd::',
         'db JOHTO_ROUTE37_WIDTH + MAP_BORDER ; Gold south preview',
         'dw JohtoRoute37SouthRoute36Mirror + 10'),
     ('Route37','NORTH','EcruteakCity'): (
-        'data/johto_corridor_runtime_294.asm',
+        'data/johto_corridor_runtime.asm',
         'JohtoRoute37RuntimeHeader::','JohtoRoute37HeaderEnd::',
         'db JOHTO_ROUTE37_WIDTH + MAP_BORDER ; Gold north preview',
         'dw JohtoRoute37NorthEcruteakMirror + JOHTO_ECRUTEAK_WIDTH * (JOHTO_ECRUTEAK_HEIGHT - 3) + 5'),
@@ -89,22 +89,22 @@ NARROW_SEAM_CONTRACTS = {
         'db 16\n    db 20',
         'dw JohtoSouthGoldenrodCityBlocks + 20 * (18 - 3) + 2'),
     ('Route35','NORTH','Route36'): (
-        'data/johto_north_runtime_283.asm',
+        'data/johto_north_runtime.asm',
         'JohtoNorthRoute35RuntimeHeader::','JohtoNorthRoute35HeaderEnd::',
         'db JOHTO_ROUTE35_WIDTH + MAP_BORDER ; 13 visible columns, not 10',
         'dw JohtoRoute35NorthRoute36Mirror + JOHTO_ROUTE_36_WIDTH * (JOHTO_ROUTE_36_HEIGHT - 3)'),
     ('Route40','SOUTH','Route41'): (
-        'data/johto_west_sea_runtime_299.asm',
+        'data/johto_west_sea_runtime.asm',
         'JohtoRoute40RuntimeHeader::','JohtoRoute40HeaderEnd::',
         'db JOHTO_ROUTE_40_WIDTH + MAP_BORDER\n    db JOHTO_ROUTE_41_WIDTH',
         'dw JohtoRoute41Blocks + 12'),
     ('Route39','SOUTH','OlivineCity'): (
-        'data/johto_west_runtime_297.asm',
+        'data/johto_west_runtime.asm',
         'JohtoRoute39RuntimeHeader::','JohtoRoute39HeaderEnd::',
         'db JOHTO_ROUTE_39_WIDTH\n    db JOHTO_OLIVINE_CITY_WIDTH',
         'dw JohtoRoute39SouthOlivineMirror + 5'),
     ('Route43','NORTH','LakeOfRage'): (
-        'data/johto_route43_runtime_315.asm',
+        'data/johto_route43_runtime.asm',
         'JohtoRoute43RuntimeHeader::','JohtoRoute43HeaderEnd::',
         'db JOHTO_ROUTE_43_WIDTH + 3',
         'dw JohtoRoute43LakeOfRagePreviewBlocks + 2 + JOHTO_LAKE_OF_RAGE_WIDTH * (JOHTO_LAKE_OF_RAGE_HEIGHT - 3)'),
@@ -114,20 +114,20 @@ NARROW_SEAM_CONTRACTS = {
 # future short-to-tall E/W edges must provide a contract before acceptance.
 SIDE_SEAM_CONTRACTS = {
     ('Route28','WEST','SilverCaveOutside'): (
-        'data/johto_silver_cave_stage/REF385B_runtime.asm',
+        'data/johto_silver_cave_stage/silver_cave_runtime.asm',
         'JohtoRoute28385BHeader::','JohtoRoute28385BObjects::',
         'db 12, 20, 18, 39','dw JohtoSilverCaveOutside385BBlocks + 137'),
     ('Route27','EAST','Route26'): (
-        'data/johto_route26_stage/REF381D_connections.asm',
+        'data/johto_route26_stage/route26_connections.asm',
         'JohtoRoute27ConnectedHeader381D::','JohtoRoute26ConnectedHeader381D::',
         'db 12, 10, 90, 0','dw JohtoRoute26ConnectionMirror381D + 420'),
     ('Route46','EAST','Route45'): (
-        'data/johto_south_chain_runtime_328.asm',
+        'data/johto_south_chain_runtime.asm',
         'JohtoRoute46RuntimeHeader::','JohtoRoute46HeaderEnd::',
         'db JOHTO_ROUTE_45_HEIGHT - 36 + MAP_BORDER\n    db JOHTO_ROUTE_45_WIDTH',
         'dw JohtoRoute45Blocks + JOHTO_ROUTE_45_WIDTH * 33'),
     ('Route44','EAST','BlackthornCity'): (
-        'data/johto_route44_runtime_324.asm',
+        'data/johto_route44_runtime.asm',
         'JohtoRoute44RuntimeHeader::','JohtoRoute44HeaderEnd::',
         'db JOHTO_ROUTE_44_HEIGHT + MAP_BORDER\n    db 20 ; Gold BlackthornCity width',
         'dw JohtoRoute44EastBlackthornPreview + 6 * 20'),
@@ -142,17 +142,17 @@ SIDE_SEAM_CONTRACTS = {
         'db JOHTO_ROUTE_36_HEIGHT ; map rows (the border is refilled by 3 extra rows)\n    db JOHTO_VIOLET_CITY_WIDTH',
         'dw JohtoRoute36EastVioletMirror'),
     ('Route38','EAST','EcruteakCity'): (
-        'data/johto_west_runtime_297.asm',
+        'data/johto_west_runtime.asm',
         'JohtoRoute38RuntimeHeader::','JohtoRoute38HeaderEnd::',
         'db JOHTO_ROUTE_38_HEIGHT\n    db JOHTO_ECRUTEAK_WIDTH',
         'dw JohtoRoute38EastEcruteakMirror + JOHTO_ECRUTEAK_WIDTH * 5'),
     ('Route38','WEST','Route39'): (
-        'data/johto_west_runtime_297.asm',
+        'data/johto_west_runtime.asm',
         'JohtoRoute38RuntimeHeader::','JohtoRoute38HeaderEnd::',
         'db JOHTO_ROUTE_38_HEIGHT\n    db JOHTO_ROUTE_39_WIDTH',
         'dw JohtoRoute38WestRoute39Mirror + JOHTO_ROUTE_39_WIDTH - 3'),
     ('Route42','WEST','EcruteakCity'): (
-        'data/johto_east_runtime_300.asm',
+        'data/johto_east_runtime.asm',
         'JohtoRoute42RuntimeHeader::','JohtoRoute42HeaderEnd::',
         'db JOHTO_ROUTE_42_HEIGHT\n    db JOHTO_ECRUTEAK_WIDTH',
         'dw JohtoRoute42WestEcruteakMirror + 9 * JOHTO_ECRUTEAK_WIDTH + JOHTO_ECRUTEAK_WIDTH - 3'),

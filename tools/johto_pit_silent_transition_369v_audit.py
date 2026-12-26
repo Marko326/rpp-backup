@@ -2,7 +2,7 @@
 """REF-369V: silent player PIT transition; revert ineffective first-frame sprite refresh."""
 from pathlib import Path
 
-FALL='data/johto_burned_tower/REF348_b1f_runtime.asm'
+FALL='data/johto_burned_tower/burned_tower_b1f_runtime.asm'
 HOME='home/overworld.asm'
 SEAFOAM='scripts/SeafoamIslands2.asm'
 VERSION='data/game_version.asm'

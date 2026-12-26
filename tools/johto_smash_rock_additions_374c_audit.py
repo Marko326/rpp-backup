@@ -14,8 +14,8 @@ import argparse
 from pathlib import Path
 import re
 
-ROUTE = 'data/johto_west_sea_runtime_299.asm'
-TOWER = 'data/johto_burned_tower/REF347_1f_runtime.asm'
+ROUTE = 'data/johto_west_sea_runtime.asm'
+TOWER = 'data/johto_burned_tower/burned_tower_1f_runtime.asm'
 FIELD = 'engine/overworld/field_moves.asm'
 VERSION = 'data/game_version.asm'
 ROUTE_ROLES = 'maps/johto_pilot/Route40.roles.bin'
@@ -53,9 +53,9 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None,
 
     route, tower, field, version = [read(x).decode() for x in (ROUTE, TOWER, FIELD, VERSION)]
     require(version_at_least(version, 'REF-374C'), 'REF-374C/D/E/F developer version incorrect')
-    require('INCLUDE "data/johto_burned_tower/REF347_1f_runtime.asm"' in read('main.asm').decode(),
+    require('INCLUDE "data/johto_burned_tower/burned_tower_1f_runtime.asm"' in read('main.asm').decode(),
             'active Burned Tower 1F runtime was unlinked')
-    require('INCLUDE "data/johto_west_sea_runtime_299.asm"' in read('main.asm').decode(),
+    require('INCLUDE "data/johto_west_sea_runtime.asm"' in read('main.asm').decode(),
             'active Route40 runtime was unlinked')
 
     for path, source, symbol, end, expected, marker, fallback, role_path, w, h, text_id in (
@@ -87,7 +87,7 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None,
     require('db 14 ; Gold order:' in tower_obj and len(re.findall(r'JOHTO_REGISTERED_WARP_SELECTOR', tower_obj)) == 14,
             'Burned Tower original 14 warp ordinals changed')
     require('db 0 ; no signs' in tower_obj, 'Burned Tower sign contract changed')
-    require('JohtoBurnedTowerFallEntryAnim' in read('data/johto_burned_tower/REF348_b1f_runtime.asm').decode(),
+    require('JohtoBurnedTowerFallEntryAnim' in read('data/johto_burned_tower/burned_tower_b1f_runtime.asm').decode(),
             'Burned Tower fall animations disconnected')
 
     interaction = segment(field, 'HandleBoulderInteraction::', 'RockSmashObjectInteraction373A:')

@@ -3,7 +3,7 @@ from pathlib import Path
 from tools.johto_ice_path_b2f_mahogany_368a_audit import audit
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = 'data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime_368a.asm'
+SRC = 'data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime.asm'
 
 
 def failure(path, before, after, marker):
@@ -33,7 +33,7 @@ def test_wrong_return_destination_ordinal_is_rejected():
 
 
 def test_b1f_south_ladder_wrong_coordinate_is_rejected():
-    failure('data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm',
+    failure('data/johto_ice_path_stage/ice_path_b1f_runtime.asm',
             'db 3, 17, 0, JOHTO_REGISTERED_WARP_SELECTOR',
             'db 3, 16, 0, JOHTO_REGISTERED_WARP_SELECTOR', 'B1F Gold #2')
 
@@ -53,7 +53,7 @@ def test_ice_landing_role_corruption_fails():
 
 
 def test_wrong_b2f_bike_public_dispatch_fails():
-    failure('home/rom0_relief_349.asm',
+    failure('home/rom0_relief.asm',
             'callab JohtoIcePathB2FMahoganyBikeFloorAllowed368A',
             'callab JohtoIcePath1FBikeFloorAllowed367J', 'bike public item entry')
 
@@ -65,7 +65,7 @@ def test_wrong_floor_popup_fails():
 
 def test_missing_game_map_include_fails():
     failure('main.asm',
-            'INCLUDE "data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime_368a.asm"',
+            'INCLUDE "data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime.asm"',
             '; INCLUDE removed', 'map/header/resource/main ASM')
 
 
@@ -75,7 +75,7 @@ def test_landed_boulders_require_exact_sprite_roster():
 
 
 def test_warp_source_b1f_pit_must_stay_active():
-    f = 'data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm'
+    f = 'data/johto_ice_path_stage/ice_path_b1f_runtime.asm'
     source = (ROOT / f).read_text()
     assert 'db 2, 11, 2, JOHTO_REGISTERED_WARP_SELECTOR' in source
     assert 'db 13, 12, 5, JOHTO_REGISTERED_WARP_SELECTOR' in source

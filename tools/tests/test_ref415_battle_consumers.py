@@ -10,7 +10,7 @@ from ref414_species_native_audit import memory
 ROOT=Path(__file__).resolve().parents[2]
 GENDER, PDV, EDV, SDV, TURN, ORIGP, ORIGE = 0xc600,0xc610,0xc612,0xc614,0xc616,0xc617,0xc618
 CAT, BASE, RATIOS, BUGS, ROCKS=0x5700,0x5800,0x5a00,0x5c00,0x5d00
-CODE=(ROOT/'engine/species_battle_consumers_415g.asm').read_text()
+CODE=(ROOT/'engine/species_battle_consumers.asm').read_text()
 
 
 def asm(cpu,src):
@@ -30,10 +30,10 @@ def model():
     for name,val in [('MALE_ONLY',0),('MALE_88_PERCENT',31),('MALE_75_PERCENT',63),('SAME_BOTH_GENDERS',127),
                      ('FEMALE_75_PERCENT',191),('FEMALE_ONLY',254),('NO_GENDER',255),('GENDERLESS',0),('MALE',1),('FEMALE',2)]:
         cpu.vals[name]=val
-    catalog=(ROOT/'engine/species_catalog_414j.asm').read_text().split('StagedSpeciesCatalogStart414J::',1)[1].split('LoadStagedSpeciesCryParams414J::',1)[0]
+    catalog=(ROOT/'engine/species_catalog.asm').read_text().split('StagedSpeciesCatalogStart414J::',1)[1].split('LoadStagedSpeciesCryParams414J::',1)[0]
     asm(cpu,catalog)
     asm(cpu,CODE)
-    display=(ROOT/'engine/species_battle_display_414p.asm').read_text().split('ResolveLowBattleDisplay416I::',1)[1].split('SpeciesBattleDisplayEnd414P::',1)[0]
+    display=(ROOT/'engine/species_battle_display.asm').read_text().split('ResolveLowBattleDisplay416I::',1)[1].split('SpeciesBattleDisplayEnd414P::',1)[0]
     asm(cpu,'ResolveLowBattleDisplay416I::'+display)
     # Observe cry dispatch separately from the audio engine; the real high
     # cry parameter loader has its own tests in test_ref414_creation.
@@ -56,7 +56,7 @@ PlayHighBattleCry414P::
     ratios=[cpu.vals[x] for x in re.findall(r'^\s*db\s+(\w+)',legacy.split('MonGenderRatios:',1)[1],re.M)]
     data.update(memory(RATIOS,bytes(ratios)))
     for i,name in enumerate(('Snubbull','Granbull')):
-        row=(ROOT/'data/species_catalog_414j.asm').read_text().split(f'Staged{name}Base414J::',1)[1].split('ASSERT',1)[0]
+        row=(ROOT/'data/species_catalog.asm').read_text().split(f'Staged{name}Base414J::',1)[1].split('ASSERT',1)[0]
         tokens=re.search(r'db\s+([^\n]+)',row).group(1).split(',')
         raw=bytes(0 if v.strip()=='NORMAL' else int(v) for v in tokens)
         data.update(memory(BASE+i*16,raw))
@@ -169,8 +169,8 @@ def test_live_hooks_bank_space_and_gate_not_changed():
     p=read('engine/battle/primary_type_move.asm')
     assert p.count('callba IsActing')==4 and p.count('callba IsEnemy')==2 and p.count('callba IsPlayer')==2
     assert 'GetActingBattleSpecies:' not in p
-    assert 'ld [wBattleMonSpecies2],a\n    push de' in read('engine/species_battle_identity_414o.asm')
-    assert 'INCLUDE "engine/species_battle_consumers_415g.asm"' in read('main.asm')
+    assert 'ld [wBattleMonSpecies2],a\n    push de' in read('engine/species_battle_identity.asm')
+    assert 'INCLUDE "engine/species_battle_consumers.asm"' in read('main.asm')
     from rpp_version import version_at_least, canonical_matches
     assert version_at_least(read('data/game_version.asm'),'REF-415G')
     assert canonical_matches(read('data/game_version.asm'))

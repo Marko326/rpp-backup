@@ -29,7 +29,7 @@ def test_every_cell_all_five_maps():
 @pytest.mark.parametrize('name', FLOORS)
 def test_removing_one_floor_public_dispatch_is_rejected(name):
     map_id, label, *_ = FLOORS[name]
-    bad('home/rom0_relief_349.asm', f'cp {map_id}\n\tjp z, {label}',
+    bad('home/rom0_relief.asm', f'cp {map_id}\n\tjp z, {label}',
         f'cp {map_id}\n\tjp z, .legacyBike', f'{name}: public bike-ID dispatch missing')
 
 
@@ -37,14 +37,14 @@ def test_removing_one_floor_public_dispatch_is_rejected(name):
 def test_wrong_floor_private_helper_is_rejected(name):
     _map_id, label, helper, *_ = FLOORS[name]
     wrong = 'JohtoDarkCaveBikeFloorAllowed349'
-    bad('home/rom0_relief_349.asm', f'callab {helper}\n\tret',
+    bad('home/rom0_relief.asm', f'callab {helper}\n\tret',
         f'callab {wrong}\n\tret', f'{name}: mounted player must remain on bicycle')
 
 
 @pytest.mark.parametrize('name', FLOORS)
 def test_stairs_cannot_unmount_an_already_riding_player(name):
     _map_id, label, helper, *_ = FLOORS[name]
-    rel = 'home/rom0_relief_349.asm'
+    rel = 'home/rom0_relief.asm'
     text = (ROOT / rel).read_text()
     start = text.index('\n' + label + '\n')
     end = text.index(f'callab {helper}', start)
@@ -72,14 +72,14 @@ def test_current_position_must_be_used_for_bike_floor_role(name):
 
 
 def test_ice_tile_becomes_illegal_bike_mount_if_1f_helper_is_broken():
-    bad('data/johto_ice_path_stage/ice_path_1f_runtime_367e.asm',
+    bad('data/johto_ice_path_stage/ice_path_1f_runtime.asm',
         'cp 5 ; Gold WARP_CARPET_DOWN also has FLOOR permission',
         'cp 2 ; incorrectly lets ICE mount bicycles',
         'IcePath1F: bike fresh-mount flag')
 
 
 def test_b1f_floor_branch_must_clear_carry_for_ice():
-    bad('data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm',
+    bad('data/johto_ice_path_stage/ice_path_b1f_runtime.asm',
         'jr nz, .no\n    scf\n    ret\n.no\n    and a\n    ret',
         'jr z, .no\n    scf\n    ret\n.no\n    and a\n    ret',
         'IcePathB1F: bike fresh-mount flag')

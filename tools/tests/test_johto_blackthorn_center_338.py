@@ -24,12 +24,12 @@ class BlackthornCenter338(unittest.TestCase):
         if not GOLD.is_dir():self.skipTest('Optional original Gold sources unavailable')
         self.assertEqual(audit(ROOT,GOLD)['errors'],[])
     def test_target_warp_out_of_bounds_rejected(self):
-        self.reject('data/johto_blackthorn_runtime_326.asm',
+        self.reject('data/johto_blackthorn_runtime.asm',
                     'db 29, 21, 0, JOHTO_REGISTERED_WARP_SELECTOR',
                     'db 29, 21, 4, JOHTO_REGISTERED_WARP_SELECTOR',
                     'blackthorn_exterior_only_gold_door_destination_zero')
     def test_wrong_right_carpet_arrival_rejected(self):
-        self.reject('data/johto_blackthorn_runtime_326.asm',
+        self.reject('data/johto_blackthorn_runtime.asm',
                     'db 29, 21, 0, JOHTO_REGISTERED_WARP_SELECTOR',
                     'db 29, 21, 1, JOHTO_REGISTERED_WARP_SELECTOR',
                     'blackthorn_exterior_only_gold_door_destination_zero')
@@ -39,12 +39,12 @@ class BlackthornCenter338(unittest.TestCase):
                     'JohtoBlackthornPokecenterRuntimeObjects::\n    db $0f\n    db 2\n    db 7, 3, 0, JOHTO_REGISTERED_WARP_SELECTOR\n    db 7, 4, 1, JOHTO_REGISTERED_WARP_SELECTOR',
                     'two_gold_carpet_room_exits_and_nurse_no_upstairs')
     def test_wrong_exterior_door_coordinate_rejected(self):
-        self.reject('data/johto_blackthorn_runtime_326.asm',
+        self.reject('data/johto_blackthorn_runtime.asm',
                     'db 29, 21, 0, JOHTO_REGISTERED_WARP_SELECTOR',
                     'db 29, 20, 0, JOHTO_REGISTERED_WARP_SELECTOR',
                     'blackthorn_exterior_only_gold_door_destination_zero')
     def test_disabled_door_rejected(self):
-        self.reject('data/johto_blackthorn_runtime_326.asm',
+        self.reject('data/johto_blackthorn_runtime.asm',
                     'db 1 ; only the Gold Pokecenter at (21,29)',
                     'db 0 ; all buildings closed',
                     'blackthorn_exterior_only_gold_door_destination_zero')

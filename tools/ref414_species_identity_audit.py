@@ -10,7 +10,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-CODE = 'engine/species_identity_414a.asm'
+CODE = 'engine/species_identity.asm'
 CONSTS = 'constants/pokemon_constants.asm'
 DEX = 'constants/pokedex_constants.asm'
 DECODE = 'DecodeCandidateSpeciesIdentity414A'
@@ -182,18 +182,18 @@ def audit(root=ROOT):
     consumers = Counter()
     terms = re.compile(r'\b(?:wPartySpecies|wBoxSpecies|wCurSpecies|wEnemyMonSpecies|wBattleMonSpecies|wPokedexNum|wcf91|wPartyMon[1-6]Species)\b')
     for p in root.rglob('*.asm'):
-        if p in (root / CODE, root / "engine/species_storage_414b.asm", root / "engine/species_native_414d.asm", root / "engine/species_daycare_414g.asm", root / "engine/species_high_snapshot_414m.asm"): continue
+        if p in (root / CODE, root / "engine/species_storage.asm", root / "engine/species_native.asm", root / "engine/species_daycare_transfer.asm", root / "engine/species_high_snapshot.asm"): continue
         s = '\n'.join(x.split(';', 1)[0] for x in p.read_text().splitlines())
         # 415A authorizes each already validated saved party pair through the
         # unchanged low-only gate. Do not authorize other codec use here.
-        if p == root / 'engine/species_party_persistence_415a.asm':
+        if p == root / 'engine/species_party_persistence.asm':
             approved = '    call ResolveRegisteredSpeciesIdentity414A'
             assert s.count(approved) == 1
             gate = s.split('AuthorizeHighPartyLoad415A::',1)[1].split('RestoreValidatedHighPartyFlags415A::',1)[0]
             assert 'call ValidateHighPartySnapshot415A\n    ret c' in gate
             assert 'call ResolveRegisteredSpeciesIdentity414A\n    pop hl\n    ret c' in gate
             s = s.replace(approved, '', 1)
-        if p == root / 'engine/species_box_persistence_415b.asm':
+        if p == root / 'engine/species_box_persistence.asm':
             approved = '    call ResolveRegisteredSpeciesIdentity414A'
             assert s.count(approved) == 3
             for label, end in (('AuthorizeHighBoxPairs415B','AuthorizeHighCurrentBox415B'),
@@ -202,34 +202,34 @@ def audit(root=ROOT):
                 gate = s.split(label+'::',1)[1].split(end+'::',1)[0]
                 assert gate.count(approved) == 1
             s = s.replace(approved,'')
-        if p == root / 'engine/species_live_write_415d.asm':
+        if p == root / 'engine/species_live_write.asm':
             approved = '    call ResolveRegisteredSpeciesIdentity414A'
             assert s.count(approved) == 1
             gate=s.split('CheckRegisteredPartyRoster415D::',1)[1].split('CheckRegisteredPartyAppend415D::',1)[0]
             assert 'call ReadPreparedPartySpecies415T\n    jr c,.bad\n    ld a,l\n'+approved+'\n    jr c,.bad' in gate
             s=s.replace(approved,'',1)
-        if p == root / 'engine/species_capture_415e.asm':
+        if p == root / 'engine/species_capture.asm':
             approved = '    call ResolveRegisteredSpeciesIdentity414A'
             assert s.count(approved) == 1
             gate = s.split('PreflightHighBall415E::',1)[1].split('CommitHighCapture415E::',1)[0]
             assert 'ld c,MON_SIDECAR_SPECIES_MASK\n'+approved+'\n    ret c' in gate
             assert 'call PreflightHighBall415E\n    jp c,.bad' in s
             s = s.replace(approved,'',1)
-        if p == root / 'engine/species_wild_enemy_415f.asm':
+        if p == root / 'engine/species_wild_enemy.asm':
             approved = '    call ResolveRegisteredSpeciesIdentity414A'
             assert s.count(approved) == 1
             gate = s.split('ValidateHighWildTarget415F::',1)[1].split('HighWildSlots415F::',1)[0]
             assert 'ld c,MON_SIDECAR_SPECIES_MASK\n'+approved+'\n    ret c' in gate
             assert s.count('call ValidateHighWildTarget415F\n    jr c,') == 2
             s = s.replace(approved,'',1)
-        if p == root / 'engine/species_evolution_415i.asm':
+        if p == root / 'engine/species_evolution.asm':
             approved = '    call ResolveRegisteredSpeciesIdentity414A'
             assert s.count(approved) == 1
             gate = s.split('PrepareHighEvolution415I::',1)[1].split('HighEvolutionPartyPointer415I::',1)[0]
             assert 'call CheckRegisteredPartyRoster415D\n    ret c' in gate
             assert 'ld c,MON_SIDECAR_SPECIES_MASK\n'+approved+'\n    pop de\n    jr c,.badPop' in gate
             s=s.replace(approved,'',1)
-        if p == root / 'engine/species_daycare_415k.asm':
+        if p == root / 'engine/species_daycare_snapshot.asm':
             approved = '    jp ResolveRegisteredSpeciesIdentity414A'
             assert s.count(approved) == 2
             live=s.split('CheckRegisteredDayCare415K::',1)[1].split('AuthorizeSavedDayCare415K::',1)[0]
@@ -237,27 +237,50 @@ def audit(root=ROOT):
             assert 'call ReadPreparedDayCareSpecies414N\n    ret c\n    ld a,l\n'+approved in live
             assert 'call ValidateHighSpeciesSnapshot414M\n    ret c' in saved and approved in saved
             s = s.replace(approved,'')
-        if p == root / 'engine/species_relearn_415l.asm':
+        if p == root / 'engine/species_relearn.asm':
             approved = '    call ResolveRegisteredSpeciesIdentity414A'
             assert s.count(approved) == 1
             gate = s.split('ReadRegisteredSelectedParty415L::',1)[1].split('PrepareIdentityRelearnList415L::',1)[0]
             assert 'call ReadSelectedPartyIdentity414O\n    ret c\n    ld a,l\n'+approved+'\n    ret c' in gate
             assert 'ret c\n    jp ClassifySelectedSpecies416F' in gate
-            classifier = (root/'engine/species_native_runtime_414l.asm').read_text().split('ClassifySelectedSpecies416F::',1)[1].split('LoadStagedSpeciesPalette414L::',1)[0]
+            classifier = (root/'engine/species_native_runtime.asm').read_text().split('ClassifySelectedSpecies416F::',1)[1].split('LoadStagedSpeciesPalette414L::',1)[0]
             assert 'cp SPECIES_IDENTITY_LEGACY_COUNT + 1\n    jr nc,.native' in classifier
             assert 'call ValidateNativeHeader415U' in classifier and 'jr c,.bad' in classifier
-            locator = (root/'engine/species_native_catalog_414k.asm').read_text().split('ResolveStagedNativeCatalog414K::',1)[1].split('StagedSnubbullNativeRow414K::',1)[0]
+            locator = (root/'engine/species_native_catalog.asm').read_text().split('ResolveStagedNativeCatalog414K::',1)[1].split('StagedSnubbullNativeRow414K::',1)[0]
             assert 'cp $40\n    jr c,.bad\n    cp $80\n    jr nc,.bad' in locator
             s = s.replace(approved,'',1)
-        if p == root / 'engine/species_battle_identity_414o.asm':
-            approved = '    call ResolveRegisteredSpeciesIdentity414A'
+        if p == root / 'engine/species_battle_identity.asm':
+            approved = '    jp ResolveRegisteredSpeciesIdentity414A'
             assert s.count(approved) == 1
             gate = s.split('LoadLowNativeBattleHeader416H::',1)[1].split('InvalidBattleHeader414O::',1)[0]
-            assert 'ld c,0\n'+approved+'\n    jr c,.done\n    ld d,h\n    ld e,l\n    call MaterializeStagedSpeciesHeader414L' in gate
+            assert 'push de\n    ld d,0\nLoadBattleNativeHeader416S::\n    ld e,a\n    callba MaterializeBattleNativeHeader416S\n    pop de\n    ret' in gate
+            bridge = s.split('CheckRegisteredBattleHeader416S::',1)[1].split('SpeciesBattleIdentityEnd414O::',1)[0]
+            assert 'ld a,d\n    cp 2\n    jr nc,.bad' in bridge
+            assert 'swap a \n    ld c,a' in bridge or 'swap a\n    ld c,a' in bridge
+            assert 'ld a,e\n'+approved in bridge
+            adapter = (root/'engine/species_johto_runtime.asm').read_text().split('MaterializeBattleNativeHeader416S::',1)[1].split('ASSERT BANK(MaterializeBattleNativeHeader416S)',1)[0]
+            assert 'cp SPECIES_IDENTITY_LEGACY_COUNT + 1\n    jr c,.bad\n    jr nz,.registered' in adapter
+            assert 'callba CheckRegisteredBattleHeader416S\n    ret c\n.sample\n    xor a\n    ret' in adapter
+            assert '.registered\n    callba CheckRegisteredBattleHeader416S\n    ret c\n    or 1\n    ret' in adapter
+            assert adapter.count('call ClassifyBattleNativeData416U') == 3
+            assert 'call ClassifyBattleNativeData416U\n    ret c\n    jr z,.sample\n    jpba MaterializeJohtoHeader416O' in adapter
+            assert 'call ClassifyBattleNativeData416U\n    ret c\n    jr z,.sample\n    callba ResolveJohtoFrontPicture416U' in adapter
             assert s.count('cp SPECIES_IDENTITY_LEGACY_COUNT + 1\n    jr nc,LoadLowNativeBattleHeader416H') == 3
-            assert 'call ReadSelectedPartyIdentity414O\n    ret c\n    jp ClassifySelectedSpecies416F' in s
+            selected = s.split('PrepareSelectedPartyBattleHeader416T::',1)[1].split('CheckRegisteredBattleHeader416S::',1)[0]
+            assert s.count('call PrepareSelectedPartyBattleHeader416T') == 2
+            assert 'call ReadSelectedPartyIdentity414O\n    ret c' in selected
+            assert 'cp SPECIES_IDENTITY_LEGACY_COUNT + 1\n    jr nc,.native' in selected
+            assert 'ld d,h\n    ld e,l\n    callba MaterializeBattleNativeHeader416S\n    ret c' in selected
+            assert 'or 1\n    ret' in selected
+            wild = (root/'engine/species_wild_enemy.asm').read_text()
+            initial = wild.split('LoadInitialEnemyHeader415F::',1)[1].split('TryWriteWildEnemyMoves415F::',1)[0]
+            assert 'call ValidateHighWildTarget415F\n    jr c,.bad' in initial and 'callba MaterializeBattleNativeHeader416S\n    jr c,.bad' in initial
+            assert 'jp ValidateNativeHeader415U' in wild
+            exp = (root/'engine/species_party_summary.asm').read_text().split('LoadBattleExperienceHeader415A::',1)[1]
+            assert 'call ReadPreparedPartySpecies415T\n    ret c\n    ld a,h\n    cp 1\n    jr nz,.bad' in exp
+            assert 'ld d,h\n    ld e,l\n    jpba MaterializeBattleNativeHeader416S' in exp
             s = s.replace(approved,'',1)
-        if p == root / 'engine/species_battle_display_414p.asm':
+        if p == root / 'engine/species_battle_display.asm':
             approved = '    call ResolveRegisteredSpeciesIdentity414A'
             assert s.count(approved) == 1
             gate = s.split('ResolveLowBattleDisplay416I::',1)[1].split('SpeciesBattleDisplayEnd414P::',1)[0]
@@ -265,7 +288,7 @@ def audit(root=ROOT):
             assert 'call ResolveLowBattleDisplay416I\n    jr c,.unknown' in s
             assert 'call ResolveLowBattleDisplay416I\n    ret c\nPlayNativeBattleCry416I::' in s
             s = s.replace(approved,'',1)
-        if p == root / 'engine/species_national_rows_415p.asm':
+        if p == root / 'engine/species_national_rows.asm':
             approved = '    call ResolveRegisteredSpeciesIdentity414A'
             assert s.count(approved) == 1
             gate = s.split('NextRegisteredNationalSpecies415P::',1)[1]
@@ -277,7 +300,7 @@ def audit(root=ROOT):
         if n: consumers[str(p.relative_to(root))] += n
     # New daycare reader is candidate-only: no active gameplay caller.
     for p in root.rglob('*.asm'):
-        if p == root / 'engine/species_daycare_414g.asm': continue
+        if p == root / 'engine/species_daycare_transfer.asm': continue
         assert not re.search(r'\bReadLiveDayCareSpecies414G\b', '\n'.join(x.split(';',1)[0] for x in p.read_text().splitlines())), p
     assert 'SECTION "Species Identity Codec 414A", ROMX, BANK[$70]' in (root / 'main.asm').read_text()
     assert (root / 'main.asm').read_text().count('INCLUDE "' + CODE + '"') == 1

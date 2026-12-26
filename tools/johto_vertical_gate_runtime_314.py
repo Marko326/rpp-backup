@@ -9,8 +9,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-RUNTIME = 'data/johto_vertical_gate_runtime_314.asm'
-MAP_DATA = 'data/johto_route43_mahogany_gate_313.asm'
+RUNTIME = 'data/johto_vertical_gate_runtime.asm'
+MAP_DATA = 'data/johto_route43_mahogany_gate.asm'
 ENGINE = 'engine/johto_pilot_runtime.asm'
 OVERWORLD = 'home/overworld.asm'
 MOVEMENT = 'engine/overworld/npc_movement.asm'
@@ -295,9 +295,9 @@ def audit(root: Path, *, text_overrides: dict[str, str] | None = None) -> dict:
         ck('id66_active_header_and_resource',
            'JohtoRoute43GateRuntimeHeader' in read('data/johto_header_descriptors.asm') and
            'JOHTO_ROUTE_43_GATE_LOCAL_ID' in read('data/johto_pilot_runtime_assets.asm') and
-           'JohtoRoute43GateRuntimeHeader' in read('data/johto_route43_gate_319.asm'),
+           'JohtoRoute43GateRuntimeHeader' in read('data/johto_route43_gate.asm'),
            'ID66 has its active header and runtime resource descriptor')
-        gate66 = read('data/johto_route43_gate_319.asm')
+        gate66 = read('data/johto_route43_gate.asm')
         ck('id65_and_id66_gold_warps_registered',
            'db 4 ; Gold lower 2 carpets + upper 2 DOORs, Route43 (ID67) now active' in map_data and
            map_data.count('JOHTO_REGISTERED_WARP_SELECTOR') == 4 and

@@ -45,9 +45,9 @@ def audit(root: Path, gold_root: Path | None = None, overrides: dict | None = No
         geo=read('engine/johto_south_geometry.asm')
         violet=read('data/johto_pilot_map_headers.asm')
         south=read('data/johto_south_runtime.asm')
-        heal=read('engine/johto_gold_healing_machine_337.asm')
+        heal=read('engine/johto_gold_healing_machine.asm')
         music=read('engine/menu/options_menu.asm')
-        bound=read('data/johto_vertical_gate_runtime_314.asm')
+        bound=read('data/johto_vertical_gate_runtime.asm')
         ck('new_52_maps_and_119_warps', 'NUM_JOHTO_ACTIVE_MAPS EQU 64' in const and
            len(re.findall(r'(?m)^\s*db MAP_REGION_JOHTO, JOHTO_\w+_LOCAL_ID, \d+, MAP_REGION_JOHTO, JOHTO_\w+_LOCAL_ID',r.split('JohtoRegisteredWarpRoutes::')[1].split('JohtoRegisteredWarpRoutesEnd::')[0])) ==164)
         ck('independent_stable_ids_slots_and_headers', all(

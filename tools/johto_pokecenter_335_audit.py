@@ -81,7 +81,7 @@ def audit(root):
         ck('same_96_gold_palettes',len(oldpal)==len(newpal)==96 and all(oldpal[i]==newpal[SWAPS.get(i,i)] for i in range(96)))
         def code(rel):return '\n'.join(s.split(';')[0] for s in (root/rel).read_text().splitlines())
         room=code('engine/johto_shared_pokecenter.asm');heal=code('engine/overworld/healing_machine.asm')
-        goldheal=code('engine/johto_gold_healing_machine_337.asm')
+        goldheal=code('engine/johto_gold_healing_machine.asm')
         nurse=code('engine/overworld/pokecenter.asm');town=code('engine/johto_pilot_runtime.asm')
         tile=code('data/tileset_headers.asm');sets=code('color/data/map_palette_sets.asm')
         pal=code('color/data/map_palette_assignments.asm');sprite=code('color/sprites.asm')

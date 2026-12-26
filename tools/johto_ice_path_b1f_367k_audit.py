@@ -30,8 +30,8 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
             ck(role[y*20+x]==expect,f'Gold B1F stair/PIT role mismatch ({x},{y})')
         for x,y in [(11,7),(7,8),(8,9),(17,7)]:
             ck(role[y*20+x]==0,f'Gold Strength pre-activation FLOOR coordinate altered ({x},{y})')
-    asm=code('data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm')
-    one=code('data/johto_ice_path_stage/ice_path_1f_runtime_367e.asm')
+    asm=code('data/johto_ice_path_stage/ice_path_b1f_runtime.asm')
+    one=code('data/johto_ice_path_stage/ice_path_1f_runtime.asm')
     wh=asm.split('JohtoIcePathB1FObjects367K::',1)[-1].split('JohtoIcePathB1FRoleAt367K::',1)[0]
     rows=re.findall(r'(?m)^\s*db\s+(\$ff|\d+),\s*(\$ff|\d+),\s*(\d+),\s*JOHTO_REGISTERED_WARP_SELECTOR\s*$', '\n'.join(l.split(';')[0] for l in wh.splitlines()))
     expected=[('15','3','2'),('3','17','0'),('2','11','2'),('7','4','3'),('12','5','4'),('13','12','5'),('25','5','3'),('27','11','0')]
@@ -82,14 +82,14 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
     ck(ladder11 != asm and bool(re.search(r'cp 11\s*;[^\n]*\n\s*jr nz, \.ladder17\s*\n\s*ld a, b\s*\n\s*cp 27\s*\n\s*jr z, \.allow', ladder11)),
        'B1F #8 at (11,27) collision still blocked despite Gold ladder')
     ck('db 18, 10' in asm and 'db JOHTO_ICE_PATH' in asm,'B1F Gold runtime header missing')
-    ck('INCLUDE "data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm"' in code('main.asm'),'B1F native runtime not linked')
+    ck('INCLUDE "data/johto_ice_path_stage/ice_path_b1f_runtime.asm"' in code('main.asm'),'B1F native runtime not linked')
     ck('JohtoIcePathB1FRuntimeHeader367K' in code('data/johto_header_descriptors.asm'),'B1F header not registered')
     ck('JohtoIcePathB1FRuntimeDescriptor::' in code('data/johto_pilot_runtime_assets.asm'),'B1F runtime descriptor not registered')
-    ck('JOHTO_ICE_PATH_B1F_LOCAL_ID' in code('engine/johto_land_collision_gateway_272.asm') and 'callab JohtoIcePathB1FLandDecision367K' in code('engine/johto_land_collision_gateway_272.asm'),'B1F movement not linked')
+    ck('JOHTO_ICE_PATH_B1F_LOCAL_ID' in code('engine/johto_land_collision_gateway.asm') and 'callab JohtoIcePathB1FLandDecision367K' in code('engine/johto_land_collision_gateway.asm'),'B1F movement not linked')
     ck('JohtoIcePathB1FRoleAhead367K::' in asm and 'JohtoIcePathB1FLandDecision367K::' in asm,'B1F Gold role collision missing')
     for check in ('cp 3 ; PIT', 'cp 4 ; LADDER', 'cp 11', 'cp 17', 'cp 7'):
         ck(check in asm, f'B1F collision safety gate missing {check}')
-    ck('cp JOHTO_ICE_PATH_B1F_LOCAL_ID' in code('home/rom0_relief_349.asm'),'B1F bike mounting dispatch missing')
+    ck('cp JOHTO_ICE_PATH_B1F_LOCAL_ID' in code('home/rom0_relief.asm'),'B1F bike mounting dispatch missing')
     sign=code('engine/overworld/map_name_sign.asm')
     ck(bool(re.search(r'\.johtoIcePathB1F\s*\n\s*ld hl, \.JohtoIcePathName\s*\n\s*ld b, \$81',sign)),'Ice Path B1F floor popup missing basement tag')
     lines=code('engine/johto_pilot_runtime.asm')

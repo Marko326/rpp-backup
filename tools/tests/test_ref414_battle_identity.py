@@ -36,8 +36,8 @@ def cpu_model():
         'wExtendedPartyMoveFlags':FLAGS, 'wWhichPokemon':SLOT,
         'wBattleMonSpecies':PLAYER, 'wEnemyMonSpecies':ENEMY, 'wBattleMonSpecies2':0xcfd9,
         'marker':MARK, 'scratch':SCRATCH})
-    k = (ROOT/'engine/species_native_catalog_414k.asm').read_text().split('StagedSnubbullNativeRow414K::')[0]
-    l = (ROOT/'engine/species_native_runtime_414l.asm').read_text().split('LoadStagedSpeciesPalette414L::')[0]
+    k = (ROOT/'engine/species_native_catalog.asm').read_text().split('StagedSnubbullNativeRow414K::')[0]
+    l = (ROOT/'engine/species_native_runtime.asm').read_text().split('LoadStagedSpeciesPalette414L::')[0]
     append_source(cpu, k+l)
     stubs = '''
 FarCopyData::
@@ -82,7 +82,48 @@ RegionalFormGetBattleSlotFormIdentity::
     for i,name in enumerate(names,1):
         stubs += f'\n{name}::\n    ld a,{i+10}\n    ld [marker],a\n    and a\n    ret\n'
     append_source(cpu, stubs)
-    append_source(cpu,(ROOT/'engine/species_battle_identity_414o.asm').read_text())
+    # Model the real multi-bank active-header chain. Only the newly added
+    # far calls get explicit register clobber wrappers; old source fixtures
+    # retain their historical contracts. Empty directory memory still fails.
+    battle = (ROOT/'engine/species_battle_identity.asm').read_text()
+    route = (ROOT/'engine/species_johto_runtime.asm').read_text().split('MaterializeBattleNativeHeader416S::',1)[1].split('ASSERT BANK(MaterializeBattleNativeHeader416S)',1)[0]
+    route = 'MaterializeBattleNativeHeader416S::' + route
+    for target in ('MaterializeBattleNativeHeader416S','CheckRegisteredBattleHeader416S',
+                   'MaterializeJohtoHeader416O','MaterializeStagedSpeciesHeader414L',
+                   'ResolveBattleNativeFront416U','PrepareBattleNativeRedraw416U',
+                   'ResolveJohtoFrontPicture416U','ResolveSampleBattleFront416U',
+                   'ReadOriginalBattlePaletteIdentity414Q','LoadJohtoDirectoryPalette416U',
+                   'LoadSampleBattlePalette416U','CopyUnknownBattlePalette416U'):
+        wrapper = 'HeaderFarModel_' + target
+        battle = battle.replace('callba '+target, 'call '+wrapper)
+        route = route.replace('callba '+target, 'call '+wrapper).replace('jpba '+target, 'jp '+wrapper)
+        append_source(cpu, f'''
+{wrapper}::
+    ld a,$76
+    ld bc,$1234
+    ld hl,$4567
+    call {target}
+    ld a,$70
+    ld bc,$7070
+    ret
+''')
+    append_source(cpu,battle)
+    append_source(cpu,route)
+    append_source(cpu,(ROOT/'engine/species_directory.asm').read_text())
+    append_source(cpu, '''CopyData::
+.loop
+    ld a,b
+    or c
+    ret z
+    ld a,[hli]
+    ld [de],a
+    inc de
+    dec bc
+    jr .loop
+''')
+    cpu.vals.update({'JOHTO_LOW_COUNT_416O':41,'JOHTO_HIGH_COUNT_416O':24,
+        'JOHTO_TOTAL_COUNT_416O':65,'StagedSpeciesDirectory416O':0x4100,
+        'BANK(StagedSpeciesDirectory416O)':0x76})
     return cpu
 
 
@@ -165,12 +206,12 @@ def test_live_hooks_and_layout_size_neutral():
     assert core.count('callba LatchPlayerBattleSpeciesAndMoves414O')==1
     assert core.count('callba LoadPlayerBattleHeader414O')==2
     assert 'callba LoadInitialEnemyHeader415F' in core and 'callba LoadLegacyLinkEnemyHeader414O' in core
-    assert 'call LoadLegacyWildEnemyHeader414O' in (ROOT/'engine/species_wild_enemy_415f.asm').read_text()
+    assert 'call LoadLegacyWildEnemyHeader414O' in (ROOT/'engine/species_wild_enemy.asm').read_text()
     assert 'callba LoadStoredEnemyBattleHeader414O' in core
     assert (ROOT/'engine/battle/animations.asm').read_text().count('callba CopyTransformSpeciesPageAndForm414O')==2
     exp=(ROOT/'engine/battle/experience.asm').read_text()
     assert exp.count('callba LoadSelectedPartySpeciesHeader414O')==2 and 'callba CalcSelectedPartyLevel414O' in exp
     assert 'jpab ResetBattleSpeciesAndInitMusic414O' in (ROOT/'engine/battle/init_battle_variables.asm').read_text()
     assert 'wBattleSpeciesPages414O:: ds 1\n\tds 1' in (ROOT/'wram.asm').read_text()
-    assert 'INCLUDE "engine/species_battle_identity_414o.asm"' in (ROOT/'main.asm').read_text()
-    assert 'jp RequireLegacyTransferSpecies414N' in (ROOT/'engine/species_live_transfer_414n.asm').read_text()
+    assert 'INCLUDE "engine/species_battle_identity.asm"' in (ROOT/'main.asm').read_text()
+    assert 'jp RequireLegacyTransferSpecies414N' in (ROOT/'engine/species_live_transfer.asm').read_text()

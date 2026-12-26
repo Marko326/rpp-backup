@@ -25,7 +25,7 @@ def section(src, first, last):
 
 
 CORE = active(source("engine/battle/core.asm"))
-HELPER = active(source("engine/battle/trainer_slide_atomic_361.asm"))
+HELPER = active(source("engine/battle/trainer_slide_atomic.asm"))
 MAIN = active(source("main.asm"))
 PRE = section(CORE, "SlideTrainerPicOffScreen:", "EnemySendOut:")
 
@@ -56,7 +56,7 @@ def test_v363_version_and_floating_romx_placement():
     version = source("data/game_version.asm")
     assert version_at_least(version, 'REF-364')
     assert MAIN.index('SECTION "Player Trainer Slide Atomic 361", ROMX') < MAIN.index('SECTION "bankF",ROMX,BANK[$F]')
-    assert 'INCLUDE "engine/battle/trainer_slide_atomic_361.asm"' in MAIN
+    assert 'INCLUDE "engine/battle/trainer_slide_atomic.asm"' in MAIN
     # No new interrupt code, HRAM registers or WRAM addresses were required.
     hram = source("hram.asm")
     for name in ("H_AUTOBGTRANSFERENABLED", "H_VBCOPYBGSRC", "H_VBCOPYBGDEST", "H_VBCOPYBGNUMROWS"):

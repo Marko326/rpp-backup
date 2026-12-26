@@ -22,7 +22,7 @@ except ImportError:  # CLI
 
 ROOT = Path(__file__).resolve().parents[1]
 MENU = 'engine/menu/start_sub_menus.asm'
-HELPER = 'home/rom0_relief_349.asm'
+HELPER = 'home/rom0_relief.asm'
 RUNTIME = 'engine/johto_pilot_runtime.asm'
 VERSION = 'data/game_version.asm'
 ACCEPTED_SLOTS = 101

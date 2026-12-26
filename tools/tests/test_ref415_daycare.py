@@ -81,11 +81,11 @@ def test_lady_transfer_full_five_bits_actual_native_copy():
 
 def learn_model():
     cpu=move_cpu()
-    high=(ROOT/'engine/species_high_snapshot_414m.asm').read_text()
+    high=(ROOT/'engine/species_high_snapshot.asm').read_text()
     prepared=high.split('SpeciesTransferStart414N::',1)[1]
     resolver=high.split('ResolveStorageSpeciesIdentity414M::',1)[1].split('; HL=structurally',1)[0]
-    catalog=(ROOT/'engine/species_native_catalog_414k.asm').read_text().split('StagedSnubbullNativeRow414K::',1)[0]
-    code=(ROOT/'engine/species_daycare_415k.asm').read_text().split('TryDayCareReturnMoves415K::',1)[1].split('; Both cry callers',1)[0]
+    catalog=(ROOT/'engine/species_native_catalog.asm').read_text().split('StagedSnubbullNativeRow414K::',1)[0]
+    code=(ROOT/'engine/species_daycare_snapshot.asm').read_text().split('TryDayCareReturnMoves415K::',1)[1].split('; Both cry callers',1)[0]
     append_source(cpu,'ResolveStorageSpeciesIdentity414M::'+resolver+'\nSpeciesTransferStart414N::'+prepared+'\n'+catalog+'\nTryDayCareReturnMoves415K::'+code+'\nRegionalFormTryWriteStoredMonMoves::\n    and a\n    ret\n')
     cpu.vals.update({'STAGED_SPECIES_COUNT_414J': 2, 'LOW(STAGED_SNUBBULL_414J)':1,'LOW(STAGED_GRANBULL_414J)':2,
         'StagedSnubbullNativeRow414K':0x5000,'StagedGranbullNativeRow414K':0x5008,'BANK(StagedSnubbullNativeRow414K)':0x70,
@@ -118,7 +118,7 @@ def test_growth_gate_and_no_high_egg_marker():
     for auth in (False,True):
         cpu=guard_model(auth)
         cpu.vals['wExtraFlags']=0xc724
-        src=(ROOT/'engine/species_daycare_415k.asm').read_text().split('MarkLegacyDayCareEgg415K::',1)[1]
+        src=(ROOT/'engine/species_daycare_snapshot.asm').read_text().split('MarkLegacyDayCareEgg415K::',1)[1]
         append_source(cpu,'MarkLegacyDayCareEgg415K::'+src)
         for low,flag,valid in ((1,16,auth),(2,31,auth),(3,16,False),(1,0,True)):
             for exp in (0,0xffff,0x4fffff,0x500000):
@@ -136,5 +136,5 @@ def test_real_call_order_and_no_layout_or_gate_change():
     assert script.index('callba MoveDayCareToPartyAndCharge414N')<script.index('callba TryDayCareReturnMoves415K')
     assert 'callba PlayDayCareDepositCry415K' in script and 'callba PlayDayCareReturnCry415K' in script
     assert 'callba CheckLiveDayCareForLegacy414N' in (ROOT/'scripts/DayCareManScript.asm').read_text()
-    gate=(ROOT/'engine/species_identity_414a.asm').read_text().split('ResolveRegisteredSpeciesIdentity414A::',1)[1]
+    gate=(ROOT/'engine/species_identity.asm').read_text().split('ResolveRegisteredSpeciesIdentity414A::',1)[1]
     assert 'ld a, h\n    and a\n    jr nz, .invalid' in gate

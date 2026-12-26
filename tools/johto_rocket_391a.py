@@ -45,10 +45,10 @@ def audit(root=ROOT,reference=None):
             require(read_asset(st/(t+suffix))==read_asset(root/d/(t+suffix)),'shared atlas '+t+suffix)
     ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==244 and all(ids.get(i)==i+49 for k,n,i,*_ in MAPS),'active slots')
     expected={f'MAP_REGION_JOHTO,{sym(CITY)},2,MAP_REGION_JOHTO,{sym(MART)}'};grids={};dims={};active={};all_cells=set()
-    fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();vert=(root/'data/johto_vertical_gate_runtime_314.asm').read_text()
+    fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();vert=(root/'data/johto_vertical_gate_runtime.asm').read_text()
     require(trace_arrival(pilot,vert,fixed,sym(CITY),11,7)==1,'city emergence');require(trace_arrival(pilot,vert,fixed,sym(CITY),15,13)==0,'preserve old center arrival')
     obj=lambda s:[tuple(map(int,r)) for r in re.findall(r'db (\d+), (\d+), (\d+), JOHTO_REGISTERED_WARP_SELECTOR',s)]
-    cityobj=(root/'data/johto_east_runtime_300.asm').read_text().split('JohtoMahoganyRuntimeObjects::',1)[1].split('JohtoRoute42EcruteakGateTextPointers:',1)[0]
+    cityobj=(root/'data/johto_east_runtime.asm').read_text().split('JohtoMahoganyRuntimeObjects::',1)[1].split('JohtoRoute42EcruteakGateTextPointers:',1)[0]
     require(obj(cityobj)[:3]==[(1,9,0),(13,15,0),(7,11,0)],'old city ordinals and new entrance')
     for k,n,i,t,w,h,_ in MAPS:
         raw=read_asset(st/(n+'.gold.blk'));blocks=bytearray(raw)

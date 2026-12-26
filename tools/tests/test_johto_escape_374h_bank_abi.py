@@ -14,7 +14,7 @@ class TestEscape374H(unittest.TestCase):
 
     def test_old_ref374g_is_rejected(self):
         # Reconstruct the old register bug in a portable source-only fixture.
-        needed = ('engine/johto_pilot_runtime.asm','engine/johto_escape_374g.asm',
+        needed = ('engine/johto_pilot_runtime.asm','engine/johto_escape.asm',
                   'macros/asm_macros.asm','home.asm','engine/items/items.asm','data/game_version.asm')
         with tempfile.TemporaryDirectory() as t:
             r=Path(t)
@@ -24,7 +24,7 @@ class TestEscape374H(unittest.TestCase):
             caller=r/'engine/johto_pilot_runtime.asm'
             code=caller.read_text().replace('push de\n    ld d, c\n    ld e, [hl]','ld e, [hl]',1).replace('callab JohtoEscapeRememberOutdoorSource374G\n    pop de','callab JohtoEscapeRememberOutdoorSource374G',1)
             caller.write_text(code)
-            helper=r/'engine/johto_escape_374g.asm'
+            helper=r/'engine/johto_escape.asm'
             code=helper.read_text(); a=code.index('JohtoEscapeRememberOutdoorSource374G::');b=code.index('JohtoEscapeIsTarget374G::')
             code=code[:a]+code[a:b].replace('ld a, d','ld a, c')+code[b:]
             helper.write_text(code)
@@ -38,12 +38,12 @@ class TestEscape374H(unittest.TestCase):
           ('engine/johto_pilot_runtime.asm','push de\n    ld d, c', 'push bc\n    ld d, c'),
           ('engine/johto_pilot_runtime.asm','callab JohtoEscapeRememberOutdoorSource374G\n    pop de', 'callab JohtoEscapeRememberOutdoorSource374G\n    pop bc'),
           ('engine/johto_pilot_runtime.asm','ld d, c\n    ld e, [hl]', 'ld d, c\n    ld e, c'),
-          ('engine/johto_escape_374g.asm','ld a, d\n    cp JOHTO_ILEX_AZALEA_GATE_LOCAL_ID','ld a, c\n    cp JOHTO_ILEX_AZALEA_GATE_LOCAL_ID'),
-          ('engine/johto_escape_374g.asm','ld a, d\n    cp JOHTO_SLOWPOKE_WELL_B2F_LOCAL_ID','ld a, c\n    cp JOHTO_SLOWPOKE_WELL_B2F_LOCAL_ID'),
+          ('engine/johto_escape.asm','ld a, d\n    cp JOHTO_ILEX_AZALEA_GATE_LOCAL_ID','ld a, c\n    cp JOHTO_ILEX_AZALEA_GATE_LOCAL_ID'),
+          ('engine/johto_escape.asm','ld a, d\n    cp JOHTO_SLOWPOKE_WELL_B2F_LOCAL_ID','ld a, c\n    cp JOHTO_SLOWPOKE_WELL_B2F_LOCAL_ID'),
           ('macros/asm_macros.asm','rst $18 ; rst $18 jumps to Bankswitch in home.asm','rst $28 ; invalid farcall mock'),
           ('home.asm','ld bc,.Return','ld de,.Return'),
         ]
-        required = {'engine/johto_pilot_runtime.asm','engine/johto_escape_374g.asm',
+        required = {'engine/johto_pilot_runtime.asm','engine/johto_escape.asm',
                     'macros/asm_macros.asm','home.asm','engine/items/items.asm','data/game_version.asm'}
         with tempfile.TemporaryDirectory() as t:
             r=Path(t)

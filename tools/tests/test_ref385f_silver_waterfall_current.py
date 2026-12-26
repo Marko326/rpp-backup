@@ -9,8 +9,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 STAGE = ROOT / 'data/johto_silver_cave_stage'
-CAVE = (STAGE / 'REF385C_caves.asm').read_text()
-SHARED = (ROOT / 'data/johto_mount_mortar_stage/REF374L_1f_outside_runtime.asm').read_text()
+CAVE = (STAGE / 'silver_cave_caves.asm').read_text()
+SHARED = (ROOT / 'data/johto_mount_mortar_stage/mount_mortar_1f_outside_runtime.asm').read_text()
 ROLES = (STAGE / 'SilverCaveRoom2.gold_roles.bin').read_bytes()
 MASK = (STAGE / 'SilverCaveRoom2.385b_waterfall.bin').read_bytes()
 WIDTH, HEIGHT = 30, 36
@@ -206,8 +206,8 @@ def test_current_does_not_steal_other_movement(guard,value):
 
 def test_live_collision_and_shared_dispatch_still_connected():
     assert 'jp JohtoSilverCave385CExtraStep' in CAVE
-    assert 'callab JohtoSilverCave385CStep' in (STAGE/'REF385B_runtime.asm').read_text()
+    assert 'callab JohtoSilverCave385CStep' in (STAGE/'silver_cave_runtime.asm').read_text()
     assert 'callab JohtoSilver385BStep' in (ROOT/'engine/johto_violet_field_skills.asm').read_text()
-    assert 'callab JohtoSilver385BLand' in (ROOT/'engine/johto_land_collision_gateway_272.asm').read_text()
-    assert 'callab JohtoMortarWaterfallInjectInput375B' in (ROOT/'engine/johto_ice_path_slide_368f.asm').read_text()
+    assert 'callab JohtoSilver385BLand' in (ROOT/'engine/johto_land_collision_gateway.asm').read_text()
+    assert 'callab JohtoMortarWaterfallInjectInput375B' in (ROOT/'engine/johto_ice_path_slide.asm').read_text()
     assert 'callab JohtoMortarWaterfallStepOrNewBattle375B' in (ROOT/'home/overworld.asm').read_text()

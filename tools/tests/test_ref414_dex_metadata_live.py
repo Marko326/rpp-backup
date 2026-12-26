@@ -19,7 +19,7 @@ OPS=(0,1,2)
 
 
 def make_cpu():
-    source=(ROOT/CODE).read_text()+'\n'+(ROOT/'engine/species_dex_414h.asm').read_text()
+    source=(ROOT/CODE).read_text()+'\n'+(ROOT/'engine/species_dex.asm').read_text()
     cpu=MetadataCPU(ROOT,source)
     cpu.vals.update(FLAG_RESET=0,FLAG_SET=1,FLAG_TEST=2,
         SPECIES_DEX_LEGACY_BYTES_414H=26,SPECIES_DEX_EXTRA_BYTES_414H=37,
@@ -123,7 +123,7 @@ def test_live_acquisition_and_preview_preserves_ownership():
 
 
 def test_live_hooks_and_banked_critical_regions():
-    source=(ROOT/'engine/species_dex_414h.asm').read_text()
+    source=(ROOT/'engine/species_dex.asm').read_text()
     windows=re.findall(r'ld a,3\n    ld \[rSVBK\],a\n(.*?)    ld \[rSVBK\],a',source,re.S)
     assert len(windows)==2
     for w in windows:assert not re.search(r'^\s*(?:push|pop|call\w*|ret\w*|rst|ei|di)\b',w,re.M)
@@ -131,12 +131,12 @@ def test_live_hooks_and_banked_critical_regions():
     for rel,fn in [('engine/init_player_data.asm','ResetSpeciesAndCurrentBox414H'),('engine/save.asm','LoadDayCareAndResetDex414H'),('engine/compact_mon_header.asm','SpeciesBaseLocation414H'),('engine/monster_name_lookup.asm','SpeciesNameLocation414H'),('engine/menu/pokedex.asm','SpeciesEntryLocation414H'),('engine/menu/pokedex_info.asm','SpeciesEntryLocation414H'),('engine/evos_moves.asm','SpeciesEvoLocation414H'),('engine/evolution_stone_ui.asm','SpeciesEvoLocation414H')]:
         assert 'callba '+fn in (ROOT/rel).read_text(),rel
     for p in ROOT.rglob('*.asm'):
-        if p==ROOT/'engine/species_dex_414h.asm':continue
+        if p==ROOT/'engine/species_dex.asm':continue
         src='\n'.join(l.split(';',1)[0] for l in p.read_text().splitlines())
         found=re.findall(r'\bCandidateExtraSpeciesDexAction414H\b',src)
-        if p==ROOT/'engine/species_party_admission_414r.asm':
+        if p==ROOT/'engine/species_party_admission.asm':
             assert len(found)==1 and 'jp CandidateExtraSpeciesDexAction414H' in src.split('MarkOriginalEnemySeen414R::',1)[1]
-        elif p==ROOT/'engine/species_capture_415e.asm':
+        elif p==ROOT/'engine/species_capture.asm':
             assert len(found)==1
             acquire=src.split('.acquired\n',1)[1].split('.legacy\n',1)[0]
             assert 'ld h,1\n    push hl\n    ld b,0\n    ld c,FLAG_TEST\n    call CandidateExtraSpeciesDexAction414H' in acquire
@@ -144,7 +144,7 @@ def test_live_hooks_and_banked_critical_regions():
             assert acquire.index('ld c,FLAG_TEST')<acquire.index('call MarkCandidateOwnedSeen415T')
             assert src.index('call PublishPreparedStagedParty415E')<src.index('call CandidateExtraSpeciesDexAction414H')
             assert src.index('call PublishPreparedStagedBox415E')<src.index('call CandidateExtraSpeciesDexAction414H')
-        elif p==ROOT/'engine/species_evolution_415i.asm':
+        elif p==ROOT/'engine/species_evolution.asm':
             assert len(found)==0
             publish=src.split('.publish\n',2)[-1].split('.badBoth\n',1)[0]
             assert 'ld [hl],a\n    ld l,a\n    ld h,1' in publish

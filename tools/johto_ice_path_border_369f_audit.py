@@ -15,11 +15,11 @@ except ImportError:
     from rpp_version import version_at_least
 
 BORDERS = {
-    'ice_path_1f_runtime_367e.asm': ('JohtoIcePath1FObjects367E::', 0x09),
-    'ice_path_b1f_runtime_367k.asm': ('JohtoIcePathB1FObjects367K::', 0x19),
-    'ice_path_b2f_mahogany_runtime_368a.asm': ('JohtoIcePathB2FMahoganyObjects368A::', 0x19),
-    'ice_path_b2f_blackthorn_runtime_368c.asm': ('JohtoIcePathB2FBlackthornObjects368C::', 0x19),
-    'ice_path_b3f_runtime_368b.asm': ('JohtoIcePathB3FObjects368B::', 0x19),
+    'ice_path_1f_runtime.asm': ('JohtoIcePath1FObjects367E::', 0x09),
+    'ice_path_b1f_runtime.asm': ('JohtoIcePathB1FObjects367K::', 0x19),
+    'ice_path_b2f_mahogany_runtime.asm': ('JohtoIcePathB2FMahoganyObjects368A::', 0x19),
+    'ice_path_b2f_blackthorn_runtime.asm': ('JohtoIcePathB2FBlackthornObjects368C::', 0x19),
+    'ice_path_b3f_runtime.asm': ('JohtoIcePathB3FObjects368B::', 0x19),
 }
 
 def audit(root: Path, overrides: dict[str, str] | None = None) -> list[str]:

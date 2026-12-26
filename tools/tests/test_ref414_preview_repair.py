@@ -11,9 +11,9 @@ from ref414_species_storage_audit import CPU
 from ref414_species_identity_audit import symbols
 from test_ref414_native_runtime import full_palette_copy_source
 
-K = (ROOT / 'engine/species_native_catalog_414k.asm').read_text()
-L = (ROOT / 'engine/species_native_runtime_414l.asm').read_text()
-P = (ROOT / 'engine/species_create_414p.asm').read_text()
+K = (ROOT / 'engine/species_native_catalog.asm').read_text()
+L = (ROOT / 'engine/species_native_runtime.asm').read_text()
+P = (ROOT / 'engine/species_create.asm').read_text()
 
 
 def isolated(source, vals=None):

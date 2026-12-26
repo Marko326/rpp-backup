@@ -94,8 +94,8 @@ class Route27RoleSource:
         self.grids={rec['id']:(rec['size'][0]*2,rec['size'][1]*2,(root/STAGE/f'{rec["name"]}.crystal_roles.bin').read_bytes()) for rec in self.contract['maps'].values()}
         self.external=set(); self.labels={}; self.ops={}; self.mem={}; self.branch=[]; scope=''; pc=0x4000
         if source is None:
-            source=((root/STAGE/'REF380B_roles.asm').read_text()+'\n'+(root/STAGE/'REF380C_dispatch.asm').read_text()+'\nJohtoNewBarkEastEdge380D::'+(root/'engine/johto_pilot_runtime.asm').read_text() .split('JohtoNewBarkEastEdge380D::',1)[1].split('JohtoRoute26EdgeGateway381E::',1)[0])
-            source+='\n'+'\n'.join((root/'data/johto_route26_stage'/name).read_text() for name in ('REF381B_roles.asm','REF381C_policy.asm','REF381D_abi.asm','REF381E_live.asm'))
+            source=((root/STAGE/'route27_roles.asm').read_text()+'\n'+(root/STAGE/'route27_dispatch.asm').read_text()+'\nJohtoNewBarkEastEdge380D::'+(root/'engine/johto_pilot_runtime.asm').read_text() .split('JohtoNewBarkEastEdge380D::',1)[1].split('JohtoRoute26EdgeGateway381E::',1)[0])
+            source+='\n'+'\n'.join((root/'data/johto_route26_stage'/name).read_text() for name in ('route26_roles.asm','route26_policy.asm','route26_abi.asm','route26_live.asm'))
             # Silver family is audited independently; a foreign call here must
             # never execute in the old Route27/Tohjo cases.
             self.external.add('JohtoSilver385BStep')
@@ -333,7 +333,7 @@ def test_380c_bike_and_safe_escape_source(role_source):
                 _,carry,_=s.run('JohtoRoute27FamilyBike380C',memory=s.world(ident,x,y))
                 assert carry==(s.raw(ident,x,y) in (0,3,4,5,8,9,10,11,14))
     assert all(s.raw(193,x,6)==0 for x in (26,36))
-    code=(ROOT/'engine/johto_escape_374g.asm').read_text()
+    code=(ROOT/'engine/johto_escape.asm').read_text()
     assert 'cp 1\n    jr z, .west\n    cp 2\n    jr nz, .store' in code
     assert 'ld b, $30' in code and 'ld b, $28' in code
     assert 'and $c7\n    or b\n    ld [hl], a' in code

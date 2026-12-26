@@ -84,17 +84,17 @@ def check(root=ROOT, reference=None, override=None):
             x,y=w['x'],w['y'];target=w['target'];ordinal=3 if target=='VIOLET_CITY' else w['target_ordinal']-1
             want.append((y,x,ordinal));expected.append(f'MAP_REGION_JOHTO,JOHTO_{sym}_LOCAL_ID,{j},MAP_REGION_JOHTO,JOHTO_{target}_LOCAL_ID')
             require(roles[y*20+x]==(14 if target=='VIOLET_CITY' else 4),'warp role')
-            require(trace_arrival(pilot,text('data/johto_vertical_gate_runtime_314.asm'),text('constants/johto_fixed_map_ids.asm')+'\n'+text('constants/region_map_constants.asm'),f'JOHTO_{sym}_LOCAL_ID',x,y)==0,'ladder/carpet arrival must stand still')
+            require(trace_arrival(pilot,text('data/johto_vertical_gate_runtime.asm'),text('constants/johto_fixed_map_ids.asm')+'\n'+text('constants/region_map_constants.asm'),f'JOHTO_{sym}_LOCAL_ID',x,y)==0,'ladder/carpet arrival must stand still')
         require(rows==want,'runtime warp coordinates or ordinal '+name)
         require(f'INCBIN "{STAGE}/{name}.gold.blk"' in runtime and f'INCBIN "{STAGE}/{name}.gold_roles.bin"' in runtime,'runtime geometry binding')
     require(len(routes)==835 and set(r for r in routes if 'SPROUT_TOWER' in r)==set(expected),'tower route inventory')
-    require(trace_arrival(pilot,text('data/johto_vertical_gate_runtime_314.asm'),text('constants/johto_fixed_map_ids.asm')+'\n'+text('constants/region_map_constants.asm'),'JOHTO_VIOLET_CITY_LOCAL_ID',23,5)==1,'city door arrival')
+    require(trace_arrival(pilot,text('data/johto_vertical_gate_runtime.asm'),text('constants/johto_fixed_map_ids.asm')+'\n'+text('constants/region_map_constants.asm'),'JOHTO_VIOLET_CITY_LOCAL_ID',23,5)==1,'city door arrival')
     require('db 5, 23, 0, JOHTO_REGISTERED_WARP_SELECTOR' in text('data/johto_pilot_map_headers.asm'),'Violet door object')
     require('cp JOHTO_TOWER\n    jp z, .shore' in text('engine/johto_violet_field_skills.asm'),'Surf denial')
     require('JOHTO_TOWER' not in text('data/bike_riding_tilesets.asm'),'bike denial')
-    require('FLYWARP_DATA JOHTO_VIOLET_CITY_WIDTH, 6, 23' in text('engine/johto_escape_374g.asm'),'escape mouth')
+    require('FLYWARP_DATA JOHTO_VIOLET_CITY_WIDTH, 6, 23' in text('engine/johto_escape.asm'),'escape mouth')
     require('callab JohtoTowerAnimate387A' in text('color/vblank.asm'),'missing VBlank dispatch')
-    require('ldh [hMovingBGTilesCounter1], a\n.notTower387A' in text('engine/johto_south_roofs_269.asm'),'missing reload reset')
+    require('ldh [hMovingBGTilesCounter1], a\n.notTower387A' in text('engine/johto_south_roofs.asm'),'missing reload reset')
     a=runtime.split('JohtoTowerAnimate387A::',1)[1].split('JohtoTowerAnimationSchedule387A:',1)[0]
     for token in ['cp JOHTO_TOWER\n    ret nz','ld a, [wIsInBattle]\n    and a\n    ret nz','ld a, [H_AUTOBGTRANSFERENABLED]\n    and a\n    ret nz','ldh a, [hMapLoadVRAMSafeFlag]\n    and a\n    ret nz','ld a, [rVBK]\n    and 1\n    ret nz','rept 16\n    ld a, [hli]\n    ld [de], a\n    inc de\n    endr','and $7f\n    ldh [hMovingBGTilesCounter1], a']:
         require(token in a,'animation guard/write/reset '+token)

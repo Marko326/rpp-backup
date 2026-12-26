@@ -34,9 +34,9 @@ def cpu_model():
     pc = (ROOT/'engine/battle/extended_pc_flags.asm').read_text()
     bank = pc[pc.index('ExtendedPCEnableBank1:'):pc.index('; Bank 1 enabled. Validate')]
     validate = pc[pc.index('ValidateExtendedStoredBox:'):pc.index('; Bank 1 current box flags ->')]
-    high = (ROOT/'engine/species_high_snapshot_414m.asm').read_text()
+    high = (ROOT/'engine/species_high_snapshot.asm').read_text()
     header = high[high.index('IsHighSpeciesHeader414M::'):high.index('; Bank 1 selected; called by actual Continue')]
-    live = (ROOT/'engine/species_live_transfer_414n.asm').read_text()
+    live = (ROOT/'engine/species_live_transfer.asm').read_text()
     # Native stub deliberately destroys hMoney to model scratch aliases. The
     # predef stub captures the address and value given to actual SubBCD.
     stubs = '''
@@ -65,15 +65,15 @@ SubBCDPredef::
     ld [chargeCalled],a
     ret
 '''
-    high_box = (ROOT/'engine/species_box_persistence_415b.asm').read_text()
+    high_box = (ROOT/'engine/species_box_persistence.asm').read_text()
     detect = high_box.split('IsHighBoxSidecar415B::',1)[1].split('; HL=flag block.',1)[0]
     current = high_box.split('IsHighCurrentBox415B::',1)[1].split('; Called in bank 1',1)[0]
     validate_high = high_box.split('ValidateHighBoxSidecar415B::',1)[1].split('; HL=record, BC=flags.',1)[0]
     live_preflight = high_box.split('PreflightLiveCurrentBox415B::',1)[1].split('; Preserve the existing ordinary low path.',1)[0]
-    write415d=(ROOT/'engine/species_live_write_415d.asm').read_text()
+    write415d=(ROOT/'engine/species_live_write.asm').read_text()
     cpu.vals.update(HIGH_BOX_MAGIC0_415B=0xa8,HIGH_BOX_MAGIC1_415B=0x52)
-    live415c = (ROOT/'engine/species_live_read_415c.asm').read_text()
-    lady=(ROOT/'engine/species_daycare_415k.asm').read_text().split('; Do not accept',1)[0]
+    live415c = (ROOT/'engine/species_live_read.asm').read_text()
+    lady=(ROOT/'engine/species_daycare_snapshot.asm').read_text().split('; Do not accept',1)[0]
     src = lady+'\n'+bank+validate+header+live+live415c+stubs+'\nIsHighBoxSidecar415B::'+detect+'\nIsHighCurrentBox415B::'+current+'\nValidateHighBoxSidecar415B::'+validate_high+'\nPreflightLiveCurrentBox415B::'+live_preflight+'\n'+write415d
     src = re.sub(r'^(\w+):$',r'\1::',src,flags=re.M).replace('jpba _MoveMon','jp _MoveMon').replace('predef SubBCDPredef','call SubBCDPredef')
     scope = ''
@@ -207,4 +207,4 @@ def test_actual_caller_guards_and_bank_contract():
     assert day.index('call MoveMon')<day.index('jp c, .done',day.index('call MoveMon'))<day.index('call RemovePokemon')
     assert day.index('callba CheckRegisteredDayCare415K')<day.index('call LoadMonData')
     assert day.index('callba MoveDayCareToPartyAndCharge414N')<day.index('call PlaySoundWaitForCurrent')
-    assert 'INCLUDE "engine/species_live_transfer_414n.asm"' in (ROOT/'main.asm').read_text()
+    assert 'INCLUDE "engine/species_live_transfer.asm"' in (ROOT/'main.asm').read_text()

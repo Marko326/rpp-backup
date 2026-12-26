@@ -4,7 +4,7 @@ from test_ref414_battle_identity import append_source, fixture as roster_fixture
 from test_ref414_creation import model, fixture as creation_fixture, LEVEL
 
 ROOT = Path(__file__).resolve().parents[2]
-CODE = (ROOT/'engine/species_battle_runtime_414q.asm').read_text()
+CODE = (ROOT/'engine/species_battle_runtime.asm').read_text()
 PLAYER_ORIGINAL, ENEMY_ORIGINAL = 0xCfd9, 0xCfd8
 PAL, MOD, SVBK, IE, UNKNOWN = 0xD000, 0xD704, 0xFF70, 0xFFFF, 0x5900
 LOG, SPECIES = 0xC130, 0xC131
@@ -16,11 +16,11 @@ def runtime_model():
         'rIE':IE, 'W2_BgPaletteData':PAL, 'W2_BgPaletteDataModified':MOD,
         'UnknownBattlePalette414Q':UNKNOWN,'wd11e':SPECIES,'learnLog':LOG,
         'wPlayerMonNumber':0xc139,'wPartySpecies':PARTY+1,'wPartyMons':PARTY+8,'MON_SIDECAR_LIVE_REJECT_MASK':0xf0})
-    source=(ROOT/'engine/species_native_runtime_414l.asm').read_text()
+    source=(ROOT/'engine/species_native_runtime.asm').read_text()
     append_source(cpu,'ResolveStagedSpeciesPalette415R::'+source.split('ResolveStagedSpeciesPalette415R::',1)[1].split('ResolveStagedPreviewPage414L::',1)[0])
-    display=(ROOT/'engine/species_battle_display_414p.asm').read_text()
+    display=(ROOT/'engine/species_battle_display.asm').read_text()
     append_source(cpu,'ResolveLowBattleDisplay416I::'+display.split('ResolveLowBattleDisplay416I::',1)[1].split('SpeciesBattleDisplayEnd414P::',1)[0])
-    append_source(cpu, CODE.replace("coord hl,12,0", "ld hl,$c3ac").replace("predef CopyUncompressedPicToTilemap", "call CopyUncompressedPicToTilemap"))
+    append_source(cpu, CODE.replace('callba PrepareBattleNativeRedraw416U','call HeaderFarModel_PrepareBattleNativeRedraw416U').replace("coord hl,12,0", "ld hl,$c3ac").replace("predef CopyUncompressedPicToTilemap", "call CopyUncompressedPicToTilemap"))
     append_source(cpu, '''RegionalFormLoadBattlePokemonPalette::
     ld a,1
     ld [marker],a
@@ -127,18 +127,18 @@ def test_live_hooks_and_unchanged_gate_and_bank_safe_regions():
     assert 'callba RedrawCurrentEnemyBattlePic414Q\n\tjr .done\n.enemyStockHeader\n\tcall GetMonHeader' in anim
     redraw=CODE.split('RedrawCurrentEnemyBattlePic414Q::')[1].split('TryLearnSelectedPartyLevelMove414Q::')[0]
     high=redraw.split('\n.native\n',1)[1].split('ClassifyCurrentEnemyPicture416J::',1)[0]
-    assert 'call StagedSpeciesFrontLocation414K' in high and 'LoadFrontSpriteByMonIndex' not in high
+    assert 'callba PrepareBattleNativeRedraw416U' in high and 'LoadFrontSpriteByMonIndex' not in high
     assert 'predef CopyUncompressedPicToTilemap' in high
     for entry in ('ReadOriginalBattlePaletteIdentity414Q','CopyBattlePalette414Q'):
         body=CODE.split(entry+'::')[1].split('\n    ld [rSVBK],a',2)[1]
         assert not re.search(r'\b(?:push|pop|call|callba|ret|reti|rst)\b',body)
-    assert 'jp RequireLegacyTransferSpecies414N' in (ROOT/'engine/species_live_transfer_414n.asm').read_text()
+    assert 'jp RequireLegacyTransferSpecies414N' in (ROOT/'engine/species_live_transfer.asm').read_text()
     assert 'NUM_POKEMON    EQU 208' in (ROOT/'constants/pokedex_constants.asm').read_text()
 
 
 def redraw_model():
     cpu=runtime_model()
-    locator=(ROOT/'engine/species_native_catalog_414k.asm').read_text().split('; Native picture locator:',1)[1].split('INCLUDE "data/species_native_catalog_414k.asm"',1)[0]
+    locator=(ROOT/'engine/species_native_catalog.asm').read_text().split('; Native picture locator:',1)[1].split('INCLUDE "data/species_native_catalog.asm"',1)[0]
     append_source(cpu, ';'+locator)
     cpu.vals.update({'wMonHSpriteDim - wMonHeader':10,'wMonHBackSprite - wMonHeader':13,
                      'wSpriteInputPtr':0xc140,'vFrontPic':0x9000,'hStartTileID':0xffa0,

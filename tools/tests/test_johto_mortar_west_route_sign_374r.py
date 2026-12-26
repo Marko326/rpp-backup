@@ -25,7 +25,7 @@ def test_source_and_gold_west_route():
     ('engine/overworld/map_name_sign.asm',
      'cp MAP_REGION_JOHTO\n\tjr nz, .legacyIdentityKey',
      'cp MAP_REGION_KANTO\n\tjr nz, .legacyIdentityKey'),
-    ('data/johto_mount_mortar_stage/REF374N_1f_inside_runtime.asm',
+    ('data/johto_mount_mortar_stage/mount_mortar_1f_inside_runtime.asm',
      'db 47, 11, 4, JOHTO_REGISTERED_WARP_SELECTOR',
      'db 48, 11, 4, JOHTO_REGISTERED_WARP_SELECTOR'),
     ('data/game_version.asm','db "REF-376@"','db "REF-BAD@"'),

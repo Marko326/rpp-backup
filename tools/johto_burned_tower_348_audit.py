@@ -35,8 +35,8 @@ def get_records(code, symbol, count):
 
 def audit(root=ROOT, gold=None):
     read=lambda name:(root/name).read_text()
-    one=read('data/johto_burned_tower/REF347_1f_runtime.asm')
-    below=read('data/johto_burned_tower/REF348_b1f_runtime.asm')
+    one=read('data/johto_burned_tower/burned_tower_1f_runtime.asm')
+    below=read('data/johto_burned_tower/burned_tower_b1f_runtime.asm')
     rec1=get_records(one,'JohtoBurnedTower1FRuntimeObjects',14)
     recb=get_records(below,'JohtoBurnedTowerB1FRuntimeObjects',6)
     require([(x,y) for y,x,_ in rec1]==GOLD_1F,'1F Gold XY warp order / YX conversion')
@@ -67,9 +67,9 @@ def audit(root=ROOT, gold=None):
         require(f'JOHTO_BURNED_TOWER_B1F_LOCAL_ID, {ordinal}, MAP_REGION_JOHTO' not in route, f'B1F arrival {ordinal} improperly active')
     require('callab JohtoPilotResolveWarpDestination' not in below.split('JohtoBurnedTowerMaybeFallWarp::',1)[1].split('JohtoEnterMapAnimationDispatcher::',1)[0], 'fall helper resolves destination twice')
     require('set 7, [hl]' in below and 'callab JohtoBurnedTowerMaybeFallWarp' in read('home/overworld.asm'), 'fall flag and call chain')
-    require('callba CheckForCollisionWhenPushingBoulderLegacy' in below and 'callab JohtoBurnedTowerB1FCheckForCollisionWhenPushingBoulder' in (read('engine/overworld/player_state.asm')+read('data/johto_mount_mortar_stage/REF374N_1f_inside_runtime.asm')), 'reuse Strength collision entry')
+    require('callba CheckForCollisionWhenPushingBoulderLegacy' in below and 'callab JohtoBurnedTowerB1FCheckForCollisionWhenPushingBoulder' in (read('engine/overworld/player_state.asm')+read('data/johto_mount_mortar_stage/mount_mortar_1f_inside_runtime.asm')), 'reuse Strength collision entry')
     require('xor $fe' in below and 'ld [hSCY], a' in below, 'reuse elevator SCY shaking waveform')
-    require('INCLUDE "data/johto_burned_tower/REF348_b1f_runtime.asm"' in read('main.asm'), 'B1F runtime included')
+    require('INCLUDE "data/johto_burned_tower/burned_tower_b1f_runtime.asm"' in read('main.asm'), 'B1F runtime included')
     require('DEF NUM_JOHTO_ACTIVE_MAPS EQU 64' in read('constants/region_map_constants.asm'), '64 active maps')
     for name in ('data/johto_pilot_runtime_assets.asm','data/johto_stable_id_slots.asm'):
         require('ASSERT NUM_JOHTO_ACTIVE_MAPS == 64' in read(name),f'{name} stale cardinality')

@@ -19,14 +19,14 @@ OLD_BODY = """	ld hl, wSpriteStateData1
 """
 
 def test_sprite_reset_body_is_identical_to_original():
-    bank = (ROOT / 'home/rom0_relief_349.asm').read_text()
+    bank = (ROOT / 'home/rom0_relief.asm').read_text()
     assert 'ResetPlayerSpriteData_ROMX::\n' + OLD_BODY in bank
     assert 'ResetPlayerSpriteData_ClearSpriteData::\n\tld bc, $10\n\txor a\n\tjp FillMemory' in bank
 
 def test_home_gateway_preserves_return_a_and_bank():
     home=(ROOT / 'home.asm').read_text()
     assert re.search(r'ResetPlayerSpriteData::\n\tcallab ResetPlayerSpriteData_ROMX\n\tld a, \$1\n\tret',home)
-    assert 'ASSERT BANK(ResetPlayerSpriteData_ROMX) == $2a' in (ROOT/'home/rom0_relief_349.asm').read_text()
+    assert 'ASSERT BANK(ResetPlayerSpriteData_ROMX) == $2a' in (ROOT/'home/rom0_relief.asm').read_text()
 
 def test_existing_bank1_call_footprint_is_not_increased():
     for file in ('engine/oak_speech.asm','engine/menu/main_menu.asm'):
@@ -36,6 +36,6 @@ def test_existing_bank1_call_footprint_is_not_increased():
 
 def test_no_other_direct_calls_to_romx_private_helper():
     for file in ROOT.rglob('*.asm'):
-        if file.relative_to(ROOT).as_posix()=='home/rom0_relief_349.asm': continue
+        if file.relative_to(ROOT).as_posix()=='home/rom0_relief.asm': continue
         data=file.read_text(errors='ignore')
         assert not re.search(r'\b(call|jp) ResetPlayerSpriteData_ClearSpriteData\b',data)

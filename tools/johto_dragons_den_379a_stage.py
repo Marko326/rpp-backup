@@ -202,7 +202,7 @@ def audit(root, gold=None, overrides=None):
         routes = registered_routes(read('engine/johto_pilot_runtime.asm').decode())
         if not live:
             ck(not any('DRAGONS_DEN' in row for row in routes), 'Dragon Den routes must remain inactive')
-        town = warp_objects(read('data/johto_blackthorn_runtime_326.asm').decode(), 'JohtoBlackthornRuntimeObjects')
+        town = warp_objects(read('data/johto_blackthorn_runtime.asm').decode(), 'JohtoBlackthornRuntimeObjects')
         if not live:
             ck(not any((x,y) == (20,1) for x,y,_ in town), 'Blackthorn north entrance must remain closed')
         else:
@@ -218,7 +218,11 @@ def audit(root, gold=None, overrides=None):
             ck(town[2:3]==[(20,1,0)], 'Blackthorn exact entrance ordinal')
             tables={city:town}
             for sym,name,ident,tileset,w,h,border in MAPS:
-                path=STAGE/f'REF379B_{name}_runtime.asm'
+                runtime_file = {
+                    'DragonsDen1F': 'dragons_den_1f_runtime.asm',
+                    'DragonsDenB1F': 'dragons_den_b1f_runtime.asm',
+                }[name]
+                path=STAGE/runtime_file
                 src=read(path).decode()
                 label='Johto'+name
                 objects=warp_objects(src,label+'RuntimeObjects379B')
@@ -231,12 +235,12 @@ def audit(root, gold=None, overrides=None):
                 suffix='crystal' if crystal and name=='DragonsDenB1F' else 'gold'
                 ck(f'INCBIN "{STAGE}/{name}.{suffix}.blk"' in src, name+' live original blocks')
             if crystal:
-                src=read(STAGE/'REF379C_DragonShrine_runtime.asm').decode()
+                src=read(STAGE/'dragon_shrine_runtime.asm').decode()
                 tables[shrine]=warp_objects(src,'JohtoDragonShrineRuntimeObjects379C')
                 ck(tables[shrine]==[(4,9,1),(5,9,1)], 'Crystal shrine exit carpets')
                 ck('db 5, 5' in src and 'db $00' in src and 'db 0 ; no NPCs/events' in src and 'db 0 ; no signs/items' in src, 'Crystal shrine empty physical header')
             pilot=read('engine/johto_pilot_runtime.asm').decode()
-            vertical=read('data/johto_vertical_gate_runtime_314.asm').decode()
+            vertical=read('data/johto_vertical_gate_runtime.asm').decode()
             symbols=fixed+read('constants/region_map_constants.asm').decode()
             for source,i,dest in expected:
                 sx,sy,target=tables[source][i]
@@ -245,20 +249,20 @@ def audit(root, gold=None, overrides=None):
                 ck(trace_arrival(pilot,vertical,symbols,dest,x,y)==(1 if dest in (city,deep) else 0), f'{source}/{i} exact arrival step')
             for dest,x,y in ((city,20,2),(deep,20,4),(one,3,3),(one,5,13)):
                 ck(trace_arrival(pilot,vertical,symbols,dest,x,y)==0, f'{dest} adjacent / ladder stationary')
-            role=read('engine/johto_dragons_den_379b.asm').decode()
+            role=read('engine/johto_dragons_den.asm').decode()
             if crystal:
                 ck('DragonShrine.crystal_roles.bin' in role and 'DragonsDenB1F.crystal_roles.bin' in role and 'cp 15 ; Crystal DOOR' in role, 'Crystal runtime role dispatch')
-                ck('JOHTO_DRAGON_SHRINE_LOCAL_ID' in read('engine/johto_land_collision_gateway_272.asm').decode(), 'Crystal shrine land collision dispatch')
+                ck('JOHTO_DRAGON_SHRINE_LOCAL_ID' in read('engine/johto_land_collision_gateway.asm').decode(), 'Crystal shrine land collision dispatch')
             hooks={
-                'engine/johto_land_collision_gateway_272.asm':['callab JohtoDragonsDenLandDecision379B'],
+                'engine/johto_land_collision_gateway.asm':['callab JohtoDragonsDenLandDecision379B'],
                 'engine/johto_violet_field_skills.asm':['callab JohtoDragonsDenSurfDecision379B','callab JohtoDragonsDenWaterAhead379B'],
-                'home/rom0_relief_349.asm':['callab JohtoDragonsDenBike379B'],
-                'engine/overworld/johto_whirlpool_376a.asm':['db 10, 20','callab JohtoDragonsDenReverseRole379B'],
-                'engine/johto_ice_path_slide_368f.asm':['cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID','callab JohtoWhirlpoolResume376D'],
+                'home/rom0_relief.asm':['callab JohtoDragonsDenBike379B'],
+                'engine/overworld/johto_whirlpool.asm':['db 10, 20','callab JohtoDragonsDenReverseRole379B'],
+                'engine/johto_ice_path_slide.asm':['cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID','callab JohtoWhirlpoolResume376D'],
                 'color/loadpalettes.asm':['callab JohtoBGFamily393B'],
-                'color/johto_bg_family_393b.asm':['cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID','ld a, JOHTO_DARK_CAVE ; Gold NITE'],
+                'color/johto_bg_family.asm':['cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID','ld a, JOHTO_DARK_CAVE ; Gold NITE'],
                 'color/vblank.asm':['cp JOHTO_DRAGONS_DEN_B1F_LOCAL_ID'],
-                'engine/johto_escape_374g.asm':['FLYWARP_DATA JOHTO_BLACKTHORN_CITY_WIDTH, 2, 20'],
+                'engine/johto_escape.asm':['FLYWARP_DATA JOHTO_BLACKTHORN_CITY_WIDTH, 2, 20'],
             }
             for path,required in hooks.items():
                 ck(all(token in read(path).decode() for token in required), path+' missing Dragon Den live hook')

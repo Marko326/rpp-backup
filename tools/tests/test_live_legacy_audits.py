@@ -27,10 +27,10 @@ def test_live_legacy_cli(script):
 @pytest.mark.parametrize('optimized', [False, True])
 @pytest.mark.parametrize('script,source_files,reason', [
     ('verify_ref373o_dynamic_shake_guard.py',
-     ('engine/overworld/field_moves.asm', 'data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm',
+     ('engine/overworld/field_moves.asm', 'data/johto_ice_path_stage/ice_path_b1f_runtime.asm',
       'color/refreshmaps.asm'), 'version_at_least'),
     ('johto_fly_environment_374f_audit.py',
-     ('engine/menu/start_sub_menus.asm', 'home/rom0_relief_349.asm',
+     ('engine/menu/start_sub_menus.asm', 'home/rom0_relief.asm',
       'engine/johto_pilot_runtime.asm'), 'minimum REF-374F'),
 ])
 def test_cli_bad_version_rejected_even_when_optimized(tmp_path, optimized, script, source_files, reason):

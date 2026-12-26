@@ -19,9 +19,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = 'data/johto_mount_mortar_stage/'
-CORE = 'data/johto_mount_mortar_stage/REF374N_1f_inside_runtime.asm'
-OUT = 'data/johto_mount_mortar_stage/REF374L_1f_outside_runtime.asm'
-DEEP = 'data/johto_mount_mortar_stage/REF374O_deep_floors_runtime.asm'
+CORE = 'data/johto_mount_mortar_stage/mount_mortar_1f_inside_runtime.asm'
+OUT = 'data/johto_mount_mortar_stage/mount_mortar_1f_outside_runtime.asm'
+DEEP = 'data/johto_mount_mortar_stage/mount_mortar_deep_floors_runtime.asm'
 
 # Gold files, source object-table warp number (1-based), target coordinate.
 MAPS = {

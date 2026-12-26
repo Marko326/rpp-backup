@@ -6,8 +6,8 @@ import re
 from pathlib import Path
 
 TARGETS = ((22, 12), (42, 24), (6, 30), (28, 48))
-ENGINE = 'engine/overworld/johto_whirlpool_376a.asm'
-WEST = 'data/johto_west_sea_runtime_299.asm'
+ENGINE = 'engine/overworld/johto_whirlpool.asm'
+WEST = 'data/johto_west_sea_runtime.asm'
 FIELD = 'engine/overworld/field_moves.asm'
 MENU = 'engine/menu/start_sub_menus.asm'
 LOOKUP = 'engine/menu/text_box.asm'
@@ -74,7 +74,7 @@ def audit(root: Path, gold: Path | None = None, overrides=None) -> list[str]:
     phase=section(anim,'ld a, 2\n    ld [rSVBK], a','ld a, c\n    ld [rSVBK], a')
     need(phase.count('cp 104') == 2 and 'ld [W2_JohtoWhirlpoolPhase], a' in phase and not re.search(r'^\s*(?:push|pop|call|ret)\b',phase,re.M), 'Whirlpool WRAM2 bank ABI')
     need('W2_JohtoWhirlpoolPhase          EQU $d7a2' in txt('color/wram.asm') and
-         'ld [W2_JohtoWhirlpoolPhase], a' in txt('engine/johto_south_roofs_269.asm'), 'Whirlpool phase/reset contract')
+         'ld [W2_JohtoWhirlpoolPhase], a' in txt('engine/johto_south_roofs.asm'), 'Whirlpool phase/reset contract')
     need('gfx/tilesets/whirlpool/%.2bpp: tools/gfx =' in txt('Makefile'), 'Whirlpool source frame trimming not disabled')
     for i in range(1,5):
         asset=f'gfx/tilesets/whirlpool/{i}.png'
@@ -138,9 +138,9 @@ def audit(root: Path, gold: Path | None = None, overrides=None) -> list[str]:
          'ASSERT wFlashCaveVisitState == $cc95' in txt('wram.asm') and
          ordered(txt('wram.asm'), ('wWhichTrade::', 'wJohtoWhirlpoolPending::', 'wStandingOnWarpPadOrHole::')) and
          ordered(txt('engine/overworld/clear_variables.asm'), ('xor a', 'ld hl, wWhichTrade', 'ld bc, wStandingOnWarpPadOrHole - wWhichTrade', 'call FillMemory')), 'pending reset / no WRAM layout shift')
-    need(ordered(txt('engine/johto_ice_path_slide_368f.asm').split('JohtoOverworldInjectSpecialMovement375B::',1)[1], ('cp JOHTO_RUNTIME_MAP_HANDLE', 'cp MAP_REGION_JOHTO', 'cp JOHTO_ROUTE_41_LOCAL_ID', 'ld a, [wJohtoWhirlpoolPending]', 'cp PARTY_LENGTH + 1', 'callab JohtoWhirlpoolResume376D', 'ret c')) and
+    need(ordered(txt('engine/johto_ice_path_slide.asm').split('JohtoOverworldInjectSpecialMovement375B::',1)[1], ('cp JOHTO_RUNTIME_MAP_HANDLE', 'cp MAP_REGION_JOHTO', 'cp JOHTO_ROUTE_41_LOCAL_ID', 'ld a, [wJohtoWhirlpoolPending]', 'cp PARTY_LENGTH + 1', 'callab JohtoWhirlpoolResume376D', 'ret c')) and
          ordered(txt('home/overworld.asm'), ('call JoypadOverworld', 'callab JohtoOverworldInjectSpecialMovement375B', 'callba SafariZoneCheck')), 'resume only at existing completed-step boundary')
-    need('INCLUDE "engine/overworld/johto_whirlpool_376a.asm"' in txt('main.asm') and
+    need('INCLUDE "engine/overworld/johto_whirlpool.asm"' in txt('main.asm') and
          txt('main.asm').count('INCLUDE "engine/overworld/clear_variables.asm"') == 1 and
          'INCLUDE "engine/overworld/clear_variables.asm"' in txt('main.asm'), 'existing map-entry clear remains linked')
     need('WantWhirlpool376AText:\n    text "Want to use"\n    line "Whirlpool?@@"' in code and 'line "Whirlpool!@@"' in code and 'para "A #mon may be"' in code and 'line "Whirlpool here!@@"' in code and 'text "A whirlpool is in"' not in code, 'RPP title-case and direct prompt dialogue')
@@ -165,7 +165,7 @@ def audit(root: Path, gold: Path | None = None, overrides=None) -> list[str]:
           'jr z, .whirlpoolWater376E', 'cp $07', 'jr nz, .unchanged376A',
           'ld a, [wWalkBikeSurfState]', 'cp 2', 'jr nz, .unchanged376A',
           '.whirlpoolWater376E\n', 'ld e, 2\n    ret')), 'exact live $07 Surf / $36 water role only')
-    step = section(txt('engine/johto_ice_path_slide_368f.asm'), 'JohtoIcePathArmAfterStep368F::', 'JohtoIcePathArmAfterLedge374I::')
+    step = section(txt('engine/johto_ice_path_slide.asm'), 'JohtoIcePathArmAfterStep368F::', 'JohtoIcePathArmAfterLedge374I::')
     need(ordered(step, ('bit 7, a ; scripted movement', 'jr nz, .clear', 'bit 6, a ; jumping',
           'jr nz, .clear', 'cp 2 ; Surf', 'jr z, .surfStep376E', '.surfStep376E\n',
           'ld [wIcePathSlideHeading], a', 'callab JohtoWhirlpoolForceAfterStep376E', 'ret')), 'force only on completed real Surf step')
@@ -220,7 +220,7 @@ def audit(root: Path, gold: Path | None = None, overrides=None) -> list[str]:
     need('db WHIRLPOOL, $0B, $09' in lookup and 'db "Whirlpool@"' in lookup and 'cp WHIRLPOOL\n\tjr nz, .lookupFieldMove\n.johtoFieldMove376A\n\tld a, [wCurRegion]\n\tcp MAP_REGION_JOHTO\n\tjr nz, .nextMove' in lookup, 'real move and Johto-only menu visibility')
     need('db 4 ; four original Whirl Islands mouths' in west, 'four original island mouths')
     need('dbw BANK(Sfx_Surf), Sfx_Surf' in txt('crysaudio/rbsfx.asm') and 'const GSSFX_WHIRLPOOL' in txt('constants/music_constants.asm'), 'Gold Surf SFX alias')
-    need('INCLUDE "engine/overworld/johto_whirlpool_376a.asm"' in txt('main.asm'), 'runtime link inclusion')
+    need('INCLUDE "engine/overworld/johto_whirlpool.asm"' in txt('main.asm'), 'runtime link inclusion')
     if gold is not None:
         try:
             from johto_gold_door_audit import GoldCollisionIndex

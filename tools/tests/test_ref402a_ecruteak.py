@@ -19,7 +19,7 @@ def test_bad_grid_rejected(k,n,i,t,w,h,b):
 
 @pytest.mark.parametrize('old,new',[('db 0, 3, PLAYER_DIR_DOWN','db 0, 3, PLAYER_DIR_UP'),('db 11, 3, PLAYER_DIR_DOWN','db 11, 4, PLAYER_DIR_DOWN'),('jp z, .danceLanding402A','jp z, .ecruteak')])
 def test_bad_hop_rejected(old,new):
-    rt=(ROOT/STAGE/'runtime.asm').read_text();shared=(ROOT/'data/johto_new_bark_stage/runtime.asm').read_text();ledges=(ROOT/'engine/overworld/ledges.asm').read_text();land=(ROOT/'engine/johto_land_collision_gateway_272.asm').read_text();g=grid(ROOT,rt,shared,*MAPS[1][:-1])[2]
+    rt=(ROOT/STAGE/'runtime.asm').read_text();shared=(ROOT/'data/johto_new_bark_stage/runtime.asm').read_text();ledges=(ROOT/'engine/overworld/ledges.asm').read_text();land=(ROOT/'engine/johto_land_collision_gateway.asm').read_text();g=grid(ROOT,rt,shared,*MAPS[1][:-1])[2]
     # Scope the mutation to the Dance Theater table or dispatch.
     assert old in ledges
     if old.startswith('db '):
@@ -28,7 +28,7 @@ def test_bad_hop_rejected(old,new):
     with pytest.raises(AssertionError):hop_audit(ledges,land,shared,g)
 
 def test_bad_landing_rejected():
-    rt=(ROOT/STAGE/'runtime.asm').read_text();shared=(ROOT/'data/johto_new_bark_stage/runtime.asm').read_text();ledges=(ROOT/'engine/overworld/ledges.asm').read_text();land=(ROOT/'engine/johto_land_collision_gateway_272.asm').read_text();g=list(grid(ROOT,rt,shared,*MAPS[1][:-1])[2]);g[5*12]='WALL'
+    rt=(ROOT/STAGE/'runtime.asm').read_text();shared=(ROOT/'data/johto_new_bark_stage/runtime.asm').read_text();ledges=(ROOT/'engine/overworld/ledges.asm').read_text();land=(ROOT/'engine/johto_land_collision_gateway.asm').read_text();g=list(grid(ROOT,rt,shared,*MAPS[1][:-1])[2]);g[5*12]='WALL'
     with pytest.raises(AssertionError,match='safe two-step landing'):hop_audit(ledges,land,shared,g)
 
 
@@ -36,7 +36,7 @@ def test_bad_landing_rejected():
 def dance_inputs():
     shared=(ROOT/'data/johto_new_bark_stage/runtime.asm').read_text()
     ledges=(ROOT/'engine/overworld/ledges.asm').read_text()
-    land=(ROOT/'engine/johto_land_collision_gateway_272.asm').read_text()
+    land=(ROOT/'engine/johto_land_collision_gateway.asm').read_text()
     g=list(grid(ROOT,(ROOT/STAGE/'runtime.asm').read_text(),shared,*MAPS[1][:-1])[2])
     return ledges,land,shared,g
 

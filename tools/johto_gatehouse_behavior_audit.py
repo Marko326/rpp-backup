@@ -540,9 +540,9 @@ def audit_active_gatehouse_carpet_walkability(
             descriptors[constants[symbol]] = (tileset, width, height)
 
         south = txt('engine/johto_south_geometry.asm')
-        south_gateway = txt('engine/johto_land_collision_gateway_272.asm')
-        east = txt('data/johto_east_runtime_300.asm')
-        east_gateway = txt('engine/johto_land_collision_gateway_272.asm')
+        south_gateway = txt('engine/johto_land_collision_gateway.asm')
+        east = txt('data/johto_east_runtime.asm')
+        east_gateway = txt('engine/johto_land_collision_gateway.asm')
         shared_wiring_ok = check_shared303(south, east, east, constants)
         tileset_headers = txt('data/tileset_headers.asm')
         collision_source = txt('data/collision.asm')

@@ -606,7 +606,7 @@ def audit(project: Path, gold: Path) -> dict:
     # the actual ROM0 -> ROMX call and E=0 result rather than an obsolete
     # inline ROM0 shape (which used to make this test fail on valid builds).
     collision_entry = overworld.split('CollisionCheckOnLand::', 1)[1].split('\n.collision\n', 1)[0]
-    land = _read(project, 'engine/johto_land_collision_gateway_272.asm')
+    land = _read(project, 'engine/johto_land_collision_gateway.asm')
     guide = land.split('JohtoOverworldSouthLandDecision::', 1)[1].split('\n.southMaps\n', 1)[0]
     _check(checks, errors, 'one_step_up_entry_guard',
            all(token in collision_entry for token in (

@@ -20,7 +20,7 @@ FILES=[
 'color/data/map_palette_sets.asm','color/data/map_palette_assignments.asm','color/sprites.asm',
 'engine/johto_shared_pokecenter.asm','engine/overworld/healing_machine.asm',
 'engine/overworld/pokecenter.asm','engine/overworld/set_blackout_map.asm',
-'engine/johto_gold_healing_machine_337.asm',
+'engine/johto_gold_healing_machine.asm',
 'engine/johto_pilot_runtime.asm','engine/town_map.asm','constants/tilesets.asm',
 'data/tileset_headers.asm','main.asm','home.asm'
 ]
@@ -52,16 +52,16 @@ class GoldCenter335(unittest.TestCase):
     def test_wrong_room_tileset(self):
         self.check_mutation('engine/johto_shared_pokecenter.asm','db JOHTO_POKECENTER','db POKECENTER','gold_runtime_room_and_warps')
     def test_nurse_yes_must_write_record(self):
-        self.check_mutation('engine/johto_gold_healing_machine_337.asm','ld [wJohtoLastHealMagic], a',
+        self.check_mutation('engine/johto_gold_healing_machine.asm','ld [wJohtoLastHealMagic], a',
                             'ld [wLastBlackoutMap], a','healing_yes_only_post_animation')
     def test_record_after_animation_not_before(self):
-        self.check_mutation('engine/johto_gold_healing_machine_337.asm','call WaitForSongToFinish',
+        self.check_mutation('engine/johto_gold_healing_machine.asm','call WaitForSongToFinish',
                             'call SomeOtherFunction','healing_yes_only_post_animation')
     def test_kanto_recovery_preserved(self):
         self.check_mutation('engine/johto_shared_pokecenter.asm','ld [wLastBlackoutMap], a',
                             'ld [wJohtoLastHealLocalID], a','kanto_heal_kept_and_no_early_johto_stamp')
     def test_writer_rejects_wrong_map(self):
-        self.check_mutation('engine/johto_gold_healing_machine_337.asm',
+        self.check_mutation('engine/johto_gold_healing_machine.asm',
                             'cp JOHTO_CHERRYGROVE_POKECENTER_1F_LOCAL_ID',
                             'cp JOHTO_CHERRYGROVE_LOCAL_ID',
                             'writer_restricted_to_active_center')

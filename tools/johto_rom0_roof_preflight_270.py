@@ -15,7 +15,7 @@ def audit(root=ROOT):
     root = Path(root)
     problems=[]
     home=(root/'home/overworld.asm').read_text(encoding='utf-8')
-    roofs=(root/'engine/johto_south_roofs_269.asm').read_text(encoding='utf-8')
+    roofs=(root/'engine/johto_south_roofs.asm').read_text(encoding='utf-8')
     mains=(root/'main.asm').read_text(encoding='utf-8')
     macros=(root/'macros/asm_macros.asm').read_text(encoding='utf-8')
     def part(text, beginning, end):

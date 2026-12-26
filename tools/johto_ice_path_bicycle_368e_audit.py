@@ -15,11 +15,11 @@ from pathlib import Path
 import re
 
 FLOORS = {
-    'IcePath1F': ('JOHTO_ICE_PATH_1F_LOCAL_ID', '.icePathBike', 'JohtoIcePath1FBikeFloorAllowed367J', 'JohtoIcePath1FRoleAt367F', 'ice_path_1f_runtime_367e.asm', (40, 36), {0, 5}),
-    'IcePathB1F': ('JOHTO_ICE_PATH_B1F_LOCAL_ID', '.icePathB1FBike', 'JohtoIcePathB1FBikeFloorAllowed367K', 'JohtoIcePathB1FRoleAt367K', 'ice_path_b1f_runtime_367k.asm', (20, 36), {0}),
-    'IcePathB2FMahoganySide': ('JOHTO_ICE_PATH_B2F_MAHOGANY_SIDE_LOCAL_ID', '.icePathB2FMahoganyBike', 'JohtoIcePathB2FMahoganyBikeFloorAllowed368A', 'JohtoIcePathB2FMahoganyRoleAt368A', 'ice_path_b2f_mahogany_runtime_368a.asm', (20, 18), {0}),
-    'IcePathB2FBlackthornSide': ('JOHTO_ICE_PATH_B2F_BLACKTHORN_SIDE_LOCAL_ID', '.icePathB2FBlackthornBike', 'JohtoIcePathB2FBlackthornBikeFloorAllowed368C', 'JohtoIcePathB2FBlackthornRoleAt368C', 'ice_path_b2f_blackthorn_runtime_368c.asm', (10, 18), {0}),
-    'IcePathB3F': ('JOHTO_ICE_PATH_B3F_LOCAL_ID', '.icePathB3FBike', 'JohtoIcePathB3FBikeFloorAllowed368B', 'JohtoIcePathB3FRoleAt368B', 'ice_path_b3f_runtime_368b.asm', (20, 18), {0}),
+    'IcePath1F': ('JOHTO_ICE_PATH_1F_LOCAL_ID', '.icePathBike', 'JohtoIcePath1FBikeFloorAllowed367J', 'JohtoIcePath1FRoleAt367F', 'ice_path_1f_runtime.asm', (40, 36), {0, 5}),
+    'IcePathB1F': ('JOHTO_ICE_PATH_B1F_LOCAL_ID', '.icePathB1FBike', 'JohtoIcePathB1FBikeFloorAllowed367K', 'JohtoIcePathB1FRoleAt367K', 'ice_path_b1f_runtime.asm', (20, 36), {0}),
+    'IcePathB2FMahoganySide': ('JOHTO_ICE_PATH_B2F_MAHOGANY_SIDE_LOCAL_ID', '.icePathB2FMahoganyBike', 'JohtoIcePathB2FMahoganyBikeFloorAllowed368A', 'JohtoIcePathB2FMahoganyRoleAt368A', 'ice_path_b2f_mahogany_runtime.asm', (20, 18), {0}),
+    'IcePathB2FBlackthornSide': ('JOHTO_ICE_PATH_B2F_BLACKTHORN_SIDE_LOCAL_ID', '.icePathB2FBlackthornBike', 'JohtoIcePathB2FBlackthornBikeFloorAllowed368C', 'JohtoIcePathB2FBlackthornRoleAt368C', 'ice_path_b2f_blackthorn_runtime.asm', (10, 18), {0}),
+    'IcePathB3F': ('JOHTO_ICE_PATH_B3F_LOCAL_ID', '.icePathB3FBike', 'JohtoIcePathB3FBikeFloorAllowed368B', 'JohtoIcePathB3FRoleAt368B', 'ice_path_b3f_runtime.asm', (20, 18), {0}),
 }
 # Sanity-check totals from the pinned Gold source reference; catches accidental
 # truncation, wrong Gold floor selection and incorrect ICE/FLOOR role offsets.
@@ -50,7 +50,7 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> tuple[
             errors.append(message)
 
     refs = json.loads(source('docs/REF367A_ICE_PATH_GOLD_SOURCE_CONTRACT.json'))['assets']
-    public = source('home/rom0_relief_349.asm')
+    public = source('home/rom0_relief.asm')
     entry = public.split('IsBikeRidingAllowed::', 1)[-1].split('\n.legacyBike\n', 1)[0]
     entry_clean = re.sub(r';[^\n]*', '', entry)
     check('cp JOHTO_RUNTIME_MAP_HANDLE' in entry_clean and

@@ -48,15 +48,15 @@ def test_missing_route():
 
 
 def test_wrong_town_warp():
-    p = 'data/johto_blackthorn_runtime_326.asm'
+    p = 'data/johto_blackthorn_runtime.asm'
     s = (ROOT / p).read_text().replace('db 1, 20, 0, JOHTO_REGISTERED_WARP_SELECTOR','db 1, 21, 0, JOHTO_REGISTERED_WARP_SELECTOR',1)
     assert 'Blackthorn exact entrance ordinal' in audit(ROOT, overrides={p:s})
 
 
 @pytest.mark.parametrize('path,old,new', [
     ('engine/johto_violet_field_skills.asm','callab JohtoDragonsDenWaterAhead379B','nop'),
-    ('engine/overworld/johto_whirlpool_376a.asm','db 10, 20','db 11, 20'),
-    ('engine/johto_escape_374g.asm','FLYWARP_DATA JOHTO_BLACKTHORN_CITY_WIDTH, 2, 20','FLYWARP_DATA JOHTO_BLACKTHORN_CITY_WIDTH, 1, 20'),
+    ('engine/overworld/johto_whirlpool.asm','db 10, 20','db 11, 20'),
+    ('engine/johto_escape.asm','FLYWARP_DATA JOHTO_BLACKTHORN_CITY_WIDTH, 2, 20','FLYWARP_DATA JOHTO_BLACKTHORN_CITY_WIDTH, 1, 20'),
     ('engine/johto_pilot_runtime.asm','jp z, JohtoDragonsDenDownCarpet379B','jp nz, JohtoDragonsDenDownCarpet379B'),
 ])
 def test_live_hook_corruption(path,old,new):
@@ -69,7 +69,7 @@ def test_crystal_asset_and_shrine_exit_corruption():
     p=STAGE/'DragonsDenB1F.crystal_roles.bin'
     b=(ROOT/p).read_bytes()
     assert any('Crystal asset drift' in e for e in audit(ROOT, overrides={str(p):bytes([b[0]^1])+b[1:]}))
-    p=STAGE/'REF379C_DragonShrine_runtime.asm'
+    p=STAGE/'dragon_shrine_runtime.asm'
     s=(ROOT/p).read_text().replace('db 9, 5, 1,','db 8, 5, 1,')
     assert 'Crystal shrine exit carpets' in audit(ROOT, overrides={str(p):s})
 

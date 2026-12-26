@@ -18,14 +18,14 @@ class TestRoute43VisualPreview317(unittest.TestCase):
         self.assertEqual(result['status'], 'PASS_STATIC_ONLY')
 
     def test_mutation_missing_south_preview_fails(self):
-        filename = 'data/johto_route43_runtime_315.asm'
+        filename = 'data/johto_route43_runtime.asm'
         raw = (ROOT / filename).read_text()
         self.assertIn('db NORTH | SOUTH', raw)
         result = audit(ROOT, Path(GOLD), {filename: raw.replace('db NORTH | SOUTH', 'db NORTH')})
         self.assertIn('Gold_NORTH_SOUTH_preview_flags', result['errors'])
 
     def test_mutation_wrong_south_source_fails(self):
-        filename = 'data/johto_route43_runtime_315.asm'
+        filename = 'data/johto_route43_runtime.asm'
         raw = (ROOT / filename).read_text()
         self.assertIn('dw JohtoMahoganyBlocks', raw)
         result = audit(ROOT, Path(GOLD), {filename: raw.replace('dw JohtoMahoganyBlocks', 'dw JohtoRoute43Blocks', 1)})

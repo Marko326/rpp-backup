@@ -16,7 +16,7 @@ def test_bad_grid_rejected(k,n,i,t,w,h,b):
         grid(ROOT,rt,dispatch.replace(old,f'ld hl, Johto{n}RuntimeRoles\n    ld de, ${2*w+2:02x}{2*h:02x}'),k,n,i,t,w,h)
 
 def test_bad_lake_ordinal_rejected():
-    east=(ROOT/'data/johto_east_runtime_300.asm').read_text();lake=(ROOT/'data/johto_lake_of_rage_321.asm').read_text()
+    east=(ROOT/'data/johto_east_runtime.asm').read_text();lake=(ROOT/'data/johto_lake_of_rage.asm').read_text()
     with pytest.raises(AssertionError):exterior_objects(east,lake.replace('db 3, 7, 0, JOHTO_REGISTERED_WARP_SELECTOR','db 3, 7, 1, JOHTO_REGISTERED_WARP_SELECTOR'))
 
 def test_bad_door_dispatch_rejected():

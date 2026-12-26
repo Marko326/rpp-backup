@@ -59,7 +59,7 @@ warp_event 3, 5, ROUTE_35_NATIONAL_PARK_GATE, 3
         self.proj = Path(self.tmp.name)/'project'
         for path in ('constants/region_map_constants.asm', 'data/game_version.asm',
                      'data/johto_south_runtime.asm',
-                     'engine/johto_ilex_mature_runtime_275.asm',
+                     'engine/johto_ilex_mature_runtime.asm',
                      'maps/johto_pilot/Route34IlexForestGate.gold.blk',
                      'maps/johto_pilot/Route36RuinsOfAlphGate.gold.blk',
                      'maps/johto_staged/Route35GoldenrodGate.gold.blk'):

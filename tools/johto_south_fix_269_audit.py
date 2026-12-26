@@ -57,7 +57,7 @@ def audit(root=ROOT):
             problems.append('Route33 exact seam has no open E=0 result')
         if 'cp 14\n    ret z\n    cp 15\n    ret z' not in read('engine/johto_pilot_runtime.asm'):
             problems.append('Route33 Gold west edge guard drift')
-        roof=read('engine/johto_south_roofs_269.asm')
+        roof=read('engine/johto_south_roofs.asm')
         for token in ('JohtoSouthRoofAfterTilesetLoad::','JohtoSouthRoofOnConnection::',
                       'SelectJohtoSouthRoofSource269::', 'CopyVideoData','FarCopyData2'):
             if token not in roof:

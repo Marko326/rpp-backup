@@ -26,10 +26,10 @@ def audit(root: Path, gold_root: Path, overrides: dict[str, bytes | str] | None 
     def txt(relative: str) -> str:
         return blob(relative).decode('utf8')
 
-    header_file = txt('data/johto_route43_runtime_315.asm')
+    header_file = txt('data/johto_route43_runtime.asm')
     header = header_file.split('JohtoRoute43RuntimeHeader::', 1)[1].split('JohtoRoute43HeaderEnd::', 1)[0]
     source_connections = txt('data/johto_pilot_source_resources.asm').split('JohtoPilotSourceConnections::', 1)[1].split('JohtoPilotSourceConnectionsEnd::', 1)[0]
-    east = txt('data/johto_east_runtime_300.asm')
+    east = txt('data/johto_east_runtime.asm')
     lake = blob('maps/johto_pilot/LakeOfRage.preview.blk')
     gold_lake = (gold_root / 'maps/LakeOfRage.blk').read_bytes()
     mahogany = blob('maps/johto_pilot/MahoganyTown.runtime.blk')

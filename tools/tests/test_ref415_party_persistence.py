@@ -122,11 +122,11 @@ def test_wiring_and_native_layout_no_high_admission():
     assert section.index('callba InvalidatePartySpeciesSnapshot414E')<section.index('ld hl, wPartyDataStart')<section.index('call SaveExtendedPartyFlagsToSRAM')<section.index('call SealPartySpeciesSnapshot414E')
     section=src.split('LoadSAV2:',1)[1].split('SAVBadCheckSum:',1)[0]
     assert section.index('callba RejectHighSpeciesMainSave414M')<section.index('ld de, wPartyDataStart')<section.index('call LoadExtendedPartyFlagsFromSRAM')<section.index('jr c,SAVBadCheckSum')
-    hooks=(ROOT/'engine/species_party_save_hooks_414e.asm').read_text()
+    hooks=(ROOT/'engine/species_party_save_hooks.asm').read_text()
     assert 'jpba SavePartyMoveFlags415A' in hooks
-    guard=(ROOT/'engine/species_high_snapshot_414m.asm').read_text()
+    guard=(ROOT/'engine/species_high_snapshot.asm').read_text()
     assert 'call IsHighPartySave415A\n    jr nc,.box\n    call AuthorizeHighPartyLoad415A\n    ret c' in guard
-    code=(ROOT/'engine/species_party_persistence_415a.asm').read_text()
+    code=(ROOT/'engine/species_party_persistence.asm').read_text()
     assert 'call ResolveRegisteredSpeciesIdentity414A' in code
     assert 'call AuthorizeHighPartyLoad415A\n    ret c\n    jp RestoreValidatedHighPartyFlags415A' in code
     assert 'NUM_POKEMON    EQU 208' in (ROOT/'constants/pokedex_constants.asm').read_text()

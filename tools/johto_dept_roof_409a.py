@@ -31,7 +31,7 @@ def audit(root=ROOT,reference=None):
     require(len(old)==len(six)==len(cry)==32 and old[6]==3 and six[6]==cry[6]==0x2f and old[:6]+old[7:]==six[:6]+six[7:],'only add Crystal stair to Gold 6F')
     oldgrid=[ROLES[v] for v in read_asset(root/GOLD/'GoldenrodDeptStore6F.gold_roles.bin')]
     newgrid=runtime_grid(root,'6F');require(all(b!='WALL' for a,b in zip(oldgrid,newgrid) if a!='WALL'),'old passable cells remain passable')
-    pilot=(root/'engine/johto_pilot_runtime.asm').read_text(); rt=(root/GOLD/'runtime.asm').read_text(); vert=(root/'data/johto_vertical_gate_runtime_314.asm').read_text(); fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text()
+    pilot=(root/'engine/johto_pilot_runtime.asm').read_text(); rt=(root/GOLD/'runtime.asm').read_text(); vert=(root/'data/johto_vertical_gate_runtime.asm').read_text(); fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text()
     routes=registered_routes(pilot);ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==244 and ids[224]==224 and len(routes)==len(set(routes))==835,'roster/routes')
     require({v for v in routes if sym(ROOF) in v.split(',')}=={f'MAP_REGION_JOHTO,{sym(SIX)},2,MAP_REGION_JOHTO,{sym(ROOF)}',f'MAP_REGION_JOHTO,{sym(ROOF)},0,MAP_REGION_JOHTO,{sym(SIX)}'},'roof exact routes')
     for name,key,stairs in [('6F',SIX,{(2,0),(15,0),(13,0)}),('Roof',ROOF,{(13,1)})]:

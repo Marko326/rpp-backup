@@ -27,7 +27,7 @@ def test_scene_room(room):
     ('lb bc, 11, 2','lb bc, 10, 2'),
 ])
 def test_reject_scene_mutations(tmp_path,old,new):
-    for name in (STAGE/'runtime.asm','engine/overworld/clear_variables.asm','engine/overworld/map_name_sign.asm','home/overworld.asm','engine/johto_south_roofs_269.asm','constants/event_constants.asm'):
+    for name in (STAGE/'runtime.asm','engine/overworld/clear_variables.asm','engine/overworld/map_name_sign.asm','home/overworld.asm','engine/johto_south_roofs.asm','constants/event_constants.asm'):
         p=tmp_path/name;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/name,p)
     p=tmp_path/STAGE/'runtime.asm';t=p.read_text();assert old in t;p.write_text(t.replace(old,new,1))
     with pytest.raises(ValueError):check_wiring(tmp_path)
@@ -38,7 +38,7 @@ def test_closed_mask_corruption(tmp_path,room):
     with pytest.raises(ValueError,match='closed shutter collision'):check_room(tmp_path,room)
 
 def test_same_name_popup_regression(tmp_path):
-    for name in (STAGE/'runtime.asm','engine/overworld/clear_variables.asm','engine/overworld/map_name_sign.asm','home/overworld.asm','engine/johto_south_roofs_269.asm','constants/event_constants.asm'):
+    for name in (STAGE/'runtime.asm','engine/overworld/clear_variables.asm','engine/overworld/map_name_sign.asm','home/overworld.asm','engine/johto_south_roofs.asm','constants/event_constants.asm'):
         p=tmp_path/name;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/name,p)
     p=tmp_path/'engine/overworld/map_name_sign.asm';t=p.read_text();p.write_text(t.replace('jp z, .johtoLeagueKoga384G','jp z, .johtoIndigo384C'))
     with pytest.raises(ValueError,match='physical popup dispatch'):check_wiring(tmp_path)

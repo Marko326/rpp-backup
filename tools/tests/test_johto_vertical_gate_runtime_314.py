@@ -37,7 +37,7 @@ class VerticalGateRuntime314(unittest.TestCase):
                          result['closed_edge_cases'])
 
     def test_id66_is_active_in_the_shared_profiles(self):
-        runtime = (ROOT / 'data/johto_vertical_gate_runtime_314.asm').read_text()
+        runtime = (ROOT / 'data/johto_vertical_gate_runtime.asm').read_text()
         self.assertIn('JOHTO_ROUTE_43_GATE_LOCAL_ID', runtime)
         self.assertIn('db JOHTO_ROUTE_43_GATE_LOCAL_ID, PLAYER_DIR_DOWN, 4, 6', runtime)
         self.assertIn('db JOHTO_ROUTE_43_GATE_LOCAL_ID, PLAYER_DIR_UP, 4, 1', runtime)
@@ -47,7 +47,7 @@ class VerticalGateRuntime314(unittest.TestCase):
         result = simulate(ROOT)
         self.assertTrue(result['route46_carpet_lane_change_not_collision_exit'])
         self.assertTrue(result['route29_door_entry_step_on'])
-        runtime = (ROOT / 'data/johto_vertical_gate_runtime_314.asm').read_text()
+        runtime = (ROOT / 'data/johto_vertical_gate_runtime.asm').read_text()
         self.assertIn('db JOHTO_ROUTE_46_LOCAL_ID, PLAYER_DIR_RIGHT, 7, 33', runtime)
         self.assertIn('db JOHTO_ROUTE_46_LOCAL_ID, PLAYER_DIR_LEFT, 8, 33', runtime)
         self.assertIn('db JOHTO_ROUTE_46_LOCAL_ID, PLAYER_DIR_RIGHT, 8, 33, 3', runtime)
@@ -59,7 +59,7 @@ class VerticalGateRuntime314(unittest.TestCase):
         roles = (ROOT / 'maps/johto_pilot/Route43.roles.bin').read_bytes()
         self.assertEqual(1, roles[31 * 20 + 17])
         self.assertEqual(1, roles[31 * 20 + 18])
-        runtime = (ROOT / 'data/johto_vertical_gate_runtime_314.asm').read_text()
+        runtime = (ROOT / 'data/johto_vertical_gate_runtime.asm').read_text()
         self.assertIn('db JOHTO_ROUTE_43_LOCAL_ID, PLAYER_DIR_DOWN, 17, 31, 1', runtime)
         self.assertIn('db JOHTO_ROUTE_43_LOCAL_ID, PLAYER_DIR_DOWN, 18, 31, 1', runtime)
         self.assertIn('db JOHTO_ROUTE_43_LOCAL_ID, PLAYER_DIR_DOWN, 17, 30', runtime)
@@ -78,7 +78,7 @@ class VerticalGateRuntime314(unittest.TestCase):
         self.assertTrue(result['route29_door_entry_step_on'])
 
     def test_missing_north_reentry_profile_is_rejected(self):
-        rel = 'data/johto_vertical_gate_runtime_314.asm'
+        rel = 'data/johto_vertical_gate_runtime.asm'
         source = (ROOT / rel).read_text()
         broken = source.replace('    db JOHTO_ROUTE_43_LOCAL_ID, PLAYER_DIR_DOWN, 17, 30\n', '', 1)
         report = audit(ROOT, text_overrides={rel: broken})
@@ -86,7 +86,7 @@ class VerticalGateRuntime314(unittest.TestCase):
         self.assertTrue(any('profile_JohtoVerticalGateBeforeStepProfiles314' in e for e in report['errors']))
 
     def test_lateral_lane_change_must_not_become_collision_warp(self):
-        rel = 'data/johto_vertical_gate_runtime_314.asm'
+        rel = 'data/johto_vertical_gate_runtime.asm'
         source = (ROOT / rel).read_text()
         broken = source.replace('PLAYER_DIR_RIGHT, 18, 31, 3', 'PLAYER_DIR_RIGHT, 18, 31, 1', 1)
         report = audit(ROOT, text_overrides={rel: broken})
@@ -96,7 +96,7 @@ class VerticalGateRuntime314(unittest.TestCase):
                             for e in report['errors']))
 
     def test_wrong_before_coordinate_is_rejected(self):
-        rel = 'data/johto_vertical_gate_runtime_314.asm'
+        rel = 'data/johto_vertical_gate_runtime.asm'
         source = (ROOT / rel).read_text()
         broken = source.replace('JOHTO_ROUTE_43_MAHOGANY_GATE_LOCAL_ID, PLAYER_DIR_DOWN, 4, 6',
                                 'JOHTO_ROUTE_43_MAHOGANY_GATE_LOCAL_ID, PLAYER_DIR_DOWN, 3, 6', 1)
@@ -105,7 +105,7 @@ class VerticalGateRuntime314(unittest.TestCase):
         self.assertTrue(any('profile_JohtoVerticalGateBeforeStepProfiles314' in e for e in report['errors']))
 
     def test_wrong_after_result_is_rejected(self):
-        rel = 'data/johto_vertical_gate_runtime_314.asm'
+        rel = 'data/johto_vertical_gate_runtime.asm'
         source = (ROOT / rel).read_text()
         broken = source.replace('JOHTO_ROUTE_43_MAHOGANY_GATE_LOCAL_ID, PLAYER_DIR_DOWN, 4, 7, 1',
                                 'JOHTO_ROUTE_43_MAHOGANY_GATE_LOCAL_ID, PLAYER_DIR_DOWN, 4, 7, 2', 1)
@@ -115,7 +115,7 @@ class VerticalGateRuntime314(unittest.TestCase):
 
 
     def test_route43_down_carpet_must_not_bypass_collision(self):
-        rel = 'data/johto_vertical_gate_runtime_314.asm'
+        rel = 'data/johto_vertical_gate_runtime.asm'
         source = (ROOT / rel).read_text()
         needle = '    db JOHTO_ROUTE_43_MAHOGANY_GATE_LOCAL_ID, PLAYER_DIR_UP, 5, 1\n'
         self.assertIn(needle, source)
@@ -127,7 +127,7 @@ class VerticalGateRuntime314(unittest.TestCase):
                             for e in report['errors']))
 
     def test_wrong_gate_bounds_are_rejected(self):
-        rel = 'data/johto_vertical_gate_runtime_314.asm'
+        rel = 'data/johto_vertical_gate_runtime.asm'
         source = (ROOT / rel).read_text()
         broken = source.replace('JOHTO_ROUTE_43_MAHOGANY_GATE_LOCAL_ID, 10, 8',
                                 'JOHTO_ROUTE_43_MAHOGANY_GATE_LOCAL_ID, 9, 8', 1)

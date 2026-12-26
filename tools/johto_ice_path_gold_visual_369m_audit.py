@@ -5,11 +5,11 @@ Not ROM, emulator or phone validation.
 """
 from pathlib import Path
 import argparse
-DUST='engine/overworld/johto_gold_strength_dust_369l.asm'
+DUST='engine/overworld/johto_gold_strength_dust.asm'
 PUSH='engine/overworld/push_boulder.asm'
 KANTO='engine/overworld/ssanne.asm'
-B1='data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm'
-BURNED='data/johto_burned_tower/REF348_b1f_runtime.asm'
+B1='data/johto_ice_path_stage/ice_path_b1f_runtime.asm'
+BURNED='data/johto_burned_tower/burned_tower_b1f_runtime.asm'
 VERSION='data/game_version.asm'
 
 def audit(root:Path, overrides=None):

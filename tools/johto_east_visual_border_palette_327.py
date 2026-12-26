@@ -32,8 +32,8 @@ def audit(root: Path, gold_root: Path | None = None,
                           + r'::\s*\n\s*db\s+(\$[0-9a-fA-F]{2})\b', src)
         return match.group(1).lower() if match else None
 
-    road = read('data/johto_route44_runtime_324.asm')
-    town = read('data/johto_blackthorn_runtime_326.asm')
+    road = read('data/johto_route44_runtime.asm')
+    town = read('data/johto_blackthorn_runtime.asm')
     pal = read('color/loadpalettes.asm')
     check('route44_gold_rock_border',
           border_object(road, 'JohtoRoute44RuntimeObjects') == '$71')

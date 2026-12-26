@@ -35,7 +35,7 @@ def audit(root:Path,gold_root:Path|None=None,npc_root:Path|None=None,changes:dic
     def chunk(s,a,b):return s.split(a,1)[1].split(b,1)[0]
     try:
         route36=get('data/johto_ruins_north_runtime.asm')
-        route35=get('data/johto_north_runtime_283.asm')
+        route35=get('data/johto_north_runtime.asm')
         violet=get('data/johto_pilot_map_headers.asm')
         source=get('data/johto_pilot_source_resources.asm')
         guard=get('engine/johto_pilot_runtime.asm')

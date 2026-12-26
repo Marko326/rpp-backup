@@ -37,8 +37,8 @@ def test_preview_and_battle_use_same_pointer_and_palette_copy():
 
 
 def test_shared_wiring_and_regional_format_kept_separate():
-    n=(ROOT/'engine/species_native_runtime_414l.asm').read_text()
-    b=(ROOT/'engine/species_battle_runtime_414q.asm').read_text()
+    n=(ROOT/'engine/species_native_runtime.asm').read_text()
+    b=(ROOT/'engine/species_battle_runtime.asm').read_text()
     r=(ROOT/'engine/regional_forms.asm').read_text()
     assert n.count('call ResolveStagedSpeciesPalette415R')==1
     assert b.count('call ResolveStagedSpeciesPalette415R')==1

@@ -27,7 +27,7 @@ def digest(b):return hashlib.sha256(b).hexdigest()
 def audit_elevator_lateral(root=ROOT, *, profiles=None):
     """REF-411D: exact source profile contract for door entry, not CPU emulation."""
     root=Path(root)
-    vert=profiles if profiles is not None else (root/'data/johto_vertical_gate_runtime_314.asm').read_text()
+    vert=profiles if profiles is not None else (root/'data/johto_vertical_gate_runtime.asm').read_text()
     grid=read_asset(root/ST/'Elevator.roles.bin')
     need(len(grid)==16 and tuple(grid[12:])==(0,1,1,0),'elevator bottom FLOOR/DOOR grid')
     def rows(name):
@@ -75,7 +75,7 @@ def audit(root=ROOT,reference=None):
     rgb=pre['palette']['crystal_tower_inside_rgb'];used_tags=set(tags[:87]);need(used_tags=={'GRAY','RED','WATER','YELLOW','BROWN'},'unexpected palette labels')
     for tag in used_tags:
         i=LABELS.index(tag);need([list(v) for v in bands[sets[idx*8+i]]]==rgb[SOURCE[i]],'Crystal RGB '+tag)
-    pilot=read('engine/johto_pilot_runtime.asm');vert=read('data/johto_vertical_gate_runtime_314.asm');syms=read('constants/johto_fixed_map_ids.asm')+read('constants/region_map_constants.asm');rt=read(ST/'runtime.asm'); land=read('engine/johto_land_collision_gateway_272.asm'); ids=active_ids(read('data/johto_stable_id_slots.asm'));routes=registered_routes(pilot)
+    pilot=read('engine/johto_pilot_runtime.asm');vert=read('data/johto_vertical_gate_runtime.asm');syms=read('constants/johto_fixed_map_ids.asm')+read('constants/region_map_constants.asm');rt=read(ST/'runtime.asm'); land=read('engine/johto_land_collision_gateway.asm'); ids=active_ids(read('data/johto_stable_id_slots.asm'));routes=registered_routes(pilot)
     need(len(ids)==244 and all(ids.get(i)==i for i in range(226,232)),'stable map registration');need(len(routes)==len(set(routes))==835,'route count')
     guard=read('color/vblank.asm').split('\n.worldAnimation382A\n',1)[1].split('call JohtoMtMortarAnimateCaveWater374M',1)[0];need('cp JOHTO_BATTLE_TOWER_LOBBY\n    jr z, .afterSea376D' in guard,'indoor animation guard')
     src_records=read('data/johto_pilot_source_resources.asm');runtime_records=read('data/johto_pilot_runtime_assets.asm');header_records=read('data/johto_header_descriptors.asm')

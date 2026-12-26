@@ -10,19 +10,19 @@ IDENT, LOCATION, LOADED, ACTIVE_SLOT, ORIGINAL, STATUS, SPECIES, MARKER = range(
 def model():
     cpu=cpu_model(); nat,data=national_model()
     append_box_code(cpu)
-    high=(ROOT/'engine/species_high_snapshot_414m.asm').read_text()
+    high=(ROOT/'engine/species_high_snapshot.asm').read_text()
     detect=high.split('IsHighSpeciesHeader414M::',1)[1].split('; Bank 1 selected; called by actual Continue',1)[0]
     append_source(cpu,'IsHighSpeciesHeader414M::'+detect)
     cpu.vals.update({'HIGH_SNAPSHOT_MAGIC0_414M':0xe5,'HIGH_SNAPSHOT_PENDING_414M':0xe6,'HIGH_SNAPSHOT_MAGIC1_414M':0x4d,
                      'sSpeciesCurrentBoxHeader414F':0x3204,'BOX_DATA':2,'DAYCARE_DATA':3,'wDayCareInUse':0xc400})
-    append_source(cpu,(ROOT/'engine/species_live_read_415c.asm').read_text())
+    append_source(cpu,(ROOT/'engine/species_live_read.asm').read_text())
     cpu.vals.update({k:v for k,v in nat.vals.items() if k.endswith('Table414S') or k=='.zeroNumber'})
     cpu.vals.update({'wd11e':IDENT,'wMonDataLocation':LOCATION,'wLoadedMonSpecies':LOADED,'wPlayerMonNumber':ACTIVE_SLOT,'wBattleMonSpecies2':ORIGINAL,'wPlayerBattleStatus3':STATUS,'Transformed':3,'wPartyMon1':PARTY+8,'wPartyMon1CatchRate - wPartyMon1Species':7,'wd0b5':SPECIES,'marker_value':MARKER})
-    src=(ROOT/'engine/species_metadata_414c.asm').read_text().split('SpeciesToDenseOrdinal414C::',1)[1].split('DenseOrdinalToSpecies414C::',1)[0]
+    src=(ROOT/'engine/species_metadata.asm').read_text().split('SpeciesToDenseOrdinal414C::',1)[1].split('DenseOrdinalToSpecies414C::',1)[0]
     append_source(cpu,'SpeciesToDenseOrdinal414C::'+src)
-    for name in ('species_national_dex_414s','species_party_summary_415a'):
+    for name in ('species_national_dex','species_party_summary'):
         src=(ROOT/f'engine/{name}.asm').read_text().split('INCLUDE ',1)[0].replace('lb bc,LEADING_ZEROES | 2,3','ld bc,$8203').replace('    db 0,0','')
-        append_source(cpu,src)
+        append_source(cpu,src.replace('jpba MaterializeBattleNativeHeader416S','jp HeaderFarModel_MaterializeBattleNativeHeader416S'))
     append_source(cpu,'''PrintNumber::
     ret
 RegionalFormLoadLoadedMonHeader::
@@ -108,4 +108,36 @@ def test_narrow_wiring_preserves_dex_code():
     assert 'callba PrintSummaryNationalNumber415A' in (ROOT/'engine/menu/status_screen.asm').read_text()
     s=(ROOT/'color/exp_bar.asm').read_text()
     assert 'callba LoadSummaryExperienceHeader415A' in s and 'callba LoadBattleExperienceHeader415A' in s
-    assert 'INCLUDE "engine/species_party_summary_415a.asm"' in (ROOT/'main.asm').read_text()
+    assert 'INCLUDE "engine/species_party_summary.asm"' in (ROOT/'main.asm').read_text()
+
+
+def test_original_high_battle_exp_independent_storage_and_header_gates():
+    from test_ref416_battle_headers import candidate_headers
+    directory,expected=candidate_headers()
+    _,samples=make_catalog_memory()
+    cases=0
+    for storage in (False,True):
+        for registered in (False,True):
+            cpu,data=model()
+            if storage:
+                cpu.labels['ResolveStorageSpeciesIdentity414M']=cpu.labels['DecodeCandidateSpeciesIdentity414A']
+            if registered:
+                cpu.labels['ResolveRegisteredSpeciesIdentity414A']=cpu.labels['DecodeCandidateSpeciesIdentity414A']
+            for ident in expected:
+                if ident<256:
+                    continue
+                for pages in (4,5):
+                    m=data|fixture(pairs=((1,0),(ident&255,31)),slot=0,pages=pages)|directory
+                    m.update({ACTIVE_SLOT:1,ORIGINAL:99,STATUS:8,HEADER:0xaa})
+                    trace=[]
+                    out=run(cpu,m,'LoadBattleExperienceHeader415A',write_trace=trace)
+                    good=ident in samples or storage and registered
+                    assert out[3]==(not good)
+                    if good:
+                        want=samples[ident][0] if ident in samples else expected[ident][1]
+                        assert bytes(out[4][HEADER+i] for i in range(28))==want
+                        assert trace==list(enumerate(want,HEADER))
+                    else:
+                        assert out[4][HEADER]==0xaa and not trace
+                    cases+=1
+    assert cases==192

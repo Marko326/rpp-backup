@@ -17,7 +17,7 @@ def sources():
     return {
         'vb': (ROOT / 'color/vblank.asm').read_text(),
         'w2': (ROOT / 'color/wram.asm').read_text(),
-        'loader': (ROOT / 'engine/johto_south_roofs_269.asm').read_text(),
+        'loader': (ROOT / 'engine/johto_south_roofs.asm').read_text(),
         'menu': (ROOT / 'engine/menu/start_sub_menus.asm').read_text(),
         'moves': (ROOT / 'engine/overworld/field_moves.asm').read_text(),
         'version': (ROOT / 'data/game_version.asm').read_text(),

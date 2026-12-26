@@ -73,7 +73,7 @@ def audit(root=ROOT,reference=None):
             require(ix.role_at(name,x,y)==('WARP_CARPET_RIGHT' if side else 'DOOR'),'Gold exterior role')
             require(ix.role_at(name,x-1 if side else x,y if side else y+1)=='FLOOR','Gold exterior approach')
     ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==244 and all(ids.get(i)==191+j for j,(_,_,i,*_) in enumerate(MAPS)),'active roster')
-    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime_314.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==835,'route inventory')
+    pilot=(root/'engine/johto_pilot_runtime.asm').read_text();vertical=(root/'data/johto_vertical_gate_runtime.asm').read_text();fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();routes=registered_routes(pilot);require(len(routes)==len(set(routes))==835,'route inventory')
     outdoor=(root/'data/johto_south_runtime.asm').read_text();city=objects(outdoor,'JohtoSouthGoldenrodCityRuntimeObjects');road=objects(outdoor,'JohtoSouthRoute34RuntimeObjects')
     require(city[:7]==[(1,19,2),(27,15,0),(15,5,0),(5,9,7),(29,11,4),(27,24,0),(7,24,0)] and len(city)==15,'old Goldenrod Warp ordinals');require(road[:2]==[(37,13,0),(37,14,1)] and len(road)==5,'old Route34 Warp ordinals')
     south=(root/'engine/johto_south_portals.asm').read_text();before=_asm(south,'JohtoSouthPortalBeforeStep::','\x00');after=_asm(south,'JohtoSouthPortalAfterStep::','JohtoSouthPortalCollisionExit::');arrival=_asm(south,'JohtoSouthPortalArrivalStep::','JohtoSouthPortalBeforeStep::')
@@ -114,7 +114,7 @@ def audit(root=ROOT,reference=None):
                 xx,yy=x+dx,y+dy
                 if 0<=xx<d and 0<=yy<e and g[yy*d+xx] in ('FLOOR','UP_WALL') and (xx,yy) not in seen and not (g[y*d+x]=='UP_WALL' and dy==-1 or g[yy*d+xx]=='UP_WALL' and dy==1):seen.add((xx,yy));q.append((xx,yy))
         require(set(land)<=seen,'all interior exits reachable '+k)
-        for file,target in [('engine/johto_land_collision_gateway_272.asm','.newBark397A'),('engine/overworld/clear_variables.asm','.arm380D')]:require(f'cp {sym(k)}\n    jp z, {target}' in (root/file).read_text(),'live dispatch '+k)
+        for file,target in [('engine/johto_land_collision_gateway.asm','.newBark397A'),('engine/overworld/clear_variables.asm','.arm380D')]:require(f'cp {sym(k)}\n    jp z, {target}' in (root/file).read_text(),'live dispatch '+k)
         if i==144:
             require(len(maps[k]['warps'])==4 and len(ws)==2 and all(g[v['y']*d+v['x']]=='DOOR' for v in maps[k]['warps'][2:]),'train doors inactive')
     require(len(expected)==31 and {r for r in routes if set(sym(k) for k,*_ in MAPS).intersection(r.split(','))}==expected,'exact route set')

@@ -98,8 +98,8 @@ def check_text(text: str, filename: str = '<source>') -> list[str]:
 # contain no conditional assembly, data, or variable-length macro expansions.
 # Reject unrecognized instructions rather than guessing their encoded length.
 DISPATCH_SPANS = {
-    'home/rom0_relief_349.asm': ('IsBikeRidingAllowed::', 'INCLUDE "data/bike_riding_tilesets.asm"'),
-    'engine/johto_land_collision_gateway_272.asm': ('JohtoOverworldSouthLandDecision::', None),
+    'home/rom0_relief.asm': ('IsBikeRidingAllowed::', 'INCLUDE "data/bike_riding_tilesets.asm"'),
+    'engine/johto_land_collision_gateway.asm': ('JohtoOverworldSouthLandDecision::', None),
 }
 
 

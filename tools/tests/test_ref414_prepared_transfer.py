@@ -27,11 +27,11 @@ def make_cpu():
                      'wPartyMon2 - wPartyMon1': 44, 'wBoxMon2 - wBoxMon1': 33,
                      'wDayCareMon - wDayCareInUse': 23,
                      'LOW(STAGED_SNUBBULL_414J)': 1, 'LOW(STAGED_GRANBULL_414J)': 2})
-    high = (ROOT/'engine/species_high_snapshot_414m.asm').read_text()
+    high = (ROOT/'engine/species_high_snapshot.asm').read_text()
     resolver = high.split('ResolveStorageSpeciesIdentity414M::', 1)[1].split('; HL=structurally', 1)[0]
     transfer = high.split('SpeciesTransferStart414N::', 1)[1]
-    day = (ROOT/'engine/species_daycare_414g.asm').read_text().split('DecodePackedDayCareSidecar414G::', 1)[1].split('ReadDayCareMoveMask414G::', 1)[0]
-    src = (ROOT/'engine/species_identity_414a.asm').read_text() + '\nResolveStorageSpeciesIdentity414M::' + resolver + '\nDecodePackedDayCareSidecar414G::' + day + '\nSpeciesTransferStart414N::' + transfer
+    day = (ROOT/'engine/species_daycare_transfer.asm').read_text().split('DecodePackedDayCareSidecar414G::', 1)[1].split('ReadDayCareMoveMask414G::', 1)[0]
+    src = (ROOT/'engine/species_identity.asm').read_text() + '\nResolveStorageSpeciesIdentity414M::' + resolver + '\nDecodePackedDayCareSidecar414G::' + day + '\nSpeciesTransferStart414N::' + transfer
     cpu.code, cpu.labels = [], {}
     scope = ''
     for line in src.splitlines():

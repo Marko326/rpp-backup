@@ -42,9 +42,9 @@ def audit(root=ROOT, overrides=None):
        'STEP_ON must dispatch the matched source ordinal to WarpFound1')
     for fn in ('JohtoMtMortarOutsideDownCarpet374L','JohtoMtMortarInsideDownCarpet374N','JohtoMtMortarDeepDownCarpet374O'):
         ck(fn in core or any(fn in (root/p).read_text() for p in
-            ['data/johto_mount_mortar_stage/REF374L_1f_outside_runtime.asm',
-             'data/johto_mount_mortar_stage/REF374N_1f_inside_runtime.asm',
-             'data/johto_mount_mortar_stage/REF374O_deep_floors_runtime.asm']),
+            ['data/johto_mount_mortar_stage/mount_mortar_1f_outside_runtime.asm',
+             'data/johto_mount_mortar_stage/mount_mortar_1f_inside_runtime.asm',
+             'data/johto_mount_mortar_stage/mount_mortar_deep_floors_runtime.asm']),
            fn+' DOWN-only exit not lost')
     return errors
 

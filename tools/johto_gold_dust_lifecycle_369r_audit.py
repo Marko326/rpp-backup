@@ -11,11 +11,11 @@ try:
 except ImportError:
     from rpp_version import version_at_least
 
-DUST='engine/overworld/johto_gold_strength_dust_369l.asm'
+DUST='engine/overworld/johto_gold_strength_dust.asm'
 WRAM='wram.asm'
 OAM='engine/overworld/oam.asm'
 START='engine/menu/start_menu.asm'
-FALL='data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm'
+FALL='data/johto_ice_path_stage/ice_path_b1f_runtime.asm'
 KANTO='engine/overworld/push_boulder.asm'
 VER='data/game_version.asm'
 

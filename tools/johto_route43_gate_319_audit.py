@@ -44,9 +44,9 @@ def audit(root: Path, gold_root: Path, overrides: dict[str, str | bytes] | None 
     route_gold = blob('maps/johto_pilot/Route43.gold.blk')
     route_runtime = blob('maps/johto_pilot/Route43.runtime.blk')
     roles = blob('maps/johto_pilot/Route43.roles.bin')
-    gate_src = text('data/johto_route43_gate_319.asm')
-    route_src = text('data/johto_route43_runtime_315.asm')
-    vertical = text('data/johto_vertical_gate_runtime_314.asm')
+    gate_src = text('data/johto_route43_gate.asm')
+    route_src = text('data/johto_route43_runtime.asm')
+    vertical = text('data/johto_vertical_gate_runtime.asm')
     runtime = text('engine/johto_pilot_runtime.asm')
     source = text('data/johto_pilot_source_resources.asm')
     resource = text('data/johto_pilot_runtime_assets.asm')
@@ -87,7 +87,7 @@ def audit(root: Path, gold_root: Path, overrides: dict[str, str | bytes] | None 
     gobjects = section(gate_src,'JohtoRoute43GateRuntimeObjects::','\n    db 0 ; signs')
     robjects = section(route_src,'JohtoRoute43RuntimeObjects::','\n    db 3 ; Gold Route43 signs')
     test('header_Bank53_stays_together', all(t in main for t in (
-         'INCLUDE "data/johto_route43_gate_319.asm"','SECTION "Johto East Runtime 300", ROMX, BANK[$53]')) and
+         'INCLUDE "data/johto_route43_gate.asm"','SECTION "Johto East Runtime 300", ROMX, BANK[$53]')) and
          'db JOHTO_GATE' in gh and 'db 0 ; enclosed gatehouse' in gh and
          'ASSERT BANK(JohtoRoute43GateRuntimeHeader) == BANK(JohtoRoute43GateBlocks)' in gate_src)
     test('Gold_Route43_5_original_warps', 'db 5 ; Gold Route43 warps #1..#5' in robjects and
@@ -144,7 +144,7 @@ def audit(root: Path, gold_root: Path, overrides: dict[str, str | bytes] | None 
          all((ROUTE,'PLAYER_DIR_DOWN',str(x),'31','1') in post_rows for x in (17,18)) and
          all((ROUTE,direction,str(x),'31','1') not in post_rows
              for x in (17,18) for direction in ('PLAYER_DIR_UP','PLAYER_DIR_LEFT','PLAYER_DIR_RIGHT')))
-    east_runtime = text('data/johto_east_runtime_300.asm')
+    east_runtime = text('data/johto_east_runtime.asm')
     spatial_step = section(east_runtime,'JohtoEastSpatialStep::','\n; REF-303')
     test('Route43_walkability_uses_live_spatial_role_grid',
          'call JohtoEastSpatialRoleAhead' in spatial_step and

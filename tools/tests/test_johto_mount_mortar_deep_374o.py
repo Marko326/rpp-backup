@@ -18,12 +18,12 @@ def test_mutation_regressions():
     examples=[
       ('data/johto_stable_id_slots.asm','70, 71, 72, 73, 66','70, 71, 72, 70, 66'),
       ('engine/johto_pilot_runtime.asm','JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID, 0, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID','JOHTO_MOUNT_MORTAR_2F_INSIDE_LOCAL_ID, 1, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID'),
-      ('data/johto_mount_mortar_stage/REF374O_deep_floors_runtime.asm','db 33, 17, 3, JOHTO_REGISTERED_WARP_SELECTOR','db 33, 17, 4, JOHTO_REGISTERED_WARP_SELECTOR'),
-      ('data/johto_mount_mortar_stage/REF374O_deep_floors_runtime.asm','cp 36','cp 37'),
-      ('data/johto_mount_mortar_stage/REF374O_deep_floors_runtime.asm','cp 2 ; WATER: only while Surf is active','cp 0 ; WATER: only while Surf is active'),
+      ('data/johto_mount_mortar_stage/mount_mortar_deep_floors_runtime.asm','db 33, 17, 3, JOHTO_REGISTERED_WARP_SELECTOR','db 33, 17, 4, JOHTO_REGISTERED_WARP_SELECTOR'),
+      ('data/johto_mount_mortar_stage/mount_mortar_deep_floors_runtime.asm','cp 36','cp 37'),
+      ('data/johto_mount_mortar_stage/mount_mortar_deep_floors_runtime.asm','cp 2 ; WATER: only while Surf is active','cp 0 ; WATER: only while Surf is active'),
       ('engine/overworld/ledges.asm','jp z, .mortar2FGuard374O','jp z, .mortarInsideGuard374N'),
       ('engine/johto_violet_field_skills.asm','callab JohtoMtMortarDeepWaterAhead374O','callab JohtoMtMortarOutsideWaterAhead374L'),
-      ('home/rom0_relief_349.asm','callab JohtoMtMortarDeepBikeFloor374O','callab JohtoMtMortarOutsideBikeFloor374L'),
+      ('home/rom0_relief.asm','callab JohtoMtMortarDeepBikeFloor374O','callab JohtoMtMortarOutsideBikeFloor374L'),
       ('color/vblank.asm','cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID','cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID'),
       ('engine/overworld/map_name_sign.asm','.johtoMtMortarB1F374O','.johtoMtMortar2F374O'),
       ('tools/johto_warp_field_entry_contracts.json','REF374O_MOUNT_MORTAR_DEEP_FLOORS_FOUR_RECIPROCAL_PAIRS','REF374O_MOUNT_MORTAR_DEEP_FLOORS_DISABLED'),
@@ -61,7 +61,7 @@ def test_fly_and_escape_dispatch_faults():
     changed,n=re.subn(r'(?m)^(\s*johto_map_profile )0(, [0-9]+, MUSIC_DUNGEON2, 0 ; slot72\b)',r'\g<1>1\2',text)
     assert n==1
     assert 'no Fly on 2F or B1F / profile count or landmark' in audit(ROOT,{path:changed})
-    path='engine/johto_escape_374g.asm'
+    path='engine/johto_escape.asm'
     text=(ROOT/path).read_text()
     changed,n=re.subn(r'(cp JOHTO_MOUNT_MORTAR_B1F_LOCAL_ID\s+j[pr] )z(, \.mortar\b)',r'\g<1>nz\2',text)
     assert n>=1

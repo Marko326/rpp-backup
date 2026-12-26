@@ -34,18 +34,18 @@ def audit(root=ROOT,reference=None):
     ids=active_ids(read('data/johto_stable_id_slots.asm')); routes=registered_routes(read('engine/johto_pilot_runtime.asm'))
     require(all(ids.get(i)==i for i in range(226,232)) and len(ids)==244,'stable activation')
     require(len(routes)==len(set(routes))==835,'warp registry count')
-    pilot=read('engine/johto_pilot_runtime.asm'); vertical=read('data/johto_vertical_gate_runtime_314.asm'); syms=read('constants/johto_fixed_map_ids.asm')+read('constants/region_map_constants.asm')
+    pilot=read('engine/johto_pilot_runtime.asm'); vertical=read('data/johto_vertical_gate_runtime.asm'); syms=read('constants/johto_fixed_map_ids.asm')+read('constants/region_map_constants.asm')
     actual={}; grids={R:(20,36,blob('maps/johto_pilot/Route40.roles.bin'))}
     for i,(name,k,w,h) in MAPS.items():
         roles=blob(ST/(k+'.roles.bin')); require(len(roles)==w*h and set(roles)<={0,1,3},'role grid '+name); grids[i]=(w,h,roles)
-        require(re.search(r'cp '+i+r'\s+jp z, \.newBark397A',read('engine/johto_land_collision_gateway_272.asm')),'land dispatch '+i)
+        require(re.search(r'cp '+i+r'\s+jp z, \.newBark397A',read('engine/johto_land_collision_gateway.asm')),'land dispatch '+i)
         require(re.search(r'cp '+i+r'\s+ret z',pilot.split('JohtoPilotIsVerticalGatePairMap314::')[1].split('JohtoPilotGateArrivalStep::')[0]),'vertical dispatch '+i)
     rt=read(ST/'runtime.asm');require('INCBIN "maps/johto_pilot/Route29Route46Gate.runtime.blk"' in rt,'Gold remapped gate blocks');require('JohtoRoute40BattleTowerGateRuntimeObjects::\n    db $0d' in rt,'Gold remapped border')
     for k,name,border in [('Outside','BattleTowerOutside',5),('Lobby','BattleTower1F',0)]:
         gfx=blob(ST/(k+'.gfx.bin')); meta=blob(ST/(k+'.meta.bin')); b=blob(ST/(name+'.crystal.blk'));require(len(gfx)==1536 and len(meta)==1024 and all(max(meta[x*16:x*16+16])<96 for x in set(b)|{border}),'atlas '+k)
         require(sum(len(line.split(','))-1 for line in read(ST/(k+'.palette.asm')).splitlines())==96,'palette '+k)
     for i,ww in WARPS.items():
-        source=read('data/johto_west_sea_runtime_299.asm') if i==R else rt; label='JohtoRoute40RuntimeObjects' if i==R else 'Johto'+MAPS[i][0]+'RuntimeObjects';actual[i]=warp_objects(source,label)
+        source=read('data/johto_west_sea_runtime.asm') if i==R else rt; label='JohtoRoute40RuntimeObjects' if i==R else 'Johto'+MAPS[i][0]+'RuntimeObjects';actual[i]=warp_objects(source,label)
         require(actual[i][:len(ww)]==[(x,y,di) for x,y,t,di in ww] and len(actual[i])==len(ww)+(i==L),'object rows '+i)
         for index,(x,y,to,d) in enumerate(ww):
             require(f'MAP_REGION_JOHTO,{i},{index},MAP_REGION_JOHTO,{to}' in routes,'route missing')

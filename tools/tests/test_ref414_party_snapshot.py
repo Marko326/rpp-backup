@@ -18,7 +18,7 @@ LOAD='LoadPartySpeciesSnapshot414E'
 
 def make_cpu():
     native=(ROOT/CODE).read_text()
-    bridge=(ROOT/'engine/species_party_save_414e.asm').read_text()
+    bridge=(ROOT/'engine/species_party_save.asm').read_text()
     old=(ROOT/'engine/battle/extended_party_flags.asm').read_text()
     old='\n'.join(l for l in old.splitlines() if ' EQU ' not in l)
     bridge='\n'.join(l for l in bridge.splitlines() if not l.startswith('DEF '))

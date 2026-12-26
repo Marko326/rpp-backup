@@ -16,10 +16,10 @@ def test_source_only_baseline_and_geometry():
 @pytest.mark.parametrize('rel,old,new,check', [
     ('data/johto_pilot_map_headers.asm','db NORTH | WEST | EAST','db WEST | EAST','Route29_north_preview_not_default_trees'),
     ('data/johto_pilot_map_headers.asm','dw JohtoRoute46Route29NorthMirror + JOHTO_ROUTE_46_WIDTH * (JOHTO_ROUTE_46_HEIGHT - 3)','dw JohtoPilotRoute29RuntimeBlocks','Route29_north_preview_not_default_trees'),
-    ('data/johto_south_chain_runtime_328.asm','dw JohtoRoute29Mirror + 10','dw JohtoRoute29Mirror','Route46_south_preview_not_default_trees'),
+    ('data/johto_south_chain_runtime.asm','dw JohtoRoute29Mirror + 10','dw JohtoRoute29Mirror','Route46_south_preview_not_default_trees'),
     ('data/johto_pilot_source_resources.asm','JOHTO_ROUTE_46_LOCAL_ID, SOUTH, MAP_REGION_JOHTO, JOHTO_ROUTE_29_LOCAL_ID','JOHTO_ROUTE_46_LOCAL_ID, NORTH, MAP_REGION_JOHTO, JOHTO_ROUTE_29_LOCAL_ID','six_independent_directed_source_edges'),
     ('engine/johto_pilot_runtime.asm','db MAP_REGION_JOHTO, JOHTO_ROUTE_29_ROUTE_46_GATE_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_ROUTE_29_LOCAL_ID','db MAP_REGION_JOHTO, JOHTO_ROUTE_29_ROUTE_46_GATE_LOCAL_ID, 2, MAP_REGION_JOHTO, JOHTO_ROUTE_46_LOCAL_ID','seven_original_gate_warps_exact'),
-    ('data/johto_east_runtime_300.asm','cp JOHTO_ROUTE_46_HEIGHT * 2 - 1\n    jp nc, .closed','cp JOHTO_ROUTE_46_HEIGHT * 2 - 1\n    jp c, .closed','Route29_to_Route46_is_preview_only'),
+    ('data/johto_east_runtime.asm','cp JOHTO_ROUTE_46_HEIGHT * 2 - 1\n    jp nc, .closed','cp JOHTO_ROUTE_46_HEIGHT * 2 - 1\n    jp c, .closed','Route29_to_Route46_is_preview_only'),
 ])
 def test_mutation_rejected(rel,old,new,check):
     text=(ROOT/rel).read_text();assert old in text

@@ -11,7 +11,7 @@ try:
 except ImportError:
     from rpp_version import version_at_least
 
-B1='data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm'
+B1='data/johto_ice_path_stage/ice_path_b1f_runtime.asm'
 HOME='home.asm'
 OAM='engine/overworld/oam.asm'
 VERSION='data/game_version.asm'

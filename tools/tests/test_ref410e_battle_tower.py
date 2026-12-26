@@ -4,7 +4,7 @@ import pytest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from johto_battle_tower_410e_audit import ROOT, audit
 
-FILES=('maps/johto_pilot/Route40.runtime.blk','maps/johto_pilot/Route40.gold.blk','maps/johto_pilot/Route40.roles.bin','docs/REF410A_BATTLE_TOWER_PREFLIGHT.json','data/johto_battle_tower_stage/runtime/manifest.json','data/johto_west_sea_runtime_299.asm','color/vblank.asm')
+FILES=('maps/johto_pilot/Route40.runtime.blk','maps/johto_pilot/Route40.gold.blk','maps/johto_pilot/Route40.roles.bin','docs/REF410A_BATTLE_TOWER_PREFLIGHT.json','data/johto_battle_tower_stage/runtime/manifest.json','data/johto_west_sea_runtime.asm','color/vblank.asm')
 
 def test_crystal_route40_recorded_hashes():
     r=audit(ROOT)

@@ -8,7 +8,7 @@ def test_live_contest():
     assert audit()['registered_gold']==222
 
 @pytest.mark.parametrize('file,old,new,err',[
- ('data/johto_park_runtime_286.asm','db 19, 33, 0, JOHTO_REGISTERED_WARP_SELECTOR','db 19, 33, 1, JOHTO_REGISTERED_WARP_SELECTOR','return warp objects'),
+ ('data/johto_park_runtime.asm','db 19, 33, 0, JOHTO_REGISTERED_WARP_SELECTOR','db 19, 33, 1, JOHTO_REGISTERED_WARP_SELECTOR','return warp objects'),
  ('engine/johto_pilot_runtime.asm',f'MAP_REGION_JOHTO, {S}, 0, MAP_REGION_JOHTO, {P}',f'MAP_REGION_JOHTO, {S}, 0, MAP_REGION_JOHTO, {K}','unauthorized contest ingress'),
  ('engine/johto_south_geometry.asm',f'cp {K}\n    jp z, .NationalPark','cp $ff\n    jp z, .NationalPark','shared physical dispatch'),
  ('engine/johto_south_portals.asm','\n.park\n    ld a, [wPlayerDirection]\n    cp PLAYER_DIR_RIGHT','\n.park\n    ld a, [wPlayerDirection]\n    cp PLAYER_DIR_LEFT','exact outward direction'),

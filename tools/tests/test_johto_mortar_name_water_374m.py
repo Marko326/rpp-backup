@@ -19,7 +19,7 @@ def test_fault_injection():
         ('color/vblank.asm', 'ld de, vTileset + $40 * $10', 'ld de, vTileset + $41 * $10'),
         ('color/vblank.asm', 'ld hl, vTileset + $14 * $10', 'ld hl, vTileset + $12 * $10'),
         ('data/tileset_headers.asm', 'JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, INDOOR', 'JohtoDarkCave_Coll, $FF,$FF,$FF,$FF, CAVE'),
-        ('data/johto_mount_mortar_stage/REF374L_1f_outside_runtime.asm', 'ret nz ; ordinary WATERFALL stays blocked here', 'jr nz, .pass ; ordinary WATERFALL stays blocked here'),
+        ('data/johto_mount_mortar_stage/mount_mortar_1f_outside_runtime.asm', 'ret nz ; ordinary WATERFALL stays blocked here', 'jr nz, .pass ; ordinary WATERFALL stays blocked here'),
     ]
     for path, old, new in mutants:
         original=source(path)

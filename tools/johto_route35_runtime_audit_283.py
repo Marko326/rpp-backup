@@ -39,7 +39,7 @@ def audit(root: Path, gold_root: Path | None = None, *, changes: dict[str, str |
     try:
         c = read('constants/region_map_constants.asm')
         version = read('data/game_version.asm')
-        runtime = read('data/johto_north_runtime_283.asm')
+        runtime = read('data/johto_north_runtime.asm')
         portal = read('engine/johto_south_portals.asm')
         geometry = read('engine/johto_south_geometry.asm')
         cut = read('engine/johto_violet_field_skills.asm')
@@ -107,7 +107,7 @@ def audit(root: Path, gold_root: Path | None = None, *, changes: dict[str, str |
         # registered Route35 and north gate. .284's static park blacklist was
         # correct but unreachable; the default legacy tile-pair path let
         # sprite walk/bike sideways across an apparent metal fence.
-        gateway=read('engine/johto_land_collision_gateway_272.asm')
+        gateway=read('engine/johto_land_collision_gateway.asm')
         gate_tail=gateway.split('JohtoOverworldSouthLandDecision::',1)[-1]
         south_dispatch=gate_tail.split('\n.southMaps\n',1)[-1].split('\n.route33\n',1)[0]
         south_dispatch='\n'.join(line.split(';',1)[0].strip() for line in south_dispatch.splitlines() if line.split(';',1)[0].strip())
@@ -164,9 +164,9 @@ def audit(root: Path, gold_root: Path | None = None, *, changes: dict[str, str |
               and not re.search(r'(?m)^\s*db JOHTO_ROUTE_35_LOCAL_ID, (?:9|10), 33\s*$', closed)
               and len(roles)==720 and roles[5*20+3]==0
               and roles[33*20+9]==roles[33*20+10]==0)
-        mature = read('engine/johto_ilex_mature_runtime_275.asm')
+        mature = read('engine/johto_ilex_mature_runtime.asm')
         blockmap=read('home/overworld.asm').split('LoadTileBlockMap::',1)[-1].split('LoadNorthSouthConnectionsTileMap::',1)[0]
-        wrapper_path=root/'data/johto_east_runtime_300.asm'
+        wrapper_path=root/'data/johto_east_runtime.asm'
         wrapper=wrapper_path.read_text() if wrapper_path.exists() else ''
         dispatch=mature.split('PatchJohtoSouthBordersAfterBlockLoad::',1)[-1].split('PatchJohtoGoldenrodNorthBorder::',1)[0]
         check('route35_south_preview_after_both_map_loading_paths',
@@ -176,7 +176,7 @@ def audit(root: Path, gold_root: Path | None = None, *, changes: dict[str, str |
               'SECTION "Johto South Gold Portals", ROMX, BANK[$4D]' in read('main.asm') and
               'INCLUDE "engine/johto_south_portals.asm"' in read('main.asm') and
               'SECTION "Johto South Gold Geometry", ROMX, BANK[$4E]' in read('main.asm') and
-              'INCLUDE "engine/johto_ilex_mature_runtime_275.asm"' in read('main.asm'))
+              'INCLUDE "engine/johto_ilex_mature_runtime.asm"' in read('main.asm'))
         preview=mature.split('PatchJohtoRoute35SouthBorder::',1)[-1]
         expected=((0x12,0x15,0x01,0x46,0x16,0x1e,0x44,0x01,0x01,0x12),
                   (0x01,0x12,0x15,0x46,0x01,0x01,0x44,0x01,0x01,0x04),

@@ -16,13 +16,13 @@ def model(mode='all', seen=(), owned=()):
                     wPokedexSavedSelection=LATCH)
     # The existing fixture models callba like CALL. Inject the actual
     # documented trampoline clobbers (A/BC/HL), preserving DE/flags.
-    source=(ROOT/'engine/menu/pokedex_window_415x.asm').read_text().split('PlayNationalDexCry415X::')[0]
+    source=(ROOT/'engine/menu/pokedex_window.asm').read_text().split('PlayNationalDexCry415X::')[0]
     targets=set(re.findall(r'\b(?:callba|jpba) (\w+)',source))
     source=re.sub(r'\b(callba|jpba) (\w+)',lambda m: ('call ' if m[1]=='callba' else 'jp ')+'Far415X_'+m[2],source)
     append_source(cpu,source)
     for name in targets:
         append_source(cpu,f'Far415X_{name}::\n ld a,$71\n ld bc,$aaaa\n ld hl,$bbbb\n jp {name}\n')
-    native=(ROOT/'engine/species_capture_dex_415h.asm').read_text().split('ReadNativeDexViewIdentity415X::',1)[1]
+    native=(ROOT/'engine/species_capture_dex.asm').read_text().split('ReadNativeDexViewIdentity415X::',1)[1]
     append_source(cpu,'ReadNativeDexViewIdentity415X::'+native)
     append_source(cpu,'VisibleCount415X::\n call DexVisibleRows415X\n ld e,b\n ret\n')
     mem.update({IE:0x1f,SVBK:0xf9,ROW:0,LAST:0,MAX:208,LATCH:0})
@@ -121,8 +121,8 @@ def test_native_view_mode_mask_and_legacy_route():
 
 def test_live_ui_wiring_and_reused_drawers():
     menu=(ROOT/'engine/menu/pokedex.asm').read_text()
-    window=(ROOT/'engine/menu/pokedex_window_415x.asm').read_text()
-    native=(ROOT/'engine/species_capture_dex_415h.asm').read_text()
+    window=(ROOT/'engine/menu/pokedex_window.asm').read_text()
+    native=(ROOT/'engine/species_capture_dex.asm').read_text()
     main=(ROOT/'main.asm').read_text()
     assert 'SECTION "National Dex Menu 415X", ROMX, BANK[$71]' in main
     assert main.count('INCLUDE "engine/menu/pokedex.asm"')==1
@@ -208,8 +208,8 @@ def test_sequential_cursor_reduces_last_page_table_scans():
 
 def test_list_cursor_and_detail_mailbox_lifetimes_are_wired_explicitly():
     menu = (ROOT/'engine/menu/pokedex.asm').read_text()
-    window = (ROOT/'engine/menu/pokedex_window_415x.asm').read_text()
-    rows = (ROOT/'engine/species_national_rows_415p.asm').read_text()
+    window = (ROOT/'engine/menu/pokedex_window.asm').read_text()
+    rows = (ROOT/'engine/species_national_rows.asm').read_text()
     assert 'callba InitNationalDexListCursor415Z' in menu
     assert 'callba NextNationalDexListCursor415Z' in window
     draw = window.split('DrawNationalDexListRow415X::', 1)[1].split('.badNumber', 1)[0]

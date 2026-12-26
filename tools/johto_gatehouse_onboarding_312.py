@@ -149,7 +149,7 @@ def audit(project: Path, gold_root: Path, *, text_overrides: dict[str, str] | No
         map_headers = txt('data/johto_pilot_map_headers.asm')
         tileset_headers = txt('data/tileset_headers.asm')
         collision_source = txt('data/collision.asm')
-        gateway_source = txt('engine/johto_land_collision_gateway_272.asm')
+        gateway_source = txt('engine/johto_land_collision_gateway.asm')
         home_source = txt('home/overworld.asm')
         player_state_source = txt('engine/overworld/player_state.asm')
         passable_tiles = (project / 'gfx/tilesets/gate.tilecoll').read_bytes()
@@ -366,7 +366,7 @@ def audit(project: Path, gold_root: Path, *, text_overrides: dict[str, str] | No
             check('header_descriptors_65_exact_activation',
                   headers.count('JohtoRoute43MahoganyGateRuntimeHeader') == 2,
                   'one pointer and one BANK expression')
-            gate = txt('data/johto_route43_mahogany_gate_313.asm')
+            gate = txt('data/johto_route43_mahogany_gate.asm')
             check('north_exit_65_closed',
                   'db 2 ; Gold lower (south) two doors only' in gate
                   and 'db 0, 4,' not in gate and 'db 0, 5,' not in gate,

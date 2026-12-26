@@ -44,7 +44,7 @@ def audit(root: Path = ROOT, overrides: dict[str, str | bytes] | None = None) ->
     header = read('data/tileset_headers.asm').decode('utf-8')
     roles = read('data/johto_mount_mortar_stage/MountMortar1FOutside.gold_roles.bin')
     blocks = read('gfx/blocksets/johto_dark_cave_violet_gold.bst')
-    runtime = read('data/johto_mount_mortar_stage/REF374L_1f_outside_runtime.asm').decode('utf-8')
+    runtime = read('data/johto_mount_mortar_stage/mount_mortar_1f_outside_runtime.asm').decode('utf-8')
     version = read('data/game_version.asm').decode('utf-8')
 
     check(version_at_least(version, 'REF-374M'), 'missing REF-374M/N game version')

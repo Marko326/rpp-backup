@@ -30,7 +30,7 @@ class SouthCandidateGeometryTests(unittest.TestCase):
             # The active version contract also tracks the post-.269 ROMX roof
             # wrapper, so mutation fixtures must carry that relevant source.
             (temp/'engine').mkdir()
-            shutil.copy2(ROOT/'engine/johto_south_roofs_269.asm',temp/'engine/johto_south_roofs_269.asm')
+            shutil.copy2(ROOT/'engine/johto_south_roofs.asm',temp/'engine/johto_south_roofs.asm')
             self.assertEqual(verify(temp)['candidates'],6)
             candidate=temp/'maps/johto_pilot/candidates268/AzaleaTown.candidate.blk'
             original=candidate.read_bytes();candidate.write_bytes(bytes([original[0]^1])+original[1:])

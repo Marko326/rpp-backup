@@ -38,7 +38,7 @@ def test_low_name_national_number_and_variable_dex_category():
         out=run(cpu,mem,'SpeciesToNationalDex414S',de=identity)
         assert out[0]==national and not out[3]
     cpu=runtime_cpu();mem={}
-    src=(ROOT/'engine/species_capture_dex_415h.asm').read_text()
+    src=(ROOT/'engine/species_capture_dex.asm').read_text()
     append_source(cpu,src[:src.index('ShowHighCaptureDex415H::')].replace('"@"','$50'))
     put(mem,0x5010,b'\x00\x53\x00\x54\x00\x55\x00\x56')
     for category in ('Leaf','Fairy','ABCDEFGHIJ'):

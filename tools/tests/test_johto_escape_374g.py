@@ -14,14 +14,14 @@ class TestEscape374G(unittest.TestCase):
         replacements=[
             ('engine/fly_town_map_helpers.asm','jp nc, SoftReset','jr nc, .ordinaryFly365'),
             ('engine/items/items.asm','callab JohtoEscapeAllowed374G','callab JohtoEscapeIsTarget374G'),
-            ('engine/johto_escape_374g.asm','bit 6, a','bit 5, a'),
-            ('engine/johto_escape_374g.asm','and $f1','and $00'),
-            ('engine/johto_escape_374g.asm','cp 4 ; Ruins outside south','cp 5 ; Ruins outside south'),
-            ('engine/johto_escape_374g.asm','FLYWARP_DATA JOHTO_ROUTE_32_WIDTH, 80, 6','FLYWARP_DATA JOHTO_ROUTE_32_WIDTH, 79, 6'),
-            ('engine/johto_escape_374g.asm','cp JOHTO_BURNED_TOWER_B1F_LOCAL_ID\n    jp nz, .deny','cp JOHTO_BURNED_TOWER_1F_LOCAL_ID\n    jp nz, .deny'),
+            ('engine/johto_escape.asm','bit 6, a','bit 5, a'),
+            ('engine/johto_escape.asm','and $f1','and $00'),
+            ('engine/johto_escape.asm','cp 4 ; Ruins outside south','cp 5 ; Ruins outside south'),
+            ('engine/johto_escape.asm','FLYWARP_DATA JOHTO_ROUTE_32_WIDTH, 80, 6','FLYWARP_DATA JOHTO_ROUTE_32_WIDTH, 79, 6'),
+            ('engine/johto_escape.asm','cp JOHTO_BURNED_TOWER_B1F_LOCAL_ID\n    jp nz, .deny','cp JOHTO_BURNED_TOWER_1F_LOCAL_ID\n    jp nz, .deny'),
             ('engine/johto_pilot_runtime.asm','callab JohtoEscapeRememberOutdoorSource374G','callab JohtoEscapeAllowed374G'),
-            ('engine/johto_escape_374g.asm','cp $20\n    jp nz, .deny','cp $30\n    jp nz, .deny'),
-            ('engine/johto_escape_374g.asm','ret z ; the old exterior is authoritative on return stairs','nop ; mutated source overwrite'),
+            ('engine/johto_escape.asm','cp $20\n    jp nz, .deny','cp $30\n    jp nz, .deny'),
+            ('engine/johto_escape.asm','ret z ; the old exterior is authoritative on return stairs','nop ; mutated source overwrite'),
         ]
         with tempfile.TemporaryDirectory() as tmp:
             t=Path(tmp)
@@ -31,7 +31,7 @@ class TestEscape374G(unittest.TestCase):
             # Use source files from the real root for all other files. The
             # audit consumes a finite list, so symlink needed source paths.
             needed=('main.asm','data/game_version.asm','constants/event_constants.asm',
-                    'engine/johto_pilot_runtime.asm','engine/johto_escape_374g.asm',
+                    'engine/johto_pilot_runtime.asm','engine/johto_escape.asm',
                     'engine/fly_town_map_helpers.asm','engine/items/items.asm')
             for rel in needed:
                 p=t/rel;p.parent.mkdir(parents=True,exist_ok=True)

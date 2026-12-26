@@ -101,7 +101,7 @@ def audit(root: Path, gold: Path | None = None, overrides: dict[str,str] | None 
     try:
         contract=json.loads(get(POLICY)); doors=json.loads(get('tools/johto_pilot_door_contracts.json'))
         signs=json.loads(get('tools/johto_map_name_sign_contracts.json'))
-        home=get('home/overworld.asm'); relief=get('home/rom0_relief_349.asm'); runtime=get('engine/johto_pilot_runtime.asm')
+        home=get('home/overworld.asm'); relief=get('home/rom0_relief.asm'); runtime=get('engine/johto_pilot_runtime.asm')
         opt=get('engine/menu/options_menu.asm'); audio=get('home/audio.asm')
         assets=get('data/johto_pilot_runtime_assets.asm')
         active_names=re.findall(r'(?m)^\s*db\s+(JOHTO_\w+_LOCAL_ID)\s*,',
@@ -137,9 +137,9 @@ def audit(root: Path, gold: Path | None = None, overrides: dict[str,str] | None 
                       p.get('staged_north_exit_closed') is True and
                       len(p['sources']) == 1 and
                       p['id'] == 'JOHTO_ROUTE_43_MAHOGANY_GATE_LOCAL_ID' and
-                      'JohtoVerticalGateClosedEdge314' in get('data/johto_vertical_gate_runtime_314.asm') and
-                      'JohtoVerticalGateBoundsProfiles314' in get('data/johto_vertical_gate_runtime_314.asm') and
-                      'db 2 ; Gold lower (south) two doors only' in get('data/johto_route43_mahogany_gate_313.asm')
+                      'JohtoVerticalGateClosedEdge314' in get('data/johto_vertical_gate_runtime.asm') and
+                      'JohtoVerticalGateBoundsProfiles314' in get('data/johto_vertical_gate_runtime.asm') and
+                      'db 2 ; Gold lower (south) two doors only' in get('data/johto_route43_mahogany_gate.asm')
                   )) and set(p['sources']).issubset(set(active_names)),
                   f'Warp sources={source_symbols}, policy sources={p["sources"]}')
             check('gate_policy_'+symbol, gate.get('gold_map')==p.get('gold_map') and

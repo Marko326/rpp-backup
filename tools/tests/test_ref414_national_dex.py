@@ -7,8 +7,8 @@ from test_ref414_dex_metadata_live import make_cpu, OWN, SEEN, IDENT
 from test_ref414_battle_identity import append_source
 
 ROOT = Path(__file__).resolve().parents[2]
-CODE = ROOT/'engine/species_national_dex_414s.asm'
-DATA = ROOT/'data/species_national_dex_414s.asm'
+CODE = ROOT/'engine/species_national_dex.asm'
+DATA = ROOT/'data/species_national_dex.asm'
 MAX, SCROLL, ROW, LAST, CURRENT, BUFFER = range(0xc100, 0xc106)
 DEST = 0xc600
 
@@ -38,9 +38,9 @@ def model():
             v=symbols[token] if token in symbols else int(token.replace('$','0x'),0)
             for byte in v.to_bytes(2 if op=='dw' else 1,'little'):
                 mem[addr]=byte;addr+=1
-    window=(ROOT/'engine/species_dex_window_414j.asm').read_text()
+    window=(ROOT/'engine/species_dex_window.asm').read_text()
     append_source(cpu,window)
-    dex=(ROOT/'engine/species_dex_save_414i.asm').read_text()
+    dex=(ROOT/'engine/species_dex_save.asm').read_text()
     append_source(cpu,'StoreLegacyDexCursor414I::'+dex.split('StoreLegacyDexCursor414I::',1)[1].split('SpeciesDexSaveEnd414I::')[0])
     src=CODE.read_text().split('INCLUDE ',1)[0].replace('lb bc,LEADING_ZEROES | 2,3','ld bc,$8203').replace('    db 0,0','')
     append_source(cpu,src+'\nPrintNumber::\n    ret\n')
@@ -145,7 +145,7 @@ def test_info_steps_seen_only_and_never_changes_native_bits():
 
 def test_real_menu_wiring_and_old_storage_stays_identity_based():
     menu=(ROOT/'engine/menu/pokedex.asm').read_text();info=(ROOT/'engine/menu/pokedex_info.asm').read_text()
-    window=(ROOT/'engine/menu/pokedex_window_415x.asm').read_text()
+    window=(ROOT/'engine/menu/pokedex_window.asm').read_text()
     assert menu.count('call DexSelectedStatus415X')==3
     assert 'call DrawNationalDexListRow415X' in menu
     assert 'call RefreshNationalDexMax415X' in menu
@@ -155,6 +155,6 @@ def test_real_menu_wiring_and_old_storage_stays_identity_based():
     assert 'callba StepNationalDexInfo415Y' in info
     assert 'NationalDexStepSeen414S::' not in CODE.read_text()
     assert 'callba RegisteredSpeciesToNationalRow415P' in menu
-    assert 'call NationalDexSelectedLegacy414S' not in (ROOT/'engine/species_native_catalog_414k.asm').read_text()
-    assert 'ASSERT PokedexOrderOverrideCount == 0' in (ROOT/'engine/species_metadata_414c.asm').read_text()
+    assert 'call NationalDexSelectedLegacy414S' not in (ROOT/'engine/species_native_catalog.asm').read_text()
+    assert 'ASSERT PokedexOrderOverrideCount == 0' in (ROOT/'engine/species_metadata.asm').read_text()
     assert 'NUM_POKEMON    EQU 208' in (ROOT/'constants/pokedex_constants.asm').read_text()

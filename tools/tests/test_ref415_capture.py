@@ -36,14 +36,14 @@ def model(authorize=False):
         'BATTLE_TYPE_SAFARI':2,'Transformed':3,'ResolveBallOutcome415E.messages':TABLE})
     # Metadata model also defines the candidate decoder. Restore registration
     # gate from the real production codec, or opt in to future fixture only.
-    src=(ROOT/'engine/species_identity_414a.asm').read_text()
+    src=(ROOT/'engine/species_identity.asm').read_text()
     append_source(cpu,src)
     if authorize:
         append_source(cpu,'ResolveRegisteredSpeciesIdentity414A::\n    jp ResolveStorageSpeciesIdentity414M\n')
     pc=(ROOT/'engine/battle/extended_pc_flags.asm').read_text()
     init=pc[pc.index('EnsureExtendedCurrentBoxFlags:'):pc.index('; Called once on a new game;')]
     append_source(cpu,re.sub(r'^(\w+):$',r'\1::',init,flags=re.M))
-    code=(ROOT/'engine/species_capture_415e.asm').read_text()
+    code=(ROOT/'engine/species_capture.asm').read_text()
     code=code[:code.index('\n.messages\n')]+ '\n'+ code[code.index('PreflightHighBall415E::'):]
     append_source(cpu,code.replace('ld hl,.messages','ld hl,ResolveBallOutcome415E.messages'))
     return cpu
@@ -127,7 +127,7 @@ def test_actual_item_dispatch_keeps_legacy_and_fails_before_ball_spend():
     assert s.index('callba PreflightHighBall415E')<s.index('dec [hl] ; remove a Safari Ball')
     assert s.index('callba CommitHighCapture415E')<s.index('callba RegionalFormReloadCapturedWildEnemyMonData')
     assert 'jp c,.highHandled' in s and 'jpba FinishHighCapture415H' in s
-    ui=(ROOT/'engine/species_capture_ui_415h.asm').read_text()
+    ui=(ROOT/'engine/species_capture_ui.asm').read_text()
     assert 'jr nz,.success\n    jpba ItemUseNotTime' in ui and 'jpba BallAnyway.done' in ui
-    gate=(ROOT/'engine/species_identity_414a.asm').read_text().split('ResolveRegisteredSpeciesIdentity414A::',1)[1]
+    gate=(ROOT/'engine/species_identity.asm').read_text().split('ResolveRegisteredSpeciesIdentity414A::',1)[1]
     assert 'ld a, h\n    and a\n    jr nz, .invalid' in gate

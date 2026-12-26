@@ -8,8 +8,8 @@ import random
 import re
 from ref414_species_identity_audit import symbols
 ROOT = Path(__file__).resolve().parents[1]
-RECORD = 'engine/species_storage_414b.asm'
-CODEC = 'engine/species_identity_414a.asm'
+RECORD = 'engine/species_storage.asm'
+CODEC = 'engine/species_identity.asm'
 CRC = 'ComputeSpeciesRecordCRC414B'
 VALID = 'ValidateCandidateSpeciesRecord414B'
 MATCH = 'MatchCandidateSpeciesRecordRoster414B'
@@ -196,9 +196,9 @@ def audit(root=ROOT):
     assert len(re.findall(r'^sSpecies\w+Record414B:: ds SPECIES_RECORD_BYTES$',sram,re.M))==15
     assert sram.count('sSpeciesIdentityHeader414B:: ds SPECIES_RECORD_HEADER_BYTES')==1
     for p in root.rglob('*.asm'):
-        if p in (root/RECORD,root/'sram.asm',root/'engine/species_native_414d.asm',root/'engine/species_party_save_414e.asm',root/'engine/species_party_save_hooks_414e.asm',root/'engine/species_box_save_414f.asm',root/'engine/species_daycare_save_414g.asm',root/'engine/species_high_snapshot_414m.asm'): continue
+        if p in (root/RECORD,root/'sram.asm',root/'engine/species_native.asm',root/'engine/species_party_save.asm',root/'engine/species_party_save_hooks.asm',root/'engine/species_box_save.asm',root/'engine/species_daycare_save.asm',root/'engine/species_high_snapshot.asm'): continue
         s='\n'.join(line.split(';')[0] for line in p.read_text().splitlines())
-        if p == root/'engine/species_party_persistence_415a.asm':
+        if p == root/'engine/species_party_persistence.asm':
             # Only the existing party header/record, not a box/daycare record
             # or a direct legacy storage decoder, may be accessed by 415A.
             assert s.count('sSpeciesIdentityHeader414B') == 9
@@ -206,13 +206,13 @@ def audit(root=ROOT):
             assert 'call ValidateHighSpeciesSnapshot414M' in s
             assert 'jp SealHighSpeciesSnapshot414M' in s
             s = re.sub(r'\bsSpecies(?:IdentityHeader|PartyRecord)414B\b','',s)
-        if p == root/'engine/species_box_persistence_415b.asm':
+        if p == root/'engine/species_box_persistence.asm':
             assert s.count('sSpeciesCurrentBoxRecord414B') == 3
             assert 'call BuildHighSpeciesSnapshot414M' in s
             assert 'call MatchHighSpeciesSnapshot414M' in s
             assert 'jp SealHighSpeciesSnapshot414M' in s
             s = s.replace('sSpeciesCurrentBoxRecord414B','')
-        if p == root/'engine/species_daycare_415k.asm':
+        if p == root/'engine/species_daycare_snapshot.asm':
             assert s.count('sSpeciesDayCareRecord414B') == 3
             assert 'call ValidateHighSpeciesSnapshot414M' in s
             assert 'call BuildHighSpeciesSnapshot414M' in s

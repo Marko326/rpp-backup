@@ -4,19 +4,19 @@ Registration of future identities is injected only in the source model.
 from test_ref414_national_dex import model, reference, run
 from test_ref414_battle_identity import append_source, ROOT
 
-CODE = ROOT/'engine/species_national_rows_415p.asm'
+CODE = ROOT/'engine/species_national_rows.asm'
 
 
 def setup(mode):
     cpu, mem = model()
-    append_source(cpu, (ROOT/'engine/species_identity_414a.asm').read_text())
+    append_source(cpu, (ROOT/'engine/species_identity.asm').read_text())
     append_source(cpu, CODE.read_text())
     end = cpu.vals['IdentityToNationalDexTable414S']
     cpu.vals['HIGH(IdentityToNationalDexTable414S)'] = end >> 8
     cpu.vals['LOW(IdentityToNationalDexTable414S)'] = end & 255
     if mode == 'samples':
         # Simulate future registration of both staged samples, not all IDs.
-        src=(ROOT/'engine/species_high_snapshot_414m.asm').read_text()
+        src=(ROOT/'engine/species_high_snapshot.asm').read_text()
         append_source(cpu,'ResolveStorageSpeciesIdentity414M::'+src.split('ResolveStorageSpeciesIdentity414M::',1)[1].split('; HL=structurally',1)[0])
         cpu.vals.update({'LOW(STAGED_SNUBBULL_414J)':1,'LOW(STAGED_GRANBULL_414J)':2})
         cpu.labels['ResolveRegisteredSpeciesIdentity414A']=cpu.labels['ResolveStorageSpeciesIdentity414M']
@@ -69,11 +69,11 @@ def test_full_width_viewport_boundaries():
 
 def test_full_menu_migrated_and_same_bank_include():
     main=(ROOT/'main.asm').read_text()
-    assert main.count('INCLUDE "engine/species_national_rows_415p.asm"')==1
+    assert main.count('INCLUDE "engine/species_national_rows.asm"')==1
     block=main.split('SECTION "Species Identity Codec 414A", ROMX, BANK[$70]',1)[1].split('\nSECTION ',1)[0]
-    assert 'engine/species_national_rows_415p.asm' in block
+    assert 'engine/species_national_rows.asm' in block
     menu=(ROOT/'engine/menu/pokedex.asm').read_text()
-    window=(ROOT/'engine/menu/pokedex_window_415x.asm').read_text()
+    window=(ROOT/'engine/menu/pokedex_window.asm').read_text()
     assert 'callba RegisteredSpeciesToNationalRow415P' in menu
     assert 'callba NextNationalDexListCursor415Z' in window
     assert 'SECTION "National Dex Menu 415X", ROMX, BANK[$71]' in main

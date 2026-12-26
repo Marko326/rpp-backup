@@ -2,7 +2,7 @@
 from pathlib import Path
 from tools.johto_ice_path_b2f_blackthorn_368c_audit import audit
 ROOT=Path(__file__).resolve().parents[2]
-SRC='data/johto_ice_path_stage/ice_path_b2f_blackthorn_runtime_368c.asm'
+SRC='data/johto_ice_path_stage/ice_path_b2f_blackthorn_runtime.asm'
 
 def reject(path,old,new,expected):
     original=(ROOT/path).read_text()
@@ -47,11 +47,11 @@ def test_missing_step_in_dispatch():
            'STEP_IN')
 
 def test_wrong_bike_floor():
-    reject('home/rom0_relief_349.asm','callab JohtoIcePathB2FBlackthornBikeFloorAllowed368C',
+    reject('home/rom0_relief.asm','callab JohtoIcePathB2FBlackthornBikeFloorAllowed368C',
            'callab JohtoIcePathB3FBikeFloorAllowed368B','bike public')
 
 def test_no_live_header():
-    reject('main.asm', 'INCLUDE "data/johto_ice_path_stage/ice_path_b2f_blackthorn_runtime_368c.asm"',
+    reject('main.asm', 'INCLUDE "data/johto_ice_path_stage/ice_path_b2f_blackthorn_runtime.asm"',
            '; missing Blackthorn include','registration incomplete')
 
 def test_wrong_music_slot():

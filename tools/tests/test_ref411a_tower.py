@@ -27,7 +27,7 @@ def test_elevator_lateral_live():
     ('PLAYER_DIR_LEFT, 2, 3','PLAYER_DIR_LEFT, 1, 3'),
 ])
 def test_elevator_lateral_regression(old,new):
-    text=(ROOT/'data/johto_vertical_gate_runtime_314.asm').read_text()
+    text=(ROOT/'data/johto_vertical_gate_runtime.asm').read_text()
     prefix='    db JOHTO_BATTLE_TOWER_ELEVATOR_LOCAL_ID, '
     assert prefix+old in text
     with pytest.raises(AssertionError):

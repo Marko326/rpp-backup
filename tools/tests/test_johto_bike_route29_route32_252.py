@@ -28,7 +28,7 @@ class JohtoBikeCutSurf252(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.home=(ROOT/'home/overworld.asm').read_text()
-        cls.relief=(ROOT/'home/rom0_relief_349.asm').read_text()
+        cls.relief=(ROOT/'home/rom0_relief.asm').read_text()
         cls.field=(ROOT/'engine/johto_violet_field_skills.asm').read_text()
         cls.contract=json.loads((ROOT/'tools/johto_surf_contracts.json').read_text())
 

@@ -69,12 +69,12 @@ def audit(root: Path, changes: dict[str,str] | None = None) -> dict:
         ck('park_gate_scripts_local_bank50',all(symbols.get(name,(None,))[0]==0x50 for name in
               ('JohtoParkRuntimeHeader','JohtoParkSouthGateRuntimeHeader',
                'JohtoParkEastGateRuntimeHeader','JohtoParkLocalScript')) and
-           all('dw JohtoParkLocalScript' in read('data/johto_park_runtime_286.asm').split(name+'::',1)[1].split('RuntimeHeaderEnd::',1)[0]
+           all('dw JohtoParkLocalScript' in read('data/johto_park_runtime.asm').split(name+'::',1)[1].split('RuntimeHeaderEnd::',1)[0]
                for name in ('JohtoParkRuntimeHeader','JohtoParkSouthGateRuntimeHeader','JohtoParkEastGateRuntimeHeader')),
             'Park and both gate headers must point to local Bank $50 map script')
         ck('park_local_script_ret_and_rom0_call',bool(re.search(
            r'JohtoParkLocalScript::\s*\n\s*call EnableAutoTextBoxDrawing\s*\n\s*ret',
-           read('data/johto_park_runtime_286.asm'))), 'Park local map script must be a no-op text box init')
+           read('data/johto_park_runtime.asm'))), 'Park local map script must be a no-op text box init')
     except (OSError,IndexError,ValueError,KeyError) as exc:
         ck('map_script_audit_inputs',False,str(exc))
     return {'status':'PASS_STATIC_ONLY' if not errors else 'FAIL','checks':checks,'errors':errors,

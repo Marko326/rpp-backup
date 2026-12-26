@@ -16,11 +16,11 @@ MAGIC=b'\xe4\x43'
 
 
 def make_cpu():
-    codec=(ROOT/'engine/species_daycare_414g.asm').read_text()
+    codec=(ROOT/'engine/species_daycare_transfer.asm').read_text()
     # The pure decoder/reader has no bank-switch or save-side dependencies.
     codec=codec[codec.index('DecodePackedDayCareSidecar414G::'):codec.index('; DE must be')]
-    bridge=(ROOT/'engine/species_daycare_save_414g.asm').read_text()
-    crc=(ROOT/'engine/species_party_save_414e.asm').read_text().split('UpdateSpeciesSnapshotCRC414E::',1)[1].split('; Bind all native',1)[0]
+    bridge=(ROOT/'engine/species_daycare_save.asm').read_text()
+    crc=(ROOT/'engine/species_party_save.asm').read_text().split('UpdateSpeciesSnapshotCRC414E::',1)[1].split('; Bind all native',1)[0]
     source=(ROOT/CODE).read_text()+'\n'+codec+'\n'+bridge+'\nUpdateSpeciesSnapshotCRC414E::'+crc
     source='\n'.join(l for l in source.splitlines() if not l.startswith('DEF '))
     cpu=NativeCPU(ROOT,source)

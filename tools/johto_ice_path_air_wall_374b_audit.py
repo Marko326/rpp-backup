@@ -23,7 +23,7 @@ MAPS = {
 ROLES = {'FLOOR':0,'WALL':1,'ICE':2,'PIT':3,'LADDER':4,'WARP_CARPET_DOWN':5,
          'UP_WALL':6,'HOP_DOWN':7,'HOP_DOWN_LEFT':8,'HOP_DOWN_RIGHT':9,
          'HOP_LEFT':10,'HOP_RIGHT':11,'CAVE':12}
-ASM = 'data/johto_ice_path_stage/ice_path_b2f_blackthorn_runtime_368c.asm'
+ASM = 'data/johto_ice_path_stage/ice_path_b2f_blackthorn_runtime.asm'
 
 
 def audit(root: Path, overrides: dict[str,str | bytes] | None = None) -> list[str]:
@@ -112,7 +112,7 @@ def audit(root: Path, overrides: dict[str,str | bytes] | None = None) -> list[st
                  'db 6, 8, PLAYER_DIR_DOWN', 'db 7, 8, PLAYER_DIR_DOWN',
                  'db 8, 8, PLAYER_DIR_DOWN', 'db 9, 8, PLAYER_DIR_DOWN'):
         require(line in hopping,'B2F legitimate Gold jump direction lost: '+line)
-    gateway=get('engine/johto_land_collision_gateway_272.asm').decode()
+    gateway=get('engine/johto_land_collision_gateway.asm').decode()
     route=gateway.split('.icePathB2FBlackthorn\n',1)[-1].split('.darkCave\n',1)[0]
     require('callab HandleLedges' in route and
             'callab JohtoIcePathB2FBlackthornLandDecision368C' in route,

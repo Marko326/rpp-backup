@@ -3,7 +3,7 @@ from pathlib import Path
 from tools.johto_ice_path_b3f_368b_audit import audit
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = 'data/johto_ice_path_stage/ice_path_b3f_runtime_368b.asm'
+SRC = 'data/johto_ice_path_stage/ice_path_b3f_runtime.asm'
 
 def corrupt(path, old, new, failure):
     original=(ROOT/path).read_text()
@@ -38,7 +38,7 @@ def test_gold_stair_role_corruption_rejected():
     assert any('Gold role' in e or 'LADDER' in e for e in audit(ROOT,{path:bytes(orig)}))
 
 def test_bike_public_entry_missing_rejected():
-    corrupt('home/rom0_relief_349.asm','callab JohtoIcePathB3FBikeFloorAllowed368B',
+    corrupt('home/rom0_relief.asm','callab JohtoIcePathB3FBikeFloorAllowed368B',
             'callab JohtoIcePathB2FMahoganyBikeFloorAllowed368A', 'collision/bike public')
 
 def test_wrong_floor_sign_rejected():
@@ -49,7 +49,7 @@ def test_blackthorn_accidental_activation_rejected():
     corrupt(f,'dw JohtoIcePathB2FBlackthornRuntimeHeader368C', 'dw JohtoIcePathB2FBlackthornFake', 'B3F must connect')
 
 def test_missing_header_rejected():
-    corrupt('main.asm','INCLUDE "data/johto_ice_path_stage/ice_path_b3f_runtime_368b.asm"',
+    corrupt('main.asm','INCLUDE "data/johto_ice_path_stage/ice_path_b3f_runtime.asm"',
             '; B3F include removed','header/descriptor/source/main')
 
 

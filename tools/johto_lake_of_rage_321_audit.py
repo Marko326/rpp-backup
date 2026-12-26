@@ -59,7 +59,7 @@ def audit(root: Path, overrides: dict[str, bytes | str] | None = None) -> dict:
     # Route42/43/Mahogany.  Falling back to the generic JOHTO_PILOT tile
     # whitelist is unsafe because identical visual tile IDs have different
     # Gold collision roles at different coordinates.
-    gateway=text('engine/johto_land_collision_gateway_272.asm')
+    gateway=text('engine/johto_land_collision_gateway.asm')
     lake_dispatch='''cp JOHTO_ROUTE_43_LOCAL_ID\n    jr z, .eastMap\n    ; REF-319: Lake of Rage uses the same exact Gold quadrant role grid as\n    ; Route42/43/Mahogany.  Do not fall back to the legacy JOHTO_PILOT tile\n    ; whitelist: shared visual tile IDs are FLOOR at some coordinates and\n    ; WALL/HOP barriers at others.\n    cp JOHTO_LAKE_OF_RAGE_LOCAL_ID\n    jr z, .eastMap'''
     check('Lake_land_gateway_uses_exact_east_role_grid', lake_dispatch in gateway)
 
@@ -89,7 +89,7 @@ def audit(root: Path, overrides: dict[str, bytes | str] | None = None) -> dict:
           f'Route43 x={sorted(reciprocal)}')
     check('Gold_Lake_reciprocal_lanes_exact', {x+10 for x in reciprocal}==LAKE_OPEN)
 
-    east=text('data/johto_east_runtime_300.asm')
+    east=text('data/johto_east_runtime.asm')
     # Trace the executable branch tails, not a hand-written Python cross()
     # model: E=0 permits a step, E=1 blocks. Prevent accidental inversion.
     spatial = east.split('JohtoEastSpatialStep::', 1)[1].split(
@@ -158,8 +158,8 @@ def audit(root: Path, overrides: dict[str, bytes | str] | None = None) -> dict:
     blocked=[x for x in range(20) if x not in ROUTE_OPEN]
     check('other_fifteen_overlap_lanes_fail_closed', all(cross('Route43',x,0,'UP') is None for x in blocked))
 
-    route_src=text('data/johto_route43_runtime_315.asm')
-    lake_src=text('data/johto_lake_of_rage_321.asm')
+    route_src=text('data/johto_route43_runtime.asm')
+    lake_src=text('data/johto_lake_of_rage.asm')
     check('single_shared_Lake_block_copy',
           'JohtoLakeOfRageBlocks::\nJohtoRoute43LakeOfRagePreviewBlocks:: INCBIN "maps/johto_pilot/LakeOfRage.preview.blk"' in route_src and
           'dw JohtoLakeOfRageBlocks' in lake_src)

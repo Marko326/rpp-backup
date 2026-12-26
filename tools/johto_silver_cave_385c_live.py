@@ -9,7 +9,7 @@ from johto_warp_field_entry_gate import warp_objects
 
 def check(root=ROOT, reference=None):
     root=Path(root); c=audit(root,reference); g=geometry(root,reference); maps=c['editions']['gold']['maps']; p=root/STAGE
-    asm=(p/'REF385B_runtime.asm').read_text()+'\n'+(p/'REF385C_caves.asm').read_text()
+    asm=(p/'silver_cave_runtime.asm').read_text()+'\n'+(p/'silver_cave_caves.asm').read_text()
     header=(root/'data/johto_header_descriptors.asm').read_text(); source=(root/'data/johto_pilot_source_resources.asm').read_text(); runtime=(root/'data/johto_pilot_runtime_assets.asm').read_text()
     objects={}; roles={}; masks={}
     for key,name,ident,_,bw,bh,border in MAPS:
@@ -38,7 +38,7 @@ def check(root=ROOT, reference=None):
                 require(masks[dest][0][ty*w+tx]&4 and c['role_encoding'][roles[dest][(ty+1)*w+tx]] in ('FLOOR','HOP_DOWN'),'unsafe automatic south step '+dest)
             arrivals.append((key,x,y,dest,tx,ty))
     require(len(arrivals)==16,'family internal arrival count')
-    gate=(root/'data/johto_route26_stage/REF381B_runtime.asm').read_text()
+    gate=(root/'data/johto_route26_stage/route26_runtime.asm').read_text()
     require('db 7, 1, 1, JOHTO_REGISTERED_WARP_SELECTOR' in gate and 'db 7, 2, 1, JOHTO_REGISTERED_WARP_SELECTOR' in gate,'gate west lane target ordinal')
     # Terrain graph with legal Surf and Waterfall, no cut needed for main route.
     def reachable(key,start):
@@ -78,7 +78,7 @@ def check(root=ROOT, reference=None):
     require(all((k,x,y) in seen for k in outdoor for x,y,_,_ in objects[k]),'outdoor route/house not reachable')
     require((masks['SILVER_CAVE_OUTSIDE'][0][12*40+18]&8)!=0,'outside escape return cannot re-enter')
     require((masks['SILVER_CAVE_POKECENTER_1F'][0][7*10+1]&2)==0,'center stair unlocked')
-    for path,needle in [('engine/johto_land_collision_gateway_272.asm','callab JohtoSilver385BLand'),('engine/johto_violet_field_skills.asm','callab JohtoSilver385BWaterAhead'),('engine/johto_violet_field_skills.asm','JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID, 23, 34, $60'),('data/johto_route27_stage/REF380C_dispatch.asm','callab JohtoSilver385BStep'),('data/johto_mount_mortar_stage/REF374L_1f_outside_runtime.asm','callab JohtoSilverWaterfallTarget385C'),('data/johto_mount_mortar_stage/REF374L_1f_outside_runtime.asm','callab JohtoSilverWaterfallCurrent385C'),('engine/johto_dark_cave_stage2.asm','cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID'),('engine/johto_escape_374g.asm','.silverData385C\n    FLYWARP_DATA 20, 12, 18'),('engine/johto_escape_374g.asm','.victoryData383C\n    FLYWARP_DATA 10, 6, 7'),('color/loadpalettes.asm','call FarCopyData2'),('data/dungeon_tilesets.asm','JOHTO_SILVER_CAVE_NITE')]:
+    for path,needle in [('engine/johto_land_collision_gateway.asm','callab JohtoSilver385BLand'),('engine/johto_violet_field_skills.asm','callab JohtoSilver385BWaterAhead'),('engine/johto_violet_field_skills.asm','JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID, 23, 34, $60'),('data/johto_route27_stage/route27_dispatch.asm','callab JohtoSilver385BStep'),('data/johto_mount_mortar_stage/mount_mortar_1f_outside_runtime.asm','callab JohtoSilverWaterfallTarget385C'),('data/johto_mount_mortar_stage/mount_mortar_1f_outside_runtime.asm','callab JohtoSilverWaterfallCurrent385C'),('engine/johto_dark_cave_stage2.asm','cp JOHTO_SILVER_CAVE_ROOM_1_LOCAL_ID'),('engine/johto_escape.asm','.silverData385C\n    FLYWARP_DATA 20, 12, 18'),('engine/johto_escape.asm','.victoryData383C\n    FLYWARP_DATA 10, 6, 7'),('color/loadpalettes.asm','call FarCopyData2'),('data/dungeon_tilesets.asm','JOHTO_SILVER_CAVE_NITE')]:
         require(needle in (root/path).read_text(),'missing live hook '+path)
     return {'maps':8,'family_arrivals':len(arrivals),'registered_routes':19,'direct_connections':2,'hops':sum(len(v['hops']) for v in g.values())}
 

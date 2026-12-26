@@ -59,13 +59,13 @@ def audit(root: Path, gold_root: Path, overrides: dict[str, str | bytes] | None 
 
     try:
         south = txt('data/johto_south_runtime.asm')
-        mature = txt('engine/johto_ilex_mature_runtime_275.asm')
-        north = txt('data/johto_north_runtime_283.asm')
+        mature = txt('engine/johto_ilex_mature_runtime.asm')
+        north = txt('data/johto_north_runtime.asm')
         geom = txt('engine/johto_south_geometry.asm')
         home = txt('home/overworld.asm')
-        wrapper = txt('data/johto_east_runtime_300.asm')
+        wrapper = txt('data/johto_east_runtime.asm')
         south_portals = txt('engine/johto_south_portals.asm')
-        route43 = txt('data/johto_route43_runtime_315.asm')
+        route43 = txt('data/johto_route43_runtime.asm')
 
         # All comparisons use independent Gold files, never the RPP copy as
         # its own expected value (a failure in both copies must still fail).
@@ -189,8 +189,8 @@ def audit(root: Path, gold_root: Path, overrides: dict[str, str | bytes] | None 
         # DEV-325: after Route44 is activated, its closed east edge still
         # requires Gold Blackthorn terrain in the display-only viewport.
         # This is precisely the tree-wall regression a connection-only gate misses.
-        if (root / 'data/johto_route44_runtime_324.asm').is_file():
-            route44 = txt('data/johto_route44_runtime_324.asm')
+        if (root / 'data/johto_route44_runtime.asm').is_file():
+            route44 = txt('data/johto_route44_runtime.asm')
             blackthorn = blob('maps/johto_pilot/BlackthornCity.east_preview.blk')
             gold_blackthorn = (gold_root / 'maps/BlackthornCity.blk').read_bytes()
             check('route44_east_gold_preview_not_tree_border',

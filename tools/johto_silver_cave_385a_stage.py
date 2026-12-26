@@ -170,12 +170,12 @@ def audit(root=ROOT, reference=None):
     ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()
     symbols={'JOHTO_'+m[0]+'_LOCAL_ID' for m in MAPS}
     main=(root/'main.asm').read_text()
-    live='INCLUDE "data/johto_silver_cave_stage/REF385C_caves.asm"' in main
+    live='INCLUDE "data/johto_silver_cave_stage/silver_cave_caves.asm"' in main
     for sym,_,ident,*_ in MAPS:
         require(one(rf'^DEF JOHTO_{sym}_LOCAL_ID EQU (\d+)',fixed)==str(ident),'Silver Cave fixed ID '+sym)
     pilot=(root/'engine/johto_pilot_runtime.asm').read_text();routes=registered_routes(pilot)
     source=(root/'data/johto_pilot_source_resources.asm').read_text()
-    roles=(root/'data/johto_route26_stage/REF381B_roles.asm').read_text().split('JohtoRoute26GateClosedExits381B::',1)[1]
+    roles=(root/'data/johto_route26_stage/route26_roles.asm').read_text().split('JohtoRoute26GateClosedExits381B::',1)[1]
     actual=re.findall(r'^\s*db\s+(\d+),\s*(\d+)',roles,re.M)
     if live:
         require(len(ids)==244 and all(ids.get(m[2])==101+i for i,m in enumerate(MAPS)),'Silver Cave active slot mismatch')
@@ -185,7 +185,7 @@ def audit(root=ROOT, reference=None):
         connections=source.split('JohtoPilotSourceConnections::',1)[1].split('JohtoPilotSourceConnectionsEnd::',1)[0]
         matches=[l.strip() for l in connections.splitlines() if any(sym in l for sym in symbols)]
         require(matches==['db MAP_REGION_JOHTO, JOHTO_ROUTE_28_LOCAL_ID, WEST, MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID','db MAP_REGION_JOHTO, JOHTO_SILVER_CAVE_OUTSIDE_LOCAL_ID, EAST, MAP_REGION_JOHTO, JOHTO_ROUTE_28_LOCAL_ID'],'Silver Cave source connections mismatch')
-        require(main.count('INCLUDE "data/johto_silver_cave_stage/REF385B_runtime.asm"')==1 and main.count('INCLUDE "data/johto_silver_cave_stage/REF385C_caves.asm"')==1 and 'INCBIN "data/johto_silver_cave_stage/Route28.gold.blk"' not in main,'Silver Cave runtime include mismatch')
+        require(main.count('INCLUDE "data/johto_silver_cave_stage/silver_cave_runtime.asm"')==1 and main.count('INCLUDE "data/johto_silver_cave_stage/silver_cave_caves.asm"')==1 and 'INCBIN "data/johto_silver_cave_stage/Route28.gold.blk"' not in main,'Silver Cave runtime include mismatch')
         require(actual==[('7','17'),('7','18')],'Victory Road Gate east spatial closure')
     else:
         require(len(ids)==101 and all(m[2] not in ids for m in MAPS),'premature Silver Cave active registration')

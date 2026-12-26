@@ -36,7 +36,7 @@ def inspect(root: Path) -> dict:
     try:
         home = (root/'home/overworld.asm').read_text()
         main = (root/'main.asm').read_text()
-        module = (root/'engine/johto_land_collision_gateway_272.asm').read_text()
+        module = (root/'engine/johto_land_collision_gateway.asm').read_text()
         start = home.index('\n.ordinaryGateApproach\n', home.index('CollisionCheckOnLand::')) + 1
         end = home.index('\n.nonRoute33Tiles\n',start) + 1
         dispatch = home[start:end]
@@ -50,7 +50,7 @@ def inspect(root: Path) -> dict:
             errors.append('ROM0 gateway missing return-contract branch: '+fragment)
     if 'callab JohtoPilotGateDoorApproachAllowed' not in home[home.index('CollisionCheckOnLand::'):start]:
         errors.append('original gate approach must execute ahead of the land gateway')
-    if not re.search(r'SECTION "Johto Land Collision Gateway 272", ROMX, BANK\[\$4F\]\s*\nINCLUDE "engine/johto_land_collision_gateway_272.asm"',main):
+    if not re.search(r'SECTION "Johto Land Collision Gateway 272", ROMX, BANK\[\$4F\]\s*\nINCLUDE "engine/johto_land_collision_gateway.asm"',main):
         errors.append('gateway code is not declared in ROMX bank $4F')
     for fragment in ('JohtoOverworldSouthLandDecision::', 'ld e, 2', 'cp JOHTO_CHERRYGROVE_LOCAL_ID', 'cp JOHTO_AZALEA_TOWN_LOCAL_ID', 'cp JOHTO_GOLDENROD_CITY_LOCAL_ID + 1', 'cp JOHTO_ROUTE_35_LOCAL_ID', 'cp JOHTO_ROUTE35_GOLDENROD_GATE_LOCAL_ID', '.activeSouthMap', 'cp JOHTO_ROUTE_33_LOCAL_ID', 'callab HandleLedges', 'callab JohtoSouthSpatialStep', 'callab JohtoRoute33StepPolicy', 'bit 6, a', 'ld e, 0'):
         if fragment not in module:

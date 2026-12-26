@@ -11,7 +11,7 @@ from johto_warp_field_entry_gate import active_ids,registered_routes
 
 @pytest.fixture(scope='module')
 def live():
-    return Route27RoleSource(ROOT,'\n'.join((ROOT/p).read_text() for p in (ROLES,POLICY,ABI,STAGE/'REF381E_live.asm')),
+    return Route27RoleSource(ROOT,'\n'.join((ROOT/p).read_text() for p in (ROLES,POLICY,ABI,STAGE/'route26_live.asm')),
         {'ROUTE26_ROLE_COUNTER':20,'JOHTO_ROUTE_26_LOCAL_ID':192,'JOHTO_ROUTE_26_HEAL_HOUSE_LOCAL_ID':194,'JOHTO_DAY_OF_WEEK_SIBLINGS_HOUSE_LOCAL_ID':195,'JOHTO_VICTORY_ROAD_GATE_LOCAL_ID':223})
 
 def test_active_route26_family(live):
@@ -22,7 +22,7 @@ def test_active_route26_family(live):
     headers=(ROOT/'data/johto_header_descriptors.asm').read_text()
     for label in ('JohtoRoute27ConnectedHeader381D','JohtoRoute26ConnectedHeader381D','JohtoRoute26HealHouseRuntimeHeader381B','JohtoRoute26SiblingsHouseRuntimeHeader381B','JohtoVictoryRoadGateRuntimeHeader381B'):
         assert headers.count('dw '+label+'\n')==1 and headers.count('db BANK('+label+')')==1
-    for path,tokens in {'engine/johto_pilot_runtime.asm':['Edge','Arrival','Approach','WarpDispatch','Carpet'], 'engine/johto_land_collision_gateway_272.asm':['Land'], 'engine/johto_violet_field_skills.asm':['WaterAhead'], 'home/rom0_relief_349.asm':['Bike']}.items():
+    for path,tokens in {'engine/johto_pilot_runtime.asm':['Edge','Arrival','Approach','WarpDispatch','Carpet'], 'engine/johto_land_collision_gateway.asm':['Land'], 'engine/johto_violet_field_skills.asm':['WaterAhead'], 'home/rom0_relief.asm':['Bike']}.items():
         for token in tokens: assert 'callab JohtoRoute26'+token+'381E' in (ROOT/path).read_text()
     # All linked original target ordinals point to an actual internal warp.
     for sym,m in C['maps'].items():
@@ -68,8 +68,8 @@ def test_wrong_map_identity(live,ident,region,handle):
 
 
 @pytest.mark.parametrize('path,label,old,new,expected', [
-    ('home/rom0_relief_349.asm', '.icePathB1FBike', 'jp z, .allowed', 'jr z, .allowed', -181),
-    ('engine/johto_land_collision_gateway_272.asm', '.icePathB2FBlackthorn',
+    ('home/rom0_relief.asm', '.icePathB1FBike', 'jp z, .allowed', 'jr z, .allowed', -181),
+    ('engine/johto_land_collision_gateway.asm', '.icePathB2FBlackthorn',
      'jp nz, .allowJump', 'jr nz, .allowJump', 238),
 ])
 def test_romx_dispatch_jr_reach_rejects_original_381e_regression(path,label,old,new,expected):
@@ -85,6 +85,6 @@ def test_romx_dispatch_jr_reach_rejects_original_381e_regression(path,label,old,
 
 def test_dispatch_sizer_fails_closed_on_unknown_opcode():
     from asm_symbol_preflight import check_dispatch_relative_branches
-    path='home/rom0_relief_349.asm'
+    path='home/rom0_relief.asm'
     src=(ROOT/path).read_text().replace('IsBikeRidingAllowed::','IsBikeRidingAllowed::\n    unknown_macro',1)
     assert any('unsupported dispatch instruction' in e for e in check_dispatch_relative_branches(src,path))

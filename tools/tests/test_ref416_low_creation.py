@@ -39,7 +39,7 @@ def test_low_scratch_creation_all_levels_and_sidecar():
 
 
 def test_all_preview_creation_pages_choose_correct_dvs():
-    src=(ROOT/'engine/species_create_414p.asm').read_text().split('ShowStagedCreationTest414P::',1)[1].split('\n.page',1)[0]
+    src=(ROOT/'engine/species_create.asm').read_text().split('ShowStagedCreationTest414P::',1)[1].split('\n.page',1)[0]
     cpu=runtime_cpu()
     # Expand the RGBDS constant expression for the source interpreter.
     src=src.replace('(ATKDEFDV_SHINY << 8) | SPDSPCDV_SHINY','$fbdf')

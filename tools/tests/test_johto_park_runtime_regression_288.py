@@ -58,7 +58,7 @@ class Park288Regressions(unittest.TestCase):
                     '.parkEastGate\n    ld a, [wPlayerDirection]\n    cp PLAYER_DIR_UP',
                     'park_dual_gate_exact_outward_approaches')
     def test_registered_warp_and_collector_required_rejected(self):
-        self.reject('data/johto_park_runtime_286.asm',
+        self.reject('data/johto_park_runtime.asm',
                     'db 4, 9, 2, JOHTO_REGISTERED_WARP_SELECTOR',
                     'db 4, 9, 0, JOHTO_REGISTERED_WARP_SELECTOR',
                     'correct_park_gate_warp_layout')

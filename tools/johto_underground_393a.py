@@ -73,7 +73,7 @@ def audit(root=ROOT,reference=None):
         for suffix in ('.gold_96tiles.bin','.gold_metatiles.bin','.gold_palette_map.asm','.gold_collision.asm'):
             require(read_asset(st/(t+suffix))==read_asset(root/'data'/folder/(t+suffix)),'shared resource '+t+suffix)
     ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==244 and all(ids.get(i)==i-41 for k,n,i,*_ in MAPS),'active slots')
-    fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();vert=(root/'data/johto_vertical_gate_runtime_314.asm').read_text()
+    fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();vert=(root/'data/johto_vertical_gate_runtime.asm').read_text()
     for x,y,step in [(9,5,1),(11,29,1),(5,15,1)]:require(trace_arrival(pilot,vert,fixed,sym(CITY),x,y)==step,'city arrival '+str((x,y)))
     obj=lambda s:[tuple(map(int,r)) for r in re.findall(r'db (\d+), (\d+), (\d+), JOHTO_REGISTERED_WARP_SELECTOR',s)]
     cityobj=(root/'data/johto_south_runtime.asm').read_text().split('JohtoSouthGoldenrodCityRuntimeObjects::',1)[1].split('JohtoSouthScript::',1)[0]

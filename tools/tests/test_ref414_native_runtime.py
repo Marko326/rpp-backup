@@ -7,21 +7,21 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from ref414_species_metadata_audit import MetadataCPU
 
-K = ROOT / 'engine/species_native_catalog_414k.asm'
-L = ROOT / 'engine/species_native_runtime_414l.asm'
-BATTLE = ROOT / 'engine/species_battle_runtime_414q.asm'
+K = ROOT / 'engine/species_native_catalog.asm'
+L = ROOT / 'engine/species_native_runtime.asm'
+BATTLE = ROOT / 'engine/species_battle_runtime.asm'
 
 
 def full_palette_copy_source():
     return 'CopyBattlePalette414Q::' + BATTLE.read_text().split('CopyBattlePalette414Q::', 1)[1].split('UnknownBattlePalette414Q::', 1)[0]
 
 
-DATA = ROOT / 'data/species_native_catalog_414k.asm'
+DATA = ROOT / 'data/species_native_catalog.asm'
 
 
 def runtime_cpu():
     full_k = K.read_text()
-    k = full_k.split('INCLUDE "data/species_native_catalog_414k.asm"', 1)[0]
+    k = full_k.split('INCLUDE "data/species_native_catalog.asm"', 1)[0]
     k = k.split('IF DEF(BATTLE_TEST_BUILD)', 1)[0]
     page_helper = 'StagedPreviewPageIdentity414K::' + full_k.split('StagedPreviewPageIdentity414K::', 1)[1].split('RenderStagedDexPreview414K::', 1)[0]
     l = L.read_text()
@@ -161,7 +161,7 @@ def test_preview_is_test_only_and_keeps_high_species_out_of_legacy_consumers():
     assert 'wMonHPicBank + 1 - wMonHeader' in runtime
     assert 'ld [wcf91]' not in runtime and 'ld [wd0b5]' not in runtime
     assert not re.search(r'\b(?:call|jp)\s+GetMonHeader\b', runtime)
-    assert 'INCLUDE "engine/species_native_runtime_414l.asm"' in main
+    assert 'INCLUDE "engine/species_native_runtime.asm"' in main
     # The high-page entries remain staged: no ordinary species roster/registration.
     for rel in ('constants/pokemon_constants.asm', 'constants/pokedex_constants.asm',
                 'data/base_stats.asm'):
@@ -170,7 +170,7 @@ def test_preview_is_test_only_and_keeps_high_species_out_of_legacy_consumers():
 
 def test_native_images_and_palette_contract_unchanged():
     text = DATA.read_text()
-    pictures = (ROOT / "data/species_native_pictures_416c.asm").read_text()
+    pictures = (ROOT / "data/species_native_pictures_samples.asm").read_text()
     for name in ('Snubbull', 'Granbull'):
         assert f'{name}Palette414K::' in text
         assert f'{name}Front414K:: INCBIN "pic/bmon/{name.lower()}.pic"' in pictures

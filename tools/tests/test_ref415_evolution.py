@@ -10,7 +10,7 @@ def evolution_model(authorize=False):
     cpu=model(authorize)
     cpu.vals.update({'wWhichPokemon':SLOT,'wForceEvolution':FORCE,'wMonDataLocation':LOCATION,
                      'wPartyMon1Level - wPartyMon1':33, 'wPartyMon1MaxHP - wPartyMon1':34})
-    src=(ROOT/'engine/species_evolution_415i.asm').read_text()
+    src=(ROOT/'engine/species_evolution.asm').read_text()
     append_source(cpu,src[src.index('SelectedEvolutionSidecar415I::'):src.index('HighEvolutionQuestion415I:')].replace('"@"','$50'))
     return cpu
 
@@ -69,7 +69,7 @@ def test_stone_guard_all_sidecar_values():
 
 def test_live_hooks_precede_legacy_parser_and_learn_after_commit():
     ev=(ROOT/'engine/evos_moves.asm').read_text()
-    src=(ROOT/'engine/species_evolution_415i.asm').read_text()
+    src=(ROOT/'engine/species_evolution.asm').read_text()
     assert ev.index('callba TryHighPartyEvolution415I')<ev.index('call LegacyEvoPointer414H')
     assert 'callba TryHighPartyEvolution415I\n\tjp c, Evolution_PartyMonLoop' in ev
     assert src.index('call CommitConfirmedHighEvolution415O')<src.index('call TryLearnSelectedPartyLevelMove414Q')
@@ -83,7 +83,7 @@ def test_confirm_cancel_and_learn_only_after_success():
     cpu.vals.update({'wCurrentMenuItem':choice,'wEvolutionOccurred':occurred,'wcf91':item,
                      'uiChoice':ui,'learnt':learnt,'HighEvolutionQuestion415I':0x5c00,
                      'HighEvolutionSuccess415I':0x5c10})
-    src=(ROOT/'engine/species_evolution_415i.asm').read_text()
+    src=(ROOT/'engine/species_evolution.asm').read_text()
     append_source(cpu,src[:src.index('SelectedEvolutionSidecar415I::')])
     # Deliberate UI clobber of selected slot and item scratch; check restore.
     append_source(cpu,'''SaveScreenTilesToBuffer1::

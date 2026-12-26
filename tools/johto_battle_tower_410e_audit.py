@@ -23,7 +23,7 @@ def audit(root=ROOT,reference=None):
     changed=[(i,a,b) for i,(a,b) in enumerate(zip(gold,live)) if a!=b]
     need(len(changed)==34,'34 changed metatiles')
     need(set(roles)=={0,1,2} and roles.count(2)==430 and roles.count(0)==146,'Crystal Route40 role counts')
-    src=(root/'data/johto_west_sea_runtime_299.asm').read_text()
+    src=(root/'data/johto_west_sea_runtime.asm').read_text()
     section=src.split('JohtoRoute40RuntimeObjects::',1)[1].split('JohtoRoute41RuntimeObjects::',1)[0]
     rocks=[(int(x),int(y)) for x,y in re.findall(r'object SPRITE_SMASHABLE_ROCK,\s*(\d+),\s*(\d+),',section)]
     need(rocks==[(7,11),(6,9),(7,8)] and all(roles[20*y+x]==0 for x,y in rocks),'Crystal rock coordinates/roles')

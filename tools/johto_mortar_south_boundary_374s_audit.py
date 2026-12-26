@@ -15,7 +15,7 @@ import re
 
 RUNTIME='engine/johto_pilot_runtime.asm'
 INSIDE='data/johto_mount_mortar_stage/MountMortar1FInside.gold_roles.bin'
-HEADER='data/johto_mount_mortar_stage/REF374N_1f_inside_runtime.asm'
+HEADER='data/johto_mount_mortar_stage/mount_mortar_1f_inside_runtime.asm'
 VERSION='data/game_version.asm'
 
 # Gold character-grid positions confirmed by video background matching.

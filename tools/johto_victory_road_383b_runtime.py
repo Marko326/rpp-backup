@@ -33,7 +33,7 @@ def audit(root=ROOT, reference=None):
     require(len(hops)==16 and m[113]==4 and m[133]&8,'ledge count / north exit standability')
     for x,y,d in ((12,5,1),(14,5,2),(13,4,4)):
         require(not m[y*20+x]&d,'north exit approach open')
-    asm=(stage/'REF383B_runtime.asm').read_text(); ws=c['editions']['gold']['warps']
+    asm=(stage/'victory_road_runtime.asm').read_text(); ws=c['editions']['gold']['warps']
     expected=['db $1d','db 10']+[f'db {w["y"]}, {w["x"]}, {w["ordinal"]-1}, JOHTO_REGISTERED_WARP_SELECTOR' for w in ws]+['db 0','db 0']
     require(lines(asm,'JohtoVictoryRoadObjects383B','ASSERT @')==expected,'runtime objects / north exit')
     modes=asm.split('JohtoVictoryRoadWarpModes383B:',1)[1].split('JohtoVictoryRoadWarpRows383B::',1)[0]
@@ -45,14 +45,14 @@ def audit(root=ROOT, reference=None):
     require(lines(asm,'JohtoVictoryRoadRuntimeHeader383B','ASSERT @')==['db JOHTO_DARK_CAVE','db 36, 10','dw JohtoVictoryRoadBlocks383B','dw JohtoVictoryRoadText383B','dw JohtoVictoryRoadScript383B','db 0','dw JohtoVictoryRoadObjects383B'],'runtime header mismatch')
     for label,asset,n in [('Blocks','VictoryRoad.runtime.blk',360),('Roles','VictoryRoad.runtime_roles.bin',1440),('MoveMasks','VictoryRoad.runtime_move_masks.bin',1440)]:
         require(lines(asm,f'JohtoVictoryRoad{label}383B','ASSERT @')==[f'INCBIN "{STAGE}/{asset}"'] and f'ASSERT @ - JohtoVictoryRoad{label}383B == {n}' in asm,'runtime INCBIN mismatch')
-    gate=(root/'data/johto_route26_stage/REF381B_roles.asm').read_text()
+    gate=(root/'data/johto_route26_stage/route26_roles.asm').read_text()
     require(lines(gate,'JohtoRoute26GateClosedExits381B','db $ff')==['db 7, 17','db 7, 18'],'existing gate closure changed')
-    policy=(root/'data/johto_route26_stage/REF381C_policy.asm').read_text()
+    policy=(root/'data/johto_route26_stage/route26_policy.asm').read_text()
     require(policy.count('call JohtoRoute26GateExternalExit381B')==2,'gate source/target collision guard missing')
     live=registered_routes((root/'engine/johto_pilot_runtime.asm').read_text())
     gate_id='JOHTO_VICTORY_ROAD_GATE_LOCAL_ID'
     require([row for row in live if row.split(',')[1]==gate_id]==[f'MAP_REGION_JOHTO,{gate_id},{i},MAP_REGION_JOHTO,JOHTO_ROUTE_26_LOCAL_ID' for i in (2,3)]+[f'MAP_REGION_JOHTO,{gate_id},{i},MAP_REGION_JOHTO,JOHTO_VICTORY_ROAD_LOCAL_ID' for i in (4,5)]+[f'MAP_REGION_JOHTO,{gate_id},{i},MAP_REGION_JOHTO,JOHTO_ROUTE_28_LOCAL_ID' for i in (6,7)],'live gate routing mismatch')
-    main=(root/'main.asm').read_text(); require('SECTION "Johto Gold Victory Road candidate 383B", ROMX, BANK[$56]\nJohtoVictoryRoadCandidateStart383B::\nINCLUDE "data/johto_victory_road_stage/REF383B_runtime.asm"' in main,'candidate ROMX bank mismatch')
+    main=(root/'main.asm').read_text(); require('SECTION "Johto Gold Victory Road candidate 383B", ROMX, BANK[$56]\nJohtoVictoryRoadCandidateStart383B::\nINCLUDE "data/johto_victory_road_stage/victory_road_runtime.asm"' in main,'candidate ROMX bank mismatch')
     return len(hops)
 
 def main():

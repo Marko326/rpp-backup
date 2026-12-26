@@ -12,13 +12,13 @@ class Corridor294(unittest.TestCase):
   r=audit(ROOT,changes={file:s.replace(old,new,1)})
   self.assertIn(expected,r['errors'])
  def test_script_bank(self):
-  self.change('data/johto_corridor_runtime_294.asm','dw JohtoCorridorLocalScript','dw JohtoSouthScript','bank_local_scripts_and_mirrors')
+  self.change('data/johto_corridor_runtime.asm','dw JohtoCorridorLocalScript','dw JohtoSouthScript','bank_local_scripts_and_mirrors')
  def test_map_header(self):
   self.change('data/johto_header_descriptors.asm','dw JohtoEcruteakRuntimeHeader','dw JohtoSouthScript','two_real_headers_and_active_slots')
  def test_land_dispatch(self):
-  self.change('engine/johto_land_collision_gateway_272.asm','cp JOHTO_ECRUTEAK_CITY_LOCAL_ID','cp JOHTO_ROUTE_38_LOCAL_ID','real_land_dispatch_for_both')
+  self.change('engine/johto_land_collision_gateway.asm','cp JOHTO_ECRUTEAK_CITY_LOCAL_ID','cp JOHTO_ROUTE_38_LOCAL_ID','real_land_dispatch_for_both')
  def test_wrong_mirror_offset(self):
-  self.change('data/johto_corridor_runtime_294.asm','JohtoRoute37SouthRoute36Mirror + 10','JohtoRoute37SouthRoute36Mirror + 9','north_south_header_mirrors_and_exact_preview')
+  self.change('data/johto_corridor_runtime.asm','JohtoRoute37SouthRoute36Mirror + 10','JohtoRoute37SouthRoute36Mirror + 9','north_south_header_mirrors_and_exact_preview')
  def test_missing_boundary(self):
   self.change('engine/johto_pilot_runtime.asm','callab JohtoCorridor37Edge','callab JohtoCorridorEcruteakEdge','closed_edges_dispatch_and_single_exit')
  def test_wrong_gold(self):

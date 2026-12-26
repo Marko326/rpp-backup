@@ -3,7 +3,7 @@ from pathlib import Path
 from tools.johto_ice_path_ledge_slide_374i_audit import audit
 
 ROOT = Path(__file__).resolve().parents[2]
-SLIDE = 'engine/johto_ice_path_slide_368f.asm'
+SLIDE = 'engine/johto_ice_path_slide.asm'
 ANIM = 'engine/overworld/player_animations.asm'
 LEDGES = 'engine/overworld/ledges.asm'
 

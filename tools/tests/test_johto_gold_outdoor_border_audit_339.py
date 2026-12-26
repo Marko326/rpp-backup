@@ -53,10 +53,10 @@ class ActiveGoldBorders339(unittest.TestCase):
         self.assertEqual([(136,'MahoganyMart1F','$00'),(137,'TeamRocketBaseB1F','$00'),(138,'TeamRocketBaseB2F','$00'),(139,'TeamRocketBaseB3F','$00')], [(r['slot'],r['map'],r['runtime_border']) for r in rows[136:140]])
         self.assertEqual([(140, 'RadioTower1F', '$00'), (141, 'RadioTower2F', '$00'), (142, 'RadioTower3F', '$00'), (143, 'RadioTower4F', '$00'), (144, 'RadioTower5F', '$00')], [(r["slot"],r["map"],r["runtime_border"]) for r in rows[140:145]])
         self.assertEqual([(145, 'GoldenrodUnderground', '$00'), (146, 'GoldenrodUndergroundSwitchRoomEntrances', '$00'), (147, 'GoldenrodDeptStoreB1F', '$00'), (148, 'GoldenrodUndergroundWarehouse', '$00')], [(r["slot"],r["map"],r["runtime_border"]) for r in rows[145:149]])
-        self.check_mutation('data/johto_route26_stage/REF381D_connections.asm',
+        self.check_mutation('data/johto_route26_stage/route26_connections.asm',
             'JohtoRoute26ConnectedObjects381D::\n    db $05',
             'JohtoRoute26ConnectedObjects381D::\n    db $35', 'Route26')
-        self.check_mutation('data/johto_route27_stage/REF380B_runtime.asm',
+        self.check_mutation('data/johto_route27_stage/route27_runtime.asm',
             'JohtoRoute27RuntimeObjects380B::\n    db $35',
             'JohtoRoute27RuntimeObjects380B::\n    db $05', 'Route27')
 
@@ -83,11 +83,11 @@ class ActiveGoldBorders339(unittest.TestCase):
     def test_all_six_previous_wrong_borders_rejected(self):
         cases=[
             ('data/johto_pilot_map_headers.asm','JohtoPilotCherrygroveRuntimeObjects::\n    db $35','JohtoPilotCherrygroveRuntimeObjects::\n    db $05','CherrygroveCity'),
-            ('data/johto_west_runtime_297.asm','JohtoOlivineRuntimeObjects::\n    db $35','JohtoOlivineRuntimeObjects::\n    db $05','OlivineCity'),
-            ('data/johto_west_sea_runtime_299.asm','JohtoRoute40RuntimeObjects::\n    db $35','JohtoRoute40RuntimeObjects::\n    db $05','Route40'),
-            ('data/johto_west_sea_runtime_299.asm','JohtoRoute41RuntimeObjects::\n    db $35','JohtoRoute41RuntimeObjects::\n    db $05','Route41'),
-            ('data/johto_west_sea_runtime_299.asm','JohtoCianwoodRuntimeObjects::\n    db $35','JohtoCianwoodRuntimeObjects::\n    db $05','CianwoodCity'),
-            ('data/johto_east_runtime_300.asm','JohtoMahoganyRuntimeObjects::\n    db $71','JohtoMahoganyRuntimeObjects::\n    db $05','MahoganyTown'),
+            ('data/johto_west_runtime.asm','JohtoOlivineRuntimeObjects::\n    db $35','JohtoOlivineRuntimeObjects::\n    db $05','OlivineCity'),
+            ('data/johto_west_sea_runtime.asm','JohtoRoute40RuntimeObjects::\n    db $35','JohtoRoute40RuntimeObjects::\n    db $05','Route40'),
+            ('data/johto_west_sea_runtime.asm','JohtoRoute41RuntimeObjects::\n    db $35','JohtoRoute41RuntimeObjects::\n    db $05','Route41'),
+            ('data/johto_west_sea_runtime.asm','JohtoCianwoodRuntimeObjects::\n    db $35','JohtoCianwoodRuntimeObjects::\n    db $05','CianwoodCity'),
+            ('data/johto_east_runtime.asm','JohtoMahoganyRuntimeObjects::\n    db $71','JohtoMahoganyRuntimeObjects::\n    db $05','MahoganyTown'),
         ]
         for args in cases:
             with self.subTest(map=args[-1]): self.check_mutation(*args)

@@ -18,13 +18,13 @@ def test_fault_injection():
     changes=[
         ('engine/johto_pilot_runtime.asm', 'johto_map_profile 0, 32, MUSIC_DUNGEON2, 0 ; slot71', 'johto_map_profile 1, 32, MUSIC_DUNGEON2, 0 ; slot71'),
         ('engine/johto_pilot_runtime.asm', 'JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID, 4, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID', 'JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID, 3, MAP_REGION_JOHTO, JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID'),
-        ('data/johto_mount_mortar_stage/REF374N_1f_inside_runtime.asm', 'db 19, 3, 0, JOHTO_REGISTERED_WARP_SELECTOR ; #5 -> B1F #1','db $ff, $ff, 0, JOHTO_REGISTERED_WARP_SELECTOR ; #5 B1F not active'),
-        ('data/johto_mount_mortar_stage/REF374L_1f_outside_runtime.asm', 'db 29, 17, 1, JOHTO_REGISTERED_WARP_SELECTOR','db 29, 17, 3, JOHTO_REGISTERED_WARP_SELECTOR'),
-        ('data/johto_mount_mortar_stage/REF374N_1f_inside_runtime.asm', 'cp 8 ; LADDER: only Gold #3/#4 return ladders are active.', 'cp 7 ; any cave allowed'),
+        ('data/johto_mount_mortar_stage/mount_mortar_1f_inside_runtime.asm', 'db 19, 3, 0, JOHTO_REGISTERED_WARP_SELECTOR ; #5 -> B1F #1','db $ff, $ff, 0, JOHTO_REGISTERED_WARP_SELECTOR ; #5 B1F not active'),
+        ('data/johto_mount_mortar_stage/mount_mortar_1f_outside_runtime.asm', 'db 29, 17, 1, JOHTO_REGISTERED_WARP_SELECTOR','db 29, 17, 3, JOHTO_REGISTERED_WARP_SELECTOR'),
+        ('data/johto_mount_mortar_stage/mount_mortar_1f_inside_runtime.asm', 'cp 8 ; LADDER: only Gold #3/#4 return ladders are active.', 'cp 7 ; any cave allowed'),
         ('engine/overworld/ledges.asm', 'jp z, .mortarInsideGuard374N', 'jp z, .icePath1F368D'),
         ('engine/johto_pilot_runtime.asm', 'callab JohtoMtMortarInsideCarpetStand374N', 'ld e, 0'),
         ('engine/johto_pilot_runtime.asm', 'jp z, JohtoMtMortarInsideDownCarpetGateway374N', 'jp z, JohtoMtMortarInsideDownCarpet374N'),
-        ('engine/johto_land_collision_gateway_272.asm', 'callab JohtoMtMortarInsideLandDecision374N', 'callab JohtoDarkCaveLandDecision'),
+        ('engine/johto_land_collision_gateway.asm', 'callab JohtoMtMortarInsideLandDecision374N', 'callab JohtoDarkCaveLandDecision'),
         ('engine/overworld/map_name_sign.asm','cp JOHTO_MOUNT_MORTAR_1F_INSIDE_LOCAL_ID\n    jp z, .johtoMtMortar1FInside', 'cp JOHTO_ROUTE_42_LOCAL_ID\n    jp z, .johtoMtMortar1FInside'),
     ]
     for path, before, after in changes:

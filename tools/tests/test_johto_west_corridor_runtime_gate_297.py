@@ -33,7 +33,7 @@ class WestCorridor297(unittest.TestCase):
             '', 'six_bidirectional_source_seams')
 
     def test_olivine_building_warp_cannot_be_enabled_silently(self):
-        self.mutate_text('data/johto_west_runtime_297.asm',
+        self.mutate_text('data/johto_west_runtime.asm',
             '    db 1 ; REF-336 center enabled alongside existing warps',
             '    db 2 ; incorrectly enabled an unreviewed building warp',
             'olivine_interiors_sealed')

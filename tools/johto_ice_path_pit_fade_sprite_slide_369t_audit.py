@@ -13,9 +13,9 @@ try:
 except ImportError:
     from rpp_version import version_at_least
 
-FALL = 'data/johto_burned_tower/REF348_b1f_runtime.asm'
-LANDING = 'data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime_368a.asm'
-SLIDE = 'engine/johto_ice_path_slide_368f.asm'
+FALL = 'data/johto_burned_tower/burned_tower_b1f_runtime.asm'
+LANDING = 'data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime.asm'
+SLIDE = 'engine/johto_ice_path_slide.asm'
 OVERWORLD = 'home/overworld.asm'
 VERSION = 'data/game_version.asm'
 

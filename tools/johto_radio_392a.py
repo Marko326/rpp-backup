@@ -26,7 +26,7 @@ def audit(root=ROOT,reference=None):
     for n,d in c['assets'].items():require(sha(read_asset(st/n))==d,'asset drift '+n)
     require(read_asset(st/'radio_tower.gold_96tiles.bin')==strict_2bpp(Image.open(st/'radio_tower.gold_96tiles.png'),96),'runtime 2bpp')
     ids=active_ids((root/'data/johto_stable_id_slots.asm').read_text());require(len(ids)==244 and all(ids.get(i)==i-39 for k,n,i,*_ in MAPS),'active slots')
-    fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();vert=(root/'data/johto_vertical_gate_runtime_314.asm').read_text()
+    fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text();vert=(root/'data/johto_vertical_gate_runtime.asm').read_text()
     require(trace_arrival(pilot,vert,fixed,sym(CITY),5,15)==1,'city emergence')
     obj=lambda s:[tuple(map(int,r)) for r in re.findall(r'db (\d+), (\d+), (\d+), JOHTO_REGISTERED_WARP_SELECTOR',s)]
     cityobj=(root/'data/johto_south_runtime.asm').read_text().split('JohtoSouthGoldenrodCityRuntimeObjects::',1)[1].split('JohtoSouthScript::',1)[0]

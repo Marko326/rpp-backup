@@ -16,11 +16,11 @@ except ImportError:
     from rpp_version import version_at_least
 
 MAPS = {
-    'IcePath1F': ('ice_path_1f_runtime_367e.asm', 'JohtoIcePath1FIsIce368F', 'JohtoIcePath1FRoleAt367F', (40, 36)),
-    'IcePathB1F': ('ice_path_b1f_runtime_367k.asm', 'JohtoIcePathB1FIsIce368F', 'JohtoIcePathB1FRoleAt367K', (20, 36)),
-    'IcePathB2FMahoganySide': ('ice_path_b2f_mahogany_runtime_368a.asm', 'JohtoIcePathB2FMahoganyIsIce368F', 'JohtoIcePathB2FMahoganyRoleAt368A', (20, 18)),
-    'IcePathB2FBlackthornSide': ('ice_path_b2f_blackthorn_runtime_368c.asm', 'JohtoIcePathB2FBlackthornIsIce368F', 'JohtoIcePathB2FBlackthornRoleAt368C', (10, 18)),
-    'IcePathB3F': ('ice_path_b3f_runtime_368b.asm', 'JohtoIcePathB3FIsIce368F', 'JohtoIcePathB3FRoleAt368B', (20, 18)),
+    'IcePath1F': ('ice_path_1f_runtime.asm', 'JohtoIcePath1FIsIce368F', 'JohtoIcePath1FRoleAt367F', (40, 36)),
+    'IcePathB1F': ('ice_path_b1f_runtime.asm', 'JohtoIcePathB1FIsIce368F', 'JohtoIcePathB1FRoleAt367K', (20, 36)),
+    'IcePathB2FMahoganySide': ('ice_path_b2f_mahogany_runtime.asm', 'JohtoIcePathB2FMahoganyIsIce368F', 'JohtoIcePathB2FMahoganyRoleAt368A', (20, 18)),
+    'IcePathB2FBlackthornSide': ('ice_path_b2f_blackthorn_runtime.asm', 'JohtoIcePathB2FBlackthornIsIce368F', 'JohtoIcePathB2FBlackthornRoleAt368C', (10, 18)),
+    'IcePathB3F': ('ice_path_b3f_runtime.asm', 'JohtoIcePathB3FIsIce368F', 'JohtoIcePathB3FRoleAt368B', (20, 18)),
 }
 EXPECTED_ICE = (234, 44, 304, 91, 0)
 
@@ -48,7 +48,7 @@ def audit(root: Path, overrides: dict[str, str] | None = None) -> tuple[list[str
         return txt[start:end if end >= 0 else None]
 
     home = get('home/overworld.asm')
-    slide = get('engine/johto_ice_path_slide_368f.asm')
+    slide = get('engine/johto_ice_path_slide.asm')
     wram = get('wram.asm')
     clear = get('engine/overworld/clear_variables.asm')
     main = get('main.asm')
@@ -58,7 +58,7 @@ def audit(root: Path, overrides: dict[str, str] | None = None) -> tuple[list[str
 
     ck(version_at_least(get('data/game_version.asm'), 'REF-368F'), 'minimum REF-368F required')
     ck('SECTION "Johto Ice Path Auto Slide 368F", ROMX' in main and
-       'INCLUDE "engine/johto_ice_path_slide_368f.asm"' in main and
+       'INCLUDE "engine/johto_ice_path_slide.asm"' in main and
        'ice_path_slide_state_367d.asm"' not in main,
        'live controller must be linked in floating ROMX without linking dormant duplicate grids')
     ck('wIcePathSlideHeading::\nwUnusedD5A3:: ; d67c\n\tds 1' in wram and

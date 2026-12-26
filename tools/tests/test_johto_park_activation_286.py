@@ -37,19 +37,19 @@ class Park286Tests(unittest.TestCase):
         p='maps/johto_pilot/NationalPark.roles.bin';b=(ROOT/p).read_bytes()
         self.assertIn('NationalPark_role_bytes',audit(ROOT,GOLD,{p:b[:-1]})['errors'])
     def test_missing_park_collision_dispatch_rejected(self):
-        self.wrong('engine/johto_land_collision_gateway_272.asm',
+        self.wrong('engine/johto_land_collision_gateway.asm',
                    'cp JOHTO_NATIONAL_PARK_LOCAL_ID','cp JOHTO_GOLDENROD_CITY_LOCAL_ID',
                    'park_and_gates_reach_land_collision')
     def test_gate_wrong_graphics_rejected(self):
-        self.wrong('data/johto_park_runtime_286.asm','JohtoParkEastGateRuntimeHeader::\n    db JOHTO_PARK_GATE',
+        self.wrong('data/johto_park_runtime.asm','JohtoParkEastGateRuntimeHeader::\n    db JOHTO_PARK_GATE',
                    'JohtoParkEastGateRuntimeHeader::\n    db JOHTO_PARK',
                    'park_unique_tileset_and_gate_metatiles')
     def test_bad_south_warp_ordinal_rejected(self):
-        self.wrong('data/johto_park_runtime_286.asm','db 0, 4, 3, JOHTO_REGISTERED_WARP_SELECTOR',
+        self.wrong('data/johto_park_runtime.asm','db 0, 4, 3, JOHTO_REGISTERED_WARP_SELECTOR',
                    'db 0, 4, 0, JOHTO_REGISTERED_WARP_SELECTOR',
                    'south_gate_object_destinations_exact')
     def test_bad_east_gate_warp_ordinal_rejected(self):
-        self.wrong('data/johto_park_runtime_286.asm','db 4, 9, 2, JOHTO_REGISTERED_WARP_SELECTOR',
+        self.wrong('data/johto_park_runtime.asm','db 4, 9, 2, JOHTO_REGISTERED_WARP_SELECTOR',
                    'db 4, 9, 0, JOHTO_REGISTERED_WARP_SELECTOR',
                    'east_gate_object_destinations_exact')
     def test_r36_legacy_ruins_gate_warp_cannot_change(self):
@@ -57,7 +57,7 @@ class Park286Tests(unittest.TestCase):
                    'db 13, 47, 2, JOHTO_REGISTERED_WARP_SELECTOR',
                    'old_route36_ruins_warps_preserved')
     def test_wrong_park_south_destination_rejected(self):
-        self.wrong('data/johto_park_runtime_286.asm','db 47, 10, 0, JOHTO_REGISTERED_WARP_SELECTOR',
+        self.wrong('data/johto_park_runtime.asm','db 47, 10, 0, JOHTO_REGISTERED_WARP_SELECTOR',
                    'db 47, 10, 2, JOHTO_REGISTERED_WARP_SELECTOR',
                    'park_object_destinations_exact')
     def test_no_bike_permission_for_park_rejected(self):

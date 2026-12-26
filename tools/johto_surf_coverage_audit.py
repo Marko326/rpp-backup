@@ -49,46 +49,46 @@ def read_active_maps(root: Path) -> list[dict]:
     labels = dict(re.findall(
         r'(?m)^(\w+)::\s*INCBIN\s+"((?:maps/(?:johto_pilot|johto_ice_path_stage)|data/johto_mount_mortar_stage)/[^"\n]+\.blk)"', src))
     # NW shares the original block resource with its runtime header; no duplicate Bank $42 bytes.
-    nw = root / 'data/johto_whirl_islands_stage/REF376G_NW_runtime.asm'
+    nw = root / 'data/johto_whirl_islands_stage/northwest_runtime.asm'
     if nw.is_file():
         labels.update(dict(re.findall(r'(?m)^(JohtoWhirlNWRuntimeBlocks376G)::\s*INCBIN\s+"(data/johto_whirl_islands_stage/WhirlIslandNW.gold.blk)"', nw.read_text())))
-    for name in ('NE','SW','SE'):
-        path=root/f'data/johto_whirl_islands_stage/REF376H_{name}_runtime.asm'
-        labels.update(dict(re.findall(r'(?m)^(JohtoWhirl\w+RuntimeBlocks376H)::\s*INCBIN\s+"(data/johto_whirl_islands_stage/WhirlIsland\w+.gold.blk)"',path.read_text())))
-    for name in ('CAVE','B1F'):
-        path=root/f'data/johto_whirl_islands_stage/REF376I_{name}_runtime.asm'
-        labels.update(dict(re.findall(r'(?m)^(JohtoWhirl\w+RuntimeBlocks376I)::\s*INCBIN\s+"(data/johto_whirl_islands_stage/WhirlIsland\w+.gold.blk)"',path.read_text())))
-    path=root/'data/johto_whirl_islands_stage/REF376J_B2F_runtime.asm'
+    for filename in ('northeast_runtime.asm', 'southwest_runtime.asm', 'southeast_runtime.asm'):
+        path=root/'data/johto_whirl_islands_stage'/filename
+        labels.update(dict(re.findall(r'(?m)^(JohtoWhirl\w+RuntimeBlocks376H)::\s*INCBIN "(data/johto_whirl_islands_stage/WhirlIsland\w+.gold.blk)"',path.read_text())))
+    for filename in ('cave_runtime.asm', 'b1f_runtime.asm'):
+        path=root/'data/johto_whirl_islands_stage'/filename
+        labels.update(dict(re.findall(r'(?m)^(JohtoWhirl\w+RuntimeBlocks376I)::\s*INCBIN "(data/johto_whirl_islands_stage/WhirlIsland\w+.gold.blk)"',path.read_text())))
+    path=root/'data/johto_whirl_islands_stage/b2f_runtime.asm'
     labels.update(dict(re.findall(r'(?m)^(JohtoWhirlB2FRuntimeBlocks376J)::\s*INCBIN\s+"(data/johto_whirl_islands_stage/WhirlIslandB2F.gold.blk)"',path.read_text())))
-    path=root/'data/johto_whirl_islands_stage/REF376K_LUGIA_CHAMBER_runtime.asm'
+    path=root/'data/johto_whirl_islands_stage/lugia_chamber_runtime.asm'
     labels.update(dict(re.findall(r'(?m)^(JohtoWhirlLugiaRuntimeBlocks376K)::\s*INCBIN\s+"(data/johto_whirl_islands_stage/WhirlIslandLugiaChamber.gold.blk)"',path.read_text())))
-    for name in ('DragonsDen1F', 'DragonsDenB1F'):
-        path = root / f'data/johto_dragons_den_stage/REF379B_{name}_runtime.asm'
+    for filename in ('dragons_den_1f_runtime.asm', 'dragons_den_b1f_runtime.asm'):
+        path = root / 'data/johto_dragons_den_stage' / filename
         if path.is_file():
             labels.update(dict(re.findall(r'(?m)^(JohtoDragonsDen\w+RuntimeBlocks379B)::\s*INCBIN\s+"(data/johto_dragons_den_stage/DragonsDen\w+\.(?:gold|crystal)\.blk)"', path.read_text())))
-    shrine = root / 'data/johto_dragons_den_stage/REF379C_DragonShrine_runtime.asm'
+    shrine = root / 'data/johto_dragons_den_stage/dragon_shrine_runtime.asm'
     if shrine.is_file():
         labels.update(dict(re.findall(r'(?m)^(JohtoDragonShrineRuntimeBlocks379C)::\s*INCBIN\s+"(data/johto_dragons_den_stage/DragonShrine\.crystal\.blk)"', shrine.read_text())))
-    route27 = root/'data/johto_route27_stage/REF380B_runtime.asm'
+    route27 = root/'data/johto_route27_stage/route27_runtime.asm'
     if route27.is_file():
         labels.update(dict(re.findall(r'(?m)^(JohtoRoute27OriginalCrystalBlocks380D|JohtoRoute27HouseBlocks380B|JohtoTohjoFallsBlocks380B)::\s*INCBIN\s+"(data/johto_route27_stage/\w+\.crystal\.blk)"',route27.read_text())))
-    for file in ('REF381B_runtime.asm','REF381D_connections.asm'):
+    for file in ('route26_runtime.asm','route26_connections.asm'):
         path=root/'data/johto_route26_stage'/file
         if path.is_file():
             labels.update(dict(re.findall(r'(?m)^(JohtoRoute26OriginalBlocks381D|JohtoRoute26HouseBlocks381B|JohtoVictoryRoadGateBlocks381B)::\s*INCBIN\s+"(data/johto_route26_stage/\w+\.crystal\.blk)"',path.read_text())))
-    victory = root/'data/johto_victory_road_stage/REF383B_runtime.asm'
+    victory = root/'data/johto_victory_road_stage/victory_road_runtime.asm'
     if victory.is_file():
         labels.update(dict(re.findall(r'(?m)^(JohtoVictoryRoadOriginal383C)::\s*INCBIN\s+"(data/johto_victory_road_stage/VictoryRoad\.gold\.blk)"', victory.read_text())))
-    route23 = root/'data/johto_route23_stage/REF383E_runtime.asm'
+    route23 = root/'data/johto_route23_stage/route23_runtime.asm'
     if route23.is_file():
         labels.update(dict(re.findall(r'(?m)^(JohtoRoute23Blocks383E)::\s*INCBIN\s+"(data/johto_route23_stage/Route23\.gold\.blk)"', route23.read_text())))
-    lobby = root/'data/johto_indigo_plateau_stage/REF384B_runtime.asm'
+    lobby = root/'data/johto_indigo_plateau_stage/indigo_plateau_runtime.asm'
     if lobby.is_file():
         labels.update(dict(re.findall(r'(?m)^(JohtoIndigoPlateauBlocks384B)::\s*INCBIN\s+"(data/johto_indigo_plateau_stage/IndigoPlateauPokecenter1F\.gold\.blk)"', lobby.read_text())))
     league=root/'data/johto_league_stage/runtime.asm'
     if league.is_file():
         labels.update(dict(re.findall(r'(?m)^(Johto\w+384EOriginal)::\s*INCBIN\s+"(data/johto_league_stage/\w+\.gold\.original\.blk)"', league.read_text())))
-    for file in ('REF385B_runtime.asm','REF385C_caves.asm'):
+    for file in ('silver_cave_runtime.asm','silver_cave_caves.asm'):
         path=root/'data/johto_silver_cave_stage'/file
         if path.is_file():
             labels.update(dict(re.findall(r'(?m)^(Johto\w+385BBlocks)::\s*INCBIN\s+"(data/johto_silver_cave_stage/\w+\.gold\.blk)"',path.read_text())))
@@ -322,7 +322,7 @@ def audit(root: Path, gold_root: Path, skips: set[str]) -> dict:
     # MAP-299: Route40/Route41/Cianwood use the dedicated Bank $52 west-sea
     # selector.  Register them only when the live dispatcher and role-grid
     # coordinates independently match Gold WATER; the manifest alone is not proof.
-    west_path=root/'data/johto_west_sea_runtime_299.asm'
+    west_path=root/'data/johto_west_sea_runtime.asm'
     west_runtime=west_path.read_text() if west_path.is_file() else ''
     west_specs=(
         ('Route40','JOHTO_ROUTE_40_LOCAL_ID','JohtoRoute40Roles'),
@@ -351,7 +351,7 @@ def audit(root: Path, gold_root: Path, skips: set[str]) -> dict:
             registered.add(name)
     # MAP-300: Route42 uses the east ROMX spatial role contract; require the
     # live selector, role grid and both Gold water/shore probes before marking it.
-    east_path=root/'data/johto_east_runtime_300.asm'
+    east_path=root/'data/johto_east_runtime.asm'
     east_runtime=east_path.read_text() if east_path.is_file() else ''
     route42_roles=root/'maps/johto_pilot/Route42.roles.bin'
     if (any(r['map']=='Route42' for r in active)
@@ -400,7 +400,7 @@ def audit(root: Path, gold_root: Path, skips: set[str]) -> dict:
     # DEV-326 Blackthorn City: 80 Gold WATER quadrants in Bank $53.
     blackthorn_grid = root/'maps/johto_pilot/BlackthornCity.roles.bin'
     if (any(r['map']=='BlackthornCity' for r in active)
-            and 'JohtoBlackthornRoles:: INCBIN "maps/johto_pilot/BlackthornCity.roles.bin"' in (root/'data/johto_blackthorn_runtime_326.asm').read_text()
+            and 'JohtoBlackthornRoles:: INCBIN "maps/johto_pilot/BlackthornCity.roles.bin"' in (root/'data/johto_blackthorn_runtime.asm').read_text()
             and 'cp JOHTO_BLACKTHORN_CITY_LOCAL_ID' in east_runtime
             and re.search(r'cp JOHTO_BLACKTHORN_CITY_LOCAL_ID\s*\n\s*jp z, \.eastRoute42', surf_runtime)
             and blackthorn_grid.is_file() and len(blackthorn_grid.read_bytes())==40*36):
@@ -423,7 +423,7 @@ def audit(root: Path, gold_root: Path, skips: set[str]) -> dict:
             registered.add('Route44')
     # DEV-328 Route45 Gold WATER (16 quadrant cells) in the active south-chain role grid.
     route45_grid = root/'maps/johto_pilot/Route45.roles.bin'
-    south_chain_src = (root/'data/johto_south_chain_runtime_328.asm').read_text() if (root/'data/johto_south_chain_runtime_328.asm').is_file() else ''
+    south_chain_src = (root/'data/johto_south_chain_runtime.asm').read_text() if (root/'data/johto_south_chain_runtime.asm').is_file() else ''
     if (any(r['map']=='Route45' for r in active)
             and 'JohtoRoute45Roles:: INCBIN "maps/johto_pilot/Route45.roles.bin"' in south_chain_src
             and 'cp JOHTO_ROUTE_45_LOCAL_ID' in east_runtime
@@ -471,8 +471,8 @@ def audit(root: Path, gold_root: Path, skips: set[str]) -> dict:
             or f'{helper}SurfDecision' not in item_source
             or f'{helper}RoleAhead' not in (cave_source if helper=='JohtoDarkCave'
                 else (root/'data/johto_mount_mortar_stage'/
-                      ('REF374L_1f_outside_runtime.asm' if helper=='JohtoMtMortarOutside'
-                       else 'REF374O_deep_floors_runtime.asm')).read_text())):
+                      ('mount_mortar_1f_outside_runtime.asm' if helper=='JohtoMtMortarOutside'
+                       else 'mount_mortar_deep_floors_runtime.asm')).read_text())):
             continue
         gold_cells=gold.cells(name)
         width=max(c['x'] for c in gold_cells.values())+1

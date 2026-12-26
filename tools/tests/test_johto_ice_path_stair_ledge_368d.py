@@ -17,14 +17,14 @@ def test_all_five_maps_gold_bicycle_hops_and_escape():
 
 
 def test_b1f_eighth_stair_cannot_overlap_seventh():
-    mutate('data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm',
+    mutate('data/johto_ice_path_stage/ice_path_b1f_runtime.asm',
            'db 27, 11, 0, JOHTO_REGISTERED_WARP_SELECTOR',
            'db 25, 5, 0, JOHTO_REGISTERED_WARP_SELECTOR',
            'IcePathB1F live Warp cell/ordinal')
 
 
 def test_b1f_eighth_stair_collision_must_release_gold_cell():
-    mutate('data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm',
+    mutate('data/johto_ice_path_stage/ice_path_b1f_runtime.asm',
            '.ladder11\n    cp 11 ; Gold #8', '.ladder11\n    cp 10 ; Gold #8',
            'LADDER wall/collision')
 
@@ -45,7 +45,7 @@ def test_blackthorn_ledge_left_entry_also_checked():
 
 
 def test_1f_ledge_must_use_actual_player_gateway():
-    mutate('engine/johto_land_collision_gateway_272.asm',
+    mutate('engine/johto_land_collision_gateway.asm',
            'bit 6, a\n    jr nz, .allowJump\n    callab JohtoIcePath1FLandDecision367F',
            'bit 5, a\n    jr nz, .allowJump\n    callab JohtoIcePath1FLandDecision367F',
            'HOP not connected')
@@ -58,7 +58,7 @@ def test_1f_dispatch_must_be_present():
 
 
 def test_public_bicycle_item_cannot_lack_1f_entry():
-    mutate('home/rom0_relief_349.asm',
+    mutate('home/rom0_relief.asm',
            'callab JohtoIcePath1FBikeFloorAllowed367J',
            'callab JohtoIcePathB1FBikeFloorAllowed367K',
            'public Bicycle must retain')
@@ -79,7 +79,7 @@ def test_rope_must_return_to_saved_exterior():
 
 
 def test_route44_cave_mouth_cannot_be_rope_landing():
-    mutate('engine/johto_ice_path_escape_368d.asm',
+    mutate('engine/johto_ice_path_escape.asm',
            'FLYWARP_DATA JOHTO_ROUTE_44_WIDTH, 8, 56',
            'FLYWARP_DATA JOHTO_ROUTE_44_WIDTH, 7, 56',
            'safe-floor data')
@@ -93,13 +93,13 @@ def test_exterior_source_must_be_recorded_on_entering_1f():
 
 
 def test_uninitialized_anchor_must_not_be_treated_as_valid():
-    mutate('engine/johto_ice_path_escape_368d.asm',
+    mutate('engine/johto_ice_path_escape.asm',
            'cp $04\n    jr z, .allow', 'cp $00\n    jr z, .allow',
            'save-backed exterior anchor')
 
 
 def test_roping_back_to_route44_does_not_change_older_gold_warp():
-    source = (ROOT / 'data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm').read_text()
+    source = (ROOT / 'data/johto_ice_path_stage/ice_path_b1f_runtime.asm').read_text()
     assert 'db 25, 5, 3, JOHTO_REGISTERED_WARP_SELECTOR' in source
     assert 'db 27, 11, 0, JOHTO_REGISTERED_WARP_SELECTOR' in source
 
@@ -110,10 +110,10 @@ def test_clean_ref368_keeps_actual_device_long_jump_fixes():
         ('engine/johto_pilot_runtime.asm',
          'cp JOHTO_ICE_PATH_B3F_LOCAL_ID\n    jp z, .unionCaveLadder342',
          'cp JOHTO_ICE_PATH_B3F_LOCAL_ID\n    jr z, .unionCaveLadder342'),
-        ('engine/johto_land_collision_gateway_272.asm',
+        ('engine/johto_land_collision_gateway.asm',
          'bit 6, a\n    jp nz, .allowJump\n    callab JohtoEastSpatialStep',
          'bit 6, a\n    jr nz, .allowJump\n    callab JohtoEastSpatialStep'),
-        ('engine/johto_land_collision_gateway_272.asm',
+        ('engine/johto_land_collision_gateway.asm',
          'bit 6, a\n    jp nz, .allowJump\n    callab JohtoRoute33StepPolicy',
          'bit 6, a\n    jr nz, .allowJump\n    callab JohtoRoute33StepPolicy'),
         ('engine/overworld/ledges.asm',

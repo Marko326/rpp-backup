@@ -14,7 +14,7 @@ from pathlib import Path
 import re
 
 FILES = {
-    'escape': 'engine/johto_escape_374g.asm',
+    'escape': 'engine/johto_escape.asm',
     'items': 'engine/items/items.asm',
     'warps': 'engine/fly_town_map_helpers.asm',
     'runtime': 'engine/johto_pilot_runtime.asm',

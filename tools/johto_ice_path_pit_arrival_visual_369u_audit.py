@@ -13,10 +13,10 @@ try:
 except ImportError:
     from rpp_version import version_at_least
 
-FALL = 'data/johto_burned_tower/REF348_b1f_runtime.asm'
+FALL = 'data/johto_burned_tower/burned_tower_b1f_runtime.asm'
 PALETTE = 'color/sprites.asm'
 OBJ_PAL = 'color/data/spritepalettes.asm'
-B2F = 'data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime_368a.asm'
+B2F = 'data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime.asm'
 SEAFOAM = 'scripts/SeafoamIslands4.asm'
 VERSION = 'data/game_version.asm'
 

@@ -45,7 +45,7 @@ def staged(tmp_path):
     shutil.copytree(ROOT/STAGE,tmp_path/STAGE)
     for name in ('constants/johto_fixed_map_ids.asm','data/johto_stable_id_slots.asm',
                  'engine/johto_pilot_runtime.asm','data/johto_pilot_source_resources.asm','main.asm',
-                 'data/johto_route26_stage/REF381B_roles.asm','gfx/blocksets/johto_route23.bst',
+                 'data/johto_route26_stage/route26_roles.asm','gfx/blocksets/johto_route23.bst',
                  'gfx/tilesets/johto_route23.bin','color/tilesets/johto_route23.asm'):
         p=tmp_path/name;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source_path(ROOT/name),source_path(p))
     return tmp_path
@@ -84,7 +84,7 @@ def test_premature_include(staged):
 
 
 def test_gate_west_stays_closed(staged):
-    p=staged/'data/johto_route26_stage/REF381B_roles.asm';s=p.read_text();p.write_text(s.replace('JohtoRoute26GateClosedExits381B::','JohtoRoute26GateClosedExits381B::\n    db 7, 1',1));assert p.read_text()!=s
+    p=staged/'data/johto_route26_stage/route26_roles.asm';s=p.read_text();p.write_text(s.replace('JohtoRoute26GateClosedExits381B::','JohtoRoute26GateClosedExits381B::\n    db 7, 1',1));assert p.read_text()!=s
     with pytest.raises(ValueError,match='spatial closure'):audit(staged)
 
 

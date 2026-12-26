@@ -36,7 +36,7 @@ def audit(root: Path, changes: dict[str, bytes | str] | None = None, gold_root: 
     ck('route44_dry_reciprocal_seam', len(roles) == 1080 and len(mahogany) == 360 and
        {y for y in range(18) if roles[y*60] == 0 and mahogany[y*20+19] == 0}
        == OPEN_Y | {0})
-    east = txt('data/johto_east_runtime_300.asm')
+    east = txt('data/johto_east_runtime.asm')
     edge = east.split('JohtoEastIsKnownClosedEdge::', 1)[1].split('JohtoEastUnsafeSurfEdge::', 1)[0] if 'JohtoEastIsKnownClosedEdge::' in east and 'JohtoEastUnsafeSurfEdge::' in east else ''
     match = re.search(r'(?ms)^\.route44SeamY\s*\n(.*?)(?=^\.route44East\s*$)', edge)
     seam = re.sub(r';[^\n]*', '', match.group(1)).strip() if match else ''
@@ -61,8 +61,8 @@ def audit(root: Path, changes: dict[str, bytes | str] | None = None, gold_root: 
        and bool(re.search(r'cp JOHTO_ROUTE_44_WIDTH \* 2 - 1\s+ret c\s+(?:;[^\n]*\s+)*jp \.open\s*$', east_exit))
        and 'ld a, [wYCoord]\n    and a\n    jp z, .closed' in north)
     ck('route44_gold_role_dispatch', 'cp JOHTO_ROUTE_44_LOCAL_ID\n    jr z, .route44' in east and
-       'cp JOHTO_ROUTE_44_LOCAL_ID\n    jr c, .afterEastSouth' in txt('engine/johto_land_collision_gateway_272.asm'))
-    header = txt('data/johto_route44_runtime_324.asm')
+       'cp JOHTO_ROUTE_44_LOCAL_ID\n    jr c, .afterEastSouth' in txt('engine/johto_land_collision_gateway.asm'))
+    header = txt('data/johto_route44_runtime.asm')
     mahogany_header = east.split('JohtoMahoganyRuntimeHeader::',1)[1].split('JohtoMahoganyHeaderEnd::',1)[0] if 'JohtoMahoganyRuntimeHeader::' in east else ''
     # A correct Route44 .blk cannot guarantee Gold's east-hand viewport:
     # Blackthorn is not active, but its left three columns must be previewed.

@@ -11,9 +11,9 @@ try:
 except ImportError:
     from rpp_version import version_at_least
 
-B1 = 'data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm'
+B1 = 'data/johto_ice_path_stage/ice_path_b1f_runtime.asm'
 PUSH = 'engine/overworld/push_boulder.asm'
-DUST = 'engine/overworld/johto_gold_strength_dust_369l.asm'
+DUST = 'engine/overworld/johto_gold_strength_dust.asm'
 START = 'engine/menu/start_menu.asm'
 HOME = 'home.asm'
 VERSION = 'data/game_version.asm'

@@ -23,7 +23,7 @@ def audit(root:Path)->list[str]:
     pal=get('color/tilesets/johto_ilex_forest.asm')
     if digest(pal.encode())!=PALETTE_SHA:
         errors.append('forest mature 96-entry tile palette drift')
-    mature=get('engine/johto_ilex_mature_runtime_275.asm')
+    mature=get('engine/johto_ilex_mature_runtime.asm')
     # FIX-276: RGBDS link failed: runtime used missing legacy map-width names.
     # Local-dot-label preflight cannot detect missing global DEF/EQU symbols.
     constants=get('constants/region_map_constants.asm')
@@ -57,13 +57,13 @@ def audit(root:Path)->list[str]:
                      r'callab JohtoSouthGoldShoreProbe\s+jp c, \.floorShore\s+jp \.shore', water):
         errors.append('Surf can enter but may not be able to return safely')
     main=get('main.asm')
-    if 'INCLUDE "engine/johto_ilex_mature_runtime_275.asm"' not in main:
+    if 'INCLUDE "engine/johto_ilex_mature_runtime.asm"' not in main:
         errors.append('mature banked runtime not in main.asm')
     home=get('home/overworld.asm')
     block=home.split('LoadTileBlockMap::',1)[1].split('LoadNorthSouthConnectionsTileMap::',1)[0]
     if not re.search(r'\.done\s+; FIX-279:(?s:.*?)callab PatchJohtoBordersAfterBlockLoad300\s+ret',block):
         errors.append('Azalea outdoor west extension is not applied AFTER blockmap load')
-    wrapper_path=root/'data/johto_east_runtime_300.asm'
+    wrapper_path=root/'data/johto_east_runtime.asm'
     if wrapper_path.exists():
         wrapper=wrapper_path.read_text(encoding='utf8')
         if 'callab PatchJohtoSouthBordersAfterBlockLoad' not in wrapper:

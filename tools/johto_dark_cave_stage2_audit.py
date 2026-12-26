@@ -77,7 +77,7 @@ def check(root:Path,overrides:dict[str,str|bytes]|None=None)->list[str]:
         yes('callab JohtoPilotIsClosedOutdoorEdge' in onland and
             'jp nz,.collision' in onland,
             'early collision gateway path changed; recheck Gold HOP bypass')
-        gateway=txt('engine/johto_land_collision_gateway_272.asm')
+        gateway=txt('engine/johto_land_collision_gateway.asm')
         cave_gateway=gateway.split('\n.darkCave\n',1)[-1].split('\n.unionCave\n',1)[0]
         yes('callab HandleLedges' in cave_gateway and
             'callab JohtoDarkCaveLandDecision' in cave_gateway and
@@ -88,7 +88,7 @@ def check(root:Path,overrides:dict[str,str|bytes]|None=None)->list[str]:
             dx,dy=(0,1) if d=='PLAYER_DIR_DOWN' else (-1,0)
             yes(0<x+dx<39 and 0<y+dy<35 and roles[(y+dy)*40+(x+dx)]==1,
                 f'{(x,y,d)} crosses interior wall, must not be stopped by edge gate')
-        run=txt('data/johto_dark_cave_stage/REF349_stage2_runtime.asm')
+        run=txt('data/johto_dark_cave_stage/dark_cave_stage2_runtime.asm')
         yes('ASSERT @ - JohtoDarkCave_GFX == 65 * 16' in run,
             'graphics length ASSERT must match Makefile trimmed output (65 tiles / 1040 bytes)')
         # Preserve Gold's three source ordinals; the Blackthorn room stays sealed.
@@ -112,7 +112,7 @@ def check(root:Path,overrides:dict[str,str|bytes]|None=None)->list[str]:
             'Blackthorn source warp ordinal1 must remain sealed')
         route=txt('data/johto_pilot_map_headers.asm')
         yes('db 5, 34, 0, JOHTO_REGISTERED_WARP_SELECTOR' in route, 'Route31 exact entrance missing')
-        route46=txt('data/johto_south_chain_runtime_328.asm')
+        route46=txt('data/johto_south_chain_runtime.asm')
         yes('db 3 ; Gold Route46: Gate north pair + Dark Cave north DOOR' in route46 and
             'db 5, 14, 2, JOHTO_REGISTERED_WARP_SELECTOR' in route46 and
             'db 33, 7, 0, JOHTO_REGISTERED_WARP_SELECTOR' in route46 and
@@ -121,7 +121,7 @@ def check(root:Path,overrides:dict[str,str|bytes]|None=None)->list[str]:
         route46_roles=raw('maps/johto_pilot/Route46.roles.bin')
         yes(len(route46_roles)==720 and route46_roles[5*20+14]==1 and route46_roles[6*20+14]==0 and
             roles[33*40+35]==6, 'Gold Route46 cave mouth WALL and cave DOWN carpet mismatch')
-        gate=txt('data/johto_vertical_gate_runtime_314.asm')
+        gate=txt('data/johto_vertical_gate_runtime.asm')
         yes('db JOHTO_ROUTE_46_LOCAL_ID, PLAYER_DIR_UP, 14, 6' in gate and
             'db JOHTO_ROUTE_46_LOCAL_ID, PLAYER_DIR_UP, 14, 5, 2' in gate and
             'db JOHTO_ROUTE_46_LOCAL_ID, 14, 5, D_DOWN' in gate,
@@ -137,7 +137,7 @@ def check(root:Path,overrides:dict[str,str|bytes]|None=None)->list[str]:
         yes(re.search(r'cp JOHTO_DARK_CAVE\s+jp z, \.darkCave',surf) is not None and
             'callab JohtoDarkCaveSurfDecision' in surf and 'callab JohtoDarkCaveWaterAhead' in surf,
             'Surf movement or field skill not connected')
-        yes('callab JohtoDarkCaveLandDecision' in txt('engine/johto_land_collision_gateway_272.asm'),
+        yes('callab JohtoDarkCaveLandDecision' in txt('engine/johto_land_collision_gateway.asm'),
             'land path does not use Gold spatial role')
         yes('ld [wMapPalOffset], a' in warp and
             'cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID' in warp and
@@ -237,7 +237,7 @@ def check(root:Path,overrides:dict[str,str|bytes]|None=None)->list[str]:
         # permission low nibble 0) when mounting. Gold cave carpet $70 is
         # also FLOOR_TILE. Keep the exception ID190-only: the INDOOR
         # hTilesetType is needed to protect GBC background animations.
-        bike=txt('home/rom0_relief_349.asm').split('IsBikeRidingAllowed::',1)[1].split('INCLUDE "data/bike_riding_tilesets.asm"',1)[0]
+        bike=txt('home/rom0_relief.asm').split('IsBikeRidingAllowed::',1)[1].split('INCLUDE "data/bike_riding_tilesets.asm"',1)[0]
         bike_head=bike.split('\n.legacyBike\n',1)[0]
         bike_exception=bike.split('\n.darkCaveBike\n',1)[1]
         yes(bool(re.search(r'cp JOHTO_DARK_CAVE_VIOLET_ENTRANCE_LOCAL_ID\s+jp z, \.darkCaveBike',bike_head)) and

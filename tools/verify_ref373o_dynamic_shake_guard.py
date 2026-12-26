@@ -11,7 +11,7 @@ except ImportError:  # direct CLI execution
 
 ROOT = Path(__file__).resolve().parents[1]
 field = (ROOT / "engine/overworld/field_moves.asm").read_text()
-quake = (ROOT / "data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm").read_text()
+quake = (ROOT / "data/johto_ice_path_stage/ice_path_b1f_runtime.asm").read_text()
 version = (ROOT / "data/game_version.asm").read_text()
 loader = (ROOT / "color/refreshmaps.asm").read_text()
 

@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-CAVE = ROOT / 'data/johto_mount_mortar_stage/REF374L_1f_outside_runtime.asm'
+CAVE = ROOT / 'data/johto_mount_mortar_stage/mount_mortar_1f_outside_runtime.asm'
 MOVES = ROOT / 'engine/menu/text_box.asm'
 ROLES = ROOT / 'data/johto_mount_mortar_stage/MountMortar1FOutside.gold_roles.bin'
 

@@ -9,9 +9,9 @@ from johto_pokecenter_337_audit import audit
 
 ROOT=Path(__file__).resolve().parents[2]
 FILES=(
-    'engine/johto_gold_healing_machine_337.asm', 'main.asm',
+    'engine/johto_gold_healing_machine.asm', 'main.asm',
     'engine/overworld/pokecenter.asm', 'engine/overworld/healing_machine.asm',
-    'engine/johto_pilot_runtime.asm','engine/johto_land_collision_gateway_272.asm',
+    'engine/johto_pilot_runtime.asm','engine/johto_land_collision_gateway.asm',
     'engine/town_map.asm', 'engine/johto_pilot_fly_map.asm',
     'data/game_version.asm', 'gfx/johto_gold_heal_machine.png',
 )
@@ -46,7 +46,7 @@ class GoldCenter337(unittest.TestCase):
                     'gold_machine_floating_romx_not_rom0')
 
     def test_kanto_animation_must_remain_separate(self):
-        self.mutate('engine/johto_gold_healing_machine_337.asm',
+        self.mutate('engine/johto_gold_healing_machine.asm',
                     '.kanto\n    callba AnimateHealingMachine',
                     '.kanto\n    callba AnimateHealingMachineRegional337',
                     'kanto_healing_machine_stays_independent')
@@ -63,29 +63,29 @@ class GoldCenter337(unittest.TestCase):
                     'yes_only_nurse_dispatches_regional_animation')
 
     def test_never_show_gold_graphics_outside_johto_room(self):
-        self.mutate('engine/johto_gold_healing_machine_337.asm',
+        self.mutate('engine/johto_gold_healing_machine.asm',
                     'cp JOHTO_CHERRYGROVE_POKECENTER_1F_LOCAL_ID',
                     'cp JOHTO_CHERRYGROVE_LOCAL_ID',
                     'gold_animation_requires_map_and_center_id')
 
     def test_wrong_graphic_length(self):
-        self.mutate('engine/johto_gold_healing_machine_337.asm',
+        self.mutate('engine/johto_gold_healing_machine.asm',
                     'BANK(JohtoGoldHealMachineGFX337), 2',
                     'BANK(JohtoGoldHealMachineGFX337), 3',
                     'gold_uses_exact_two_tile_asset_and_oam_placement')
 
     def test_wrong_oam_xy(self):
-        self.mutate('engine/johto_gold_healing_machine_337.asm',
+        self.mutate('engine/johto_gold_healing_machine.asm',
                     'db 38, 32, $fd, $14','db 38, 48, $fd, $14',
                     'gold_uses_exact_two_tile_asset_and_oam_placement')
 
     def test_no_heal_stamp_before_finish(self):
-        self.mutate('engine/johto_gold_healing_machine_337.asm',
+        self.mutate('engine/johto_gold_healing_machine.asm',
                     'call WaitForSongToFinish', 'call Delay3',
                     'stamp_only_after_song_and_sprite_restore')
 
     def test_id_stamp_must_match_valid_room(self):
-        self.mutate('engine/johto_gold_healing_machine_337.asm',
+        self.mutate('engine/johto_gold_healing_machine.asm',
                     'ld a, [wCurLocalMapID]\n    ld [wJohtoLastHealLocalID], a',
                     'ld a, JOHTO_CHERRYGROVE_LOCAL_ID\n    ld [wJohtoLastHealLocalID], a',
                     'stamp_only_after_song_and_sprite_restore')
@@ -113,7 +113,7 @@ class GoldCenter337(unittest.TestCase):
                     'center_skips_outdoor_door_router')
 
     def test_no_outdoor_role_grid_in_center(self):
-        self.mutate('engine/johto_land_collision_gateway_272.asm',
+        self.mutate('engine/johto_land_collision_gateway.asm',
                     'cp JOHTO_CHERRYGROVE_POKECENTER_1F_LOCAL_ID\n    ret z',
                     'cp JOHTO_CHERRYGROVE_POKECENTER_1F_LOCAL_ID\n    ret nz',
                     'center_skips_outdoor_role_dispatch_and_uses_legacy_collision')

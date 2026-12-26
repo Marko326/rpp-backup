@@ -19,11 +19,11 @@ REQUIRED_FILES = (
     "constants/region_map_constants.asm", "constants/johto_fixed_map_ids.asm",
     "data/johto_header_descriptors.asm", "data/johto_pilot_runtime_assets.asm",
     "data/johto_pilot_source_resources.asm", "data/johto_pilot_map_headers.asm",
-    "data/johto_stable_id_slots.asm", "data/warp_tile_ids.asm", "data/johto_south_chain_runtime_328.asm", "data/johto_route44_runtime_324.asm", "data/johto_blackthorn_runtime_326.asm",
-    "data/johto_indoor_house.asm", "engine/johto_shared_pokecenter.asm", "engine/johto_pilot_warp_tiles.asm", "data/mapObjects/ViridianPokecenter.asm", "maps/johto_pilot/CherrygrovePokecenter1F.runtime.blk", "engine/overworld/healing_machine.asm", "engine/overworld/pokecenter.asm", "engine/johto_gold_healing_machine_337.asm", "gfx/johto_gold_heal_machine.png",
+    "data/johto_stable_id_slots.asm", "data/warp_tile_ids.asm", "data/johto_south_chain_runtime.asm", "data/johto_route44_runtime.asm", "data/johto_blackthorn_runtime.asm",
+    "data/johto_indoor_house.asm", "engine/johto_shared_pokecenter.asm", "engine/johto_pilot_warp_tiles.asm", "data/mapObjects/ViridianPokecenter.asm", "maps/johto_pilot/CherrygrovePokecenter1F.runtime.blk", "engine/overworld/healing_machine.asm", "engine/overworld/pokecenter.asm", "engine/johto_gold_healing_machine.asm", "gfx/johto_gold_heal_machine.png",
     "gfx/tilesets/johto_shared_pokecenter.png", "gfx/blocksets/johto_shared_pokecenter.bst", "gfx/tilesets/pokecenter.tilecoll",
-    "color/tilesets/johto_shared_pokecenter.asm", "color/sprites.asm", "constants/tilesets.asm", "engine/overworld/set_blackout_map.asm", "wram.asm",  "data/johto_route32_runtime.asm", "data/johto_route33_runtime.asm", "data/johto_union_cave_runtime.asm", "data/johto_gate_runtime.asm", "data/johto_ruins_south_runtime.asm", "data/johto_ruins_north_runtime.asm", "engine/johto_pilot_runtime.asm", "engine/johto_land_collision_gateway_272.asm",
-    "home/rom0_relief_349.asm", "data/johto_burned_tower/REF347_1f_runtime.asm", "data/johto_burned_tower/REF348_b1f_runtime.asm", "data/johto_dark_cave_stage/REF349_stage2_runtime.asm", "data/johto_dark_cave_stage/DarkCaveVioletEntrance.roles.bin", "engine/johto_dark_cave_stage2.asm", "data/johto_dark_cave_stage/cave_collision.gold.asm", "docs/REF349_DARK_CAVE_VIOLET_STAGE1.json", "gfx/tilesets/johto_dark_cave_violet_gold.png", "color/vblank.asm",
+    "color/tilesets/johto_shared_pokecenter.asm", "color/sprites.asm", "constants/tilesets.asm", "engine/overworld/set_blackout_map.asm", "wram.asm",  "data/johto_route32_runtime.asm", "data/johto_route33_runtime.asm", "data/johto_union_cave_runtime.asm", "data/johto_gate_runtime.asm", "data/johto_ruins_south_runtime.asm", "data/johto_ruins_north_runtime.asm", "engine/johto_pilot_runtime.asm", "engine/johto_land_collision_gateway.asm",
+    "home/rom0_relief.asm", "data/johto_burned_tower/burned_tower_1f_runtime.asm", "data/johto_burned_tower/burned_tower_b1f_runtime.asm", "data/johto_dark_cave_stage/dark_cave_stage2_runtime.asm", "data/johto_dark_cave_stage/DarkCaveVioletEntrance.roles.bin", "engine/johto_dark_cave_stage2.asm", "data/johto_dark_cave_stage/cave_collision.gold.asm", "docs/REF349_DARK_CAVE_VIOLET_STAGE1.json", "gfx/tilesets/johto_dark_cave_violet_gold.png", "color/vblank.asm",
     "home/overworld.asm", "home.asm", "main.asm", "macros/asm_macros.asm",
     "engine/johto_violet_field_skills.asm", "engine/overworld/doors.asm",
     "engine/overworld/npc_movement.asm", "engine/overworld/map_name_sign.asm", "engine/overworld/tileset_header.asm", "color/loadpalettes.asm", "engine/fly_town_map_helpers.asm",
@@ -60,7 +60,7 @@ REQUIRED_FILES = (
     "maps/johto_pilot/GoldenrodCity.gold.blk", "maps/johto_pilot/GoldenrodCity.runtime.blk",
     "maps/johto_pilot/Route35GoldenrodGate.gold.blk", "maps/johto_pilot/Route35GoldenrodGate.runtime.blk",
     "maps/johto_pilot/Route35.gold.blk", "maps/johto_pilot/Route35.runtime.blk",
-    "data/johto_park_runtime_286.asm", "engine/johto_ilex_mature_runtime_275.asm", "maps/johto_pilot/Route35GoldenrodGate.mature.blk", "maps/johto_pilot/IlexForest.mature_blocked_mask.bin", "color/tilesets/johto_ilex_forest.asm", "data/johto_south_runtime.asm", "data/johto_north_runtime_283.asm", "engine/johto_south_geometry.asm", "engine/johto_south_portals.asm",
+    "data/johto_park_runtime.asm", "engine/johto_ilex_mature_runtime.asm", "maps/johto_pilot/Route35GoldenrodGate.mature.blk", "maps/johto_pilot/IlexForest.mature_blocked_mask.bin", "color/tilesets/johto_ilex_forest.asm", "data/johto_south_runtime.asm", "data/johto_north_runtime.asm", "engine/johto_south_geometry.asm", "engine/johto_south_portals.asm",
     "gfx/tilesets/johto_park.png", "gfx/tilesets/johto_park_gate.png",
     "gfx/blocksets/johto_park.bst", "gfx/blocksets/johto_park_gate.bst",
     "maps/johto_pilot/NationalPark.gold.blk", "maps/johto_pilot/NationalPark.runtime.blk", "maps/johto_pilot/NationalPark.roles.bin",
@@ -69,10 +69,10 @@ REQUIRED_FILES = (
     "engine/overworld/movement.asm", "engine/overworld/ledges.asm", "data/tileset_headers.asm",
     "data/game_version.asm", "data/bike_riding_tilesets.asm", "data/johto_ruins_north_runtime.asm",
     "constants/event_constants.asm", "engine/johto_pilot_fly_map.asm", "engine/overworld/ledges.asm",
-    "data/johto_route43_runtime_315.asm", "data/johto_route43_gate_319.asm", "data/johto_lake_of_rage_321.asm",
-    "data/johto_corridor_runtime_294.asm", "data/johto_west_runtime_297.asm", "data/johto_west_sea_runtime_299.asm", "data/johto_east_runtime_300.asm", "data/johto_route43_mahogany_gate_313.asm", "data/johto_vertical_gate_runtime_314.asm",
+    "data/johto_route43_runtime.asm", "data/johto_route43_gate.asm", "data/johto_lake_of_rage.asm",
+    "data/johto_corridor_runtime.asm", "data/johto_west_runtime.asm", "data/johto_west_sea_runtime.asm", "data/johto_east_runtime.asm", "data/johto_route43_mahogany_gate.asm", "data/johto_vertical_gate_runtime.asm",
     "color/data/map_palette_sets.asm", "engine/fly_town_map_helpers.asm", "tools/johto_gate_music_bike_contracts.json",
-    "engine/johto_land_collision_gateway_272.asm", "engine/johto_south_geometry.asm",
+    "engine/johto_land_collision_gateway.asm", "engine/johto_south_geometry.asm",
     "gfx/tilesets/johto_park.png", "gfx/tilesets/johto_park_gate.png",
     "gfx/blocksets/johto_park.bst", "gfx/blocksets/johto_park_gate.bst",
 
@@ -84,7 +84,7 @@ REQUIRED_FILES = (
 # verify the active cave without depending on files outside the fixture.
 DARK_CAVE_FILES = (
     "docs/REF349_DARK_CAVE_VIOLET_STAGE1.json",
-    "data/johto_dark_cave_stage/REF349_stage2_runtime.asm",
+    "data/johto_dark_cave_stage/dark_cave_stage2_runtime.asm",
     "data/johto_dark_cave_stage/cave_collision.gold.asm",
     "data/johto_dark_cave_stage/cave_palette_map.gold.asm",
     "data/johto_dark_cave_stage/DarkCaveVioletEntrance.events.gold.asm",
@@ -119,11 +119,11 @@ class PilotMigrationAuditTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_cherrygrove_banked_door_guard_rejects_wrong_x(self):
-        source = self.project / "engine/johto_land_collision_gateway_272.asm"
+        source = self.project / "engine/johto_land_collision_gateway.asm"
         # Unit fixture may omit this newly required ROMX file in old tests;
         # install it as part of this self-contained case.
         source.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(ROOT / "engine/johto_land_collision_gateway_272.asm", source)
+        shutil.copy2(ROOT / "engine/johto_land_collision_gateway.asm", source)
         content = source.read_text(encoding="utf-8")
         self.assertIn("ld a, [wXCoord]\n    cp 25", content)
         source.write_text(content.replace("ld a, [wXCoord]\n    cp 25", "ld a, [wXCoord]\n    cp 24", 1))

@@ -107,7 +107,7 @@ def inspect_gold(gold, project):
             'Route35 must be exactly 180 valid Gold block bytes (10x18)')
     # The currently visible 3x10 Goldenrod north-edge pixels were frozen in
     # FIX-279. Never activate Route35 if its actual Gold bottom edge differs.
-    engine=(project/'engine/johto_ilex_mature_runtime_275.asm').read_text()
+    engine=(project/'engine/johto_ilex_mature_runtime.asm').read_text()
     block=engine.split('PatchJohtoGoldenrodNorthBorder::',1)[1]
     preview=[]
     for row in ('row0','row1','row2'):

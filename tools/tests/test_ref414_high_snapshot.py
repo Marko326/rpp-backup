@@ -20,17 +20,17 @@ GUARD = 'IsHighSpeciesHeader414M'
 
 
 def make_cpu():
-    code = (ROOT / 'engine/species_high_snapshot_414m.asm').read_text()
+    code = (ROOT / 'engine/species_high_snapshot.asm').read_text()
     code = '\n'.join(l for l in code.splitlines() if not l.startswith('DEF '))
-    bridge = (ROOT / 'engine/species_party_save_414e.asm').read_text()
+    bridge = (ROOT / 'engine/species_party_save.asm').read_text()
     bridge = '\n'.join(l for l in bridge.splitlines() if not l.startswith('DEF '))
     legacy = (ROOT/'engine/battle/extended_party_flags.asm').read_text()
     legacy = '\n'.join(l for l in legacy.splitlines() if ' EQU ' not in l)
-    party = (ROOT/'engine/species_party_persistence_415a.asm').read_text()
+    party = (ROOT/'engine/species_party_persistence.asm').read_text()
     party = '\n'.join(l for l in party.splitlines() if not l.startswith('DEF '))
     copy = '\n.fast\n'+(ROOT/'home/copy.asm').read_text().split('\nCopyData::',1)[1].split('\n.fast\n',1)[1].split('\n\n',1)[0]
     fill = (ROOT/'home.asm').read_text().split('FillMemory::',1)[1].split('\n\n',1)[0]
-    day = (ROOT / 'engine/species_daycare_414g.asm').read_text().split('DecodePackedDayCareSidecar414G::', 1)[1].split('ReadDayCareMoveMask414G::', 1)[0]
+    day = (ROOT / 'engine/species_daycare_transfer.asm').read_text().split('DecodePackedDayCareSidecar414G::', 1)[1].split('ReadDayCareMoveMask414G::', 1)[0]
     cpu = NativeCPU(ROOT, (ROOT / CODE).read_text() + '\n' + bridge + '\n' + legacy + '\nDecodePackedDayCareSidecar414G::' + day + '\n' + code + '\n' + party + '\nCopyData::' + copy + '\nFillMemory::' + fill)
     cpu.vals.update({'LOW(STAGED_SNUBBULL_414J)': 1, 'LOW(STAGED_GRANBULL_414J)': 2,
         'wPartyDataEnd - wPartyDataStart': 404, 'wBoxDataEnd - wBoxDataStart': 1122,
@@ -48,8 +48,8 @@ def make_cpu():
         'wExtendedLearningMoveOrdinal':LEARNING,'wExtendedStatusMoveFlags':STATUS,'wExtendedActiveMoveOrdinal':ACTIVE})
     append_box_code(cpu)
     from test_ref414_battle_identity import append_source
-    lady=(ROOT/'engine/species_daycare_415k.asm').read_text().split('; Read the actual returned',1)[0]
-    legacy_day=(ROOT/'engine/species_daycare_save_414g.asm').read_text()
+    lady=(ROOT/'engine/species_daycare_snapshot.asm').read_text().split('; Read the actual returned',1)[0]
+    legacy_day=(ROOT/'engine/species_daycare_save.asm').read_text()
     legacy_day='\n'.join(l for l in legacy_day.splitlines() if not l.startswith('DEF '))
     append_source(cpu,lady+'\n'+legacy_day)
     cpu.vals.update({'sMainData + (wDayCareInUse - wMainDataStart)':0x5000,
@@ -61,8 +61,8 @@ def make_cpu():
 
 def append_box_code(cpu):
     source = '\n'.join((ROOT/name).read_text() for name in (
-        'engine/species_box_save_414f.asm','engine/battle/extended_pc_flags.asm',
-        'engine/species_box_persistence_415b.asm','engine/species_live_write_415d.asm'))
+        'engine/species_box_save.asm','engine/battle/extended_pc_flags.asm',
+        'engine/species_box_persistence.asm','engine/species_live_write.asm'))
     source = re.sub(r'^(\w+):$',r'\1::',source,flags=re.M)
     scope = ''
     for raw in source.splitlines():
@@ -175,7 +175,7 @@ def test_pending_committed_markers_and_main_save_guard():
     for label, end, native in [('LoadSAV0:', 'LoadSAV1:', 'ld de, wPlayerName'), ('LoadSAV2:', 'SAVBadCheckSum:', 'ld de, wPartyDataStart')]:
         code = save.split(label, 1)[1].split(end, 1)[0]
         assert code.index('callba RejectHighSpeciesMainSave414M') < code.index(native)
-    high = (ROOT/'engine/species_high_snapshot_414m.asm').read_text()
+    high = (ROOT/'engine/species_high_snapshot.asm').read_text()
     assert 'LoadSAV1:\n\tjpba LoadSAV1HighGuard414M' in save
     load1 = high.split('LoadSAV1HighGuard414M::',1)[1].split('SAVCheckSumForLoad414M::',1)[0]
     assert load1.index('call RejectHighSpeciesMainSave414M') < load1.index('ld de, wBoxDataStart')
@@ -184,7 +184,7 @@ def test_pending_committed_markers_and_main_save_guard():
     assert old_crc == new_crc
     switch = save.split('ChangeBox::', 1)[1].split('WhenYouChangeBoxText:', 1)[0]
     assert switch.index('callba RejectHighSpeciesStoredBoxes414M') < switch.index('call z, EmptyAllSRAMBoxes') < switch.index('call CopyBoxToOrFromSRAM')
-    assert 'INCLUDE "engine/species_high_snapshot_414m.asm"' in (ROOT/'main.asm').read_text()
+    assert 'INCLUDE "engine/species_high_snapshot.asm"' in (ROOT/'main.asm').read_text()
 
 
 def test_stored_bank_guard_checks_every_header_without_writes():

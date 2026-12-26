@@ -21,7 +21,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tools.johto_ice_path_367_movement import Model, Position, DIRECTIONS
 
-SRC = Path('data/johto_ice_path_stage/ice_path_1f_runtime_367e.asm')
+SRC = Path('data/johto_ice_path_stage/ice_path_1f_runtime.asm')
 GFX = Path('gfx/tilesets/johto_ice_path_gold_96tiles.bin')
 CONTRACT = Path('docs/REF367A_ICE_PATH_GOLD_SOURCE_CONTRACT.json')
 GFX_SHA = '7037aa7097b5ebb92976b308a1c08b49248050524603708472d074fa549d8043'
@@ -85,12 +85,12 @@ def audit(root: Path) -> list[str]:
         'data/johto_pilot_source_resources.asm', 'data/johto_stable_id_slots.asm',
         'data/tileset_headers.asm', 'data/warp_tile_ids.asm',
         'data/dungeon_tilesets.asm', 'engine/johto_pilot_runtime.asm',
-        'data/johto_vertical_gate_runtime_314.asm',
-        'engine/johto_land_collision_gateway_272.asm',
+        'data/johto_vertical_gate_runtime.asm',
+        'engine/johto_land_collision_gateway.asm',
         'home.asm', 'data/game_version.asm',
     )}
     must = {
-        'main.asm': ('INCLUDE "data/johto_ice_path_stage/ice_path_1f_runtime_367e.asm"',),
+        'main.asm': ('INCLUDE "data/johto_ice_path_stage/ice_path_1f_runtime.asm"',),
         'constants/region_map_constants.asm': ('NUM_JOHTO_ACTIVE_MAPS EQU 70',),
         'data/johto_header_descriptors.asm': ('dw JohtoIcePath1FRuntimeHeader367E',),
         'data/johto_pilot_runtime_assets.asm': ('JohtoIcePath1FRuntimeDescriptor::', '.icePath1F'),
@@ -101,7 +101,7 @@ def audit(root: Path) -> list[str]:
         'data/dungeon_tilesets.asm': ('JOHTO_ICE_PATH, $FF',),
         'home.asm': ('JohtoIcePath_Coll:: db $ff',),
         'data/game_version.asm': ('db "REF-369@"',),
-        'engine/johto_land_collision_gateway_272.asm': ('callab JohtoIcePath1FLandDecision367F',),
+        'engine/johto_land_collision_gateway.asm': ('callab JohtoIcePath1FLandDecision367F',),
         'engine/johto_pilot_runtime.asm': (
             'JohtoIcePath1FDownCarpet367F::',
             'cp JOHTO_ICE_PATH_1F_LOCAL_ID',
@@ -182,7 +182,7 @@ def audit(root: Path) -> list[str]:
     # REF-367J: real public item / bike-shortcut / sprite-reload entry, not
     # just a role helper that can never be reached. Gold CAVE only permits
     # mounting on FLOOR or DOWN carpet. The live role table has 0,5 and ICE=2.
-    relief = (root / 'home/rom0_relief_349.asm').read_text(encoding='utf8')
+    relief = (root / 'home/rom0_relief.asm').read_text(encoding='utf8')
     dispatch = relief.split('IsBikeRidingAllowed::', 1)[-1].split('\n.legacyBike\n', 1)[0]
     if not re.search(r'cp JOHTO_ICE_PATH_1F_LOCAL_ID\s+jp z, \.icePathBike', dispatch):
         issues.append('Ice Path 1F missing public bike-entry stable-ID dispatch')

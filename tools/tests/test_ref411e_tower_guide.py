@@ -23,5 +23,5 @@ def test_init_faults(old,new):
 
 @pytest.mark.parametrize('replacement',['JOHTO_BATTLE_TOWER_ELEVATOR_LOCAL_ID','JOHTO_ROUTE_35_NATIONAL_PARK_GATE_LOCAL_ID'])
 def test_gate_fault(replacement):
-    code=(ROOT/'home/rom0_relief_349.asm').read_text()
+    code=(ROOT/'home/rom0_relief.asm').read_text()
     with pytest.raises(AssertionError):audit_bike(ROOT,code.replace('cp '+GATE,'cp '+replacement,1))

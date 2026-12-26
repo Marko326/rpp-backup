@@ -26,26 +26,26 @@ class Route35LiveContractTests(unittest.TestCase):
         self.assertFalse(result['phone_accepted'])
 
     def test_reject_284_old_gateway_missing_new_maps(self):
-        path='engine/johto_land_collision_gateway_272.asm'
+        path='engine/johto_land_collision_gateway.asm'
         self.assertReject(path,
             '    cp JOHTO_ROUTE_35_LOCAL_ID\n    jr z, .activeSouthMap\n',
             '',
             'route35_and_north_gate_reachable_in_land_gateway')
 
     def test_reject_route35_only_without_new_gate(self):
-        self.assertReject('engine/johto_land_collision_gateway_272.asm',
+        self.assertReject('engine/johto_land_collision_gateway.asm',
             'cp JOHTO_ROUTE35_GOLDENROD_GATE_LOCAL_ID',
             'cp JOHTO_ROUTE_36_LOCAL_ID',
             'route35_and_north_gate_reachable_in_land_gateway')
 
     def test_reject_wrong_road_as_active(self):
-        self.assertReject('engine/johto_land_collision_gateway_272.asm',
+        self.assertReject('engine/johto_land_collision_gateway.asm',
             'cp JOHTO_ROUTE_35_LOCAL_ID',
             'cp JOHTO_ROUTE_36_LOCAL_ID',
             'route35_and_north_gate_reachable_in_land_gateway')
 
     def test_reject_fallthrough_into_route33(self):
-        self.assertReject('engine/johto_land_collision_gateway_272.asm',
+        self.assertReject('engine/johto_land_collision_gateway.asm',
             '.activeSouthMap\n    ; The accepted ledge handler',
             '.activeSouthMapBROKEN\n    ; The accepted ledge handler',
             'route35_and_north_gate_reachable_in_land_gateway')
@@ -61,18 +61,18 @@ class Route35LiveContractTests(unittest.TestCase):
         self.assertReject(path,data[:1],bytes([data[0]^1]),'mature_gate_byte_length_and_shared_gold')
 
     def test_reject_incorrect_road_tileset(self):
-        self.assertReject('data/johto_north_runtime_283.asm','    db JOHTO_PILOT ; Gold TILESET_JOHTO',
+        self.assertReject('data/johto_north_runtime.asm','    db JOHTO_PILOT ; Gold TILESET_JOHTO',
                           '    db JOHTO_MODERN ; wrong visual metatiles',
                           'route35_has_correct_gold_tileset_and_closed_north')
 
     def test_reject_bad_route36_connection(self):
-        self.assertReject('data/johto_north_runtime_283.asm',
+        self.assertReject('data/johto_north_runtime.asm',
                           'db NORTH ; Gold north -> existing Route36, offset 0',
                           'db 0 ; damaged Route36 connection',
                           'route35_has_correct_gold_tileset_and_closed_north')
 
     def test_reject_missing_south_gate_carpet(self):
-        self.assertReject('data/johto_north_runtime_283.asm',
+        self.assertReject('data/johto_north_runtime.asm',
                           'db 33, 10, 1, JOHTO_REGISTERED_WARP_SELECTOR',
                           'db 33, 11, 1, JOHTO_REGISTERED_WARP_SELECTOR',
                           'route35_exact_south_two_warps_only')
@@ -129,17 +129,17 @@ class Route35Gate284RegressionTests(unittest.TestCase):
     def test_reject_gate_south_to_unregistered_city_slot(self):
         for row, bad in (('db 7, 4, 0, JOHTO_REGISTERED_WARP_SELECTOR','db 7, 4, 2, JOHTO_REGISTERED_WARP_SELECTOR'),
                          ('db 7, 5, 0, JOHTO_REGISTERED_WARP_SELECTOR','db 7, 5, 3, JOHTO_REGISTERED_WARP_SELECTOR')):
-            self.assertRejected('data/johto_north_runtime_283.asm',row,bad,
+            self.assertRejected('data/johto_north_runtime.asm',row,bad,
                                 'route35_gate_runtime_destination_ordinals_exact')
 
     def test_reject_loss_of_south_buffer_dispatch(self):
-        self.assertRejected('engine/johto_ilex_mature_runtime_275.asm',
+        self.assertRejected('engine/johto_ilex_mature_runtime.asm',
             '    jp PatchJohtoRoute35SouthBorder',
             '    ret ; erroneously drop south border',
             'route35_south_preview_after_both_map_loading_paths')
 
     def test_reject_corrupt_cross_tileset_border_blocks(self):
-        self.assertRejected('engine/johto_ilex_mature_runtime_275.asm',
+        self.assertRejected('engine/johto_ilex_mature_runtime.asm',
             'db $12, $15, $01, $46, $16, $1e, $44, $01, $01, $12',
             'db $12, $15, $01, $46, $06, $1e, $44, $01, $01, $12',
             'route35_south_exact_gold_compatible_3x10_preview')

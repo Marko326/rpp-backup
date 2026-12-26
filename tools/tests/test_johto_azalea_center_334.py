@@ -55,7 +55,7 @@ class AzaleaCenter334(unittest.TestCase):
         self.assertIn('door_approach_before_and_after_step',audit(ROOT,overrides=o)['errors'])
 
     def test_no_wrong_heal_stamp(self):
-        o = changed('engine/johto_gold_healing_machine_337.asm',
+        o = changed('engine/johto_gold_healing_machine.asm',
             'ld a, [wCurLocalMapID]\n    ld [wJohtoLastHealLocalID], a',
             'ld a, JOHTO_CHERRYGROVE_POKECENTER_1F_LOCAL_ID\n    ld [wJohtoLastHealLocalID], a')
         self.assertIn('treatment_success_records_135_not_other_centers',audit(ROOT,overrides=o)['errors'])

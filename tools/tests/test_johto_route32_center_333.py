@@ -34,7 +34,7 @@ class Route32Center333(unittest.TestCase):
         self.assertIn('three_exact_registered_routes',audit(ROOT,overrides=overrides)['errors'])
 
     def test_heal_stamping_cherrygrove_caught(self):
-        overrides=overridden('engine/johto_gold_healing_machine_337.asm',
+        overrides=overridden('engine/johto_gold_healing_machine.asm',
             'ld a, [wCurLocalMapID]\n    ld [wJohtoLastHealLocalID], a',
             'ld a, JOHTO_CHERRYGROVE_POKECENTER_1F_LOCAL_ID\n    ld [wJohtoLastHealLocalID], a')
         self.assertIn('healing_stamps_actual_center_not_cherrygrove',audit(ROOT,overrides=overrides)['errors'])

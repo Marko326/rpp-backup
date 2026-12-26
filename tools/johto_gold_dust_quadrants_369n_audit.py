@@ -9,10 +9,10 @@ import argparse
 import re
 from pathlib import Path
 
-ROOT_DUST='engine/overworld/johto_gold_strength_dust_369l.asm'
+ROOT_DUST='engine/overworld/johto_gold_strength_dust.asm'
 PUSH='engine/overworld/push_boulder.asm'
 KANTO='engine/overworld/ssanne.asm'
-B1='data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm'
+B1='data/johto_ice_path_stage/ice_path_b1f_runtime.asm'
 VER='data/game_version.asm'
 OAM='engine/overworld/oam.asm'
 

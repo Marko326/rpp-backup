@@ -17,7 +17,7 @@ class GateCarpet302(unittest.TestCase):
     def setUpClass(cls):
         cls.constants=_constants(ROOT)
         cls.west=(ROOT/'engine/johto_south_geometry.asm').read_text()
-        cls.east=(ROOT/'data/johto_east_runtime_300.asm').read_text()
+        cls.east=(ROOT/'data/johto_east_runtime.asm').read_text()
 
     def test_shared_runtime_and_exact_profiles(self):
         self.assertTrue(structural_check(self.west,self.east,self.east,self.constants))

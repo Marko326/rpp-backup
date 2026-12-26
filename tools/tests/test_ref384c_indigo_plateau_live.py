@@ -53,11 +53,11 @@ def test_live_lobby():
     assert 'johto_map_profile 0, 45, MUSIC_INDIGO_PLATEAU, 0 ; slot94' in pilot
     assert 'JohtoIndigoPlateauModeGateway384C::\n    ld e, 1\n    ld a, [wYCoord]\n    cp 3' in pilot
     assert f'cp {LOBBY}\n    ret z\n    cp {ROUTE}\n    ret z' in pilot
-    for path,token in [('data/johto_header_descriptors.asm','dw JohtoIndigoPlateauRuntimeHeader384B'),('data/johto_pilot_source_resources.asm','dw JohtoIndigoPlateauBlocks384B'),('data/johto_pilot_runtime_assets.asm','dw JohtoIndigoPlateauBlocks384B'),('engine/johto_land_collision_gateway_272.asm','callab JohtoIndigoPlateauLandState384C'),('data/tileset_headers.asm','tileset JohtoIndigoPlateauMetatiles384B, JohtoIndigoPlateauGFX384B'),('engine/overworld/clear_variables.asm','cp JOHTO_INDIGO_PLATEAU\n    jr z, .resetLeague384H'),('engine/fly_town_map_helpers.asm','db 45 ; slot94 Indigo Plateau'),('engine/johto_violet_field_skills.asm','cp JOHTO_INDIGO_PLATEAU\n    jp z, .shore')]:
+    for path,token in [('data/johto_header_descriptors.asm','dw JohtoIndigoPlateauRuntimeHeader384B'),('data/johto_pilot_source_resources.asm','dw JohtoIndigoPlateauBlocks384B'),('data/johto_pilot_runtime_assets.asm','dw JohtoIndigoPlateauBlocks384B'),('engine/johto_land_collision_gateway.asm','callab JohtoIndigoPlateauLandState384C'),('data/tileset_headers.asm','tileset JohtoIndigoPlateauMetatiles384B, JohtoIndigoPlateauGFX384B'),('engine/overworld/clear_variables.asm','cp JOHTO_INDIGO_PLATEAU\n    jr z, .resetLeague384H'),('engine/fly_town_map_helpers.asm','db 45 ; slot94 Indigo Plateau'),('engine/johto_violet_field_skills.asm','cp JOHTO_INDIGO_PLATEAU\n    jp z, .shore')]:
         assert token in (ROOT/path).read_text(),path
     assert 'db MUSIC_GBP_GSC_INDIGO_PLATEAU ; slot94 Indigo Plateau lobby' in (ROOT/'engine/menu/options_menu.asm').read_text()
     assert 'INCLUDE "data/johto_indigo_plateau_stage/pokecenter.gold_palette_map.asm"' in (ROOT/'color/data/map_palette_assignments.asm').read_text()
-    check_route_policy((ROOT/'data/johto_route23_stage/REF383E_runtime.asm').read_text())
+    check_route_policy((ROOT/'data/johto_route23_stage/route23_runtime.asm').read_text())
     # Closed stairs are real original object ordinals but have neither a live
     # route nor a permitted movement edge. Both lanes remain individually usable.
     m=(ROOT/STAGE/(NAME+'.runtime_move_masks.bin')).read_bytes()
@@ -70,7 +70,7 @@ def test_live_lobby():
 
 @pytest.mark.parametrize('old,new',[('cp PLAYER_DIR_UP','cp PLAYER_DIR_DOWN'),('ld e, D_DOWN','ld e, D_UP'),('cp 9\n    jr z, .door','cp 8\n    jr z, .door'),('Route23.lobby_candidate_move_masks.bin','Route23.move_masks.bin')])
 def test_route_policy_rejects_faults(old,new):
-    t=(ROOT/'data/johto_route23_stage/REF383E_runtime.asm').read_text();assert old in t
+    t=(ROOT/'data/johto_route23_stage/route23_runtime.asm').read_text();assert old in t
     # Replace in exact mode section for direction (land contains another UP check).
     if old=='cp PLAYER_DIR_UP':
         start=t.index('JohtoRoute23Mode383E::');t=t[:start]+t[start:].replace(old,new,1)

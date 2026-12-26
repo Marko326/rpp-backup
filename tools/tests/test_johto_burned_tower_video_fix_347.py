@@ -37,11 +37,11 @@ class TestBurnedTower347Video(unittest.TestCase):
  def test_ref348_1f_open_pits_without_changing_exit_carpet_semantics(self):
   # REF-347 had two closed exit carpets; REF-348 legitimately opened 11 PITs
   # and one ladder.  The earlier "B1F must be absent" expectation is obsolete.
-  rt=source('data/johto_burned_tower/REF347_1f_runtime.asm')
+  rt=source('data/johto_burned_tower/burned_tower_1f_runtime.asm')
   self.assertIn('db 14 ; Gold order: two DOWN carpets, eleven PITs, one lower ladder',rt)
   self.assertIn('cp 4 ; Gold WARP_CARPET_DOWN, directional exit',rt)
   self.assertIn('dw JohtoBurnedTowerB1FRuntimeHeader',source('data/johto_header_descriptors.asm'))
-  b1f=source('data/johto_burned_tower/REF348_b1f_runtime.asm')
+  b1f=source('data/johto_burned_tower/burned_tower_b1f_runtime.asm')
   self.assertIn('db 6 ; five arrival-only landing points',b1f)
   self.assertIn('JohtoBurnedTowerMaybeFallWarp::',b1f)
 if __name__=='__main__':unittest.main()

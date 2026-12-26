@@ -107,18 +107,18 @@ def audit(project: Path, gold_root: Path, reference_root: Path,
         constants=txt('constants/region_map_constants.asm'); fixed=txt('constants/johto_fixed_map_ids.asm')
         version=txt('data/game_version.asm'); slots=txt('data/johto_stable_id_slots.asm')
         source=txt('data/johto_pilot_source_resources.asm'); assets=txt('data/johto_pilot_runtime_assets.asm')
-        headers=txt('data/johto_header_descriptors.asm'); east=txt('data/johto_east_runtime_300.asm')
+        headers=txt('data/johto_header_descriptors.asm'); east=txt('data/johto_east_runtime.asm')
         runtime=txt('engine/johto_pilot_runtime.asm'); surf=txt('engine/johto_violet_field_skills.asm')
-        land=txt('engine/johto_land_collision_gateway_272.asm'); ledges=txt('engine/overworld/ledges.asm')
+        land=txt('engine/johto_land_collision_gateway.asm'); ledges=txt('engine/overworld/ledges.asm')
         town=txt('engine/fly_town_map_helpers.asm'); names=txt('engine/overworld/map_name_sign.asm')
         fly=txt('engine/johto_pilot_fly_map.asm'); music=txt('engine/menu/options_menu.asm')
-        roof=txt('engine/johto_south_roofs_269.asm'); pal=txt('color/loadpalettes.asm')
-        home=txt('home/overworld.asm'); relief=txt('home/rom0_relief_349.asm'); main=txt('main.asm')
+        roof=txt('engine/johto_south_roofs.asm'); pal=txt('color/loadpalettes.asm')
+        home=txt('home/overworld.asm'); relief=txt('home/rom0_relief.asm'); main=txt('main.asm')
 
         ck('version_ref304_unified', 'db "REF-312@"' in version and 'TEST-' not in version)
         ck('active_39', re.search(r'(?m)^DEF NUM_JOHTO_ACTIVE_MAPS EQU 39$',constants) is not None)
         ck('bank53_isolated', 'SECTION "Johto East Runtime 300", ROMX, BANK[$53]' in main and
-           'INCLUDE "data/johto_east_runtime_300.asm"' in main)
+           'INCLUDE "data/johto_east_runtime.asm"' in main)
         ck('post_block_border_hook', 'callab PatchJohtoBordersAfterBlockLoad300' in home)
         bike=relief.split('IsBikeRidingAllowed::',1)[1].split('\n.legacyBike\n',1)[0]
         bike_ids=('JOHTO_ROUTE31_VIOLET_GATE_LOCAL_ID','JOHTO_ROUTE_32_RUINS_OF_ALPH_GATE_LOCAL_ID',
@@ -302,40 +302,40 @@ def audit(project: Path, gold_root: Path, reference_root: Path,
 
 
 def fault_tests(root,gold,ref):
-    base=(Path(root)/'data/johto_east_runtime_300.asm').read_text()
+    base=(Path(root)/'data/johto_east_runtime.asm').read_text()
     runtime=(Path(root)/'engine/johto_pilot_runtime.asm').read_text()
     role=(Path(root)/'maps/johto_pilot/Route42.roles.bin').read_bytes()
     faults={}
     bad=base.replace('    cp 9\n    jr c, .closed\n','',1)
-    faults['seam_y8_open_rejected']=audit(root,gold,ref,{'data/johto_east_runtime_300.asm':bad})['status']=='FAIL'
+    faults['seam_y8_open_rejected']=audit(root,gold,ref,{'data/johto_east_runtime.asm':bad})['status']=='FAIL'
     b=bytearray(role); b[0]^=1
     faults['role_grid_drift_rejected']=audit(root,gold,ref,byte_overrides={'maps/johto_pilot/Route42.roles.bin':bytes(b)})['status']=='FAIL'
     badrt=runtime.replace(WARP_ROWS[-1]+'\n','',1)
     faults['missing_reciprocal_gate_warp_rejected']=audit(root,gold,ref,{'engine/johto_pilot_runtime.asm':badrt})['status']=='FAIL'
-    bike_path=root/'home/rom0_relief_349.asm'; bike=bike_path.read_text(encoding='utf8')
+    bike_path=root/'home/rom0_relief.asm'; bike=bike_path.read_text(encoding='utf8')
     bike_bad=bike.replace('cp JOHTO_ROUTE_42_ECRUTEAK_GATE_LOCAL_ID\n\tjr z, .allowed',
                           'cp JOHTO_ROUTE_42_ECRUTEAK_GATE_LOCAL_ID\n\tjr nz, .allowed',1)
-    faults['east_gate_bike_allowance_required']=bike_bad!=bike and audit(root,gold,ref,{'home/rom0_relief_349.asm':bike_bad})['status']=='FAIL'
+    faults['east_gate_bike_allowance_required']=bike_bad!=bike and audit(root,gold,ref,{'home/rom0_relief.asm':bike_bad})['status']=='FAIL'
     bad_portal=base.replace('    cp 35\n    ret nz\n    ld a, [wYCoord]\n    cp 26',
                             '    cp 34\n    ret nz\n    ld a, [wYCoord]\n    cp 26',1)
-    faults['ecruteak_east_collision_exit_required']=bad_portal!=base and audit(root,gold,ref,{'data/johto_east_runtime_300.asm':bad_portal})['status']=='FAIL'
+    faults['ecruteak_east_collision_exit_required']=bad_portal!=base and audit(root,gold,ref,{'data/johto_east_runtime.asm':bad_portal})['status']=='FAIL'
     bad_dispatch=runtime.replace('cp JOHTO_ECRUTEAK_CITY_LOCAL_ID\n    jr z, .bothPortalDispatch',
                                  'cp JOHTO_ECRUTEAK_CITY_LOCAL_ID\n    jr z, .westPortalDispatch',1)
     faults['ecruteak_both_portals_dispatch_required']=bad_dispatch!=runtime and audit(root,gold,ref,{'engine/johto_pilot_runtime.asm':bad_dispatch})['status']=='FAIL'
     bad_gate=base.replace('    cp 8\n    jr z, .yes\n    ret\n.gateBeforeLeft',
                           '    cp 7\n    jr z, .yes\n    ret\n.gateBeforeLeft',1)
-    faults['east_gate_right_carpet_approach_required']=bad_gate!=base and audit(root,gold,ref,{'data/johto_east_runtime_300.asm':bad_gate})['status']=='FAIL'
+    faults['east_gate_right_carpet_approach_required']=bad_gate!=base and audit(root,gold,ref,{'data/johto_east_runtime.asm':bad_gate})['status']=='FAIL'
     bad_lane=base.replace('    call JohtoGateHorizontalCarpetInbound303\n    ret c\n', '', 1)
-    faults['east_gate_inbound_handler_required']=bad_lane!=base and audit(root,gold,ref,{'data/johto_east_runtime_300.asm':bad_lane})['status']=='FAIL'
+    faults['east_gate_inbound_handler_required']=bad_lane!=base and audit(root,gold,ref,{'data/johto_east_runtime.asm':bad_lane})['status']=='FAIL'
     bad_profile=base.replace('db JOHTO_ROUTE_42_ECRUTEAK_GATE_LOCAL_ID, 0, 9, 4, 5',
                              'db JOHTO_ROUTE_42_ECRUTEAK_GATE_LOCAL_ID, 0, 8, 4, 5',1)
-    faults['east_gate_profile_exact']=bad_profile!=base and audit(root,gold,ref,{'data/johto_east_runtime_300.asm':bad_profile})['status']=='FAIL'
+    faults['east_gate_profile_exact']=bad_profile!=base and audit(root,gold,ref,{'data/johto_east_runtime.asm':bad_profile})['status']=='FAIL'
     bad_preview=base.replace('db $71, $71, $71, $69, $01, $78, $05, $05, $6a, $71',
                              'db $70, $71, $71, $69, $01, $78, $05, $05, $6a, $71',1)
-    faults['mahogany_preview_gold_byte_drift_rejected']=bad_preview!=base and audit(root,gold,ref,{'data/johto_east_runtime_300.asm':bad_preview})['status']=='FAIL'
+    faults['mahogany_preview_gold_byte_drift_rejected']=bad_preview!=base and audit(root,gold,ref,{'data/johto_east_runtime.asm':bad_preview})['status']=='FAIL'
     bad_preview_order=base.replace('    ld de, .row0\n    ld hl, wOverworldMap + MAP_BORDER',
                                    '    ld de, .row1\n    ld hl, wOverworldMap + MAP_BORDER',1)
-    faults['mahogany_preview_wrong_source_row_rejected']=bad_preview_order!=base and audit(root,gold,ref,{'data/johto_east_runtime_300.asm':bad_preview_order})['status']=='FAIL'
+    faults['mahogany_preview_wrong_source_row_rejected']=bad_preview_order!=base and audit(root,gold,ref,{'data/johto_east_runtime.asm':bad_preview_order})['status']=='FAIL'
     preview_start='PatchJohtoMahoganyNorthBorder300::'
     preview_end='PatchJohtoBordersAfterBlockLoad300::'
     before_preview,preview_tail=base.split(preview_start,1)
@@ -343,7 +343,7 @@ def fault_tests(root,gold,ref):
     bad_preview_body=preview_body.replace('    ld b, JOHTO_MAHOGANY_TOWN_WIDTH',
                                           '    ld b, JOHTO_MAHOGANY_TOWN_WIDTH - 1',1)
     bad_preview_width=before_preview+preview_start+bad_preview_body+preview_end+after_preview
-    faults['mahogany_preview_wrong_copy_width_rejected']=bad_preview_body!=preview_body and audit(root,gold,ref,{'data/johto_east_runtime_300.asm':bad_preview_width})['status']=='FAIL'
+    faults['mahogany_preview_wrong_copy_width_rejected']=bad_preview_body!=preview_body and audit(root,gold,ref,{'data/johto_east_runtime.asm':bad_preview_width})['status']=='FAIL'
     return faults
 
 

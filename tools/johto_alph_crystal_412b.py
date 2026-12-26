@@ -108,7 +108,7 @@ def audit(root=ROOT,reference=None):
         require(f'johto_map_profile 0, 8, MUSIC_DUNGEON2, 0 ; slot{232+i} {m["symbol"]}' in pilot,'map profile '+s)
         sign_target = '.johtoAlphWord413G' if s.endswith('_WORD_ROOM_LOCAL_ID') else '.johtoAlphItem413G'
         require(f'cp {s}\n    jp z, {sign_target}' in read('engine/overworld/map_name_sign.asm'),'sign dispatch '+s)
-    require('callab JohtoCenterOrAlphLand413' in read('engine/johto_land_collision_gateway_272.asm') and 'callab JohtoAlphHiddenLand412B' in read('data/johto_pokecenter_2f_stage/runtime.asm'),'collision gateway missing')
+    require('callab JohtoCenterOrAlphLand413' in read('engine/johto_land_collision_gateway.asm') and 'callab JohtoAlphHiddenLand412B' in read('data/johto_pokecenter_2f_stage/runtime.asm'),'collision gateway missing')
     require('cp JOHTO_ALPH_ITEM_ROOM\n    jr nc, .afterSea376D' in read('color/vblank.asm'),'animation isolation missing')
     cpu=parse_land(root,maps);cases=0
     for m in maps:

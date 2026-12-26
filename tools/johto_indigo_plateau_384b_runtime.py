@@ -13,7 +13,7 @@ from johto_route26_381b_runtime import body, instructions
 from johto_warp_field_entry_gate import active_ids, registered_routes
 
 ROOT=Path(__file__).resolve().parents[1]
-RUNTIME=STAGE/'REF384B_runtime.asm'
+RUNTIME=STAGE/'indigo_plateau_runtime.asm'
 LOBBY='JOHTO_INDIGO_PLATEAU_POKECENTER_1F_LOCAL_ID'
 ROUTE='JOHTO_ROUTE_23_LOCAL_ID'
 DIRECTIONS=((1,1,0),(2,-1,0),(4,0,1),(8,0,-1))
@@ -175,7 +175,7 @@ ASSERT JohtoIndigoPlateauCandidateEnd384B - JohtoIndigoPlateauCandidateStart384B
     routes=registered_routes((root/'engine/johto_pilot_runtime.asm').read_text())
     require(len(routes)==835,'live Warp count changed')
     # Only the reviewed public files may reference the private resource labels.
-    allowed={'data/johto_header_descriptors.asm','data/johto_pilot_runtime_assets.asm','data/johto_pilot_source_resources.asm','data/tileset_headers.asm','engine/johto_pilot_runtime.asm','engine/johto_land_collision_gateway_272.asm'}
+    allowed={'data/johto_header_descriptors.asm','data/johto_pilot_runtime_assets.asm','data/johto_pilot_source_resources.asm','data/tileset_headers.asm','engine/johto_pilot_runtime.asm','engine/johto_land_collision_gateway.asm'}
     symbol=re.compile(r'\b(?:JohtoIndigoPlateau\w*384B|JohtoRoute23Lobby\w*384B|JOHTO_INDIGO_PLATEAU_CANDIDATE_TILESET_384B)\b')
     for path in root.rglob('*.asm'):
         if path in (root/RUNTIME,root/'main.asm') or STAGE in path.relative_to(root).parents or str(path.relative_to(root)) in allowed:

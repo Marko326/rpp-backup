@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HOME = (ROOT / "home.asm").read_text()
 OVERWORLD = (ROOT / "home/overworld.asm").read_text()
-RELIEF = (ROOT / "home/rom0_relief_349.asm").read_text()
+RELIEF = (ROOT / "home/rom0_relief.asm").read_text()
 
 HELPERS = (
     "CheckIfInOutsideMap",

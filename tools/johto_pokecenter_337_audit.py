@@ -34,12 +34,12 @@ def audit(root: Path) -> dict:
     def src(rel):
         return '\n'.join(line.partition(';')[0] for line in read(rel).splitlines())
     try:
-        anim = src('engine/johto_gold_healing_machine_337.asm')
+        anim = src('engine/johto_gold_healing_machine.asm')
         main = src('main.asm')
         nurse = src('engine/overworld/pokecenter.asm')
         original = src('engine/overworld/healing_machine.asm')
         runtime = src('engine/johto_pilot_runtime.asm')
-        land = src('engine/johto_land_collision_gateway_272.asm')
+        land = src('engine/johto_land_collision_gateway.asm')
         town = src('engine/town_map.asm')
         fly = src('engine/johto_pilot_fly_map.asm')
         version = read('data/game_version.asm')
@@ -49,7 +49,7 @@ def audit(root: Path) -> dict:
            png.startswith(b'\x89PNG\r\n\x1a\n') and
            struct.unpack('>II', png[16:24]) == (8, 16))
         ck('gold_machine_floating_romx_not_rom0',
-           'SECTION "Johto Gold Healing Machine 337", ROMX\nINCLUDE "engine/johto_gold_healing_machine_337.asm"' in main and
+           'SECTION "Johto Gold Healing Machine 337", ROMX\nINCLUDE "engine/johto_gold_healing_machine.asm"' in main and
            'SECTION "Johto Gold Healing Machine 337", ROM0' not in main)
         ck('kanto_healing_machine_stays_independent',
            'AnimateHealingMachine:' in original and

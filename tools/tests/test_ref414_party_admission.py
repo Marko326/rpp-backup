@@ -4,12 +4,16 @@ from test_ref414_creation import model, fixture, MON, CATALOG
 from test_ref414_battle_identity import append_source, PAGES
 from test_ref414_dex_metadata_live import make_cpu as dex_cpu, OWN, SEEN, EXTRA, IE, SVBK, IDENT
 from ref414_species_native_audit import roster, memory
+from test_ref416_johto_construction import CHARS
 
 ROOT = Path(__file__).resolve().parents[2]
-CODE = (ROOT/'engine/species_party_admission_414r.asm').read_text()
+CODE = (ROOT/'engine/species_party_admission.asm').read_text()
 PARTY, FLAGS, OT, NICKS, PLAYER_NAME, NAMEBUF = 0x2000,0x3000,0x2200,0x2250,0x2400,0x2500
 BATTLE, LINK, BANK = 0xc500,0xc501,0xff70
-NAMES = (bytes(range(0x80,0x88))+b'\x50', bytes(range(0x90,0x99))+b'\x50')
+# 416R unified the name reader; both the historical sample pointer and the
+# shared directory now describe the same default name. Keep the old-name
+# fixture consistent with what the real shared reader actually publishes.
+NAMES = tuple(bytes(CHARS[ch] for ch in name) for name in ('Snubbull@','Granbull@'))
 
 
 def party_cpu():
@@ -18,9 +22,11 @@ def party_cpu():
         'wPartyMons':PARTY+8,'wExtendedPartyMoveFlags':FLAGS,'wPartyMonOT':OT,
         'wPartyMonNicks':NICKS,'wPlayerName':PLAYER_NAME,'wcd6d':NAMEBUF,
         'NAME_LENGTH':11,'wIsInBattle':BATTLE,'wLinkState':LINK,'rSVBK':BANK})
-    display = (ROOT/'engine/species_battle_display_414p.asm').read_text().split('GetEnemyBattleName414P::')[0]
+    display = (ROOT/'engine/species_battle_display.asm').read_text().split('GetEnemyBattleName414P::')[0]
     append_source(cpu,display.replace('"@"','$50'))
     append_source(cpu,CODE)
+    from test_ref416_johto_construction import attach_directory
+    attach_directory(cpu)
     return cpu
 
 
@@ -35,6 +41,8 @@ def party_mem(pairs):
         addr=0x5900+16*i
         mem.update(memory(addr,name))
         mem.update(memory(CATALOG+14*i+4,addr.to_bytes(2,'little')))
+    from test_ref416_johto_construction import directory_memory
+    mem.update(directory_memory()[0])
     return mem
 
 
@@ -80,7 +88,7 @@ def test_original_enemy_seen_uses_correct_page_and_preserves_low_form_route():
     cpu=dex_cpu();enemy=0xcfd8;form_log=0xc502
     cpu.vals.update({'wBattleSpeciesPages414O':PAGES,'wEnemyMonSpecies2':enemy,
         'wIsInBattle':BATTLE,'LOW(STAGED_SNUBBULL_414J)':1,'LOW(STAGED_GRANBULL_414J)':2,'formLog':form_log})
-    storage=(ROOT/'engine/species_high_snapshot_414m.asm').read_text().split('ResolveStorageSpeciesIdentity414M::',1)[1].split('; HL=structurally',1)[0]
+    storage=(ROOT/'engine/species_high_snapshot.asm').read_text().split('ResolveStorageSpeciesIdentity414M::',1)[1].split('; HL=structurally',1)[0]
     append_source(cpu,'ResolveStorageSpeciesIdentity414M::'+storage)
     append_source(cpu,'MarkOriginalEnemySeen414R::'+CODE.split('MarkOriginalEnemySeen414R::',1)[1])
     append_source(cpu,'RegionalDexMarkBattleEnemySeen::\n    ld a,1\n    ld [formLog],a\n    ret\n')
@@ -109,7 +117,7 @@ def test_original_enemy_seen_uses_correct_page_and_preserves_low_form_route():
 
 
 def test_preview_guard_covers_all_map_writers_and_restores_mode():
-    k=(ROOT/'engine/species_native_catalog_414k.asm').read_text();v=(ROOT/'color/vblank.asm').read_text()
+    k=(ROOT/'engine/species_native_catalog.asm').read_text();v=(ROOT/'color/vblank.asm').read_text()
     scope=k.split('StagedDexSelectShortcut414K::',1)[1].split('ShowStagedDexPreview414K::',1)[0].split('\n.preview\n',1)[1]
     assert scope.index('ld [wStagedPreviewOwnsVram414R],a')<scope.index('call ShowStagedDexPreview414K')<scope.index('pop af')<scope.rindex('ld [wStagedPreviewOwnsVram414R],a')
     assert 'ld [hTilesetType],a' in scope and scope.count('ld [hTilesetType],a')==2
@@ -130,5 +138,5 @@ def test_native_header_picture_bank_branch_and_real_seen_hook():
     assert 'callba MarkOriginalEnemySeen414R' in core and 'callba LegacyDexSeenSet414H' not in core
     # No call site exposes the append before save, PC, and all consumers are ready.
     for f in ROOT.rglob('*.asm'):
-        if f.name=='species_party_admission_414r.asm': continue
+        if f.name=='species_party_admission.asm': continue
         assert 'TryAppendStagedPartyMon414R' not in f.read_text(),f

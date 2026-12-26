@@ -27,7 +27,7 @@ def audit(root: Path) -> list[str]:
     errors=[]
     test=lambda cond,why: errors.append(why) if not cond else None
     runner=get('engine/johto_pilot_runtime.asm')
-    helper=get('engine/johto_escape_374g.asm')
+    helper=get('engine/johto_escape.asm')
     macros=get('macros/asm_macros.asm')
     bankswitch=get('home.asm')
     item=get('engine/items/items.asm')

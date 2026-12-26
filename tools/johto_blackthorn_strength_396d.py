@@ -69,7 +69,7 @@ def solve_drop(grid,start,initial,target,lower):
     return None
 
 def audit(root=ROOT,reference=None):
-    root=Path(root);st=root/STAGE;rt=(st/'runtime.asm').read_text();asm=(st/'blackthorn_strength_396d.asm').read_text()
+    root=Path(root);st=root/STAGE;rt=(st/'runtime.asm').read_text();asm=(st/'blackthorn_strength.asm').read_text()
     # Bind all six real sprites to source coordinates, stable IDs and the script.
     obj=rt.split('JohtoBlackthornGym2FRuntimeObjects::',1)[1].split('JohtoBlackthornGym2FRuntimeRoles::',1)[0]
     got=tuple((int(x),int(y),int(i,16)) for x,y,i in re.findall(r'object SPRITE_BOULDER, (\d+), (\d+), STAY, BOULDER_MOVEMENT_BYTE_2, \$([0-9a-f]+)',obj))

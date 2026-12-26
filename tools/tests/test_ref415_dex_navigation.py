@@ -35,7 +35,7 @@ def test_adjacent_seen_does_not_use_owned_or_unregistered_bits():
 
 def test_stock_and_native_detail_share_frame_without_species_lookup():
     menu=(ROOT/'engine/menu/pokedex.asm').read_text()
-    high=(ROOT/'engine/species_capture_dex_415h.asm').read_text()
+    high=(ROOT/'engine/species_capture_dex.asm').read_text()
     frame=menu.split('DrawPokedexDataFrame415W::',1)[1].split('HeightWeightText:',1)[0]
     assert menu.count('call DrawPokedexDataFrame415W')==1
     assert high.count('callba DrawPokedexDataFrame415W')==1

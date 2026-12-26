@@ -16,7 +16,7 @@ except ImportError:
     from tools.johto_audit_phase import approved_phase
 from pathlib import Path
 
-WEST = 'data/johto_west_runtime_297.asm'
+WEST = 'data/johto_west_runtime.asm'
 RUNTIME = 'engine/johto_pilot_runtime.asm'
 SOURCE = 'data/johto_pilot_source_resources.asm'
 
@@ -96,7 +96,7 @@ def audit(root: Path, gold_root: Path | None = None, *,
         ck(f'stable_slot_{stable}', id_values.get(symbol) == stable and len(slot_values) == 256 and slot_values[stable] == slot,
            f'{symbol} -> slot {slot}; table value={slot_values[stable] if len(slot_values) > stable else None}')
 
-    ck('west_runtime_included_once', main.count('INCLUDE "data/johto_west_runtime_297.asm"') == 1,
+    ck('west_runtime_included_once', main.count('INCLUDE "data/johto_west_runtime.asm"') == 1,
        'new runtime file included exactly once')
     for label in ('JohtoRoute38EcruteakGateRuntimeHeader', 'JohtoRoute38RuntimeHeader',
                   'JohtoRoute39RuntimeHeader', 'JohtoOlivineRuntimeHeader'):

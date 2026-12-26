@@ -8,9 +8,9 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 WORLD = (ROOT / 'home/overworld.asm').read_text()
-WATER = (ROOT / 'data/johto_mount_mortar_stage/REF374L_1f_outside_runtime.asm').read_text()
-WHIRL = (ROOT / 'engine/overworld/johto_whirlpool_376a.asm').read_text()
-ICE = (ROOT / 'engine/johto_ice_path_slide_368f.asm').read_text()
+WATER = (ROOT / 'data/johto_mount_mortar_stage/mount_mortar_1f_outside_runtime.asm').read_text()
+WHIRL = (ROOT / 'engine/overworld/johto_whirlpool.asm').read_text()
+ICE = (ROOT / 'engine/johto_ice_path_slide.asm').read_text()
 
 
 def speed(state, b=False, script=False, ledge=False, forest=False, pikachu=False, other_flags=0):

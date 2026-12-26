@@ -100,7 +100,7 @@ def test_gold_b1f_thirty_hops_cross_a_wall_and_land_on_nonwalls():
 def test_pit_11_routes_five_arrivals_ladder_strength_and_fall_cadence():
     # Established REF-348 audit also checks stable Gold source map coordinates.
     assert '11 PIT' in burned_tower_audit(ROOT)
-    below = read('data/johto_burned_tower/REF348_b1f_runtime.asm')
+    below = read('data/johto_burned_tower/burned_tower_b1f_runtime.asm')
     assert check_fall_cadence(below)
     pit = below.split('JohtoBurnedTowerMaybeFallWarp::', 1)[1].split('JohtoEnterMapAnimationDispatcher::', 1)[0]
     assert re.search(r'cp 2\s+ret c\s+cp 13\s+ret nc', pit), 'only 1F PIT slots 2..12 trigger fall'

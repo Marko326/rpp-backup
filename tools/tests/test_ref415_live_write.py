@@ -136,7 +136,7 @@ def native_model(allow_high=False):
     pc=re.sub(r'^(\w+):$',r'\1::',pc,flags=re.M)
     native=(ROOT/'engine/add_mon.asm').read_text().split('_MoveMon:',1)[1]
     native='_MoveMon::'+native
-    day=(ROOT/'engine/species_daycare_414g.asm').read_text().split('DecodePackedDayCareSidecar414G::',1)[0]
+    day=(ROOT/'engine/species_daycare_transfer.asm').read_text().split('DecodePackedDayCareSidecar414G::',1)[0]
     home=(ROOT/'home.asm').read_text()
     skip=home.split('SkipFixedLengthTextEntries::',1)[1].split('; Compare strings',1)[0]
     fill=home.split('FillMemory::',1)[1].split('\n\n',1)[0]
@@ -238,9 +238,9 @@ def test_live_and_saved_routes_wired_without_moving_old_addresses():
     assert sram.index('sSpeciesDexBits414I::')<sram.index('sLiveCurrentBoxMoveFlags415D::')<sram.index('SECTION "Saved Boxes 1"')
     pc=(ROOT/'engine/battle/extended_pc_flags.asm').read_text()
     assert 'sExtendedCurrentBoxMoveFlags' not in pc and 'sSpeciesCurrentBoxHeader414F' not in pc
-    load=(ROOT/'engine/species_high_snapshot_414m.asm').read_text().split('LoadSAV1HighGuard414M::',1)[1].split('SAVCheckSumForLoad414M::',1)[0]
+    load=(ROOT/'engine/species_high_snapshot.asm').read_text().split('LoadSAV1HighGuard414M::',1)[1].split('SAVCheckSumForLoad414M::',1)[0]
     assert load.index('call RejectHighSpeciesMainSave414M')<load.index('call CopyData')<load.index('call RestoreLiveCurrentBoxFlags415D')
-    save=(ROOT/'engine/species_box_persistence_415b.asm').read_text().split('SaveCurrentBoxNative415B::',1)[1].split('IsHighStoredBoxAt415B::',1)[0]
+    save=(ROOT/'engine/species_box_persistence.asm').read_text().split('SaveCurrentBoxNative415B::',1)[1].split('IsHighStoredBoxAt415B::',1)[0]
     assert save.index('call BeginLiveCurrentBoxSnapshot415D')<save.index('call CopyData')<save.index('ld [sMainDataCheckSum],a')<save.index('call PublishLiveCurrentBoxSnapshot415D')
-    assert 'jpba BeginLiveCurrentBoxSnapshot415D' in (ROOT/'engine/species_box_save_hooks_414f.asm').read_text()
-    assert 'jr nz, .invalid' in (ROOT/'engine/species_identity_414a.asm').read_text().split('ResolveRegisteredSpeciesIdentity414A::',1)[1]
+    assert 'jpba BeginLiveCurrentBoxSnapshot415D' in (ROOT/'engine/species_box_save_hooks.asm').read_text()
+    assert 'jr nz, .invalid' in (ROOT/'engine/species_identity.asm').read_text().split('ResolveRegisteredSpeciesIdentity414A::',1)[1]

@@ -75,7 +75,7 @@ def test_guard_must_still_use_2_cell_delta():
 
 
 def test_wrapper_cannot_disconnect_ice_input():
-    broken('engine/johto_ice_path_slide_368f.asm',
+    broken('engine/johto_ice_path_slide.asm',
            '    call JohtoIcePathInjectSlideInput368F',
            '    nop ; call JohtoIcePathInjectSlideInput368F',
            'slide handoff/injection')

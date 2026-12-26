@@ -8,7 +8,7 @@ def test_live_palette_family():
 
 def test_shared_graphics_do_not_select_shared_environment():
     ids,_,ts,_=roster(ROOT)
-    src=(ROOT/'color/johto_bg_family_393b.asm').read_text()
+    src=(ROOT/'color/johto_bg_family.asm').read_text()
     research=ids['JOHTO_RUINS_OF_ALPH_RESEARCH_CENTER_LOCAL_ID']
     assert select_row(src,ids,ts,'JOHTO_ALPH_FACILITY',research)=='JOHTO_GATE'
     assert select_row(src,ids,ts,'JOHTO_ALPH_FACILITY',research,region=0)=='JOHTO_ALPH_FACILITY'

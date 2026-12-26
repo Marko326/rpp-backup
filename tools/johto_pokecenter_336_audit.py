@@ -24,7 +24,7 @@ def audit(root):
         ptr=read('data/warp_tile_ids.asm')
         room=read('engine/johto_shared_pokecenter.asm')
         runtime=read('engine/johto_pilot_runtime.asm')
-        gate=read('data/johto_vertical_gate_runtime_314.asm')
+        gate=read('data/johto_vertical_gate_runtime.asm')
         home=read('home/overworld.asm')
         warp=read('engine/johto_pilot_warp_tiles.asm')
         flyhelpers=read('engine/fly_town_map_helpers.asm')

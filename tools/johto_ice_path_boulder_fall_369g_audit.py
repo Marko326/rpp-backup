@@ -12,7 +12,7 @@ try:
 except ImportError:
     from rpp_version import version_at_least
 
-B1 = 'data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm'
+B1 = 'data/johto_ice_path_stage/ice_path_b1f_runtime.asm'
 GOLD_PITS = [(11, 2), (4, 7), (5, 12), (12, 13)]
 
 def audit(root: Path, overrides: dict[str, str] | None = None) -> list[str]:

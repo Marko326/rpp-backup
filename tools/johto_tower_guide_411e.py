@@ -70,7 +70,7 @@ def audit_init(code):
 
 def audit_bike(root, relief=None):
     root=Path(root)
-    text=relief if relief is not None else (root/'home/rom0_relief_349.asm').read_text()
+    text=relief if relief is not None else (root/'home/rom0_relief.asm').read_text()
     code=text.split('IsBikeRidingAllowed::',1)[1].split('\n.legacyBike\n',1)[0]
     seq=instructions(code)
     assert seq[:7]==['ld a, [wCurMap]','cp JOHTO_RUNTIME_MAP_HANDLE','jp nz, .legacyBike','ld a, [wCurRegion]','dec a','jp nz, .legacyBike','ld a, [wCurLocalMapID]']

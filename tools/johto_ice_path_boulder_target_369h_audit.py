@@ -11,7 +11,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-B1 = 'data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm'
+B1 = 'data/johto_ice_path_stage/ice_path_b1f_runtime.asm'
 PLAYER = 'engine/overworld/player_state.asm'
 ROLES = 'data/johto_ice_path_stage/IcePathB1F.roles.bin'
 WIDTH, HEIGHT = 20, 36

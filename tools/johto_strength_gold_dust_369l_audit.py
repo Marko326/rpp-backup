@@ -10,7 +10,7 @@ import struct
 
 PUSH='engine/overworld/push_boulder.asm'
 OAM='engine/overworld/oam.asm'
-GOLD='engine/overworld/johto_gold_strength_dust_369l.asm'
+GOLD='engine/overworld/johto_gold_strength_dust.asm'
 WRAM='wram.asm'
 MAIN='main.asm'
 ART='gfx/overworld/johto_gold_boulder_dust.png'

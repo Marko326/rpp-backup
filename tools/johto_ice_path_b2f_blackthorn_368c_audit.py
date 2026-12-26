@@ -12,7 +12,7 @@ import re
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-ROOTFILE = 'data/johto_ice_path_stage/ice_path_b2f_blackthorn_runtime_368c.asm'
+ROOTFILE = 'data/johto_ice_path_stage/ice_path_b2f_blackthorn_runtime.asm'
 ROLES = 'data/johto_ice_path_stage/IcePathB2FBlackthornSide.roles.bin'
 GOLD = 'maps/johto_ice_path_stage/IcePathB2FBlackthornSide.gold.blk'
 BLOCK = 'maps/johto_ice_path_stage/IcePathB2FBlackthornSide.runtime.blk'
@@ -91,14 +91,14 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
        'jp .ruinsCoordinateHopLookup' in ledges and
        'jp .scan' in ledges,
        'B2F directional ledge dispatch / forced hop-landing guard missing')
-    gateway=code('engine/johto_land_collision_gateway_272.asm')
+    gateway=code('engine/johto_land_collision_gateway.asm')
     ck('callab HandleLedges' in gateway.split('.icePathB2FBlackthorn',1)[-1].split('.darkCave',1)[0] and
        'callab JohtoIcePathB2FBlackthornLandDecision368C' in gateway,
        'B2F Blackthorn ledge + collision native public dispatch missing')
-    ck('callab JohtoIcePathB2FBlackthornBikeFloorAllowed368C' in code('home/rom0_relief_349.asm'),
+    ck('callab JohtoIcePathB2FBlackthornBikeFloorAllowed368C' in code('home/rom0_relief.asm'),
        'B2F Blackthorn bike public dispatch missing')
-    ck('db 27, 11, 0, JOHTO_REGISTERED_WARP_SELECTOR' in code('data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm') and
-       'db 5, 15, 1, JOHTO_REGISTERED_WARP_SELECTOR' in code('data/johto_ice_path_stage/ice_path_b3f_runtime_368b.asm'),
+    ck('db 27, 11, 0, JOHTO_REGISTERED_WARP_SELECTOR' in code('data/johto_ice_path_stage/ice_path_b1f_runtime.asm') and
+       'db 5, 15, 1, JOHTO_REGISTERED_WARP_SELECTOR' in code('data/johto_ice_path_stage/ice_path_b3f_runtime.asm'),
        'B2F Blackthorn B1F #8 (11,27)/B3F predecessor stairs not live')
     pilot=code(ROUTE)
     ck('cp JOHTO_ICE_PATH_B2F_BLACKTHORN_SIDE_LOCAL_ID ; Gold LADDER arrival stands still' in pilot and
@@ -108,7 +108,7 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
     ck('dw JohtoIcePathB2FBlackthornRuntimeHeader368C' in code('data/johto_header_descriptors.asm') and
        'JohtoIcePathB2FBlackthornRuntimeDescriptor::' in code('data/johto_pilot_runtime_assets.asm') and
        'JohtoIcePathB2FBlackthornSourceGoldBlocks368C::' in code('data/johto_pilot_source_resources.asm') and
-       'INCLUDE "data/johto_ice_path_stage/ice_path_b2f_blackthorn_runtime_368c.asm"' in code('main.asm'),
+       'INCLUDE "data/johto_ice_path_stage/ice_path_b2f_blackthorn_runtime.asm"' in code('main.asm'),
        'B2F Blackthorn runtime header/descriptor/source/main registration incomplete')
     ck('DEF NUM_JOHTO_ACTIVE_MAPS EQU 70' in code('constants/region_map_constants.asm') and
        'db 67, 69, 68, 64' in code('data/johto_stable_id_slots.asm'),

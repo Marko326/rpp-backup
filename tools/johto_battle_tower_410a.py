@@ -26,7 +26,7 @@ MAPS=(('Route40','ROUTE_40','johto','Route40',10,18,0x35),
       ('BattleTowerHallway','BATTLE_TOWER_HALLWAY','battle_tower_inside','BattleTowerHallway',11,2,0),
       ('BattleTowerBattleRoom','BATTLE_TOWER_BATTLE_ROOM','battle_tower_inside','BattleTowerBattleRoom',4,4,0))
 INDOOR_NAMES=tuple(r[0] for r in MAPS if r[2]=='battle_tower_inside')
-LIVE=(Path('maps/johto_pilot/Route40.runtime.blk'),Path('maps/johto_pilot/Route40.roles.bin'),Path('data/johto_west_sea_runtime_299.asm'),Path('data/johto_west_runtime_297.asm'),Path('engine/johto_pilot_runtime.asm'),Path('constants/johto_fixed_map_ids.asm'),Path('data/johto_stable_id_slots.asm'),Path('home/overworld.asm'),Path('color/data/map_palette_assignments.asm'),Path('data/tileset_headers.asm'))
+LIVE=(Path('maps/johto_pilot/Route40.runtime.blk'),Path('maps/johto_pilot/Route40.roles.bin'),Path('data/johto_west_sea_runtime.asm'),Path('data/johto_west_runtime.asm'),Path('engine/johto_pilot_runtime.asm'),Path('constants/johto_fixed_map_ids.asm'),Path('data/johto_stable_id_slots.asm'),Path('home/overworld.asm'),Path('color/data/map_palette_assignments.asm'),Path('data/tileset_headers.asm'))
 
 def require(ok,msg):
     if not ok: raise ValueError(msg)

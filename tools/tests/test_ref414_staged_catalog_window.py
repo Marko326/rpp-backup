@@ -8,9 +8,9 @@ sys.path.insert(0,str(ROOT/'tools'))
 from ref414_species_metadata_audit import MetadataCPU
 from ref414_species_identity_audit import SourceCPU, symbols, RESOLVE, hl as source_hl
 
-WINDOW='engine/species_dex_window_414j.asm'
-CATALOG='engine/species_catalog_414j.asm'
-DATA='data/species_catalog_414j.asm'
+WINDOW='engine/species_dex_window.asm'
+CATALOG='engine/species_catalog.asm'
+DATA='data/species_catalog.asm'
 BASE=0x6000
 SCROLL=0xc100
 ROW=0xc101
@@ -112,7 +112,7 @@ def parse_catalog():
 
 def test_real_high_catalog_pointer_queries_and_no_low_alias():
     vals,mem,_=parse_catalog()
-    code=(ROOT/CATALOG).read_text().split('INCLUDE "data/species_catalog_414j.asm"')[0]
+    code=(ROOT/CATALOG).read_text().split('INCLUDE "data/species_catalog.asm"')[0]
     code='\n'.join(x for x in code.splitlines() if not x.startswith('DEF '))
     cpu=MetadataCPU(ROOT,code);cpu.vals.update(vals)
     fields=['Base','Name','Dex','Evo','Cry','Moves']
@@ -152,14 +152,14 @@ def test_reference_data_and_live_gate_remain_distinct():
         plan=json.loads((ROOT/'tools/ref414c_johto_species_plan.json').read_text())
         record=next(x for x in plan['johto'] if x['species']==name.upper())
         assert record['identity']==identity and record['national_dex']==national and record['status']=='proposed_unregistered'
-        cpu=SourceCPU((ROOT/'engine/species_identity_414a.asm').read_text(),symbols(ROOT))
+        cpu=SourceCPU((ROOT/'engine/species_identity.asm').read_text(),symbols(ROOT))
         r,bad=cpu.run(RESOLVE,a=identity&255,c=16)
         assert bad and source_hl(r)==0
     # No stock/active consumer may call the staged catalog by mistake.
     for p in ROOT.rglob('*.asm'):
         if p.relative_to(ROOT).as_posix() in (CATALOG,DATA):continue
         src='\n'.join(x.split(';',1)[0] for x in p.read_text().splitlines())
-        if p.relative_to(ROOT).as_posix() == 'engine/species_native_catalog_414k.asm':
+        if p.relative_to(ROOT).as_posix() == 'engine/species_native_catalog.asm':
             # The explicit read-only TEST preview is the sole newly permitted
             # consumer. Keep the production guard; do not exempt this file.
             src, preview = src.split('IF DEF(BATTLE_TEST_BUILD)',1)
@@ -168,10 +168,10 @@ def test_reference_data_and_live_gate_remain_distinct():
         # 414P explicitly adds only these full-DE consumers; do not exempt
         # an entire production file or allow arbitrary legacy lookups.
         allowed = {
-            'engine/species_create_414p.asm': ['StagedSpeciesEvolutionLocation414J', 'StagedSpeciesNameLocation414J'],
-            'engine/species_battle_display_414p.asm': ['StagedSpeciesNameLocation414J'],
-            'engine/species_battle_consumers_415g.asm': ['StagedSpeciesBaseLocation414J'],
-            'engine/species_evolution_415i.asm': ['StagedSpeciesNameLocation414J'],
+            'engine/species_create.asm': ['StagedSpeciesEvolutionLocation414J', 'StagedSpeciesNameLocation414J'],
+            'engine/species_battle_display.asm': ['StagedSpeciesNameLocation414J'],
+            'engine/species_battle_consumers.asm': ['StagedSpeciesBaseLocation414J'],
+            'engine/species_evolution.asm': ['StagedSpeciesNameLocation414J'],
         }.get(p.relative_to(ROOT).as_posix(), [])
         found = re.findall(r'\b(?:ResolveStagedSpeciesMetadata414J|StagedSpecies\w+Location414J)\b',src)
         assert sorted(found) == sorted(allowed),(p,found)
@@ -179,8 +179,10 @@ def test_reference_data_and_live_gate_remain_distinct():
 
 
 def test_audio_parameter_abi_and_invalid_no_writes():
-    vals,mem,_=parse_catalog();code=(ROOT/CATALOG).read_text().split('INCLUDE "data/species_catalog_414j.asm"')[0]
+    vals,mem,_=parse_catalog();code=(ROOT/CATALOG).read_text().split('INCLUDE "data/species_catalog.asm"')[0]
     cpu=MetadataCPU(ROOT,'\n'.join(x for x in code.splitlines() if not x.startswith('DEF ')));cpu.vals.update(vals)
+    from test_ref416_johto_construction import attach_directory, directory_memory
+    attach_directory(cpu); mem.update(directory_memory()[0])
     cpu.vals.update({'CryPitch':0xba08,'CryEcho':0xba09,'CryLength':0xba0a,'CryLength + 1':0xba0b})
     for identity in list(range(512))+[65535]:
         trace=[];result=cpu.run('LoadStagedSpeciesCryParams414J',de=identity,extra_mem=mem,write_trace=trace)

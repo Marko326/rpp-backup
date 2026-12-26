@@ -5,9 +5,9 @@ from pathlib import Path
 import os,re,json
 import pytest
 ROOT=Path(__file__).resolve().parents[2]
-COMMON='engine/johto_escape_374g.asm'
+COMMON='engine/johto_escape.asm'
 DARK='engine/johto_dark_cave_stage2.asm'
-ICE='engine/johto_ice_path_escape_368d.asm'
+ICE='engine/johto_ice_path_escape.asm'
 # payload label, original map, map constant, entrance x/y, landing x/y, original target
 ROWS=[
 (COMMON,'rocketData391A','MahoganyTown','MAHOGANY_TOWN',11,7,11,8,'MAHOGANY_MART_1F'),

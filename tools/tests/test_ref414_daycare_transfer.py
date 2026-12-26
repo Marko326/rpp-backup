@@ -28,7 +28,7 @@ MOVE_TABLE=0x5000
 
 
 def make_cpu():
-    source=(ROOT/'engine/species_daycare_414g.asm').read_text()
+    source=(ROOT/'engine/species_daycare_transfer.asm').read_text()
     pc=(ROOT/'engine/battle/extended_pc_flags.asm').read_text()
     pc=pc[pc.index('ExtendedPCEnableBank1:'):pc.index('; Current box index')]
     # Parser expects exported global labels; these same-bank routines have ':' labels.
@@ -49,13 +49,13 @@ AddNTimes::
 FarCopyData::
     jp CopyData
 '''
-    high=(ROOT/'engine/species_high_snapshot_414m.asm').read_text()
+    high=(ROOT/'engine/species_high_snapshot.asm').read_text()
     high=high.split('IsHighSpeciesHeader414M::',1)[1].split('; Bank 1 selected;',1)[0]
-    box=(ROOT/'engine/species_box_persistence_415b.asm').read_text()
+    box=(ROOT/'engine/species_box_persistence.asm').read_text()
     detect=box.split('IsHighBoxSidecar415B::',1)[1].split('; HL=flag block.',1)[0]
     current=box.split('IsHighCurrentBox415B::',1)[1].split('; Called in bank 1',1)[0]
     close=box.split('CloseBoxPersistence415B::',1)[1].split('SpeciesBoxPersistenceEnd415B::',1)[0]
-    source += '\nValidateHighBoxSidecar415B::'+box.split('ValidateHighBoxSidecar415B::',1)[1].split('; HL=record, BC=flags.',1)[0]+'\n'+(ROOT/'engine/species_live_write_415d.asm').read_text()
+    source += '\nValidateHighBoxSidecar415B::'+box.split('ValidateHighBoxSidecar415B::',1)[1].split('; HL=record, BC=flags.',1)[0]+'\n'+(ROOT/'engine/species_live_write.asm').read_text()
     source += '\nIsHighSpeciesHeader414M::'+high+'\nIsHighBoxSidecar415B::'+detect+'\nIsHighCurrentBox415B::'+current+'\nCloseBoxPersistence415B::'+close
     cpu=NativeCPU(ROOT,source+'\n'+pc+'\n'+helpers+'\nCopyData::\n'+'.fast\n'+copy+'\nFillMemory::'+fill)
     cpu.vals.update({'NUM_MOVES':4,'PARTY_TO_DAYCARE':3,'DAYCARE_TO_PARTY':2,'PARTY_TO_BOX':1,
@@ -186,7 +186,7 @@ def test_common_move_and_box_remove_dispatch():
     native=(ROOT/'engine/add_mon.asm').read_text().split('_MoveMon:',1)[1]
     assert native.index('.boxFull\n\tscf\n\tret')<native.index('callba FinishNativeMoveMon414G')
     assert native.count('callba FinishNativeMoveMon414G')==1
-    remove=(ROOT/'engine/species_storage_414b.asm').read_text()
+    remove=(ROOT/'engine/species_storage.asm').read_text()
     assert remove.count('call ExtendedPCRemoveBoxFlag')==1
 
 

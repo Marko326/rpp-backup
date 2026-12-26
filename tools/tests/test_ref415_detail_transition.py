@@ -22,7 +22,7 @@ def transition_model(mode, seen):
     cpu.vals.update({'A_BUTTON':1,'D_UP | D_DOWN':0xc0,'wTestKey':KEY,
                      'wTestNext':NEXT,'wTestRoute':ROUTE})
     legacy=(ROOT/'engine/menu/pokedex_info.asm').read_text().split('PokedexData_TryStepSeen::',1)[1]
-    native=(ROOT/'engine/species_capture_dex_415h.asm').read_text().split('NativeDexBrowseInput415Y::',1)[1].split('; Reuse the same interrupt-safe',1)[0]
+    native=(ROOT/'engine/species_capture_dex.asm').read_text().split('NativeDexBrowseInput415Y::',1)[1].split('; Reuse the same interrupt-safe',1)[0]
     far_source(cpu,'PokedexData_TryStepSeen::'+legacy+'\nNativeDexBrowseInput415Y::'+native)
     append_source(cpu,'PokedexData_ReadInternalInput::\n ld a,[wTestKey]\n ld e,a\n ret\n')
     mem.update({KEY:0,ROUTE:0,**word(NEXT,0)})
@@ -78,7 +78,7 @@ def test_native_browse_navigation_and_key_priority():
 
 def test_dispatcher_consumes_mailbox_and_returns_final_identity():
     cpu,mem,_=transition_model('samples',{1,257,258})
-    source=(ROOT/'engine/menu/pokedex_window_415x.asm').read_text().split('ShowNationalDexInfo415Y::',1)[1]
+    source=(ROOT/'engine/menu/pokedex_window.asm').read_text().split('ShowNationalDexInfo415Y::',1)[1]
     far_source(cpu,'ShowNationalDexInfo415Y::'+source)
     # Rendering stubs: queue a single transition on first visit, then exit.
     # Real dispatcher, banking, mailbox, and return identity code execute.
@@ -122,9 +122,9 @@ LoadPokedexTilePatterns::
 
 def test_actual_wiring_keeps_capture_separate():
     menu=(ROOT/'engine/menu/pokedex.asm').read_text()
-    window=(ROOT/'engine/menu/pokedex_window_415x.asm').read_text()
+    window=(ROOT/'engine/menu/pokedex_window.asm').read_text()
     legacy=(ROOT/'engine/menu/pokedex_info.asm').read_text()
-    native=(ROOT/'engine/species_capture_dex_415h.asm').read_text()
+    native=(ROOT/'engine/species_capture_dex.asm').read_text()
     assert 'call ShowNationalDexInfo415Y' in menu
     assert 'callba ReadNationalDexWord415X\n    pop de\n    bit 6,h' in window
     assert 'bit 0,d ; full identity transition queued' in legacy

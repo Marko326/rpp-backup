@@ -78,7 +78,7 @@ def audit(root=ROOT,reference=None):
     rr=registered_routes(pilot); expected={f'MAP_REGION_JOHTO,{sym(r["source"])},{r["ordinal"]},MAP_REGION_JOHTO,{sym(r["target"])}' for r in routes(maps)}
     require(len(rr)==len(set(rr))==835 and {r for r in rr if 'OLIVINE_LIGHTHOUSE' in r}==expected,'routes')
     coll=[tuple(v.strip() for v in r.split(',')) for r in re.findall(r'^\s*tilecoll\s+([^;\n]+)',(stage/'lighthouse.gold_collision.asm').read_text(),re.M)]
-    fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text(); vert=(root/'data/johto_vertical_gate_runtime_314.asm').read_text(); grids={}
+    fixed=(root/'constants/johto_fixed_map_ids.asm').read_text()+'\n'+(root/'constants/region_map_constants.asm').read_text(); vert=(root/'data/johto_vertical_gate_runtime.asm').read_text(); grids={}
     for k,n,i,*_ in MAPS:
         blocks=read_asset(stage/(n+'.gold.blk')); rb=read_asset(stage/(n+'.gold_roles.bin')); require(len(blocks)==90 and len(rb)==360,'dimensions '+n)
         grids[k]=[ROLES[v] for v in rb]; require(grids[k]==[coll[blocks[y//2*10+x//2]][y%2*2+x%2] for y in range(18) for x in range(20)],'collision '+n)

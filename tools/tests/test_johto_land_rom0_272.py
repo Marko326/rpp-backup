@@ -20,7 +20,7 @@ class LandRom0Gateway272(unittest.TestCase):
     def test_instruction_sizer_fails_closed(self):
         with self.assertRaises(ValueError):byte_length('unknown instruction')
     def test_actual_return_codes(self):
-        text=(ROOT/'engine/johto_land_collision_gateway_272.asm').read_text()
+        text=(ROOT/'engine/johto_land_collision_gateway.asm').read_text()
         self.assertIn('ld e, 2',text)
         self.assertIn('ld e, 0',text)
         self.assertIn('callab JohtoSouthSpatialStep',text)

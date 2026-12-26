@@ -15,10 +15,10 @@ MAGIC=b'\xe4\x44'
 
 
 def make_cpu():
-    code=(ROOT/'engine/species_dex_save_414i.asm').read_text()
+    code=(ROOT/'engine/species_dex_save.asm').read_text()
     code='\n'.join(x for x in code.splitlines() if not x.startswith('DEF '))
-    clear=(ROOT/'engine/species_dex_414h.asm').read_text().split('ClearSpeciesDexExtension414H::',1)[1].split('ResetSpeciesAndCurrentBox414H::',1)[0]
-    crc=(ROOT/'engine/species_party_save_414e.asm').read_text().split('UpdateSpeciesSnapshotCRC414E::',1)[1].split('; Bind all native',1)[0]
+    clear=(ROOT/'engine/species_dex.asm').read_text().split('ClearSpeciesDexExtension414H::',1)[1].split('ResetSpeciesAndCurrentBox414H::',1)[0]
+    crc=(ROOT/'engine/species_party_save.asm').read_text().split('UpdateSpeciesSnapshotCRC414E::',1)[1].split('; Bind all native',1)[0]
     cpu=MetadataCPU(ROOT,code+'\nClearSpeciesDexExtension414H::'+clear+'\nUpdateSpeciesSnapshotCRC414E::'+crc)
     cpu.vals.update({'sSpeciesDexHeader414I':HEADER,'sSpeciesDexBits414I':BITS,
         'sPlayerName':PLAYER,'sMainData':MAIN,'sMainData + (wPlayerID - wMainDataStart)':PID,
@@ -112,8 +112,8 @@ def test_cursor_empty_stale_and_valid():
 
 
 def test_native_hook_order_and_no_stack_in_banked_window():
-    s=(ROOT/'engine/species_dex_save_414i.asm').read_text()
-    hooks=(ROOT/'engine/species_party_save_hooks_414e.asm').read_text()
+    s=(ROOT/'engine/species_dex_save.asm').read_text()
+    hooks=(ROOT/'engine/species_party_save_hooks.asm').read_text()
     save=(ROOT/'engine/save.asm').read_text()
     assert 'jpba LoadPartyAndDexSnapshot414I' in hooks and 'jpba CommitPartyAndDexSnapshot414I' in hooks
     assert 'call CommitPartySnapshot415A' in s and 'call CommitDexSnapshot414I' in s

@@ -71,7 +71,7 @@ def audit(root:Path, gold:Path)->dict:
               'Route33 outdoor bike list; ordinary gate not widened')
         check('route33_no_unsafe_global_tiles', get('gfx/tilesets/johto_modern.tilecoll')==b'\xff' and
               'callab JohtoOverworldSouthLandDecision' in text('home/overworld.asm') and
-              'callab JohtoRoute33StepPolicy' in text('engine/johto_land_collision_gateway_272.asm'),
+              'callab JohtoRoute33StepPolicy' in text('engine/johto_land_collision_gateway.asm'),
               'all walkability from exact Gold coordinates, no globally passable wall art')
         check('sealed_unreleased_edges', '.route33ClosedEdge' in asm and
               'JOHTO_UNION_CAVE_B1F_LOCAL_ID' not in rows and 'JOHTO_ROUTE_32_LOCAL_ID, 3' not in rows,

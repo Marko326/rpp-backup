@@ -132,10 +132,10 @@ def test_real_call_sites_and_bank_contract():
     block=main.split('SECTION "bank34",ROMX,BANK[$34]',1)[1].split('\nSECTION ',1)[0]
     assert 'INCLUDE "engine/relearn_common.asm"' in block
     assert 'ASSERT BANK(AppendOrdinaryRelearnCandidate415Q) == BANK(RegionalFormPrepareRelearnableMoveList)' in common
-    for path,call in [('engine/evos_moves.asm','callba'),('engine/regional_forms.asm','call'),('engine/species_relearn_415l.asm','callba')]:
+    for path,call in [('engine/evos_moves.asm','callba'),('engine/regional_forms.asm','call'),('engine/species_relearn.asm','callba')]:
         src=(ROOT/path).read_text()
         assert src.count(call+' AppendOrdinaryRelearnCandidate415Q')==1
-    assert 'jpba FinishOrdinaryRelearnList415Q' in (ROOT/'engine/species_relearn_415l.asm').read_text()
+    assert 'jpba FinishOrdinaryRelearnList415Q' in (ROOT/'engine/species_relearn.asm').read_text()
     assert 'jp FinishOrdinaryRelearnList415Q' in (ROOT/'engine/regional_forms.asm').read_text()
 
 

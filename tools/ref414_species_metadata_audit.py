@@ -8,7 +8,7 @@ import json
 import re
 from ref414_species_storage_audit import CPU
 ROOT=Path(__file__).resolve().parents[1]
-CODE='engine/species_metadata_414c.asm'
+CODE='engine/species_metadata.asm'
 TO='SpeciesToDenseOrdinal414C'
 BACK='DenseOrdinalToSpecies414C'
 BIT='SpeciesDexBitLocation414C'
@@ -87,7 +87,7 @@ def audit(root=ROOT):
     for x in old:assert roster[x['identity']-1]==x['species'] and x['dense_ordinal']==x['identity']
     for x in new:assert x['species'] not in roster and x['dense_ordinal']==x['identity']-(7 if x['identity']>=256 else 0)
     for p in root.rglob('*.asm'):
-        if p in (root/CODE, root/"engine/species_dex_414h.asm", root/"engine/species_native_catalog_414k.asm", root/"engine/species_national_dex_414s.asm"):continue # 414K calls dense-ordinal helper only inside BATTLE_TEST_BUILD preview
+        if p in (root/CODE, root/"engine/species_dex.asm", root/"engine/species_native_catalog.asm", root/"engine/species_national_dex.asm"):continue # 414K calls dense-ordinal helper only inside BATTLE_TEST_BUILD preview
         s='\n'.join(x.split(';',1)[0] for x in p.read_text().splitlines())
         assert not re.search(r'\b(?:'+ '|'.join((TO,BACK,BIT,LOC))+r')\b',s),p
     assert (root/'main.asm').read_text().count('INCLUDE "'+CODE+'"')==1

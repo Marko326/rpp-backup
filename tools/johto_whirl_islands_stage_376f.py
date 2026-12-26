@@ -124,7 +124,17 @@ def audit(root, gold=None, overrides=None):
         for name,label,ver in live_maps:
             record=c['maps']['WHIRL_ISLAND_'+name]; w,h=record['size_blocks']; border=record['border']
             sym='JOHTO_WHIRL_ISLAND_'+name+'_LOCAL_ID'
-            live=read(STAGE/f'REF376{ver}_{name}_runtime.asm').decode()
+            live_files = {
+                'NW': 'northwest_runtime.asm',
+                'NE': 'northeast_runtime.asm',
+                'SW': 'southwest_runtime.asm',
+                'SE': 'southeast_runtime.asm',
+                'CAVE': 'cave_runtime.asm',
+                'B1F': 'b1f_runtime.asm',
+                'B2F': 'b2f_runtime.asm',
+                'LUGIA_CHAMBER': 'lugia_chamber_runtime.asm',
+            }
+            live=read(STAGE/live_files[name]).decode()
             ck(warp_objects(live,f'JohtoWhirl{label}RuntimeObjects376{ver}')==[(a['x'],a['y'],a['target_gold_ordinal']-1) for a in record['warps']],name+' exact Gold ordinal Warp rows')
             ck(f'db {h}, {w}' in live and f'db ${border:02X}' in live and (('db 1 ; Gold physical Strength boulder only; no NPCs/events' in live and 'object SPRITE_BOULDER, 23, 26, STAY, BOULDER_MOVEMENT_BYTE_2, $1' in live) if name=='B1F' else 'db 0 ; no NPCs/events' in live) and 'db 0 ; no items/signs' in live,name+' header/border/event isolation')
             for i,a in enumerate(record['warps']):
@@ -138,7 +148,7 @@ def audit(root, gold=None, overrides=None):
             ck(guard=='ret\n.wall\nld a, 1\nret',name+' open ladders / NE hops')
         ck(set(row for row in routes if 'WHIRL_ISLAND' in row)==expected,'eight-map reciprocal runtime Warp drift')
         ck(len(routes)==len(set(routes)), 'active Warp rows must be unique; full inventory checked by Warp gate')
-        ck(warp_objects(read('data/johto_west_sea_runtime_299.asm').decode(),'JohtoRoute41RuntimeObjects')==[(12,17,0),(36,19,0),(12,37,0),(36,45,0)],'Route41 four original mouths')
+        ck(warp_objects(read('data/johto_west_sea_runtime.asm').decode(),'JohtoRoute41RuntimeObjects')==[(12,17,0),(36,19,0),(12,37,0),(36,45,0)],'Route41 four original mouths')
         ck(version_at_least(read('data/game_version.asm').decode(), 'REF-376O'),'eight-map stage version')
         # Every Gold Warp arrival is classified from the *destination* cell:
         # CAVE mouths simulate one DOWN step; LADDER and DOWN-carpet landings
@@ -201,7 +211,7 @@ def audit(root, gold=None, overrides=None):
         ck('JohtoWhirlNWDownCarpet376G::\nld e, 0\nld a, [wPlayerDirection]\ncp PLAYER_DIR_DOWN\nret nz\njr JohtoWhirlCarpetCell376I' in commands(runtime),'Whirl DOWN direction guard')
         ck(f'cp {chamber}\njp z, JohtoWhirlLugiaRoleAt376K' in commands(role), 'Lugia role dispatch')
         # No event/object/script payload and no automatic transfer on arrival.
-        live=commands(read(STAGE/'REF376K_LUGIA_CHAMBER_runtime.asm').decode())
+        live=commands(read(STAGE/'lugia_chamber_runtime.asm').decode())
         ck('JohtoWhirlLugiaScript376K::\ncall EnableAutoTextBoxDrawing\nret\nJohtoWhirlLugiaTextPointers376K:\nJohtoWhirlLugiaRuntimeObjects376K::\ndb $0F\ndb 1\ndb 13, 9, 2, JOHTO_REGISTERED_WARP_SELECTOR\ndb 0\ndb 0' in live, 'Lugia empty physical-only runtime')
         ledges=read('engine/overworld/ledges.asm').decode()
         for name in ('NE','B1F'):
@@ -217,7 +227,7 @@ def audit(root, gold=None, overrides=None):
         for label in ('.whirlNE376I','.whirlB1F376I','.whirlNEGuard376I','.whirlB1FGuard376I','.mortar2F374O','.mortar2FGuard374O'):
             ck(ledges.splitlines().count(label)==1,'ledge local label '+label)
         # REF-376M: exact Gold physical boulder and saved exterior anchors.
-        esc=commands(read('engine/johto_escape_374g.asm').decode())
+        esc=commands(read('engine/johto_escape.asm').decode())
         src=esc.split('JohtoWhirlEscapeRemember376M::',1)[1].split('JohtoWhirlEscapeAllowed376M::',1)[0]
         ck('ld a, d\ncp JOHTO_ROUTE_41_LOCAL_ID\nret nz\nld a, [wWarpedFromWhichWarp]\ncp 4\njr nc, .invalid' in src, 'Whirl exterior-only source/ordinal guard')
         ck('ld a, [hl]\ncp e\njr nz, .invalid\nld a, c\ninc a\nadd a, a\nadd a, a\nor $60' in src, 'Whirl source destination/validity ABI')
@@ -239,7 +249,7 @@ def audit(root, gold=None, overrides=None):
         for i,name in enumerate(('ORIGIN_A','ORIGIN_B','ORIGIN_C','MAGIC_A','MAGIC_B'),2):
             ck(bool(re.search(r'(?m)^\s*const EVENT_JOHTO_WHIRL_ESCAPE_'+name+r'\s+; current 3D'+str(i)+r', \(D845, bit '+str(i)+r'\)',constants)), 'Whirl save bit reservation '+name)
         player=commands(read('engine/overworld/player_state.asm').decode())
-        push=commands(read('data/johto_mount_mortar_stage/REF374N_1f_inside_runtime.asm').decode())
+        push=commands(read('data/johto_mount_mortar_stage/mount_mortar_1f_inside_runtime.asm').decode())
         ck('CheckForCollisionWhenPushingBoulder:\njpab JohtoCaveStrengthPushDispatch376M' in player and 'cp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID\njr nz, .legacy\n.mountMortar\ncallab JohtoMtMortarStrengthCheckPush374V' in push and 'jpab CheckForCollisionWhenPushingBoulderLegacy' in push,'Whirl Strength dispatch and legacy fallback')
         ck('cp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID\njr z, .whirl376M' in push and '.whirl376M\nld d, b\nld e, c\ncallab JohtoWhirlB1FPushFloor376M\nld a, e\nand a\njr nz, .blocked\n.sprites\ncallba CheckForBoulderCollisionWithSprites\njr c, .blocked' in push,'Whirl Strength destination/sprite collision ABI')
         ck('JohtoWhirlB1FPushFloor376M::\nld b, d\nld c, e\nld e, 1\nld a, [wCurLocalMapID]\ncp JOHTO_WHIRL_ISLAND_B1F_LOCAL_ID\nret nz\ncall JohtoWhirlB1FRoleAt376I\nand a\nret nz\nld e, 0\nret' in commands(role),'Whirl Strength FLOOR-only guard')

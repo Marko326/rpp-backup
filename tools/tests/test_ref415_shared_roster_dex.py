@@ -59,6 +59,6 @@ def test_consumers_keep_domain_validation_and_single_shared_adapter():
     assert sum(s.count('call ReadPreparedPartySpecies415T')+s.count('jp ReadPreparedPartySpecies415T') for s in sources.values()) == 11
     assert sum(s.count('call ReadPreparedLiveBoxSpecies415T') for s in sources.values()) == 5
     assert sum(s.count('call MarkCandidateOwnedSeen415T') for s in sources.values()) == 2
-    assert 'call CheckRegisteredPartyRoster415D\n    ret c\n    ld a,[wWhichPokemon]\n    call ReadPreparedPartySpecies415T' in sources['species_evolution_415i.asm']
-    assert 'call ValidateHighBoxSidecar415B\n    ret c' in sources['species_live_read_415c.asm']
-    assert 'call PreflightLiveCurrentBox415B\n    jr c,.close' in sources['species_capture_ui_415h.asm']
+    assert 'call CheckRegisteredPartyRoster415D\n    ret c\n    ld a,[wWhichPokemon]\n    call ReadPreparedPartySpecies415T' in sources['species_evolution.asm']
+    assert 'call ValidateHighBoxSidecar415B\n    ret c' in sources['species_live_read.asm']
+    assert 'call PreflightLiveCurrentBox415B\n    jr c,.close' in sources['species_capture_ui.asm']

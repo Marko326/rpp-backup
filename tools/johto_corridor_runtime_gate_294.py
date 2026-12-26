@@ -26,10 +26,10 @@ def audit(root:Path,gold_root:Path|None=None,changes:dict|None=None):
         region=read('constants/region_map_constants.asm'); ids=read('constants/johto_fixed_map_ids.asm')
         headers=read('data/johto_header_descriptors.asm')
         slots=read('data/johto_stable_id_slots.asm')
-        corridor=read('data/johto_corridor_runtime_294.asm')
+        corridor=read('data/johto_corridor_runtime.asm')
         ru36=read('data/johto_ruins_north_runtime.asm')
         source=read('data/johto_pilot_source_resources.asm')
-        land=read('engine/johto_land_collision_gateway_272.asm')
+        land=read('engine/johto_land_collision_gateway.asm')
         edge=read('engine/johto_pilot_runtime.asm')
         tile=read('engine/johto_south_geometry.asm')
         main=read('main.asm')
@@ -53,7 +53,7 @@ def audit(root:Path,gold_root:Path|None=None,changes:dict|None=None):
            'ASSERT BANK(JohtoRoute37RuntimeHeader) == BANK(JohtoRoute37SouthRoute36Mirror)',
            'INCBIN "maps/johto_pilot/Route36.runtime.blk"',
            'INCBIN "maps/johto_pilot/EcruteakCity.runtime.blk"')) and
-           'BANK[$51]' in main and 'data/johto_corridor_runtime_294.asm' in main and
+           'BANK[$51]' in main and 'data/johto_corridor_runtime.asm' in main and
            corridor.count('dw JohtoCorridorLocalScript')==2 and 'dw JohtoSouthScript' not in corridor)
         ck('real_land_dispatch_for_both',all(re.search(r'cp '+x+r'\s+jp z, \.activeSouthMap',land) for x in
            ('JOHTO_ROUTE_37_LOCAL_ID','JOHTO_ECRUTEAK_CITY_LOCAL_ID')) and

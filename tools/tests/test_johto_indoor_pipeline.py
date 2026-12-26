@@ -29,7 +29,7 @@ from johto_warp_arrival_audit import audit as audit_arrival
 
 ARRIVAL_FILES = (
     'data/johto_pilot_map_headers.asm', 'data/johto_indoor_house.asm',
-    'engine/johto_pilot_runtime.asm', 'engine/johto_land_collision_gateway_272.asm',
+    'engine/johto_pilot_runtime.asm', 'engine/johto_land_collision_gateway.asm',
     'home/overworld.asm', 'home.asm',
     'engine/overworld/npc_movement.asm', 'engine/overworld/doors.asm',
     'data/warp_tile_ids.asm', 'tools/johto_pilot_door_contracts.json',
@@ -51,7 +51,7 @@ REGISTRATION_FILES = (
 GATE_FILES = tuple(dict.fromkeys(ARRIVAL_FILES + (
     'constants/johto_fixed_map_ids.asm', 'constants/region_map_constants.asm',
     'data/johto_stable_id_slots.asm', 'data/johto_gate_runtime.asm', 'data/johto_ruins_south_runtime.asm',
-    'data/johto_route43_mahogany_gate_313.asm', 'data/johto_vertical_gate_runtime_314.asm',
+    'data/johto_route43_mahogany_gate.asm', 'data/johto_vertical_gate_runtime.asm',
 )))
 
 
@@ -226,7 +226,7 @@ class IndoorGoldDependentTests(unittest.TestCase):
         self.assertTrue(all(row['status'] == 'PASS' for row in report['results']))
 
     def test_missing_east_gate_lane_allowlist_fails_closed(self):
-        relative = 'data/johto_east_runtime_300.asm'
+        relative = 'data/johto_east_runtime.asm'
         source = (ROOT / relative).read_text(encoding='utf-8')
         self.assertIn('call JohtoGateHorizontalCarpetInbound303\n    ret c', source)
         broken = source.replace('call JohtoGateHorizontalCarpetInbound303\n    ret c\n', '', 1)
@@ -236,7 +236,7 @@ class IndoorGoldDependentTests(unittest.TestCase):
         self.assertTrue(any('ID62 Route42EcruteakGate' in error for error in report['errors']))
 
     def test_wrong_east_gate_lane_direction_fails_closed(self):
-        relative = 'data/johto_east_runtime_300.asm'
+        relative = 'data/johto_east_runtime.asm'
         source = (ROOT / relative).read_text(encoding='utf-8')
         head, helper_tail = source.split('JohtoGateHorizontalCarpetInbound303::', 1)
         helper, tail = helper_tail.split('JohtoRoute42CutClearedAhead300:', 1)
@@ -290,7 +290,7 @@ class IndoorGoldDependentTests(unittest.TestCase):
         self.assertTrue(any('ID105 Route36NationalParkGate' in error for error in report['errors']))
 
     def test_park_east_gateway_spatial_dispatch_removed_fails_closed(self):
-        relative = 'engine/johto_land_collision_gateway_272.asm'
+        relative = 'engine/johto_land_collision_gateway.asm'
         source = (ROOT / relative).read_text(encoding='utf-8')
         old = 'cp JOHTO_ROUTE_36_NATIONAL_PARK_GATE_LOCAL_ID\n    jr z, .activeSouthMap'
         self.assertIn(old, source)

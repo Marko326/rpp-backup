@@ -25,7 +25,7 @@ class Route29Route46Gate329(unittest.TestCase):
         self.assertTrue(sim['before_thresholds'])
         self.assertTrue(sim['after_thresholds'])
         self.assertTrue(sim['route46_carpet_lane_change_not_collision_exit'])
-        source = (ROOT / 'data/johto_vertical_gate_runtime_314.asm').read_text()
+        source = (ROOT / 'data/johto_vertical_gate_runtime.asm').read_text()
         for row in (
             'db JOHTO_ROUTE_46_LOCAL_ID, PLAYER_DIR_RIGHT, 7, 33',
             'db JOHTO_ROUTE_46_LOCAL_ID, PLAYER_DIR_LEFT, 8, 33',
@@ -35,7 +35,7 @@ class Route29Route46Gate329(unittest.TestCase):
             self.assertIn(row, source)
 
     def test_missing_route46_lane_switch_before_profile_fails_closed(self):
-        relative = 'data/johto_vertical_gate_runtime_314.asm'
+        relative = 'data/johto_vertical_gate_runtime.asm'
         source = (ROOT / relative).read_text()
         broken = source.replace(
             '    db JOHTO_ROUTE_46_LOCAL_ID, PLAYER_DIR_RIGHT, 7, 33\n', '', 1)
@@ -48,14 +48,14 @@ class Route29Route46Gate329(unittest.TestCase):
     def test_route29_south_door_entry_is_exact_up_step_on(self):
         sim = simulate_vertical_gate(ROOT)
         self.assertTrue(sim['route29_door_entry_step_on'])
-        source = (ROOT / 'data/johto_vertical_gate_runtime_314.asm').read_text()
+        source = (ROOT / 'data/johto_vertical_gate_runtime.asm').read_text()
         self.assertIn('db JOHTO_ROUTE_29_LOCAL_ID, PLAYER_DIR_UP, 27, 2', source)
         self.assertIn('db JOHTO_ROUTE_29_LOCAL_ID, PLAYER_DIR_UP, 27, 1, 2', source)
         self.assertTrue(any(row[:3] == ('JOHTO_ROUTE_29_LOCAL_ID', '27', '1') and row[3] == 'D_DOWN'
                             for row in sim['arrival_rows']))
 
     def test_missing_route29_door_after_profile_fails_closed(self):
-        relative = 'data/johto_vertical_gate_runtime_314.asm'
+        relative = 'data/johto_vertical_gate_runtime.asm'
         source = (ROOT / relative).read_text()
         broken = source.replace(
             '    db JOHTO_ROUTE_29_LOCAL_ID, PLAYER_DIR_UP, 27, 1, 2\n', '', 1)
@@ -90,7 +90,7 @@ class Route29Route46Gate329(unittest.TestCase):
                             for row in report['checks']))
 
     def test_route46_lane_switch_must_remain_non_warp_result_three(self):
-        relative = 'data/johto_vertical_gate_runtime_314.asm'
+        relative = 'data/johto_vertical_gate_runtime.asm'
         source = (ROOT / relative).read_text()
         broken = source.replace(
             'db JOHTO_ROUTE_46_LOCAL_ID, PLAYER_DIR_RIGHT, 8, 33, 3',

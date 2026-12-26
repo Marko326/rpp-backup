@@ -10,7 +10,7 @@ from johto_warp_field_entry_gate import active_ids, registered_routes
 def test_active_victory_road():
     assert audit(ROOT,os.environ.get('RPP_MAP_REFERENCE_ROOT'))==16
     assert active_ids((ROOT/'data/johto_stable_id_slots.asm').read_text())[206]==92
-    for path, token in [('data/johto_header_descriptors.asm','dw JohtoVictoryRoadRuntimeHeader383B'),('data/johto_pilot_source_resources.asm','dw JohtoVictoryRoadOriginal383C'),('data/johto_pilot_runtime_assets.asm','dw JohtoVictoryRoadBlocks383B'),('engine/johto_pilot_runtime.asm','jp z, JohtoVictoryRoadModeGateway383C'),('engine/johto_land_collision_gateway_272.asm','callab JohtoVictoryRoadLand383C'),('engine/overworld/ledges.asm','JohtoVictoryRoadGoldHops383C::'),('data/johto_burned_tower/REF348_b1f_runtime.asm','cp JOHTO_VICTORY_ROAD_LOCAL_ID'),('home/rom0_relief_349.asm','callab JohtoVictoryRoadBike383C')]:
+    for path, token in [('data/johto_header_descriptors.asm','dw JohtoVictoryRoadRuntimeHeader383B'),('data/johto_pilot_source_resources.asm','dw JohtoVictoryRoadOriginal383C'),('data/johto_pilot_runtime_assets.asm','dw JohtoVictoryRoadBlocks383B'),('engine/johto_pilot_runtime.asm','jp z, JohtoVictoryRoadModeGateway383C'),('engine/johto_land_collision_gateway.asm','callab JohtoVictoryRoadLand383C'),('engine/overworld/ledges.asm','JohtoVictoryRoadGoldHops383C::'),('data/johto_burned_tower/burned_tower_b1f_runtime.asm','cp JOHTO_VICTORY_ROAD_LOCAL_ID'),('home/rom0_relief.asm','callab JohtoVictoryRoadBike383C')]:
         assert token in (ROOT/path).read_text(),path
     routes=registered_routes((ROOT/'engine/johto_pilot_runtime.asm').read_text())
     assert len(routes)==768
@@ -54,7 +54,7 @@ def check_victory_escape_outdoor(source):
 
 
 def test_victory_escape_outdoor_landing():
-    source = (ROOT/'engine/johto_escape_374g.asm').read_text()
+    source = (ROOT/'engine/johto_escape.asm').read_text()
     check_victory_escape_outdoor(source)
     assert 'cp JOHTO_VICTORY_ROAD_LOCAL_ID\n    jp z, .victory383C' in source
     route = ROOT/'data/johto_route26_stage'
@@ -69,7 +69,7 @@ def test_victory_escape_outdoor_landing():
     for y in (5, 6):
         i = (y//2)*10+7//2
         assert original[i] == runtime[i]
-    header = (route/'REF381D_connections.asm').read_text()
+    header = (route/'route26_connections.asm').read_text()
     assert 'JohtoRoute26ConnectedHeader381D::\n    db JOHTO_PILOT\n    db 54, 10' in header
     assert 'db 5, 7, 2, JOHTO_REGISTERED_WARP_SELECTOR' in header
     assert not re.search(r'^\s*db 6, 7,', header.split('JohtoRoute26ConnectedObjects381D::',1)[1].split('ASSERT',1)[0], re.M)
@@ -81,7 +81,7 @@ def test_victory_escape_outdoor_landing():
     ('FLYWARP_DATA 10, 6, 7', 'FLYWARP_DATA 10, 1, 9'),
 ])
 def test_reject_victory_escape_wrong_landing(old,new):
-    source = (ROOT/'engine/johto_escape_374g.asm').read_text()
+    source = (ROOT/'engine/johto_escape.asm').read_text()
     assert old in source
     with pytest.raises(AssertionError):
         check_victory_escape_outdoor(source.replace(old,new,1))

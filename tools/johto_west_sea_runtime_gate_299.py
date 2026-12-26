@@ -86,16 +86,16 @@ def _core(root: Path, gold_root: Path, reference_root: Path,
         headers = txt("data/johto_header_descriptors.asm")
         runtime_assets = txt("data/johto_pilot_runtime_assets.asm")
         source = txt("data/johto_pilot_source_resources.asm")
-        west = txt("data/johto_west_sea_runtime_299.asm")
-        old_west = txt("data/johto_west_runtime_297.asm")
+        west = txt("data/johto_west_sea_runtime.asm")
+        old_west = txt("data/johto_west_runtime.asm")
         surf = txt("engine/johto_violet_field_skills.asm")
-        land = txt("engine/johto_land_collision_gateway_272.asm")
+        land = txt("engine/johto_land_collision_gateway.asm")
         runtime = txt("engine/johto_pilot_runtime.asm")
         town_map = txt("engine/fly_town_map_helpers.asm")
         fly = txt("engine/johto_pilot_fly_map.asm")
         names = txt("engine/overworld/map_name_sign.asm")
         music = txt("engine/menu/options_menu.asm")
-        roof = txt("engine/johto_south_roofs_269.asm")
+        roof = txt("engine/johto_south_roofs.asm")
         palette = txt("color/loadpalettes.asm")
         main = txt("main.asm")
 
@@ -285,7 +285,7 @@ def _core(root: Path, gold_root: Path, reference_root: Path,
         # Bank placement and capacity strategy: no new runtime logic in ROM0/$51.
         ck("dedicated_bank52",
            'SECTION "Johto West Sea Runtime 299", ROMX, BANK[$52]' in main and
-           'INCLUDE "data/johto_west_sea_runtime_299.asm"' in main)
+           'INCLUDE "data/johto_west_sea_runtime.asm"' in main)
 
     except (OSError, ValueError, KeyError, IndexError, AttributeError) as exc:
         ck("source_parse", False, str(exc))

@@ -11,9 +11,9 @@ def test_live_blackthorn_puzzle():
     assert {row[0] for row in report['solution']}=={1,2,3}
 
 @pytest.mark.parametrize('file,old,new,message',[
- ('blackthorn_strength_396d.asm','db 3, 8, $04','db 5, 2, $04','live drop pairs'),
- ('blackthorn_strength_396d.asm','dw JohtoBlackthornPartialRoles396D + 2 * 180','dw JohtoBlackthornPartialRoles396D + 1 * 180','role pointer order'),
- ('blackthorn_strength_396d.asm','and $e3\n    or $20','and $ff\n    or $20','state mask'),
+ ('blackthorn_strength.asm','db 3, 8, $04','db 5, 2, $04','live drop pairs'),
+ ('blackthorn_strength.asm','dw JohtoBlackthornPartialRoles396D + 2 * 180','dw JohtoBlackthornPartialRoles396D + 1 * 180','role pointer order'),
+ ('blackthorn_strength.asm','and $e3\n    or $20','and $ff\n    or $20','state mask'),
  ('runtime.asm','object SPRITE_BOULDER, 8, 2, STAY, BOULDER_MOVEMENT_BYTE_2, $1','object SPRITE_BOULDER, 8, 1, STAY, BOULDER_MOVEMENT_BYTE_2, $1','six live stones'),
  ('runtime.asm','call JohtoBlackthornSelectRoles396D\n    ld de, $0a12','nop\n    ld de, $0a12','live role selector'),
 ])

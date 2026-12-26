@@ -5,7 +5,7 @@ from test_ref414_native_runtime import runtime_cpu, make_catalog_memory
 
 
 def check_layout(main, data, pictures, home):
-    include='INCLUDE "data/species_native_pictures_416c.asm"'
+    include='INCLUDE "data/species_native_pictures_samples.asm"'
     assert main.count(include)==1
     assert re.search(r'SECTION "Staged Native Pictures 416B", ROMX, BANK\[\$72\]\s*'+re.escape(include),main)
     assert 'SECTION "Species Identity Codec 414A", ROMX, BANK[$70]' in main
@@ -26,7 +26,7 @@ def check_layout(main, data, pictures, home):
 def test_relocated_payload_layout_and_negative_cases():
     import pytest
     main=(ROOT/'main.asm').read_text(); data=DATA.read_text()
-    pictures=(ROOT/'data/species_native_pictures_416c.asm').read_text()
+    pictures=(ROOT/'data/species_native_pictures_samples.asm').read_text()
     home=(ROOT/'home.asm').read_text().split('UncompressMonSprite::',1)[1].split('LoadMonFrontSprite::',1)[0]
     check_layout(main,data,pictures,home)
     with pytest.raises(AssertionError): check_layout(main.replace('BANK[$72]','BANK[$70]'),data,pictures,home)

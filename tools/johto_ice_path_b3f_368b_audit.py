@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 import re
 
-RUNTIME = 'data/johto_ice_path_stage/ice_path_b3f_runtime_368b.asm'
+RUNTIME = 'data/johto_ice_path_stage/ice_path_b3f_runtime.asm'
 ROLES = 'data/johto_ice_path_stage/IcePathB3F.roles.bin'
 GOLD = 'maps/johto_ice_path_stage/IcePathB3F.gold.blk'
 BLOCK = 'maps/johto_ice_path_stage/IcePathB3F.runtime.blk'
@@ -81,20 +81,20 @@ def audit(root: Path, overrides: dict[str, str | bytes] | None = None) -> list[s
        'cp JOHTO_ICE_PATH_B3F_LOCAL_ID\n    jp z, .unionCaveLadder342' in pilot and
        'cp JOHTO_ICE_PATH_B3F_LOCAL_ID\n    jp z, .darkCaveClosedEdge' in pilot,
        'B3F stationary arrival / STEP_IN / boundary dispatcher missing')
-    b2f=code('data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime_368a.asm')
+    b2f=code('data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime.asm')
     ck('db 11, 9, 0, JOHTO_REGISTERED_WARP_SELECTOR' in b2f and
        '.b3fLadder\n    cp 9\n    ret nz\n    ld a, b\n    cp 11\n    ret nz' in b2f,
        'Mahogany B2F Gold #2 ladder not open at (9,11)')
     ck('JohtoIcePathB3FRuntimeHeader368B' in code('data/johto_header_descriptors.asm') and
        'JohtoIcePathB3FRuntimeDescriptor::' in code('data/johto_pilot_runtime_assets.asm') and
        'JohtoIcePathB3FSourceGoldBlocks368B::' in code('data/johto_pilot_source_resources.asm') and
-       'INCLUDE "data/johto_ice_path_stage/ice_path_b3f_runtime_368b.asm"' in code('main.asm'),
+       'INCLUDE "data/johto_ice_path_stage/ice_path_b3f_runtime.asm"' in code('main.asm'),
        'B3F header/descriptor/source/main registration incomplete')
     ck('db 67, 69, 68, 64' in code('data/johto_stable_id_slots.asm') and
        'DEF NUM_JOHTO_ACTIVE_MAPS EQU 70' in code('constants/region_map_constants.asm'),
        'B3F ID98 must retain slot68 in active 70 map roster')
-    ck('callab JohtoIcePathB3FLandDecision368B' in code('engine/johto_land_collision_gateway_272.asm') and
-       'callab JohtoIcePathB3FBikeFloorAllowed368B' in code('home/rom0_relief_349.asm'),
+    ck('callab JohtoIcePathB3FLandDecision368B' in code('engine/johto_land_collision_gateway.asm') and
+       'callab JohtoIcePathB3FBikeFloorAllowed368B' in code('home/rom0_relief.asm'),
        'B3F live collision/bike public entry missing')
     ck('cp JOHTO_ICE_PATH_B3F_LOCAL_ID\n    jp z, .johtoIcePathB3F' in code('engine/overworld/map_name_sign.asm') and
        '.johtoIcePathB3F\n    ld hl, .JohtoIcePathName\n    ld b, $83' in code('engine/overworld/map_name_sign.asm'),

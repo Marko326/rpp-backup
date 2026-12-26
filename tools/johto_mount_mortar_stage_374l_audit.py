@@ -29,17 +29,17 @@ def audit(root:Path=ROOT, gold_root:Path|None=None,
     def read(path):return data(path).decode('utf-8')
     try:
         c=json.loads(read('data/johto_mount_mortar_stage/REF374K_mortar_gold_contract.json'))
-        runtime=read('data/johto_mount_mortar_stage/REF374L_1f_outside_runtime.asm')
+        runtime=read('data/johto_mount_mortar_stage/mount_mortar_1f_outside_runtime.asm')
         core=read('engine/johto_pilot_runtime.asm')
-        route=read('data/johto_east_runtime_300.asm')
+        route=read('data/johto_east_runtime.asm')
         symbol=read('data/johto_stable_id_slots.asm')
         header=read('data/johto_header_descriptors.asm')
         resources=read('data/johto_pilot_runtime_assets.asm')
         source=read('data/johto_pilot_source_resources.asm')
-        collision=read('engine/johto_land_collision_gateway_272.asm')
+        collision=read('engine/johto_land_collision_gateway.asm')
         surf=read('engine/johto_violet_field_skills.asm')
-        bike=read('home/rom0_relief_349.asm')
-        rope=read('engine/johto_escape_374g.asm')
+        bike=read('home/rom0_relief.asm')
+        rope=read('engine/johto_escape.asm')
         version=read('data/game_version.asm')
         roles=data('data/johto_mount_mortar_stage/MountMortar1FOutside.gold_roles.bin')
         blocks=data('data/johto_mount_mortar_stage/MountMortar1FOutside.gold.blk')
@@ -106,7 +106,7 @@ def audit(root:Path=ROOT, gold_root:Path|None=None,
                 if 'JOHTO_MOUNT_MORTAR_1F_OUTSIDE_LOCAL_ID' in (src,dst):
                     expected.append(f'MAP_REGION_JOHTO,{src},{idx},MAP_REGION_JOHTO,{dst}')
         ck(sorted(actual)==sorted(expected),'live routes must equal reviewed Gold exterior and interior pairs')
-        ck('INCLUDE "data/johto_mount_mortar_stage/REF374L_1f_outside_runtime.asm"' in read('main.asm'),'new map runtime not INCLUDed')
+        ck('INCLUDE "data/johto_mount_mortar_stage/mount_mortar_1f_outside_runtime.asm"' in read('main.asm'),'new map runtime not INCLUDed')
         ck('JohtoMtMortarOutsideLandDecision374L' in collision,
            '1FOutside land collision missing')
         ck('JohtoMtMortarRoute42Approach374L' in route and

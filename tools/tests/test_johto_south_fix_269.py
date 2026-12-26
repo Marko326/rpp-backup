@@ -17,7 +17,7 @@ class South269(unittest.TestCase):
             dest=Path(d)
             for rel in ('data/johto_route33_runtime.asm','engine/johto_pilot_runtime.asm',
                         'engine/overworld/ledges.asm','engine/overworld/cut.asm','engine/johto_south_geometry.asm',
-                        'engine/johto_south_roofs_269.asm','home/overworld.asm','color/loadpalettes.asm',
+                        'engine/johto_south_roofs.asm','home/overworld.asm','color/loadpalettes.asm',
                         'color/sprites.asm','color/data/map_palette_sets.asm','gfx/blocksets/johto_ilex_forest.bst',
                         'gfx/tilesets/johto_ilex_forest.png','gfx/tilesets/johto_new_bark_roofs.png',
                         'gfx/tilesets/johto_violet_roofs.png','gfx/tilesets/johto_azalea_roofs.png',

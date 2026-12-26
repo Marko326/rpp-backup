@@ -7,7 +7,7 @@ import random
 import re
 from ref414_species_storage_audit import CPU, pack, RECORD_PTR, ROSTER_PTR, FLAG_PTR, VALID
 ROOT = Path(__file__).resolve().parents[1]
-CODE = 'engine/species_native_414d.asm'
+CODE = 'engine/species_native.asm'
 MATCH = 'MatchNativeSpeciesRecord414D'
 BUILD = 'BuildNativeSpeciesRecord414D'
 READ = 'ReadNativeSpeciesRecordSlot414D'
@@ -118,7 +118,7 @@ def audit(root=ROOT):
     # Candidate code remains behind the existing registration boundary. No live save hook.
     labels=(MATCH,BUILD,READ,DAY_BUILD,DAY_MATCH,PARTY)
     for p in root.rglob('*.asm'):
-        if p in (root/CODE,root/'engine/species_party_save_414e.asm',root/'engine/species_box_save_414f.asm',root/'engine/species_daycare_save_414g.asm',root/'engine/species_high_snapshot_414m.asm'): continue
+        if p in (root/CODE,root/'engine/species_party_save.asm',root/'engine/species_box_save.asm',root/'engine/species_daycare_save.asm',root/'engine/species_high_snapshot.asm'): continue
         code='\n'.join(x.split(';',1)[0] for x in p.read_text().splitlines())
         assert not re.search(r'\b(?:'+'|'.join(labels)+r')\b',code),p
     assert (root/'main.asm').read_text().count('INCLUDE "'+CODE+'"')==1

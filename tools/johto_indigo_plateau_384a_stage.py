@@ -116,7 +116,7 @@ def audit(root, reference=None):
     actual=[row for row in routes if lobby in row.split(',') or (row.split(',')[1]==route and row.split(',')[2] in ('0','1'))]
     require(len(actual)==7 and set(actual)==expected,'lobby Warp mismatch')
     includes=re.findall(r'^\s*(?:INCLUDE|INCBIN)\s+"(data/johto_indigo_plateau_stage/[^"\n]+)"',(root/'main.asm').read_text(),re.M)
-    require(includes == [str(STAGE/'REF384B_runtime.asm')],'premature runtime include')
+    require(includes == [str(STAGE/'indigo_plateau_runtime.asm')],'premature runtime include')
     return c
 
 
