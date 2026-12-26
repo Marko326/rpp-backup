@@ -4619,4 +4619,4 @@ PrintTextAndYesNoChoice::
 	ret
 
 ; REF-349: selected HOME helpers relocated to roomy ROMX Bank $2A.
-INCLUDE "home/rom0_relief_349.asm"
+INCLUDE "home/rom0_relief.asm"

@@ -601,4 +601,4 @@ JohtoCianwoodStrengthPush396C::
     ld [wTileInFrontOfBoulderAndBoulderCollisionResult], a
     ret
 
-INCLUDE "data/johto_gym_stage/blackthorn_strength_396d.asm"
+INCLUDE "data/johto_gym_stage/blackthorn_strength.asm"

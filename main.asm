@@ -165,7 +165,7 @@ SECTION "GB Player", ROMX
 INCLUDE "engine/menu/gb_player.asm"
 
 SECTION "Johto Gold Strength Dust", ROMX
-INCLUDE "engine/overworld/johto_gold_strength_dust_369l.asm"
+INCLUDE "engine/overworld/johto_gold_strength_dust.asm"
 
 SECTION "NPC Sprites 1", ROMX, BANK[NPC_SPRITES_1]
 RocketSprite:          INCBIN "gfx/sprites/rocket.2bpp"
@@ -889,7 +889,7 @@ INCLUDE "engine/battle/imposter.asm"
 
 ; REF-363: palette-safe 7-row atomic BG copy for both trainer exits; floating bank.
 SECTION "Player Trainer Slide Atomic 361", ROMX
-INCLUDE "engine/battle/trainer_slide_atomic_361.asm"
+INCLUDE "engine/battle/trainer_slide_atomic.asm"
 
 SECTION "bankF",ROMX,BANK[$F]
 
@@ -899,7 +899,7 @@ INCLUDE "engine/battle/core.asm"
 ; REF-415X: relocate the original Dex (including its bank-local entries).
 SECTION "National Dex Menu 415X", ROMX, BANK[$71]
 INCLUDE "engine/menu/pokedex.asm"
-INCLUDE "engine/menu/pokedex_window_415x.asm"
+INCLUDE "engine/menu/pokedex_window.asm"
 
 SECTION "bank10",ROMX,BANK[$10]
 INCLUDE "engine/trade.asm"
@@ -2048,8 +2048,8 @@ INCLUDE "engine/palettes.asm"
 
 INCLUDE "engine/save.asm"
 ; REF-414E: party record trampolines; cartridge MBC3 SRAM selection is independent of ROM bank.
-INCLUDE "engine/species_party_save_hooks_414e.asm"
-INCLUDE "engine/species_box_save_hooks_414f.asm"
+INCLUDE "engine/species_party_save_hooks.asm"
+INCLUDE "engine/species_box_save_hooks.asm"
  
 BlackTile:
 	REPT 16
@@ -3276,51 +3276,67 @@ INCLUDE "engine/battle/extended_move_slot_codec.asm"
 ; REF-414A: isolated candidate identity codec. No gameplay call sites.
 ; Bank $70 was empty in the official REF-413 Red MAP.
 SECTION "Species Identity Codec 414A", ROMX, BANK[$70]
-INCLUDE "engine/species_identity_414a.asm"
-INCLUDE "engine/species_storage_414b.asm"
-INCLUDE "engine/species_metadata_414c.asm"
-INCLUDE "engine/species_native_414d.asm"
+INCLUDE "engine/species_identity.asm"
+INCLUDE "engine/species_storage.asm"
+INCLUDE "engine/species_metadata.asm"
+INCLUDE "engine/species_native.asm"
 INCLUDE "engine/battle/extended_party_flags.asm"
-INCLUDE "engine/species_party_save_414e.asm"
+INCLUDE "engine/species_party_save.asm"
 INCLUDE "engine/battle/extended_pc_flags.asm"
-INCLUDE "engine/species_box_save_414f.asm"
-INCLUDE "engine/species_box_front_414f.asm"
-INCLUDE "engine/species_daycare_414g.asm"
-INCLUDE "engine/species_daycare_save_414g.asm"
-INCLUDE "engine/species_dex_414h.asm"
-INCLUDE "engine/species_dex_save_414i.asm"
-INCLUDE "engine/species_dex_window_414j.asm"
-INCLUDE "engine/species_catalog_414j.asm"
-INCLUDE "engine/species_native_catalog_414k.asm"
-INCLUDE "engine/species_native_runtime_414l.asm"
-INCLUDE "engine/species_high_snapshot_414m.asm"
-INCLUDE "engine/species_live_transfer_414n.asm"
-INCLUDE "engine/species_battle_identity_414o.asm"
-INCLUDE "engine/species_create_414p.asm"
-INCLUDE "engine/species_battle_display_414p.asm"
-INCLUDE "engine/species_battle_runtime_414q.asm"
-INCLUDE "engine/species_party_admission_414r.asm"
-INCLUDE "engine/species_national_dex_414s.asm"
-INCLUDE "engine/species_party_persistence_415a.asm"
-INCLUDE "engine/species_party_summary_415a.asm"
-INCLUDE "engine/species_box_persistence_415b.asm"
-INCLUDE "engine/species_live_read_415c.asm"
-INCLUDE "engine/species_live_write_415d.asm"
-INCLUDE "engine/species_capture_415e.asm"
-INCLUDE "engine/species_wild_enemy_415f.asm"
-INCLUDE "engine/species_battle_consumers_415g.asm"
-INCLUDE "engine/species_capture_ui_415h.asm"
-INCLUDE "engine/species_capture_dex_415h.asm"
-INCLUDE "engine/species_evolution_415i.asm"
-INCLUDE "engine/species_boundaries_415j.asm"
-INCLUDE "engine/species_daycare_415k.asm"
-INCLUDE "engine/species_relearn_415l.asm"
-INCLUDE "engine/species_items_415m.asm"
-INCLUDE "engine/species_national_rows_415p.asm"
+INCLUDE "engine/species_box_save.asm"
+INCLUDE "engine/species_box_front.asm"
+INCLUDE "engine/species_daycare_transfer.asm"
+INCLUDE "engine/species_daycare_save.asm"
+INCLUDE "engine/species_dex.asm"
+INCLUDE "engine/species_dex_save.asm"
+INCLUDE "engine/species_dex_window.asm"
+INCLUDE "engine/species_catalog.asm"
+INCLUDE "engine/species_native_catalog.asm"
+INCLUDE "engine/species_native_runtime.asm"
+INCLUDE "engine/species_high_snapshot.asm"
+INCLUDE "engine/species_live_transfer.asm"
+INCLUDE "engine/species_battle_identity.asm"
+INCLUDE "engine/species_create.asm"
+INCLUDE "engine/species_battle_display.asm"
+INCLUDE "engine/species_battle_runtime.asm"
+INCLUDE "engine/species_party_admission.asm"
+INCLUDE "engine/species_national_dex.asm"
+INCLUDE "engine/species_party_persistence.asm"
+INCLUDE "engine/species_party_summary.asm"
+INCLUDE "engine/species_box_persistence.asm"
+INCLUDE "engine/species_live_read.asm"
+INCLUDE "engine/species_live_write.asm"
+INCLUDE "engine/species_capture.asm"
+INCLUDE "engine/species_wild_enemy.asm"
+INCLUDE "engine/species_battle_consumers.asm"
+INCLUDE "engine/species_capture_ui.asm"
+INCLUDE "engine/species_capture_dex.asm"
+INCLUDE "engine/species_evolution.asm"
+INCLUDE "engine/species_boundaries.asm"
+INCLUDE "engine/species_daycare_snapshot.asm"
+INCLUDE "engine/species_relearn.asm"
+INCLUDE "engine/species_items.asm"
+INCLUDE "engine/species_national_rows.asm"
 
 ; REF-416B: reserve native picture payload outside the tight catalog bank.
 SECTION "Staged Native Pictures 416B", ROMX, BANK[$72]
-INCLUDE "data/species_native_pictures_416c.asm"
+INCLUDE "data/species_native_pictures_samples.asm"
+
+INCLUDE "data/species_native_pictures_johto.asm"
+
+SECTION "Johto Candidate Directory 416O", ROMX, BANK[$76]
+INCLUDE "engine/species_directory.asm"
+INCLUDE "data/species_directory.asm"
+
+SECTION "Johto Runtime Construction", ROMX, BANK[$77]
+INCLUDE "engine/species_johto_runtime.asm"
+
+IF DEF(BATTLE_TEST_BUILD)
+SECTION "Johto Candidate Preview 416O", ROMX, BANK[$76]
+INCLUDE "engine/species_preview_416o.asm"
+SECTION "Johto Candidate Preview UI 416Q", ROMX, BANK[$73]
+INCLUDE "engine/species_preview_ui_416q.asm"
+ENDC
 
 SECTION "Menu Party Icon Graphics", ROMX, BANK[$38]
 PartyIconRuntimeAtlas:
@@ -3470,7 +3486,7 @@ JohtoSharedPokecenter_Block:: INCBIN "gfx/blocksets/johto_shared_pokecenter.bst"
 ; DEV-337: Gold-only healing animation, in floating ROMX. Kanto Bank $01
 ; remains untouched (only 4 bytes of old MAP slack).
 SECTION "Johto Gold Healing Machine 337", ROMX
-INCLUDE "engine/johto_gold_healing_machine_337.asm"
+INCLUDE "engine/johto_gold_healing_machine.asm"
 
 
 ; Preserve shared RPP hop animation and dispatch Gold-verified Johto ledge
@@ -3491,83 +3507,83 @@ INCLUDE "data/johto_union_cave_runtime.asm"
 
 ; REF-349 stage2: independent Gold Dark Cave assets and spatial logic.
 SECTION "Johto Dark Cave Violet", ROMX
-INCLUDE "data/johto_dark_cave_stage/REF349_stage2_runtime.asm"
+INCLUDE "data/johto_dark_cave_stage/dark_cave_stage2_runtime.asm"
 INCLUDE "engine/johto_dark_cave_stage2.asm"
 
 SECTION "Johto Whirl Island NW 376G", ROMX
-INCLUDE "data/johto_whirl_islands_stage/REF376G_NW_runtime.asm"
+INCLUDE "data/johto_whirl_islands_stage/northwest_runtime.asm"
 
 SECTION "Johto Whirl Island NE 376H", ROMX
-INCLUDE "data/johto_whirl_islands_stage/REF376H_NE_runtime.asm"
+INCLUDE "data/johto_whirl_islands_stage/northeast_runtime.asm"
 
 SECTION "Johto Whirl Island SW 376H", ROMX
-INCLUDE "data/johto_whirl_islands_stage/REF376H_SW_runtime.asm"
+INCLUDE "data/johto_whirl_islands_stage/southwest_runtime.asm"
 
 SECTION "Johto Whirl Island SE 376H", ROMX
-INCLUDE "data/johto_whirl_islands_stage/REF376H_SE_runtime.asm"
+INCLUDE "data/johto_whirl_islands_stage/southeast_runtime.asm"
 
 SECTION "Johto Whirl Island CAVE 376I", ROMX
-INCLUDE "data/johto_whirl_islands_stage/REF376I_CAVE_runtime.asm"
+INCLUDE "data/johto_whirl_islands_stage/cave_runtime.asm"
 
 SECTION "Johto Whirl Island B1F 376I", ROMX
-INCLUDE "data/johto_whirl_islands_stage/REF376I_B1F_runtime.asm"
+INCLUDE "data/johto_whirl_islands_stage/b1f_runtime.asm"
 
 SECTION "Johto Whirl Island B2F 376J", ROMX
-INCLUDE "data/johto_whirl_islands_stage/REF376J_B2F_runtime.asm"
+INCLUDE "data/johto_whirl_islands_stage/b2f_runtime.asm"
 
 SECTION "Johto Whirl Island Lugia Chamber 376K", ROMX
-INCLUDE "data/johto_whirl_islands_stage/REF376K_LUGIA_CHAMBER_runtime.asm"
+INCLUDE "data/johto_whirl_islands_stage/lugia_chamber_runtime.asm"
 
 SECTION "Johto Dragons Den 1F 379B", ROMX
-INCLUDE "data/johto_dragons_den_stage/REF379B_DragonsDen1F_runtime.asm"
+INCLUDE "data/johto_dragons_den_stage/dragons_den_1f_runtime.asm"
 
 SECTION "Johto Dragons Den B1F 379B", ROMX
-INCLUDE "data/johto_dragons_den_stage/REF379B_DragonsDenB1F_runtime.asm"
+INCLUDE "data/johto_dragons_den_stage/dragons_den_b1f_runtime.asm"
 
 SECTION "Johto Dragons Den collision 379B", ROMX
-INCLUDE "engine/johto_dragons_den_379b.asm"
+INCLUDE "engine/johto_dragons_den.asm"
 
 ; REF-367F: live 1F only. Ice walks like FLOOR; basement ladders remain closed.
 ; Standalone floating ROMX bank avoids ROM0 art/collision and crowded banks.
 SECTION "Johto Ice Path 1F Walk Pilot 367F", ROMX
-INCLUDE "data/johto_ice_path_stage/ice_path_1f_runtime_367e.asm"
+INCLUDE "data/johto_ice_path_stage/ice_path_1f_runtime.asm"
 
 SECTION "Johto Ice Path B1F Walk Pilot 367K", ROMX
-INCLUDE "data/johto_ice_path_stage/ice_path_b1f_runtime_367k.asm"
+INCLUDE "data/johto_ice_path_stage/ice_path_b1f_runtime.asm"
 
 SECTION "Johto Ice Path B2F Mahogany Walk Pilot 368A", ROMX
-INCLUDE "data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime_368a.asm"
+INCLUDE "data/johto_ice_path_stage/ice_path_b2f_mahogany_runtime.asm"
 
 SECTION "Johto Ice Path B3F Walk Pilot 368B", ROMX
-INCLUDE "data/johto_ice_path_stage/ice_path_b3f_runtime_368b.asm"
+INCLUDE "data/johto_ice_path_stage/ice_path_b3f_runtime.asm"
 
 SECTION "Johto Ice Path B2F Blackthorn Walk Pilot 368C", ROMX
-INCLUDE "data/johto_ice_path_stage/ice_path_b2f_blackthorn_runtime_368c.asm"
-INCLUDE "engine/johto_ice_path_escape_368d.asm"
-INCLUDE "engine/johto_escape_374g.asm"
+INCLUDE "data/johto_ice_path_stage/ice_path_b2f_blackthorn_runtime.asm"
+INCLUDE "engine/johto_ice_path_escape.asm"
+INCLUDE "engine/johto_escape.asm"
 
 ; REF-374L: first playable Mount Mortar 1F Outside; no unfinished interiors.
 SECTION "Johto Mount Mortar Outside 374L", ROMX
-INCLUDE "data/johto_mount_mortar_stage/REF374L_1f_outside_runtime.asm"
+INCLUDE "data/johto_mount_mortar_stage/mount_mortar_1f_outside_runtime.asm"
 
 ; REF-368F live automatic ICE movement state machine.  Floating ROMX only;
 ; use the existing five Gold role readers and ordinary overworld collision.
 SECTION "Johto Mount Mortar Inside 374N", ROMX
-INCLUDE "data/johto_mount_mortar_stage/REF374N_1f_inside_runtime.asm"
+INCLUDE "data/johto_mount_mortar_stage/mount_mortar_1f_inside_runtime.asm"
 
 SECTION "Johto Mt Mortar Deep Floors 374O", ROMX
-INCLUDE "data/johto_mount_mortar_stage/REF374O_deep_floors_runtime.asm"
+INCLUDE "data/johto_mount_mortar_stage/mount_mortar_deep_floors_runtime.asm"
 
 SECTION "Johto Ice Path Auto Slide 368F", ROMX
-INCLUDE "engine/johto_ice_path_slide_368f.asm"
+INCLUDE "engine/johto_ice_path_slide.asm"
 
 ; REF-347 1F + REF-348 B1F independent Gold runtime, no story objects.
 SECTION "Johto Burned Tower 1F", ROMX
-INCLUDE "data/johto_burned_tower/REF347_1f_runtime.asm"
+INCLUDE "data/johto_burned_tower/burned_tower_1f_runtime.asm"
 
 ; REF-348: Gold B1F runtime/role grid, physical boulder and pitfall arrival.
 SECTION "Johto Burned Tower B1F", ROMX
-INCLUDE "data/johto_burned_tower/REF348_b1f_runtime.asm"
+INCLUDE "data/johto_burned_tower/burned_tower_b1f_runtime.asm"
 
 ; Southern Johto portal dispatch is called through callab; keep it out of the
 ; packed geometry bank. Bank $4D was empty in the last successful REF-342 MAP.
@@ -3577,47 +3593,47 @@ INCLUDE "engine/johto_south_portals.asm"
 ; Route33 independent Gold modern tileset and 16x16 spatial collision mask.
 SECTION "Johto South Gold Geometry", ROMX, BANK[$4E]
 INCLUDE "engine/johto_south_geometry.asm"
-INCLUDE "engine/johto_ilex_mature_runtime_275.asm"
+INCLUDE "engine/johto_ilex_mature_runtime.asm"
 
 SECTION "Johto Route33 Runtime", ROMX, BANK[$4C]
 INCLUDE "data/johto_route33_runtime.asm"
 INCLUDE "data/johto_south_runtime.asm"
-INCLUDE "data/johto_north_runtime_283.asm"
+INCLUDE "data/johto_north_runtime.asm"
 ; Park graphics and objects live in a separate ROMX bank; keep bank $4C safe.
 SECTION "Johto Corridor Route37 Ecruteak 294", ROMX, BANK[$51]
-INCLUDE "data/johto_corridor_runtime_294.asm"
-INCLUDE "data/johto_west_runtime_297.asm"
+INCLUDE "data/johto_corridor_runtime.asm"
+INCLUDE "data/johto_west_runtime.asm"
 
 ; MAP-299: keep the large Route40/41/Cianwood sea runtime away from full
 ; ROM0 and nearly-full west Bank $51. Bank $52 is dedicated expansion ROMX.
 SECTION "Johto West Sea Runtime 299", ROMX, BANK[$52]
-INCLUDE "data/johto_west_sea_runtime_299.asm"
-INCLUDE "engine/overworld/johto_whirlpool_376a.asm"
+INCLUDE "data/johto_west_sea_runtime.asm"
+INCLUDE "engine/overworld/johto_whirlpool.asm"
 
 ; MAP-300: east gate/Route42/Mahogany runtime isolated from ROM0 and packed banks.
 SECTION "Johto East Runtime 300", ROMX, BANK[$53]
-INCLUDE "data/johto_east_runtime_300.asm"
-INCLUDE "data/johto_route43_mahogany_gate_313.asm"
+INCLUDE "data/johto_east_runtime.asm"
+INCLUDE "data/johto_route43_mahogany_gate.asm"
 ; DEV-314: shared data-driven vertical gate threshold/arrival/edge runtime.
 ; Vertical gate runtime relocated to bank $6B in 410C.
-INCLUDE "data/johto_route43_runtime_315.asm"
-INCLUDE "data/johto_route43_gate_319.asm"
+INCLUDE "data/johto_route43_runtime.asm"
+INCLUDE "data/johto_route43_gate.asm"
 ; DEV-321: exact Gold Lake of Rage outdoor runtime, same roomy Bank $53.
-INCLUDE "data/johto_lake_of_rage_321.asm"
+INCLUDE "data/johto_lake_of_rage.asm"
 ; DEV-324: Route44 extends the east outdoor corridor without plot events.
-INCLUDE "data/johto_route44_runtime_324.asm"
-INCLUDE "data/johto_blackthorn_runtime_326.asm"
-INCLUDE "data/johto_south_chain_runtime_328.asm"
+INCLUDE "data/johto_route44_runtime.asm"
+INCLUDE "data/johto_blackthorn_runtime.asm"
+INCLUDE "data/johto_south_chain_runtime.asm"
 
 SECTION "Johto Park Runtime 286", ROMX, BANK[$50]
-INCLUDE "data/johto_park_runtime_286.asm"
+INCLUDE "data/johto_park_runtime.asm"
 
 SECTION "Johto Gold Roofs 269", ROMX, BANK[$4F]
-INCLUDE "engine/johto_south_roofs_269.asm"
+INCLUDE "engine/johto_south_roofs.asm"
 
 ; FIX-272: move Johto-only landing decisions out of the packed ROM0 Main.
 SECTION "Johto Land Collision Gateway 272", ROMX, BANK[$4F]
-INCLUDE "engine/johto_land_collision_gateway_272.asm"
+INCLUDE "engine/johto_land_collision_gateway.asm"
 
 SECTION "Relocated Ledge Handler", ROMX, BANK[$43]
 INCLUDE "engine/overworld/ledges.asm"
@@ -3662,53 +3678,53 @@ JohtoDragonShrine_Block:: INCBIN "gfx/blocksets/johto_dragon_shrine.bst"
 ASSERT BANK(JohtoDragonShrine_GFX) == BANK(JohtoDragonShrine_Block)
 
 SECTION "Johto Crystal Dragon Shrine 379C", ROMX
-INCLUDE "data/johto_dragons_den_stage/REF379C_DragonShrine_runtime.asm"
+INCLUDE "data/johto_dragons_den_stage/dragon_shrine_runtime.asm"
 ; REF-380D: active Crystal Route27 family, runtime art and exact spatial policy
 ; Active-slot, connection, Warp and field/arrival dispatch are registered.
 SECTION "Johto Crystal Route27 family 380B", ROMX, BANK[$54]
-INCLUDE "data/johto_route27_stage/REF380B_runtime.asm"
-INCLUDE "data/johto_route27_stage/REF380B_roles.asm"
+INCLUDE "data/johto_route27_stage/route27_runtime.asm"
+INCLUDE "data/johto_route27_stage/route27_roles.asm"
 INCLUDE "engine/overworld/clear_variables.asm"
-INCLUDE "data/johto_route27_stage/REF380C_dispatch.asm"
+INCLUDE "data/johto_route27_stage/route27_dispatch.asm"
 JohtoRoute26ConnectionStart381D::
-INCLUDE "data/johto_route26_stage/REF381D_connections.asm"
+INCLUDE "data/johto_route26_stage/route26_connections.asm"
 JohtoRoute26ConnectionEnd381D::
 ASSERT JohtoRoute26ConnectionEnd381D - JohtoRoute26ConnectionStart381D <= $600
 
 ; REF-381B: runtime-format resources only; no active map/connection registration.
 SECTION "Johto Crystal Route26 family 381B", ROMX, BANK[$55]
 JohtoRoute26FamilyStart381B::
-INCLUDE "data/johto_route26_stage/REF381B_runtime.asm"
-INCLUDE "data/johto_route26_stage/REF381B_roles.asm"
-INCLUDE "data/johto_route26_stage/REF381C_policy.asm"
-INCLUDE "data/johto_route26_stage/REF381D_abi.asm"
+INCLUDE "data/johto_route26_stage/route26_runtime.asm"
+INCLUDE "data/johto_route26_stage/route26_roles.asm"
+INCLUDE "data/johto_route26_stage/route26_policy.asm"
+INCLUDE "data/johto_route26_stage/route26_abi.asm"
 JohtoRoute26FamilyEnd381B::
 ASSERT JohtoRoute26FamilyEnd381B - JohtoRoute26FamilyStart381B <= $1100
 
 SECTION "Johto Route26 active adapters 381E", ROMX, BANK[$55]
 JohtoRoute26LiveStart381E::
-INCLUDE "data/johto_route26_stage/REF381E_live.asm"
+INCLUDE "data/johto_route26_stage/route26_live.asm"
 JohtoRoute26LiveEnd381E::
 ASSERT JohtoRoute26LiveEnd381E - JohtoRoute26LiveStart381E <= $400
 
 ; REF-383E: active cave including native Route23 exterior.
 SECTION "Johto Gold Victory Road candidate 383B", ROMX, BANK[$56]
 JohtoVictoryRoadCandidateStart383B::
-INCLUDE "data/johto_victory_road_stage/REF383B_runtime.asm"
+INCLUDE "data/johto_victory_road_stage/victory_road_runtime.asm"
 JohtoVictoryRoadCandidateEnd383B::
 ASSERT JohtoVictoryRoadCandidateEnd383B - JohtoVictoryRoadCandidateStart383B <= $1400
 
 ; REF-383E isolated Gold KANTO art, 23号道路室外 only.
 SECTION "Johto Gold Route23 outdoor 383E", ROMX, BANK[$57]
 JohtoRoute23Start383E::
-INCLUDE "data/johto_route23_stage/REF383E_runtime.asm"
+INCLUDE "data/johto_route23_stage/route23_runtime.asm"
 JohtoRoute23End383E::
 ASSERT JohtoRoute23End383E - JohtoRoute23Start383E <= $1600
 
 ; REF-384C: active native lobby resources in dedicated BANK $58.
 SECTION "Johto Gold Indigo Plateau lobby candidate 384B", ROMX, BANK[$58]
 JohtoIndigoPlateauCandidateStart384B::
-INCLUDE "data/johto_indigo_plateau_stage/REF384B_runtime.asm"
+INCLUDE "data/johto_indigo_plateau_stage/indigo_plateau_runtime.asm"
 JohtoIndigoPlateauCandidateEnd384B::
 ASSERT JohtoIndigoPlateauCandidateEnd384B - JohtoIndigoPlateauCandidateStart384B <= $1000
 
@@ -3720,13 +3736,13 @@ ASSERT JohtoLeagueEnd384E - JohtoLeagueStart384E <= $3000
 
 SECTION "Johto Silver approach 385B", ROMX, BANK[$5A]
 JohtoSilverApproachStart385B::
-INCLUDE "data/johto_silver_cave_stage/REF385B_runtime.asm"
+INCLUDE "data/johto_silver_cave_stage/silver_cave_runtime.asm"
 JohtoSilverApproachEnd385B::
 ASSERT JohtoSilverApproachEnd385B - JohtoSilverApproachStart385B <= $3000
 
 SECTION "Johto Silver cave rooms 385C", ROMX, BANK[$5B]
 JohtoSilverCavesStart385C::
-INCLUDE "data/johto_silver_cave_stage/REF385C_caves.asm"
+INCLUDE "data/johto_silver_cave_stage/silver_cave_caves.asm"
 JohtoSilverCavesEnd385C::
 ASSERT JohtoSilverCavesEnd385C - JohtoSilverCavesStart385C <= $4000
 
@@ -3881,7 +3897,7 @@ ASSERT JohtoRocketRuntimeEnd391A - JohtoRocketRuntimeStart391A <= $2000
 SECTION "Johto native Radio Tower 392A", ROMX, BANK[$60]
 JohtoRadioRuntimeStart392A::
 INCLUDE "data/johto_radio_stage/runtime.asm"
-INCLUDE "color/johto_bg_family_393b.asm"
+INCLUDE "color/johto_bg_family.asm"
 JohtoRadioRuntimeEnd392A::
 ASSERT JohtoRadioRuntimeEnd392A - JohtoRadioRuntimeStart392A <= $2000
 
@@ -3955,7 +3971,7 @@ ASSERT @ - JohtoDeptRoofMeta409A == $400
 
 SECTION "Johto Battle Tower physical maps 410C", ROMX, BANK[$6B]
 INCLUDE "data/johto_battle_tower_stage/runtime/runtime.asm"
-INCLUDE "data/johto_vertical_gate_runtime_314.asm"
+INCLUDE "data/johto_vertical_gate_runtime.asm"
 
 SECTION "Johto Crystal Alph hidden rooms 412B bank 6C", ROMX, BANK[$6C]
 INCLUDE "data/johto_alph_crystal_runtime/bank6c.asm"
